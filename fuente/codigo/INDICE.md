@@ -303,4 +303,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `296_vida_en_los_barrios.js` | 212 | VIDA EN LOS BARRIOS (29/11) |
 | `297_cnosos_palacio.js` | 176 | CNOSOS: EL PALACIO COMPLETO DEL SUEÑO (29/11) |
 | `298_usos_de_los_objetos.js` | 83 | MÁS USOS PARA LOS OBJETOS DEL ZURRÓN (29/11) |
+| `299_atletas_y_juegos.js` | 186 | LA VIDA DEL ATLETA: ENTRENAR, SUBIR DE NIVEL Y COMPETIR EN LOS JUEGOS (29/11) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
