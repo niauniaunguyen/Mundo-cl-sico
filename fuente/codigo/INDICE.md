@@ -314,5 +314,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `307_tebas_siete_puertas.js` | 115 | TEBAS DE LAS SIETE PUERTAS, A ESCALA (29/11) |
 | `308_modelos_al_dia.js` | 46 | NADIE CON LA FIGURA ANTIGUA DE CERCA (29/11) |
 | `309_chromebook_2.js` | 90 | CHROMEBOOKS, SEGUNDA RONDA (29/11) |
-| `310_esparta_pausanias.js` | 60 | Esparta con Pausanias III: Skiás, Lesche Pecile, Dromos y Dioscuros, tumbas de Euripóntidas y Agíadas, Licurgo, Brásidas, Afrodita armada y Morfo, hipódromo, Febeo, las cuatro aldeas y el camino de Amiclas |
+| `310_esparta_pausanias.js` | 60 | ESPARTA: LO QUE FALTABA, CON PAUSANIAS (29/11) |
+| `311_chromebook_3.js` | 65 | Chromebooks, tercera ronda (nivel bajo): figuras sencillas que no andan, fuera a más de 70 m; textura de detalle sin la segunda lectura del relieve; casas y piezas instanciadas muy detalladas como cajas o siluetas de lejos, copia a copia |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
