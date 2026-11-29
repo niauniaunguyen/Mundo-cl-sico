@@ -7,12 +7,12 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-382 funciones ampliadas, 776 capas.
+383 funciones ampliadas, 781 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
 | `uxTick` | `091_para_que_sirven_los_objetos.js` | 60 | `146`:39 · `146`:85 · `146`:138 · `146`:156 · `148`:158 · `149`:354 · `151`:84 · `154`:32 · `156`:63 · `157`:84 · `158`:44 · `160`:32 · `164`:18 · `165`:46 · `166`:41 · `168`:45 · `170`:24 · `171`:38 · `172`:68 · `172`:118 · `173`:11 · `174`:48 · `175`:118 · `176`:30 · `179`:75 · `180`:67 · `181`:57 · `182`:69 · `184`:62 · `184`:84 · `186`:123 · `186`:158 · `186`:180 · `196`:38 · `196`:48 · `196`:88 · `198`:60 · `199`:38 · `200`:61 · `202`:76 · `203`:89 · `204`:185 · `205`:174 · `206`:50 · `208`:25 · `208`:149 · `208`:208 · `209`:16 · `211`:120 · `212`:105 · `213`:161 · `214`:130 · `215`:50 · `216`:155 · `217`:91 · `218`:72 · `218`:83 · `219`:81 · `220`:35 · `222`:65 |
-| `gfTick` | `062_game_feel.js` | 52 | `226`:121 · `227`:146 · `229`:159 · `230`:99 · `231`:134 · `232`:67 · `233`:83 · `234`:145 · `235`:117 · `236`:100 · `238`:33 · `239`:12 · `240`:77 · `242`:39 · `243`:49 · `244`:22 · `246`:8 · `249`:52 · `252`:87 · `253`:69 · `255`:131 · `256`:69 · `257`:191 · `258`:18 · `259`:147 · `260`:124 · `261`:122 · `262`:97 · `263`:30 · `264`:115 · `265`:62 · `266`:109 · `267`:165 · `268`:46 · `269`:54 · `271`:109 · `272`:97 · `273`:81 · `274`:93 · `275`:45 · `276`:119 · `276`:137 · `279`:94 · `280`:265 · `281`:76 · `289`:172 · `290`:105 · `295`:329 · `296`:209 · `298`:69 · `303`:65 · `307`:113 |
+| `gfTick` | `062_game_feel.js` | 53 | `226`:121 · `227`:146 · `229`:159 · `230`:99 · `231`:134 · `232`:67 · `233`:83 · `234`:145 · `235`:117 · `236`:100 · `238`:33 · `239`:12 · `240`:77 · `242`:39 · `243`:49 · `244`:22 · `246`:8 · `249`:52 · `252`:87 · `253`:69 · `255`:131 · `256`:69 · `257`:191 · `258`:18 · `259`:147 · `260`:124 · `261`:122 · `262`:97 · `263`:30 · `264`:115 · `265`:62 · `266`:109 · `267`:165 · `268`:46 · `269`:54 · `271`:109 · `272`:97 · `273`:81 · `274`:93 · `275`:45 · `276`:119 · `276`:137 · `279`:94 · `280`:265 · `281`:76 · `289`:172 · `290`:105 · `295`:329 · `296`:209 · `298`:69 · `303`:65 · `307`:113 · `309`:59 |
 | `egxAct0` | `060_egipto_2.js` | 26 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:149 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 |
 | `atCands` | `085_mirar_con_atencion.js` | 12 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 |
 | `gmDo` | `068_menu_del_juego.js` | 12 | `099`:140 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:83 · `220`:110 · `223`:18 · `227`:148 · `230`:96 · `232`:63 · `235`:113 |
@@ -42,6 +42,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `int2Enter` | `204_puertas_a_interiores.js` | 4 | `210`:19 · `240`:34 · `253`:58 · `254`:136 |
 | `legHurt` | `210_mas_leyendas.js` | 4 | `253`:30 · `254`:123 · `280`:209 · `290`:110 |
 | `updateStats` | `014_hud.js` | 4 | `077`:78 · `199`:35 · `229`:55 · `276`:101 |
+| `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
 | `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
 | `atTick` | `085_mirar_con_atencion.js` | 3 | `100`:143 · `134`:24 · `281`:63 |
 | `cullRegister` | `113_templos_por_dentro.js` | 3 | `258`:16 · `274`:51 · `279`:67 |
@@ -68,7 +69,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `updateTorch` | `040_caballo.js` | 3 | `090`:88 · `201`:57 · `202`:63 |
 | `v2Spd` | `114_vida_2.js` | 3 | `174`:16 · `202`:59 · `254`:140 |
 | `wxSpeed` | `090_el_tiempo.js` | 3 | `091`:31 · `097`:69 · `298`:66 |
-| `accApply` | `099_para_aprender_y_ensenar.js` | 2 | `189`:39 · `258`:17 |
 | `animal` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `093`:23 · `198`:26 |
 | `atDescOf` | `103_mirar_con_atencion.js` | 2 | `103`:33 · `103`:48 |
 | `atGround` | `127_mirar_con_atencion_3.js` | 2 | `146`:30 · `281`:103 |
@@ -81,6 +81,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `buildDaedalus` | `047_dedalo_encerrado_en_su_propio.js` | 2 | `247`:42 · `900`:366 |
 | `buildGeoGR` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `125`:11 · `900`:412 |
 | `colSetup` | `086_el_anfiteatro_flavio_por_dentro.js` | 2 | `120`:137 · `900`:405 |
+| `dcK` | `291_optimizacion_4.js` | 2 | `294`:37 · `309`:26 |
 | `definePlaces` | `011_construccion_del_mundo.js` | 2 | `284`:21 · `900`:432 |
 | `defineSimple` | `012_escenarios_cuadrados.js` | 2 | `282`:14 · `900`:449 |
 | `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:93 · `900`:450 |
@@ -101,6 +102,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `infAct` | `072_misiones_finales_de_las_cualidades.js` | 2 | `085`:52 · `097`:98 |
 | `int2Leave` | `204_puertas_a_interiores.js` | 2 | `254`:138 · `290`:94 |
 | `jump` | `042_entrada.js` | 2 | `174`:28 · `253`:43 |
+| `labelSprite` | `009_personas.js` | 2 | `279`:19 · `309`:67 |
 | `legChoose` | `210_mas_leyendas.js` | 2 | `237`:20 · `240`:22 |
 | `legLose` | `210_mas_leyendas.js` | 2 | `253`:52 · `254`:132 |
 | `leyHud` | `208_portal_de_las_leyendas.js` | 2 | `254`:133 · `280`:210 |
@@ -200,7 +202,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `cyAct` | `096_la_ciudad_mas_viva.js` | 1 | `097`:102 |
 | `cySetup` | `096_la_ciudad_mas_viva.js` | 1 | `900`:373 |
 | `daedalusTalk` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `240`:36 |
-| `dcK` | `291_optimizacion_4.js` | 1 | `294`:37 |
 | `defineMainlandLayout` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `307`:26 |
 | `defineRiversGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:433 |
 | `delfosPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:374 |
@@ -268,7 +269,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `k9Bench` | `274_optimizacion_chromebook.js` | 1 | `294`:39 |
 | `k9Report` | `274_optimizacion_chromebook.js` | 1 | `279`:74 |
 | `k9ReportOpen` | `274_optimizacion_chromebook.js` | 1 | `279`:77 |
-| `labelSprite` | `009_personas.js` | 1 | `279`:19 |
 | `ldRun` | `900_creta_y_arranque.js` | 1 | `161`:22 |
 | `legBlock` | `210_mas_leyendas.js` | 1 | `280`:214 |
 | `legShieldTick` | `210_mas_leyendas.js` | 1 | `280`:213 |
@@ -321,6 +321,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `placeWalkers` | `011_construccion_del_mundo.js` | 1 | `900`:440 |
 | `popSetup` | `100_paredes_solidas_en_todos_los.js` | 1 | `900`:389 |
 | `poseDream` | `037_la_escuela_de_atenas_de.js` | 1 | `900`:441 |
+| `pplK` | `294_vuelo_ligero.js` | 1 | `309`:64 |
 | `prjList` | `262_parejas_de_repaso.js` | 1 | `266`:111 |
 | `prjTalk` | `262_parejas_de_repaso.js` | 1 | `271`:103 |
 | `progSetup` | `076_progresion.js` | 1 | `900`:390 |

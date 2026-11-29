@@ -313,4 +313,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `306_iberos_y_etruscos.js` | 136 | ÍBEROS Y ETRUSCOS (29/11) |
 | `307_tebas_siete_puertas.js` | 115 | TEBAS DE LAS SIETE PUERTAS, A ESCALA (29/11) |
 | `308_modelos_al_dia.js` | 46 | NADIE CON LA FIGURA ANTIGUA DE CERCA (29/11) |
+| `309_chromebook_2.js` | 90 | Chromebooks, segunda ronda: perfil ChromeOS, descarte más pronto en nivel bajo, piezas sueltas con descarte, figuras de una malla para todos, estatuas de cerca, casas instanciadas a 900 m, rótulos que liberan textura, sistemas de fondo más lentos, caché de datos |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
