@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-371 funciones ampliadas, 748 capas.
+371 funciones ampliadas, 749 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -62,8 +62,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `phShot` | `086_el_anfiteatro_flavio_por_dentro.js` | 3 | `211`:48 · `213`:113 · `230`:51 |
 | `phToggle` | `086_el_anfiteatro_flavio_por_dentro.js` | 3 | `089`:37 · `134`:22 · `211`:114 |
 | `readSign` | `015_dialogo.js` | 3 | `190`:53 · `192`:57 · `202`:62 |
-| `swAction` | `105_mar_abierto.js` | 3 | `106`:93 · `288`:264 · `289`:174 |
-| `swTick` | `105_mar_abierto.js` | 3 | `106`:100 · `288`:262 · `289`:171 |
+| `swAction` | `105_mar_abierto.js` | 3 | `106`:93 · `288`:266 · `289`:174 |
+| `swTick` | `105_mar_abierto.js` | 3 | `106`:100 · `288`:264 · `289`:171 |
 | `trPrice` | `099_para_aprender_y_ensenar.js` | 3 | `211`:52 · `257`:20 · `271`:16 |
 | `updateTorch` | `040_caballo.js` | 3 | `090`:88 · `201`:57 · `202`:63 |
 | `v2Spd` | `114_vida_2.js` | 3 | `174`:16 · `202`:59 · `254`:140 |
@@ -81,6 +81,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `colSetup` | `086_el_anfiteatro_flavio_por_dentro.js` | 2 | `120`:137 · `900`:405 |
 | `definePlaces` | `011_construccion_del_mundo.js` | 2 | `284`:21 · `900`:432 |
 | `defineSimple` | `012_escenarios_cuadrados.js` | 2 | `282`:14 · `900`:449 |
+| `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:87 · `900`:450 |
 | `eduReport` | `099_para_aprender_y_ensenar.js` | 2 | `106`:216 · `111`:140 |
 | `egxSetup` | `060_egipto_2.js` | 2 | `140`:98 · `900`:375 |
 | `findFocus` | `042_entrada.js` | 2 | `218`:25 · `248`:16 |
@@ -116,8 +117,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `progAct` | `076_progresion.js` | 2 | `083`:82 · `090`:104 |
 | `rdAct` | `095_los_caminos_mas_vivos.js` | 2 | `095`:69 · `098`:81 |
 | `spMenu` | `088_los_espiritus.js` | 2 | `090`:112 · `091`:54 |
-| `swLand` | `105_mar_abierto.js` | 2 | `106`:81 · `288`:274 |
-| `swRow` | `105_mar_abierto.js` | 2 | `106`:97 · `288`:243 |
+| `swLand` | `105_mar_abierto.js` | 2 | `106`:81 · `288`:276 |
+| `swRow` | `105_mar_abierto.js` | 2 | `106`:97 · `288`:245 |
 | `temple` | `008_edificios.js` | 2 | `234`:26 · `272`:52 |
 | `terrainH` | `001_terreno.js` | 2 | `233`:88 · `900`:309 |
 | `toggleTorch` | `040_caballo.js` | 2 | `090`:84 · `091`:8 |
@@ -196,7 +197,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `daedalusTalk` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `240`:36 |
 | `defineRiversGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:433 |
 | `delfosPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:374 |
-| `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:450 |
 | `dogMake` | `179_coleccionar.js` | 1 | `257`:169 |
 | `dogTick` | `179_coleccionar.js` | 1 | `216`:139 |
 | `drawMap` | `020_plano.js` | 1 | `151`:12 |

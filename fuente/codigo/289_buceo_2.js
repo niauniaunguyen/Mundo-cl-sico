@@ -63,8 +63,8 @@ function dv2SegFauna(id){const H=DV.segs[id];if(!H)return;DV2.seg=id;const r=mul
       const key=id+':'+S.k+':'+g;if(!DV2.regd.has(key)){DV2.regd.add(key);try{atReg(x,z,c.y+(S.bh==='static'?0.3:0),'fa_'+S.k,S.bh==='static'?3:7);}catch(e){}}}
     S.im.count=S.f.length;}}
 function dv2FaunaTick(dt,show,uw){const sp=dv2Sp();for(const S of sp)S.im.visible=show&&S.f.length>0;if(!show)return;if(DV2.seg!==SW.seg)dv2SegFauna(SW.seg);
-  const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),V=new THREE.Vector3(),Sc=new THREE.Vector3(),sy=swSeaY(),t=DV.t;
-  for(const S of sp){if(!S.f.length)continue;const seen=new Set();
+  const m4=_dvT.m4,q=_dvT.q,e=_dvT.e,V=_dvT.V,Sc=_dvT.Sc,sy=swSeaY(),t=DV.t;
+  for(const S of sp){if(!S.f.length)continue;const seen=_dvT.seen;seen.clear();
     S.f.forEach((f,i)=>{const c=f.c;
       if(S.bh!=='static'&&!seen.has(c)){seen.add(c);if(S.bh==='drift'){c.y=clamp(c.y+Math.sin(t*0.2+c.ph)*0.15*dt,dvBed(c.x,c.z)+2,sy-1.5);c.x+=Math.sin(t*0.05+c.ph)*0.2*dt;c.z+=Math.cos(t*0.04+c.ph)*0.2*dt;}
         else{const dx=c.x-player.x,dz=c.z-player.z,d=Math.hypot(dx,dz)||1,fear=uw&&d<(S.k==='atun'?20:12)&&Math.abs(c.y-player.camY)<8&&S.k!=='tortuga';const R2=S.bh==='solo'?10:S.k==='atun'?80:25;

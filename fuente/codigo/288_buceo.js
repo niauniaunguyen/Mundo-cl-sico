@@ -195,6 +195,8 @@ function dvFishSeg(id){const F=dvFx(),H=DV.segs[id];if(!H)return;DV.fishSeg=id;c
       const per=Math.floor(S.n/groups);for(let i=0;i<per;i++)S.f.push({c,ox:(r()-0.5)*6,oy:(r()-0.5)*2,oz:(r()-0.5)*6,ph:r()*6,x:c.x,y:c.y,z:c.z,a:0});
       try{atReg(c.x,c.z,c.y,'uw_'+S.k,6);}catch(e){}}}}
 // ---------------- el bucle
+// objetos de trabajo reutilizados: antes se creaban en cada fotograma (presión sobre el recolector de basura)
+const _dvT={m4:new THREE.Matrix4(),q:new THREE.Quaternion(),e:new THREE.Euler(),V:new THREE.Vector3(),Sc:new THREE.Vector3(),seen:new Set()},_dvT2={m4:new THREE.Matrix4(),q:new THREE.Quaternion(),up:new THREE.Vector3(0,1,0),V:new THREE.Vector3(),Sc:new THREE.Vector3()};
 function dvTick(dt){if(!SW.built||!swD())return;if(!DV.built)dvBuild();if(!DV.built)return;DV.t+=dt;DVU.t.value=DV.t;const sy=swSeaY();DVU.sea.value=sy;
   const uw=!!SW.uw,F=dvFx(),swim=BOAT.sea&&SW.swim,z=dvz();DVU.on.value=uw?1:0;
   // la luz, el color y la visibilidad según la profundidad (y el aceite)
@@ -208,7 +210,7 @@ function dvTick(dt){if(!SW.built||!swD())return;if(!DV.built)dvBuild();if(!DV.bu
   F.puff.visible=F.puffL.length>0;if(F.puff.visible){const p=F.puff.geometry.attributes.position;F.puffL=F.puffL.filter(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.vy*=0.97;b.t-=dt;return b.t>0;});for(let i=0;i<60;i++){const b=F.puffL[i];if(b)p.setXYZ(i,b.x,b.y,b.z);else p.setXYZ(i,0,-9999,0);}p.needsUpdate=true;}
   // los peces del tramo
   const seg=SW.seg;const showFish=BOAT.sea&&seg&&(uw||swim);for(const S of F.sp)S.im.visible=showFish;
-  if(showFish){if(DV.fishSeg!==seg)dvFishSeg(seg);const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),V=new THREE.Vector3(),Sc=new THREE.Vector3();
+  if(showFish){if(DV.fishSeg!==seg)dvFishSeg(seg);const m4=_dvT2.m4,q=_dvT2.q,up=_dvT2.up,V=_dvT2.V,Sc=_dvT2.Sc;
     for(const S of F.sp){const seen=new Set();S.f.forEach((f,i)=>{const c=f.c;if(!seen.has(c)){seen.add(c);if(S.k!=='pulpo'){const dx=c.x-player.x,dz=c.z-player.z,d=Math.hypot(dx,dz)||1,fear=uw&&d<12&&Math.abs(c.y-player.camY)<8;
           const tx=fear?c.x+dx/d*12:c.ax+Math.cos(DV.t*0.1+c.ph)*25,tz=fear?c.z+dz/d*12:c.az+Math.sin(DV.t*0.13+c.ph)*25,sp=fear?6:1.2;c.vx+=((tx-c.x)*0.2-c.vx)*Math.min(1,dt*(fear?3:0.8));c.vz+=((tz-c.z)*0.2-c.vz)*Math.min(1,dt*(fear?3:0.8));
           const L=Math.hypot(c.vx,c.vz);if(L>sp){c.vx*=sp/L;c.vz*=sp/L;}c.x+=c.vx*dt;c.z+=c.vz*dt;const by=dvBed(c.x,c.z);c.y=clamp(c.y,by+1.2,sy-1.5);}}

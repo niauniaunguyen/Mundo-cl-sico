@@ -141,6 +141,19 @@ I18N_V = {}
 for _lg in _obj['tr']:
     _t = json.dumps({'tr': {_lg: _obj['tr'][_lg]}, 'html': {_lg: _obj['html'].get(_lg, {})}}, ensure_ascii=False, separators=(',', ':'))
     (datos / ('i18n_%s.txt' % _lg)).write_text(_t, encoding='utf-8'); I18N_V[_lg] = hashlib.sha1(_t.encode('utf-8')).hexdigest()[:10]
+# sin comentarios ni espacios (un 8 % menos, sin cambiar nombres): solo si está instalado herramientas/minificar (npm install);
+# si no, se deja tal cual. El Nóstos.html de un solo archivo no se toca.
+_mn = raiz / 'herramientas' / 'minificar'
+import shutil as _sh
+if (_mn / 'node_modules' / 'terser').exists() and _sh.which('node'):
+    import tempfile as _tf, subprocess as _sp
+    with _tf.TemporaryDirectory() as _td:
+        _a = pathlib.Path(_td) / 'a.js'; _b = pathlib.Path(_td) / 'b.js'; _a.write_text(_code, encoding='utf-8')
+        _r = _sp.run(['node', str(_mn / 'minificar.js'), str(_a), str(_b)], capture_output=True, text=True, timeout=300)
+        if _r.returncode == 0 and _b.exists():
+            _code = _b.read_text(encoding='utf-8'); print(_r.stdout.strip())
+        else:
+            print('minificar falló, juego.js sin minificar:', (_r.stderr or '').strip()[:300])
 (datos / 'juego.js').write_text(_code, encoding='utf-8')
 vj = hashlib.sha1(_code.encode('utf-8')).hexdigest()[:10]
 BOOT = ('<script>/* cargador: trae el código del juego (datos/juego.js) y arranca; los datos los pide el juego cuando le hacen falta */(function(){var m=document.createElement("div");'
