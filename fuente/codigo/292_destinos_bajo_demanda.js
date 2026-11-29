@@ -1,0 +1,58 @@
+// ============================================================ DESTINOS E INTERIORES: LO LEJANO NO OCUPA LA TARJETA GRÁFICA (29/11)
+// Medido (Atenas, navegador de pruebas): el arranque tarda 39 s la primera vez y 17 s las siguientes (el relieve se guarda, 161).
+// De esos 17 s, construir los ~100 destinos son 7,5: el relieve 1,5 (sobre todo sombrear cada malla: normales), los edificios de
+// los destinos sencillos 2,4 y el resto puertos, templos de las islas y árboles. Construir los edificios de un destino al llegar
+// exigiría rehacer los pasos que se hacen una sola vez para todo el mundo al final del arranque (columnas, tejados, colisiones,
+// aplanado del suelo): mucho riesgo para ahorrar poco. Aquí, lo que se puede hacer sin ese riesgo:
+//  1 RELIEVE: el sombreado (normales) del relieve de cada destino se calcula la primera vez que se va a ver, no al arrancar.
+//    Si otro módulo lo recalcula antes (caminos, aplanados), no se repite.
+//  2 MEMORIA: lo que el descarte por distancia (CULL, 113) lleva un rato fuera de la escena (destinos lejanos, interiores de casas,
+//    talleres, palacios, el Hades…) y el relieve de los destinos que no se ven sueltan su copia en la tarjeta gráfica.
+//    Los datos siguen en el juego: al volver, three.js los sube otra vez solo (se nota como mucho un instante, lejos todavía).
+//    No se tocan materiales ni texturas, que se comparten entre muchos sitios. Si una forma resulta compartida con algo que se
+//    sigue viendo (se vuelve a subir aunque su grupo siga fuera), se apunta y no se vuelve a soltar.
+const LZ={list:[],n:0,ms:0};
+{const f=buildIslandMesh;buildIslandMesh=function(I){const P=THREE.BufferGeometry.prototype,cv=P.computeVertexNormals,got=[];
+  P.computeVertexNormals=function(){got.push(this);};
+  try{return f.apply(this,arguments);}finally{P.computeVertexNormals=cv;
+    for(const g of got){if(I.mesh&&I.mesh.geometry===g){g.userData.lzN=1;LZ.list.push(I);}else cv.call(g);}}};}
+// si alguien lo calcula antes (aplanados, caminos, relieve), ya no hace falta
+{const P=THREE.BufferGeometry.prototype,cv=P.computeVertexNormals;P.computeVertexNormals=function(){if(this.userData&&this.userData.lzN)this.userData.lzN=0;return cv.apply(this,arguments);};}
+function lzCheck(){const L=LZ.list;if(!L.length)return;let w=0;
+  for(let i=0;i<L.length;i++){const I=L[i],m=I.mesh;if(!m||!m.geometry.userData.lzN)continue;
+    if(m.visible&&m.parent){const t=performance.now();m.geometry.userData.lzN=0;m.geometry.computeVertexNormals();if(m.geometry.attributes.normal)m.geometry.attributes.normal.needsUpdate=true;LZ.n++;LZ.ms+=performance.now()-t;continue;}
+    L[w++]=I;}L.length=w;}
+// ---------- 2. soltar de la tarjeta gráfica lo que lleva un rato lejos
+const FREE={on:true,t:0,since:new WeakMap(),freedAt:new WeakMap(),mine:new WeakMap(),shared:new WeakSet(),n:0,tex:0,bytes:0,groups:0,back:0,isl:0,sh:0,ms:0};
+FREE.wait=45;   // segundos fuera antes de soltar
+function frUp(g){const L=g._listeners&&g._listeners.dispose;return !!(L&&L.length);}   // three.js escucha «dispose» mientras la forma está subida
+function frBytes(g){let b=0;for(const k in g.attributes)b+=g.attributes[k].array.byteLength;if(g.index)b+=g.index.array.byteLength;return b;}
+const FR_MAPS=['map','normalMap','bumpMap','emissiveMap','alphaMap','specularMap','roughnessMap','metalnessMap','aoMap','lightMap','displacementMap'];
+function frOne(x,root,now,isTex){if(FREE.shared.has(x)||!frUp(x))return 0;
+  const prev=FREE.mine.get(x);if(prev!==undefined&&prev===FREE.freedAt.get(root)){FREE.shared.add(x);FREE.sh++;return 0;}   // se volvió a subir sin que su grupo volviera: la usa algo que se ve
+  x.dispose();FREE.mine.set(x,now);if(isTex){FREE.tex++;const im=x.image;FREE.bytes+=im&&im.width?im.width*im.height*4:0;}else{FREE.n++;FREE.bytes+=frBytes(x);}return 1;}
+function frRelease(root,now){let n=0;const seen=new Set();
+  root.traverse(m=>{if(!(m.isMesh||m.isPoints||m.isLine||m.isSprite)||m.isSkinnedMesh)return;
+    const g=m.geometry;if(g&&!m.isSprite&&!seen.has(g)){seen.add(g);n+=frOne(g,root,now,false);}   // las figuras planas (sprites) comparten una sola forma
+    const ms=Array.isArray(m.material)?m.material:[m.material];for(const mt of ms){if(!mt)continue;for(const k of FR_MAPS){const t=mt[k];if(t&&t.isTexture&&!seen.has(t)){seen.add(t);n+=frOne(t,root,now,true);}}}});
+  FREE.freedAt.set(root,now);return n;}
+function frTick(){if(!FREE.on||typeof CULL==='undefined')return;const now=performance.now()/1000,t0=performance.now();let done=0;
+  // grupos que CULL tiene fuera de la escena
+  for(const e of CULL.reg){if(e.gone)continue;const o=e.o;
+    if(!e.out){if(FREE.since.has(o)){FREE.since.delete(o);if(FREE.freedAt.has(o)){FREE.back++;FREE.freedAt.delete(o);}}continue;}
+    let s=FREE.since.get(o);if(s===undefined){FREE.since.set(o,now);continue;}
+    if(now-s<FREE.wait)continue;
+    const fa=FREE.freedAt.get(o);if(fa!==undefined&&now-fa<FREE.wait)continue;   // ya soltado hace poco: se revisa de vez en cuando (formas compartidas)
+    if(frRelease(o,now)&&fa===undefined)FREE.groups++;else if(fa===undefined)FREE.freedAt.set(o,now);
+    if(++done>=40||performance.now()-t0>4)break;}
+  // relieve de los destinos que no se ven (043 lo oculta a más de 2,2 km)
+  try{for(const I of ISLANDS){const m=I.mesh;if(!m)continue;if(m.visible){FREE.since.delete(m);continue;}
+    const s=FREE.since.get(m);if(s===undefined){FREE.since.set(m,now);continue;}if(now-s<FREE.wait||FREE.freedAt.has(m))continue;
+    if(frRelease(m,now))FREE.isl++;}}catch(e){}
+  FREE.ms=FREE.ms*0.8+(performance.now()-t0)*0.2;}
+// el relieve que vuelve a verse se olvida de cuándo se soltó (si se vuelve a alejar, se suelta otra vez)
+function frIslBack(){try{for(const I of ISLANDS){const m=I.mesh;if(m&&m.visible&&FREE.freedAt.has(m)){FREE.freedAt.delete(m);FREE.back++;}}}catch(e){}}
+setInterval(()=>{if(typeof state==='undefined'||!state||typeof ui==='undefined'||ui==='start')return;try{frIslBack();frTick();}catch(e){if(!FREE.err){FREE.err=1;console.warn('free',e);}}},3000);
+{const R=renderer.render.bind(renderer);renderer.render=function(sc,cam){if(sc===scene&&LZ.list.length){try{lzCheck();}catch(e){}}return R(sc,cam);};}
+function frReport(){const m=renderer.info.memory;return 'Soltado de la tarjeta: '+FREE.n+' formas y '+FREE.tex+' texturas ('+(FREE.bytes/1e6).toFixed(1)+' MB) de '+FREE.groups+' grupos y '+FREE.isl+' relieves · vueltas a subir: '+FREE.back+' · compartidas: '+FREE.sh+
+  ' · relieves sombreados al verlos: '+LZ.n+' ('+LZ.ms.toFixed(0)+' ms), pendientes '+LZ.list.length+' · ahora en la tarjeta: '+m.geometries+' formas, '+m.textures+' texturas';}
