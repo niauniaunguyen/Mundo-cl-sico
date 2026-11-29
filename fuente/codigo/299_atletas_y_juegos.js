@@ -100,16 +100,32 @@ function atRun(k,opt){const D=AT_D[k],K=atK(k),str=opt.G?opt.G.str:0.8,R=atRival
     const W=T.clientWidth-26;lanes[0].style.left=(Math.min(1,d/D.dist)*W)+'px';rv.forEach((r,i)=>lanes[i+1].style.left=(Math.min(1,r.d/D.dist)*W)+'px');
     S.innerHTML='Alterna <b>A</b> y <b>D</b> (o las flechas)'+(D.turn?'; al llegar al poste, a mitad de carrera, pulsa <b>espacio</b>':'')+'. '+Math.round(d)+' / '+D.dist+' m'+(D.drain?' · aliento '+Math.round(st*100)+' %':'');
     if(d>=D.dist){fin();return;}if(t>400){fin();return;}requestAnimationFrame(step);};requestAnimationFrame(step);}
+// dos luchadores como en un vaso de figuras negras: poses según lo que pasa
+function atVase(cv,pa,pb,k){const x=cv.getContext('2d'),W=cv.width,H=cv.height;x.fillStyle='#c8743a';x.fillRect(0,0,W,H);x.fillStyle='#1a120c';x.fillRect(0,H-14,W,14);x.fillRect(0,0,W,8);
+  for(let i=0;i<W;i+=28){x.beginPath();x.moveTo(i,H-14);x.lineTo(i+14,H-24);x.lineTo(i+28,H-14);x.fill();}
+  const man=(cx,dir,pose)=>{x.save();x.translate(cx,H-14);x.scale(dir,1);x.strokeStyle='#120c08';x.fillStyle='#120c08';x.lineCap='round';x.lineWidth=11;
+    const P={idle:{lean:0.1,arm:[-0.6,0.9],leg:[0.25,-0.2],head:0},atk:{lean:0.45,arm:[-1.4,-1.2],leg:[0.6,-0.4],head:0.05},grab:{lean:0.7,arm:[-1.55,-1.6],leg:[0.7,-0.5],head:0.1},
+      guard:{lean:0.05,arm:[-2.3,-2.1],leg:[0.3,-0.3],head:-0.05},hit:{lean:-0.35,arm:[0.6,1.1],leg:[-0.1,0.3],head:-0.3},fall:{fall:1},win:{lean:-0.1,arm:[-2.9,-2.7],leg:[0.2,-0.2],head:-0.1}}[pose]||{};
+    if(P.fall){x.beginPath();x.moveTo(-40,-14);x.lineTo(20,-12);x.stroke();x.beginPath();x.arc(34,-14,10,0,6.3);x.fill();x.beginPath();x.moveTo(-40,-14);x.lineTo(-60,-30);x.moveTo(-40,-14);x.lineTo(-66,-8);x.moveTo(10,-12);x.lineTo(24,-34);x.stroke();x.restore();return;}
+    const hip=[0,-52],sh=[Math.sin(P.lean)*40,-52-Math.cos(P.lean)*40];
+    for(const a of P.leg){x.beginPath();x.moveTo(hip[0],hip[1]);x.lineTo(hip[0]+Math.sin(a)*30,hip[1]+24);x.lineTo(hip[0]+Math.sin(a)*34,0);x.stroke();}
+    x.beginPath();x.moveTo(hip[0],hip[1]);x.lineTo(sh[0],sh[1]);x.stroke();
+    for(const a of P.arm){x.beginPath();x.moveTo(sh[0],sh[1]);const ex=sh[0]+Math.sin(-a)*22,ey=sh[1]-Math.cos(-a)*22;x.lineTo(ex,ey);x.lineTo(ex+Math.sin(-a*0.8)*20,ey-Math.cos(-a*0.8)*20);x.stroke();}
+    x.beginPath();x.arc(sh[0]+Math.sin(P.lean+P.head)*14,sh[1]-14,11,0,6.3);x.fill();
+    if(k==='pugilato'){x.fillStyle='#e8d8b8';x.globalAlpha=0.6;for(const a of P.arm){const ex=sh[0]+Math.sin(-a)*22,ey=sh[1]-Math.cos(-a)*22;x.fillRect(ex+Math.sin(-a*0.8)*18-3,ey-Math.cos(-a*0.8)*18-3,6,6);}x.globalAlpha=1;}
+    x.restore();};
+  const near=pa==='grab'||pb==='grab'?34:54;man(W/2-near,1,pa);man(W/2+near,-1,pb);
+  x.fillStyle='#120c08';x.font='italic 13px Georgia';x.fillText('ΚΑΛΟΣ',12,26);}
 // --- combates: el rival anuncia lo que va a hacer (cuanto más nivel, mejor lo lees); tú respondes a tiempo
 function atFight(k,opt){const D=AT_D[k],K=atK(k),str=opt.G?opt.G.str:0.8,ro=MODE==='roma';const lu=k==='lucha',pu=k==='pugilato';
-  const o=eduOverlay('atFig',D.n+(opt.G?' · '+opt.G.n:' · entrenamiento'),'<p class="sub">'+D.t+'</p><div id="atH"></div><p id="atI" style="font-size:1.3em;min-height:2em"></p><div id="atB"></div><p id="atR" class="sub"></p>');
-  const H=$('atH'),I=$('atI'),B=$('atB'),Rr=$('atR');let me=100,ri=100,fallsMe=0,fallsRi=0,intent='',shown='',on=true,deadline=0,round=0,timer=0;
+  const o=eduOverlay('atFig',D.n+(opt.G?' · '+opt.G.n:' · entrenamiento'),'<p class="sub">'+D.t+'</p><canvas id="atC" width="560" height="190" style="width:100%;max-width:560px;display:block;margin:6px auto;border-radius:8px"></canvas><div id="atH"></div><p id="atI" style="font-size:1.3em;min-height:2em"></p><div id="atB"></div><p id="atR" class="sub"></p>');
+  const H=$('atH'),I=$('atI'),B=$('atB'),Rr=$('atR'),C=$('atC');const pose=(a,b,ms)=>{atVase(C,a,b,k);if(ms)setTimeout(()=>{if($('atFig'))atVase(C,'idle','idle',k);},ms);};let me=100,ri=100,fallsMe=0,fallsRi=0,intent='',shown='',on=true,deadline=0,round=0,timer=0;
   const acts=lu?[['Agarrar','presa'],['Empujar','golpe'],['Afirmarse','guardia']]:pu?[['Golpear','golpe'],['Cubrirse','guardia'],['Esquivar','esq']]:[['Golpear','golpe'],['Agarrar','presa'],['Cubrirse','guardia']];
   const bar=(v,c)=>'<div style="height:10px;background:#2a1f16;border-radius:5px;margin:3px 0"><div style="height:10px;border-radius:5px;background:'+c+';width:'+Math.max(0,v)+'%"></div></div>';
   const draw=()=>{H.innerHTML='Tú'+(lu?' · derribos sufridos: '+fallsMe:'')+bar(me,'#d9874a')+'Rival'+(lu?' · derribos: '+fallsRi:'')+bar(ri,'#8a6a5a');};
   const IN={golpe:pu?'Echa el hombro atrás para soltar el puño':'Echa el peso adelante',presa:'Baja las manos, busca tu cintura',guardia:'Se cubre y espera'};
   const next=()=>{if(!on)return;round++;const ops=lu?['presa','golpe','guardia']:pu?['golpe','golpe','guardia']:['golpe','presa','guardia'];intent=ops[Math.floor(Math.random()*ops.length)];
-    const read=Math.random()<0.45+0.06*atLv(k);shown=read?intent:ops[Math.floor(Math.random()*ops.length)];I.textContent=IN[shown]+'…';deadline=performance.now()+Math.max(900,2100-200*str*str-40*round);clearTimeout(timer);timer=setTimeout(()=>resolve(null),deadline-performance.now());};
+    const read=Math.random()<0.45+0.06*atLv(k);shown=read?intent:ops[Math.floor(Math.random()*ops.length)];I.textContent=IN[shown]+'…';pose('idle',shown==='presa'?'grab':shown==='golpe'?'atk':'guard');deadline=performance.now()+Math.max(900,2100-200*str*str-40*round);clearTimeout(timer);timer=setTimeout(()=>resolve(null),deadline-performance.now());};
   const hitMe=n=>{me-=n*str*(1.15-0.03*atLv(k));},hitRi=n=>{ri-=n*K;};
   const resolve=a=>{if(!on)return;clearTimeout(timer);let msg='';
     if(a===null){hitMe(14);msg='Tardas en reaccionar.';if(lu&&intent!=='guardia'){fallsMe++;msg+=' Te derriba.';}}
@@ -119,14 +135,15 @@ function atFight(k,opt){const D=AT_D[k],K=atK(k),str=opt.G?opt.G.str:0.8,ro=MODE
       else if(A==='guardia'&&intent==='golpe'){hitRi(4);msg='Paras el golpe y contestas.';}else if(A==='guardia'&&intent==='presa'){hitMe(13);msg=k==='pancracio'?'Te atrapa el cuello: duele.':'Te agarra.';}
       else if(A==='presa'&&intent==='guardia'){hitRi(15);msg='¡Lo derribas y lo sujetas!';}else if(A==='presa'&&intent==='golpe'){hitMe(12);msg='Entras a agarrar y te come un golpe.';}
       else if(A==='esq'&&intent==='golpe'){hitRi(7);msg='Lo esquivas: se cansa y contestas.';}else if(A==='esq'){msg='Te mueves; él espera.';}else msg='Os medís.';}
+    {const m=msg;pose(/Te derriba|caes|Te agarra|Te atrapa/.test(m)?'fall':/golpe|Tardas|Te empuja/.test(m)&&!/Golpeas|Lo alcanzas|Paras/.test(m)?'hit':/levantas|derribas/.test(m)?'grab':/Lo alcanzas|Golpeas|contestas|Le rompes/.test(m)?'atk':'guard',/levantas|derribas|tirarlo|¡Lo/.test(m)?'fall':/Lo alcanzas|Paras|contestas|Le rompes/.test(m)?'hit':/Te derriba|caes|Te agarra|Te atrapa/.test(m)?'grab':/Tardas|Te empuja|te come/.test(m)?'atk':'guard',900);}
     draw();Rr.textContent=msg;const end=lu?(fallsRi>=3||fallsMe>=3||ri<=0||me<=0):(ri<=0||me<=0||(pu&&ri<22&&Math.random()<0.35));
-    if(end){on=false;const win=lu?fallsRi>=3||ri<=0:ri<=0||(me>0);setTimeout(()=>{o.remove();ui='play';opt.fight=(opt.fight||0)+1;
+    if(end){on=false;const win=lu?fallsRi>=3||ri<=0:ri<=0||(me>0);atVase(C,win?'win':'fall',win?'fall':'win',k);setTimeout(()=>{o.remove();ui='play';opt.fight=(opt.fight||0)+1;
       const txt=win?(pu&&ri>0?'<b>¡El rival levanta el índice y se rinde!</b>':lu?'<b>¡Tres derribos: ganas!</b>':'<b>¡Ganas el combate!</b>'):(lu?'Te ha derribado tres veces.':pu?'Levantas el índice: te rindes.':'Golpeas el suelo con la mano: te rindes.');
-      atDone(k,opt,win?1:2,txt);},700);return;}
+      atDone(k,opt,win?1:2,txt);},1800);return;}
     setTimeout(next,650);};
   for(const[l,a]of acts)B.appendChild(mgBtn(l,()=>resolve(a)));const kb=e=>{const i=['Digit1','Digit2','Digit3'].indexOf(e.code);if(i>=0){e.preventDefault();resolve(acts[i][1]);}};addEventListener('keydown',kb);
   const obs=setInterval(()=>{if(!$('atFig')){removeEventListener('keydown',kb);clearInterval(obs);clearTimeout(timer);on=false;}},300);
-  draw();I.textContent='Os saludáis… (teclas 1, 2, 3)';setTimeout(next,1200);}
+  draw();atVase(C,'idle','idle',k);I.textContent='Os saludáis… (teclas 1, 2, 3)';setTimeout(next,1200);}
 // --- carreras de caballos: arrear con ritmo sin agotar al caballo; en cada poste, girar a tiempo
 function atHorse(k,opt){const D=AT_D[k],K=atK(k),str=opt.G?opt.G.str:0.8,ro=MODE==='roma',laps=ro&&k==='cuadriga'?7:D.laps;const R=atRivals(D.quad?3:4,str);
   const o=eduOverlay('atHor',D.n+(opt.G?' · '+opt.G.n:' · entrenamiento'),'<p class="sub">'+D.t+(ro&&k==='cuadriga'?' En el Circo Máximo, siete vueltas alrededor de la espina, con sus metas en cada extremo.':'')+'</p><div id="atS"></div><div id="atB"></div><div id="atV"></div>');
