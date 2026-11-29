@@ -748,7 +748,7 @@ const ISLANDS=[
  {id:'creta',name:'Creta',gr:'ΚΡΗΤΗ',sub:'La gran isla de Minos.',R:520,H:150,seed:3.3,days:'cuatro o cinco días por mar abierto',fare:12,dir:[-0.6,-0.8]},
  {id:'lesbos',name:'Lesbos',gr:'ΛΕΣΒΟΣ',sub:'La isla de los poetas, frente a la costa de Asia.',R:430,H:95,seed:4.6,days:'tres o cuatro días de navegación hacia el noreste',fare:9,dir:[-1,-0.1]},
  {id:'troya',name:'Troya (Ilión)',gr:'ΙΛΙΟΝ',sub:'La pequeña Ilión del siglo IV, sobre las ruinas de la Troya de Homero, junto al Helesponto.',R:420,H:22,seed:5.2,days:'cuatro días de navegación hacia el Helesponto',fare:9,dir:[-1,0.25]},
- {id:'tebas',name:'Tebas',gr:'ΘΗΒΑΙ',sub:'La gran ciudad de Beocia, la de Cadmo, Edipo y Heracles.',R:560,H:18,seed:6.1,days:'dos días de camino por el Citerón, por el paso de Eleuteras',fare:3,dir:[-1,0],land:true},
+ {id:'tebas',name:'Tebas',gr:'ΘΗΒΑΙ',sub:'La gran ciudad de Beocia, la de Cadmo, Edipo y Heracles.',R:1000,H:18,seed:6.1,days:'dos días de camino por el Citerón, por el paso de Eleuteras',fare:3,dir:[-1,0],land:true},
  {id:'esparta',name:'Esparta',gr:'ΣΠΑΡΤΗ',sub:'La ciudad sin murallas de Licurgo, junto al Eurotas, al pie del Taigeto.',R:600,H:14,seed:7.3,days:'seis o siete días de camino por Mégara, el Istmo de Corinto, la Argólide y Arcadia',fare:8,dir:[-1,0],land:true},
  {id:'micenas',name:'Micenas',gr:'ΜΥΚΗΝΑΙ',sub:'Las ruinas de la ciudad de Agamenón, en la Argólide.',R:520,H:16,seed:8.2,days:'tres días de camino por Mégara y el Istmo de Corinto',fare:5,dir:[-1,0],land:true},
  ...GREECE_DESTS,
