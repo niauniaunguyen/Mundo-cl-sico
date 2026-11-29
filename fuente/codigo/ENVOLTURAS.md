@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-375 funciones ampliadas, 757 capas.
+376 funciones ampliadas, 758 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -169,6 +169,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `buildInf` | `255_inframundo.js` | 1 | `295`:326 |
 | `buildIslands` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:416 |
 | `buildKerameikos` | `011_construccion_del_mundo.js` | 1 | `900`:417 |
+| `buildKnossosDream` | `038_esferas_de_sueno.js` | 1 | `297`:169 |
 | `buildLandRoute` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:418 |
 | `buildMount` | `040_caballo.js` | 1 | `900`:419 |
 | `buildMusas` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:369 |
