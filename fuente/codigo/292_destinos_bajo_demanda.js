@@ -23,7 +23,7 @@ function lzCheck(){const L=LZ.list;if(!L.length)return;let w=0;
     if(m.visible&&m.parent){const t=performance.now();m.geometry.userData.lzN=0;m.geometry.computeVertexNormals();if(m.geometry.attributes.normal)m.geometry.attributes.normal.needsUpdate=true;LZ.n++;LZ.ms+=performance.now()-t;continue;}
     L[w++]=I;}L.length=w;}
 // ---------- 2. soltar de la tarjeta gráfica lo que lleva un rato lejos
-const FREE={on:true,t:0,since:new WeakMap(),freedAt:new WeakMap(),mine:new WeakMap(),shared:new WeakSet(),n:0,tex:0,bytes:0,groups:0,back:0,isl:0,sh:0,ms:0};
+const FREE={on:true,t:0,since:new WeakMap(),freedAt:new WeakMap(),mine:new WeakMap(),shared:new WeakSet(),n:0,tex:0,bytes:0,groups:0,pieces:0,di:0,back:0,isl:0,sh:0,ms:0};
 FREE.wait=45;   // segundos fuera antes de soltar
 function frUp(g){const L=g._listeners&&g._listeners.dispose;return !!(L&&L.length);}   // three.js escucha «dispose» mientras la forma está subida
 function frBytes(g){let b=0;for(const k in g.attributes)b+=g.attributes[k].array.byteLength;if(g.index)b+=g.index.array.byteLength;return b;}
@@ -44,7 +44,14 @@ function frTick(){if(!FREE.on||typeof CULL==='undefined')return;const now=perfor
     if(now-s<FREE.wait)continue;
     const fa=FREE.freedAt.get(o);if(fa!==undefined&&now-fa<FREE.wait)continue;   // ya soltado hace poco: se revisa de vez en cuando (formas compartidas)
     if(frRelease(o,now)&&fa===undefined)FREE.groups++;else if(fa===undefined)FREE.freedAt.set(o,now);
-    if(++done>=40||performance.now()-t0>4)break;}
+    if(++done>=120||performance.now()-t0>4)break;}
+  // piezas y grupos instanciados que el detalle por distancia (291) tiene apartados, y lo que está oculto en la escena
+  const one=(o,out)=>{if(!out){if(FREE.since.has(o)){FREE.since.delete(o);if(FREE.freedAt.has(o)){FREE.back++;FREE.freedAt.delete(o);}}return;}
+    const s=FREE.since.get(o);if(s===undefined){FREE.since.set(o,now);return;}if(now-s<FREE.wait)return;const fa=FREE.freedAt.get(o);if(fa!==undefined&&now-fa<FREE.wait*4)return;
+    if(frRelease(o,now)&&fa===undefined)FREE.pieces++;};
+  try{const L=DC.list,n=Math.min(L.length,6000);for(let c=0;c<n;c++){if(FREE.di>=L.length)FREE.di=0;const e=L[FREE.di++];one(e.m,e.out);}
+    for(const E of DC.im)one(E.im,E.out);}catch(e){}
+  for(const o of scene.children)if(o.isObject3D&&o!==skyMesh&&!o.isLight&&!o.isCamera)one(o,!o.visible);
   // relieve de los destinos que no se ven (043 lo oculta a más de 2,2 km)
   try{for(const I of ISLANDS){const m=I.mesh;if(!m)continue;if(m.visible){FREE.since.delete(m);continue;}
     const s=FREE.since.get(m);if(s===undefined){FREE.since.set(m,now);continue;}if(now-s<FREE.wait||FREE.freedAt.has(m))continue;
@@ -54,5 +61,5 @@ function frTick(){if(!FREE.on||typeof CULL==='undefined')return;const now=perfor
 function frIslBack(){try{for(const I of ISLANDS){const m=I.mesh;if(m&&m.visible&&FREE.freedAt.has(m)){FREE.freedAt.delete(m);FREE.back++;}}}catch(e){}}
 setInterval(()=>{if(typeof state==='undefined'||!state||typeof ui==='undefined'||ui==='start')return;try{frIslBack();frTick();}catch(e){if(!FREE.err){FREE.err=1;console.warn('free',e);}}},3000);
 {const R=renderer.render.bind(renderer);renderer.render=function(sc,cam){if(sc===scene&&LZ.list.length){try{lzCheck();}catch(e){}}return R(sc,cam);};}
-function frReport(){const m=renderer.info.memory;return 'Soltado de la tarjeta: '+FREE.n+' formas y '+FREE.tex+' texturas ('+(FREE.bytes/1e6).toFixed(1)+' MB) de '+FREE.groups+' grupos y '+FREE.isl+' relieves · vueltas a subir: '+FREE.back+' · compartidas: '+FREE.sh+
+function frReport(){const m=renderer.info.memory;return 'Soltado de la tarjeta: '+FREE.n+' formas y '+FREE.tex+' texturas ('+(FREE.bytes/1e6).toFixed(1)+' MB) de '+FREE.groups+' grupos, '+FREE.pieces+' piezas apartadas y '+FREE.isl+' relieves · vueltas a subir: '+FREE.back+' · compartidas: '+FREE.sh+
   ' · relieves sombreados al verlos: '+LZ.n+' ('+LZ.ms.toFixed(0)+' ms), pendientes '+LZ.list.length+' · ahora en la tarjeta: '+m.geometries+' formas, '+m.textures+' texturas';}
