@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-382 funciones ampliadas, 772 capas.
+382 funciones ampliadas, 776 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -16,17 +16,17 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `egxAct0` | `060_egipto_2.js` | 26 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:149 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 |
 | `atCands` | `085_mirar_con_atencion.js` | 12 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 |
 | `gmDo` | `068_menu_del_juego.js` | 12 | `099`:140 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:83 · `220`:110 · `223`:18 · `227`:148 · `230`:96 · `232`:63 · `235`:113 |
+| `bpMake` | `184_personajes_blender.js` | 9 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:79 · `233`:81 · `269`:40 · `308`:41 |
 | `gmRight` | `121_menu_de_esc.js` | 9 | `134`:26 · `138`:40 · `148`:139 · `158`:40 · `166`:38 · `179`:73 · `180`:42 · `202`:74 · `276`:125 |
 | `openDialog` | `015_dialogo.js` | 9 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:104 |
 | `updateSky` | `003_escena.js` | 9 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 |
 | `accMenu` | `099_para_aprender_y_ensenar.js` | 8 | `148`:150 · `151`:75 · `180`:60 · `189`:34 · `191`:14 · `200`:58 · `274`:83 · `279`:91 |
-| `bpMake` | `184_personajes_blender.js` | 8 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:79 · `233`:81 · `269`:40 |
 | `dzReport` | `151_diez_ideas.js` | 7 | `154`:17 · `158`:43 · `162`:10 · `166`:44 · `169`:18 · `180`:27 · `192`:62 |
 | `sail` | `016_viajes_en_barco.js` | 7 | `090`:99 · `091`:35 · `099`:104 · `151`:59 · `257`:35 · `260`:81 · `271`:55 |
+| `bpKind` | `184_personajes_blender.js` | 6 | `196`:16 · `196`:41 · `196`:69 · `218`:11 · `233`:80 · `308`:40 |
 | `fareOf` | `016_viajes_en_barco.js` | 6 | `052`:509 · `090`:102 · `091`:52 · `097`:70 · `202`:60 · `235`:102 |
 | `legStart` | `210_mas_leyendas.js` | 6 | `237`:92 · `240`:58 · `253`:32 · `254`:121 · `280`:195 · `290`:111 |
 | `answer` | `015_dialogo.js` | 5 | `091`:38 · `092`:46 · `148`:58 · `154`:11 · `180`:22 |
-| `bpKind` | `184_personajes_blender.js` | 5 | `196`:16 · `196`:41 · `196`:69 · `218`:11 · `233`:80 |
 | `checkZone` | `014_hud.js` | 5 | `105`:502 · `204`:192 · `275`:62 · `289`:207 · `900`:310 |
 | `chunked` | `005_modelos_de_blender.js` | 5 | `155`:21 · `182`:51 · `182`:97 · `183`:58 · `215`:13 |
 | `eduEntries` | `099_para_aprender_y_ensenar.js` | 5 | `100`:118 · `101`:71 · `102`:27 · `105`:504 · `106`:197 |
@@ -75,6 +75,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `atShow` | `085_mirar_con_atencion.js` | 2 | `100`:142 · `134`:23 |
 | `betterTrees` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `159`:60 · `183`:49 |
 | `bpConv` | `196_multitudes_con_modelos.js` | 2 | `196`:78 · `218`:20 |
+| `bpSwap` | `184_personajes_blender.js` | 2 | `196`:28 · `308`:20 |
 | `bpTick` | `184_personajes_blender.js` | 2 | `214`:119 · `217`:32 |
 | `buildAvatar` | `040_caballo.js` | 2 | `101`:52 · `900`:411 |
 | `buildDaedalus` | `047_dedalo_encerrado_en_su_propio.js` | 2 | `247`:42 · `900`:366 |
@@ -110,6 +111,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `netList` | `045_modo_libre_en_linea_hasta.js` | 2 | `171`:49 · `180`:53 |
 | `netPresence` | `045_modo_libre_en_linea_hasta.js` | 2 | `211`:117 · `213`:151 |
 | `newDay` | `014_hud.js` | 2 | `090`:109 · `202`:61 |
+| `npbAnim` | `186_caras_cuerpos_y_estatuas.js` | 2 | `279`:57 · `308`:36 |
 | `pdRender` | `162_panel_docente.js` | 2 | `169`:23 · `180`:29 |
 | `pjGreet` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `129`:79 · `277`:25 |
 | `playerLook` | `040_caballo.js` | 2 | `076`:135 · `101`:50 |
@@ -153,7 +155,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `bpCrowds` | `196_multitudes_con_modelos.js` | 1 | `196`:46 |
 | `bpLod` | `184_personajes_blender.js` | 1 | `245`:13 |
 | `bpSetup` | `184_personajes_blender.js` | 1 | `186`:125 |
-| `bpSwap` | `184_personajes_blender.js` | 1 | `196`:28 |
 | `buildAcropolis` | `011_construccion_del_mundo.js` | 1 | `900`:408 |
 | `buildAgora` | `011_construccion_del_mundo.js` | 1 | `900`:409 |
 | `buildAthensSchools` | `033_escuelas_y_clases_atenas_y.js` | 1 | `900`:410 |
@@ -296,7 +297,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `mtSetup` | `092_ayuda_sin_llevar_de_la.js` | 1 | `900`:385 |
 | `natSpring` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `102`:84 |
 | `nileX` | `059_egipto.js` | 1 | `285`:17 |
-| `npbAnim` | `186_caras_cuerpos_y_estatuas.js` | 1 | `279`:57 |
 | `npbTick` | `186_caras_cuerpos_y_estatuas.js` | 1 | `279`:53 |
 | `npcDress` | `186_caras_cuerpos_y_estatuas.js` | 1 | `279`:48 |
 | `o8Tick` | `259_optimizacion.js` | 1 | `279`:63 |

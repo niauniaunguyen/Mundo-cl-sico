@@ -312,4 +312,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `305_misiones_roma.js` | 190 | LAS 50 MISIONES: MODO ROMA (80 d.C.) (29/11) |
 | `306_iberos_y_etruscos.js` | 136 | ÍBEROS Y ETRUSCOS (29/11) |
 | `307_tebas_siete_puertas.js` | 115 | TEBAS DE LAS SIETE PUERTAS, A ESCALA (29/11) |
+| `308_modelos_al_dia.js` | 46 | NADIE CON LA FIGURA ANTIGUA DE CERCA (29/11) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
