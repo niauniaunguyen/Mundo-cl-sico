@@ -61,13 +61,23 @@ function edLaresTex(){if(ED.tex.lar)return ED.tex.lar;return ED.tex.lar=edCanvas
     x.strokeStyle='#c99a74';x.beginPath();x.moveTo(cx-8,150);x.lineTo(cx-14*mir,175);x.moveTo(cx+8,150);x.lineTo(cx+18*mir,168);x.stroke();};
   fig(60,'#5a8a4a',1);fig(196,'#5a8a4a',-1);x.fillStyle='#f2ecdf';x.fillRect(118,80,20,80);x.fillStyle='#c99a74';x.beginPath();x.arc(128,70,10,0,6.3);x.fill();
   x.strokeStyle='#3a5a2a';x.lineWidth=6;x.beginPath();x.moveTo(20,220);x.bezierCurveTo(70,190,90,240,128,215);x.bezierCurveTo(160,195,190,240,236,215);x.stroke();});}
-function edMat(m,role){const k=m.uuid+'|'+role;if(ED.vc.has(k))return ED.vc.get(k);let n;
+// (29/11) los colores por vértice de los .glb van en lineal (así los guarda glTF: el marrón oscuro de la madera, #3b2b1f, llega como
+// 11, 8, 6) y el juego dibuja sin conversión de color: salían casi negros (balcones y fachadas del Esquilino) y las sombras pintadas,
+// más oscuras de la cuenta. Se pasan una vez a los valores de pantalla (sRGB) en cada forma que los trae.
+const ED_SRGB=new WeakSet();
+function edSrgb(geo){const a=geo&&geo.attributes&&geo.attributes.color;if(!a||ED_SRGB.has(a))return;ED_SRGB.add(a);const A=a.array,
+  mx=A instanceof Uint8Array||A instanceof Uint8ClampedArray?255:A instanceof Uint16Array?65535:1,s=a.itemSize;
+  const f=v=>{v=Math.max(0,Math.min(1,v));return v<=0.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-0.055;};
+  for(let i=0;i<A.length;i+=s)for(let j=0;j<3;j++){const v=a.normalized||mx===1?A[i+j]/mx:A[i+j]/mx;A[i+j]=mx===1?f(v):Math.round(f(v)*mx);}a.needsUpdate=true;}
+// (29/11) solo con colores por vértice si la pieza los trae: si no, WebGL los lee como cero y la pieza sale negra (balcones y
+// fachadas de las ínsulas del Esquilino, vistos en las capturas)
+function edMat(m,role,geo){if(geo)edSrgb(geo);const vc=!geo||!!(geo.attributes&&geo.attributes.color),k=m.uuid+'|'+role+(vc?'':'|nvc');if(ED.vc.has(k))return ED.vc.get(k);let n;
   if(role==='interior'){const t=edInteriorTex();n=new THREE.MeshLambertMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:0.25});}
   else if(role==='sign'){n=new THREE.MeshLambertMaterial({map:edSignTex(),polygonOffset:true,polygonOffsetFactor:-1});}
   else if(role==='lares'){n=new THREE.MeshLambertMaterial({map:edLaresTex()});}
-  else{n=m.clone();n.vertexColors=true;if(m.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile){n.onBeforeCompile=m.onBeforeCompile;n.customProgramCacheKey=()=>(m.customProgramCacheKey?m.customProgramCacheKey():'')+'vc';n.userData=Object.assign({},m.userData);}}
+  else{n=m.clone();n.vertexColors=vc;if(m.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile){n.onBeforeCompile=m.onBeforeCompile;n.customProgramCacheKey=()=>(m.customProgramCacheKey?m.customProgramCacheKey():'')+'vc';n.userData=Object.assign({},m.userData);}}
   ED.vc.set(k,n);return n;}
-function edFix(n0){for(let i=n0;i<CHUNKS.length;i++){const im=CHUNKS[i].im,role=ED.geoRole.get(im.geometry.attributes.position);if(!role)continue;im.material=edMat(im.material,role);im.userData.ed=1;im.userData.noCol=true;im.userData.noSeal=1;}}   // la casa ya tiene su colisión (addBox): el sellado de paredes no tiene que estudiar cada pieza
+function edFix(n0){for(let i=n0;i<CHUNKS.length;i++){const im=CHUNKS[i].im,role=ED.geoRole.get(im.geometry.attributes.position);if(!role)continue;im.material=edMat(im.material,role,im.geometry);im.userData.ed=1;im.userData.noCol=true;im.userData.noSeal=1;}}   // la casa ya tiene su colisión (addBox): el sellado de paredes no tiene que estudiar cada pieza
 function edHash(x,z){const s=Math.sin(x*12.9898+z*78.233)*43758.5453;return s-Math.floor(s);}
 // Colocación dinámica (Roma coloca miles de casas en cientos de tandas: con trozos fijos por zona salían más de 13.000 mallas).
 // · La versión sencilla se coloca como siempre (trozos fijos), pero cada casa a menos de ED.D2 se oculta en su trozo (escala 0).
@@ -85,7 +95,7 @@ const _edM=new THREE.Matrix4(),_edZ=new THREE.Matrix4().makeScale(0,0,0),_edQ=ne
     const k=V[Math.floor(edHash(it.x,it.z)*V.length)%V.length];EDD.items.push({x:it.x,z:it.z,refs:byPos.get(Math.round(it.x*4)+','+Math.round(it.z*4))||[],m:new THREE.Matrix4().compose(_edP,_edQ,_edS),it,det:Object.keys(GLB.parts).some(n=>n.indexOf(k+'_')===0)?k:V[0],mid,shadow:!(opt&&opt.shadow===false)});}
   EDD.px=1e9;};}
 function edMeshesFor(part){let L=EDD.meshes.get(part);if(L)return L;L=[];
-  for(const name in GLB.parts){if(name.indexOf(part+'_')!==0)continue;for(const m of GLB.parts[name].meshes){const key=TINT[m.role];let mat=key?whiteRole(m.role):roleMat(m.role);mat=edMat(mat,m.role);
+  for(const name in GLB.parts){if(name.indexOf(part+'_')!==0)continue;for(const m of GLB.parts[name].meshes){const key=TINT[m.role];let mat=key?whiteRole(m.role):roleMat(m.role);mat=edMat(mat,m.role,m.geo);
     const im=new THREE.InstancedMesh(m.geo,mat,16);im.count=0;im.frustumCulled=false;im.castShadow=/^H2_/.test(part);   /* las intermedias (H3), lejos: sin sombra (la sombra del sol solo cubre 130 m) */im.receiveShadow=true;im.userData.ed=1;im.userData.noCol=true;im.userData.noSeal=1;im.userData.noCull=1;im.userData.noInst=1;
     im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);if(key)im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(16*3).fill(1),3);scene.add(im);L.push({im,role:m.role,key,cap:16});}}   // el color por casa, con sitio desde el principio (si no, three lo crea con longitud 0 y sale negro)
   EDD.meshes.set(part,L);return L;}

@@ -28,7 +28,12 @@ FREE.wait=45;   // segundos fuera antes de soltar
 function frUp(g){const L=g._listeners&&g._listeners.dispose;return !!(L&&L.length);}   // three.js escucha «dispose» mientras la forma está subida
 function frBytes(g){let b=0;for(const k in g.attributes)b+=g.attributes[k].array.byteLength;if(g.index)b+=g.index.array.byteLength;return b;}
 const FR_MAPS=['map','normalMap','bumpMap','emissiveMap','alphaMap','specularMap','roughnessMap','metalnessMap','aoMap','lightMap','displacementMap'];
-function frOne(x,root,now,isTex){if(FREE.shared.has(x)||!frUp(x))return 0;
+// solo texturas que three.js puede volver a subir solas: con imagen, lienzo o datos. Las de un render a textura (espejos, retratos)
+// no: soltarlas deja el rectángulo negro (visto en una calle del Esquilino el 29/11)
+function frTexOk(t){if(t.isVideoTexture||t.isCubeTexture||t.isCompressedTexture)return false;const im=t.image;if(!im)return false;
+  if(typeof HTMLImageElement!=='undefined'&&im instanceof HTMLImageElement)return true;if(typeof HTMLCanvasElement!=='undefined'&&im instanceof HTMLCanvasElement)return true;
+  if(typeof ImageBitmap!=='undefined'&&im instanceof ImageBitmap)return true;return !!(t.isDataTexture&&im.data);}
+function frOne(x,root,now,isTex){if(FREE.shared.has(x)||!frUp(x)||(isTex&&!frTexOk(x)))return 0;
   const prev=FREE.mine.get(x);if(prev!==undefined&&prev===FREE.freedAt.get(root)){FREE.shared.add(x);FREE.sh++;return 0;}   // se volvió a subir sin que su grupo volviera: la usa algo que se ve
   x.dispose();FREE.mine.set(x,now);if(isTex){FREE.tex++;const im=x.image;FREE.bytes+=im&&im.width?im.width*im.height*4:0;}else{FREE.n++;FREE.bytes+=frBytes(x);}return 1;}
 function frRelease(root,now){let n=0;const seen=new Set();

@@ -11,7 +11,7 @@
 const TK={meander:null,band:[],placed:false,signs:[]};
 function tkPart(name){return typeof GLB!=='undefined'&&GLB.parts&&GLB.parts[name+'_marble']||Object.keys(GLB.parts||{}).some(n=>n.indexOf(name+'_')===0);}
 function tkGroup(name,scale){const g=new THREE.Group();for(const k in GLB.parts){if(k.indexOf(name+'_')!==0)continue;const role=k.slice(name.length+1);
-  for(const m of GLB.parts[k].meshes){const base=role==='marble'?M.marble:lam(ROLE_C[role]||'#cccccc');const mat=typeof edMat==='function'?edMat(base,role):base;const me=new THREE.Mesh(m.geo,mat);me.castShadow=true;g.add(me);}}
+  for(const m of GLB.parts[k].meshes){const base=role==='marble'?M.marble:lam(ROLE_C[role]||'#cccccc');const mat=typeof edMat==='function'?edMat(base,role,m.geo):base;const me=new THREE.Mesh(m.geo,mat);me.castShadow=true;g.add(me);}}
   g.scale.setScalar(scale);return g;}
 // ---------------------------------------------------------------- acróteras y leones
 {const f=acroteria;acroteria=function(g,W,L,y,h,mat,alongX){if(!tkPart('K2_acroc')||!g)return f.apply(this,arguments);
