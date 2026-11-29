@@ -12,7 +12,7 @@
 //  · No se tocan personas, lo que se mueve, el terreno ni lo muy grande; lo que está a menos de 25 m siempre se dibuja.
 const OQ={on:true,ok:false,gl:null,prog:null,vao:null,uM:null,cells:new Map(),cl:[],items:0,tops:new WeakSet(),topL:[],si:0,ri:0,ci:0,ti:0,
   pool:[],frame:0,hidC:0,hidM:0,qn:0,ms:0,lastP:new THREE.Vector3(),lastQ:new THREE.Quaternion(),fr:new THREE.Frustum(),pm:new THREE.Matrix4(),
-  m4:new THREE.Matrix4(),bx:new THREE.Box3(),v:new THREE.Vector3(),v2:new THREE.Vector3(),fa:new Float32Array(16),budget:320,err:0,speed:0};
+  m4:new THREE.Matrix4(),bx:new THREE.Box3(),v:new THREE.Vector3(),v2:new THREE.Vector3(),fa:new Float32Array(16),budget:320,err:0,speed:0,sent:0,got:0,pos:0,negs:0,jumps:0,nTodo:0,nNear:0,nInF:0};
 const OQ_CELL=64,OQ_MAXR=150;
 function oqInit(){if(OQ.ok||OQ.err)return OQ.ok;try{if(!renderer.capabilities.isWebGL2){OQ.err='sin WebGL2';return false;}
   const gl=renderer.getContext(),sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
@@ -58,25 +58,25 @@ function oqAll(on){OQ.on=on;if(!on)for(const C of OQ.cl)oqShow(C);}
 function oqAfter(){if(!OQ.on||!state||typeof ui==='undefined'||ui==='start')return;if(!oqInit())return;const t0=performance.now(),gl=OQ.gl,cp=camera.position;OQ.frame++;
   // saltos de cámara (viajes, puertas): se enseña todo y se vuelve a preguntar
   const mv=cp.distanceTo(OQ.lastP);OQ.speed=OQ.speed*0.8+mv*0.2;const jump=mv>12;OQ.lastP.copy(cp);
-  if(jump)for(const C of OQ.cl)oqShow(C);
+  if(jump){OQ.jumps++;for(const C of OQ.cl)oqShow(C);}
   oqReg();oqMovedCheck();
   // respuestas que ya han llegado
-  for(const C of OQ.cl){if(!C.q)continue;if(!gl.getQueryParameter(C.q,gl.QUERY_RESULT_AVAILABLE))continue;const vis=gl.getQueryParameter(C.q,gl.QUERY_RESULT)>0;OQ.pool.push(C.q);C.q=null;
+  for(const C of OQ.cl){if(!C.q)continue;if(!gl.getQueryParameter(C.q,gl.QUERY_RESULT_AVAILABLE))continue;const vis=gl.getQueryParameter(C.q,gl.QUERY_RESULT)>0;OQ.pool.push(C.q);C.q=null;OQ.got++;if(vis)OQ.pos++;else OQ.negs++;
     if(jump||!C.inF)continue;if(vis)oqShow(C);else if(++C.neg>=2)oqHide(C);}
   // preguntas nuevas
   camera.updateMatrixWorld();OQ.pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);OQ.fr.setFromProjectionMatrix(OQ.pm);
   const marg=2+Math.min(12,OQ.speed*8);let q=0;const B=OQ.bx,todo=[];
   for(const C of OQ.cl){if(!C.items.length){C.inF=false;continue;}B.copy(C.box).expandByScalar(marg);
     C.inF=OQ.fr.intersectsBox(B);if(!C.inF){oqShow(C);continue;}
-    if(B.distanceToPoint(cp)<25){oqShow(C);continue;}   // cerca o dentro: siempre se dibuja
+    OQ.nInF++;if(B.distanceToPoint(cp)<25){OQ.nNear++;oqShow(C);continue;}   // cerca o dentro: siempre se dibuja
     if(C.q)continue;if(C.hid||OQ.frame-C.qf>=3)todo.push(C);}
-  if(todo.length){todo.sort((a,b)=>(b.hid-a.hid)||(a.qf-b.qf));
+  OQ.nTodo=todo.length;if(todo.length){todo.sort((a,b)=>(b.hid-a.hid)||(a.qf-b.qf));
     gl.useProgram(OQ.prog);gl.bindVertexArray(OQ.vao);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(false);gl.colorMask(false,false,false,false);
     gl.disable(gl.POLYGON_OFFSET_FILL);gl.disable(gl.STENCIL_TEST);
     for(const C of todo){if(q>=OQ.budget)break;B.copy(C.box).expandByScalar(marg);B.getCenter(OQ.v);B.getSize(OQ.v2);
       OQ.m4.makeScale(OQ.v2.x,OQ.v2.y,OQ.v2.z).setPosition(OQ.v);OQ.m4.premultiply(OQ.pm);OQ.fa.set(OQ.m4.elements);gl.uniformMatrix4fv(OQ.uM,false,OQ.fa);
       const qq=OQ.pool.pop()||gl.createQuery();gl.beginQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE,qq);gl.drawArrays(gl.TRIANGLES,0,36);gl.endQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE);
-      C.q=qq;C.qf=OQ.frame;q++;}
+      C.q=qq;C.qf=OQ.frame;q++;OQ.sent++;}
     gl.bindVertexArray(null);gl.colorMask(true,true,true,true);gl.depthMask(true);renderer.resetState();}
   OQ.qn=q;OQ.ms=OQ.ms*0.95+(performance.now()-t0)*0.05;}
 {const R=renderer.render.bind(renderer);renderer.render=function(sc,cam){const r=R(sc,cam);
