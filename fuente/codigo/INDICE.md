@@ -299,4 +299,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `292_destinos_bajo_demanda.js` | 71 | DESTINOS E INTERIORES: LO LEJANO NO OCUPA LA TARJETA GRÁFICA (29/11) |
 | `293_oclusion.js` | 110 | LO TAPADO NO SE DIBUJA (descarte por oclusión, 29/11) |
 | `294_vuelo_ligero.js` | 41 | EL VUELO DE ENTRADA, MÁS LIGERO (29/11) |
+| `295_inframundo_completo.js` | 334 | EL INFRAMUNDO COMPLETO (29/11) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
