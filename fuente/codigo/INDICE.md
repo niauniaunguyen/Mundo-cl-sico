@@ -307,4 +307,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `300_ariadna.js` | 57 | ARIADNA: HABLAR CON ELLA EN EL SUEÑO DE CNOSOS Y «EL DESTINO DE ARIADNA» (29/11) |
 | `301_orficos.js` | 95 | LOS ÓRFICOS: INFILTRARSE EN SUS MISTERIOS Y LAS ESFERAS DE SUS MITOS (29/11, modo Atenas) |
 | `302_dia_a_dia_libros.js` | 80 | EL DÍA A DÍA, CON LOS DOS LIBROS (29/11) |
+| `303_misiones_motor.js` | 121 | LAS 50 MISIONES: EL MOTOR (29/11) |
+| `304_misiones_atenas.js` | 180 | LAS 50 MISIONES: MODO ATENAS (386 a.C.) (29/11) |
+| `305_misiones_roma.js` | 190 | LAS 50 MISIONES: MODO ROMA (80 d.C.) (29/11) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
