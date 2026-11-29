@@ -92,3 +92,9 @@ function orfSpots(){if(MODE!=='atenas')return;const a=orfArc();if(a){const f=fin
   const n=orfNightAt();if(n){const f=findFree(n[0],n[1],1.2);egxObj(f[0],f[1],undefined,'orf:rite','La casa de las afueras','junto al Cerámico',2.6);}}
 {const f=egxAct0;egxAct0=function(o){if(o.act==='orf:talk')return orfTalk();if(o.act==='orf:rite'){const z=orz();if(z.st<4)return jmSay('<p>Una casa cerrada, con las contraventanas echadas. Dicen que de noche se oyen cantos dentro.</p>');if(z.st===4)return orfRite();return jmSay('<p>La casa de las afueras. Esta noche no hay reunión.</p>');}return f(o);};}
 setTimeout(function orfWait(){if(typeof state!=='undefined'&&state&&typeof ui!=='undefined'&&ui==='play'&&PLACES.length){try{orfSpots();}catch(e){console.warn('órficos',e);}}else setTimeout(orfWait,2000);},3500);
+// ---------- las esferas órficas son moradas, para distinguirlas de las demás (29/11)
+const ORF_COL=0x9a5ae0,ORF_DONE=0x6a5a88;for(const E of ORF_EP)E.col=ORF_COL;
+function orfTint(){if(typeof EPI==='undefined')return;for(const s of EPI.spheres){if(!s.data||!/^orf_/.test(String(s.data.id)))continue;const c=epiDone(s.data)?ORF_DONE:ORF_COL;if(s.core.material.color.getHex()!==c)s.core.material.color.setHex(c);
+  if(!s.pur){s.pur=1;try{s.ring.material=s.ring.material.clone();s.ring.material.color.setHex(0xd2a8ff);s.inner.material=s.inner.material.clone();s.inner.material.color.setHex(0xead6ff);s.halo.material=s.halo.material.clone();s.halo.material.color.setHex(0xb070ff);
+    const lb=labelSprite(s.data.name,'Esfera de sueño órfica');lb.position.copy(s.lb.position);lb.visible=s.lb.visible;s.g.remove(s.lb);s.g.add(lb);s.lb=lb;}catch(e){}}}}
+setInterval(()=>{try{orfTint();}catch(e){}},1500);
