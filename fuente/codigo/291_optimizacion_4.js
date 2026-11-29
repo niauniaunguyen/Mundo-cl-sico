@@ -14,6 +14,12 @@
 // que la cámara del jugador no ve; las otras cámaras (fotos, espejos) la encienden mientras dibujan.
 const DC={on:true,k:1,ri:0,si:0,list:[],tops:new WeakSet(),topL:[],ti:0,i:0,hid:0,im:[],imSet:new WeakSet(),imHid:0,scanT:0,last:0,
   fr:new THREE.Frustum(),pm:new THREE.Matrix4(),sp:new THREE.Sphere(),v:new THREE.Vector3(),ms:0};
+// motivos para no dibujar una pieza (bits): 1 detalle por distancia (aquí), 2 tapada por otra cosa (293). La capa resultante:
+// 0 se dibuja; 1 apartada por distancia (sin sombra); 2 solo tapada (la sombra se sigue dibujando: la cámara del sol ve la capa 2)
+const LY=new WeakMap();
+function lyBits(m){return LY.get(m)||0;}
+function lySet(m,bit,on){const b0=LY.get(m)||0,b=on?b0|bit:b0&~bit;if(b===b0)return;if(b)LY.set(m,b);else LY.delete(m);m.layers.mask=!b?1:(b&1)?2:4;}
+try{sun.shadow.camera.layers.enable(2);}catch(e){}
 function dcLim(r){return r<0.6?120:r<1.5?220:r<3?400:r<6?700:r<10?1000:0;}
 // ---------- 1. piezas pequeñas dentro de grupos quietos
 function dcSkip(o){const u=o.userData;return o.isLight||o.isSkinnedMesh||o.isSprite||o.isPoints||o.isLine||u.arms||u.legs||u.noCull||u.hy||u.chunk;}
@@ -32,12 +38,12 @@ function dcReg(max){let n=0,seen=0;   // sigue por donde lo dejó, sin recorrer 
   return n;}
 // un grupo que se mueve o gira (barcos, carros) deja de tratarse: se le devuelven sus piezas
 function dcTopMoved(T){const o=T.o;return Math.abs(o.position.x-T.px)>0.01||Math.abs(o.position.y-T.py)>0.01||Math.abs(o.position.z-T.pz)>0.01||Math.abs(o.rotation.y-T.ry)>1e-4;}
-function dcShow(e){if(e.out){e.m.layers.mask=1;e.out=false;DC.hid--;}}
+function dcShow(e){if(e.out){lySet(e.m,1,false);e.out=false;DC.hid--;}}
 function dcSweep(n){const L=DC.list,X=camera.position.x,Y=camera.position.y,Z=camera.position.z,k=DC.k;if(!L.length)return;
   for(let c=0;c<n;c++){if(DC.i>=L.length)DC.i=0;const e=L[DC.i];
     if(e.T.dyn||!e.m.parent){dcShow(e);L[DC.i]=L[L.length-1];L.pop();continue;}
     DC.i++;const dx=e.x-X,dy=e.y-Y,dz=e.z-Z,lim=e.lim*k,want=dx*dx+dy*dy+dz*dz<lim*lim;
-    if(want&&e.out)dcShow(e);else if(!want&&!e.out&&e.m.layers.mask===1){e.m.layers.mask=2;e.out=true;DC.hid++;}}}
+    if(want&&e.out)dcShow(e);else if(!want&&!e.out&&(e.m.layers.mask&7)){lySet(e.m,1,true);e.out=true;DC.hid++;}}}
 function dcTopsCheck(){const T=DC.topL;if(!T.length)return;for(let c=0;c<40;c++){if(DC.ti>=T.length)DC.ti=0;const t=T[DC.ti];
     if(!t.dyn&&dcTopMoved(t))t.dyn=true;if(t.dyn){T[DC.ti]=T[T.length-1];T.pop();}else DC.ti++;}}
 // ---------- 2. grupos instanciados sin descarte por la vista
@@ -59,11 +65,11 @@ function dcImScan(){scene.traverse(dcImAdd);try{for(const e of CULL.reg)if(e.out
 DC.newIm=[];{const B=THREE.InstancedMesh;class DcIM extends B{constructor(a,b,c){super(a,b,c);DC.newIm.push([this,performance.now()]);}}try{THREE.InstancedMesh=DcIM;}catch(e){}}
 function dcImPending(t){const L=DC.newIm;let w=0;for(let i=0;i<L.length;i++){const it=L[i];if(t-it[1]<2500&&L.length<5000){L[w++]=it;continue;}if(it[0].parent)dcImAdd(it[0]);}L.length=w;}
 function dcImEval(){const F=DC.fr,S=DC.sp,cp=camera.position;let w=0;
-  for(const E of DC.im){const im=E.im;if(!im.parent){if(E.out){im.layers.mask=1;DC.imHid--;}continue;}DC.im[w++]=E;if(E.dyn)continue;
+  for(const E of DC.im){const im=E.im;if(!im.parent){if(E.out){lySet(im,1,false);DC.imHid--;}continue;}DC.im[w++]=E;if(E.dyn)continue;
     const W=im.matrixWorld.elements;if(im.instanceMatrix.version!==E.ver||im.count!==E.cnt||W[12]!==E.wx||W[13]!==E.wy||W[14]!==E.wz){
-      if(++E.ch>4){E.dyn=true;if(E.out){im.layers.mask=1;E.out=false;DC.imHid--;}continue;}dcImSphere(E);}
+      if(++E.ch>4){E.dyn=true;if(E.out){lySet(im,1,false);E.out=false;DC.imHid--;}continue;}dcImSphere(E);}
     let want=true;if(!E.empty&&E.r<1500){S.center.copy(E.c);S.radius=E.r+(im.castShadow?40:5);want=F.intersectsSphere(S)&&(!E.lim||cp.distanceTo(E.c)-E.r<E.lim*DC.k);}
-    if(want&&E.out){im.layers.mask=1;E.out=false;DC.imHid--;}else if(!want&&!E.out&&im.layers.mask===1){im.layers.mask=2;E.out=true;DC.imHid++;}}
+    if(want&&E.out){lySet(im,1,false);E.out=false;DC.imHid--;}else if(!want&&!E.out&&(im.layers.mask&7)){lySet(im,1,true);E.out=true;DC.imHid++;}}
   DC.im.length=w;}
 // los cambios de copias se olvidan poco a poco: un grupo que cambia de vez en cuando (casas de una misión) no se marca como móvil
 setInterval(()=>{for(const E of DC.im)if(!E.dyn&&E.ch>0)E.ch--;},6000);
@@ -75,11 +81,11 @@ function dcPre(){if(!DC.on||typeof ui==='undefined'||!state)return;const t0=perf
   const tc=performance.now();dcTopsCheck();dcSweep(4000);const td=performance.now();dcImEval();const te=performance.now();DC.tm=DC.tm||{scan:0,reg:0,fr:0,sw:0,im:0};const a=0.05,T=DC.tm;T.scan=T.scan*(1-a)+(ta-t0)*a;T.reg=T.reg*(1-a)+(tb-ta)*a;T.fr=T.fr*(1-a)+(tc-tb)*a;T.sw=T.sw*(1-a)+(td-tc)*a;T.im=T.im*(1-a)+(te-td)*a;DC.ms=DC.ms*0.95+(performance.now()-t0)*0.05;}
 {const R=renderer.render.bind(renderer);renderer.render=function(sc,cam){
   if(sc===scene&&cam===camera){const t=performance.now();if(t-DC.last>4){DC.last=t;try{dcPre();}catch(e){if(!DC.err){DC.err=1;console.warn('dcull',e);}}}return R(sc,cam);}
-  if(sc===scene&&cam&&cam.layers&&DC.on){const m=cam.layers.mask;cam.layers.enable(1);try{return R(sc,cam);}finally{cam.layers.mask=m;}}
+  if(sc===scene&&cam&&cam.layers&&DC.on){const m=cam.layers.mask;cam.layers.enable(1);cam.layers.enable(2);try{return R(sc,cam);}finally{cam.layers.mask=m;}}
   return R(sc,cam);};}
 // los grupos instanciados se apuntan cuando el mundo ya está sellado (900 pone frustumCulled=false al final del arranque)
 setTimeout(function dcWait(){if(typeof state!=='undefined'&&state&&typeof ui!=='undefined'&&ui==='play'){window.__dcBoot=1;}else setTimeout(dcWait,1500);},4000);
-function dcAll(on){DC.on=on;if(!on){for(const e of DC.list)dcShow(e);for(const E of DC.im)if(E.out){E.im.layers.mask=1;E.out=false;}DC.imHid=0;}}
+function dcAll(on){DC.on=on;if(!on){for(const e of DC.list)dcShow(e);for(const E of DC.im)if(E.out){lySet(E.im,1,false);E.out=false;}DC.imHid=0;}}
 // ---------- el alcance sigue al nivel del equipo (274) y a la calidad automática (189)
 function dcK(){let k=1;try{const T=k9Tier();k=T==='bajo'?0.6:T==='medio'?0.8:1;}catch(e){}try{if(AQ&&AQ.lvl<2)k*=AQ.lvl===1?0.85:0.7;}catch(e){}return k;}
 setInterval(()=>{DC.k=dcK();},2000);

@@ -295,6 +295,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `288_buceo.js` | 312 | EL BUCEO, MEJORADO: 20 PROPUESTAS (28/11) |
 | `289_buceo_2.js` | 208 | EL BUCEO (2): LA RESPIRACIÓN, LA FAUNA, EL PORTAL, EL PALACIO DE POSEIDÓN Y LA ATLÁNTIDA (28/11) |
 | `290_talos_hefesto.js` | 127 | DÉDALO, EL TALLER DE HEFESTO Y EL NUEVO TALOS (modo Atenas) (28/11) |
-| `291_optimizacion_4.js` | 91 | OPTIMIZACIÓN 4: DETALLE POR DISTANCIA Y GRUPOS INSTANCIADOS (29/11) |
+| `291_optimizacion_4.js` | 97 | OPTIMIZACIÓN 4: DETALLE POR DISTANCIA Y GRUPOS INSTANCIADOS (29/11) |
 | `292_destinos_bajo_demanda.js` | 66 | DESTINOS E INTERIORES: LO LEJANO NO OCUPA LA TARJETA GRÁFICA (29/11) |
+| `293_oclusion.js` | 86 | LO TAPADO NO SE DIBUJA (descarte por oclusión, 29/11) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

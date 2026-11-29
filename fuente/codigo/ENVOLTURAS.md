@@ -81,7 +81,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `colSetup` | `086_el_anfiteatro_flavio_por_dentro.js` | 2 | `120`:137 · `900`:405 |
 | `definePlaces` | `011_construccion_del_mundo.js` | 2 | `284`:21 · `900`:432 |
 | `defineSimple` | `012_escenarios_cuadrados.js` | 2 | `282`:14 · `900`:449 |
-| `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:87 · `900`:450 |
+| `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:93 · `900`:450 |
 | `eduReport` | `099_para_aprender_y_ensenar.js` | 2 | `106`:216 · `111`:140 |
 | `egxSetup` | `060_egipto_2.js` | 2 | `140`:98 · `900`:375 |
 | `findFocus` | `042_entrada.js` | 2 | `218`:25 · `248`:16 |
