@@ -34,8 +34,9 @@ function oqCellOf(b){const cx=(b.min.x+b.max.x)/2,cy=(b.min.y+b.max.y)/2,cz=(b.m
 // bloques de 512 m: cada imagen se miran primero los bloques y solo se recorren las celdas de los que están a la vista
 OQ.blocks=new Map();OQ.bl=[];OQ.hidL=new Set();
 function oqBlock(C,cx,cz){const k=Math.floor(cx/512)+','+Math.floor(cz/512);let B=OQ.blocks.get(k);if(!B){B={box:new THREE.Box3(),cells:[],v:-1};OQ.blocks.set(k,B);OQ.bl.push(B);}B.cells.push(C);C.blk=B;B.d=1;}
+function oqSig(meshes){let h=0;for(const m of meshes){const e=m.matrixWorld.elements;h+=e[12]+e[13]*1.3+e[14]*1.7+e[0]*0.7+e[8]*0.9;}return h;}   // firma de dónde están sus piezas
 function oqAddItem(o,box,top,meshes){if(!meshes.length)return;const C=oqCellOf(box);C.box.union(box);C.dirty=true;C.bv=(C.bv||0)+1;if(C.blk)C.blk.d=1;
-  C.items.push({o,top,meshes,box,px:top.position.x,py:top.position.y,pz:top.position.z,ry:top.rotation.y});OQ.items++;if(C.hid)for(const m of meshes)lySet(m,2,true);}
+  C.items.push({o,top,meshes,box,sig:oqSig(meshes),px:top.position.x,py:top.position.y,pz:top.position.z,ry:top.rotation.y});OQ.items++;if(C.hid)for(const m of meshes)lySet(m,2,true);}
 function oqMeshes(o){const L=[];o.traverse(c=>{if(c.isMesh&&!c.isSkinnedMesh&&!c.isSprite&&!(c.userData&&(c.userData.noCull||c.userData.hy)))L.push(c);});return L;}
 function oqTake(o,top,depth){if(oqSkip(o)||o.isInstancedMesh)return;   // los instanciados entran aparte, con su esfera
   try{OQ.bx.setFromObject(o);}catch(e){return;}const b=OQ.bx;if(b.isEmpty()||!isFinite(b.min.x))return;
@@ -54,11 +55,13 @@ function oqReg(){let n=0,seen=0;const t0=performance.now();
     const C={k:'z'+OQ.cl.length,bv:1,box:b,items:[{o:c.im,top:c.im,meshes:[c.im],box:b,px:0,py:0,pz:0,ry:0,chunk:1}],hid:false,neg:0,q:null,qf:-99,inF:false,ph:0};OQ.cells.set(C.k,C);OQ.cl.push(C);oqBlock(C,s.center.x,s.center.z);OQ.items++;}}catch(e){}
   return n;}
 // lo que se mueve deja de tratarse (se le devuelve el dibujo)
-function oqMovedCheck(){const L=OQ.cl;if(!L.length)return;for(let c=0;c<30;c++){if(OQ.ti>=L.length)OQ.ti=0;const C=L[OQ.ti++];let w=0;
-  for(const it of C.items){const t=it.top;if(!it.chunk&&(Math.abs(t.position.x-it.px)>0.01||Math.abs(t.position.y-it.py)>0.01||Math.abs(t.position.z-it.pz)>0.01||Math.abs(t.rotation.y-it.ry)>1e-4)){for(const m of it.meshes)lySet(m,2,false);OQ.items--;continue;}C.items[w++]=it;}
-  if(C.items.length!==w)C.dirty=true;C.items.length=w;}}
+function oqCellCheck(C){const t0=C.items.length;let w=0;
+  for(const it of C.items){const t=it.top;if(!it.chunk&&(Math.abs(t.position.x-it.px)>0.01||Math.abs(t.position.y-it.py)>0.01||Math.abs(t.position.z-it.pz)>0.01||Math.abs(t.rotation.y-it.ry)>1e-4||(it.sig!==undefined&&Math.abs(oqSig(it.meshes)-it.sig)>0.05))){for(const m of it.meshes)lySet(m,2,false);OQ.items--;OQ.moved=(OQ.moved||0)+1;continue;}C.items[w++]=it;}
+  if(t0!==w){C.dirty=true;C.items.length=w;C.box.makeEmpty();for(const it of C.items)C.box.union(it.box);C.bv=(C.bv||0)+1;if(C.blk)C.blk.d=1;}}
+// lo que se mueve deja de tratarse: las celdas ocultas se revisan en cada imagen, el resto poco a poco
+function oqMovedCheck(){for(const C of OQ.hidL)oqCellCheck(C);const L=OQ.cl;if(!L.length)return;for(let c=0;c<120;c++){if(OQ.ti>=L.length)OQ.ti=0;oqCellCheck(L[OQ.ti++]);}}
 function oqShow(C){if(!C.hid)return;C.hid=false;C.neg=0;OQ.hidC--;OQ.hidL.delete(C);for(const it of C.items)for(const m of it.meshes)lySet(m,2,false);}
-function oqHide(C){if(C.hid)return;C.hid=true;OQ.hidC++;OQ.hidL.add(C);for(const it of C.items)for(const m of it.meshes)lySet(m,2,true);}
+function oqHide(C){if(C.hid)return;oqCellCheck(C);if(!C.items.length)return;C.hid=true;OQ.hidC++;OQ.hidL.add(C);for(const it of C.items)for(const m of it.meshes)lySet(m,2,true);}
 function oqRegAll(){OQ.all=1;for(let i=0;i<3000;i++){const n0=OQ.items;oqReg();if(OQ.items===n0&&i>200)break;}OQ.all=0;return OQ.items;}   // para las pruebas
 function oqAll(on){OQ.on=on;if(!on)for(const C of OQ.cl)oqShow(C);}
 // la figura que se pregunta por cada celda: las cajas de cada grupo que contiene (más ajustado que una caja para toda la celda)

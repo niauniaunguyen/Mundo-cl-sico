@@ -297,6 +297,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `290_talos_hefesto.js` | 127 | DÉDALO, EL TALLER DE HEFESTO Y EL NUEVO TALOS (modo Atenas) (28/11) |
 | `291_optimizacion_4.js` | 97 | OPTIMIZACIÓN 4: DETALLE POR DISTANCIA Y GRUPOS INSTANCIADOS (29/11) |
 | `292_destinos_bajo_demanda.js` | 66 | DESTINOS E INTERIORES: LO LEJANO NO OCUPA LA TARJETA GRÁFICA (29/11) |
-| `293_oclusion.js` | 107 | LO TAPADO NO SE DIBUJA (descarte por oclusión, 29/11) |
-| `294_vuelo_ligero.js` | 39 | EL VUELO DE ENTRADA, MÁS LIGERO (29/11) |
+| `293_oclusion.js` | 110 | LO TAPADO NO SE DIBUJA (descarte por oclusión, 29/11) |
+| `294_vuelo_ligero.js` | 41 | EL VUELO DE ENTRADA, MÁS LIGERO (29/11) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

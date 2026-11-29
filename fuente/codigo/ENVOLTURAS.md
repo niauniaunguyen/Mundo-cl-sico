@@ -195,7 +195,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `cyAct` | `096_la_ciudad_mas_viva.js` | 1 | `097`:102 |
 | `cySetup` | `096_la_ciudad_mas_viva.js` | 1 | `900`:373 |
 | `daedalusTalk` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `240`:36 |
-| `dcK` | `291_optimizacion_4.js` | 1 | `294`:35 |
+| `dcK` | `291_optimizacion_4.js` | 1 | `294`:37 |
 | `defineRiversGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:433 |
 | `delfosPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:374 |
 | `dogMake` | `179_coleccionar.js` | 1 | `257`:169 |
@@ -256,7 +256,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `jrSetup` | `079_la_jornada_romana_a_partir.js` | 1 | `900`:381 |
 | `k7TradeExtra` | `257_jugabilidad_7.js` | 1 | `271`:17 |
 | `k8On` | `258_equipos_modestos.js` | 1 | `274`:55 |
-| `k9Bench` | `274_optimizacion_chromebook.js` | 1 | `294`:37 |
+| `k9Bench` | `274_optimizacion_chromebook.js` | 1 | `294`:39 |
 | `k9Report` | `274_optimizacion_chromebook.js` | 1 | `279`:74 |
 | `k9ReportOpen` | `274_optimizacion_chromebook.js` | 1 | `279`:77 |
 | `labelSprite` | `009_personas.js` | 1 | `279`:19 |
