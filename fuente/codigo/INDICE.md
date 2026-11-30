@@ -319,4 +319,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `312_mapas_fieles.js` | 163 | MAPAS FIELES: KIT Y PRIMERA TANDA (30/11)<br>PRIMERA TANDA: modo Atenas (386 a.C.) |
 | `313_mapas_fieles_2.js` | 74 | MAPAS FIELES: SEGUNDA TANDA (30/11, modo Atenas) |
 | `314_mapas_fieles_3.js` | 95 | MAPAS FIELES: TERCERA TANDA (30/11, modo Atenas) |
+| `315_mapas_fieles_roma.js` | 146 | MAPAS FIELES: MODO ROMA (80 d.C.), PRIMERA TANDA (30/11)<br>Kit romano con búsqueda de hueco libre (mfFit) y 25 destinos de prioridad alta |
+| `315_mapas_fieles_roma.js` | 147 | MAPAS FIELES: MODO ROMA (80 d.C.), PRIMERA TANDA (30/11) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
