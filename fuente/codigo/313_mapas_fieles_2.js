@@ -3,7 +3,7 @@
 // construcción del mundo (paso «mapas fieles»), sobre el terreno ya hecho (sin allanamientos nuevos).
 function mfRest(){for(const id in MF){const D=MF[id];if(D.done||(D.mode||'atenas')!==MODE)continue;const S=D.mode==='roma'?(typeof SIMPLE_RO!=='undefined'?SIMPLE_RO:{}):(typeof SIMPLE_GR!=='undefined'?SIMPLE_GR:{});if(S[id])continue;
   const I=ISLANDS.find(i=>i.id===id);if(!I)continue;D.done=1;try{D.build(I);MFS.built.push(id);}catch(e){MFS.err[id]=String(e).slice(0,140);console.warn('mapas fieles '+id,e);}}}
-{const f=bwSteps;bwSteps=function(){const L=f.apply(this,arguments);try{L.push(['mapasFieles',()=>{mfRest();}]);}catch(e){}return L;};}
+{const f=bwSteps;bwSteps=function(){const L=f.apply(this,arguments);try{L.push(['mapasFieles',()=>{const n0=PLACES.length;mfRest();for(const pl of PLACES.slice(n0)){const s=stele(pl.x,pl.z,pl.rot,pl.id);signObjs.push({kind:'sign',data:pl,g:s.g,mk:s.mk,x:pl.x,z:pl.z});}}]);}catch(e){}return L;};}
 // ---- LARISA
 MF.larisa={mode:'atenas',site:[120,-80,22],blobs:[[60,-60,110,22]],
  build(I){mfWall(I,[[10,-130],[130,-140],[150,-10],[20,0]],{h:6,gates:[[20,-60]]});{const pts=[];for(let i=0;i<=30;i++){const t=i/30;pts.push(mfW(I,-420+t*840,140+Math.sin(t*6)*40));}try{riverRibbon(pts,16);}catch(e){}}

@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-386 funciones ampliadas, 786 capas.
+386 funciones ampliadas, 787 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -72,6 +72,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `animal` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `093`:23 · `198`:26 |
 | `atDescOf` | `103_mirar_con_atencion.js` | 2 | `103`:33 · `103`:48 |
 | `atGround` | `127_mirar_con_atencion_3.js` | 2 | `146`:30 · `281`:103 |
+| `athensDecor` | `034_atenas.js` | 2 | `318`:87 · `900`:407 |
 | `atShow` | `085_mirar_con_atencion.js` | 2 | `100`:142 · `134`:23 |
 | `betterTrees` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `159`:60 · `183`:49 |
 | `bpConv` | `196_multitudes_con_modelos.js` | 2 | `196`:78 · `218`:20 |
@@ -147,7 +148,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `atCardShow` | `085_mirar_con_atencion.js` | 1 | `281`:23 |
 | `atDone` | `299_atletas_y_juegos.js` | 1 | `299`:178 |
 | `atGlowSet` | `100_paredes_solidas_en_todos_los.js` | 1 | `103`:19 |
-| `athensDecor` | `034_atenas.js` | 1 | `900`:407 |
 | `atPick` | `085_mirar_con_atencion.js` | 1 | `127`:85 |
 | `atUpdate` | `085_mirar_con_atencion.js` | 1 | `100`:141 |
 | `birdMesh` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `242`:22 |
