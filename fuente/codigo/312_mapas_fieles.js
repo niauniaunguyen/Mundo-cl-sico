@@ -40,7 +40,7 @@ function mfBuilding(I,dx,dz,w,d,h,rot,name,col){const[x,z]=mfW(I,dx,dz);try{bloc
 function mfTemple(I,dx,dz,o){const[x,z]=mfW(I,dx,dz);temple(Object.assign({x,z,rot:0,W:10,L:18,nW:6,nL:11,colD:0.8,colH:5,cella:{w:6.5,l:10,door:2.2}},o));footprints.push({x,z,r:Math.max(o.W||10,o.L||18)/2+2});}
 function mfStoa(I,dx,dz,o){const[x,z]=mfW(I,dx,dz);const r=stoa(Object.assign({x,z,rot:0,len:40,depth:9,colH:5,colD:0.7,nCols:14},o));footprints.push({x,z,w:(o.len||40)+2,d:(o.depth||9)+2,a:o.rot||0});return r;}
 // enganche: antes de definir (pads, montes, lago, solar del templo) y al construir (build)
-function mfHook(){for(const id in MF){const D=MF[id];const S=D.mode==='roma'?(typeof SIMPLE_RO!=='undefined'?SIMPLE_RO:null):(typeof SIMPLE_GR!=='undefined'?SIMPLE_GR:null);if(!S||!S[id])continue;const o=S[id];
+function mfHook(){for(const id in MF){const D=MF[id];if(D.hooked)continue;const S=D.mode==='roma'?(typeof SIMPLE_RO!=='undefined'?SIMPLE_RO:null):(typeof SIMPLE_GR!=='undefined'?SIMPLE_GR:null);if(!S||!S[id])continue;const o=S[id];D.hooked=1;
   if(D.pads)o.pads=(o.pads||[]).concat(D.pads);if(D.blobs)o.blobs=(o.blobs||[]).concat(D.blobs);if(D.lake)o.lake=D.lake;if(D.site)o.site=D.site;if(D.temple!==undefined)o.temple=D.temple;if(D.houses!==undefined)o.houses=D.houses;if(D.spread!==undefined)o.spread=D.spread;if(D.tx!==undefined){o.tx=D.tx;o.tz=D.tz;}
   if(D.steles)o.steles=D.steles;
   const ex=o.extra;o.extra=function(I){if(ex)try{ex.call(this,I);}catch(e){console.warn('extra '+id,e);}try{D.build(I);MFS.built.push(id);}catch(e){MFS.err[id]=String(e).slice(0,140);console.warn('mapas fieles '+id,e);}};}}

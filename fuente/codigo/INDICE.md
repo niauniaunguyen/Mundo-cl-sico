@@ -317,4 +317,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `310_esparta_pausanias.js` | 60 | ESPARTA: LO QUE FALTABA, CON PAUSANIAS (29/11) |
 | `311_chromebook_3.js` | 65 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
 | `312_mapas_fieles.js` | 163 | MAPAS FIELES: KIT Y PRIMERA TANDA (30/11)<br>PRIMERA TANDA: modo Atenas (386 a.C.) |
+| `313_mapas_fieles_2.js` | 74 | MAPAS FIELES: SEGUNDA TANDA (30/11, modo Atenas) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

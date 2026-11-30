@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-385 funciones ampliadas, 785 capas.
+386 funciones ampliadas, 786 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -195,6 +195,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `buildTucGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:430 |
 | `buildWalls` | `011_construccion_del_mundo.js` | 1 | `900`:431 |
 | `buildWorld` | `011_construccion_del_mundo.js` | 1 | `900`:442 |
+| `bwSteps` | `011_construccion_del_mundo.js` | 1 | `313`:6 |
 | `cb3Report` | `311_chromebook_3.js` | 1 | `311`:64 |
 | `closeDialog` | `015_dialogo.js` | 1 | `080`:145 |
 | `coinEl` | `199_moneda_en_pantalla.js` | 1 | `225`:216 |
