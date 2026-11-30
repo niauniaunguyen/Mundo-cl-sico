@@ -14,7 +14,7 @@ function mfWall(I,P,o){o=o||{};const h=o.h||6,th=o.th||2.2,wm=mfMat(o.col||'#b9a
       if(gates.some(g=>Math.hypot(g[0]-mx,g[1]-mz)<10))continue;const A=mfW(I,ax,az),B=mfW(I,bx,bz),M2=mfW(I,mx,mz),g0=Math.min(terrainH(A[0],A[1]),terrainH(B[0],B[1]));
       const m=box(th,h+3,Math.hypot(bx-ax,bz-az)+0.3,wm,M2[0],g0+h/2-1.5,M2[1]);m.rotation.y=Math.atan2(bx-ax,bz-az);addSeg(A[0],A[1],B[0],B[1],th/2);}
     if(!o.noTowers){const A=mfW(I,a[0],a[1]);const t=box(6,h+3,6,tw,A[0],terrainH(A[0],A[1])+(h+3)/2-1.5,A[1]);addCirc(A[0],A[1],3.5);}}
-  for(const g of gates){const G=mfW(I,g[0],g[1]);for(const s of[-1,1]){const q=[G[0]+s*7,G[1]];box(6,h+5,6,tw,q[0],terrainH(q[0],q[1])+(h+5)/2-1.5,q[1]);addCirc(q[0],q[1],3.5);}}}
+  for(const g of gates){const G=mfW(I,g[0],g[1]);let ux=1,uz=0,bd=1e9;for(let i=0;i<P.length-1+closed;i++){const a=P[i],b=P[(i+1)%P.length],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1,t=Math.max(0,Math.min(1,((g[0]-a[0])*dx+(g[1]-a[1])*dz)/(L*L))),d=Math.hypot(a[0]+dx*t-g[0],a[1]+dz*t-g[1]);if(d<bd){bd=d;ux=dx/L;uz=dz/L;}}for(const s of[-1,1]){const q=[G[0]+s*7*ux,G[1]+s*7*uz];box(6,h+5,6,tw,q[0],terrainH(q[0],q[1])+(h+5)/2-1.5,q[1]);addCirc(q[0],q[1],3.5);}}}
 // teatro: graderío en arco, orquesta y escena sencilla (rot: hacia dónde mira la escena)
 function mfTheatre(I,dx,dz,r,rot,o){o=o||{};const[x,z]=mfW(I,dx,dz),gy=terrainH(x,z),st=mfMat(o.col||'#c8bba0'),rows=o.rows||10,g=grp(x,gy,z,rot||0);
   for(let k=0;k<rows;k++){const rr2=r+k*1.1,n=Math.max(10,Math.round(rr2*0.9));for(let i=0;i<n;i++){const a0=-Math.PI*0.62+i/n*Math.PI*1.24,a1=-Math.PI*0.62+(i+1)/n*Math.PI*1.24,am=(a0+a1)/2,len=rr2*(a1-a0)+0.1;
