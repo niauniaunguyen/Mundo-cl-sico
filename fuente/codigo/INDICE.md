@@ -322,6 +322,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `315_mapas_fieles_roma.js` | 147 | MAPAS FIELES: MODO ROMA (80 d.C.), PRIMERA TANDA (30/11) |
 | `316_mapas_fieles_roma_2.js` | 96 | MAPAS FIELES: MODO ROMA, SEGUNDA TANDA (30/11): prioridad media |
 | `317_mapas_fieles_roma_3.js` | 90 | MAPAS FIELES: MODO ROMA, TERCERA TANDA (30/11): resto de ciudades y paisajes |
-| `318_mapas_fieles_4.js` | 90 | MAPAS FIELES: CUARTA TANDA (30/11, modo Atenas): santuarios, paisajes y Creta<br>Tres lugares nuevos en el Ágora de Atenas |
 | `318_mapas_fieles_4.js` | 91 | MAPAS FIELES: CUARTA TANDA (30/11, modo Atenas): santuarios, paisajes y Creta |
+| `319_chromebook_4.js` | 53 | CHROMEBOOK, CUARTA RONDA (4/12): 15 imágenes/s en un Chromebook real<br>Vegetación y piezas repetidas más cerca, matrices de lo quieto u oculto, caminantes ocultos, descarte por lotes |
+| `319_chromebook_4.js` | 54 | CHROMEBOOK, CUARTA RONDA (4/12): 15 imágenes/s en un Chromebook real |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

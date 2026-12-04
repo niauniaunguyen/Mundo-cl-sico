@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-386 funciones ampliadas, 787 capas.
+392 funciones ampliadas, 794 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -41,6 +41,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |
 | `int2Enter` | `204_puertas_a_interiores.js` | 4 | `210`:19 · `240`:34 · `253`:58 · `254`:136 |
 | `legHurt` | `210_mas_leyendas.js` | 4 | `253`:30 · `254`:123 · `280`:209 · `290`:110 |
+| `personWalk` | `052_las_nueve_musas_mnemosine_y.js` | 4 | `129`:80 · `146`:162 · `184`:55 · `319`:36 |
 | `updateStats` | `014_hud.js` | 4 | `077`:78 · `199`:35 · `229`:55 · `276`:101 |
 | `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
 | `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
@@ -59,7 +60,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `makePerson` | `009_personas.js` | 3 | `116`:318 · `184`:12 · `186`:80 |
 | `mgPay` | `177_oficios.js` | 3 | `179`:39 · `211`:47 · `213`:108 |
 | `pdData` | `162_panel_docente.js` | 3 | `166`:46 · `169`:21 · `180`:28 |
-| `personWalk` | `052_las_nueve_musas_mnemosine_y.js` | 3 | `129`:80 · `146`:162 · `184`:55 |
 | `phShot` | `086_el_anfiteatro_flavio_por_dentro.js` | 3 | `211`:48 · `213`:113 · `230`:51 |
 | `phToggle` | `086_el_anfiteatro_flavio_por_dentro.js` | 3 | `089`:37 · `134`:22 · `211`:114 |
 | `readSign` | `015_dialogo.js` | 3 | `190`:53 · `192`:57 · `202`:62 |
@@ -201,6 +201,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `coinEl` | `199_moneda_en_pantalla.js` | 1 | `225`:216 |
 | `colsTick` | `?` | 1 | `193`:47 |
 | `courtyardHouse` | `011_construccion_del_mundo.js` | 1 | `233`:45 |
+| `cullTick` | `113_templos_por_dentro.js` | 1 | `319`:11 |
 | `cvSetup` | `083_el_camino_del_forastero.js` | 1 | `900`:372 |
 | `cyAct` | `096_la_ciudad_mas_viva.js` | 1 | `097`:102 |
 | `cySetup` | `096_la_ciudad_mas_viva.js` | 1 | `900`:373 |
@@ -238,6 +239,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `fxRostral` | `173_arreglos_video.js` | 1 | `173`:38 |
 | `g4Grade` | `231_graficos_4.js` | 1 | `232`:66 |
 | `g5Sparrow` | `236_graficos_5.js` | 1 | `242`:37 |
+| `g5Sparrows` | `236_graficos_5.js` | 1 | `319`:33 |
 | `g5Tick` | `236_graficos_5.js` | 1 | `242`:38 |
 | `gateTravel` | `012_escenarios_cuadrados.js` | 1 | `091`:36 |
 | `grTick` | `156_hierba.js` | 1 | `156`:83 |
@@ -269,7 +271,9 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `jrSetup` | `079_la_jornada_romana_a_partir.js` | 1 | `900`:381 |
 | `k7TradeExtra` | `257_jugabilidad_7.js` | 1 | `271`:17 |
 | `k8On` | `258_equipos_modestos.js` | 1 | `274`:55 |
+| `k9Apply` | `274_optimizacion_chromebook.js` | 1 | `319`:24 |
 | `k9Bench` | `274_optimizacion_chromebook.js` | 1 | `294`:39 |
+| `k9LiteScan` | `274_optimizacion_chromebook.js` | 1 | `319`:19 |
 | `k9Report` | `274_optimizacion_chromebook.js` | 1 | `279`:74 |
 | `k9ReportOpen` | `274_optimizacion_chromebook.js` | 1 | `279`:77 |
 | `ldRun` | `900_creta_y_arranque.js` | 1 | `161`:22 |
@@ -302,6 +306,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `nileX` | `059_egipto.js` | 1 | `285`:17 |
 | `npbTick` | `186_caras_cuerpos_y_estatuas.js` | 1 | `279`:53 |
 | `npcDress` | `186_caras_cuerpos_y_estatuas.js` | 1 | `279`:48 |
+| `npcStep` | `120_el_oscuro.js` | 1 | `319`:37 |
+| `o10Blocked` | `259_optimizacion.js` | 1 | `319`:48 |
 | `o8Tick` | `259_optimizacion.js` | 1 | `279`:63 |
 | `obFinish` | `157_llegada.js` | 1 | `276`:116 |
 | `obSay` | `157_llegada.js` | 1 | `160`:18 |
