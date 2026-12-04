@@ -49,7 +49,7 @@ async function rndRun(){if(RND.on)return;RND.on=true;RND.log=[];RND.shots=[];RND
       // personajes de cerca (para revisar brazos, barba y ropa en este ordenador)
       rndBanner('Prueba de rendimiento · fotos de los personajes de cerca…');
       const Pl=player,fx=-Math.sin(Pl.yaw),fz=-Math.cos(Pl.yaw),sx=Math.cos(Pl.yaw),sz=-Math.sin(Pl.yaw),made=[];
-      const kinds=MODE==='roma'?[['tunicado',{scale:0.85}],['togado',{}],['romana',{}],['legionario',{}]]:[['obrero',{scale:0.85}],['ciudadano',{}],['mujer',{}],['obrero',{}]];
+      const kinds=MODE==='roma'?[['tunicado',{scale:0.85}],['togado',{}],['romana',{}],['legionario',{}]]:[['obrero',{scale:0.85}],['ciudadano',{}],['mujer',{}],['hoplita',{}]];
       kinds.forEach(([k,c],j)=>{try{const g=bpMake(k,c);if(!g)return;const o=(j-1.5)*0.85,x=Pl.x+fx*2.6+sx*o,z=Pl.z+fz*2.6+sz*o;g.position.set(x,floorAt(x,z),z);g.rotation.y=Pl.yaw;scene.add(g);made.push(g);}catch(e){}});
       Pl.pitch=0.12;await rndWait(4000);await rndShot('Personajes de cerca (de frente)',900);
       for(const g of made)g.rotation.y=Pl.yaw+Math.PI*0.5;await rndWait(1500);await rndShot('Personajes de cerca (de lado)',900);

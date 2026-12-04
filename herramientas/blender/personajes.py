@@ -1,5 +1,9 @@
 # Personajes de Nóstos (prototipo): una sola malla con esqueleto, ropa con caída y texturas pintadas.
 # Se ejecuta con Blender como módulo de Python:  /opt/bvenv/bin/python herramientas/blender/personajes.py
+# PARA REPRODUCIR LOS MODELOS DEL JUEGO (comprobado el 4/12): Blender 5.3 con Python 3.13 y el cuerpo de MakeHuman en todos:
+#   /usr/bin/python3.13 -m venv /opt/bvenv13 && /opt/bvenv13/bin/pip install bpy==5.3.0 numpy pillow
+#   NOSTOS_MH=todos /opt/bvenv13/bin/python herramientas/blender/personajes.py -- ciudadano,hoplita   (luego personajes_unir.py con los mismos tipos)
+# Sin NOSTOS_MH sale el cuerpo antiguo (otra altura de cabeza: los cascos no encajan).
 # Salida: modelos/personajes.glb (no toca modelos/atenas_modelos.blend).
 # Convención del proyecto: Z arriba, el personaje mira hacia -Y, metros. Lado .L = +X.
 # Personajes: «ciudadano» (quitón largo y himation, Atenas 386 a.C.) y «hoplita» (quitón corto, coraza de lino con pteryges,
@@ -452,7 +456,7 @@ def ionic_sleeve(name,sg,sho,elb):
     ob=obj_from_bm(name,bm);sol=ob.modifiers.new('g','SOLIDIFY');sol.thickness=0.005;bpy.context.view_layer.objects.active=ob;bpy.ops.object.modifier_apply(modifier='g')
     b2=bmesh.new()
     for t in(0.25,0.55,0.85):
-        p=a0.lerp(a1,t)+u1*(R0+0.042*min(1,t/0.5)**0.8+0.01)
+        p=a0.lerp(a1,t)+u1*(R0+0.042*SLV[0]**2*min(1,t/0.5)**0.8+0.006*(0.3+0.7*t)+0.004)   # mismo radio que la manga (con SLV): antes flotaban por fuera
         bmesh.ops.create_uvsphere(b2,u_segments=8,v_segments=6,radius=0.0075,matrix=Matrix.Translation(p))
     bt=obj_from_bm('fibulas',b2);smart_uv(bt)
     return ob,bt
@@ -751,9 +755,10 @@ def obj_from_bm(name,bm):
     me=bpy.data.meshes.new(name);bm.to_mesh(me);bm.free();ob=bpy.data.objects.new(name,me);scn.collection.objects.link(ob)
     for p in me.polygons:p.use_smooth=True
     return ob
+HELM_Z=1.56   # centro del cuenco del casco corintio (ojos de la cabeza de MakeHuman a 1,57 m)
 def helmet():   # casco corintio: cuenco, carrilleras, nasal y aberturas de los ojos
     bm=bmesh.new();bmesh.ops.create_uvsphere(bm,u_segments=28,v_segments=18,radius=1)
-    c=Vector((0,-0.012,1.66))
+    c=Vector((0,-0.012,HELM_Z))   # v-r11: con la cabeza de MakeHuman (ojos a 1,58 m, mentón a 1,47) el casco quedaba 10 cm alto: se veía la coronilla por la abertura
     kill=[]
     for v in bm.verts:
         x,y,z=v.co
@@ -761,15 +766,15 @@ def helmet():   # casco corintio: cuenco, carrilleras, nasal y aberturas de los 
         # abertura en T: ojos y boca
         if y<-0.4 and ((-0.05<z<0.18 and abs(x)>0.1 and abs(x)<0.62) or (z<-0.05 and abs(x)<0.18)):kill.append(v);continue
         sx=1.0+0.08*max(0,-z)
-        v.co=Vector((x*0.118*sx,y*0.132,z*0.15+(0.02 if z<0 else 0)))+c
+        v.co=Vector((x*0.126*sx,y*0.136,z*0.15+(0.02 if z<0 else 0)))+c
     bmesh.ops.delete(bm,geom=kill,context='VERTS')
     ob=obj_from_bm('casco',bm);sol=ob.modifiers.new('g','SOLIDIFY');sol.thickness=0.008;bpy.context.view_layer.objects.active=ob;bpy.ops.object.modifier_apply(modifier='g')
     # cimera de crin: una aleta curva que se afina por delante y por detrás
     b2=bmesh.new();N=20;rings=[]
     for i in range(N+1):
-        t=i/N;ang=-1.2+t*2.9;base=Vector((0,math.sin(ang)*0.15-0.012,1.66+math.cos(ang)*0.165))
+        t=i/N;ang=-1.2+t*2.9;base=Vector((0,math.sin(ang)*0.15-0.012,HELM_Z+math.cos(ang)*0.165))
         h=0.02+0.11*math.sin(t*math.pi)**0.8;w=0.022*(0.6+0.4*math.sin(t*math.pi))
-        nrm=(base-Vector((0,-0.012,1.66))).normalized()
+        nrm=(base-Vector((0,-0.012,HELM_Z))).normalized()
         ring=[]
         for k in range(10):
             q=k/10*TAU;off=nrm*(h*0.5*(1+math.sin(q)))+Vector((w*math.cos(q),0,0))
@@ -813,7 +818,7 @@ def lorica_tex(name,size=256):   # lorica segmentata: bandas horizontales de hie
     strap=(np.abs(u-0.5)<0.012);col[strap]=hexc('#6a4428')
     return save_png(name,np.clip(col,0,1))
 def galea():   # casco de legionario (tipo imperial-gálico): cuenco, guardanuca ancho, refuerzo frontal y carrilleras
-    bm=bmesh.new();bmesh.ops.create_uvsphere(bm,u_segments=28,v_segments=18,radius=1);c=Vector((0,-0.006,1.665));kill=[]
+    bm=bmesh.new();bmesh.ops.create_uvsphere(bm,u_segments=28,v_segments=18,radius=1);c=Vector((0,-0.006,1.565));kill=[]   # v-r11: 10 cm más abajo (refuerzo sobre las cejas, carrilleras en las mejillas)
     for v in bm.verts:
         x,y,z=v.co
         if z<-0.12 and y<0.25:kill.append(v);continue

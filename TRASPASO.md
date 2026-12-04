@@ -1945,3 +1945,4 @@ Todo el juego está traducido (interfaz y contenido de las dos épocas). Si en e
 - Triglifos y mútulos en relieve en los frisos dóricos (ahora son textura pintada).
 - Más variedad de peinados y cuerpos; personas con nivel de detalle según la distancia.
 - Trirreme y barco mercante modelados en Blender.
+- v364 (4/12) Personajes, ronda 11: el casco corintio y la galea estaban colocados para la cabeza antigua y, con la de MakeHuman (ojos a 1,57 m), quedaban unos 10 cm altos (por la abertura del corintio se veía la coronilla): HELM_Z=1,56 y galea a 1,565. Las fíbulas de las mangas jonias se calculaban con el radio de una manga sin ajustar (SLV) y flotaban por fuera: ahora con el mismo radio. Para reproducir los modelos: Blender 5.3 con Python 3.13 (/opt/bvenv13, `pip install bpy==5.3.0`) y `NOSTOS_MH=todos` (sin él sale el cuerpo antiguo); luego personajes_unir.py. La prueba de rendimiento fotografía también al hoplita.
