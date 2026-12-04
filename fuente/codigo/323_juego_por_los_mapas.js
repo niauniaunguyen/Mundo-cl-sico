@@ -153,7 +153,7 @@ function jpBuildMain(){const m=MODE==='roma'?'roma':'atenas';
   for(const e of JPE[m]){const p=jpAt(e.at[0],e.at[1],e.at[2]);if(p)jpErrandSpot(p[0],p[1],e.who,e.legs,e.intro);}}
 function jpBuildIsl(I){const A=mtmAnchor(I),ro=jpRO(),h=jpHash(I.id),sp=(dx,dz)=>jpFree(A.x+dx,A.z+dz,1.2);
   // jinete: un lazo por el campo, si hay sitio
-  {const[x,z]=sp(46,-34);const pts=jpLoop(x+70,z-50,150,5);if(pts)jpRiderSpot(x,z,ro?'Un jinete de '+I.name:'Un jinete de '+I.name,pts,(ro?JPR_TXT.R:JPR_TXT.A),['#4a3020','#6a4a2a','#2a2420','#8a6a4a'][h%4]);}
+  {const[x,z]=sp(46,-34);const pts=jpLoop(x+70,z-50,150,5);if(pts)jpRiderSpot(x,z,'Un jinete de '+I.name.split(' ')[0],pts,(ro?JPR_TXT.R:JPR_TXT.A),['#4a3020','#6a4a2a','#2a2420','#8a6a4a'][h%4]);}
   // una mesa de juego
   {const[x,z]=sp(-22,18);const L=ro?[['latr','tabas','pares'],['mica','pares'],['nuces','tabas']][h%3]:[['petteia','tabas','pares'],['ostra','pares'],['petteia','pares']][h%3];jpGameSpot(x,z,L,ro?'Unos jugadores':'Unos jugadores');}
   // un recado entre dos lugares del destino

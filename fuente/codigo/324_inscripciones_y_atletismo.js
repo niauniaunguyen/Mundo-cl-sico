@@ -142,8 +142,8 @@ function jpBiga(V,key){const o=eduOverlay('jpBox','Carrera de bigas · '+V.name,
     g.fillStyle='#1a120c';g.font='14px Georgia';g.fillText('Vuelta '+Math.min(LAPS,Math.floor(Math.max(0,me.s)/PER)+1)+'/'+LAPS+'  ·  '+Math.round(me.v*3.6)+' km/h  '+msg,12,20);};
   const loop=ts=>{if(!on||!document.body.contains(o)){document.removeEventListener('keydown',kd);document.removeEventListener('keyup',kd);return;}const dt=Math.min(0.05,(ts-(loop.l||ts))/1000);loop.l=ts;t+=dt;
     const tn=inTurn(me.s);me.v+=((hold?1:0)*9-(hold?0:3))*dt;me.v=Math.max(4,Math.min(34,me.v));
-    if(tn&&me.v>22){me.wide=Math.min(4,me.wide+dt*3);me.v-=dt*6;msg='¡Te abres en la curva!';}else{me.wide=Math.max(0,me.wide-dt*1.5);if(!tn)msg='';}me.s+=me.v*dt*(1-me.wide*0.04);
-    for(const r of R){const want=inTurn(r.s)?19*r.skill+2:r.top*r.skill;r.v+=(want-r.v)*Math.min(1,dt*1.5);r.s+=r.v*dt;}draw();
+    if(tn&&me.v>22){me.wide=Math.min(4,me.wide+dt*3);me.v-=dt*6;msg='¡Te abres en la curva!';}else{me.wide=Math.max(0,me.wide-dt*1.5);if(!tn)msg='';}me.s+=me.v*dt*4*(1-me.wide*0.04);
+    for(const r of R){const want=inTurn(r.s)?19*r.skill+2:r.top*r.skill;r.v+=(want-r.v)*Math.min(1,dt*1.5);r.s+=r.v*dt*4;}draw();
     const fin=[me].concat(R).filter(c=>c.s>=LAPS*PER);if(fin.length){on=false;const win=fin[0]===me||(fin.includes(me)&&me.s>=Math.max(...R.map(r=>r.s)));B.innerHTML='';
       Rz.innerHTML='<p><b>'+(win?'¡Has ganado!':'Ganan los '+fin.find(c=>c!==me).n+'.')+'</b> '+jpCrowdLine(win)+'</p>';if(win)jpEvWin('biga',V,key);B.appendChild(mgBtn('Cerrar',()=>{o.remove();ui='play';}));return;}
     requestAnimationFrame(loop);};requestAnimationFrame(loop);}
