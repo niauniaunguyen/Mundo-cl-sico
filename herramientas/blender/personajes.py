@@ -218,6 +218,8 @@ def eye_mesh(name,head):   # globos oculares detrás de las aberturas, mirando a
 # metros) con los ojos donde estaban (EYE_Z sobre HC) y la coronilla a la misma distancia de los ojos.
 MH=np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'makehuman','cabeza_mh.npz'))
 LM={'mouth':-0.0705}
+HIM_UP=float(os.environ.get('NOSTOS_HIMATION','0.28'))   # cuánto sube el borde del himation hacia el hombro izquierdo (v-r11; antes 0,13)
+LID_UP=float(os.environ.get('NOSTOS_PARPADO','0.005'))   # metros que sube el párpado superior (v-r11)
 # mezcla por tipo de personaje: (fracción de «viejo», rasgos sueltos). Origen: mediterráneo, sobre todo «caucásico» con algo de los otros dos.
 MHKIND={'ciudadano':(0.45,{'r_nose_hump_incr':0.35,'r_chin_prominent_incr':0.2}),'hoplita':(0.1,{'r_chin_width_incr':0.4,'r_head_square':0.3}),
         'obrero':(0.25,{'r_nose_width1_incr':0.4,'r_head_square':0.2}),'togado':(0.55,{'r_nose_scale_vert_incr':0.3,'r_forehead_trans_backward':0.3}),
@@ -244,6 +246,13 @@ def mh_head(name,kind,female):
     s=(0.188 if female else 0.196)/np.ptp(P[band,2])   # longitud media de la cabeza adulta (glabela-opistocráneo)
     tgt=Vector((0,HC.y-0.066,HC.z+0.008))
     W=np.stack([P[:,0]-em[0],-(P[:,2]-em[2]),P[:,1]-em[1]],1)*s+np.array(tgt)
+    # v-r11: mirada más abierta. Con los párpados de la malla base todos parecían tener sueño (el superior tapaba media pupila).
+    # Se sube el párpado superior LID_UP metros alrededor de cada ojo, con transición suave; los globos no se mueven.
+    ers=er*s;isEye=np.zeros(len(W),bool);isEye[np.concatenate(eyes)]=True
+    for e in eyes:
+        c=W[e].mean(0);dx=W[:,0]-c[0];dz=W[:,2]-c[2];dy=W[:,1]-c[1]
+        wx=np.exp(-(dx/(1.55*ers))**2);wz=np.exp(-((dz-0.55*ers)/(0.85*ers))**2)*(dz>-0.25*ers);wy=(dy<0.6*ers)
+        W[:,2]+=np.where(isEye,0.0,LID_UP*wx*wz*wy)
     # la cabeza (sin el arranque de los hombros, que tapan el cuerpo y la ropa)
     keep=[i for i in range(len(Q)) if G[i]==0 and W[Q[i]][:,2].max()>HC.z-0.193]   # 1,462 con la cabeza en su sitio
     def mk(nm,faces):
@@ -1039,7 +1048,7 @@ def _build(kind):
         ch=garment('quiton',body,0.1,1.5,0.012,folds=30,famp=0.006,flare=0.05,skirt=True,top=lambda u:1.505+0.06*abs(math.sin(u*TAU))**2-0.05*max(0,math.cos(u*TAU))**3)
         set_mat(ch,material('quiton',cloth_tex('quiton','#e8e0cf',border='#2f4c86',band=(0.0,0.05),folds=30,neck='#2f4c86')))
         def htop(u):   # el himation deja libre el hombro y el brazo derechos y cubre el izquierdo
-            a=u*TAU;return 1.17+0.13*(0.5+0.5*math.sin(a))**1.3   # en diagonal: alto en el hombro izquierdo (+X), bajo en la axila derecha
+            a=u*TAU;return 1.17+HIM_UP*(0.5+0.5*math.sin(a))**1.7   # en diagonal: alto en el hombro izquierdo (+X), bajo en la axila derecha (v-r11: antes subía solo 13 cm y no llegaba al hombro)
         hm=garment('himation',body,0.22,1.5,0.03,folds=11,famp=0.026,flare=0.11,top=htop,skirt=True,over=ch)
         set_mat(hm,material('himation',cloth_tex('himation','#d6d6da',border='#3a3a46',band=(0.0,0.045),folds=11),color=(0.45,0.52,0.72)))   # textura clara: el juego la tiñe con el color de cada persona
         for o in(ch,hm):pieces.append(o)
@@ -1100,7 +1109,17 @@ def _build(kind):
         set_mat(bl,material('cinturon_m',plain_tex('cinturon_t','#5a3d26',0.1)));pieces.append(bl)
         hp=[head_point_mh(k/36*TAU,h) for k in range(36) for h in(0.035,0.05,0.065)];rx=max(abs(p.x) for p in hp)+0.017
         y0,y1=min(p.y for p in hp),max(p.y for p in hp);ry=(y1-y0)/2+0.017;cy=(y0+y1)/2   # ajustado a la cabeza (ovalado), por encima del pelo
-        b2=bmesh.new();bmesh.ops.create_cone(b2,cap_ends=True,segments=32,radius1=1.0,radius2=0.3,depth=0.13,matrix=Matrix.Translation(Vector((0,cy,HC.z+0.105)))@Matrix.Diagonal((rx,ry,1,1)))
+        # v-r11: el pilos era un cono truncado de 13 cm (de lado, un cucurucho con la punta cortada); el de la cerámica es más bajo y de copa
+        # redondeada: perfil de revolución de 11,5 cm, que cierra en punta roma
+        b2=bmesh.new();NS=32;PH=0.115;rings=[]
+        for i in range(9):
+            t=i/9;r=(1-t**1.6)**0.62;z=HC.z+0.04+t*PH
+            rings.append([b2.verts.new((math.cos(k/NS*TAU)*rx*r,cy+math.sin(k/NS*TAU)*ry*r,z)) for k in range(NS)])
+        tip=b2.verts.new((0,cy,HC.z+0.04+PH))
+        for i in range(len(rings)-1):
+            for k in range(NS):b2.faces.new((rings[i][k],rings[i][(k+1)%NS],rings[i+1][(k+1)%NS],rings[i+1][k]))
+        for k in range(NS):b2.faces.new((rings[-1][k],rings[-1][(k+1)%NS],tip))
+        b2.faces.new(rings[0][::-1]);bmesh.ops.recalc_face_normals(b2,faces=b2.faces)
         hsl=[o for o in pieces if o.name.startswith(kind+'_pelo')]
         for o in hsl:   # el pelo que quedaría por fuera del pilos se mete dentro (y lo que queda tapado se borra)
             for v in o.data.vertices:

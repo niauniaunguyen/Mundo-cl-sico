@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-393 funciones ampliadas, 799 capas.
+394 funciones ampliadas, 800 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -154,6 +154,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `boatExit` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:500 |
 | `boatTick` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:499 |
 | `bp1Budget` | `269_figuras_optimizadas.js` | 1 | `321`:10 |
+| `bp1Make` | `269_figuras_optimizadas.js` | 1 | `321`:20 |
 | `bpBytes` | `184_personajes_blender.js` | 1 | `259`:110 |
 | `bpCrowds` | `196_multitudes_con_modelos.js` | 1 | `196`:46 |
 | `bpLod` | `184_personajes_blender.js` | 1 | `245`:13 |

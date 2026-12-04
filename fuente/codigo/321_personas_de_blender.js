@@ -12,3 +12,10 @@ function pb2Apply(){try{if(!BP1||!Object.keys(BP1.tpl).length)return;}catch(e){r
 setInterval(()=>{try{if(BP1.budget&&(BP.K<PB2.K*0.5||!PB2.on))pb2Apply();}catch(e){}},5000);
 function pb2Report(){let b=0,p=0;try{for(const g of BP.list){if(!g.parent||!g.visible)continue;if(g.children[0]&&g.children[0].visible)b++;else if(g.userData.old&&g.userData.old.visible)p++;}}catch(e){}
   return 'Personas de Blender: hasta '+BP.K+' a menos de '+BP.VR+' m · ahora '+b+' con la de Blender y '+p+' con la de piezas';}
+// ---------- variedad de cuerpos: cada persona con su altura y su complexión (4/12)
+// Las figuras de Blender salen todas del mismo molde: en una multitud parecían clones. A cada una se le da una altura (±6 %, unos ±10 cm)
+// y una anchura (de -7 % a +9 %) que salen de su ropa y sus colores: la misma persona sale siempre igual, sin coste (una escala en su grupo).
+const PB2V={n:0};
+function pb2Hash(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
+{const f=bp1Make;bp1Make=function(kind,c){const g=f.apply(this,arguments);try{if(g&&g.children[0]){const h=pb2Hash(kind+'|'+JSON.stringify(c||{})),a=(h&1023)/1023,b=((h>>>10)&1023)/1023;
+  const sy=0.94+0.12*a,sw=0.93+0.16*(0.65*b+0.35*a);g.children[0].scale.set(sw,sy,sw);g.userData.pbVar=[sy,sw];PB2V.n++;}}catch(e){}return g;};}
