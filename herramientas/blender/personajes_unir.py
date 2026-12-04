@@ -10,7 +10,7 @@
 import bpy, sys, os, math, numpy as np
 AQ = os.path.dirname(os.path.abspath(__file__)); MOD = os.path.join(AQ, '..', '..', 'modelos')
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-KINDS = args[0].split(',') if args else ['ciudadano', 'mujer', 'obrero', 'hoplita', 'togado', 'romana', 'legionario', 'tunicado']
+KINDS = args[0].split(',') if args else ['ciudadano', 'mujer', 'obrero', 'hoplita', 'togado', 'romana', 'legionario', 'tunicado', 'anciano', 'joven', 'esclavo', 'anciana', 'senex', 'servus']
 TINT_A = {'himation', 'palla'}; TINT_B = {'quiton', 'estola', 'exomis', 'tunica'}
 AT = 1024; C = 256
 

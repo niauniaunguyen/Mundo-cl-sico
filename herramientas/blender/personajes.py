@@ -674,7 +674,7 @@ def meander(u,v,period):  # greca: 1 en la línea, 0 fuera (u,v en unidades de m
     xi=np.floor(x);yi=np.floor(np.clip(y,0,3.999))
     pat=np.array([[1,1,1,1],[1,0,0,0],[1,0,1,1],[1,0,0,1]])   # un módulo de 4x4
     return pat[yi.astype(int),xi.astype(int)]
-def cloth_tex(name,base,border=None,band=(0.0,0.06),folds=22,size=256,neck=None,stripe=None,wool=True):
+def cloth_tex(name,base,border=None,band=(0.0,0.06),folds=22,size=256,neck=None,stripe=None,wool=True,dots=None):
     H=W=size;v,u=np.mgrid[0:H,0:W];u=(u+0.5)/W;v=(v+0.5)/H
     a=u*TAU;f=np.sin(folds*a+1.7*np.sin(a*3+v*4))
     drop=1-v;shade=1+0.16*f*(0.3+0.7*drop)   # pliegues pintados: claro en la cresta, oscuro en el surco
@@ -690,6 +690,13 @@ def cloth_tex(name,base,border=None,band=(0.0,0.06),folds=22,size=256,neck=None,
         edge=m&((loc<0.1)|(loc>0.9));col[edge]=cc*shade[edge][:,None]
     if border:put_band(band[0]+0.004,band[1],border)
     if neck:put_band(1-band[1]+0.0,0.996,neck)
+    if dots:   # v-r12: motivos sueltos (rosetas, puntos) como en los vestidos pintados de las korai y en la cerámica
+        rs=np.random.RandomState(7);c=hexc(dots)
+        for k in range(int(size*size/700)):
+            cu,cv=rs.rand(),0.12+0.8*rs.rand();r=0.006+0.003*rs.rand()
+            m=((u-cu)**2+((v-cv)*1.0)**2)<r*r;col[m]=c*shade[m][:,None]
+            for dd in((r*1.9,0),(-r*1.9,0),(0,r*1.9),(0,-r*1.9)):
+                m=((u-cu-dd[0])**2+(v-cv-dd[1])**2)<(r*0.45)**2;col[m]=c*shade[m][:,None]
     if stripe:   # franja vertical (clavus) delante
         for c0 in stripe:
             m=np.abs(u-c0)<0.012;col[m]=hexc('#7a2a2a')*shade[m][:,None]
@@ -1004,12 +1011,42 @@ def animate(arm,prefix):
 FEM=('mujer','romana');BARBA={'ciudadano':'#6e4c33','hoplita':'#4a3424','obrero':'#3e2a1c'}
 def usa_mh(kind):
     v=os.environ.get('NOSTOS_MH','');return v=='todos' or kind in v.split(',')
+# ------------------------------------------------------------------ variantes (v-r12): edad, pelo, barba, calzado y gorro sobre la ropa de un tipo
+# Atenas: el anciano (canoso, barba larga, con bastón), el joven (afeitado: en la Atenas clásica los jóvenes no llevan barba hasta los
+# veintitantos), el esclavo (descalzo, sin pilos, pelo corto) y la anciana. Roma (80 d.C.): el anciano (afeitado, como manda la moda
+# desde Escipión) y el esclavo descalzo. Fuentes: Hope, Costumes of the Greeks and Romans; Llewellyn-Jones, Aphrodite's Tortoise (2003).
+VAR={'anciano':{'base':'ciudadano','old':0.95,'hair':'#b9b1a3','beard':'#cbc3b6','staff':True},
+     'joven':{'base':'ciudadano','old':0.0,'hair':'#3a2a1e','beard':None},
+     'esclavo':{'base':'obrero','old':0.2,'hair':'#2a1d14','beard':None,'nopilos':True,'barefoot':True},
+     'anciana':{'base':'mujer','old':0.9,'hair':'#bdb5aa'},
+     'senex':{'base':'togado','old':0.95,'hair':'#bdb6aa'},
+     'servus':{'base':'tunicado','old':0.15,'hair':'#2a1d14','barefoot':True}}
+for _v,_K in VAR.items():MHKIND[_v]=(_K['old'],MHKIND[_K['base']][1])
+for _v,_K in VAR.items():
+    if _K['base'] in FEM and _v not in FEM:FEM=FEM+(_v,)
+def relax_hands(body):   # v-r12: de MakeHuman salen con los dedos abiertos y estirados; se juntan y se curvan un poco hacia la palma
+    for side,sg in(('L',1),('R',-1)):
+        g=body.vertex_groups.get('hand.'+side)
+        if not g:continue
+        w0=Vector(J['wri.'+side]);ax=Vector(J['fin.'+side])-w0;L=ax.length
+        if L<0.05:continue
+        ax.normalize();n=Vector((-sg,0,0));n=(n-ax*n.dot(ax)).normalized();sp=ax.cross(n).normalized()
+        for v in body.data.vertices:
+            w=0.0
+            for ge in v.groups:
+                if ge.group==g.index:w=ge.weight
+            if w<0.3:continue
+            d=v.co-w0;s_=d.dot(ax)
+            if s_<0.38*L:continue
+            t=min(1.0,(s_-0.38*L)/(0.7*L));lat=d.dot(sp)
+            v.co=v.co-sp*lat*0.32*t*w+n*(0.02*t*t*w)-ax*(0.006*t*t*w)
 def build(kind):
     J0=dict(J);HC0=HC.copy()
     try:return _build(kind)
     finally:J.clear();J.update(J0);HC[:]=HC0
 def _build(kind):
-    female=kind in FEM;MHB=None
+    K=VAR.get(kind,{});bk=K.get('base',kind)   # variantes (v-r12): la ropa del tipo base, con su edad, pelo, barba y calzado
+    female=bk in FEM;MHB=None
     if usa_mh(kind):   # el cuerpo de MakeHuman (mh_cuerpo.py): J y HC pasan a sus articulaciones
         sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import mh_cuerpo
         MHB=mh_cuerpo.setup(MH,MHKIND,kind,female,J,HC,HC.z-0.193)
@@ -1023,16 +1060,17 @@ def _build(kind):
     skc='#e6c0a0' if female else '#d9ad88'
     smart_uv(body);skin=plain_tex(kind+'_piel',skc,0.04)
     set_mat(body,material(kind+'_piel',skin))
-    hair={'mujer':'#3a2618','romana':'#4a2e1a','legionario':'#3b2a1e','tunicado':'#2e2218'}.get(kind,'#5e4029')
-    covered=kind in('hoplita','legionario')
-    set_mat(head,material(kind+'_cara',skin_tex(kind+'_cara',skc,front_up=(0.04 if covered else 0.0),beard=BARBA.get(kind),hair=hair,fem=female)))
+    hair=K.get('hair') or {'mujer':'#3a2618','romana':'#4a2e1a','legionario':'#3b2a1e','tunicado':'#2e2218'}.get(bk,'#5e4029')
+    covered=bk in('hoplita','legionario')
+    set_mat(head,material(kind+'_cara',skin_tex(kind+'_cara',skc,front_up=(0.04 if covered else 0.0),beard=(K['beard'] if 'beard' in K else BARBA.get(bk)),hair=hair,fem=female)))
     set_mat(eyes,material(kind+'_ojo',eye_tex(kind+'_ojo')))
     hm_=material(kind+'_pelo',hair_tex(kind+'_pelo',hair))
     pieces=[head,eyes];rigid=[]
     if not covered:
         hs=hair_shell(kind+'_pelo',head,'pelo');set_mat(hs,hm_);pieces.append(hs)
-    if kind in BARBA:
-        bd=hair_shell(kind+'_barba',head,'barba');set_mat(bd,material(kind+'_barba',hair_tex(kind+'_barba',BARBA[kind])));pieces.append(bd)
+    bc=K['beard'] if 'beard' in K else BARBA.get(bk)
+    if bc:
+        bd=hair_shell(kind+'_barba',head,'barba');set_mat(bd,material(kind+'_barba',hair_tex(kind+'_barba',bc)));pieces.append(bd)
     if female:   # pelo recogido en un moño en la nuca, con una cinta
         b2=bmesh.new();yb=head_point_mh(math.pi,0.0).y-HC.y;bmesh.ops.create_uvsphere(b2,u_segments=16,v_segments=12,radius=1,matrix=Matrix.Translation(HC+Vector((0,yb+0.012,0.005)))@Matrix.Diagonal((0.048,0.04,0.042,1)))
         bmesh.ops.create_uvsphere(b2,u_segments=12,v_segments=8,radius=1,matrix=Matrix.Translation(HC+Vector((0,yb+0.035,-0.02)))@Matrix.Diagonal((0.034,0.03,0.03,1)))
@@ -1040,10 +1078,12 @@ def _build(kind):
         hp=[head_point_mh(k/36*TAU,h) for k in range(36) for h in(0.03,0.045,0.055)];rx=max(abs(p.x) for p in hp)+0.009
         y0,y1=min(p.y for p in hp),max(p.y for p in hp);ry=(y1-y0)/2+0.009;cy=(y0+y1)/2;rb=1.0
         b3=bmesh.new();bmesh.ops.create_cone(b3,cap_ends=False,segments=24,radius1=1.0,radius2=0.965,depth=0.012,matrix=Matrix.Translation(Vector((0,cy,HC.z+0.047)))@Euler((math.radians(-14),0,0)).to_matrix().to_4x4()@Matrix.Diagonal((rx,ry,1,1)))
-        cn=obj_from_bm(kind+'_cinta',b3);smart_uv(cn);set_mat(cn,material(kind+'_cinta_m',plain_tex(kind+'_cinta_t','#2f4c86' if kind=='mujer' else '#c9a24a',0.1)));pieces.append(cn)
+        cn=obj_from_bm(kind+'_cinta',b3);smart_uv(cn);set_mat(cn,material(kind+'_cinta_m',plain_tex(kind+'_cinta_t','#2f4c86' if bk=='mujer' else '#c9a24a',0.1)));pieces.append(cn)
     cuero=material('cuero',plain_tex('cuero','#6a4428',0.15),rough=0.7)
-    for o in sandals('sandalia',body):set_mat(o,cuero);pieces.append(o)
-    if kind=='ciudadano':
+    if body.get('mh'):relax_hands(body)   # v-r12: manos relajadas, dedos juntos y algo curvados
+    if not K.get('barefoot'):
+        for o in sandals('sandalia',body):set_mat(o,cuero);pieces.append(o)
+    if bk=='ciudadano':
         # quitón largo de lino (hasta los tobillos en los hombres mayores; con mangas cortas abrochadas) y himation de lana
         ch=garment('quiton',body,0.1,1.5,0.012,folds=30,famp=0.006,flare=0.05,skirt=True,top=lambda u:1.505+0.06*abs(math.sin(u*TAU))**2-0.05*max(0,math.cos(u*TAU))**3)
         set_mat(ch,material('quiton',cloth_tex('quiton','#e8e0cf',border='#2f4c86',band=(0.0,0.05),folds=30,neck='#2f4c86')))
@@ -1060,7 +1100,11 @@ def _build(kind):
         for k,sg in(('L',1),('R',-1)):
             sl,bt=ionic_sleeve('manga',sg,J['sho.'+k],J['elb.'+k]);set_mat(sl,ch.data.materials[0]);pieces.append(sl)
             set_mat(bt,material('oro',plain_tex('oro','#d9a93a',0.1),metal=0.9,rough=0.3));pieces.append(bt)
-    elif kind=='hoplita':
+        if K.get('staff'):   # v-r12: el bastón del ciudadano mayor (baktēria), de la mano al suelo
+            bs=bmesh.new();hz=J['fin.R'][2]+0.12;bmesh.ops.create_cone(bs,cap_ends=True,segments=8,radius1=0.011,radius2=0.013,depth=hz,matrix=Matrix.Translation((J['fin.R'][0]-0.01,J['fin.R'][1]-0.02,hz/2)))
+            bmesh.ops.create_uvsphere(bs,u_segments=8,v_segments=6,radius=0.02,matrix=Matrix.Translation((J['fin.R'][0]-0.01,J['fin.R'][1]-0.02,hz)))
+            stf=obj_from_bm('baston',bs);smart_uv(stf);set_mat(stf,material('baston_m',plain_tex('baston_t','#6a4a2c',0.15),rough=0.7));rigid.append((stf,'hand.R'))
+    elif bk=='hoplita':
         ch=garment('quiton_corto',body,0.66,1.5,0.012,folds=20,famp=0.008,flare=0.03,skirt=True,top=lambda u:1.505+0.06*abs(math.sin(u*TAU))**2-0.05*max(0,math.cos(u*TAU))**3)
         set_mat(ch,material('quiton_rojo',cloth_tex('quiton_rojo','#9a2a1e',border='#1a120c',band=(0.0,0.05),folds=20)))
         # coraza de lino (linothorax): rígida, de la cintura a las axilas, con pteryges (tiras) abajo
@@ -1087,12 +1131,12 @@ def _build(kind):
         rigid.append((sh,'forearm.L'))
         sp=spear();smart_uv(sp);set_mat(sp,material('madera',plain_tex('madera','#6b4a2e',0.15)))
         sp.location=Vector(J['fin.R'])+Vector((0,-0.02,0.05));sp.rotation_euler=(math.radians(-8),0,0);rigid.append((sp,'hand.R'))
-    elif kind=='mujer':
+    elif bk=='mujer':
         # quitón jonio largo (hasta los pies), con mangas abrochadas, e himation por encima (Hope, láms. 50-60; korai de la Acrópolis)
         ch=garment('quiton',body,0.03,1.5,0.012,folds=34,famp=0.006,flare=0.07,skirt=True,top=lambda u:1.505+0.06*abs(math.sin(u*TAU))**2-0.05*max(0,math.cos(u*TAU))**3)
         set_mat(ch,material('quiton',cloth_tex('quiton','#ece4d4',border='#a8392b',band=(0.0,0.04),folds=34,neck='#a8392b')))
         hm=garment('himation',body,0.3,1.5,0.03,folds=12,famp=0.024,flare=0.12,top=lambda u:1.17+0.13*(0.5+0.5*math.sin(u*TAU))**1.3,skirt=True,over=ch)
-        set_mat(hm,material('himation',cloth_tex('himation','#d6d6da',border='#3a3a46',band=(0.0,0.045),folds=12)))
+        set_mat(hm,material('himation',cloth_tex('himation_fem','#d6d6da',border='#3a3a46',band=(0.0,0.045),folds=12,dots='#4a3550')))
         e1=drape_end('himation_extremo',[(0.08,0.02,1.53),(0.095,-0.08,1.49),(0.11,-0.16,1.35),(0.125,-0.2,1.05),(0.135,-0.215,0.8)],0.16,folds=2.5,famp=0.02,snug=[body]+pieces,gap=0.04)
         e2=drape_end('himation_espalda',[(0.11,0.08,1.5),(0.15,0.15,1.3),(0.16,0.19,1.0),(0.16,0.2,0.75)],0.22,folds=3,famp=0.02,snug=[body]+pieces,gap=0.04)
         for e in(e1,e2):set_mat(e,hm.data.materials[0]);pieces.append(e)
@@ -1100,7 +1144,7 @@ def _build(kind):
         for k,sg in(('L',1),('R',-1)):
             sl,bt=ionic_sleeve('manga',sg,J['sho.'+k],J['elb.'+k]);set_mat(sl,ch.data.materials[0]);pieces.append(sl)
             set_mat(bt,material('oro',plain_tex('oro','#d9a93a',0.1),metal=0.9,rough=0.3));pieces.append(bt)
-    elif kind=='obrero':
+    elif bk=='obrero':
         # exomis: túnica corta de trabajo, abrochada en el hombro izquierdo, que deja al aire el hombro y el pecho derechos; cinturón y pilos de fieltro
         ex=garment('exomis',body,0.62,1.5,0.016,folds=16,famp=0.008,flare=0.04,skirt=True,
             top=lambda u:1.24+0.27*min(1,max(0,(math.sin(u*TAU)+0.6)/1.0))**1.2)
@@ -1121,6 +1165,7 @@ def _build(kind):
         for k in range(NS):b2.faces.new((rings[-1][k],rings[-1][(k+1)%NS],tip))
         b2.faces.new(rings[0][::-1]);bmesh.ops.recalc_face_normals(b2,faces=b2.faces)
         hsl=[o for o in pieces if o.name.startswith(kind+'_pelo')]
+        if K.get('nopilos'):hsl=[]
         for o in hsl:   # el pelo que quedaría por fuera del pilos se mete dentro (y lo que queda tapado se borra)
             for v in o.data.vertices:
                 h=v.co.z-(HC.z+0.04)
@@ -1128,8 +1173,10 @@ def _build(kind):
                 k=1-0.7*h/0.13;ex=math.sqrt((v.co.x/(rx*k))**2+((v.co.y-cy)/(ry*k))**2)
                 if ex>0.9:v.co.x*=0.9/ex;v.co.y=cy+(v.co.y-cy)*0.9/ex
             o.data.update()
-        pl=obj_from_bm('pilos',b2);smart_uv(pl);hide_covered(hsl[0],[pl],maxd=0.06) if hsl else None;set_mat(pl,material('fieltro',plain_tex('fieltro','#8a7350',0.2)));rigid.append((pl,'head'))
-    elif kind=='togado':
+        pl=obj_from_bm('pilos',b2)
+        if K.get('nopilos'):bpy.data.objects.remove(pl)
+        else:smart_uv(pl);hide_covered(hsl[0],[pl],maxd=0.06) if hsl else None;set_mat(pl,material('fieltro',plain_tex('fieltro','#8a7350',0.2)));rigid.append((pl,'head'))
+    elif bk=='togado':
         # túnica blanca hasta la rodilla y toga de lana (toga virilis), larga y envolvente, con el extremo sobre el hombro izquierdo
         tu=garment('tunica',body,0.55,1.5,0.012,folds=18,famp=0.007,flare=0.04,skirt=True,top=lambda u:1.505+0.06*abs(math.sin(u*TAU))**2-0.05*max(0,math.cos(u*TAU))**3)
         set_mat(tu,material('tunica',cloth_tex('tunica','#ece6d8',folds=18)));pieces.append(tu)
@@ -1140,7 +1187,7 @@ def _build(kind):
         e1=drape_end('toga_extremo',[(0.08,0.02,1.54),(0.1,-0.09,1.49),(0.12,-0.18,1.32),(0.13,-0.23,1.0),(0.14,-0.25,0.65),(0.145,-0.255,0.35)],0.22,folds=3,famp=0.03,snug=[body]+pieces,gap=0.04)
         e2=drape_end('toga_espalda',[(0.11,0.08,1.51),(0.15,0.16,1.3),(0.17,0.21,0.95),(0.17,0.23,0.55)],0.28,folds=3,famp=0.025,snug=[body]+pieces,gap=0.04)
         for e in(e1,e2):set_mat(e,tg.data.materials[0]);pieces.append(e)
-    elif kind=='romana':
+    elif bk=='romana':
         # túnica con mangas, estola encima (vestido largo sin mangas, con tirantes) y palla (manto)
         tu=garment('tunica',body,0.04,1.5,0.011,folds=26,famp=0.005,flare=0.06,skirt=True,top=lambda u:1.505+0.06*abs(math.sin(u*TAU))**2-0.05*max(0,math.cos(u*TAU))**3)
         set_mat(tu,material('tunica',cloth_tex('tunica','#ece6d8',folds=26)));pieces.append(tu)
@@ -1153,10 +1200,10 @@ def _build(kind):
             for v in ep.data.vertices:v.co.x=v.co.x*0.45+0.06*sg
             set_mat(ep,st.data.materials[0]);pieces.append(ep)
         pa=garment('palla',body,0.35,1.5,0.03,folds=11,famp=0.024,flare=0.12,top=lambda u:1.18+0.14*(0.5+0.5*math.sin(u*TAU))**1.3,skirt=True,over=st)
-        set_mat(pa,material('palla',cloth_tex('palla','#d6d6da',border='#3a3a46',band=(0.0,0.04),folds=11)));pieces.append(pa)
+        set_mat(pa,material('palla',cloth_tex('palla','#d6d6da',border='#3a3a46',band=(0.0,0.04),folds=11,dots='#6a4a2a')));pieces.append(pa)
         e1=drape_end('palla_extremo',[(0.08,0.02,1.53),(0.095,-0.08,1.49),(0.11,-0.16,1.35),(0.125,-0.2,1.05),(0.135,-0.215,0.8)],0.16,folds=2.5,famp=0.02,snug=[body]+pieces,gap=0.04)
         set_mat(e1,pa.data.materials[0]);pieces.append(e1)
-    elif kind=='legionario':
+    elif bk=='legionario':
         # túnica roja corta, lorica segmentata (bandas de hierro), hombreras de láminas, casco de tipo imperial-gálico, scutum curvo, gladius y caligae
         tu=garment('tunica',body,0.62,1.5,0.012,folds=18,famp=0.007,flare=0.04,skirt=True,top=lambda u:1.505+0.06*abs(math.sin(u*TAU))**2-0.05*max(0,math.cos(u*TAU))**3)
         set_mat(tu,material('tunica_roja',cloth_tex('tunica_roja','#9a2a1e',folds=18)));pieces.append(tu)
@@ -1170,7 +1217,7 @@ def _build(kind):
         sc,img=scutum();set_mat(sc,material('scutum',img,rough=0.5))
         fa=Vector(J['elb.L']).lerp(Vector(J['wri.L']),0.5);sc.location=fa+Vector((0.08,-0.07,0.0));rigid.append((sc,'forearm.L'))
         gl=gladius();smart_uv(gl);set_mat(gl,material('vaina',plain_tex('vaina','#5a3d26',0.15),rough=0.6));rigid.append((gl,'hips'))
-    elif kind=='tunicado':
+    elif bk=='tunicado':
         # el romano de a pie (artesanos, bataneros, mozos, esclavos): túnica de lana sin teñir hasta la rodilla, ceñida con un cinturón,
         # mangas cortas; sin manto. En el 80 d.C. los hombres van afeitados y con el pelo corto (la moda de Tito). Carcopino, cap. VII
         tu=garment('tunica',body,0.6,1.5,0.012,folds=20,famp=0.008,flare=0.05,skirt=True,top=lambda u:1.505+0.06*abs(math.sin(u*TAU))**2-0.05*max(0,math.cos(u*TAU))**3)
@@ -1206,13 +1253,13 @@ def _build(kind):
     ropa=byn('quiton','quiton_corto','himation','himation_extremo','himation_espalda','manga','coraza','pteryges','pteryges_b','greba','hombrera','exomis','tunica','toga','toga_extremo','toga_espalda','estola','palla','palla_extremo','lorica','hombrera_hierro')
     # la ropa ajustada (exomis, túnicas cortas, quitón corto, coraza) solo borra la piel que tiene pegada (5 cm); la holgada, hasta 12 cm.
     # Antes, junto al borde del exomis se borraba piel que se ve (huecos en el pecho del obrero)
-    AJ=('exomis','quiton_corto','coraza','lorica','greba','hombrera','hombrera_hierro','pteryges','pteryges_b')+(('tunica',) if kind in('tunicado','legionario') else ())
+    AJ=('exomis','quiton_corto','coraza','lorica','greba','hombrera','hombrera_hierro','pteryges','pteryges_b')+(('tunica',) if bk in('tunicado','legionario') else ())
     if body.get('mh'):   # la cabeza no baja más allá del cuello: debajo está el cuerpo de MakeHuman (y la textura de la barba manchaba los hombros)
         zc=J['neck'][2]-0.035
         for o in byn(kind+'_cabeza'):
             bm=bmesh.new();bm.from_mesh(o.data);mw=o.matrix_world;dead=[f for f in bm.faces if all((mw@v.co).z<zc for v in f.verts)]
             bmesh.ops.delete(bm,geom=dead,context='FACES');bm.to_mesh(o.data);bm.free();o.data.update();print('cabeza recortada',o.name,len(dead))
-    SH=kind not in('obrero','hoplita')   # con mangas (el obrero lleva un hombro al aire; el hoplita, hombreras)
+    SH=bk not in('obrero','hoplita')   # con mangas (el obrero lleva un hombro al aire; el hoplita, hombreras)
     n=hide_covered(body,[o for o in ropa if o.name.split('.')[0] not in AJ],maxd=0.12,erode=3,shoulder=SH,keep_arms=True)
     n+=hide_covered(body,[o for o in ropa if o.name.split('.')[0] in AJ],maxd=0.05,erode=3,shoulder=SH,keep_arms=True,edge_in=0.012)   # hasta 12 cm: la toga, el manto y las mangas holgadas se separan del cuerpo más de 5 cm, y la piel de debajo asomaba al moverse
     # los extremos del manto no cuentan: cuelgan sueltos y, al moverse, dejaban ver el hueco donde se había borrado la túnica
@@ -1225,7 +1272,7 @@ def _build(kind):
     return arm
 
 ARMS={}
-for k in(sys.argv[sys.argv.index('--')+1].split(',') if '--' in sys.argv else ['ciudadano','hoplita','mujer','obrero','togado','romana','legionario','tunicado']):ARMS[k]=build(k)
+for k in(sys.argv[sys.argv.index('--')+1].split(',') if '--' in sys.argv else ['ciudadano','hoplita','mujer','obrero','togado','romana','legionario','tunicado','anciano','joven','esclavo','anciana','senex','servus']):ARMS[k]=build(k)
 # diagnóstico de ropa que se atraviesa (NOSTOS_ROPA=1): en cada fotograma del paso y del reposo, cuántos vértices de una capa de abajo
 # quedan por fuera de la de encima (en reposo estaban tapados). No exporta nada.
 BADP=[]

@@ -326,4 +326,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `319_chromebook_4.js` | 54 | CHROMEBOOK, CUARTA RONDA (4/12): 15 imágenes/s en un Chromebook real |
 | `320_memoria.js` | 111 | MEMORIA (4/12): los destinos, fundidos en pocas mallas<br>PERSONAS: directamente con la figura de una malla (nivel bajo)<br>RELIEVES DE LOS DESTINOS: lo que sobra, fuera (nivel bajo) |
 | `321_personas_de_blender.js` | 22 | MÁS PERSONAS CON LA FIGURA DE BLENDER (4/12) |
+| `322_personas_vivas.js` | 38 | PERSONAS MÁS VIVAS Y MÁS VARIADAS (4/12, ronda 12 de los modelos) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
