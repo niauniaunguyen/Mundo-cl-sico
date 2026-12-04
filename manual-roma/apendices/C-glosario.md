@@ -1,0 +1,105 @@
+# Apéndice C. Glosario
+
+[← Índice](../README.md)
+
+- **Ager publicus**: tierra pública del Estado romano, procedente de la conquista.
+- **Annona**: abastecimiento de grano a Roma; en el Bajo Imperio, impuesto en especie para el ejército y la corte.
+- **Atrio (*atrium*)**: sala central de la *domus*, con abertura en el techo (*compluvium*) y estanque (*impluvium*).
+- **Auctoritas**: prestigio personal que daba influencia sin poder formal.
+- **Augur**: sacerdote que interpretaba los auspicios.
+- **Auspicios**: observación de signos (aves, rayos, pollos sagrados) para conocer la aprobación divina.
+- **Basílica**: gran sala cubierta del Foro para la justicia y los negocios; después, tipo de iglesia.
+- **Bula (*bulla*)**: amuleto que llevaban los niños libres hasta la mayoría de edad.
+- **Calendas, nonas, idus**: días fijos del mes romano (1; 5 o 7; 13 o 15).
+- **Caldarium, tepidarium, frigidarium**: salas caliente, templada y fría de las termas.
+- **Cardo y decumano**: calles principales norte-sur y este-oeste de una ciudad o campamento planificado.
+- **Censor / censo**: magistrado que registraba a los ciudadanos y sus bienes cada cinco años.
+- **Centuria**: unidad de voto en los comicios centuriados; unidad militar de 80 hombres en la legión imperial.
+- **Centuriación**: división del terreno en parcelas cuadradas regulares.
+- **Cliente / patrono**: relación de dependencia y protección mutua.
+- **Cognomen**: tercer nombre romano, de rama familiar o apodo.
+- **Cohorte**: unidad táctica de la legión (unos 480 hombres; la primera, doble).
+- **Collegium**: asociación (profesional, religiosa o funeraria).
+- **Colonia**: ciudad fundada por Roma con ciudadanos (o latinos).
+- **Colonato**: régimen de los campesinos arrendatarios (*coloni*), ligados a la tierra en el Bajo Imperio.
+- **Comicios (*comitia*)**: asambleas del pueblo romano.
+- **Cónsul**: magistrado supremo de la República, dos por año.
+- **Contio**: reunión informativa del pueblo, sin votación.
+- **Cursus honorum**: carrera escalonada de las magistraturas.
+- **Cursus publicus**: servicio estatal de postas y correo.
+- **Damnatio memoriae**: borrado del recuerdo de un personaje condenado (término moderno).
+- **Decurión**: miembro del consejo municipal.
+- **Denario**: moneda de plata (4 sestercios).
+- **Dictador**: magistrado extraordinario con plenos poderes durante 6 meses como máximo.
+- **Dominado**: término moderno para el régimen imperial desde Diocleciano.
+- **Domus**: casa urbana unifamiliar; también la familia o linaje.
+- **Edil**: magistrado encargado de calles, mercados, abastecimiento y juegos.
+- **Equites (caballeros)**: segundo orden de la sociedad romana.
+- **Evergetismo**: donaciones de los ricos a su ciudad a cambio de honores.
+- **Fasces**: haz de varas (con hacha fuera del *pomerium*) que portaban los lictores, símbolo del *imperium*.
+- **Fasti**: calendarios; también listas de magistrados.
+- **Flamen**: sacerdote de un dios concreto.
+- **Foro**: plaza pública central de la ciudad.
+- **Garum**: salsa de pescado fermentado.
+- **Gens**: grupo de familias con un nombre y un antepasado común.
+- **Genius**: espíritu protector de un hombre, un lugar o un grupo.
+- **Gladius**: espada corta del legionario.
+- **Honestiores / humiliores**: categorías jurídicas de privilegiados y humildes en el Imperio.
+- **Imagines**: máscaras de cera de los antepasados en las casas nobles.
+- **Imperium**: poder de mando militar y judicial de los magistrados superiores.
+- **Insula**: bloque de viviendas de alquiler; también una unidad de alquiler.
+- **Ius gentium**: derecho aplicable a todos los pueblos, desarrollado por el pretor peregrino.
+- **Lares y Penates**: dioses protectores de la casa.
+- **Legado (*legatus*)**: delegado o comandante nombrado; gobernador de las provincias imperiales.
+- **Legión**: unidad militar principal (unos 5000 hombres en el Alto Imperio).
+- **Liberto**: antiguo esclavo manumitido.
+- **Lictor**: escolta de un magistrado, portador de las fasces.
+- **Limes**: frontera fortificada del imperio.
+- **Ludi**: juegos públicos (carreras, teatro).
+- **Manumisión**: liberación de un esclavo.
+- **Manus**: poder del marido sobre la esposa en el matrimonio arcaico.
+- **Matrona**: mujer casada respetable.
+- **Miliario**: columna que indicaba las millas en las calzadas.
+- **Mos maiorum**: costumbre de los antepasados, la norma moral y política.
+- **Municipio**: ciudad integrada en el Estado romano con autogobierno.
+- **Munera**: combates de gladiadores (en origen, regalos funerarios).
+- **Nobilitas**: aristocracia patricio-plebeya con antepasados cónsules.
+- **Nomen**: nombre gentilicio (segundo nombre romano).
+- **Novus homo**: el primero de su familia en llegar al consulado (o al Senado).
+- **Optimates / populares**: estilos políticos de la República tardía (pro Senado o pro asambleas).
+- **Orden ecuestre, senatorial, decurional**: grupos privilegiados definidos por el censo y el rango.
+- **Paterfamilias**: cabeza de la familia, con potestad sobre sus descendientes.
+- **Patricios / plebeyos**: grupos de la Roma arcaica y republicana.
+- **Pax deorum**: buena relación entre los dioses y la comunidad.
+- **Peculio**: patrimonio que administraba un hijo o un esclavo.
+- **Peregrino**: libre no ciudadano romano.
+- **Peristilo**: jardín porticado de la casa.
+- **Pietas**: deber hacia los dioses, la patria y la familia.
+- **Pomerium**: límite sagrado de la ciudad de Roma.
+- **Pontífice máximo**: jefe del colegio de pontífices y de la religión pública.
+- **Praenomen**: nombre personal (primer nombre romano).
+- **Pretor**: magistrado judicial y militar, inferior al cónsul.
+- **Pretorianos**: guardia del emperador.
+- **Princeps**: «primer ciudadano», título del emperador en el Principado.
+- **Procónsul / propretor**: magistrado con mando prorrogado, normalmente gobernador provincial.
+- **Procurador**: funcionario ecuestre o liberto del emperador, sobre todo financiero.
+- **Provincia**: territorio administrado por un gobernador romano.
+- **Publicanos**: contratistas privados de impuestos y obras públicas.
+- **Questor (cuestor)**: magistrado financiero, primer escalón del *cursus honorum*.
+- **Res publica**: «la cosa pública», el Estado.
+- **Rostra**: tribuna de oradores del Foro, decorada con espolones de naves.
+- **Senado**: consejo de ex magistrados.
+- **Sestercio**: moneda de cuenta habitual (1/4 de denario).
+- **Sigillata (*terra sigillata*)**: cerámica fina roja de mesa.
+- **SPQR**: *Senatus Populusque Romanus*, «el Senado y el pueblo romano».
+- **Stola**: vestido de la matrona.
+- **Tablinum**: despacho del amo de la casa.
+- **Toga**: manto del ciudadano romano.
+- **Tribuno de la plebe**: magistrado plebeyo con derecho de veto y sacrosantidad.
+- **Tribuno militar**: oficial de la legión.
+- **Triclinio**: comedor con tres lechos.
+- **Triunfo**: desfile del general victorioso hasta el Capitolio.
+- **Vestales**: sacerdotisas de Vesta, guardianas del fuego sagrado.
+- **Vigiles**: bomberos y guardias nocturnos de Roma.
+- **Villa**: finca rural, explotación agrícola o residencia de recreo.
+- **Virtus**: valor, excelencia viril.

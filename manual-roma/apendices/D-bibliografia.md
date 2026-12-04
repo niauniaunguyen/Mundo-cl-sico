@@ -1,0 +1,230 @@
+# Apéndice D. Bibliografía comentada: los especialistas
+
+[← Índice](../README.md)
+
+Lista de los especialistas citados en el manual, por temas. Se indica la traducción española cuando existe y ★ en las lecturas más recomendables para empezar.
+
+## 1. Obras generales y manuales
+
+- ★ **Mary Beard** (Cambridge), *SPQR. Una historia de la antigua Roma* (Crítica, 2016). Brillante, crítica y accesible; de los orígenes al 212 d.C.
+- ★ **Pierre Grimal**, *La civilización romana* (Paidós, 1999; orig. 1960). Clásico francés sobre la vida y la mentalidad.
+- **Juan Manuel Roldán Hervás**, *Historia de Roma* (Ediciones Universidad de Salamanca, 1995). Manual universitario español de referencia.
+- **J. M. Roldán, J. M. Blázquez y A. del Castillo**, *Historia de Roma* (2 vols., Cátedra, 1989-1995).
+- **F. J. Lomas Salmonte y P. López Barja de Quiroga**, *Historia de Roma* (Akal, 2004).
+- **Gonzalo Bravo**, *Historia de la Roma antigua* (Alianza, 1998).
+- **Theodor Mommsen**, *Historia de Roma* (1854-1856; varias eds. esp.). Premio Nobel de Literatura 1902.
+- **Edward Gibbon**, *Historia de la decadencia y caída del Imperio romano* (1776-1788; varias eds. esp.).
+- ***The Cambridge Ancient History***, vols. VII.2 a XIV (2.ª ed., 1984-2005). La obra colectiva de referencia.
+- **Simon Hornblower, Antony Spawforth y Esther Eidinow** (eds.), *The Oxford Classical Dictionary* (4.ª ed., 2012; en línea).
+- **Peter Garnsey y Richard Saller**, *El Imperio romano: economía, sociedad y cultura* (Crítica, 1991; 2.ª ed. inglesa 2014).
+- **Christopher Kelly**, *The Roman Empire: A Very Short Introduction* (2006).
+
+## 2. Orígenes y República
+
+- ★ **Tim J. Cornell**, *Los orígenes de Roma, c. 1000-264 a.C.* (Crítica, 1999).
+- **Gary Forsythe**, *A Critical History of Early Rome* (2005).
+- **Andrea Carandini**, *La nascita di Roma* (1997); *Roma. Il primo giorno* (2007).
+- **Christopher Smith**, *Early Rome and Latium* (1996).
+- **Kurt Raaflaub** (ed.), *Social Struggles in Archaic Rome* (1986; 2.ª ed. 2005).
+- **William V. Harris**, *War and Imperialism in Republican Rome 327-70 B.C.* (1979).
+- **Arthur Eckstein**, *Mediterranean Anarchy, Interstate War, and the Arrival of Rome* (2006).
+- **Ernst Badian**, *Foreign Clientelae* (1958); *Publicans and Sinners* (1972).
+- **Keith Hopkins**, *Conquerors and Slaves* (1978).
+- **Adrian Goldsworthy**, *Las guerras púnicas* (Ariel, 2002); *César* (La Esfera de los Libros, 2007).
+- **Serge Lancel**, *Aníbal* (Crítica, 1997); **Pedro Barceló**, *Aníbal de Cartago* (Alianza, 2000); **Richard Miles**, *Cartago debe ser destruida* (Pasado & Presente, 2011).
+- **Ronald Syme**, *La revolución romana* (Taurus, 1989; Crítica, 2010).
+- **Erich Gruen**, *The Last Generation of the Roman Republic* (1974).
+- **Peter A. Brunt**, *Conflictos sociales en la República romana* (Eudeba, 1973); *Italian Manpower* (1971); *The Fall of the Roman Republic* (1988).
+- **Fergus Millar**, *The Crowd in Rome in the Late Republic* (1998).
+- **Henrik Mouritsen**, *Plebs and Politics in the Late Roman Republic* (2001).
+- **Karl-Joachim Hölkeskamp**, *Reconstructing the Roman Republic* (2010).
+- **Harriet Flower**, *Roman Republics* (2010); (ed.) *The Cambridge Companion to the Roman Republic* (2004, 2014).
+- **Andrew Lintott**, *The Constitution of the Roman Republic* (1999).
+- **Claude Nicolet**, *The World of the Citizen in Republican Rome* (1980; orig. 1976).
+- **Elizabeth Rawson**, *Intellectual Life in the Late Roman Republic* (1985).
+- **Edward J. Watts**, *República mortal* (Galaxia Gutenberg, 2019).
+- **Tom Holland**, *Rubicón* (Planeta, 2004). Divulgación.
+- **Mary Beard**, *The Roman Triumph* (2007).
+
+## 3. Imperio
+
+- **Fergus Millar**, *The Emperor in the Roman World* (1977); *El Imperio romano y sus pueblos limítrofes* (Siglo XXI).
+- ★ **Mary Beard**, *Emperador de Roma* (Crítica, 2023).
+- ★ **Paul Zanker**, *Augusto y el poder de las imágenes* (Alianza, 1992).
+- **Karl Galinsky**, *Augustan Culture* (1996).
+- **Andrew Wallace-Hadrill**, *Rome's Cultural Revolution* (2008).
+- **Werner Eck**, *The Age of Augustus* (2003).
+- **Miriam Griffin**, *Nero: The End of a Dynasty* (1984).
+- **Aloys Winterling**, *Calígula* (2003; ed. inglesa 2011).
+- **Anthony R. Birley**, *Hadrian: The Restless Emperor* (1997); *Marcus Aurelius* (1966, 1987).
+- **Clifford Ando**, *Imperial Ideology and Provincial Loyalty in the Roman Empire* (2000); *Imperial Rome AD 193 to 284* (2012).
+- **Olivier Hekster**, *Rome and Its Empire, AD 193-284* (2008).
+- **Richard Talbert**, *The Senate of Imperial Rome* (1984).
+- ★ **Kyle Harper**, *El fatal destino de Roma* (Crítica, 2019).
+
+## 4. Antigüedad tardía y fin del Imperio
+
+- ★ **Peter Brown**, *El mundo en la Antigüedad tardía* (Taurus, 1989; orig. 1971).
+- **A. H. M. Jones**, *The Later Roman Empire 284-602* (1964).
+- **Averil Cameron**, *El Bajo Imperio romano (284-430 d.C.)* (Encuentro, 2001).
+- ★ **Peter Heather**, *La caída del Imperio romano* (Crítica, 2006).
+- ★ **Bryan Ward-Perkins**, *La caída de Roma y el fin de la civilización* (Espasa, 2007).
+- **Guy Halsall**, *Barbarian Migrations and the Roman West, 376-568* (2007).
+- **Walter Goffart**, *Barbarians and Romans, A.D. 418-584* (1980).
+- **Michael Kulikowski**, *Rome's Gothic Wars* (2007); *The Triumph of Empire* (2016); *The Tragedy of Empire* (2019).
+- **Alexander Demandt**, *Der Fall Roms* (1984).
+- **Christopher Kelly**, *Ruling the Later Roman Empire* (2004).
+- **Santiago Castellanos**, *Constantino. Crónica de un emperador* (Debate, 2010).
+- **Paul Veyne**, *El sueño de Constantino* (Paidós, 2008).
+- **Javier Arce**, *El último siglo de la España romana (284-409)* (Alianza, 1982); *Bárbaros y romanos en Hispania (400-507 A.D.)* (Marcial Pons, 2005); *Esperando a los árabes* (Marcial Pons, 2011).
+- **Anthony Kaldellis**, *Romanland* (2019); *The New Roman Empire* (2023).
+- **Alan Cameron**, *The Last Pagans of Rome* (2011).
+
+## 5. Instituciones, derecho y ejército
+
+- **Theodor Mommsen**, *Römisches Staatsrecht* (1871-1888).
+- **Fritz Schulz**, *Derecho romano clásico* (Bosch, 1960).
+- **John Crook**, *Law and Life of Rome* (1967).
+- **Barry Nicholas**, *An Introduction to Roman Law* (1962).
+- **Peter Stein**, *El derecho romano en la historia de Europa* (Siglo XXI, 2001).
+- **Bruce W. Frier**, *The Rise of the Roman Jurists* (1985).
+- **Alan Watson**, *The Law of the Ancient Romans* (1970).
+- **Juan Iglesias**, *Derecho romano* (Ariel, muchas ediciones).
+- **Álvaro d'Ors**, *Derecho privado romano* (EUNSA, muchas ediciones).
+- **Aldo Schiavone**, *Ius. La invención del derecho en Occidente* (Adriana Hidalgo, 2009).
+- **Jill Harries**, *Law and Empire in Late Antiquity* (1999).
+- **Peter Garnsey**, *Social Status and Legal Privilege in the Roman Empire* (1970).
+- **Lawrence Keppie**, *The Making of the Roman Army* (1984).
+- ★ **Adrian Goldsworthy**, *El ejército romano* (Akal, 2005).
+- **Yann Le Bohec**, *El ejército romano* (Ariel).
+- **Edward Luttwak**, *The Grand Strategy of the Roman Empire* (1976), y su crítica: **Benjamin Isaac**, *The Limits of Empire* (1990); **C. R. Whittaker**, *Frontiers of the Roman Empire* (1994).
+- **Sara Elise Phang**, *The Marriage of Roman Soldiers* (2001).
+- **Alan Bowman**, *Life and Letters on the Roman Frontier* (1994).
+
+## 6. Provincias e Hispania
+
+- **Greg Woolf**, *Becoming Roman* (1998).
+- **Martin Millett**, *The Romanization of Britain* (1990).
+- **David Mattingly**, *Imperialism, Power and Identity* (2011).
+- **Andrew Lintott**, *Imperium Romanum* (1993).
+- **Antonio García y Bellido**, *España y los españoles hace dos mil años* (1945); *Arte romano* (CSIC, 1955).
+- **José María Blázquez**, *Historia económica de la Hispania romana* (1978).
+- ★ **Leonard A. Curchin**, *España romana: conquista y asimilación* (Gredos, 1996).
+- **John S. Richardson**, *Hispania y los romanos* (Crítica, 1998).
+- **Julio Mangas**, *Esclavos y libertos en la España romana* (1971).
+- **Patrick Le Roux**, *Romains d'Espagne* (1995).
+- **José Remesal Rodríguez**, *La annona militaris y la exportación de aceite bético a Germania* (1986).
+- **Antonio Caballos Rufino**, sobre Itálica, la Bética y sus bronces jurídicos; con W. Eck y F. Fernández, *El senadoconsulto de Gneo Pisón padre* (Universidad de Sevilla, 1996).
+- **Julián González**, edición de la *Lex Irnitana* (*JRS* 76, 1986).
+
+## 7. Sociedad, familia, mujeres, esclavitud
+
+- **Géza Alföldy**, *Historia social de Roma* (Alianza, 1987).
+- **Ramsay MacMullen**, *Roman Social Relations* (1974).
+- **Richard Saller**, *Personal Patronage under the Early Empire* (1982); *Patriarchy, Property and Death in the Roman Family* (1994).
+- **Andrew Wallace-Hadrill** (ed.), *Patronage in Ancient Society* (1989).
+- **Paul Veyne**, *El pan y el circo* (Paidós); «El Imperio romano», en *Historia de la vida privada*, vol. 1 (Taurus, 1987).
+- ★ **Robert Knapp**, *Los olvidados de Roma* (Ariel, 2011).
+- **Keith Hopkins**, *Death and Renewal* (1983).
+- **Walter Scheidel y Steven Friesen**, «The Size of the Economy and the Distribution of Income in the Roman Empire» (*JRS* 99, 2009).
+- **Susan Treggiari**, *Roman Marriage* (1991).
+- **Suzanne Dixon**, *The Roman Mother* (1988); *The Roman Family* (1992); *Reading Roman Women* (2001).
+- **Beryl Rawson** (ed.), *The Family in Ancient Rome* (1986); *Children and Childhood in Roman Italy* (2003).
+- **Keith Bradley**, *Discovering the Roman Family* (1991); *Slaves and Masters in the Roman Empire* (1984); *Slavery and Society at Rome* (1994).
+- **Christian Laes**, *Children in the Roman Empire* (2011).
+- **Tim Parkin**, *Demography and Roman Society* (1992); *Old Age in the Roman World* (2003).
+- **Jane F. Gardner**, *Women in Roman Law and Society* (1986).
+- ★ **Sarah B. Pomeroy**, *Diosas, rameras, esposas y esclavas* (Akal, 1987).
+- **Mary R. Lefkowitz y Maureen B. Fant**, *Women's Life in Greece and Rome* (4.ª ed., 2016).
+- **Emily Hemelrijk**, *Matrona Docta* (1999); *Hidden Lives, Public Personae* (2015).
+- **Patricia González Gutiérrez**, *Soror. Mujeres en Roma* (Desperta Ferro, 2021).
+- **Moses I. Finley**, *Esclavitud antigua e ideología moderna* (Crítica, 1982).
+- **Sandra Joshel**, *Slavery in the Roman World* (2010).
+- **Henrik Mouritsen**, *The Freedman in the Roman World* (2011).
+- **Kyle Harper**, *Slavery in the Late Roman World* (2011); *From Shame to Sin* (2013).
+- **Pedro López Barja de Quiroga**, *Historia de la manumisión en Roma* (Gredos, 2007).
+- **Craig Williams**, *Roman Homosexuality* (1999, 2010); **Amy Richlin**, *The Garden of Priapus* (1983); **Thomas McGinn**, *Prostitution, Sexuality, and the Law in Ancient Rome* (1998).
+
+## 8. Vida cotidiana
+
+- ★ **Jérôme Carcopino**, *La vida cotidiana en Roma en el apogeo del Imperio* (Temas de Hoy, 1989; orig. 1939). Clásico, pero hay que leerlo con espíritu crítico.
+- **Florence Dupont**, *La vida cotidiana del ciudadano romano durante la República* (Temas de Hoy, 1992).
+- **Ugo Enrico Paoli**, *Urbs. La vida en la Roma antigua* (Iberia, varias eds.).
+- ★ **Néstor F. Marqués**, *Un año en la antigua Roma* (Espasa, 2018).
+- **Alberto Angela**, *Un día en la antigua Roma* (La Esfera de los Libros, 2009).
+- ★ **Mary Beard**, *Pompeya* (Crítica, 2009).
+- **Andrew Wallace-Hadrill**, *Houses and Society in Pompeii and Herculaneum* (1994).
+- **Jerry Toner**, *Popular Culture in Ancient Rome* (2009); *Leisure and Ancient Rome* (1995).
+- **Jo-Ann Shelton**, *As the Romans Did: A Sourcebook in Roman Social History* (2.ª ed., 1998). Excelente antología de fuentes.
+- **A. Trevor Hodge**, *Roman Aqueducts and Water Supply* (1992).
+- **Ann Koloski-Ostrow**, *The Archaeology of Sanitation in Roman Italy* (2015).
+- **Fikret Yegül**, *Baths and Bathing in Classical Antiquity* (1992); **Garrett Fagan**, *Bathing in Public in the Roman World* (1999).
+- **Emily Gowers**, *The Loaded Table* (1993); **Andrew Dalby**, *Empire of Pleasures* (2000); **Peter Garnsey**, *Food and Society in Classical Antiquity* (1999); **Sally Grainger y Christopher Grocock**, *Apicius* (2006).
+- **Judith L. Sebesta y Larissa Bonfante** (eds.), *The World of Roman Costume* (1994); **Kelly Olson**, *Dress and the Roman Woman* (2008).
+- **Valerie Hope**, *Roman Death* (2009); **J. M. C. Toynbee**, *Death and Burial in the Roman World* (1971).
+- **Thomas Wiedemann**, *Emperors and Gladiators* (1992); **Alison Futrell**, *Blood in the Arena* (1997); **Donald Kyle**, *Spectacles of Death in Ancient Rome* (1998); **Keith Hopkins y Mary Beard**, *El Coliseo* (Planeta, 2006); **Alfonso Mañas**, *Gladiadores* (Ariel, 2013).
+- **Lionel Casson**, *Travel in the Ancient World* (1974); *Las bibliotecas del mundo antiguo* (Bellaterra, 2003).
+- **Henri-Irénée Marrou**, *Historia de la educación en la Antigüedad* (Akal, 1985); **Stanley Bonner**, *Education in Ancient Rome* (1977); **William V. Harris**, *Ancient Literacy* (1989).
+- **Vivian Nutton**, *Ancient Medicine* (2004, 2013); **Ralph Jackson**, *Doctors and Diseases in the Roman Empire* (1988); **Susan Mattern**, *The Prince of Medicine* (2013).
+- **Denis Feeney**, *Caesar's Calendar* (2007); **H. H. Scullard**, *Festivals and Ceremonies of the Roman Republic* (1981).
+
+## 9. Economía
+
+- **Moses I. Finley**, *La economía de la Antigüedad* (FCE, 1974).
+- **Michael Rostovtzeff**, *Historia social y económica del Imperio romano* (Espasa-Calpe, 1937).
+- **W. Scheidel, I. Morris y R. Saller** (eds.), *The Cambridge Economic History of the Greco-Roman World* (2007).
+- **Peter Temin**, *The Roman Market Economy* (2013).
+- **Kevin Greene**, *The Archaeology of the Roman Economy* (1986).
+- **Alan Bowman y Andrew Wilson** (eds.), *Quantifying the Roman Economy* (2009).
+- **Richard Duncan-Jones**, *Money and Government in the Roman Empire* (1994).
+- **Jean Andreau**, *Banking and Business in the Roman World* (1999).
+- **Paul Erdkamp**, *The Grain Market in the Roman Empire* (2005).
+- **Keith Hopkins**, «Taxes and Trade in the Roman Empire» (*JRS* 70, 1980).
+
+## 10. Religión y pensamiento
+
+- ★ **Mary Beard, John North y Simon Price**, *Religions of Rome* (2 vols., 1998).
+- **John Scheid**, *La religion des Romains* (1998); *Quand faire, c'est croire* (2005).
+- **Jörg Rüpke**, *Religion of the Romans* (2007); *Pantheon* (2018).
+- **Georges Dumézil**, *La religion romaine archaïque* (1966).
+- **Simon Price**, *Rituals and Power* (1984).
+- **Franz Cumont**, *Las religiones orientales y el paganismo romano* (Akal, 1987).
+- **Jaime Alvar**, *Los misterios* (Crítica, 2001); *Romanising Oriental Gods* (2008).
+- **Robert Turcan**, *Los cultos orientales en el mundo romano* (Biblioteca Nueva, 2001).
+- **Fritz Graf**, *Magic in the Ancient World* (1997); **John Gager**, *Curse Tablets and Binding Spells* (1992).
+- **Robin Lane Fox**, *Pagans and Christians* (1986).
+- **Ramsay MacMullen**, *Christianizing the Roman Empire* (1984).
+- **Keith Hopkins**, *A World Full of Gods* (1999).
+- **Rodney Stark**, *La expansión del cristianismo* (Trotta, 2009).
+- **Peter Brown**, *El cuerpo y la sociedad* (Muchnik, 1993); *Agustín de Hipona* (Acento, 2001); *Through the Eye of a Needle* (2012).
+- **Candida Moss**, *The Myth of Persecution* (2013).
+- **Martin Goodman**, *Rome and Jerusalem* (2007).
+- **Ramón Teja**, *Emperadores, obispos, monjes y mujeres* (Trotta, 1999).
+- ★ **Pierre Hadot**, *¿Qué es la filosofía antigua?* (FCE, 1998).
+- **A. A. Long**, *La filosofía helenística* (Alianza).
+- **Miriam Griffin y Jonathan Barnes** (eds.), *Philosophia Togata* (1989-1997).
+- **Martha Nussbaum**, *La terapia del deseo* (Paidós, 2003).
+
+## 11. Literatura, lengua, arte
+
+- ★ **Michael von Albrecht**, *Historia de la literatura romana* (Herder, 1997-1999).
+- **Gian Biagio Conte**, *Latin Literature: A History* (1994).
+- **Carmen Codoñer** (ed.), *Historia de la literatura latina* (Cátedra, 1997).
+- **L. D. Reynolds y N. G. Wilson**, *Copistas y filólogos* (Gredos, 1986).
+- **Gilbert Highet**, *La tradición clásica* (FCE, 1954).
+- **James Clackson y Geoffrey Horrocks**, *The Blackwell History of the Latin Language* (2007).
+- **J. N. Adams**, *Bilingualism and the Latin Language* (2003).
+- **Ranuccio Bianchi Bandinelli**, *Roma. Centro del poder* y *Roma. El fin del arte antiguo* (Aguilar).
+- **Jaś Elsner**, *Imperial Rome and Christian Triumph* (1998).
+- **Roger Ling**, *Roman Painting* (1991); **Katherine Dunbabin**, *Mosaics of the Greek and Roman World* (1999).
+- **J. B. Ward-Perkins**, *Roman Imperial Architecture* (1981); **William MacDonald**, *The Architecture of the Roman Empire* (1965-1986); **Mark Wilson Jones**, *Principles of Roman Architecture* (2000).
+- **Jean-Pierre Adam**, *La construcción romana* (Editorial de los Oficios, 1996).
+- **Filippo Coarelli**, *Rome and Environs: An Archaeological Guide* (2007).
+- **Lawrence Richardson Jr.**, *A New Topographical Dictionary of Ancient Rome* (1992).
+
+## 12. Divulgación de calidad y novela histórica
+
+- **Mary Beard**, *La herencia viva de los clásicos* (Crítica, 2013).
+- **Irene Vallejo**, *El infinito en un junco* (Siruela, 2019).
+- **Emma Southon**, *A Fatal Thing Happened on the Way to the Forum* (2021).
+- Novela: **Robert Graves**, *Yo, Claudio*; **Marguerite Yourcenar**, *Memorias de Adriano*; **Santiago Posteguillo**, trilogías de Escipión y de Trajano y la serie de Julio César; **Lindsey Davis**, la serie de Marco Didio Falco; **Steven Saylor**, *Roma sub rosa*.
