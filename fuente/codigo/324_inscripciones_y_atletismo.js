@@ -98,7 +98,9 @@ function jpVenueTalk(V,key){const z=jpz(),won=z.ev[key]||{},n=Object.keys(won).l
     V.ev.map(e=>[(won[e]?'✔ ':'')+JPEV[e].t,()=>jpEvent(e,V,key)]).concat([['Ahora no',()=>{}]]));}
 function jpEvWin(e,V,key,txt){const z=jpz();z.ev[key]=z.ev[key]||{};const first=!z.ev[key][e];z.ev[key][e]=1;const n=Object.keys(z.ev[key]).length;save();qAdd('ar',first?2:1,JPEV[e].t);cyPay(first?4:1,'Has ganado: '+JPEV[e].t);jpCrowd(1);
   const need=Math.min(3,V.ev.length);if(n>=need&&!z.crowns[key]){z.crowns[key]=1;save();qAdd('kl',3,'Corona');qAdd('ar',3,'Corona');
-    setTimeout(()=>jmDlg('❦',jpRO()?'El presidente de los juegos':'El agonoteta','¡'+JPC[V.crown].n[0].toUpperCase()+JPC[V.crown].n.slice(1)+'!','<p>Un heraldo grita tu nombre y el de tu ciudad. Te ponen '+JPC[V.crown].n+'.</p><p>'+JPC[V.crown].d+'</p><p class="sub">Fuentes: '+JPC[V.crown].src+'</p><p class="sub">Coronas: '+Object.keys(z.crowns).length+'.</p>',[['¡Gracias!',()=>{}]]),300);}}
+    JPM.pend=(()=>jmDlg('❦',jpRO()?'El presidente de los juegos':'El agonoteta','¡'+JPC[V.crown].n[0].toUpperCase()+JPC[V.crown].n.slice(1)+'!','<p>Un heraldo grita tu nombre y el de tu ciudad. Te ponen '+JPC[V.crown].n+'.</p><p>'+JPC[V.crown].d+'</p><p class="sub">Fuentes: '+JPC[V.crown].src+'</p><p class="sub">Coronas: '+Object.keys(z.crowns).length+'.</p>',[['¡Gracias!',()=>{}]]));}}
+// la corona se anuncia al cerrar la ventana de la prueba
+setInterval(()=>{try{if(JPM.pend&&!document.getElementById('jpBox')&&ui==='play'){const f=JPM.pend;JPM.pend=null;f();}}catch(e){}},500);
 function jpCrowdLine(good){const L=jpRO()?JP_CROWD.R:JP_CROWD.A;return good?L[Math.floor(Math.random()*3)]:L[3];}
 // cada prueba es una ventana: correr pulsando ← → alternando, o barras de tiempo para saltar y lanzar
 function jpEvent(e,V,key){if(e==='biga')return jpBiga(V,key);
