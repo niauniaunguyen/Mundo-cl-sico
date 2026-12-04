@@ -6,6 +6,8 @@ Manual de consulta sobre la Antigua Roma. Trata la historia política, las insti
 
 Acompaña al juego *Atenas 386 a.C. y Roma 80 d.C.* de este repositorio. Las referencias al año 80 d.C., cuando Tito inauguró el Anfiteatro Flavio, conectan con lo que se ve en el modo Roma.
 
+**Versión web.** `manual-roma.html` reúne todo el manual en una sola página, con buscador. Se regenera con `python manual-roma/construir_web.py` (necesita `pip install markdown`) a partir de estos Markdown y de `web_plantilla.html`.
+
 ---
 
 ## Cómo está hecho
