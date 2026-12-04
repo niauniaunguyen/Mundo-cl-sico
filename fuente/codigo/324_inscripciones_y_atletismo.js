@@ -112,7 +112,7 @@ function jpEvent(e,V,key){if(e==='biga')return jpBiga(V,key);
     const kd=ev=>{if(!document.body.contains(o)){document.removeEventListener('keydown',kd);return;}if(ev.code==='ArrowLeft'||ev.code==='KeyA'){ev.preventDefault();step('L');}if(ev.code==='ArrowRight'||ev.code==='KeyD'){ev.preventDefault();step('R');}if(ev.code==='Space'){ev.preventDefault();turn();}};document.addEventListener('keydown',kd);
     B.appendChild(mgBtn('← Izquierda',()=>step('L')));B.appendChild(mgBtn('Derecha →',()=>step('R')));if(e==='diaulos')B.appendChild(mgBtn('Girar',turn));
     const loop=ts=>{if(!on||!document.body.contains(o)){document.removeEventListener('keydown',kd);return;}if(t0==null)t0=ts;const dt=Math.min(0.05,(ts-(loop.l||ts))/1000);loop.l=ts;t+=dt;
-      v=Math.max(0,v-dt*5.5);if(!turned&&me>=D/2+6){me=D/2-2;v=0;slow++;Rz.innerHTML='<p>¡Te has pasado el poste! Vuelve y gira.</p>';}me+=v*dt;for(const r of R){const tt=e==='diaulos'&&Math.abs(r.x-D/2)<4?0.4:1;r.x+=r.v*tt*dt*(1+0.04*Math.sin(t*2+r.v));}draw();
+      v=Math.max(0,v-v*0.6*dt);if(!turned&&me>=D/2+6){me=D/2-2;v=0;slow++;Rz.innerHTML='<p>¡Te has pasado el poste! Vuelve y gira.</p>';}me+=v*dt;for(const r of R){const tt=e==='diaulos'&&Math.abs(r.x-D/2)<4?0.4:1;r.x+=r.v*tt*dt*(1+0.04*Math.sin(t*2+r.v));}draw();
       const done=[['me',me]].concat(R.map(r=>[r.n,r.x])).filter(q=>q[1]>=D);if(done.length){on=false;document.removeEventListener('keydown',kd);const win=me>=D&&R.every(r=>r.x<=me);B.innerHTML='';
         Rz.innerHTML='<p><b>'+(win?'¡Has ganado!':'Gana '+(done.find(q=>q[0]!=='me')||['alguien'])[0]+'.')+'</b> '+jpCrowdLine(win)+'</p>';if(win)jpEvWin(e,V,key);B.appendChild(mgBtn('Cerrar',close));return;}
       requestAnimationFrame(loop);};requestAnimationFrame(loop);return;}
