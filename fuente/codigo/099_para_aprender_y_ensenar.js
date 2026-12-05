@@ -40,6 +40,16 @@ let EDU_T=0;function eduTick(dt){if(!state)return;try{evpStep(dt);}catch(e){}EDU
 const ACC={};try{Object.assign(ACC,JSON.parse(localStorage.getItem('nostos-acc')||'{}'));}catch(e){}
 // Equipos modestos (2 núcleos o 4 GB, como muchos Chromebook de los institutos): la primera vez, el modo ligero se enciende solo (258).
 try{if(ACC.hwSeen===undefined){ACC.hwSeen=1;const nc=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||8;if(nc<=2||mem<=4){ACC.lite=true;ACC.liteHw=1;}localStorage.setItem('nostos-acc',JSON.stringify(ACC));}}catch(e){}
+// Gráficas integradas modestas (prueba del 5/12: mini-PC con Intel N100, «Intel(R) Graphics (0x46D4)», 4 núcleos y 8 GB): el
+// recuento de núcleos y memoria no las delata, así que se mira también el nombre de la gráfica. Una vez por equipo (ACC.gpuSeen) y
+// solo si no se ha elegido el nivel a mano (ACC.tierSet): modo ligero y nivel bajo. Se puede cambiar en el menú › Accesibilidad.
+function accGpuName(){try{const gl=renderer.getContext(),x=gl.getExtension('WEBGL_debug_renderer_info');return String(x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)||'');}catch(e){return '';}}
+function accGpuWeak(s){s=s||'';
+  // Intel serie N y Celeron/Pentium: Alder Lake-N (0x46D0-46D4), Jasper Lake (0x4E5x/4E6x), Gemini Lake (0x3184/3185), Apollo Lake (0x5A8x)
+  if(/0x0000(46D[0-4]|4E[56][0-9A-F]|318[45]|5A8[45])/i.test(s))return true;
+  if(/Intel.*\bHD Graphics\b(?! 6[0-9]{2})|Mali-[GT]?[0-9]|PowerVR|Adreno \(TM\) [1-5][0-9]{2}\b|SwiftShader|llvmpipe|softpipe/i.test(s))return true;
+  return false;}
+try{if(ACC.gpuSeen===undefined){const g=accGpuName();ACC.gpuSeen=1;if(accGpuWeak(g)){ACC.gpuWeak=1;if(!ACC.tierSet){ACC.lite=true;ACC.liteHw=1;ACC.tier='bajo';}}localStorage.setItem('nostos-acc',JSON.stringify(ACC));}}catch(e){}
 function accSave(){try{localStorage.setItem('nostos-acc',JSON.stringify(ACC));}catch(e){}accApply();}
 const ACC_SIZES=[0.85,1,1.15,1.3,1.45,1.6];
 function accSize(){const v=+ACC.size;return ACC_SIZES.includes(v)?v:(ACC.big?1.3:1);}

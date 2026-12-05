@@ -10,7 +10,7 @@
 //    menos personas con figura de Blender, resolución al 85 % y el sellado de paredes con 2 ms por fotograma como mucho.
 //  · 256: en modo ligero no se encienden las dos luces de interior (cada luz más encarece todos los píxeles).
 const K8={weak:false,told:false,k:0.5};
-try{const nc=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||8;K8.weak=nc<=2||mem<=4;}catch(e){}
+try{const nc=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||8;K8.weak=nc<=2||mem<=4||!!ACC.gpuWeak;}catch(e){}
 function k8On(){return K8.weak&&typeof ACC!=='undefined'&&ACC.lite;}
 try{if(k8On()){BP.K=Math.min(BP.K,6);BP.R=Math.min(BP.R,45);BP.VR=Math.min(BP.VR,45);SEAL2.ms=2;}}catch(e){}
 {const f=cullRegister;cullRegister=function(){const n0=CULL.reg.length,r=f.apply(this,arguments);if(k8On())for(let i=n0;i<CULL.reg.length;i++){const e=CULL.reg[i];if(!e.k8){e.k8=1;e.lim*=K8.k;}}return r;};}

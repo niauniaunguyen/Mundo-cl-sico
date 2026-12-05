@@ -12,9 +12,10 @@ const rndWait=ms=>new Promise(r=>setTimeout(r,ms));
 function rndBanner(t){if(!RND.box){RND.box=document.createElement('div');RND.box.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:rgba(30,22,14,.92);color:#f3e6c8;font:15px Georgia,serif;padding:10px 16px;border-radius:8px;border:1px solid #b8955a;max-width:90vw;text-align:center;pointer-events:none';document.body.appendChild(RND.box);}RND.box.innerHTML=t;RND.box.hidden=!t;}
 function rndSys(){const o={pantalla:innerWidth+'×'+innerHeight,pixeles:(window.devicePixelRatio||1)+' (juego: '+renderer.getPixelRatio()+')',nucleos:navigator.hardwareConcurrency||'?',memoriaGB:navigator.deviceMemory||'?',navegador:navigator.userAgent,modo:MODE,tactil:typeof isTouch!=='undefined'&&isTouch,ligero:!!(typeof ACC!=='undefined'&&ACC.lite)};
   try{const gl=renderer.getContext(),x=gl.getExtension('WEBGL_debug_renderer_info');o.grafica=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);o.webgl2=!!renderer.capabilities.isWebGL2;}catch(e){}
-  try{o.detalle=typeof GQ!=='undefined'?GQ.q:'?';o.efectosLuz=typeof GFX!=='undefined'?!!GFX.on:'?';o.sombras=renderer.shadowMap.enabled&&sun.castShadow;o.personasDetalladas=BP.K;}catch(e){}return o;}
+  try{o.detalle=typeof GQ!=='undefined'?GQ.q:'?';o.efectosLuz=typeof GFX!=='undefined'?!!GFX.on:'?';o.sombras=renderer.shadowMap.enabled&&sun.castShadow;o.personasDetalladas=BP.K;}catch(e){}
+  try{o.nivel=k9Tier()+(ACC.tierSet?' (elegido a mano)':ACC.tierFps?' (medido: '+ACC.tierFps+' imágenes/s)':'');o.graficaModesta=!!ACC.gpuWeak;}catch(e){}return o;}
 // mide 'ms' milisegundos: fotogramas reales (requestAnimationFrame), dibujo, llamadas, triángulos, memoria, gente y funciones lentas
-function rndMeasure(ms){return new Promise(res=>{const F=[];let last=performance.now();const t0=last;RND.rT=0;RND.rN=0;RND.rMax=0;try{profReset();}catch(e){}let calls=0,tris=0,n=0;
+function rndMeasure(ms){return new Promise(res=>{let gOn=null;try{if(K11G.ok){gOn=K11G.on;K11G.on=true;K11G.n=0;}}catch(e){}const F=[];let last=performance.now();const t0=last;RND.rT=0;RND.rN=0;RND.rMax=0;try{profReset();}catch(e){}let calls=0,tris=0,n=0;
   const tick=()=>{const now=performance.now();F.push(now-last);last=now;try{calls+=renderer.info.render.calls;tris+=renderer.info.render.triangles;n++;}catch(e){}
     if(now-t0<ms){requestAnimationFrame(tick);return;}
     const s=(F.length>1?F.slice(1):F).sort((a,b)=>a-b),avg=s.reduce((a,b)=>a+b,0)/Math.max(1,s.length),p99=s[Math.floor(s.length*0.99)]||avg,p50=s[Math.floor(s.length/2)]||avg;
@@ -22,13 +23,15 @@ function rndMeasure(ms){return new Promise(res=>{const F=[];let last=performance
       dibujoMs:+(RND.rT/Math.max(1,RND.rN)).toFixed(1),dibujoMaxMs:+RND.rMax.toFixed(0),llamadas:Math.round(calls/Math.max(1,n)),triangulosK:Math.round(tris/Math.max(1,n)/1000)};
     try{r.geometrias=renderer.info.memory.geometries;r.texturas=renderer.info.memory.textures;r.programas=(renderer.info.programs||[]).length;}catch(e){}
     try{if(performance.memory)r.memoriaMB=Math.round(performance.memory.usedJSHeapSize/1048576);}catch(e){}
-    try{let v=0,bp=0;scene.traverse(o=>{if(o.isSkinnedMesh&&o.visible)v++;});r.mallasConEsqueleto=v;r.personasModeloNuevo=BP.list?BP.list.filter(g=>g.visible).length:0;r.caminantes=walkers.length;}catch(e){}
+    try{let v=0,bp=0;scene.traverseVisible(o=>{if(o.isSkinnedMesh)v++;});r.mallasConEsqueleto=v;r.personasModeloNuevo=BP.list?BP.list.filter(g=>g.visible).length:0;r.caminantes=walkers.length;}catch(e){}
     try{r.funcionesLentas=profReport(8);}catch(e){}
+    try{if(gOn!==null){if(K11G.n>3)r.graficaMs=+K11G.ms.toFixed(1);K11G.on=gOn;}}catch(e){}
     res(r);};requestAnimationFrame(tick);});}
 // captura del lienzo justo después de dibujarse (en el mismo fotograma; sin conservar el búfer)
 function rndShot(name,w){return new Promise(res=>{requestAnimationFrame(()=>{requestAnimationFrame(()=>{try{const c=renderer.domElement;w=w||480;const h=Math.round(c.height/c.width*w),t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').drawImage(c,0,0,w,h);RND.shots.push({name,img:t.toDataURL('image/jpeg',0.72)});}catch(e){}res();});});});}
-function rndStations(){const P=PLACES||[],pick=[],re=MODE==='roma'?[/^(foro|forum)/i,/colis|anfit|flavi/i,/palat/i,/campo|marte|pante/i,/capit/i,/emporio|tiber|puerto/i]:[/^agora$/i,/^agora/i,/^(acro|parten)/i,/pire/i,/cerami|dipil/i,/pnyx|pnix/i,/academ|liceo/i];
-  for(const r of re){const p=P.find(q=>r.test(q.id||'')||r.test(q.name||''));if(p&&!pick.includes(p))pick.push(p);}
+function rndStations(){const P=PLACES||[],pick=[],re=MODE==='roma'?[/^(foro|forum)/i,/colis|anfit|flavi/i,/palat/i,/campo|marte|pante/i,/capit/i,/emporio|tiber|puerto/i]:[/^agora$/i,/^agora/i,/^(acropolis|parten)/i,/pire/i,/cerami|dipil/i,/pnyx|pnix/i,/academ|liceo/i];
+  const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');   // «Ágora» y «Dípilon» llevan tilde (antes salía el Acrocorinto en lugar de la Acrópolis)
+  for(const r of re){const p=P.find(q=>r.test(nrm(q.id))||r.test(nrm(q.name)));if(p&&!pick.includes(p))pick.push(p);}
   for(const p of P){if(pick.length>=5)break;if(!pick.includes(p)&&Math.abs(p.x)<7000&&Math.abs(p.z)<7000)pick.push(p);}return pick.slice(0,6);}
 function rndGo(p,off,yawTo){const Pl=player;Pl.x=p.x+off[0];Pl.z=p.z+off[1];const dx=(yawTo?yawTo.x:p.x)-Pl.x,dz=(yawTo?yawTo.z:p.z)-Pl.z;Pl.yaw=Math.atan2(-dx,-dz);Pl.pitch=0.03;try{Pl.feet=floorAt(Pl.x,Pl.z);}catch(e){}try{closeDialog();}catch(e){}}
 async function rndRun(){if(RND.on)return;RND.on=true;RND.log=[];RND.shots=[];RND.ab=[];const sys=rndSys(),h0=clock.h;rndFlag('');
@@ -37,7 +40,7 @@ async function rndRun(){if(RND.on)return;RND.on=true;RND.log=[];RND.shots=[];RND
     for(let i=0;i<40&&!(BP.ready&&(!BPH.N||Object.keys(BPH.tpl).length>=3));i++)await rndWait(1500);
     const st=rndStations();
     for(let i=0;i<st.length;i++){const p=st[i];rndBanner('Prueba de rendimiento · sitio '+(i+1)+' de '+st.length+': '+(p.name||p.id)+'<br>No toques nada.');
-      clock.h=11;rndGo(p,[18,18]);await rndWait(6000);const r=await rndMeasure(8000);r.sitio=p.name||p.id;RND.log.push(r);await rndShot(r.sitio,420);}
+      clock.h=11;rndGo(p,[18,18]);await rndWait(10000);const r=await rndMeasure(8000);r.sitio=p.name||p.id;RND.log.push(r);await rndShot(r.sitio,420);}
     // ¿qué ajuste ayuda más? En el primer sitio, cada cambio por separado y luego todos juntos
     const p0=st[0];if(p0){rndGo(p0,[18,18]);await rndWait(4000);rndBanner('Prueba de rendimiento · comparando ajustes…<br>No toques nada.');
       const base=await rndMeasure(6000);RND.ab.push(['Como está ahora',base]);
@@ -58,7 +61,7 @@ async function rndRun(){if(RND.on)return;RND.on=true;RND.log=[];RND.shots=[];RND
   }catch(e){RND.log.push({error:String(e&&e.message||e)});}
   clock.h=h0;RND.on=false;rndBanner('');rndReport(sys);}
 async function rndReport(sys){const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  const cols=['sitio','fps','fps1pc','msPeor','dibujoMs','llamadas','triangulosK','personasModeloNuevo','mallasConEsqueleto','memoriaMB'],cn={sitio:'Sitio',fps:'FPS medios',fps1pc:'FPS en el 1 % peor',msPeor:'Peor fotograma (ms)',dibujoMs:'Dibujo (ms)',llamadas:'Llamadas de dibujo',triangulosK:'Triángulos (miles)',personasModeloNuevo:'Personas modelo nuevo',mallasConEsqueleto:'Mallas animadas',memoriaMB:'Memoria (MB)'};
+  const cols=['sitio','fps','fps1pc','msPeor','dibujoMs','graficaMs','llamadas','triangulosK','personasModeloNuevo','mallasConEsqueleto','memoriaMB'],cn={sitio:'Sitio',fps:'FPS medios',fps1pc:'FPS en el 1 % peor',msPeor:'Peor fotograma (ms)',dibujoMs:'Dibujo (ms)',graficaMs:'Gráfica (ms)',llamadas:'Llamadas de dibujo',triangulosK:'Triángulos (miles)',personasModeloNuevo:'Personas modelo nuevo',mallasConEsqueleto:'Mallas animadas',memoriaMB:'Memoria (MB)'};
   const tr=r=>'<tr>'+cols.map(c=>'<td>'+esc(r[c]===undefined?'—':r[c])+'</td>').join('')+'</tr>';
   const html='<!doctype html><meta charset="utf-8"><title>Prueba de rendimiento · Nóstos</title><body style="font-family:Georgia,serif;max-width:980px;margin:auto;padding:16px;background:#f4ede0;color:#2b231c">'+
     '<h1>Prueba de rendimiento · Nóstos</h1><p>'+new Date().toLocaleString()+'. Sube este archivo a la conversación para que se pueda optimizar el juego para este ordenador.</p>'+

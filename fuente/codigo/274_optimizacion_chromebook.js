@@ -36,7 +36,7 @@ if(typeof buildTerrain==='function'){const f=buildTerrain;buildTerrain=function(
   const m=f.apply(this,a);if(m&&m.geometry)k9Split(m,a[1],inner?4:3);return m;};}
 // ---------- 29. nivel del equipo: la primera vez se mide (5 s de juego, tras 10 s para que se asiente) y se guarda
 function k9Bench(dt){if(K9.bench==='done'||k9Lite())return;try{if(ACC.tier){K9.bench='done';return;}}catch(e){return;}
-  K9.tierT+=dt;if(K9.tierT<10)return;if(!K9.bench)K9.bench={t:0,n:0};K9.bench.t+=dt;K9.bench.n++;if(K9.bench.t<5)return;
+  K9.tierT+=dt;if(K9.tierT<10)return;if(!K9.bench)K9.bench={t:0,n:0,t0:performance.now()};K9.bench.n++;K9.bench.t=(performance.now()-K9.bench.t0)/1000;if(K9.bench.t<5)return;   // con el reloj real: el del juego se frena en los equipos lentos y daba más imágenes de las que había
   const fps=K9.bench.n/K9.bench.t,tier=fps<25?'bajo':fps<45?'medio':'alto';K9.bench='done';try{ACC.tier=tier;ACC.tierFps=Math.round(fps);accSave();}catch(e){}k9Apply(true);
   if(tier!=='alto')toast('<span class="label">Calidad ajustada a tu equipo</span><br>Nivel '+tier+' ('+Math.round(fps)+' imágenes/s). Lo puedes cambiar en el menú › Accesibilidad.');}
 // ---------- 8 y 13. lo que depende del nivel
