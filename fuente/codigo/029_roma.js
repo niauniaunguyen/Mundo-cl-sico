@@ -135,7 +135,7 @@ function romaForum(){
    box(36,0.4,6,lam('#4f7f8a'),0,0.25,0,g);for(let i=0;i<9;i++)for(const s of[-1,1])addColumn(cx-22+i*5.5,romaH(cx,cz),cz+s*10.5,0.32,6,0,'ionic',true);
    addSeg(cx-28,cz-14,cx+28,cz-14);addSeg(cx-28,cz+14,cx+28,cz+14);addSeg(cx+28,cz-14,cx+28,cz+14);addSeg(cx-28,cz-14,cx-28,cz-4);addSeg(cx-28,cz+4,cx-28,cz+14);
    footprints.push({x:cx,z:cz,w:56,d:28,a:0,c:'#e2d6c0',name:'Casa de las Vestales'});
-   for(let i=0;i<6;i++){const f=makePerson({female:true,chiton:'#f4efe4',himation:'#f4efe4',veil:'#f4efe4',skin:'#e9dcc8',scale:0.9});f.position.set(cx-18+i*7,romaH(cx,cz)+0.6,cz+(i%2?-10.5:10.5));f.rotation.y=i%2?0:Math.PI;scene.add(f);}}
+   for(let i=0;i<6;i++){const f=makePerson({noVary:true,female:true,chiton:'#f4efe4',himation:'#f4efe4',veil:'#f4efe4',skin:'#f4efe4',hair:'#f4efe4',scale:0.9});f.position.set(cx-18+i*7,romaH(cx,cz)+0.6,cz+(i%2?-10.5:10.5));f.rotation.y=i%2?0:Math.PI;scene.add(f);}}
   // Tabularium: muro de arcadas en la ladera del Capitolio
   {const gy=romaH(-132,-30)-2,top=romaH(-214,-42)+3,g=grp(-140,gy,-30,Math.PI/2);const w=new THREE.Mesh(new THREE.BoxGeometry(70,top-gy,14),[TUFA,TUFA,TRAV,TRAV,texMat(RTEX.arcade,9,3),TUFA]);w.position.set(0,(top-gy)/2,0);w.castShadow=true;g.add(w);
    addBox(-140,-30,14,70,0);footprints.push({x:-140,z:-30,w:14,d:70,a:0,c:'#bdb29a',name:'Tabularium'});}

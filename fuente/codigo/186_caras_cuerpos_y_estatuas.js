@@ -75,9 +75,10 @@ function stKind(c){if(!c||c.glow||c.mask)return null;const n=s=>(s||'').toLowerC
   const rgb=s=>{const k=new THREE.Color(s);return k;},col=rgb(sk),hs={};col.getHSL(hs);
   const metal=s=>{const k=rgb(s),h={};k.getHSL(h);return h.h>0.06&&h.h<0.14&&h.s>0.15&&h.l<0.6;};
   if(ST_MARBLE.has(sk)&&ST_MARBLE.has(hr||sk)&&ST_MARBLE.has(ch))return 'marble';
+  {const pale=x=>{if(!x)return false;const h={};rgb(x).getHSL(h);return h.l>0.8&&h.s<0.4;};if(pale(sk)&&pale(ch)&&(!hr||pale(hr))&&(sk===ch||sk===hr))return 'marble';}   // otros blancos de piedra (Cariátides, talleres, interiores): piel igual que la ropa o el pelo
   if(ST_GOLD.has(ch)&&(ST_GOLD.has(hr)||ST_MARBLE.has(sk)))return 'gold';
   if(metal(sk)&&metal(ch)&&(!hr||metal(hr))&&(c.attrRoles||sk===ch||sk===hr||sk===n(c.himation)))return 'bronze';return null;}   // piel del color de la ropa: una persona de verdad nunca lo es
-{const f=makePerson;makePerson=function(c){const g=f.apply(this,arguments);try{const k=stKind(c);if(g&&!k)NPB.all.push(g);if(k&&g){g.userData.stKind=k;STB.list.push({g,c,k,n:g.children.length});}}catch(e){}return g;};}
+{const f=makePerson;makePerson=function(c){const g=f.apply(this,arguments);try{let k=stKind(c);if(k==='marble'&&c&&c.arch)k='arch';if(g&&!k)NPB.all.push(g);if(k&&g){g.userData.stKind=k;STB.list.push({g,c,k,n:g.children.length});}}catch(e){}return g;};}
 // pintura sobre mármol: la textura pintada del personaje se mezcla con el blanco cálido del mármol (paint: cuánto color lleva la pieza)
 function stPaintMat(m,paint,tint,cloth){const n=new THREE.MeshPhongMaterial({map:m.map,shininess:22,specular:0x2a2620,skinning:true});n.name=m.name;if(!m.map)n.color.set(tint||'#ece4d6');
   n.onBeforeCompile=sh=>{sh.uniforms.uPaint={value:paint};sh.uniforms.uTint={value:new THREE.Color(tint||'#ece4d6')};sh.uniforms.uCloth={value:new THREE.Color(cloth||'#ffffff')};
@@ -92,6 +93,7 @@ const ST_PIG=[['#4a6fb8','#b5402e'],['#5a9466','#c8902e'],['#b5402e','#4a6fb8'],
 function stMat(m,k,fem,pi){pi=pi||0;const nm=m.name||'',key=m.uuid+k+(fem?'f':'m')+pi;if(STB.mats.has(key))return STB.mats.get(key);let n;
   const eye=/_ojo$/.test(nm),face=/_cara$/.test(nm),skin=/_piel$/.test(nm),hair=/_(pelo|barba)$/.test(nm);
   if(k==='marble')n=eye?stPaintMat(m,1):face?stPaintMat(m,fem?0.3:0.42,fem?'#eee2d2':'#e2c7a4'):skin?stPaintMat(m,0,fem?'#efe3d3':'#e0c4a0'):hair?stPaintMat(m,0.9):stPaintMat(m,0.8,null,/^(himation|palla|manto)/.test(nm)?ST_PIG[pi%5][0]:/^(quiton|peplo|estola|manga|tunica)/.test(nm)&&!/_rojo/.test(nm)?ST_PIG[pi%5][1]:null);   // la toga, blanca
+  else if(k==='arch')n=eye?stPaintMat(m,0.55):hair?stPaintMat(m,0.3):(face||skin)?stPaintMat(m,0,'#efe7d8'):stPaintMat(m,0.1,'#ece4d6');   // mármol de arquitectura (Cariátides): casi todo piedra; restos de color en pelo, ojos y bordes del peplo (estudios del Museo de la Acrópolis)
   else if(k==='bronze')n=eye?m.clone():new THREE.MeshPhongMaterial({color:hair?'#6e5530':'#9a7440',shininess:55,specular:'#c8a060',skinning:true});   // ojos incrustados
   else n=eye?m.clone():(face||skin)?stPaintMat(m,face?0.25:0,'#f1e3c4'):new THREE.MeshPhongMaterial({color:'#d9a93a',shininess:80,specular:'#ffe6a0',skinning:true});   // oro y marfil
   n.skinning=true;STB.mats.set(key,n);return n;}

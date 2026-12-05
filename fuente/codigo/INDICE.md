@@ -192,7 +192,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `183_ropa_y_figura.js` | 64 | ROPA CON CAÍDA Y FIGURA MÁS NATURAL |
 | `184_personajes_blender.js` | 94 | PERSONAJES HECHOS EN BLENDER (primera prueba en el juego: Atenas) |
 | `185_relieve.js` | 77 | RELIEVE DE LOS DESTINOS: MÁS DETALLE Y SIN PAREDES IMPOSIBLES |
-| `186_caras_cuerpos_y_estatuas.js` | 181 | CARAS DISTINTAS, CUERPOS DISTINTOS Y ESTATUAS PINTADAS |
+| `186_caras_cuerpos_y_estatuas.js` | 183 | CARAS DISTINTAS, CUERPOS DISTINTOS Y ESTATUAS PINTADAS |
 | `188_relieve_real.js` | 65 | RELIEVE REAL DE TODOS LOS DESTINOS |
 | `189_calidad_automatica.js` | 43 | CALIDAD AUTOMÁTICA SEGÚN EL ORDENADOR (P2) |
 | `190_entonces_y_ahora.js` | 58 | ENTONCES Y AHORA (P4) |
@@ -344,5 +344,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `336_umbrales.js` | 98 | UMBRALES (5/12): la puerta que se abre y la ciudad que se apaga mientras estás dentro |
 | `337_game_feel_6.js` | 160 | GAME FEEL 6 (5/12): moverse, que el mundo responda, recompensas, sonido y cámara, gestos |
 | `338_game_feel_7.js` | 106 | GAME FEEL 7 (5/12): diez mejoras más |
-| `339_personas_8.js` | 176 | PERSONAS 8: diez mejoras de las figuras de Blender (5/12) |
+| `339_personas_8.js` | 177 | PERSONAS 8: diez mejoras de las figuras de Blender (5/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

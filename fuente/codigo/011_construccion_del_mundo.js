@@ -241,7 +241,7 @@ function erechtheion(cx,cz){
   // pórtico de las Cariátides, sobre la tumba de Cécrope
   {const pc=toW(-W/2-1.75,-L/2+4.6,cx,cz,a),gc=grp(pc[0],gy,pc[1],a);box(3.5,1.77,5.1,M.marble,0,0.88,0,gc);addBox(pc[0],pc[1],3.5,5.1,a,0.2);
    const pos=[[-1.25,-2.1],[-1.25,-0.7],[-1.25,0.7],[-1.25,2.1],[0.6,-2.1],[0.6,2.1]];
-   for(const[lx,lz]of pos){const k=makePerson({chiton:'#f0e8da',himation:'#e6dcc8',hair:'#e6dcc8',skin:'#efe5d4',female:true});k.scale.setScalar(1.18);k.position.set(lx,1.77,lz);k.rotation.y=-Math.PI/2;gc.add(k);
+   for(const[lx,lz]of pos){const k=makePerson({noVary:true,arch:true,chiton:'#efe7d8',himation:'#efe7d8',hair:'#efe7d8',skin:'#efe7d8',female:true})   /* colores de mármol de 186 (ST_MARBLE): así es estatua y no persona */;k.scale.setScalar(1.18);k.position.set(lx,1.77,lz);k.rotation.y=-Math.PI/2;gc.add(k);
      const kal=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.15,0.28,10),M.marble);kal.position.set(lx,1.77+2.42,lz);gc.add(kal);}
    box(3.9,0.55,5.5,M.marble,0,1.77+2.56+0.27,0,gc);box(4.1,0.25,5.7,M.marbleShade,0,1.77+2.56+0.67,0,gc);}
   for(let i=0;i<4;i++){const p=toW(-W/2+1.6+i*(W-3.2)/3,-L/2-0.2,cx,cz,a);addColumn(p[0],gy+base+1.4,p[1],0.33,5.2,a,'ionic',true);}
