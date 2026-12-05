@@ -341,4 +341,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `333_graficos_9.js` | 69 | GRÁFICOS 9 (5/12) · solo lo que faltaba |
 | `334_asociaciones.js` | 190 | ASOCIACIONES DE JÓVENES Y DEVOTOS (5/12) |
 | `335_dialogos_vivos.js` | 161 | DIÁLOGOS VIVOS (5/12) · diez mejoras de las conversaciones |
+| `336_umbrales.js` | 98 | UMBRALES (5/12): la puerta que se abre y la ciudad que se apaga mientras estás dentro |
+| `337_game_feel_6.js` | 166 | GAME FEEL 6 (5/12): moverse, que el mundo responda, recompensas, sonido y cámara, gestos |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
