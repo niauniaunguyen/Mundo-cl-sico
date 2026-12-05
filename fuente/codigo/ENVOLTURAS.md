@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-401 funciones ampliadas, 818 capas.
+402 funciones ampliadas, 819 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -322,6 +322,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `ofSetup` | `057_oficios.js` | 1 | `900`:387 |
 | `openJournal` | `019_biblioteca.js` | 1 | `128`:74 |
 | `openMap` | `020_plano.js` | 1 | `154`:12 |
+| `openSphere` | `038_esferas_de_sueno.js` | 1 | `330`:184 |
 | `origen` | `053_forastero_a.js` | 1 | `276`:28 |
 | `ovidSetup` | `075_las_metamorfosis_de_ovidio_libros.js` | 1 | `900`:388 |
 | `pad` | `011_construccion_del_mundo.js` | 1 | `188`:35 |

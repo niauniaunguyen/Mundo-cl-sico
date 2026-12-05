@@ -334,4 +334,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `327_oraculos.js` | 70 | ORÁCULOS Y ADIVINACIÓN (5/12) |
 | `328_casa_huerto_y_trofeos.js` | 57 | TU CASA: HUERTO, TROFEOS Y VISITAS (5/12) |
 | `329_albumes.js` | 76 | LOS ÁLBUMES DEL COLECCIONISTA (5/12) |
+| `330_esferas_divergentes.js` | 190 | ESFERAS DE SUEÑO DIVERGENTES (5/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
