@@ -1,0 +1,434 @@
+# Envolturas
+
+Generado por `herramientas/indice_modulos.py` al construir.
+
+Muchos módulos amplían una función de otro sin tocarla: `{const f=X;X=function(…){f(…); …lo nuevo…}}`.
+Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amplían, en orden (`número de módulo:línea`).
+Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
+`herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
+
+421 funciones ampliadas, 813 capas.
+
+| Función | Nace en | Capas | Ampliada en |
+|---|---|---:|---|
+| `uxTick` | `091_para_que_sirven_los_objetos.js` | 60 | `146`:39 · `146`:85 · `146`:138 · `146`:156 · `148`:158 · `149`:354 · `151`:84 · `154`:32 · `156`:63 · `157`:85 · `158`:44 · `160`:32 · `164`:18 · `165`:46 · `166`:41 · `168`:45 · `170`:24 · `171`:38 · `172`:68 · `172`:118 · `173`:11 · `174`:52 · `175`:118 · `176`:30 · `179`:75 · `180`:67 · `181`:57 · `182`:69 · `184`:62 · `184`:84 · `186`:125 · `186`:160 · `186`:182 · `196`:38 · `196`:48 · `196`:88 · `198`:60 · `199`:38 · `200`:61 · `202`:76 · `203`:89 · `204`:185 · `205`:174 · `206`:50 · `208`:25 · `208`:149 · `208`:208 · `209`:16 · `211`:120 · `212`:105 · `213`:161 · `214`:130 · `215`:50 · `216`:155 · `217`:91 · `218`:72 · `218`:83 · `219`:89 · `220`:35 · `222`:65 |
+| `egxAct0` | `060_egipto_2.js` | 26 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 |
+| `atCands` | `085_mirar_con_atencion.js` | 12 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 |
+| `gmDo` | `068_menu_del_juego.js` | 12 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:91 · `220`:110 · `223`:18 · `227`:148 · `230`:96 · `232`:63 · `235`:113 |
+| `openDialog` | `015_dialogo.js` | 11 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:104 · `322`:33 · `335`:131 |
+| `updateSky` | `003_escena.js` | 10 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 · `333`:34 |
+| `bpMake` | `184_personajes_blender.js` | 9 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:79 · `233`:81 · `269`:40 · `308`:41 |
+| `gmRight` | `121_menu_de_esc.js` | 9 | `134`:26 · `138`:40 · `148`:139 · `158`:40 · `166`:38 · `179`:73 · `180`:42 · `202`:74 · `276`:125 |
+| `accMenu` | `099_para_aprender_y_ensenar.js` | 8 | `148`:150 · `151`:75 · `180`:60 · `189`:34 · `191`:14 · `200`:58 · `274`:83 · `279`:91 |
+| `bpKind` | `184_personajes_blender.js` | 8 | `196`:16 · `196`:41 · `196`:69 · `218`:11 · `233`:80 · `308`:40 · `322`:14 · `339`:84 |
+| `dzReport` | `151_diez_ideas.js` | 7 | `154`:17 · `158`:43 · `162`:10 · `166`:44 · `169`:18 · `180`:27 · `192`:62 |
+| `sail` | `016_viajes_en_barco.js` | 7 | `090`:99 · `091`:35 · `099`:114 · `151`:59 · `257`:35 · `260`:81 · `271`:55 |
+| `v2Spd` | `114_vida_2.js` | 7 | `174`:20 · `202`:59 · `254`:140 · `329`:53 · `334`:174 · `337`:37 · `338`:63 |
+| `eduEntries` | `099_para_aprender_y_ensenar.js` | 6 | `100`:119 · `101`:71 · `102`:27 · `105`:504 · `106`:197 · `335`:156 |
+| `fareOf` | `016_viajes_en_barco.js` | 6 | `052`:509 · `090`:102 · `091`:52 · `097`:70 · `202`:60 · `235`:102 |
+| `gfTick` | `062_game_feel.js` | 6 | `000`:18 · `264`:115 · `274`:93 · `276`:137 · `280`:265 · `281`:76 |
+| `interact` | `042_entrada.js` | 6 | `127`:138 · `168`:44 · `175`:64 · `248`:18 · `271`:20 · `338`:40 |
+| `legStart` | `210_mas_leyendas.js` | 6 | `237`:92 · `240`:58 · `253`:32 · `254`:121 · `280`:195 · `290`:111 |
+| `renderOpts` | `015_dialogo.js` | 6 | `151`:23 · `166`:27 · `170`:37 · `175`:45 · `175`:79 · `335`:112 |
+| `answer` | `015_dialogo.js` | 5 | `091`:38 · `092`:46 · `148`:58 · `154`:11 · `180`:22 |
+| `checkZone` | `014_hud.js` | 5 | `105`:502 · `204`:192 · `275`:62 · `289`:207 · `900`:310 |
+| `chunked` | `005_modelos_de_blender.js` | 5 | `155`:21 · `182`:51 · `182`:97 · `183`:58 · `215`:13 |
+| `hogarAct` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `252`:86 · `257`:120 · `271`:49 · `327`:17 · `328`:33 |
+| `int2Enter` | `204_puertas_a_interiores.js` | 5 | `210`:19 · `240`:34 · `253`:58 · `254`:136 · `336`:94 |
+| `int2Room` | `204_puertas_a_interiores.js` | 5 | `206`:52 · `208`:27 · `210`:39 · `214`:29 · `217`:85 |
+| `legWin` | `210_mas_leyendas.js` | 5 | `240`:71 · `253`:49 · `254`:127 · `280`:202 · `290`:93 |
+| `regionName` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `082`:49 · `084`:9 · `105`:503 · `275`:63 · `900`:311 |
+| `toast` | `014_hud.js` | 5 | `120`:132 · `128`:68 · `173`:8 · `200`:37 · `226`:113 |
+| `buildIslandMesh` | `012_escenarios_cuadrados.js` | 4 | `161`:13 · `222`:45 · `292`:15 · `900`:446 |
+| `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:26 · `273`:55 · `274`:35 · `900`:427 |
+| `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |
+| `legHurt` | `210_mas_leyendas.js` | 4 | `253`:30 · `254`:123 · `280`:209 · `290`:110 |
+| `personWalk` | `052_las_nueve_musas_mnemosine_y.js` | 4 | `129`:80 · `146`:162 · `184`:55 · `319`:36 |
+| `updateStats` | `014_hud.js` | 4 | `077`:78 · `199`:35 · `229`:55 · `276`:101 |
+| `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
+| `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
+| `atTick` | `085_mirar_con_atencion.js` | 3 | `100`:144 · `134`:24 · `281`:63 |
+| `bpConv` | `196_multitudes_con_modelos.js` | 3 | `196`:78 · `218`:20 · `320`:85 |
+| `bpSwap` | `184_personajes_blender.js` | 3 | `196`:28 · `308`:20 · `339`:85 |
+| `closeDialog` | `015_dialogo.js` | 3 | `080`:145 · `322`:34 · `335`:159 |
+| `cullRegister` | `113_templos_por_dentro.js` | 3 | `258`:16 · `274`:51 · `279`:67 |
+| `cyPay` | `096_la_ciudad_mas_viva.js` | 3 | `327`:13 · `329`:52 · `332`:143 |
+| `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 3 | `125`:39 · `222`:53 · `900`:451 |
+| `drawCompass` | `014_hud.js` | 3 | `218`:27 · `225`:219 · `226`:110 |
+| `entablature` | `007_campos_del_atica_y_de.js` | 3 | `182`:12 · `193`:17 · `265`:28 |
+| `epiEnd` | `038_esferas_de_sueno.js` | 3 | `331`:33 · `332`:133 · `334`:176 |
+| `findFocus` | `042_entrada.js` | 3 | `218`:25 · `248`:16 · `338`:30 |
+| `finishColumns` | `007_campos_del_atica_y_de.js` | 3 | `113`:122 · `193`:46 · `900`:434 |
+| `gsTick` | `128_gestos.js` | 3 | `128`:56 · `128`:110 · `129`:47 |
+| `hbRender` | `087_la_barra_de_objetos_como.js` | 3 | `091`:57 · `097`:66 · `225`:217 |
+| `honParts` | `158_honra.js` | 3 | `276`:32 · `280`:247 · `281`:65 |
+| `int2Leave` | `204_puertas_a_interiores.js` | 3 | `254`:138 · `290`:94 · `336`:95 |
+| `islandBase` | `011_construccion_del_mundo.js` | 3 | `188`:29 · `282`:25 · `283`:13 |
+| `jump` | `042_entrada.js` | 3 | `174`:32 · `253`:43 · `337`:33 |
+| `leyTick` | `208_portal_de_las_leyendas.js` | 3 | `210`:103 · `237`:74 · `280`:225 |
+| `makePerson` | `009_personas.js` | 3 | `116`:318 · `184`:12 · `186`:81 |
+| `metActions` | `276_metas.js` | 3 | `280`:263 · `332`:158 · `334`:183 |
+| `mgPay` | `177_oficios.js` | 3 | `179`:39 · `211`:47 · `213`:108 |
+| `newDay` | `014_hud.js` | 3 | `090`:109 · `202`:61 · `337`:126 |
+| `pdData` | `162_panel_docente.js` | 3 | `166`:46 · `169`:21 · `180`:28 |
+| `phShot` | `086_el_anfiteatro_flavio_por_dentro.js` | 3 | `211`:48 · `213`:113 · `230`:51 |
+| `phToggle` | `086_el_anfiteatro_flavio_por_dentro.js` | 3 | `089`:37 · `134`:22 · `211`:114 |
+| `placeCamera` | `040_caballo.js` | 3 | `227`:111 · `337`:153 · `338`:43 |
+| `readSign` | `015_dialogo.js` | 3 | `190`:53 · `192`:57 · `202`:62 |
+| `swAction` | `105_mar_abierto.js` | 3 | `106`:93 · `288`:266 · `289`:174 |
+| `swTick` | `105_mar_abierto.js` | 3 | `106`:100 · `288`:264 · `289`:171 |
+| `trPrice` | `099_para_aprender_y_ensenar.js` | 3 | `211`:52 · `257`:20 · `271`:16 |
+| `updateTorch` | `040_caballo.js` | 3 | `090`:88 · `201`:57 · `202`:63 |
+| `wxSpeed` | `090_el_tiempo.js` | 3 | `091`:31 · `097`:69 · `298`:66 |
+| `animal` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `093`:23 · `198`:26 |
+| `atDescOf` | `103_mirar_con_atencion.js` | 2 | `103`:33 · `103`:48 |
+| `atGround` | `127_mirar_con_atencion_3.js` | 2 | `146`:30 · `281`:103 |
+| `athensDecor` | `034_atenas.js` | 2 | `318`:87 · `900`:407 |
+| `atShow` | `085_mirar_con_atencion.js` | 2 | `100`:143 · `134`:23 |
+| `betterTrees` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `159`:60 · `183`:49 |
+| `bp1Mat` | `269_figuras_optimizadas.js` | 2 | `322`:21 · `339`:38 |
+| `bpTick` | `184_personajes_blender.js` | 2 | `214`:119 · `217`:32 |
+| `buildAvatar` | `040_caballo.js` | 2 | `101`:52 · `900`:411 |
+| `buildDaedalus` | `047_dedalo_encerrado_en_su_propio.js` | 2 | `247`:42 · `900`:366 |
+| `buildGeoGR` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `125`:11 · `900`:412 |
+| `colSetup` | `086_el_anfiteatro_flavio_por_dentro.js` | 2 | `120`:138 · `900`:405 |
+| `dcK` | `291_optimizacion_4.js` | 2 | `294`:37 · `309`:26 |
+| `definePlaces` | `011_construccion_del_mundo.js` | 2 | `284`:21 · `900`:432 |
+| `defineSimple` | `012_escenarios_cuadrados.js` | 2 | `282`:14 · `900`:449 |
+| `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:93 · `900`:450 |
+| `eduReport` | `099_para_aprender_y_ensenar.js` | 2 | `106`:216 · `111`:140 |
+| `egxSetup` | `060_egipto_2.js` | 2 | `140`:98 · `900`:375 |
+| `fireStart` | `175_actividades_dinamicas.js` | 2 | `180`:65 · `218`:85 |
+| `floorAt` | `001_terreno.js` | 2 | `105`:501 · `900`:308 |
+| `gdTick` | `115_rutinas_y_sonido_por_zonas.js` | 2 | `203`:73 · `206`:31 |
+| `gfLand` | `062_game_feel.js` | 2 | `337`:35 · `338`:42 |
+| `glbPart` | `005_modelos_de_blender.js` | 2 | `128`:139 · `176`:7 |
+| `gmRender` | `068_menu_del_juego.js` | 2 | `134`:44 · `278`:66 |
+| `gsRest` | `128_gestos.js` | 2 | `128`:107 · `129`:84 |
+| `gsRig` | `128_gestos.js` | 2 | `128`:105 · `129`:82 |
+| `guideTarget` | `014_hud.js` | 2 | `205`:173 · `229`:54 |
+| `hbOdre` | `087_la_barra_de_objetos_como.js` | 2 | `090`:114 · `091`:29 |
+| `hbSetup` | `087_la_barra_de_objetos_como.js` | 2 | `120`:108 · `900`:379 |
+| `hbTablilla` | `087_la_barra_de_objetos_como.js` | 2 | `091`:42 · `097`:100 |
+| `impTick` | `259_optimizacion.js` | 2 | `270`:18 · `339`:152 |
+| `infAct` | `072_misiones_finales_de_las_cualidades.js` | 2 | `085`:52 · `097`:98 |
+| `jpBuild2` | `324_inscripciones_y_atletismo.js` | 2 | `332`:178 · `334`:188 |
+| `labelSprite` | `009_personas.js` | 2 | `279`:19 · `309`:67 |
+| `legChoose` | `210_mas_leyendas.js` | 2 | `237`:20 · `240`:22 |
+| `legLose` | `210_mas_leyendas.js` | 2 | `253`:52 · `254`:132 |
+| `leyHud` | `208_portal_de_las_leyendas.js` | 2 | `254`:133 · `280`:210 |
+| `loadModels` | `005_modelos_de_blender.js` | 2 | `264`:28 · `900`:443 |
+| `lrnSummary` | `148_aprender.js` | 2 | `151`:41 · `154`:25 |
+| `momento` | `226_momentos.js` | 2 | `235`:61 · `337`:121 |
+| `natAct` | `093_la_naturaleza_entre_las_ciudades.js` | 2 | `093`:227 · `097`:89 |
+| `natNote` | `326_naturalista.js` | 2 | `334`:175 · `337`:133 |
+| `natSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 2 | `093`:228 · `900`:386 |
+| `netList` | `045_modo_libre_en_linea_hasta.js` | 2 | `171`:49 · `180`:53 |
+| `netPresence` | `045_modo_libre_en_linea_hasta.js` | 2 | `211`:117 · `213`:151 |
+| `npbAnim` | `186_caras_cuerpos_y_estatuas.js` | 2 | `279`:57 · `308`:36 |
+| `pdRender` | `162_panel_docente.js` | 2 | `169`:23 · `180`:29 |
+| `pjGreet` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `129`:79 · `277`:25 |
+| `playerLook` | `040_caballo.js` | 2 | `076`:135 · `101`:50 |
+| `premHTML` | `252_premios_leyendas.js` | 2 | `253`:63 · `280`:258 |
+| `profeOpen` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `162`:32 · `180`:41 |
+| `progAct` | `076_progresion.js` | 2 | `083`:82 · `090`:104 |
+| `rdAct` | `095_los_caminos_mas_vivos.js` | 2 | `095`:69 · `098`:81 |
+| `rwDiscover` | `077_game_feel_3.js` | 2 | `226`:119 · `337`:120 |
+| `sfxCoin` | `004_sonido_sintesis_sin_archivos.js` | 2 | `077`:24 · `337`:122 |
+| `spMenu` | `088_los_espiritus.js` | 2 | `090`:112 · `091`:54 |
+| `swLand` | `105_mar_abierto.js` | 2 | `106`:81 · `288`:276 |
+| `swRow` | `105_mar_abierto.js` | 2 | `106`:97 · `288`:245 |
+| `temple` | `008_edificios.js` | 2 | `234`:26 · `272`:52 |
+| `terrainH` | `001_terreno.js` | 2 | `233`:88 · `900`:309 |
+| `toggleTorch` | `040_caballo.js` | 2 | `090`:84 · `091`:8 |
+| `treesGLB` | `005_modelos_de_blender.js` | 2 | `126`:11 · `155`:23 |
+| `tutStart` | `049_discipulos.js` | 2 | `157`:83 · `227`:141 |
+| `wxTick` | `090_el_tiempo.js` | 2 | `097`:68 · `204`:187 |
+| `x4Btn` | `229_jugabilidad_4.js` | 2 | `276`:106 · `276`:127 |
+| `accSave` | `099_para_aprender_y_ensenar.js` | 1 | `154`:31 |
+| `accSpeak` | `099_para_aprender_y_ensenar.js` | 1 | `160`:15 |
+| `acroteria` | `008_edificios.js` | 1 | `265`:17 |
+| `addRiver` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `188`:62 |
+| `albPotter` | `329_albumes.js` | 1 | `332`:40 |
+| `amb2Setup` | `104_ambientacion_2.js` | 1 | `900`:357 |
+| `ambAct` | `102_ambientacion.js` | 1 | `150`:18 |
+| `ambSetup` | `102_ambientacion.js` | 1 | `900`:358 |
+| `amTalk` | `149_atenea_minerva.js` | 1 | `160`:28 |
+| `animalGLB` | `011_construccion_del_mundo.js` | 1 | `198`:24 |
+| `aqStep` | `189_calidad_automatica.js` | 1 | `331`:46 |
+| `artPerson` | `073_artistas_del_386_a_c.js` | 1 | `100`:126 |
+| `artSetup` | `073_artistas_del_386_a_c.js` | 1 | `900`:359 |
+| `asEnd` | `152_asamblea_senado.js` | 1 | `170`:21 |
+| `atalSetup` | `071_atalanta_atenas_y_camila_roma.js` | 1 | `900`:360 |
+| `atCardShow` | `085_mirar_con_atencion.js` | 1 | `281`:23 |
+| `atDone` | `299_atletas_y_juegos.js` | 1 | `299`:178 |
+| `atGlowSet` | `100_paredes_solidas_en_todos_los.js` | 1 | `103`:19 |
+| `atPick` | `085_mirar_con_atencion.js` | 1 | `127`:85 |
+| `atUpdate` | `085_mirar_con_atencion.js` | 1 | `100`:142 |
+| `birdMesh` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `242`:22 |
+| `boatExit` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:500 |
+| `boatTick` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:499 |
+| `bp1Budget` | `269_figuras_optimizadas.js` | 1 | `321`:10 |
+| `bp1Make` | `269_figuras_optimizadas.js` | 1 | `321`:20 |
+| `bpBytes` | `184_personajes_blender.js` | 1 | `259`:110 |
+| `bpCrowds` | `196_multitudes_con_modelos.js` | 1 | `196`:46 |
+| `bpLod` | `184_personajes_blender.js` | 1 | `245`:13 |
+| `bpSetup` | `184_personajes_blender.js` | 1 | `186`:127 |
+| `buildAcropolis` | `011_construccion_del_mundo.js` | 1 | `900`:408 |
+| `buildAgora` | `011_construccion_del_mundo.js` | 1 | `900`:409 |
+| `buildAthensSchools` | `033_escuelas_y_clases_atenas_y.js` | 1 | `900`:410 |
+| `buildBarco` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:361 |
+| `buildBirds` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:362 |
+| `buildCarters` | `051_conversaciones_que_se_oyen_por.js` | 1 | `900`:363 |
+| `buildCasa` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:364 |
+| `buildConvs` | `051_conversaciones_que_se_oyen_por.js` | 1 | `900`:365 |
+| `buildFauna` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:367 |
+| `buildGods` | `041_dioses.js` | 1 | `900`:413 |
+| `buildHandTorch` | `040_caballo.js` | 1 | `900`:368 |
+| `buildHarbor` | `012_escenarios_cuadrados.js` | 1 | `900`:414 |
+| `buildHouses` | `011_construccion_del_mundo.js` | 1 | `900`:415 |
+| `buildInf` | `255_inframundo.js` | 1 | `295`:326 |
+| `buildIslands` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:416 |
+| `buildKerameikos` | `011_construccion_del_mundo.js` | 1 | `900`:417 |
+| `buildKnossosDream` | `038_esferas_de_sueno.js` | 1 | `297`:169 |
+| `buildLandRoute` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:418 |
+| `buildMount` | `040_caballo.js` | 1 | `900`:419 |
+| `buildMusas` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:369 |
+| `buildMyHouse` | `039_tu_casa_atenas.js` | 1 | `900`:420 |
+| `buildOutskirts` | `011_construccion_del_mundo.js` | 1 | `900`:421 |
+| `buildPerformers` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:422 |
+| `buildPort` | `012_escenarios_cuadrados.js` | 1 | `900`:447 |
+| `buildRaphaelHall` | `037_la_escuela_de_atenas_de.js` | 1 | `900`:423 |
+| `buildRome` | `029_roma.js` | 1 | `900`:424 |
+| `buildSimple` | `012_escenarios_cuadrados.js` | 1 | `900`:448 |
+| `buildSocial` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:425 |
+| `buildSouthSlope` | `011_construccion_del_mundo.js` | 1 | `900`:426 |
+| `buildSparta` | `035_esparta_386_a_c_y.js` | 1 | `310`:11 |
+| `buildSpheres` | `038_esferas_de_sueno.js` | 1 | `900`:370 |
+| `buildThebes` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `307`:39 |
+| `buildTorches` | `011_construccion_del_mundo.js` | 1 | `900`:428 |
+| `buildTour` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:371 |
+| `buildTrees` | `011_construccion_del_mundo.js` | 1 | `900`:429 |
+| `buildTucGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:430 |
+| `buildWalls` | `011_construccion_del_mundo.js` | 1 | `900`:431 |
+| `buildWorld` | `011_construccion_del_mundo.js` | 1 | `900`:442 |
+| `bwSteps` | `011_construccion_del_mundo.js` | 1 | `313`:6 |
+| `cb3Report` | `311_chromebook_3.js` | 1 | `311`:64 |
+| `coinEl` | `199_moneda_en_pantalla.js` | 1 | `225`:216 |
+| `colsTick` | `?` | 1 | `193`:47 |
+| `courtyardHouse` | `011_construccion_del_mundo.js` | 1 | `233`:45 |
+| `cullTick` | `113_templos_por_dentro.js` | 1 | `319`:11 |
+| `cvSetup` | `083_el_camino_del_forastero.js` | 1 | `900`:372 |
+| `cyAct` | `096_la_ciudad_mas_viva.js` | 1 | `097`:102 |
+| `cySetup` | `096_la_ciudad_mas_viva.js` | 1 | `900`:373 |
+| `daedalusTalk` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `240`:36 |
+| `defineMainlandLayout` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `307`:26 |
+| `defineRiversGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:433 |
+| `delfosPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:374 |
+| `dogMake` | `179_coleccionar.js` | 1 | `257`:169 |
+| `dogTick` | `179_coleccionar.js` | 1 | `216`:139 |
+| `drawMap` | `020_plano.js` | 1 | `151`:12 |
+| `dvAirMax` | `289_buceo_2.js` | 1 | `289`:154 |
+| `dvHud` | `288_buceo.js` | 1 | `289`:177 |
+| `eduTeacher` | `099_para_aprender_y_ensenar.js` | 1 | `111`:144 |
+| `eduTrade` | `099_para_aprender_y_ensenar.js` | 1 | `257`:33 |
+| `egFields` | `060_egipto_2.js` | 1 | `282`:33 |
+| `egxAct` | `060_egipto_2.js` | 1 | `103`:15 |
+| `egxObj` | `060_egipto_2.js` | 1 | `085`:6 |
+| `epiBeat` | `038_esferas_de_sueno.js` | 1 | `331`:27 |
+| `epiReward` | `038_esferas_de_sueno.js` | 1 | `300`:55 |
+| `epiStart` | `038_esferas_de_sueno.js` | 1 | `333`:32 |
+| `evTick` | `?` | 1 | `194`:104 |
+| `faceTick` | `128_gestos.js` | 1 | `129`:55 |
+| `farmAct` | `066_la_granja.js` | 1 | `099`:146 |
+| `farmDay` | `066_la_granja.js` | 1 | `099`:138 |
+| `farmOfferSetup` | `066_la_granja.js` | 1 | `900`:376 |
+| `farmRain` | `066_la_granja.js` | 1 | `090`:106 |
+| `farmSetup` | `066_la_granja.js` | 1 | `900`:377 |
+| `faunaAdd` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `272`:26 |
+| `faunaTalk` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `098`:11 |
+| `faunaTick` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `205`:176 |
+| `festOfDay` | `050_calendario_de_fiestas.js` | 1 | `055`:44 |
+| `figApply` | `183_ropa_y_figura.js` | 1 | `241`:13 |
+| `finishRoofs` | `008_edificios.js` | 1 | `900`:435 |
+| `finSetup` | `072_misiones_finales_de_las_cualidades.js` | 1 | `900`:378 |
+| `frame` | `043_bucle.js` | 1 | `219`:9 |
+| `fxCuadTxt` | `053_forastero_a.js` | 1 | `192`:63 |
+| `fxJournal` | `053_forastero_a.js` | 1 | `083`:37 |
+| `fxRostral` | `173_arreglos_video.js` | 1 | `173`:38 |
+| `g4Grade` | `231_graficos_4.js` | 1 | `232`:66 |
+| `g5Sparrow` | `236_graficos_5.js` | 1 | `242`:37 |
+| `g5Sparrows` | `236_graficos_5.js` | 1 | `319`:33 |
+| `g5Tick` | `236_graficos_5.js` | 1 | `242`:38 |
+| `gateTravel` | `012_escenarios_cuadrados.js` | 1 | `091`:36 |
+| `gf6Menu` | `337_game_feel_6.js` | 1 | `338`:94 |
+| `glossScan` | `039_tu_casa_atenas.js` | 1 | `335`:139 |
+| `grTick` | `156_hierba.js` | 1 | `156`:83 |
+| `gsApply` | `128_gestos.js` | 1 | `128`:108 |
+| `gsSet` | `128_gestos.js` | 1 | `128`:106 |
+| `hbAddCnt` | `097_el_zurron_y_los_objetos.js` | 1 | `338`:35 |
+| `hbBolsa` | `087_la_barra_de_objetos_como.js` | 1 | `097`:80 |
+| `hbIcon` | `087_la_barra_de_objetos_como.js` | 1 | `097`:15 |
+| `hbSelect` | `087_la_barra_de_objetos_como.js` | 1 | `218`:32 |
+| `hbStrigil` | `087_la_barra_de_objetos_como.js` | 1 | `097`:71 |
+| `hdAct` | `084_el_hades_griego.js` | 1 | `097`:96 |
+| `hdSetup` | `084_el_hades_griego.js` | 1 | `900`:380 |
+| `heldModel` | `201_objeto_en_la_mano.js` | 1 | `205`:164 |
+| `hmBeacon` | `205_hermes_y_el_caduceo.js` | 1 | `229`:51 |
+| `hmClear` | `205_hermes_y_el_caduceo.js` | 1 | `229`:52 |
+| `honCheck` | `158_honra.js` | 1 | `160`:30 |
+| `horaRomana` | `055_los_fastos.js` | 1 | `207`:39 |
+| `horseXP` | `046_el_caballo.js` | 1 | `077`:94 |
+| `hourLabel` | `003_escena.js` | 1 | `090`:96 |
+| `houseApply` | `039_tu_casa_atenas.js` | 1 | `900`:436 |
+| `housesGLB` | `005_modelos_de_blender.js` | 1 | `233`:23 |
+| `hueBuild` | `328_casa_huerto_y_trofeos.js` | 1 | `333`:66 |
+| `hueState` | `328_casa_huerto_y_trofeos.js` | 1 | `329`:54 |
+| `huntTick` | `175_actividades_dinamicas.js` | 1 | `179`:40 |
+| `inf2In` | `275_inframundo_2.js` | 1 | `295`:328 |
+| `infBuild` | `072_misiones_finales_de_las_cualidades.js` | 1 | `085`:49 |
+| `infTalk` | `255_inframundo.js` | 1 | `298`:64 |
+| `int2Door` | `204_puertas_a_interiores.js` | 1 | `233`:74 |
+| `int2Fade` | `204_puertas_a_interiores.js` | 1 | `336`:87 |
+| `int2Setup` | `204_puertas_a_interiores.js` | 1 | `208`:17 |
+| `jmDlg` | `211_jugar_mas.js` | 1 | `335`:77 |
+| `jmDone` | `211_jugar_mas.js` | 1 | `230`:76 |
+| `jpEvWin` | `324_inscripciones_y_atletismo.js` | 1 | `329`:71 |
+| `jpRaceEnd` | `323_juego_por_los_mapas.js` | 1 | `329`:72 |
+| `jpWin` | `323_juego_por_los_mapas.js` | 1 | `329`:70 |
+| `jrSetup` | `079_la_jornada_romana_a_partir.js` | 1 | `900`:381 |
+| `k7TradeExtra` | `257_jugabilidad_7.js` | 1 | `271`:17 |
+| `k8On` | `258_equipos_modestos.js` | 1 | `274`:55 |
+| `k9Apply` | `274_optimizacion_chromebook.js` | 1 | `319`:24 |
+| `k9Bench` | `274_optimizacion_chromebook.js` | 1 | `294`:39 |
+| `k9LiteScan` | `274_optimizacion_chromebook.js` | 1 | `319`:19 |
+| `k9Report` | `274_optimizacion_chromebook.js` | 1 | `279`:74 |
+| `k9ReportOpen` | `274_optimizacion_chromebook.js` | 1 | `279`:77 |
+| `ldRun` | `900_creta_y_arranque.js` | 1 | `161`:22 |
+| `legBlock` | `210_mas_leyendas.js` | 1 | `280`:214 |
+| `legShieldTick` | `210_mas_leyendas.js` | 1 | `280`:213 |
+| `legTick` | `210_mas_leyendas.js` | 1 | `280`:206 |
+| `legTouchBtns` | `210_mas_leyendas.js` | 1 | `237`:71 |
+| `leyAddHead` | `208_portal_de_las_leyendas.js` | 1 | `280`:224 |
+| `leyDestTick` | `240_minotauro_y_portales.js` | 1 | `251`:334 |
+| `leySfx` | `208_portal_de_las_leyendas.js` | 1 | `211`:49 |
+| `leyStart` | `208_portal_de_las_leyendas.js` | 1 | `280`:219 |
+| `leyWin` | `208_portal_de_las_leyendas.js` | 1 | `280`:227 |
+| `libPlain` | `019_biblioteca.js` | 1 | `167`:45 |
+| `libSections` | `019_biblioteca.js` | 1 | `167`:44 |
+| `lJuegos` | `216_jugar_mas_3.js` | 1 | `257`:67 |
+| `lPerro` | `216_jugar_mas_3.js` | 1 | `257`:176 |
+| `m386Setup` | `061_sacar_partido_a_los_diez.js` | 1 | `900`:382 |
+| `makeBeast` | `038_esferas_de_sueno.js` | 1 | `198`:25 |
+| `makePersonGLB` | `009_personas.js` | 1 | `241`:14 |
+| `mareShow` | `046_el_caballo.js` | 1 | `900`:383 |
+| `metHTML` | `276_metas.js` | 1 | `281`:67 |
+| `miBoard` | `303_misiones_motor.js` | 1 | `303`:119 |
+| `mktSetup` | `058_dias_de_mercado.js` | 1 | `900`:384 |
+| `moBeacon` | `226_momentos.js` | 1 | `235`:60 |
+| `msgBtn` | `200_el_mensajero.js` | 1 | `225`:218 |
+| `mtSetup` | `092_ayuda_sin_llevar_de_la.js` | 1 | `900`:385 |
+| `natSpring` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `102`:84 |
+| `nileX` | `059_egipto.js` | 1 | `285`:17 |
+| `npbTick` | `186_caras_cuerpos_y_estatuas.js` | 1 | `279`:53 |
+| `npcDress` | `186_caras_cuerpos_y_estatuas.js` | 1 | `279`:48 |
+| `npcStep` | `120_el_oscuro.js` | 1 | `319`:37 |
+| `o10Blocked` | `259_optimizacion.js` | 1 | `319`:48 |
+| `o8Tick` | `259_optimizacion.js` | 1 | `279`:63 |
+| `obFinish` | `157_llegada.js` | 1 | `276`:116 |
+| `obSay` | `157_llegada.js` | 1 | `160`:18 |
+| `ofSetup` | `057_oficios.js` | 1 | `900`:387 |
+| `openJournal` | `019_biblioteca.js` | 1 | `128`:74 |
+| `openMap` | `020_plano.js` | 1 | `154`:12 |
+| `openSphere` | `038_esferas_de_sueno.js` | 1 | `330`:184 |
+| `origen` | `053_forastero_a.js` | 1 | `276`:28 |
+| `ovidSetup` | `075_las_metamorfosis_de_ovidio_libros.js` | 1 | `900`:388 |
+| `pad` | `011_construccion_del_mundo.js` | 1 | `188`:35 |
+| `personMat` | `009_personas.js` | 1 | `183`:18 |
+| `phCaption` | `086_el_anfiteatro_flavio_por_dentro.js` | 1 | `151`:81 |
+| `pieceAt` | `031_roma.js` | 1 | `272`:54 |
+| `pjAvatar` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `101`:51 |
+| `pjDlg` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `227`:140 |
+| `placeModules` | `005_modelos_de_blender.js` | 1 | `264`:88 |
+| `placeNewNPCs` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:438 |
+| `placeNPCs` | `011_construccion_del_mundo.js` | 1 | `900`:437 |
+| `placeReliefs` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:439 |
+| `placeWalkers` | `011_construccion_del_mundo.js` | 1 | `900`:440 |
+| `popSetup` | `100_paredes_solidas_en_todos_los.js` | 1 | `900`:389 |
+| `poseDream` | `037_la_escuela_de_atenas_de.js` | 1 | `900`:441 |
+| `pplK` | `294_vuelo_ligero.js` | 1 | `309`:64 |
+| `prjList` | `262_parejas_de_repaso.js` | 1 | `266`:111 |
+| `prjTalk` | `262_parejas_de_repaso.js` | 1 | `271`:103 |
+| `progSetup` | `076_progresion.js` | 1 | `900`:390 |
+| `pvStart` | `322_personas_vivas.js` | 1 | `339`:54 |
+| `qAdd` | `048_cualidades_del_personaje_y_amistades.js` | 1 | `337`:119 |
+| `qcSetup` | `082_canteras_y_pigmentos.js` | 1 | `900`:391 |
+| `rawH` | `001_terreno.js` | 1 | `273`:39 |
+| `rcSetup` | `098_el_campo.js` | 1 | `900`:392 |
+| `rdSetup` | `095_los_caminos_mas_vivos.js` | 1 | `900`:393 |
+| `recarveIsland` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `185`:55 |
+| `rfFloor` | `091_para_que_sirven_los_objetos.js` | 1 | `173`:14 |
+| `rfSetup` | `091_para_que_sirven_los_objetos.js` | 1 | `146`:62 |
+| `romaColosseum` | `029_roma.js` | 1 | `086`:7 |
+| `romaTheatres` | `032_glosario_lateral.js` | 1 | `900`:394 |
+| `seal2Cands` | `100_paredes_solidas_en_todos_los.js` | 1 | `259`:52 |
+| `sealFootprints` | `002_colisiones.js` | 1 | `900`:395 |
+| `sfxOficio` | `057_oficios.js` | 1 | `128`:79 |
+| `sfxStep` | `004_sonido_sintesis_sin_archivos.js` | 1 | `338`:64 |
+| `showArticle` | `019_biblioteca.js` | 1 | `167`:46 |
+| `spAct` | `088_los_espiritus.js` | 1 | `150`:20 |
+| `spSetup` | `088_los_espiritus.js` | 1 | `900`:396 |
+| `sqMount` | `012_escenarios_cuadrados.js` | 1 | `273`:45 |
+| `stadiumG` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `324`:70 |
+| `startGame` | `900_creta_y_arranque.js` | 1 | `227`:145 |
+| `startQuiz` | `015_dialogo.js` | 1 | `087`:74 |
+| `startStory` | `044_modo_historia.js` | 1 | `111`:137 |
+| `stKind` | `186_caras_cuerpos_y_estatuas.js` | 1 | `218`:8 |
+| `storyFinale` | `044_modo_historia.js` | 1 | `111`:133 |
+| `storyNext` | `044_modo_historia.js` | 1 | `128`:73 |
+| `swAct` | `105_mar_abierto.js` | 1 | `106`:86 |
+| `swEnterSeg` | `105_mar_abierto.js` | 1 | `106`:75 |
+| `swLeaveBoat` | `105_mar_abierto.js` | 1 | `106`:85 |
+| `swOwnerTalk` | `105_mar_abierto.js` | 1 | `111`:103 |
+| `termoPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:397 |
+| `terrainH0` | `001_terreno.js` | 1 | `001`:94 |
+| `terrainMat` | `036_acabado.js` | 1 | `273`:77 |
+| `thfSpawn` | `174_movimiento_dinamico.js` | 1 | `180`:66 |
+| `thfTick` | `174_movimiento_dinamico.js` | 1 | `179`:68 |
+| `toggleWings` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `240`:65 |
+| `tpDecorate` | `113_templos_por_dentro.js` | 1 | `173`:36 |
+| `tpStatue` | `113_templos_por_dentro.js` | 1 | `197`:5 |
+| `tryMove` | `043_bucle.js` | 1 | `168`:43 |
+| `ttSetup` | `094_petteia_y_ludus_latrunculorum.js` | 1 | `900`:398 |
+| `twStart` | `064_game_feel_2.js` | 1 | `078`:345 |
+| `twTick` | `064_game_feel_2.js` | 1 | `335`:56 |
+| `urbScaffold` | `074_urbanismo.js` | 1 | `173`:35 |
+| `urbSetup` | `074_urbanismo.js` | 1 | `900`:399 |
+| `uxThiefTick` | `091_para_que_sirven_los_objetos.js` | 1 | `174`:47 |
+| `vcBuild` | `267_vida_en_las_ciudades.js` | 1 | `268`:32 |
+| `vcEvents` | `267_vida_en_las_ciudades.js` | 1 | `268`:35 |
+| `vcHerald` | `267_vida_en_las_ciudades.js` | 1 | `271`:60 |
+| `vcP` | `267_vida_en_las_ciudades.js` | 1 | `268`:21 |
+| `vcPedagogo` | `267_vida_en_las_ciudades.js` | 1 | `268`:34 |
+| `viajeHTML` | `134_tu_viaje_poco_a_poco.js` | 1 | `238`:35 |
+| `visSetup` | `089_mejoras_visuales_2.js` | 1 | `900`:400 |
+| `vmFrum` | `081_vida_y_muerte.js` | 1 | `083`:80 |
+| `vmSetup` | `081_vida_y_muerte.js` | 1 | `900`:401 |
+| `vocSetup` | `078_vocabulario.js` | 1 | `900`:402 |
+| `vtProbe` | `168_saltar_muretes.js` | 1 | `174`:26 |
+| `vtTick` | `168_saltar_muretes.js` | 1 | `174`:28 |
+| `vueloBird` | `227_vuelo_de_entrada.js` | 1 | `232`:18 |
+| `vuSetup` | `056_vida_urbana.js` | 1 | `900`:403 |
+| `w2Stall` | `214_graficos_2.js` | 1 | `243`:23 |
+| `warSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `900`:404 |
+| `wildBuild` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `093`:232 |
+| `windMat` | `064_game_feel_2.js` | 1 | `155`:14 |
+| `windTick` | `064_game_feel_2.js` | 1 | `214`:58 |
+| `wingsTick` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `247`:41 |
+| `wxBolt` | `090_el_tiempo.js` | 1 | `129`:36 |
+| `wxPick` | `090_el_tiempo.js` | 1 | `098`:80 |
+| `x3Furnish` | `217_graficos_3.js` | 1 | `243`:30 |
+| `x3Gulls` | `217_graficos_3.js` | 1 | `242`:35 |
+| `x3PigTick` | `217_graficos_3.js` | 1 | `242`:30 |
+| `x4Missions` | `229_jugabilidad_4.js` | 1 | `276`:108 |
+| `x4Panel` | `229_jugabilidad_4.js` | 1 | `278`:38 |
