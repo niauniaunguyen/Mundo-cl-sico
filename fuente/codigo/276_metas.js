@@ -116,11 +116,11 @@ function metPromise(){const ro=MODE==='roma',M=metLadder(),B=metBig().filter(b=>
 {const f=obFinish;obFinish=function(){const r=f.apply(this,arguments);try{if(!metz().promised&&!(typeof storyOn==='function'&&storyOn()))setTimeout(function w(){if(ui!=='play'){setTimeout(w,1500);return;}if(!metz().promised)metPromise();},2500);}catch(e){}return r;};}
 // ---------- 7. «+N de honra», y el bucle
 const MET={t:0,old:0,q:0};
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start')return r;if(!MET.fix&&pjz()){MET.fix=1;metFixOrig();}MET.t+=dt;if(MET.t<2)return r;MET.t=0;metFixOrig();metEncCount();
+gfHook('276_metas:119',function(dt){try{if(!state||ui==='start')return;if(!MET.fix&&pjz()){MET.fix=1;metFixOrig();}MET.t+=dt;if(MET.t<2)return;MET.t=0;metFixOrig();metEncCount();
   const z=metz(),sc=honScore();if(z.last===null||z.last===undefined){z.last=sc;save();}else if(sc>z.last){MET.q+=sc-z.last;z.last=sc;save();}else if(sc<z.last){z.last=sc;}
   if(MET.q>0&&ui==='play'){const M=metLadder(),ro=MODE==='roma';toast('<span class="label">+'+MET.q+' de '+(ro?'dignitas':'honra')+'</span><br>'+(M.nx?M.sc+'/'+M.nx[0]+' para «'+M.nx[1]+'»':'Has llegado al honor más alto'));MET.q=0;try{updateStats();}catch(e){}}
   // partidas ya empezadas (o sin guía): la promesa una vez, cuando ya se ha jugado un poco
-  if(!z.promised&&ui==='play'&&!(typeof storyOn==='function'&&storyOn())){MET.old+=2;const ob=state.ob;if(MET.old>20&&(!ob||ob.done))metPromise();}}catch(e){if(!MET.err){MET.err=1;console.warn('metas',e);}}return r;};}
+  if(!z.promised&&ui==='play'&&!(typeof storyOn==='function'&&storyOn())){MET.old+=2;const ob=state.ob;if(MET.old>20&&(!ob||ob.done))metPromise();}}catch(e){if(!MET.err){MET.err=1;console.warn('metas',e);}}});
 // ---------- 8. en el menú (Tab): «La honra» pasa a ser «Tus metas»
 {const g0=gmRight;gmRight=function(d){g0(d);try{const b=d.querySelector('[data-hon]');if(b&&!b.dataset.met){b.dataset.met=1;const M=metLadder();b.querySelector('.t').textContent='Tus metas';b.querySelector('.k').textContent=M.nx?'➤ '+M.nx[1]+' · '+M.sc+'/'+M.nx[0]:M.cur[1];b.onclick=()=>{gmClose();setTimeout(()=>x4Diario('metas'),80);};}}catch(e){}};}
 // el botón de la barra abre Metas (antes, Misiones)

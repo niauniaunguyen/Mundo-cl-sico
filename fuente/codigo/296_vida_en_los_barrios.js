@@ -206,6 +206,6 @@ function vbTick(dt){if(!VB.on||typeof state==='undefined'||!state||ui==='start'|
     let B;try{B=vbBuild({b:C.sc[4]},S,c);}catch(e){if(!VB.err){VB.err=String(e).slice(0,160);console.warn('barrios',e);}continue;}
     const tk=C.sc[5],sc=C.sc,egx=egxObj(S.x,S.z,S.y,()=>{try{infTalk(tk[0],tk[1],sc[3],'<i>'+sc[2]+'</i>. '+tk[2],tk[3],tk[4]);}catch(e){}},sc[2],sc[3],2.6);
     VB.act.set(C.k,{x:S.x,z:S.z,o:B.o,anim:B.anim,sc,egx,said:0});VB.built++;n++;}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{vbTick(dt);}catch(e){if(!VB.err){VB.err=String(e).slice(0,160);console.warn('barrios',e);}}return r;};}
+gfHook('296_vida_en_los_barrios:209',function(dt){try{vbTick(dt);}catch(e){if(!VB.err){VB.err=String(e).slice(0,160);console.warn('barrios',e);}}});
 function vbAll(on){VB.on=on;if(!on)for(const[k,A]of[...VB.act])vbRemove(k,A);}
 function vbReport(){return 'Escenas de barrio activas: '+VB.act.size+' (montadas en total: '+VB.built+') '+JSON.stringify(VB.dbg||{})+(VB.err?' · ERROR '+VB.err:'');}

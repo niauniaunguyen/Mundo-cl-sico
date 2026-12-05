@@ -162,6 +162,6 @@ function vcRefresh(){const px=player.x,pz=player.z;if(Math.hypot(px-VC.px,pz-VC.
   for(const S of VC.spots){const d=Math.hypot(S.x-px,S.z-pz);if(S.live&&d>VC.R2){for(const o of S.live.o)scene.remove(o);VC.live.splice(VC.live.indexOf(S.live),1);S.live=null;}}
   const cand=VC.spots.filter(S=>!S.live&&Math.hypot(S.x-px,S.z-pz)<VC.R).sort((a,b)=>Math.hypot(a.x-px,a.z-pz)-Math.hypot(b.x-px,b.z-pz));
   for(const S of cand){if(VC.live.length>=VC.max)break;try{const A=vcBuild(S);A.S=S;S.live=A;VC.live.push(A);vcInfoObj(S,A);}catch(e){console.warn('vc',S.kind,e);}}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start'||!mapaTierra())return r;const t=performance.now()/1000;
+gfHook('267_vida_en_las_ciudades:165',function(dt){try{if(!state||ui==='start'||!mapaTierra())return;const t=performance.now()/1000;
   for(const A of VC.live){if(!A.anim)continue;const d=Math.hypot(A.S.x-player.x,A.S.z-player.z);if(d<VC.R)A.anim(t,dt,d);}vcSmokeTick(dt);vcWedTick(dt);vcPedTick(dt);vcHerald(dt);
-  VC.t+=dt;if(VC.t>1){VC.t=0;vcRefresh();vcShops();vcEvents();vcPedagogo();vcWeather();}}catch(e){if(!VC.err){VC.err=1;console.warn('vc',e);}}return r;};}
+  VC.t+=dt;if(VC.t>1){VC.t=0;vcRefresh();vcShops();vcEvents();vcPedagogo();vcWeather();}}catch(e){if(!VC.err){VC.err=1;console.warn('vc',e);}}});

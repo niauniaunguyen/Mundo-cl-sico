@@ -64,4 +64,4 @@ function colcalTex(){if(typeof COLCAL==='undefined'||!COLCAL)return;scene.traver
   try{gmClose&&gmClose();}catch(e){}toast('<span class="label">Color '+(on?'calibrado':'de siempre')+'</span><br>El juego se recarga para aplicarlo…');setTimeout(()=>location.reload(),1200);return;}return f.apply(this,arguments);};}
 // que la resolución dinámica y el ajuste de color de 231 no pisen el modo calibrado
 {const f=g4Grade;g4Grade=function(){if(typeof COLCAL!=='undefined'&&COLCAL)return;return f.apply(this,arguments);};}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'){casa2Tick(dt);colcalApply();CASA2.ct=(CASA2.ct||0)+dt;if(CASA2.ct>3){CASA2.ct=0;colcalTex();}}}catch(e){}return r;};}
+gfHook('232_lo_que_faltaba:67',function(dt){try{if(state&&ui!=='start'){casa2Tick(dt);colcalApply();CASA2.ct=(CASA2.ct||0)+dt;if(CASA2.ct>3){CASA2.ct=0;colcalTex();}}}catch(e){}});

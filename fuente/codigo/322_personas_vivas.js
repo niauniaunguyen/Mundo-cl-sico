@@ -15,7 +15,7 @@ function pjvHash(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCo
   if(c&&c.staff&&r==='ciudadano'&&MODE==='atenas')return 'anciano';
   if(!L)return r;let x=(pjvHash(r+JSON.stringify(c||{}))%1000)/1000;for(const[v,p]of L){if(x<p)return v;x-=p;}}catch(e){}return r;};}
 // las figuras planas de lejos (270): la variante usa la de su tipo base
-setInterval(()=>{try{if(typeof IMB==='undefined')return;for(const v in PJV_BASE){const b=PJV_BASE[v];if(!IMB.tex[v]&&IMB.tex[b])IMB.tex[v]=IMB.tex[b];}}catch(e){}},3000);
+slowTick(()=>{try{if(typeof IMB==='undefined')return;for(const v in PJV_BASE){const b=PJV_BASE[v];if(!IMB.tex[v]&&IMB.tex[b])IMB.tex[v]=IMB.tex[b];}}catch(e){}},3000,'322_personas_vivas:18');
 // ---------- sombreador de la figura de una malla: viento arreglado y boca
 function pvFemale(k){return k==='mujer'||k==='romana'||k==='anciana';}
 {const f=bp1Mat;bp1Mat=function(kind,c){const m=f.apply(this,arguments);try{if(m&&!m.userData.pvOK){m.userData.pvOK=1;const f0=m.onBeforeCompile;
@@ -33,5 +33,5 @@ function pvStop(){const T=PVV.talk;if(!T)return;try{T.me.material=T.orig;T.c.dis
 {const f=openDialog;openDialog=function(n){const r=f.apply(this,arguments);try{if(dlg&&dlg.n===n)pvStart(n);}catch(e){}return r;};}
 {const f=closeDialog;closeDialog=function(){pvStop();return f.apply(this,arguments);};}
 try{const d=$('dialog');if(d)new MutationObserver(()=>{if(PVV.talk)PVV.until=performance.now()+3000;}).observe(d,{childList:true,subtree:true,characterData:true});}catch(e){}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{PVV.t.value+=dt;const T=PVV.talk;if(T){const on=performance.now()<PVV.until;T.c.userData.uTalk.value+=((on?1:0)-T.c.userData.uTalk.value)*Math.min(1,dt*8);}}catch(e){}return r;};}
+gfHook('322_personas_vivas:36',function(dt){try{PVV.t.value+=dt;const T=PVV.talk;if(T){const on=performance.now()<PVV.until;T.c.userData.uTalk.value+=((on?1:0)-T.c.userData.uTalk.value)*Math.min(1,dt*8);}}catch(e){}});
 function pvReport(){return 'Personas vivas: '+PVV.n+' materiales con viento y boca, '+PVV.talkN+' conversaciones con boca'+(PVV.talk?' (hablando ahora)':'');}

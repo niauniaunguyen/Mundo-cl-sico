@@ -188,9 +188,9 @@ function dogDig(){const z=coz(),k=k7z(),d=state.day||1;if(!z.dog||!DOG.on||k.dog
   toast('<span class="label">Un tesorillo</span><br>La gente enterraba sus ahorros en una olla cuando había peligro. Muchos no volvieron a por ellos: los arqueólogos los siguen encontrando.');}
 
 // ---------------------------------------------------------------- bucle
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start')return r;K7.ac=(K7.ac||0)+dt;if(K7.ac<0.5)return r;const a=K7.ac;K7.ac=0;
+gfHook('257_jugabilidad_7:191',function(dt){try{if(!state||ui==='start')return;K7.ac=(K7.ac||0)+dt;if(K7.ac<0.5)return;const a=K7.ac;K7.ac=0;
   k7DayTick();if(K7.voy&&ui==='play'){k7Arrive();}
   if(typeof CASA!=='undefined'&&CASA.X){decoBuild();decoSpot();if(CASA.inside&&!K7.inside)decoVisit();K7.inside=!!CASA.inside;}
-  K7.sn+=a;if(K7.sn>2&&ui==='play'){K7.sn=0;dogSniff();}dogDig();}catch(e){if(!K7.err){K7.err=1;console.warn('k7',e);}}return r;};}
+  K7.sn+=a;if(K7.sn>2&&ui==='play'){K7.sn=0;dogSniff();}dogDig();}catch(e){if(!K7.err){K7.err=1;console.warn('k7',e);}}});
 // acceso para las pruebas automáticas
 const K7T={trPrice:(...a)=>trPrice(...a),k7z,mesaOpen,mesaMoves,mesaApply,mesaAI,mesaDraw,lJuegos:()=>lJuegos(),decoOpen,decoCur,decoBuild,decoTex,lTeatro:()=>lTeatro(),t7Start,OBRAS,bz:()=>bz(),eduz:()=>eduz(),k7Gruesa,k7Arrive,k7TradeExtra,dogTrain,dogRaza,eduTrade:()=>eduTrade(),coz:()=>coz(),lPerro:()=>lPerro(),dogSpawn:()=>dogSpawn(),dogSniff,closeDialog:()=>closeDialog(),DOG:()=>DOG,CASA:()=>CASA,state:()=>state};

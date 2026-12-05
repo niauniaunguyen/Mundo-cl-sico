@@ -119,6 +119,6 @@ function gx10Tick(){const el=renderer.domElement;if(GX7G.lite||ui==='start'){if(
     if(night)f='saturate(0.88) hue-rotate(-6deg)';else if(rain)f='saturate(0.82) contrast(0.97)';else if(h>=17.5||h<8)f='saturate(1.1) sepia(0.1)';else if(summer&&h>11&&h<16)f='saturate(1.06) sepia('+(ro?0.07:0.05)+') contrast(1.03)';else f='saturate(1.04)';}catch(e){f='';}
   if(f!==GX10.last){GX10.last=f;el.style.filter=f;}}
 // ---------------------------------------------------------------- bucle
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start'){gx10Tick();return r;}GX7G.t+=dt;
+gfHook('261_graficos_7:122',function(dt){try{if(!state||ui==='start'){gx10Tick();return;}GX7G.t+=dt;
   gx2Tick();gx3Tick(dt);gx4Tick(dt);gx6Tick(dt);gx7Tick(dt);gx8Tick(dt);
-  if(GX7G.t>0.5){GX7G.t=0;gx1Tick();gx5Tick();gx6Build();gx9Tick();gx10Tick();}}catch(e){if(!GX7G.err){GX7G.err=1;console.warn('v7',e);}}return r;};}
+  if(GX7G.t>0.5){GX7G.t=0;gx1Tick();gx5Tick();gx6Build();gx9Tick();gx10Tick();}}catch(e){if(!GX7G.err){GX7G.err=1;console.warn('v7',e);}}});

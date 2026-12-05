@@ -9,4 +9,4 @@ function asMsg(){vmS('💾','Tu partida','Estás jugando desde el archivo','<p>T
   [['Guardar la partida ahora',()=>{closeDialog();try{exportSave();}catch(e){}},'quiz'],['Ahora no',()=>closeDialog()]]);}
 function asTick(dt){if(!AS.on||!state||ui==='start')return;if(!AS.shown){if(ui!=='play')return;AS.shown=true;AS.t=0;setTimeout(()=>{if(ui==='play')asMsg();},4000);return;}
   if(ui==='play')AS.t+=dt;if(AS.t>=2400){AS.t=0;toast('<span class="label">Tu partida</span><br>Llevas un buen rato jugando: guarda una copia de tu partida (Esc → Partida → Guardar partida).');}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{asTick(dt);}catch(e){}return r;};}
+gfHook('239_archivo_suelto:12',function(dt){try{asTick(dt);}catch(e){}});

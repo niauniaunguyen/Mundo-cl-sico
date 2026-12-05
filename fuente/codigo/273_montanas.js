@@ -78,4 +78,4 @@ if(typeof terrainMat==='function'){const f=terrainMat;terrainMat=function(){cons
   m.onBeforeCompile=function(sh,r){if(prev)prev.call(this,sh,r);Object.assign(sh.uniforms,MT_U);
     sh.fragmentShader='uniform sampler2D mtMap;uniform float uMt,uMtF;\n'+sh.fragmentShader.replace('diffuseColor.rgb*=col;',MT_GLSL+'\ndiffuseColor.rgb*=col;');};
   m.customProgramCacheKey=()=>'terr3';m.needsUpdate=true;return m;};}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'){mtTex();const lite=typeof ACC!=='undefined'&&ACC.lite;MT_U.uMt.value=MTN.tex&&!lite?1:0;MT_U.uMtF.value=lite?0.6:1;}}catch(e){}return r;};}   // si el modo ligero se activa a mitad de partida, el detalle se apaga
+gfHook('273_montanas:81',function(dt){try{if(state&&ui!=='start'){mtTex();const lite=typeof ACC!=='undefined'&&ACC.lite;MT_U.uMt.value=MTN.tex&&!lite?1:0;MT_U.uMtF.value=lite?0.6:1;}}catch(e){}});   // si el modo ligero se activa a mitad de partida, el detalle se apaga

@@ -59,4 +59,4 @@ function tkStreets(){if(TK.placed||typeof ROADS==='undefined'||!ROADS.length||ty
       im.geometry.computeBoundingSphere();const bs=new THREE.Box3();const v=new THREE.Vector3();for(const m of mats){v.setFromMatrixPosition(m);bs.expandByPoint(v);}im.geometry.boundingSphere=bs.getBoundingSphere(new THREE.Sphere());scene.add(im);TK.curbs=mats.length;}}}
 function tkSign(){if(TK.info||typeof PLACES==='undefined')return;const P=PLACES.find(p=>p.id==='partenon')||PLACES.find(p=>/Partenón/.test(p.name||''));if(!P||MODE!=='atenas'){TK.info=1;return;}
   let x=P.x+14,z=P.z+22;try{const f=findFree(x,z,1);x=f[0];z=f[1];}catch(e){}TK.info=egxObj(x,z,undefined,()=>tkColorInfo(),'Los colores de los templos','¿por qué están pintados?',2.6);}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'){TK.t=(TK.t||0)+dt;if(TK.t>3){TK.t=0;tkStreets();tkSign();}}}catch(e){if(!TK.err){TK.err=1;console.warn('tk',e);}}return r;};}
+gfHook('265_templos_y_calles:62',function(dt){try{if(state&&ui!=='start'){TK.t=(TK.t||0)+dt;if(TK.t>3){TK.t=0;tkStreets();tkSign();}}}catch(e){if(!TK.err){TK.err=1;console.warn('tk',e);}}});

@@ -106,6 +106,6 @@ function mtmBuild(I){if(MTM.done.has(I.id))return;MTM.done.add(I.id);const A=mtm
   if(typeof tkJunctions==='function'&&typeof ROADS!=='undefined'){const C={x:A.x,z:A.z,r:700},egypt=/alejandria|menfis|naucratis/.test(I.id),part=ro?'K2_compit':'K2_hekat';
     if(!egypt&&tkPart(part)){const items=[];for(const j of tkJunctions(C).filter(a=>Math.hypot(a.x-C.x,a.z-C.z)<C.r).slice(0,8)){let x=j.x+4.2,z=j.z+3.6;try{const f=findFree(x,z,1.2);x=f[0];z=f[1];}catch(e){}if(Math.hypot(x-j.x,z-j.z)>9)continue;items.push({x,y:floorAt(x,z),z,a:Math.atan2(j.x-x,j.z-z)});addCirc(x,z,ro?1.0:0.5);}
       if(items.length)placeModules(part,items,{far:900});MTM.k2=(MTM.k2||0)+items.length;}}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'){MTM.t+=dt;if(MTM.t>2){MTM.t=0;const I=mtmIsland();if(I&&mapaTierra())mtmBuild(I);}}}catch(e){if(!MTM.err){MTM.err=1;console.warn('mtm',e);}}return r;};}
+gfHook('266_mejoras_en_todos_los:109',function(dt){try{if(state&&ui!=='start'){MTM.t+=dt;if(MTM.t>2){MTM.t=0;const I=mtmIsland();if(I&&mapaTierra())mtmBuild(I);}}}catch(e){if(!MTM.err){MTM.err=1;console.warn('mtm',e);}}});
 // la pestaña «Repaso» cuenta también las parejas de los destinos
 {const f=prjList;prjList=function(){const L=f.apply(this,arguments);const ro=MODE==='roma',ids=Object.keys(PRJ_D).filter(k=>(typeof ISLANDS!=='undefined')&&ISLANDS.some(I=>I.id===k));return L.concat(ids.map(k=>Object.assign({id:'d_'+k},PRJ_D[k])));};}

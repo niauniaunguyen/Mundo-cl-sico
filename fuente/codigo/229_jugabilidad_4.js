@@ -53,7 +53,7 @@ function x4Missions(){const now=performance.now();if(X4.mc&&now-X4.mcT<500)retur
 function x4Tracked(){const z=state&&x4z();if(!z||!z.track)return null;const m=x4Missions().find(q=>q.id===z.track);if(!m){z.track=null;return null;}return m;}
 {const f=guideTarget;guideTarget=function(){try{const m=x4Tracked();if(m&&m.at){const p=m.at();if(p&&isFinite(p.x))return p;}}catch(e){}return f.apply(this,arguments);};}
 {const f=updateStats;updateStats=function(){const r=f.apply(this,arguments);try{const m=x4Tracked();if(m)$('objective').innerHTML='<b>'+m.t+'</b><br><span class="sub">'+(m.s||m.k)+'</span>';}catch(e){}return r;};}
-setInterval(()=>{try{if(state&&ui==='play'&&x4Tracked())updateStats();}catch(e){}},1500);
+slowTick(()=>{try{if(state&&ui==='play'&&x4Tracked())updateStats();}catch(e){}},1500,'229_jugabilidad_4:56');
 function x4TabMis(){const L=x4Missions(),z=x4z();if(!L.length)return '<p>No tienes misiones abiertas. Habla con la gente: siempre hay alguien que necesita algo.</p>';
   return '<p class="sub" style="margin:0 0 8px;color:#d9b48c">Elige qué misión sigue la luz y la brújula. Si no eliges ninguna, se sigue la principal.</p>'+L.map(m=>'<div class="m'+(z.track===m.id?' tr':'')+'"><div class="tx"><span class="k">'+m.k+'</span><br>'+m.t+(m.s?'<small>'+m.s+'</small>':'')+'</div>'+
     (m.at?'<button data-t="'+m.id+'">'+(z.track===m.id?'◆ Siguiendo':'Seguir')+'</button>':'<small style="max-width:90px">sin lugar fijo</small>')+'</div>').join('')+(z.track?'<button class="bt" data-t="">Volver a la misión principal</button>':'');}
@@ -156,4 +156,4 @@ function x4CampTick(){const c=x4Car(),T=x4TarC();if(!T)return;const d=Math.hypot
 // ---- trofeos (G6 los muestra; aquí solo se registran)
 function x4Trofeo(id,t,s){const z=x4z();if(z.tro[id])return;z.tro[id]={t,s,d:state.day||1};save();setTimeout(()=>{try{momento('logro',t,s);}catch(e){}try{if(typeof x4TroApply==='function')x4TroApply();}catch(e){}},2600);}
 // ---- ticks
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{X4.t=(X4.t||0)+dt;if(X4.t>0.6){X4.t=0;x4CalTick();x4CarTick();x4Btn();}}catch(e){}return r;};}
+gfHook('229_jugabilidad_4:159',function(dt){try{X4.t=(X4.t||0)+dt;if(X4.t>0.6){X4.t=0;x4CalTick();x4CarTick();x4Btn();}}catch(e){}});

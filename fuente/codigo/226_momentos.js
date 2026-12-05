@@ -118,4 +118,4 @@ function moDist(d){if(MODE==='roma'){const p=d/1.48;return p<1000?Math.round(p/5
 // el rótulo de lugar descubierto pasa a ser una ceremonia pequeña, del mismo estilo
 {const f=rwDiscover;rwDiscover=function(name,extra){try{momento('place',name,extra||'');return;}catch(e){}return f.apply(this,arguments);};}
 // ---- tick (enganchado a gfTick, que corre en cada fotograma)
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'){MO.tk-=dt;if(MO.tk<=0){MO.tk=0.3;const got=moCheck();moObjTick(dt,got);}moBeacon(dt);}}catch(e){}return r;};}
+gfHook('226_momentos:121',function(dt){try{if(state&&ui!=='start'){MO.tk-=dt;if(MO.tk<=0){MO.tk=0.3;const got=moCheck();moObjTick(dt,got);}moBeacon(dt);}}catch(e){}});

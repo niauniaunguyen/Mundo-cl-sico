@@ -6,6 +6,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 |---|---:|---|
 | `000_color_calibrado.js` | 12 | COLOR CALIBRADO (experimental, se activa en Esc → Partida) |
 | `000_inicio.js` | 61 | idioma (es / ca / en)<br>utilidades |
+| `000_planificador.js` | 22 | PLANIFICADOR Y GANCHOS (O1, O2 · 5/12) |
 | `000b_decodificador_meshopt.js` | 200 | DECODIFICADOR MESHOPT (27/11) |
 | `001_terreno.js` | 119 | terreno |
 | `002_colisiones.js` | 66 | colisiones |
@@ -335,4 +336,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `328_casa_huerto_y_trofeos.js` | 57 | TU CASA: HUERTO, TROFEOS Y VISITAS (5/12) |
 | `329_albumes.js` | 76 | LOS ÁLBUMES DEL COLECCIONISTA (5/12) |
 | `330_esferas_divergentes.js` | 190 | ESFERAS DE SUEÑO DIVERGENTES (5/12) |
+| `331_optimizacion_5.js` | 53 | OPTIMIZACIÓN 5 (5/12) |
+| `332_jugabilidad_10.js` | 180 | JUGABILIDAD 10 (5/12) |
+| `333_graficos_9.js` | 69 | GRÁFICOS 9 (5/12) · solo lo que faltaba |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

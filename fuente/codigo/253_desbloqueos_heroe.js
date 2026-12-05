@@ -66,5 +66,5 @@ function agonTick(dt){if(AGON.end){if(ui==='play'&&!(typeof legIn==='function'&&
   const oro=premAll().filter(k=>legZ(k).oro).length;h+='<h4>Como en el mito</h4><p>'+(premz().star?'Al entrar en una leyenda vencida, elige «como en el mito». Coronas de oro: <b>'+oro+'</b>.':'Se abre cuando venzas todas las leyendas.')+'</p>';
   h+='<h4>El agón</h4><p>'+(z.title?'Cinco leyendas seguidas contra el reloj.'+(z.agon?' Tu récord: '+Math.floor(z.agon/60)+' min '+Math.round(z.agon%60)+' s.':'')+' <button class="bt" id="agonGo">Empezar un agón</button>':'Se abre con el título de '+(MODE==='roma'?'Victor':'Kallínikos')+'.')+'</p>';
   setTimeout(()=>{const b=document.getElementById('agonGo');if(b)b.onclick=()=>{try{closeModals();}catch(e){}try{closeDialog();}catch(e){}agonStart();};},50);return h;};}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{const t=performance.now()/1000;pegrTick(dt,t);if(player.grounded)HEROI.dj=0;HEROI.helCd=Math.max(0,HEROI.helCd-dt);HEROI.cro=Math.max(0,HEROI.cro-dt);
-  if(HEROI.hel>0){HEROI.hel-=dt;if(HEROI.hel<=0)heroVeil(false);}agonTick(dt);}catch(e){if(!HEROI.err){HEROI.err=String(e).slice(0,200);console.warn('heroe',e);}}return r;};}
+gfHook('253_desbloqueos_heroe:69',function(dt){try{const t=performance.now()/1000;pegrTick(dt,t);if(player.grounded)HEROI.dj=0;HEROI.helCd=Math.max(0,HEROI.helCd-dt);HEROI.cro=Math.max(0,HEROI.cro-dt);
+  if(HEROI.hel>0){HEROI.hel-=dt;if(HEROI.hel<=0)heroVeil(false);}agonTick(dt);}catch(e){if(!HEROI.err){HEROI.err=String(e).slice(0,200);console.warn('heroe',e);}}});

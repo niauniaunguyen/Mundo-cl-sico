@@ -72,7 +72,7 @@ function dcImEval(){const F=DC.fr,S=DC.sp,cp=camera.position;let w=0;
     if(want&&E.out){lySet(im,1,false);E.out=false;DC.imHid--;}else if(!want&&!E.out&&(im.layers.mask&7)){lySet(im,1,true);E.out=true;DC.imHid++;}}
   DC.im.length=w;}
 // los cambios de copias se olvidan poco a poco: un grupo que cambia de vez en cuando (casas de una misión) no se marca como móvil
-setInterval(()=>{for(const E of DC.im)if(!E.dyn&&E.ch>0)E.ch--;},6000);
+slowTick(()=>{for(const E of DC.im)if(!E.dyn&&E.ch>0)E.ch--;},6000,'291_optimizacion_4:75');
 // ---------- cada imagen, justo antes de dibujar con la cámara del jugador
 function dcPre(){if(!DC.on||typeof ui==='undefined'||!state)return;const t0=performance.now();
   if(window.__dcBoot===1){window.__dcBoot=2;dcImScan();}else if(window.__dcBoot&&DC.newIm.length&&t0-DC.scanT>500){DC.scanT=t0;dcImPending(t0);}
@@ -88,7 +88,7 @@ setTimeout(function dcWait(){if(typeof state!=='undefined'&&state&&typeof ui!=='
 function dcAll(on){DC.on=on;if(!on){for(const e of DC.list)dcShow(e);for(const E of DC.im)if(E.out){lySet(E.im,1,false);E.out=false;}DC.imHid=0;}}
 // ---------- el alcance sigue al nivel del equipo (274) y a la calidad automática (189)
 function dcK(){let k=1;try{const T=k9Tier();k=T==='bajo'?0.6:T==='medio'?0.8:1;}catch(e){}try{if(AQ&&AQ.lvl<2)k*=AQ.lvl===1?0.85:0.7;}catch(e){}return k;}
-setInterval(()=>{DC.k=dcK();},2000);
+slowTick(()=>{DC.k=dcK();},2000,'291_optimizacion_4:91');
 // ---------- 20. ahorro de verdad en el nivel bajo: menos casas de relleno al construir los destinos (decorado, no se entra en ellas)
 {const f=destHouses;destHouses=function(I,cx,cz,n){try{if(k9Tier()==='bajo'&&typeof n==='number'&&n>8){const a=[].slice.call(arguments);a[3]=Math.round(n*0.65);return f.apply(this,a);}}catch(e){}return f.apply(this,arguments);};}
 // ---------- 16. etiquetas de Egipto (060): se revisaban todas en cada imagen; ahora 10 veces por segundo

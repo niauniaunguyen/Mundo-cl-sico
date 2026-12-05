@@ -91,10 +91,10 @@ function k11Bench(done){if(K11.running)return;K11.running=1;K11G.on=true;const L
 {const f=accMenu;accMenu=function(){f.apply(this,arguments);try{const d=document.querySelector('#accBox [data-k9]');if(!d||d.querySelector('[data-k11]'))return;const b=document.createElement('button');b.dataset.k11=1;b.style.cssText='margin:8px 0 0 8px';
   b.textContent='Recorrido de prueba (30 s)';b.onclick=()=>{try{closeModals&&closeModals();}catch(e){}try{ui='play';}catch(e){}setTimeout(()=>k11Bench(),400);};d.appendChild(b);}catch(e){}};}
 // ---------- el bucle
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start')return r;K11.t+=dt;K11.scan+=dt;
+gfHook('279_optimizacion_3:94',function(dt){try{if(!state||ui==='start')return;K11.t+=dt;K11.scan+=dt;
   k11FreezeTick();
   if(!K11.d1&&K11.t>6){K11.d1=1;k11Dedupe();k11Tiny();}
   if(!K11.d2&&BP.ready&&BP1.done>=Object.keys(BP1.tpl).length&&BP1.done>0){K11.d2=1;k11NpbFill();}   // con las plantillas ya cargadas: npcOk descarta para siempre a quien no puede vestir
-  if(K11.scan>30){K11.scan=0;k11Dedupe();k11Tiny();}}catch(e){if(!K11.err){K11.err=1;console.warn('k11',e);}}return r;};}
+  if(K11.scan>30){K11.scan=0;k11Dedupe();k11Tiny();}}catch(e){if(!K11.err){K11.err=1;console.warn('k11',e);}}});
 // rayos contra rótulos sin cámara: three avisa en cada rayo («Raycaster.camera needs to be set»); se les da la del juego
 for(const n of['intersectObject','intersectObjects']){const f=THREE.Raycaster.prototype[n];THREE.Raycaster.prototype[n]=function(){if(!this.camera&&typeof camera!=='undefined')this.camera=camera;return f.apply(this,arguments);};}

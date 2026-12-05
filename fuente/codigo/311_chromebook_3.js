@@ -22,14 +22,14 @@ function cb3Tick(){if(!cb3Low())return;const now=performance.now();if(now-CB3.t<
     if(!e.g.parent){if(e.out)cb3Set(e,false);L[CB3.i]=L[L.length-1];L.pop();CB3.set.delete(e.g);continue;}CB3.i++;
     // la figura de Blender cercana (NPB) va dentro del grupo: si está a la vista de cerca, no se toca
     e.g.getWorldPosition(_cb3V);const dx=_cb3V.x-cx,dz=_cb3V.z-cz;cb3Set(e,dx*dx+dz*dz>l2);}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{cb3Tick();}catch(e){if(!CB3.err){CB3.err=String(e).slice(0,140);console.warn('cb3',e);}}return r;};}
+gfHook('311_chromebook_3:25',function(dt){try{cb3Tick();}catch(e){if(!CB3.err){CB3.err=String(e).slice(0,140);console.warn('cb3',e);}}});
 // ---------- 2. textura de detalle sin la segunda lectura del relieve
 const CB3_EMB=[/tB\+=texture2D\(map,pB\.zy\*tpScale\)\*tb\.x;/,/tB\+=texture2D\(map,pB\.xz\*tpScale\)\*tb\.y;/,/tB\+=texture2D\(map,pB\.xy\*tpScale\)\*tb\.z;/];
 function cb3Mat(m){if(!m||m.userData.cb3||typeof m.onBeforeCompile!=='function'||m.userData.tpScale===undefined)return;m.userData.cb3=1;const f=m.onBeforeCompile,k0=m.customProgramCacheKey;
   m.onBeforeCompile=function(sh,r){f.call(this,sh,r);let s=sh.fragmentShader;for(const re of CB3_EMB)s=s.replace(re,'');s=s.replace('(dot(tc.rgb,vec3(0.333))-dot(tB.rgb,vec3(0.333)))','0.0');sh.fragmentShader=s;};
   m.customProgramCacheKey=function(){return (k0?k0.call(this):'')+'cb3';};m.needsUpdate=true;CB3.mats++;}
 function cb3Mats(){if(!cb3Low())return;const seen=new Set();scene.traverse(o=>{if(!o.isMesh)return;const M=Array.isArray(o.material)?o.material:[o.material];for(const m of M){if(!m||seen.has(m))continue;seen.add(m);cb3Mat(m);}});}
-setInterval(()=>{try{if(typeof state!=='undefined'&&state&&ui!=='start')cb3Mats();}catch(e){}},6000);
+slowTick(()=>{try{if(typeof state!=='undefined'&&state&&ui!=='start')cb3Mats();}catch(e){}},6000,'311_chromebook_3:32');
 function cb3Report(){return 'Chromebook 3: figuras sencillas lejanas sin dibujar '+CB3.hid+' de '+CB3.list.length+' · materiales sin relieve '+CB3.mats+(CB3.err?' · ERROR '+CB3.err:'');}
 // ---------- 3. piezas instanciadas muy detalladas, sencillas de lejos: los grupos de copias de 2.500 triángulos o más (sobre todo los
 // modelos de Blender de casas: 4.000-6.000 triángulos cada una; en el ágora, unas 260 a la vista, 1,25 millones de triángulos) se parten
@@ -60,5 +60,5 @@ function cb3SplitTick(){if(!cb3Low()||typeof CHUNKS==='undefined')return;const n
   for(const E of CB3S.list){const im=E.im,low=E.low;low.visible=im.visible&&!!im.parent;if(!low.visible)continue;let a=0,b=0;const A=im.instanceMatrix.array,B=low.instanceMatrix.array,S=E.src,C=E.col,CA=C?im.instanceColor.array:null,CB=C?low.instanceColor.array:null,l2=E.lim*E.lim;
     for(let i=0;i<E.n;i++){const dx=E.xs[i]-cx,dz=E.zs[i]-cz;if(dx*dx+dz*dz<l2){A.set(S.subarray(i*16,i*16+16),a*16);if(C)CA.set(C.subarray(i*3,i*3+3),a*3);a++;}else{B.set(S.subarray(i*16,i*16+16),b*16);if(C)CB.set(C.subarray(i*3,i*3+3),b*3);b++;}}
     im.count=a;im.instanceMatrix.needsUpdate=true;low.count=b;low.instanceMatrix.needsUpdate=true;if(C){im.instanceColor.needsUpdate=true;low.instanceColor.needsUpdate=true;}}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{cb3SplitTick();}catch(e){if(!CB3.err){CB3.err=String(e).slice(0,140);console.warn('cb3s',e);}}return r;};}
+gfHook('311_chromebook_3:63',function(dt){try{cb3SplitTick();}catch(e){if(!CB3.err){CB3.err=String(e).slice(0,140);console.warn('cb3s',e);}}});
 {const f=cb3Report;cb3Report=function(){return f()+' · grupos detallados partidos por distancia '+CB3S.made;};}

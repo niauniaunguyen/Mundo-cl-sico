@@ -30,6 +30,6 @@ function faseTick(dt){if(!state)return;FS.t-=dt;if(FS.t>0)return;FS.t=2;const f=
   if(state.faseMsg!==undefined&&ui==='play'){if((FS.wait=(FS.wait||0)-2)>0)return;const k=state.faseMsg;delete state.faseMsg;save();faseMsg(k);}}
 function faseMsg(f){const ro=MODE==='roma',H=ro?'Mercurio':'Hermes';
   try{vmS('☤',H,'Un mensaje para ti','<p>«Te traigo noticias: '+(f===3?'has vuelto a tu casa, pero el camino no se acaba aquí.':f===2?'ya vives aquí como uno más. Ahora toca preparar el regreso.':'ya te mueves con soltura. El mundo se abre más allá de la ciudad.')+'»</p>'+faseHTML(f),[['Gracias, '+H,()=>closeDialog(),'quiz']]);}catch(e){}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{faseTick(dt);}catch(e){}return r;};}
+gfHook('238_fases:33',function(dt){try{faseTick(dt);}catch(e){}});
 // «Tu viaje» (menú) dice en qué fase estás
 {const f=viajeHTML;viajeHTML=function(){const h=f.apply(this,arguments);try{const k=faseNow();return h.replace('<b>Tu viaje</b>','<b>Tu viaje</b> · fase '+(k+1)+' de 4: <b>'+FASES[k].n+'</b>');}catch(e){return h;}};}

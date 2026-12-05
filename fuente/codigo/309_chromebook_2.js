@@ -28,7 +28,7 @@ function cbLoose(){const C=scene.children;let n=0;for(let i=0;i<C.length&&n<400;
   o.userData.cbL=1;const G=o.geometry;if(!G)continue;if(!G.boundingSphere)try{G.computeBoundingSphere();}catch(e){continue;}const bs=G.boundingSphere;if(!bs||!isFinite(bs.radius))continue;
   o.updateMatrixWorld(true);const r=bs.radius*o.matrixWorld.getMaxScaleOnAxis(),lim=dcLim(r);if(!lim)continue;DC.v.copy(bs.center).applyMatrix4(o.matrixWorld);
   const T={o,px:o.position.x,py:o.position.y,pz:o.position.z,ry:o.rotation.y,dyn:false,n:1};DC.topL.push(T);DC.list.push({m:o,T,x:DC.v.x,y:DC.v.y,z:DC.v.z,lim,out:false});n++;}CB.loose=(CB.loose||0)+n;}
-setInterval(()=>{try{if(typeof state!=='undefined'&&state&&ui!=='start')cbLoose();}catch(e){}},5000);
+slowTick(()=>{try{if(typeof state!=='undefined'&&state&&ui!=='start')cbLoose();}catch(e){}},5000,'309_chromebook_2:31');
 // ---------- 3. edificios lejanos en una pieza
 function cbLoteParts(top){const P=[];let ok=true;top.traverse(o=>{if(!ok)return;if(o.isSkinnedMesh||o.isSprite||o.isPoints||o.isLight){if(o.isSkinnedMesh||o.isLight)ok=false;return;}
     if(!o.isMesh||o.isInstancedMesh)return;const u=o.userData;if(u.legs||u.arms||u.bp||u.npb||u.noCull||u.lote||u.hy)return;if(Array.isArray(o.material)||!o.material||o.material.transparent&&o.material.opacity<1)return;
@@ -56,7 +56,7 @@ function cbLoteTick(){const Lt=CB.lote;if(!ACC.lote||ACC.noLote||typeof DC==='un
   let built=0;const T=DC.topL;for(let c=0;c<300&&T.length;c++){if(Lt.i>=T.length)Lt.i=0;const t=T[Lt.i++];if(t.lote!==undefined||t.dyn||t.o.parent!==scene||!t.o.isGroup&&!t.o.children.length)continue;
     if(Lt.made>=Lt.max){t.lote=null;continue;}const d=Math.hypot(t.px-X,t.pz-Z);if(d<Lt.far+40)continue;if(built>=3)break;let E=null;try{E=cbLoteBuild(t);}catch(e){Lt.err=String(e).slice(0,140);}t.lote=E;if(E){Lt.list.push(E);built++;}}
   for(const E of Lt.list){if(E.T.dyn||!E.T.o.parent){cbLoteSet(E,false);continue;}const d=Math.hypot(E.x-X,E.z-Z);if(!E.on&&d>Lt.far)cbLoteSet(E,true);else if(E.on&&d<Lt.near)cbLoteSet(E,false);}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{cbLoteTick();}catch(e){if(!CB.lote.err){CB.lote.err=String(e).slice(0,140);console.warn('lote',e);}}return r;};}
+gfHook('309_chromebook_2:59',function(dt){try{cbLoteTick();}catch(e){if(!CB.lote.err){CB.lote.err=String(e).slice(0,140);console.warn('lote',e);}}});
 // las otras cámaras (fotos, espejos) deben seguir viendo las piezas originales y no la pieza única: ya ven la capa 2 (lySet) y la pieza
 // única solo se enciende de lejos para la cámara del jugador; en el vuelo de entrada y las fotos lejanas se ve la pieza única, igual que
 // el jugador.
@@ -65,7 +65,7 @@ function cbLoteTick(){const Lt=CB.lote;if(!ACC.lote||ACC.noLote||typeof DC==='un
 // ---------- 5. rótulos que no se ven devuelven su textura
 const CB_LAB=new Set();
 {const f=labelSprite;labelSprite=function(){const s=f.apply(this,arguments);try{const ob=s.onBeforeRender;s.onBeforeRender=function(){s.userData.cbT=performance.now();CB_LAB.add(s);return ob.apply(this,arguments);};}catch(e){}return s;};}
-setInterval(()=>{try{const now=performance.now();for(const s of CB_LAB){if(!s.userData.k11){CB_LAB.delete(s);continue;}if(now-(s.userData.cbT||0)<90000)continue;const m=s.material;if(m&&m.map&&m.map!==K11_PH){m.map.dispose();m.map=K11_PH;m.needsUpdate=true;}s.userData.k11=0;CB_LAB.delete(s);CB.labFree++;}}catch(e){}},10000);
+slowTick(()=>{try{const now=performance.now();for(const s of CB_LAB){if(!s.userData.k11){CB_LAB.delete(s);continue;}if(now-(s.userData.cbT||0)<90000)continue;const m=s.material;if(m&&m.map&&m.map!==K11_PH){m.map.dispose();m.map=K11_PH;m.needsUpdate=true;}s.userData.k11=0;CB_LAB.delete(s);CB.labFree++;}}catch(e){}},10000,'309_chromebook_2:68');
 // ---------- 7. sistemas de fondo en el nivel bajo
 try{if(k9Tier()==='bajo'){VB.R=55;VB.max=5;}}catch(e){}
 {const f=miTick;let t=0;miTick=function(){try{if(k9Tier()==='bajo'){const n=performance.now();if(n-t<1000)return;t=n;}}catch(e){}return f.apply(this,arguments);};}
@@ -86,4 +86,4 @@ setInterval(()=>{try{if(!Object.keys(BP1.tpl).length)return;let n=0;for(const e 
   const k=e.g.userData.npbKind;if(!k||!BP1.tpl[k])continue;e.g.remove(f.root);f.hold.visible=true;e.f=null;NPB.nb--;n++;CB.redress=(CB.redress||0)+1;}}catch(e){}},1500);
 // ---------- 2 bis. casas, muros y piezas instanciadas por zonas (CHUNKS): en el nivel bajo, hasta 900 m en vez de 1.700 (la vegetación
 // ya la acortaba 274). Medido en el ágora: 96 zonas con 2,8 millones de triángulos.
-setInterval(()=>{try{if(k9Tier()!=='bajo')return;for(const c of CHUNKS){if(!c.im||c.im.userData.veg||c.cbF)continue;c.cbF=1;c.far=Math.min(c.far,900);}}catch(e){}},3000);
+slowTick(()=>{try{if(k9Tier()!=='bajo')return;for(const c of CHUNKS){if(!c.im||c.im.userData.veg||c.cbF)continue;c.cbF=1;c.far=Math.min(c.far,900);}}catch(e){}},3000,'309_chromebook_2:89');

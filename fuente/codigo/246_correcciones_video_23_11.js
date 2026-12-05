@@ -5,4 +5,4 @@
 const C23={R:14.6,n:0};
 function c23Clamp(){if(typeof legIn!=='function'||!legIn())return;const R=INT2.in&&INT2.in.R;if(!R)return;const P=player,dx=P.x-R.X,dz=P.z-R.Z,d=Math.hypot(dx,dz);
   if(d>C23.R){const k=C23.R/d;P.x=R.X+dx*k;P.z=R.Z+dz*k;C23.n++;}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{c23Clamp();}catch(e){}return r;};}
+gfHook('246_correcciones_video_2:8',function(dt){try{c23Clamp();}catch(e){}});

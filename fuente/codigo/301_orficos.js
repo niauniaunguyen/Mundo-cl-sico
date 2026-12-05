@@ -97,4 +97,4 @@ const ORF_COL=0x9a5ae0,ORF_DONE=0x6a5a88;for(const E of ORF_EP)E.col=ORF_COL;
 function orfTint(){if(typeof EPI==='undefined')return;for(const s of EPI.spheres){if(!s.data||!/^orf_/.test(String(s.data.id)))continue;const c=epiDone(s.data)?ORF_DONE:ORF_COL;if(s.core.material.color.getHex()!==c)s.core.material.color.setHex(c);
   if(!s.pur){s.pur=1;try{s.ring.material=s.ring.material.clone();s.ring.material.color.setHex(0xd2a8ff);s.inner.material=s.inner.material.clone();s.inner.material.color.setHex(0xead6ff);s.halo.material=s.halo.material.clone();s.halo.material.color.setHex(0xb070ff);
     const lb=labelSprite(s.data.name,'Esfera de sueño órfica');lb.position.copy(s.lb.position);lb.visible=s.lb.visible;s.g.remove(s.lb);s.g.add(lb);s.lb=lb;}catch(e){}}}}
-setInterval(()=>{try{orfTint();}catch(e){}},1500);
+slowTick(()=>{try{orfTint();}catch(e){}},1500,'301_orficos:100');

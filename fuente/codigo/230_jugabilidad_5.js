@@ -96,4 +96,4 @@ function x4SesCode(S,dL,dP,goal,ok){const nm=(typeof pjz==='function'&&pjz().nam
 {const f=gmDo;gmDo=function(k){if(k==='sesion'){try{gmClose&&gmClose();}catch(e){}setTimeout(()=>jmDlg('⌛','Sesión de clase','Elige duración y objetivo','<p>Una sesión corta con un objetivo. Al final verás un resumen, una pregunta de repaso y un código para el docente.</p>',[
     ['15 min · aprender 2 lecciones',()=>x4SesStart(15,'lec')],['30 min · aprender 2 lecciones',()=>x4SesStart(30,'lec')],['15 min · copiar 3 inscripciones',()=>x4SesStart(15,'lug')],['30 min · explorar libremente',()=>x4SesStart(30,'lib')]]),300);return;}return f.apply(this,arguments);};}
 // ---- ticks
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'){x4CompTick(dt);X4.t5=(X4.t5||0)+dt;if(X4.t5>1){X4.t5=0;x4SesTick();x4MusicSpot();x4TroApply();}}}catch(e){}return r;};}
+gfHook('230_jugabilidad_5:99',function(dt){try{if(state&&ui!=='start'){x4CompTick(dt);X4.t5=(X4.t5||0)+dt;if(X4.t5>1){X4.t5=0;x4SesTick();x4MusicSpot();x4TroApply();}}}catch(e){}});

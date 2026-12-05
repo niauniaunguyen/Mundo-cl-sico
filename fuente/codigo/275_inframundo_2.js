@@ -42,12 +42,12 @@ function inf2Upgrade(){if(INF2.done||!INF.built)return;const g=scene.children.fi
   sun.intensity=0.6;sun.color.set('#a6b4d8');hemi.intensity=0.85;hemi.color.set('#6c789e');hemi.groundColor.set('#2a2730');
   // en los Elíseos, una luz más cálida (Píndaro, Olímpica II 61-62: allí brilla el sol por igual de día y de noche)
   const ex=player.x-INF.X-120,ez=player.z-INF.Z+10;if(Math.abs(ex)<85&&Math.abs(ez)<75){sun.intensity=0.7;sun.color.set('#ffe2a8');hemi.intensity=0.6;hemi.color.set('#c9b98a');U.bot.value.set('#3e3a30');scene.fog.color.copy(U.bot.value);}}catch(e){}return r;};}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(typeof INF==='undefined'||!INF.built)return r;inf2Upgrade();const inn=inf2In();
+gfHook('275_inframundo_2:45',function(dt){try{if(typeof INF==='undefined'||!INF.built)return;inf2Upgrade();const inn=inf2In();
   if(inn&&!INF2.in){INF2.in=true;INF2.fog=[scene.fog.near,scene.fog.far];}
   if(inn){const lite=typeof ACC!=='undefined'&&ACC.lite;scene.fog.near=lite?25:40;scene.fog.far=lite?260:380;const t=performance.now()/1000;
     for(const G of INF2.ghosts)G.g.position.y=G.y0+0.12+Math.sin(t*0.9+G.ph)*0.1;
     if(INF2.fire)INF2.fire.emissive.setRGB(0.63+0.15*Math.sin(t*7.3)+0.08*Math.sin(t*13.1),0.19+0.05*Math.sin(t*5.1),0);}
-  else if(INF2.in){INF2.in=false;if(INF2.fog){scene.fog.near=INF2.fog[0];scene.fog.far=INF2.fog[1];}}}catch(e){if(!INF2.err){INF2.err=1;console.warn('inf2',e);}}return r;};}
+  else if(INF2.in){INF2.in=false;if(INF2.fog){scene.fog.near=INF2.fog[0];scene.fog.far=INF2.fog[1];}}}catch(e){if(!INF2.err){INF2.err=1;console.warn('inf2',e);}}});
 // justo antes de dibujar: la niebla del Inframundo manda (el tiempo, 090, y los biomas, 222, la cambian después de updateSky)
 // y lo que vuela (pájaros) y las nubes del cielo (212, en el sombreador del cielo) no se dibujan mientras se está abajo
 INF2.cand=[];

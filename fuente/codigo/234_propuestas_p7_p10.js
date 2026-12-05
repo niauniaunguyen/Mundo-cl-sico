@@ -142,4 +142,4 @@ function p10Athenae(I){const X=I.x,Z=I.z,rel=(x,z)=>{let p=[X+x,Z+z];try{const q
 const P10={ok:false};
 try{if(typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.athenae){const S=SIMPLE_RO.athenae,f=S.extra;S.extra=function(I){if(f)try{f.apply(this,arguments);}catch(e){console.warn(e);}try{p10Athenae(I);}catch(e){console.warn('atenas romana',e);}};}}catch(e){}
 // ================================================================== ticks
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'){p8Tick(dt);P9.t+=dt;if(P9.t>2){P9.t=0;p9Tick();}}}catch(e){console.warn('p8/p9',e);}return r;};}
+gfHook('234_propuestas_p7_p10:145',function(dt){try{if(state&&ui!=='start'){p8Tick(dt);P9.t+=dt;if(P9.t>2){P9.t=0;p9Tick();}}}catch(e){console.warn('p8/p9',e);}});

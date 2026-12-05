@@ -97,4 +97,4 @@ function g5Tick(dt){if(!state||ui==='start')return;g5Init();const cam=camera.pos
   // V8, V9, V10
   G5.t-=dt;if(G5.t<=0){G5.t=1.5;try{g5Parasols();}catch(er){}try{g5Graffiti();}catch(er){}}
   g5PetTick(dt,DAYF>0.3&&rain<0.5?((mo>=1&&mo<=3)?'p':(mo>=8&&mo<=10)?'h':null):null);}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{g5Tick(Math.min(dt,0.1));}catch(e){if(!G5.err){G5.err=1;console.warn('g5',e);}}return r;};}
+gfHook('236_graficos_5:100',function(dt){try{g5Tick(Math.min(dt,0.1));}catch(e){if(!G5.err){G5.err=1;console.warn('g5',e);}}});

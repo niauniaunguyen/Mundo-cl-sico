@@ -143,7 +143,7 @@ addEventListener('keydown',e=>{if(!VUELO.on)return;e.stopPropagation();e.prevent
 // se pueda jugar, por el bucle del juego y no con temporizadores. Con «reducir el movimiento» del sistema no se muestra, salvo que se
 // haya activado a mano en Esc → Partida → Introducción al entrar.
 {const f=startGame;startGame=function(){const first=!VUELO.seen;const r=f.apply(this,arguments);if(first&&vueloOK()){VUELO.seen=true;VUELO.wait=20;}return r;};}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(VUELO.wait>0){VUELO.wait-=dt;if(ui==='play'&&!VUELO.on){VUELO.wait=0;vueloStart();}}}catch(e){VUELO.wait=0;}return r;};}
+gfHook('227_vuelo_de_entrada:146',function(dt){try{if(VUELO.wait>0){VUELO.wait-=dt;if(ui==='play'&&!VUELO.on){VUELO.wait=0;vueloStart();}}}catch(e){VUELO.wait=0;}});
 // menú: Esc → Partida → Introducción al entrar (activar o quitar)
 {const f=gmDo;gmDo=function(k){if(k==='vuelo'){const off=!vueloOff();try{localStorage.setItem('nostos-vuelo-off',off?'1':'0');}catch(e){}try{gmClose&&gmClose();}catch(e){}
   setTimeout(()=>toast('<span class="label">Introducción al entrar</span><br>'+(off?'Ya no se mostrará el vuelo del ave al entrar.':'Al entrar verás el vuelo del ave sobre la ciudad.')),300);return;}return f.apply(this,arguments);};}

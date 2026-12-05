@@ -65,7 +65,7 @@ function jpInsRead(key,it){const z=jpz(),L=JPI[key],first=!z.ins[it.id];z.ins[it
     +'<p class="sub">'+L.map(q=>(z.ins[q.id]?'✔ ':'· ')+(z.ins[q.id]?q.t:'…')).join('<br>')+'</p><div id="jpB"></div>');
   if(nx&&nx.xz)o.querySelector('#jpB').appendChild(mgBtn('Enciende una luz en la siguiente',()=>{jpBeacon(nx.xz[0],nx.xz[1],'#f0e0a0');o.remove();ui='play';}));}
 // apagar la luz al llegar
-setInterval(()=>{try{if(JPM.bc&&!JPM.race&&!JPM.er&&Math.hypot(JPM.bc.position.x-player.x,JPM.bc.position.z-player.z)<5)jpBeaconOff();}catch(e){}},1000);
+slowTick(()=>{try{if(JPM.bc&&!JPM.race&&!JPM.er&&Math.hypot(JPM.bc.position.x-player.x,JPM.bc.position.z-player.z)<5)jpBeaconOff();}catch(e){}},1000,'324_inscripciones_y_atle:68');
 // ---------------------------------------------------------- 5. JUEGOS ATLÉTICOS
 {const f=stadiumG;stadiumG=function(x,z,a,Lg,W,name){const r=f.apply(this,arguments);try{JPM.stad.push({x,z,a,Lg,W,name});}catch(e){}return r;};}
 const JPC={
@@ -100,7 +100,7 @@ function jpEvWin(e,V,key,txt){const z=jpz();z.ev[key]=z.ev[key]||{};const first=
   const need=Math.min(3,V.ev.length);if(n>=need&&!z.crowns[key]){z.crowns[key]=1;save();qAdd('kl',3,'Corona');qAdd('ar',3,'Corona');
     JPM.pend=(()=>jmDlg('❦',jpRO()?'El presidente de los juegos':'El agonoteta','¡'+JPC[V.crown].n[0].toUpperCase()+JPC[V.crown].n.slice(1)+'!','<p>Un heraldo grita tu nombre y el de tu ciudad. Te ponen '+JPC[V.crown].n+'.</p><p>'+JPC[V.crown].d+'</p><p class="sub">Fuentes: '+JPC[V.crown].src+'</p><p class="sub">Coronas: '+Object.keys(z.crowns).length+'.</p>',[['¡Gracias!',()=>{}]]));}}
 // la corona se anuncia al cerrar la ventana de la prueba
-setInterval(()=>{try{if(JPM.pend&&!document.getElementById('jpBox')&&ui==='play'){const f=JPM.pend;JPM.pend=null;f();}}catch(e){}},500);
+slowTick(()=>{try{if(JPM.pend&&!document.getElementById('jpBox')&&ui==='play'){const f=JPM.pend;JPM.pend=null;f();}}catch(e){}},500,'324_inscripciones_y_atle:103');
 function jpCrowdLine(good){const L=jpRO()?JP_CROWD.R:JP_CROWD.A;return good?L[Math.floor(Math.random()*3)]:L[3];}
 // cada prueba es una ventana: correr pulsando ← → alternando, o barras de tiempo para saltar y lanzar
 function jpEvent(e,V,key){if(e==='biga')return jpBiga(V,key);

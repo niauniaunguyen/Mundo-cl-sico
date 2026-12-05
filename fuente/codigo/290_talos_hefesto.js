@@ -102,7 +102,7 @@ function talTick(dt){if(MODE!=='atenas')return;const t=(TAL.shownT+=dt);
     for(const F of W.fires){if(F.bel){F.bel.scale.y=0.55+Math.sin(t*3+F.ph)*0.12;}else F.material.opacity=0.7+Math.sin(t*11+F.position.x)*0.25;}
     W.cyc.forEach(C=>{C.g.rotation.x=Math.max(0,Math.sin(t*4+C.ph*2))*0.15;});if(W.lava)W.lava.material.color.setHSL(0.05,1,0.5+Math.sin(t*2)*0.06);}
   talLegTick(dt);}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{talTick(dt);}catch(e){if(!TAL.err){TAL.err=1;console.warn('talos',e);}}return r;};}
+gfHook('290_talos_hefesto:105',function(dt){try{talTick(dt);}catch(e){if(!TAL.err){TAL.err=1;console.warn('talos',e);}}});
 // ---------------- Talos en los portales de leyenda: se interpone tres veces
 function talOn(){return MODE==='atenas'&&talz().got;}
 function talBlock(){if(!talOn()||!LEY.on||TAL.n<=0)return false;TAL.n--;LEY.inv=1.0;TAL.guard=1.2;try{legSfx('clang');}catch(e){}talHud();

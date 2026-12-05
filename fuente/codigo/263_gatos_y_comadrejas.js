@@ -27,7 +27,7 @@ function gtsAthens(){if(GTS.added||MODE!=='atenas'||typeof faunaAdd!=='function'
   P.forEach((pl,i)=>{let x=pl.x+18-i*30,z=pl.z+14;try{const f=findFree(x,z,0.6);x=f[0];z=f[1];}catch(e){}faunaAdd('cat',x,z,{c:{coat:'#8a7a6a'},beh:i?'still':'wander',r:6,spd:0.8,info:'gatoA'});});}
 try{if(typeof FAUNA_INFO!=='undefined'){FAUNA_INFO.gatoA={A:['Gato (aílouros)','Un gato, y es una rareza: casi nadie los tiene en Atenas. Vienen de Egipto, donde son sagrados; Heródoto cuenta que allí, cuando muere el gato de la casa, la familia se rapa las cejas en señal de duelo. Para cazar ratones, aquí se prefiere la comadreja.','Heródoto II 66-67; relieve de la base de un kurós (hacia 510 a.C.), Museo Arqueológico Nacional de Atenas']};
   if(FAUNA_INFO.cat&&!FAUNA_INFO.cat.A)FAUNA_INFO.cat.A=FAUNA_INFO.gatoA.A;}}catch(e){}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start')return r;GTS.t+=dt;if(GTS.t<1.5)return r;GTS.t=0;
-  if(typeof FAUNA==='undefined'||!FAUNA.length)return r;GTS.nf=FAUNA.length;GTS.nc=FAUNA.filter(F=>F.sp==='cat'||F.sp==='weasel').length;gtsAthens();if(!FAUNA.some(F=>F.sp==='cat'||F.sp==='weasel'))return r;gtsLoad();if(!GTS.tpl)return r;
-  for(const F of FAUNA)if((F.sp==='cat'||F.sp==='weasel')&&!GTS.done.has(F))gtsUpgrade(F);}catch(e){if(!GTS.err){GTS.err=1;console.warn('gts',e);}}return r;};}
+gfHook('263_gatos_y_comadrejas:30',function(dt){try{if(!state||ui==='start')return;GTS.t+=dt;if(GTS.t<1.5)return;GTS.t=0;
+  if(typeof FAUNA==='undefined'||!FAUNA.length)return;GTS.nf=FAUNA.length;GTS.nc=FAUNA.filter(F=>F.sp==='cat'||F.sp==='weasel').length;gtsAthens();if(!FAUNA.some(F=>F.sp==='cat'||F.sp==='weasel'))return;gtsLoad();if(!GTS.tpl)return;
+  for(const F of FAUNA)if((F.sp==='cat'||F.sp==='weasel')&&!GTS.done.has(F))gtsUpgrade(F);}catch(e){if(!GTS.err){GTS.err=1;console.warn('gts',e);}}});
 GTS.all=function(){gtsAthens();gtsLoad();if(!GTS.tpl)return 0;let n=0;for(const F of FAUNA)if((F.sp==='cat'||F.sp==='weasel')&&!GTS.done.has(F)){gtsUpgrade(F);n++;}return n;};   // para las pruebas

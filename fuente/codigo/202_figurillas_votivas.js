@@ -16,7 +16,7 @@ const FG_GODS={atenas:[
  roma:[
  {k:'hermes',n:'Mercurio',gr:'MERCVRIVS',re:/mercur|mercado|foro|forum|emporio|macellum|vía apia|circo máximo/i,fig:'Mercurio con el pétaso alado, el caduceo y una bolsa de dinero',fav:'Andas un 10 % más deprisa: Mercurio protege a los caminantes y a los mercaderes.'},
  {k:'atenea',n:'Minerva',gr:'MINERVA',re:/minerva|capitolio|júpiter|jupiter|foro de augusto|biblioteca/i,fig:'Minerva con casco y escudo',fav:'Cada lección nueva te da una moneda más: Minerva protege a los que estudian y a los artesanos.'},
- {k:'poseidon',n:'Neptuno',gr:'NEPTVNVS',re:/neptun|ostia|puerto|tíber|tiber|isla|faro|portus/i,fig:'Neptuno con el tridente y un delfín',fav:'Los pasajes en barco y en carro cuestan la mitad: Neptuno calma el mar.'},
+ {k:'poseidon',n:'Neptuno',gr:'NEPTVNVS',re:/neptun|ostia|puerto|tíber\b|tiber\b|isla|faro|portus/i,fig:'Neptuno con el tridente y un delfín',fav:'Los pasajes en barco y en carro cuestan la mitad: Neptuno calma el mar.'},
  {k:'demeter',n:'Ceres',gr:'CERES',re:/ceres|aventino|horrea|\bgrano|trigo|circo|annona/i,fig:'Ceres con espigas de trigo y una antorcha',fav:'Cada mañana encuentras pan y 2 monedas: Ceres da el grano (y Roma reparte el trigo).'},
  {k:'apolo',n:'Apolo',gr:'APOLLO',re:/apolo|apollo|palatino|sibila|marcelo|cumas|musas|juegos escénicos/i,fig:'Apolo con la lira, como en su templo del Palatino',fav:'Cada estela que lees por primera vez te da una moneda: Apolo, dios de las Musas, inspira a quien lee.'},
  {k:'hefesto',n:'Vulcano',gr:'VOLCANVS',re:/vulcan|volcanal|herrer|fragua|taller|fullonica|vesubio|etna/i,fig:'Vulcano con gorro de fieltro, tenazas y martillo',fav:'Tu antorcha alumbra mucho más: Vulcano es el dios del fuego.'}]};

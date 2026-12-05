@@ -80,7 +80,7 @@ function v21CaveSwap(o){if(o.v21||!RK.tpl||!o.g)return;o.v21=1;const g=o.g;for(c
 {const f=bpKind;bpKind=function(c){if(c&&c.scale&&c.scale<0.6&&c.scale>=0.36&&!c.statue&&!c.stKind){const r=f(Object.assign({},c,{scale:0.6}));if(r)return r;}return f(c);};}
 {const f=bpMake;bpMake=function(k,c){const g=f.apply(this,arguments);try{if(g&&c&&c.scale&&c.scale<0.45&&c.scale>=0.36){g.scale.multiplyScalar(c.scale/0.45);g.userData.young=1;try{BP_YOUNG.add(g);}catch(e){}}}catch(e){}return g;};}
 // ---- arranque
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui==='play'){V21B.t=(V21B.t||0)+dt;if(V21B.t>1.5){V21B.t=0;v21Sky();if(typeof G4!=='undefined'&&G4.built){v21Houses();v21Trees();v21Rocks();if(V21B.ch.some(h=>!h.ok))v21Court();}}}}catch(e){console.warn('v21b',e);}return r;};}
+gfHook('233_correcciones_video_2:83',function(dt){try{if(state&&ui==='play'){V21B.t=(V21B.t||0)+dt;if(V21B.t>1.5){V21B.t=0;v21Sky();if(typeof G4!=='undefined'&&G4.built){v21Houses();v21Trees();v21Rocks();if(V21B.ch.some(h=>!h.ok))v21Court();}}}}catch(e){console.warn('v21b',e);}});
 // ---- D3 (Roma): el Clivus Capitolinus, la cuesta del Foro al Capitolio. Chocaba con la esquina del podio del templo de Saturno y,
 // pasado el templo, el suelo allanado del Foro cortaba la rampa y dejaba una pared de 14 m («medio camino, medio pared»).
 // El primer tramo pasa ahora junto al podio (por el sur) y la rampa manda sobre el allanado en todo su recorrido.

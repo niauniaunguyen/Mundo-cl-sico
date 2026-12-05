@@ -25,7 +25,7 @@ function pplTick(){if(!PPL.on)return;const L=PPL.list;if(!L.length)return;const 
   if(PPL.t++%300===0){for(const e of L){if(e.g.parent){L[w++]=e;}else{if(e.out)pplSet(e,false);PPL.set.delete(e.g);}}L.length=w;}}
 // al apartarse una persona sus piezas pueden cambiar (ropa, detalle 186): al volver se recorren otra vez todas
 function pplAll(on){PPL.on=on;if(!on)for(const e of PPL.list)pplSet(e,false);}
-setInterval(()=>{try{pplScan();}catch(e){}},2000);
+slowTick(()=>{try{pplScan();}catch(e){}},2000,'294_vuelo_ligero:28');
 // ---------- antes de dibujar con la cámara del jugador
 {const R=renderer.render.bind(renderer);let fly=false;renderer.render=function(sc,cam){
   if(sc===scene&&cam===camera){try{pplTick();}catch(e){}

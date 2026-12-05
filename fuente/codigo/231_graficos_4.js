@@ -131,5 +131,5 @@ function g4Res(dt){if(dt<=0)return;G4.fps.push(1/dt);if(G4.fps.length<90)return;
   if(Math.abs(pr-renderer.getPixelRatio())>0.02){renderer.setPixelRatio(pr);G4.pr=pr;try{resize();}catch(e){}}}
 // ---- arranque y ticks
 function g4Build(){if(!state||G4.built)return;G4.built=1;const T=(k,f)=>{try{f();}catch(e){console.warn('g4 '+k,e);}};T('laderas',g4Slopes);T('veg',g4Veg);T('casas',g4Houses);T('suelo',g4Ground);T('ofrendas',g4Offer);}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start')return r;if(!G4.built&&ui==='play')g4Build();G4.t+=dt;g4Res(dt);g4Pigeons(dt);g4Smoke(dt);
-  if(G4.t>0.5){G4.t=0;g4Crowd();g4Puddles(0.5);g4Grade();G4.t2=(G4.t2||0)+1;if(G4.t2%10===0){g4Slopes();g4Poly();}}}catch(e){}return r;};}
+gfHook('231_graficos_4:134',function(dt){try{if(!state||ui==='start')return;if(!G4.built&&ui==='play')g4Build();G4.t+=dt;g4Res(dt);g4Pigeons(dt);g4Smoke(dt);
+  if(G4.t>0.5){G4.t=0;g4Crowd();g4Puddles(0.5);g4Grade();G4.t2=(G4.t2||0)+1;if(G4.t2%10===0){g4Slopes();g4Poly();}}}catch(e){}});

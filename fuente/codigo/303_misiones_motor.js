@@ -62,7 +62,7 @@ function miTick(){if(typeof state==='undefined'||!state||ui==='start')return;con
       jmDlg(v.glyph||'·',v.who||'',v.title||'',(v.say?'<p>'+v.say+'</p>':'')+(v.note?'<p class="sub">Anotado: '+v.note+'</p>':'')+'<p class="sub">'+(left?'Te '+(left>1?'quedan '+left+' sitios':'queda un sitio')+'.':'Ya los tienes todos.')+'</p>',[['Seguir',()=>{if(!left)miNext();}]]);}});}
   else if(s.k==='noturn')miNoturnTick(s);
   else if(s.k==='count'){const z=miz(),v=s.val()-z.c0;if(v>=s.n)miNext();else if(!MI.cn||now-MI.cn>60){MI.cn=now;}}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{miTick();}catch(e){if(!MI.err){MI.err=String(e).slice(0,160);console.warn('misiones',e);}}return r;};}
+gfHook('303_misiones_motor:65',function(dt){try{miTick();}catch(e){if(!MI.err){MI.err=String(e).slice(0,160);console.warn('misiones',e);}}});
 // ---------- las ventanas de los pasos
 function miOv(s,html){const m=miAct();const o=eduOverlay('miBox',m.t,(s.intro?'<p>'+s.intro+'</p>':'')+(s.notes?miNotes():'')+html+'<div id="miRes" style="margin-top:10px"></div><div id="miBtns"></div>');MI.ov=o;
   const x=o.querySelector('.eduX');x.textContent='Más tarde';x.onclick=()=>{o.remove();ui='play';toast('<span class="label">'+m.t+'</span><br>Vuelve al tablón cuando quieras seguir (o pulsa la misión en la lista de misiones).');};return o;}

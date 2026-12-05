@@ -51,5 +51,5 @@ function bp1Lod(){const cx=camera.position.x,cz=camera.position.z,N2=BP1.near*BP
 // más figuras de Blender, ahora que cuestan una llamada de dibujo cada una
 function bp1Budget(){const lite=typeof ACC!=='undefined'&&ACC.lite,touch=typeof isTouch!=='undefined'&&isTouch;const K=lite?30:touch?55:110,VR=lite?45:touch?60:75;
   BP.K=K;BP.VR=VR;try{if(typeof AQ!=='undefined'&&AQ.base){AQ.base.bpK=K;AQ.base.bpVR=VR;}}catch(e){}try{if(typeof IMP!=='undefined')IMP.D=Math.max(IMP.D,VR-5);}catch(e){}BP1.budget=1;}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start')return r;if(typeof BP!=='undefined'&&BP.ready)bp1Load();
-  BP1.t=(BP1.t||0)+dt;if(BP1.t>0.35){BP1.t=0;if(Object.keys(BP1.tpl).length){if(!BP1.budget)bp1Budget();bp1Convert(6);}bp1Lod();}}catch(e){if(!BP1.err){BP1.err=1;console.warn('bp1',e);}}return r;};}
+gfHook('269_figuras_optimizadas:54',function(dt){try{if(!state||ui==='start')return;if(typeof BP!=='undefined'&&BP.ready)bp1Load();
+  BP1.t=(BP1.t||0)+dt;if(BP1.t>0.35){BP1.t=0;if(Object.keys(BP1.tpl).length){if(!BP1.budget)bp1Budget();bp1Convert(6);}bp1Lod();}}catch(e){if(!BP1.err){BP1.err=1;console.warn('bp1',e);}}});

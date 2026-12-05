@@ -94,4 +94,4 @@ function prjHTML(){const z=prjz(),T={};for(const k in z.r){const r=z.r[k];const 
     Object.entries(T).map(([t,v])=>'<tr><td>'+t+'</td><td>'+v.ok+'</td><td>'+v.ko+'</td></tr>').join('')+'</table>'+
     (Object.values(z.r).some(r=>r.ko>r.ok)?'<p class="sub">Para repasar: '+L.flatMap(P=>P.q.map((Q,i)=>{const r=z.r[P.id+':'+i];return r&&r.ko>r.ok?Q.p:null;})).filter(Boolean).join(' · ')+'</p>':'');}
 if(typeof X4_TABS!=='undefined')X4_TABS.repaso={n:'Repaso',h:prjHTML};
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start')prjTick(dt);}catch(e){if(!PRJ.err){PRJ.err=1;console.warn('prj',e);}}return r;};}
+gfHook('262_parejas_de_repaso:97',function(dt){try{if(state&&ui!=='start')prjTick(dt);}catch(e){if(!PRJ.err){PRJ.err=1;console.warn('prj',e);}}});

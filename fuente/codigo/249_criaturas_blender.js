@@ -49,4 +49,4 @@ function crbMino(R){const H=crbPart('CR_mino_cabeza');if(!H||typeof bpMake!=='fu
       if(B.walk){B.walk.setEffectiveWeight(mv);B.walk.timeScale=this.st==='embiste'?2.2:1;}if(B.idle)B.idle.setEffectiveWeight(1-mv);B.mix.update(dt);
       L2.g.rotation.x=this.st==='agazapa'?0.18:this.st==='embiste'?0.12:0;}}catch(e){}return r;};}}
 // cargar el modelo al entrar en un portal de leyenda (pesa unos 9 MB: no se trae si no se usa)
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'&&!(CRB.loading&&CRB.loading2)){CRB.t=(CRB.t||0)+dt;if((typeof legIn==='function'&&legIn())||(CRB.t>60&&typeof leyOpen==='function'&&leyOpen())){crbLoad();crbLoad2();}}}catch(e){}return r;};}
+gfHook('249_criaturas_blender:52',function(dt){try{if(state&&ui!=='start'&&!(CRB.loading&&CRB.loading2)){CRB.t=(CRB.t||0)+dt;if((typeof legIn==='function'&&legIn())||(CRB.t>60&&typeof leyOpen==='function'&&leyOpen())){crbLoad();crbLoad2();}}}catch(e){}});

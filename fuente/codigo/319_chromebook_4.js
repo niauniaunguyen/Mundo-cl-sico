@@ -17,7 +17,7 @@ function cb4Far(){if(!cb3Low()||typeof CHUNKS==='undefined')return;let n=0;
     else lim=600;
     if(c.far>lim){c.far=lim;n++;}}CB4.far+=n;}
 {const f=k9LiteScan;k9LiteScan=function(){const r=f.apply(this,arguments);try{cb4Far();}catch(e){}return r;};}
-setInterval(()=>{try{cb4Far();}catch(e){}},4000);
+slowTick(()=>{try{cb4Far();}catch(e){}},4000,'319_chromebook_4:20');
 // 3. versión de caja o de silueta a distancia también para las piezas repetidas medianas (desde 400 triángulos)
 cb3Heavy=function(c){const im=c.im,G=im.geometry;if(!im.isInstancedMesh||im.userData.veg||im.userData.cb3s||!im.userData.chunk||im.count<1)return false;const t=(G.index?G.index.count:G.attributes.position.count)/3;if(t>=400)CB4.heavy++;return t>=400;};
 // 4. distancia de visión y niebla más cortas (el cielo, más cerca para que no lo corte el plano lejano)
@@ -50,4 +50,4 @@ CB4.rem=0;
     for(const o of a){if(!o.s)continue;const ex=o.x2-o.x1,ez=o.z2-o.z1,sl=Math.hypot(ex,ez);if(sl<4)continue;const den=dx*ez-dz*ex;if(Math.abs(den)<1e-6)continue;
       const t=((o.x1-x0)*ez-(o.z1-z0)*ex)/den,u=((o.x1-x0)*dz-(o.z1-z0)*dx)/den;if(t>0.04&&t<0.96&&u>=0&&u<=1&&t*L>1.5&&(1-t)*L>2.5)return true;}}return false;};}
 // 10. el sellado de paredes (100) recorre todo el mundo la primera vez: a 3 ms por fotograma en vez de 6 (tarda más, pero no se nota)
-setInterval(()=>{try{if(typeof SEAL2!=='undefined'){if(cb3Low()){if(!SEAL2.ms)SEAL2.ms=3;}else if(SEAL2.ms===3)SEAL2.ms=0;}}catch(e){}},2000);
+slowTick(()=>{try{if(typeof SEAL2!=='undefined'){if(cb3Low()){if(!SEAL2.ms)SEAL2.ms=3;}else if(SEAL2.ms===3)SEAL2.ms=0;}}catch(e){}},2000,'319_chromebook_4:53');

@@ -71,5 +71,5 @@ function albBuild(I){if(I)return;const ro=jpRO();const a=ro?jpAt('ro_basilica_em
 {const f=jpEvWin;jpEvWin=function(){const r=f.apply(this,arguments);try{if(Math.random()<0.3)albVesGive('Entre los premios hay');}catch(e){}return r;};}
 {const f=jpRaceEnd;jpRaceEnd=function(win){const r=f.apply(this,arguments);try{if(win&&Math.random()<0.35)albVesGive('El jinete te da');}catch(e){}return r;};}
 const ALBT={t:0};
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui==='play'){ALBT.t+=dt;if(ALBT.t>25){ALBT.t=0;const mv=Math.hypot(GF.vx||0,GF.vz||0)>1;if(mv&&mapaTierra()&&Math.random()<0.03)albVesGive('Entre la tierra asoma algo de barro cocido:');albCheck();}}}catch(e){if(!ALBT.err){ALBT.err=String(e).slice(0,120);console.warn('alb',e);}}return r;};}
+gfHook('329_albumes:74',function(dt){try{if(state&&ui==='play'){ALBT.t+=dt;if(ALBT.t>25){ALBT.t=0;const mv=Math.hypot(GF.vx||0,GF.vz||0)>1;if(mv&&mapaTierra()&&Math.random()<0.03)albVesGive('Entre la tierra asoma algo de barro cocido:');albCheck();}}}catch(e){if(!ALBT.err){ALBT.err=String(e).slice(0,120);console.warn('alb',e);}}});
 function albReport(){const L=state?albDefs():[];return 'Álbumes: '+L.map(A=>A.k+' '+A.n+'/'+A.N+(albOn(A.k)?'★':'')).join(' · ')+(ALBT.err?' · ERROR '+ALBT.err:'');}

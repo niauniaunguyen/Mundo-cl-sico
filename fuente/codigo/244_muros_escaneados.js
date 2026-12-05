@@ -19,4 +19,4 @@ function murApply(key,im,replace){const T=PTEX[key];if(!T||!T.image)return;const
 function murLoad(){if(MUR.loading||typeof bpBytes!=='function'||typeof PTEX==='undefined')return;MUR.loading=1;
   if(typeof ACC!=='undefined'&&ACC.lite)return;
   for(const k in MUR.want)bpBytes('immu_'+k).then(buf=>buf&&murImg(buf)).then(im=>{if(im)murApply(MUR.want[k],im,k==='ladrillo');}).catch(e=>{MUR.err=String(e);});}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!MUR.loading&&state&&ui!=='start'){MUR.t=(MUR.t||0)+dt;if(MUR.t>4)murLoad();}}catch(e){MUR.err=String(e);}return r;};}
+gfHook('244_muros_escaneados:22',function(dt){try{if(!MUR.loading&&state&&ui!=='start'){MUR.t=(MUR.t||0)+dt;if(MUR.t>4)murLoad();}}catch(e){MUR.err=String(e);}});

@@ -128,4 +128,4 @@ function infTick(dt){if(!INF.built||Math.abs(player.feet-INF.Y)>60)return;const 
   for(const D of INF.dan||[]){const u=0.5+0.5*Math.sin(t*0.5+D.ph);D.d.position.x=INF.X-95+D.ph*3+u*8;}
   for(const p of INF.people)bestAnim(p,dt,0);
   const lx=player.x-INF.X,lz=player.z-INF.Z;let zn='';for(const[n,x,z,r]of INF_ZONES)if(Math.hypot(lx-x,lz-z)<r){zn=n;break;}if(zn&&zn!==INF.zone){INF.zone=zn;toast('<span class="label">'+zn+'</span>');}else if(!zn)INF.zone='';}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{infTick(dt);}catch(e){if(!INF.err){INF.err=String(e).slice(0,200);console.warn('inframundo',e);}}return r;};}
+gfHook('255_inframundo:131',function(dt){try{infTick(dt);}catch(e){if(!INF.err){INF.err=String(e).slice(0,200);console.warn('inframundo',e);}}});

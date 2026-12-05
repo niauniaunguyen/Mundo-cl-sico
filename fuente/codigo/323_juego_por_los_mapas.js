@@ -164,5 +164,5 @@ function jpBuildIsl(I){const A=mtmAnchor(I),ro=jpRO(),h=jpHash(I.id),sp=(dx,dz)=
 function jpTick(dt){if(typeof state==='undefined'||!state||ui==='start')return;jpRaceTick(dt);jpErrandTick(dt);JPM.t+=dt;if(JPM.t<2)return;JPM.t=0;
   if(!PLACES.length||!mapaTierra())return;const I=jpIsl(),k=I?I.id:'main';if(JPM.done.has(k))return;if(!I&&player.x>8000)return;JPM.done.add(k);
   if(I)jpBuildIsl(I);else jpBuildMain();if(typeof jpBuild2==='function')jpBuild2(I);}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{jpTick(dt);}catch(e){if(!JPM.err){JPM.err=String(e).slice(0,160);console.warn('jpm',e);}}return r;};}
+gfHook('323_juego_por_los_mapas:167',function(dt){try{jpTick(dt);}catch(e){if(!JPM.err){JPM.err=String(e).slice(0,160);console.warn('jpm',e);}}});
 function jpReport(){const z=state&&jpz();return 'Juego en los mapas: '+JPM.done.size+' mapas preparados · '+JPM.n.rider+' jinetes, '+JPM.n.game+' mesas, '+JPM.n.er+' recados'+(z?' · ganadas '+z.races+' carreras, '+z.games+' partidas, '+z.ers+' recados':'')+(JPM.race?' · CARRERA':'')+(JPM.er?' · RECADO':'')+(JPM.err?' · ERROR '+JPM.err:'');}

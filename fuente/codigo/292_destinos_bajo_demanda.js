@@ -64,7 +64,7 @@ function frTick(){if(!FREE.on||typeof CULL==='undefined')return;const now=perfor
   FREE.ms=FREE.ms*0.8+(performance.now()-t0)*0.2;}
 // el relieve que vuelve a verse se olvida de cuándo se soltó (si se vuelve a alejar, se suelta otra vez)
 function frIslBack(){try{for(const I of ISLANDS){const m=I.mesh;if(m&&m.visible&&FREE.freedAt.has(m)){FREE.freedAt.delete(m);FREE.back++;}}}catch(e){}}
-setInterval(()=>{if(typeof state==='undefined'||!state||typeof ui==='undefined'||ui==='start')return;try{frIslBack();frTick();}catch(e){if(!FREE.err){FREE.err=1;console.warn('free',e);}}},3000);
+slowTick(()=>{if(typeof state==='undefined'||!state||typeof ui==='undefined'||ui==='start')return;try{frIslBack();frTick();}catch(e){if(!FREE.err){FREE.err=1;console.warn('free',e);}}},3000,'292_destinos_bajo_demand:67');
 {const R=renderer.render.bind(renderer);renderer.render=function(sc,cam){if(sc===scene&&LZ.list.length){try{lzCheck();}catch(e){}}return R(sc,cam);};}
 function frReport(){const m=renderer.info.memory;return 'Soltado de la tarjeta: '+FREE.n+' formas y '+FREE.tex+' texturas ('+(FREE.bytes/1e6).toFixed(1)+' MB) de '+FREE.groups+' grupos, '+FREE.pieces+' piezas apartadas y '+FREE.isl+' relieves · vueltas a subir: '+FREE.back+' · compartidas: '+FREE.sh+
   ' · relieves sombreados al verlos: '+LZ.n+' ('+LZ.ms.toFixed(0)+' ms), pendientes '+LZ.list.length+' · ahora en la tarjeta: '+m.geometries+' formas, '+m.textures+' texturas';}

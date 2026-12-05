@@ -73,7 +73,7 @@ function memfTick(dt){if(!cb3Low()||typeof ISLANDS==='undefined')return;MEMF.t+=
   if(!MEMF.q)MEMF.q=ISLANDS.filter(I=>I&&I.id&&isFinite(I.x)&&I.R&&(Math.abs(I.x)>6000||Math.abs(I.z)>6000)).slice();
   for(let k=0;k<MEMF.q.length;k++){const I=MEMF.q[k];if(MEMF.done.has(I.id))continue;if(Math.hypot(player.x-I.x,player.z-I.z)<I.R+700)continue;
     try{memMerge(I);}catch(e){MEMF.done.add(I.id);if(!MEMF.err){MEMF.err=String(e).slice(0,140);console.warn('mem',e);}}return;}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start')memfTick(dt);}catch(e){}return r;};}
+gfHook('320_memoria:76',function(dt){try{if(state&&ui!=='start')memfTick(dt);}catch(e){}});
 function memReport(){return 'Memoria: '+MEMF.n+' destinos fundidos, '+MEMF.pieces+' piezas ('+MEMF.inst+' como copias instanciadas) en '+MEMF.meshes+' mallas ('+MEMF.ms.toFixed(0)+' ms)'+(MEMF.err?' · ERROR '+MEMF.err:'');}
 // ============================================================ PERSONAS: directamente con la figura de una malla (nivel bajo)
 // Medido: las figuras de Blender de una malla (269) se cargaban unos 90 s después de arrancar, cuando ya estaban hechas las de 21 mallas
@@ -83,11 +83,11 @@ const PPL1={held:0,swapped:false,early:false};
 function ppl1All(){try{const L=BP_MODE[MODE]||[];return L.length>0&&L.every(k=>BP1.tpl[k]);}catch(e){return true;}}
 for(const n of['bpSwap','bpPatrol']){try{const f=eval(n);if(typeof f!=='function')continue;const w=function(){if(cb3Low()&&!ppl1All()){PPL1.held++;PPL1['p_'+n]=1;return;}return f.apply(this,arguments);};eval(n+'=w');}catch(e){}}
 {const f=bpConv;bpConv=function(){if(cb3Low()&&!ppl1All()){PPL1.held++;return null;}return f.apply(this,arguments);};}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start'||!cb3Low())return r;
+gfHook('320_memoria:86',function(dt){try{if(!state||ui==='start'||!cb3Low())return;
   if(!PPL1.early&&typeof bp1Load==='function'&&typeof bpBytes==='function'){PPL1.early=true;bp1Load();}
   if(!PPL1.swapped&&ppl1All()&&typeof BP!=='undefined'&&BP.ready){PPL1.swapped=true;try{if(PPL1.p_bpSwap)bpSwap();if(PPL1.p_bpPatrol)bpPatrol();}catch(e){console.warn('ppl1',e);}}
   if(PPL1.swapped&&typeof bp1Convert==='function')bp1Convert(4);   // las que ya fueran de varias mallas, más deprisa
-  }catch(e){}return r;};}
+  }catch(e){}});
 function ppl1Report(){return 'Personas: '+(PPL1.swapped?'figuras de una malla desde el principio':'esperando la figura de una malla')+' · conversiones aplazadas '+PPL1.held;}
 // ============================================================ RELIEVES DE LOS DESTINOS: lo que sobra, fuera (nivel bajo)
 // Los relieves (~100 destinos, unos 8 millones de vértices) eran la mayor parte de los datos de vértices: 56 bytes por vértice.
@@ -106,5 +106,5 @@ function trmTick(dt){if(!cb3Low()||typeof ISLANDS==='undefined')return;TRM.t+=dt
     if(!g.attributes.normal||g.userData.lzN)continue;
     const s=TRM.since.get(I);if(s===undefined){TRM.since.set(I,now);continue;}if(now-s<90)continue;
     if(typeof LZ==='undefined')continue;TRM.nrmB+=g.attributes.normal.array.byteLength;g.deleteAttribute('normal');g.userData.lzN=1;if(!LZ.list.includes(I))LZ.list.push(I);TRM.nrm++;TRM.since.delete(I);}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start')trmTick(dt);}catch(e){if(!TRM.err){TRM.err=String(e).slice(0,120);console.warn('trm',e);}}return r;};}
+gfHook('320_memoria:109',function(dt){try{if(state&&ui!=='start')trmTick(dt);}catch(e){if(!TRM.err){TRM.err=String(e).slice(0,120);console.warn('trm',e);}}});
 function trmReport(){return 'Relieves: sin uv '+TRM.uv+' ('+(TRM.uvB/1e6).toFixed(0)+' MB), normales soltadas '+TRM.nrm+' ('+(TRM.nrmB/1e6).toFixed(0)+' MB), índices compartidos '+TRM.idx+' ('+(TRM.idxB/1e6).toFixed(0)+' MB)'+(TRM.err?' · ERROR '+TRM.err:'');}

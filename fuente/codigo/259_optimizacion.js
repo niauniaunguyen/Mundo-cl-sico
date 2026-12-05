@@ -144,5 +144,5 @@ function o10Tick(){if(!O10.on||typeof walkers==='undefined')return;const ground=
   if(typeof CULL==='undefined')return;const R=CULL.reg;for(let k=0;k<160&&R.length;k++){O10.j=(O10.j+1)%R.length;const e=R[O10.j];if(!e)continue;if(!ground||e.r>6){e.occ=false;continue;}
     const cx=e.cx+(e.o.position.x-e.px),cz=e.cz+(e.o.position.z-e.pz),d=Math.hypot(cx-px,cz-pz);e.occ=d>70&&o10Blocked(px,pz,cx,cz)&&Math.abs((e.o.position.y||0)-py)<5;}}
 // ---------------------------------------------------------------- bucle
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start')return r;impTick(dt);o3Tick();instTick(dt);o7Tick(dt);o8Tick();
-  O9.t+=dt;if(O9.t>0.25){O9.t=0;o10Tick();O9.s5=(O9.s5||0)+1;if(O9.s5%40===0)o5Shrink();}}catch(e){if(!O9.err){O9.err=1;console.warn('o9',e);}}return r;};}
+gfHook('259_optimizacion:147',function(dt){try{if(!state||ui==='start')return;impTick(dt);o3Tick();instTick(dt);o7Tick(dt);o8Tick();
+  O9.t+=dt;if(O9.t>0.25){O9.t=0;o10Tick();O9.s5=(O9.s5||0)+1;if(O9.s5%40===0)o5Shrink();}}catch(e){if(!O9.err){O9.err=1;console.warn('o9',e);}}});

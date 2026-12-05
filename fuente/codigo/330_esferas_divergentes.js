@@ -179,7 +179,7 @@ function dvUnlockTick(){if(typeof state==='undefined'||!state||!state.seen||type
     if(Math.hypot(s.x-player.x,s.z-player.z)<300){const gy=floorAt(s.x,s.z);if(isFinite(gy)&&Math.abs(gy-s.gy)>0.3)s.gy=gy;}
     if(!s.amb){s.amb=1;try{s.ring.material=s.ring.material.clone();s.ring.material.color.setHex(0xffd28a);s.inner.material=s.inner.material.clone();s.inner.material.color.setHex(0xfff0d0);s.halo.material=s.halo.material.clone();s.halo.material.color.setHex(0xffa040);
       const lb=labelSprite(s.data.name,'Esfera de sueño divergente');lb.position.copy(s.lb.position);lb.visible=s.lb.visible;s.g.remove(s.lb);s.g.add(lb);s.lb=lb;}catch(e){}}}}
-setInterval(()=>{try{dvUnlockTick();}catch(e){console.warn('dv',e);}},2500);
+slowTick(()=>{try{dvUnlockTick();}catch(e){console.warn('dv',e);}},2500,'330_esferas_divergentes:182');
 // ---------- el diálogo de la esfera
 {const f=openSphere;openSphere=function(s){const r=f.apply(this,arguments);try{const E=s.data;
   if(E.dv){const D=E.dv,B=dvBase(D.base),done=!!state.seen['dvr:'+E.id];$('dTitle').textContent='Esfera de sueño divergente · otra versión'+(done?' · ya la has soñado':'');

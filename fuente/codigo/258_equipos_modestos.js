@@ -15,5 +15,5 @@ function k8On(){return K8.weak&&typeof ACC!=='undefined'&&ACC.lite;}
 try{if(k8On()){BP.K=Math.min(BP.K,6);BP.R=Math.min(BP.R,45);BP.VR=Math.min(BP.VR,45);SEAL2.ms=2;}}catch(e){}
 {const f=cullRegister;cullRegister=function(){const n0=CULL.reg.length,r=f.apply(this,arguments);if(k8On())for(let i=n0;i<CULL.reg.length;i++){const e=CULL.reg[i];if(!e.k8){e.k8=1;e.lim*=K8.k;}}return r;};}
 {const f=accApply;accApply=function(){const r=f.apply(this,arguments);try{if(k8On())renderer.setPixelRatio(0.85);}catch(e){}return r;};}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!K8.told&&state&&ui==='play'&&ACC.liteHw&&ACC.lite&&!ACC.liteHwTold){K8.told=true;ACC.liteHwTold=1;try{localStorage.setItem('nostos-acc',JSON.stringify(ACC));}catch(e){}
-  toast('<span class="label">Modo ligero</span><br>Este ordenador es modesto, así que el juego dibuja menos cosas a lo lejos, menos sombras y menos detalle para ir más fluido. Puedes quitarlo en el menú › Accesibilidad.');}}catch(e){}return r;};}
+gfHook('258_equipos_modestos:18',function(dt){try{if(!K8.told&&state&&ui==='play'&&ACC.liteHw&&ACC.lite&&!ACC.liteHwTold){K8.told=true;ACC.liteHwTold=1;try{localStorage.setItem('nostos-acc',JSON.stringify(ACC));}catch(e){}
+  toast('<span class="label">Modo ligero</span><br>Este ordenador es modesto, así que el juego dibuja menos cosas a lo lejos, menos sombras y menos detalle para ir más fluido. Puedes quitarlo en el menú › Accesibilidad.');}}catch(e){}});

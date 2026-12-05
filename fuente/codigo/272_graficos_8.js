@@ -94,11 +94,11 @@ function gb8Rome80(){if(GB8.r80||MODE!=='roma'||typeof PLACES==='undefined'||!PL
   try{const x=C.x+(A2+8)*Math.cos(0.58*Math.PI*2+0.15),z=C.z+(B2+8)*Math.sin(0.58*Math.PI*2+0.15);egxObj(x,z,undefined,()=>jmDlg('🏟','Aún en obras','El ático del anfiteatro','<p>Tito inaugura el anfiteatro este año con cien días de juegos, pero el edificio no está terminado del todo: los andamios del último piso lo recuerdan. Lo acabará su hermano Domiciano, que también construirá las galerías bajo la arena.</p><p class="sub">Suetonio, Tito 7; Dion Casio LXVI 25; Cronógrafo del año 354 (Domiciano lo termina «hasta los escudos»). Qué parte exacta faltaba es incierto.</p>',[['Seguir',()=>{}]]),'Andamios','el anfiteatro, aún sin terminar',2.4);}catch(e){}
   GB8.r80=2;}
 // ---------- bucle
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start')return r;
+gfHook('272_graficos_8:97',function(dt){try{if(!state||ui==='start')return;
   let I=0;try{I=clamp((sun.intensity||0)*0.35,0,0.35)*(sun.position.y>0?1:0);}catch(e){}GB8_SHAFT.uniforms.uI.value=I;GB8_SHAFT.uniforms.uT.value+=dt;
   if(GB8.fx&&GB8.fx.sm){GB8.fx.sm.uniforms.uT.value+=dt;GB8.fx.pm.uniforms.uT.value+=dt;}
-  GB8.t+=dt;if(GB8.t<1.5)return r;GB8.t=0;gb8Stalls();gb8Fountains();gb8Rome80();
-  if(typeof FAUNA==='undefined'||!FAUNA.length)return r;if(!FAUNA.some(F=>GB8_SP[F.sp]))return r;gb8Load();if(!GB8.tpl)return r;
-  let n=0;for(const F of FAUNA)if(GB8_SP[F.sp]&&!GB8.done.has(F)){gb8Upgrade(F);if(++n>=20)break;}}catch(e){if(!GB8.err){GB8.err=1;console.warn('gx8',e);}}return r;};}
+  GB8.t+=dt;if(GB8.t<1.5)return;GB8.t=0;gb8Stalls();gb8Fountains();gb8Rome80();
+  if(typeof FAUNA==='undefined'||!FAUNA.length)return;if(!FAUNA.some(F=>GB8_SP[F.sp]))return;gb8Load();if(!GB8.tpl)return;
+  let n=0;for(const F of FAUNA)if(GB8_SP[F.sp]&&!GB8.done.has(F)){gb8Upgrade(F);if(++n>=20)break;}}catch(e){if(!GB8.err){GB8.err=1;console.warn('gx8',e);}}});
 GB8.all=function(){gb8Stalls();gb8Fountains();gb8Rome80();gb8Load();if(!GB8.tpl)return 0;let n=0;for(const F of FAUNA)if(GB8_SP[F.sp]&&!GB8.done.has(F)){gb8Upgrade(F);n++;}return n;};   // para las pruebas
 GB8.fa=()=>typeof FAUNA!=='undefined'?FAUNA:[];GB8.toW=toW;

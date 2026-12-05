@@ -121,4 +121,4 @@ function k10Build(){const L=K10_SPOTS[MODE];if(!L||K10.built===MODE||typeof PLAC
     else{const s=new THREE.Mesh(new THREE.BoxGeometry(0.9,1.6,0.25),lam('#d8ccb0'));s.position.set(x,floorAt(x,z)+0.8,z);s.castShadow=true;s.userData.k10=1;scene.add(s);K10.gs.push(s);}
     K10.objs.push(egxObj(x,z,undefined,fn,name,sub,2.6));n++;}
   if(n)K10.built=MODE;K10.n=n;K10.miss=miss;}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'&&K10.built!==MODE){K10.bt=(K10.bt||0)+dt;if(K10.bt>2){K10.bt=0;k10Build();}}}catch(e){if(!K10.err){K10.err=1;console.warn('k10',e);}}return r;};}
+gfHook('260_jugabilidad_8:124',function(dt){try{if(state&&ui!=='start'&&K10.built!==MODE){K10.bt=(K10.bt||0)+dt;if(K10.bt>2){K10.bt=0;k10Build();}}}catch(e){if(!K10.err){K10.err=1;console.warn('k10',e);}}});

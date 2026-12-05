@@ -10,6 +10,9 @@ for m in atenas roma; do
   echo "== $m: huella del mundo";  node herramientas/pruebas/run.js "?modo=$m#debug" herramientas/pruebas/huella.js | grep -v "^    at" || fallo=1
   echo "== $m: prueba de humo";     node herramientas/pruebas/run.js "?modo=$m#debug" herramientas/pruebas/humo_$m.js | grep -v "^    at" | tail -6 || fallo=1
 done
+if [ "$2" = "--rendimiento" ] || [ "$3" = "--rendimiento" ]; then   # O10: llamadas de dibujo, triángulos y memoria frente a la referencia
+  for m in atenas roma; do echo "== $m: rendimiento"; node herramientas/pruebas/run.js "?modo=$m#debug" herramientas/pruebas/rendimiento.js | grep -v "^    at" | tail -6 || fallo=1; done
+fi
 if [ "$2" = "--recorridos" ]; then   # lenta (5-12 min por ciudad): ¿se llega andando a todo?
   for m in atenas roma; do echo "== $m: recorridos a pie"; node herramientas/pruebas/run.js "?modo=$m#debug" herramientas/pruebas/recorridos.js | grep -v "^    at" | tail -40 || fallo=1; done
 fi

@@ -110,5 +110,5 @@ function tb7Houses(B,W,R0,rr0){const S=15,cells=new Map(),dummy=new THREE.Object
   TB7.houses=n;}
 // los barrios lejanos se ocultan
 function tb7Tick(){if(!TB7.chunks.length)return;const now=performance.now();if(now-(TB7.t||0)<500)return;TB7.t=now;const p=camera.position;for(const C of TB7.chunks){const v=Math.hypot(C.x-p.x,C.z-p.z)<900;if(C.g.visible!==v)C.g.visible=v;}}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{tb7Tick();}catch(e){}return r;};}
+gfHook('307_tebas_siete_puertas:113',function(dt){try{tb7Tick();}catch(e){}});
 function tb7Report(){return 'Tebas: casas '+TB7.houses+' en '+TB7.chunks.length+' barrios ('+TB7.chunks.filter(c=>c.g.visible).length+' visibles)';}

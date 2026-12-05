@@ -169,7 +169,7 @@ function dv2Tick(dt){if(!DV.built||!swD())return;const z=dvz(),sy=swSeaY(),under
   dv2FaunaTick(dt,BOAT.sea&&SW.seg&&(SW.uw||SW.swim),SW.uw);dv2Atlantis();}
 function dv2Built(){dv2Sp();dv2PalaceVis();}
 {const tk0=swTick;swTick=function(dt){tk0(dt);try{dv2Tick(dt);}catch(e){if(!DV2.err){DV2.err=1;console.warn('buceo2',e);}}};}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{dv2InteriorTick(dt);}catch(e){}return r;};}
+gfHook('289_buceo_2:172',function(dt){try{dv2InteriorTick(dt);}catch(e){}});
 // acciones bajo el agua: el portal y la puerta del palacio
 {const a0=swAction;swAction=function(){const a=a0.apply(this,arguments);if(BOAT.sea&&SW.swim&&SW.uw){const P=DV2.portal;if(P&&SW.seg===P.seg&&Math.hypot(player.x-P.x,player.z-P.z)<6)return['Entrar en el portal',dv2PortalUse];
     const L=DV2.pal;if(L&&L.door&&dvz().palace&&SW.seg===swD().palace.seg&&Math.hypot(player.x-L.x,player.z-(L.z+16))<7)return['Entrar en el palacio',dv2PalaceEnter];}return a;};}

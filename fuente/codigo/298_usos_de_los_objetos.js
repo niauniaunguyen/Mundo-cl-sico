@@ -66,10 +66,10 @@ function ouNote(name){if(!VB_NAMES.has(name))return;const z=ouz();z.vbSeen=z.vbS
 {const f=wxSpeed;wxSpeed=function(){let s=f.apply(this,arguments);try{if(hbz().got.baston&&!MOUNT.riding&&!(typeof FLY!=='undefined'&&FLY.on)){const a=player.yaw,h=floorAt(player.x-Math.sin(a)*2,player.z-Math.cos(a)*2)-player.feet;if(h>0.35&&h<3)s*=1.25;}}catch(e){}return s;};}
 // ---------- la antorcha en la oscuridad: Inframundo, cuevas y laberinto (al salir, la niebla vuelve a como estaba)
 const OU_FOG={v:null};
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||!scene.fog)return r;let dark=false;
+gfHook('298_usos_de_los_objetos:69',function(dt){try{if(!state||!scene.fog)return;let dark=false;
   if(typeof inf2In==='function'&&inf2In())dark=true;else if(typeof INT2!=='undefined'&&INT2.in&&INT2.in.o&&INT2.in.o.cave)dark=true;else if(typeof inMaze==='function'&&inMaze(player.x,player.z))dark=true;
   const lit=typeof TORCH!=='undefined'&&TORCH.on;if(dark&&!lit){if(!OU_FOG.v)OU_FOG.v=[scene.fog.near,scene.fog.far];scene.fog.near=Math.min(scene.fog.near,6);scene.fog.far=Math.min(scene.fog.far,70);if(!ouz().darkHint){ouz().darkHint=1;save();toast('Está muy oscuro. Enciende la antorcha (casilla 1 y R) para ver más lejos.');}}
-  else if(OU_FOG.v){if(scene.fog.far<=70.01){scene.fog.near=OU_FOG.v[0];scene.fog.far=OU_FOG.v[1];}OU_FOG.v=null;}}catch(e){}return r;};}
+  else if(OU_FOG.v){if(scene.fog.far<=70.01){scene.fog.near=OU_FOG.v[0];scene.fog.far=OU_FOG.v[1];}OU_FOG.v=null;}}catch(e){}});
 // ---------- el aceite: si no quedan antorchas, una lucerna
 {const it=HB_ITEMS.find(i=>i.k==='aceite');if(it){const u0=it.use;it.use=function(){try{const h=uxz();if(typeof HB_GYM==='function'&&!HB_GYM()&&h.burn<=0&&h.antor<=0&&hbCnt('aceite')>0){hbAddCnt('aceite',-1);h.burn=2;save();try{if(!TORCH.on)toggleTorchUx();}catch(e){}
   toast('<span class="label">Lucerna</span><br>Llenas de aceite una lucerna de barro y enciendes la mecha: te alumbrará unas dos horas. Las lucernas de aceite de oliva eran la luz de cada casa.');return;}}catch(e){}return u0.apply(this,arguments);};

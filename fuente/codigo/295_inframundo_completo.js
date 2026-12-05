@@ -326,7 +326,7 @@ function infXBuild(){if(INFX.built||!INF.built)return;INFX.built=true;const ro=M
 {const f=buildInf;buildInf=function(){const r=f.apply(this,arguments);try{infXBuild();}catch(e){console.warn('inframundo completo',e);}return r;};}
 // lo de 275 (luz, niebla, zonas) vale ahora para todo el mapa, no solo los 420 m del centro
 {const f=inf2In;inf2In=function(){if(typeof INF!=='undefined'&&INF.built&&Math.abs(player.feet-INF.Y)<60&&Math.hypot(player.x-INF.X,player.z-INF.Z)<INFX.R+40)return true;return f.apply(this,arguments);};}
-{const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(INFX.built&&Math.abs(player.feet-INF.Y)<60){const t=performance.now()/1000;for(const a of INFX.anim)a(t);}}catch(e){if(!INFX.err){INFX.err=1;console.warn('inframundo completo',e);}}return r;};}
+gfHook('295_inframundo_completo:329',function(dt){try{if(INFX.built&&Math.abs(player.feet-INF.Y)<60){const t=performance.now()/1000;for(const a of INFX.anim)a(t);}}catch(e){if(!INFX.err){INFX.err=1;console.warn('inframundo completo',e);}}});
 // la luz cálida de los Elíseos (275 la pone en los de dentro) también en la llanura Elisia nueva y en la isla
 {const f=updateSky;updateSky=function(){const r=f.apply(this,arguments);try{if(!INFX.built||!inf2In())return r;const ex=player.x-INF.X,ez=player.z-INF.Z;
   if(ex>265&&ex<780&&Math.abs(ez)<180){sun.intensity=0.75;sun.color.set('#ffe2a8');hemi.intensity=0.65;hemi.color.set('#d0c090');SKY.uniforms.bot.value.set('#463f30');scene.fog.color.copy(SKY.uniforms.bot.value);}
