@@ -149,4 +149,4 @@ function jpBiga(V,key){const o=eduOverlay('jpBox','Carrera de bigas · '+V.name,
     const fin=[me].concat(R).filter(c=>c.s>=LAPS*PER);if(fin.length){on=false;const win=fin[0]===me||(fin.includes(me)&&me.s>=Math.max(...R.map(r=>r.s)));B.innerHTML='';
       Rz.innerHTML='<p><b>'+(win?'¡Has ganado!':'Ganan los '+fin.find(c=>c!==me).n+'.')+'</b> '+jpCrowdLine(win)+'</p>';if(win)jpEvWin('biga',V,key);B.appendChild(mgBtn('Cerrar',()=>{o.remove();ui='play';}));return;}
     requestAnimationFrame(loop);};requestAnimationFrame(loop);}
-function jpBuild2(I){try{jpInsBuild(I);}catch(e){console.warn('jpIns',e);}try{jpVenueBuild(I);}catch(e){console.warn('jpVen',e);}try{if(typeof jpMysBuild==='function')jpMysBuild(I);}catch(e){console.warn('jpMys',e);}}
+function jpBuild2(I){try{jpInsBuild(I);}catch(e){console.warn('jpIns',e);}try{jpVenueBuild(I);}catch(e){console.warn('jpVen',e);}try{if(typeof jpMysBuild==='function')jpMysBuild(I);}catch(e){console.warn('jpMys',e);}try{if(typeof natBuild==='function')natBuild(I);}catch(e){console.warn('nat',e);}try{if(typeof orBuild==='function')orBuild(I);}catch(e){console.warn('or',e);}}

@@ -330,4 +330,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `323_juego_por_los_mapas.js` | 169 | MÁS JUEGO EN CADA MAPA (4/12): carreras a caballo, juegos de mesa y de calle, recados<br>1. CARRERAS A CABALLO<br>2. JUEGOS DE MESA Y DE CALLE<br>3. RECADOS CONTRARRELOJ ENCADENADOS |
 | `324_inscripciones_y_atletismo.js` | 153 | INSCRIPCIONES REALES Y JUEGOS ATLÉTICOS (4/12) |
 | `325_misterios.js` | 72 | PEQUEÑOS MISTERIOS SIN VIOLENCIA (4/12) |
+| `326_naturalista.js` | 77 | EL CUADERNO DEL NATURALISTA (5/12) |
+| `327_oraculos.js` | 69 | ORÁCULOS Y ADIVINACIÓN (5/12) |
+| `328_casa_huerto_y_trofeos.js` | 56 | TU CASA: HUERTO, TROFEOS Y VISITAS (5/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
