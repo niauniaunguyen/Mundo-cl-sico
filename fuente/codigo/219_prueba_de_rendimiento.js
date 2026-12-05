@@ -31,8 +31,10 @@ function rndMeasure(ms){return new Promise(res=>{let gOn=null;try{if(K11G.ok){gO
     res(r);};requestAnimationFrame(tick);});}
 // captura del lienzo justo después de dibujarse (en el mismo fotograma; sin conservar el búfer)
 function rndShot(name,w){return new Promise(res=>{requestAnimationFrame(()=>{requestAnimationFrame(()=>{try{const c=renderer.domElement;w=w||480;const h=Math.round(c.height/c.width*w),t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').drawImage(c,0,0,w,h);RND.shots.push({name,img:t.toDataURL('image/jpeg',0.72)});}catch(e){}res();});});});}
-function rndStations(){const P=PLACES||[],pick=[],re=MODE==='roma'?[/^(foro|forum)/i,/colis|anfit|flavi/i,/palat/i,/campo|marte|pante/i,/capit/i,/emporio|tiber|puerto/i]:[/^agora$/i,/^agora/i,/^(acropolis|parten)/i,/pire/i,/cerami|dipil/i,/pnyx|pnix/i,/academ|liceo/i];
+function rndStations(){const P=PLACES||[],pick=[],re=MODE==='roma'?[/colis|anfit|flavi/i,/palat/i,/campo|marte|pante/i,/capit/i,/emporio|tiber|puerto/i]:[/^agora$/i,/^agora/i,/^(acropolis|parten)/i,/pire/i,/cerami|dipil/i,/pnyx|pnix/i,/academ|liceo/i];
   if(MODE!=='roma'&&typeof AG!=='undefined')pick.push({id:'agora',name:'Ágora',x:AG.x,z:AG.z});   // el Ágora no es un «place»
+  // En Roma, el equivalente es la plaza del Foro Romano (no hay «place» con ese nombre: /^foro/ cogía el Foro de Augusto); se mide desde los Rostra, 25 m hacia la plaza
+  if(MODE==='roma'){const r=P.find(q=>q.id==='ro_rostra');if(r)pick.push({id:'foro',name:'Foro Romano',x:r.x+25,z:r.z});}
   const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');   // «Ágora» y «Dípilon» llevan tilde (antes salía el Acrocorinto en lugar de la Acrópolis)
   for(const r of re){const p=P.find(q=>r.test(nrm(q.id))||r.test(nrm(q.name)));if(p&&!pick.includes(p))pick.push(p);}
   for(const p of P){if(pick.length>=5)break;if(!pick.includes(p)&&Math.abs(p.x)<7000&&Math.abs(p.z)<7000)pick.push(p);}return pick.slice(0,6);}

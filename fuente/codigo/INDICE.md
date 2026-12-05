@@ -180,7 +180,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `171_mision_grupo.js` | 50 | MISIÓN DE GRUPO (modo en línea): preparar un banquete entre varios |
 | `172_interiores_roma.js` | 119 | INTERIORES DE ROMA: el Panteón, las Termas de Tito y la Basílica Julia por dentro |
 | `173_arreglos_video.js` | 40 | ARREGLOS DEL VÍDEO DE PARTIDA (16-11): avisos, lluvia bajo techo, el Capitolio y el modo atención |
-| `174_movimiento_dinamico.js` | 49 | JUEGO MÁS DINÁMICO (1): aguante, trepar, saltar a caballo y perseguir al ladrón |
+| `174_movimiento_dinamico.js` | 53 | JUEGO MÁS DINÁMICO (1): aguante, trepar, saltar a caballo y perseguir al ladrón |
 | `175_actividades_dinamicas.js` | 119 | JUEGO MÁS DINÁMICO (2): carreras, recados, incendios, dados, la noche y la búsqueda del tesoro |
 | `176_personas_variedad.js` | 31 | PERSONAS: más variedad y menos detalle a lo lejos |
 | `177_oficios.js` | 89 | OFICIOS, TABLILLA DE CERA Y COCINA |
@@ -224,7 +224,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `216_jugar_mas_3.js` | 157 | JUGAR MÁS (3): juegos de mesa, banquete, teatro, escribir, cartas, atletismo, cocina, |
 | `217_graficos_3.js` | 96 | GRÁFICOS (3): mar con rompientes, suelo mojado, caras que hablan, telas al viento, |
 | `218_correcciones_video_21_11.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11): personajes |
-| `219_prueba_de_rendimiento.js` | 90 | PRUEBA DE RENDIMIENTO (Esc → Partida → Prueba de rendimiento) |
+| `219_prueba_de_rendimiento.js` | 92 | PRUEBA DE RENDIMIENTO (Esc → Partida → Prueba de rendimiento) |
 | `220_cazar_fallos.js` | 111 | CAZAR FALLOS EN EL ORDENADOR DE QUIEN JUEGA (Esc → Partida → Cazar fallos) |
 | `221_variedad_de_personajes.js` | 56 | MÁS VARIEDAD EN LA GENTE (vídeo 21/11: «muchos parecen Lisias») |
 | `222_biomas.js` | 66 | BIOMAS POR REGIÓN (auditoría de identidad, 21/11) |

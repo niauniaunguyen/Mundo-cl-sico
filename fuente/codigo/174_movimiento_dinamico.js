@@ -5,7 +5,11 @@
 // D3. Si te roban (de noche, o un carterista en el mercado), el ladrón huye corriendo: alcánzalo antes de que se pierda.
 const AGL={st:1,ex:false,bar:null,drank:0};
 function agMax(){return 9+0.9*Math.min(10,qLv(MODE==='roma'?'ar':'ar'));}   // segundos de carrera seguida
-function agFountain(){const x=player.x,z=player.z;try{for(const a of ATR.values())for(const o of a)if((o.k==='lacus'||o.k==='spring')&&Math.hypot(o.x-x,o.z-z)<5)return true;}catch(e){}
+// Recorría cada fotograma todos los objetos de ATR y todos los lugares (con una expresión regular): en Roma, con cientos de fuentes
+// (lacus), ~1 ms por imagen en un ordenador rápido. Ahora la respuesta se guarda 0,4 s (5/12, revisión del modo Roma tras el mini-PC).
+const AGF={t:0,v:false};
+function agFountain(){const n=performance.now();if(n-AGF.t<400)return AGF.v;AGF.t=n;return AGF.v=agFountain0();}
+function agFountain0(){const x=player.x,z=player.z;try{for(const a of ATR.values())for(const o of a)if((o.k==='lacus'||o.k==='spring')&&Math.hypot(o.x-x,o.z-z)<5)return true;}catch(e){}
   try{for(const p of PLACES)if(/Fuente|fuente|Krene|Lacus/.test(p.name)&&Math.hypot(p.x-x,p.z-z)<6)return true;}catch(e){}return false;}
 function agTick(dt){if(!state||ui!=='play')return;const moving=Math.hypot(GF.vx||0,GF.vz||0)>5.5,riding=MOUNT.riding||FLY.on||BOAT.on;
   if(!riding&&keys.run&&moving&&!AGL.ex){AGL.st-=dt/agMax();if(AGL.st<=0){AGL.st=0;AGL.ex=true;toast('<span class="label">Sin aliento</span><br>Te paras a recuperar el resuello. Anda un poco, o bebe en una fuente.');}}
