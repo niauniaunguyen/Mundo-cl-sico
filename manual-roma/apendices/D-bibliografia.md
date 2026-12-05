@@ -4,6 +4,23 @@
 
 Lista de los especialistas citados en el manual, por temas. Se indica la traducción española cuando existe y ★ en las lecturas más recomendables para empezar.
 
+## Cómo usar esta bibliografía
+
+La bibliografía sobre Roma es inmensa: cada año se publican miles de libros y artículos. Esta lista no pretende ser completa, sino reunir a los especialistas que se citan en el manual y orientar al lector según su nivel de interés. Algunas observaciones:
+
+- **Las lenguas.** Buena parte de la investigación actual se publica en inglés, alemán, francés e italiano. Cuando existe traducción española, se indica; cuando no, se da el título original. Las fechas entre paréntesis son las de la edición original, salvo que se indique otra cosa.
+- **Los niveles.** Las obras marcadas con ★ son buenas puertas de entrada para un lector no especialista. Las obras colectivas (*Cambridge*, *Oxford*, *Companion*, *Handbook*) ofrecen el estado de la cuestión de cada tema, con bibliografía, y son el mejor punto de partida para profundizar.
+- **Los debates.** Muchos de estos libros forman parte de debates que se explican en los capítulos: no hay que leerlos como verdades definitivas, sino como argumentos que otros especialistas han discutido.
+- **Las fuentes.** Nada sustituye a la lectura de los autores antiguos: véase el [apéndice E](E-fuentes-y-recursos.md).
+
+### Itinerarios de lectura
+
+- **Para empezar (tres libros):** Mary Beard, *SPQR*; Pierre Grimal, *La civilización romana*; Jerry Toner, *Sesenta millones de romanos* (Crítica, 2012), o Alberto Angela, *Un día en la antigua Roma* (La Esfera de los Libros, 2009), sobre la vida cotidiana.
+- **Para la historia política:** Tim Cornell, *Los orígenes de Roma*; Ronald Syme, *La revolución romana*; Mary Beard, *Emperador de Roma*; Peter Heather, *La caída del Imperio romano*.
+- **Para la sociedad y la vida cotidiana:** Jérôme Carcopino, *La vida cotidiana en Roma en el apogeo del Imperio* (clásico, hoy superado en muchos puntos); Keith Bradley, *Esclavitud y sociedad en Roma*; Suzanne Dixon, *The Roman Family*; Paul Veyne (dir.), *Historia de la vida privada*, vol. I.
+- **Para Hispania:** José Manuel Roldán y Fernando Wulff, *Citerior y Ulterior*; Leonard A. Curchin, *La Hispania romana*; Javier Arce, *El último siglo de la España romana*.
+- **Para el pensamiento y la cultura:** Pierre Hadot, *¿Qué es la filosofía antigua?*; Gilbert Highet, *La tradición clásica*; Irene Vallejo, *El infinito en un junco*.
+
 ## 1. Obras generales y manuales
 
 - ★ **Mary Beard** (Cambridge), *SPQR. Una historia de la antigua Roma* (Crítica, 2016). Brillante, crítica y accesible; de los orígenes al 212 d.C.
@@ -228,3 +245,43 @@ Lista de los especialistas citados en el manual, por temas. Se indica la traducc
 - **Irene Vallejo**, *El infinito en un junco* (Siruela, 2019).
 - **Emma Southon**, *A Fatal Thing Happened on the Way to the Forum* (2021).
 - Novela: **Robert Graves**, *Yo, Claudio*; **Marguerite Yourcenar**, *Memorias de Adriano*; **Santiago Posteguillo**, trilogías de Escipión y de Trajano y la serie de Julio César; **Lindsey Davis**, la serie de Marco Didio Falco; **Steven Saylor**, *Roma sub rosa*.
+
+## 13. Estudios especializados citados en los capítulos
+
+Estudios más concretos que se mencionan en los capítulos, ordenados por temas.
+
+### Vida cotidiana: termas, vestido, espectáculos
+- **Inge Nielsen**, *Thermae et Balnea* (1990), catálogo arquitectónico de los baños; **Fikret Yegül**, *Baths and Bathing in Classical Antiquity* (1992); **Janet DeLaine**, *The Baths of Caracalla* (1997), sobre los recursos y la mano de obra de su construcción; **Virginia García-Entero**, *Los balnea domésticos —ámbito rural y urbano— en la Hispania romana* (CSIC, 2005).
+- **Alex Scobie**, «Slums, Sanitation and Mortality in the Roman World» (*Klio*, 1986); **Piers Mitchell**, «Human Parasites in the Roman World» (*Parasitology*, 2017): los límites de la higiene romana.
+- **Judith Lynn Sebesta y Larissa Bonfante** (eds.), *The World of Roman Costume* (1994); **Jonathan Edmondson y Alison Keith** (eds.), *Roman Dress and the Fabrics of Roman Culture* (2008); **Mary Harlow** (ed.), *Dress and Identity* (2012); **Ursula Rothe**, *The Toga and Roman Identity* (2019).
+- **Georges Ville**, *La gladiature en Occident des origines à la mort de Domitien* (1981); **Kathleen Coleman**, «Fatal Charades» (*JRS* 80, 1990) y su edición de Marcial, *Liber spectaculorum* (2006).
+- **John H. Humphrey**, *Roman Circuses* (1986); **Fik Meijer**, *Chariot Racing in the Roman Empire* (2010); **Richard C. Beacham**, *The Roman Theatre and Its Audience* (1991); **Fernando Lillo Redonet**, sobre el cine de romanos y su uso didáctico.
+
+### Educación, lengua y libros
+- **Teresa Morgan**, *Literate Education in the Hellenistic and Roman Worlds* (1998); **Raffaella Cribiore**, *Gymnastics of the Mind* (2001); **Eleanor Dickey**, *The Colloquia of the Hermeneumata Pseudodositheana* (2012-2015), los manuales escolares bilingües.
+- **Kristina Milnor**, *Graffiti and the Literary Landscape in Roman Pompeii* (2014).
+- **George A. Kennedy**, *The Art of Rhetoric in the Roman World* (1972).
+- **Nicholas Ostler**, *Ad Infinitum: A Biography of Latin* (2007); **Rafael Lapesa**, *Historia de la lengua española* (Gredos, desde 1942); **Francisco Moreno Fernández**, *Historia social de las lenguas de España* (Ariel, 2005); **Javier de Hoz**, *Historia lingüística de la Península Ibérica en la Antigüedad* (CSIC, 2010-2011).
+
+### Economía, viajes y técnica
+- **Philip Kay**, *Rome's Economic Revolution* (2014); **Dominic Rathbone**, *Economic Rationalism and Rural Society in Third-Century A.D. Egypt* (1991); **Willem Jongman**, *The Economy and Society of Pompeii* (1988).
+- **Michael Crawford**, *Roman Republican Coinage* (1974); **Kenneth Harl**, *Coinage in the Roman Economy, 300 B.C. to A.D. 700* (1996); **Siegfried Lauffer**, *Diokletians Preisedikt* (1971).
+- **Claude Domergue**, *Les mines de la péninsule Ibérique dans l'Antiquité romaine* (1990); **Genaro Chic García**, sobre la economía y el comercio de la Bética.
+- **Anne Kolb**, *Transport und Nachrichtentransfer im Römischen Reich* (2000); **Pierre Sillières**, *Les voies de communication de l'Hispanie méridionale* (1990); **Isaac Moreno Gallo**, *Vías romanas. Ingeniería y técnica constructiva* (Ministerio de Fomento, 2004).
+- **G. E. R. Lloyd**, *Greek Science after Aristotle* (1973); **John Peter Oleson** (ed.), *The Oxford Handbook of Engineering and Technology in the Classical World* (2008); **Kevin Greene**, «Technological Innovation and Economic Progress in the Ancient World» (*Economic History Review*, 2000); **Andrew Wilson**, «Machines, Power and the Ancient Economy» (*JRS*, 2002).
+
+### Religión
+- **Ittai Gradel**, *Emperor Worship and Roman Religion* (2002).
+- **Roger Beck**, *The Religion of the Mithras Cult in the Roman Empire* (2006); **David Ulansey**, *Los orígenes del culto mitraico* (Trotta, 1998; orig. 1989).
+- **G. E. M. de Ste. Croix**, «Why Were the Early Christians Persecuted?» (*Past & Present*, 1963); **Candida Moss**, *The Myth of Persecution* (2013); **Bart D. Ehrman**, *The Triumph of Christianity* (2018).
+- **En español:** **Santiago Montero Herrero**, *Diccionario de adivinos, magos y astrólogos de la Antigüedad* (Trotta, 1997); **Francisco Marco Simón**, sobre la religión celtibérica; **Blanca García Fernández-Albalat**, *Guerra y religión en la Gallaecia y la Lusitania antiguas* (1990); **Antonio Piñero**, sobre los orígenes del cristianismo; **Manuel Sotomayor**, sobre el cristianismo en la Hispania romana; **Josep Vilella**, sobre Prisciliano y los concilios hispanos.
+
+### Literatura y arte
+- **Stephen Greenblatt**, *El giro* (Crítica, 2012), sobre el redescubrimiento de Lucrecio.
+- **Vicente Cristóbal**, sobre Virgilio, Horacio, Ovidio y su pervivencia; **Antonio Fontán**, *Letras y poder en Roma* (2001).
+- **Alois Riegl**, *El arte industrial tardorromano* (Visor, 1992; orig. 1901), la rehabilitación del arte tardoantiguo; **Diana E. E. Kleiner**, *Roman Sculpture* (1992); **Lynne Lancaster**, *Concrete Vaulted Construction in Imperial Rome* (2005); **Vinzenz Brinkmann**, catálogos de la exposición *Dioses en color* (desde 2003), sobre la policromía de la escultura; **Guadalupe López Monteagudo**, sobre los mosaicos hispanos.
+
+### Recepción y legado
+- **Catharine Edwards** (ed.), *Roman Presences: Receptions of Rome in European Culture, 1789-1945* (1999); **Maria Wyke**, *Projecting the Past: Ancient Rome, Cinema and History* (1997).
+- **Dan-el Padilla Peralta**, sus artículos y entrevistas sobre la historia de la disciplina y el uso político de los clásicos, que han abierto un intenso debate.
+
