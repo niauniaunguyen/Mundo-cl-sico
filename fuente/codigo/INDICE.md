@@ -339,4 +339,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `331_optimizacion_5.js` | 53 | OPTIMIZACIÓN 5 (5/12) |
 | `332_jugabilidad_10.js` | 180 | JUGABILIDAD 10 (5/12) |
 | `333_graficos_9.js` | 69 | GRÁFICOS 9 (5/12) · solo lo que faltaba |
+| `334_asociaciones.js` | 190 | ASOCIACIONES DE JÓVENES Y DEVOTOS (5/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

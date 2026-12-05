@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-409 funciones ampliadas, 774 capas.
+410 funciones ampliadas, 779 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -37,6 +37,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `regionName` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `082`:49 · `084`:9 · `105`:503 · `275`:63 · `900`:311 |
 | `renderOpts` | `015_dialogo.js` | 5 | `151`:23 · `166`:27 · `170`:37 · `175`:45 · `175`:79 |
 | `toast` | `014_hud.js` | 5 | `120`:131 · `128`:68 · `173`:8 · `200`:37 · `226`:113 |
+| `v2Spd` | `114_vida_2.js` | 5 | `174`:16 · `202`:59 · `254`:140 · `329`:53 · `334`:174 |
 | `buildIslandMesh` | `012_escenarios_cuadrados.js` | 4 | `161`:13 · `222`:45 · `292`:15 · `900`:446 |
 | `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:26 · `273`:55 · `274`:35 · `900`:427 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |
@@ -44,7 +45,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `legHurt` | `210_mas_leyendas.js` | 4 | `253`:30 · `254`:123 · `280`:209 · `290`:110 |
 | `personWalk` | `052_las_nueve_musas_mnemosine_y.js` | 4 | `129`:80 · `146`:162 · `184`:55 · `319`:36 |
 | `updateStats` | `014_hud.js` | 4 | `077`:78 · `199`:35 · `229`:55 · `276`:101 |
-| `v2Spd` | `114_vida_2.js` | 4 | `174`:16 · `202`:59 · `254`:140 · `329`:53 |
 | `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
 | `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
 | `atTick` | `085_mirar_con_atencion.js` | 3 | `100`:143 · `134`:24 · `281`:63 |
@@ -54,6 +54,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 3 | `125`:39 · `222`:53 · `900`:451 |
 | `drawCompass` | `014_hud.js` | 3 | `218`:27 · `225`:219 · `226`:110 |
 | `entablature` | `007_campos_del_atica_y_de.js` | 3 | `182`:12 · `193`:17 · `265`:28 |
+| `epiEnd` | `038_esferas_de_sueno.js` | 3 | `331`:33 · `332`:133 · `334`:176 |
 | `finishColumns` | `007_campos_del_atica_y_de.js` | 3 | `113`:122 · `193`:46 · `900`:434 |
 | `gsTick` | `128_gestos.js` | 3 | `128`:56 · `128`:110 · `129`:47 |
 | `hbRender` | `087_la_barra_de_objetos_como.js` | 3 | `091`:57 · `097`:66 · `225`:217 |
@@ -61,6 +62,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `islandBase` | `011_construccion_del_mundo.js` | 3 | `188`:29 · `282`:25 · `283`:13 |
 | `leyTick` | `208_portal_de_las_leyendas.js` | 3 | `210`:103 · `237`:74 · `280`:225 |
 | `makePerson` | `009_personas.js` | 3 | `116`:318 · `184`:12 · `186`:80 |
+| `metActions` | `276_metas.js` | 3 | `280`:263 · `332`:158 · `334`:183 |
 | `mgPay` | `177_oficios.js` | 3 | `179`:39 · `211`:47 · `213`:108 |
 | `pdData` | `162_panel_docente.js` | 3 | `166`:46 · `169`:21 · `180`:28 |
 | `phShot` | `086_el_anfiteatro_flavio_por_dentro.js` | 3 | `211`:48 · `213`:113 · `230`:51 |
@@ -90,7 +92,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:93 · `900`:450 |
 | `eduReport` | `099_para_aprender_y_ensenar.js` | 2 | `106`:216 · `111`:140 |
 | `egxSetup` | `060_egipto_2.js` | 2 | `140`:98 · `900`:375 |
-| `epiEnd` | `038_esferas_de_sueno.js` | 2 | `331`:33 · `332`:133 |
 | `findFocus` | `042_entrada.js` | 2 | `218`:25 · `248`:16 |
 | `fireStart` | `175_actividades_dinamicas.js` | 2 | `180`:65 · `218`:85 |
 | `floorAt` | `001_terreno.js` | 2 | `105`:501 · `900`:308 |
@@ -105,6 +106,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `hbTablilla` | `087_la_barra_de_objetos_como.js` | 2 | `091`:42 · `097`:100 |
 | `infAct` | `072_misiones_finales_de_las_cualidades.js` | 2 | `085`:52 · `097`:98 |
 | `int2Leave` | `204_puertas_a_interiores.js` | 2 | `254`:138 · `290`:94 |
+| `jpBuild2` | `324_inscripciones_y_atletismo.js` | 2 | `332`:178 · `334`:188 |
 | `jump` | `042_entrada.js` | 2 | `174`:28 · `253`:43 |
 | `labelSprite` | `009_personas.js` | 2 | `279`:19 · `309`:67 |
 | `legChoose` | `210_mas_leyendas.js` | 2 | `237`:20 · `240`:22 |
@@ -112,7 +114,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `leyHud` | `208_portal_de_las_leyendas.js` | 2 | `254`:133 · `280`:210 |
 | `loadModels` | `005_modelos_de_blender.js` | 2 | `264`:28 · `900`:443 |
 | `lrnSummary` | `148_aprender.js` | 2 | `151`:41 · `154`:25 |
-| `metActions` | `276_metas.js` | 2 | `280`:263 · `332`:158 |
 | `natAct` | `093_la_naturaleza_entre_las_ciudades.js` | 2 | `093`:227 · `097`:89 |
 | `natSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 2 | `093`:228 · `900`:386 |
 | `netList` | `045_modo_libre_en_linea_hasta.js` | 2 | `171`:49 · `180`:53 |
@@ -280,7 +281,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `int2Door` | `204_puertas_a_interiores.js` | 1 | `233`:74 |
 | `int2Setup` | `204_puertas_a_interiores.js` | 1 | `208`:17 |
 | `jmDone` | `211_jugar_mas.js` | 1 | `230`:76 |
-| `jpBuild2` | `324_inscripciones_y_atletismo.js` | 1 | `332`:178 |
 | `jpEvWin` | `324_inscripciones_y_atletismo.js` | 1 | `329`:71 |
 | `jpRaceEnd` | `323_juego_por_los_mapas.js` | 1 | `329`:72 |
 | `jpWin` | `323_juego_por_los_mapas.js` | 1 | `329`:70 |
@@ -317,6 +317,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `momento` | `226_momentos.js` | 1 | `235`:61 |
 | `msgBtn` | `200_el_mensajero.js` | 1 | `225`:218 |
 | `mtSetup` | `092_ayuda_sin_llevar_de_la.js` | 1 | `900`:385 |
+| `natNote` | `326_naturalista.js` | 1 | `334`:175 |
 | `natSpring` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `102`:84 |
 | `nileX` | `059_egipto.js` | 1 | `285`:17 |
 | `npbTick` | `186_caras_cuerpos_y_estatuas.js` | 1 | `279`:53 |
