@@ -224,7 +224,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `216_jugar_mas_3.js` | 157 | JUGAR MÁS (3): juegos de mesa, banquete, teatro, escribir, cartas, atletismo, cocina, |
 | `217_graficos_3.js` | 96 | GRÁFICOS (3): mar con rompientes, suelo mojado, caras que hablan, telas al viento, |
 | `218_correcciones_video_21_11.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11): personajes |
-| `219_prueba_de_rendimiento.js` | 87 | PRUEBA DE RENDIMIENTO (Esc → Partida → Prueba de rendimiento) |
+| `219_prueba_de_rendimiento.js` | 90 | PRUEBA DE RENDIMIENTO (Esc → Partida → Prueba de rendimiento) |
 | `220_cazar_fallos.js` | 111 | CAZAR FALLOS EN EL ORDENADOR DE QUIEN JUEGA (Esc → Partida → Cazar fallos) |
 | `221_variedad_de_personajes.js` | 56 | MÁS VARIEDAD EN LA GENTE (vídeo 21/11: «muchos parecen Lisias») |
 | `222_biomas.js` | 66 | BIOMAS POR REGIÓN (auditoría de identidad, 21/11) |
@@ -345,4 +345,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `337_game_feel_6.js` | 160 | GAME FEEL 6 (5/12): moverse, que el mundo responda, recompensas, sonido y cámara, gestos |
 | `338_game_feel_7.js` | 106 | GAME FEEL 7 (5/12): diez mejoras más |
 | `339_personas_8.js` | 177 | PERSONAS 8: diez mejoras de las figuras de Blender (5/12) |
+| `340_figuras_lejanas.js` | 23 | FIGURAS LEJANAS (5/12, segunda prueba del mini-PC con Intel N100) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

@@ -4,7 +4,9 @@
 // los triángulos, la memoria y las funciones del bucle que más tardan (PROFT, 128); prueba qué ajuste ayuda más (sombras, efectos de luz,
 // resolución, número de personas detalladas); hace capturas de los personajes de cerca, y al final ofrece descargar un informe en HTML.
 // La primera vez recarga la página para que el medidor de funciones (128) quede activo desde el arranque; después empieza sola al jugar.
-const RND={on:false,step:'',log:[],shots:[],ab:[],box:null,rT:0,rN:0,rMax:0};
+const RND={on:false,step:'',log:[],shots:[],ab:[],box:null,rT:0,rN:0,rMax:0,fT:0,fN:0};
+// todo el fotograma del juego (lógica + dibujo): lo que falta hasta el tiempo entre imágenes es la gráfica o el navegador
+{const f=frame;frame=function(){if(!RND.on)return f.apply(this,arguments);const t=performance.now();try{return f.apply(this,arguments);}finally{RND.fT+=performance.now()-t;RND.fN++;}};}
 function rndFlag(v){try{if(v===undefined)return localStorage.getItem('nostos-rend');if(v)localStorage.setItem('nostos-rend',v);else localStorage.removeItem('nostos-rend');}catch(e){return null;}}
 // tiempo que tarda cada orden de dibujo (lo que la CPU pasa preparando el fotograma para la tarjeta gráfica)
 {const f=renderer.render.bind(renderer);renderer.render=function(s,c){if(!RND.on)return f(s,c);const t=performance.now();f(s,c);const d=performance.now()-t;RND.rT+=d;RND.rN++;if(d>RND.rMax)RND.rMax=d;};}
@@ -15,12 +17,12 @@ function rndSys(){const o={pantalla:innerWidth+'×'+innerHeight,pixeles:(window.
   try{o.detalle=typeof GQ!=='undefined'?GQ.q:'?';o.efectosLuz=typeof GFX!=='undefined'?!!GFX.on:'?';o.sombras=renderer.shadowMap.enabled&&sun.castShadow;o.personasDetalladas=BP.K;}catch(e){}
   try{o.nivel=k9Tier()+(ACC.tierSet?' (elegido a mano)':ACC.tierFps?' (medido: '+ACC.tierFps+' imágenes/s)':'');o.graficaModesta=!!ACC.gpuWeak;}catch(e){}return o;}
 // mide 'ms' milisegundos: fotogramas reales (requestAnimationFrame), dibujo, llamadas, triángulos, memoria, gente y funciones lentas
-function rndMeasure(ms){return new Promise(res=>{let gOn=null;try{if(K11G.ok){gOn=K11G.on;K11G.on=true;K11G.n=0;}}catch(e){}const F=[];let last=performance.now();const t0=last;RND.rT=0;RND.rN=0;RND.rMax=0;try{profReset();}catch(e){}let calls=0,tris=0,n=0;
+function rndMeasure(ms){return new Promise(res=>{let gOn=null;try{if(K11G.ok){gOn=K11G.on;K11G.on=true;K11G.n=0;}}catch(e){}const F=[];let last=performance.now();const t0=last;RND.rT=0;RND.rN=0;RND.rMax=0;RND.fT=0;RND.fN=0;try{profReset();}catch(e){}let calls=0,tris=0,n=0;
   const tick=()=>{const now=performance.now();F.push(now-last);last=now;try{calls+=renderer.info.render.calls;tris+=renderer.info.render.triangles;n++;}catch(e){}
     if(now-t0<ms){requestAnimationFrame(tick);return;}
     const s=(F.length>1?F.slice(1):F).sort((a,b)=>a-b),avg=s.reduce((a,b)=>a+b,0)/Math.max(1,s.length),p99=s[Math.floor(s.length*0.99)]||avg,p50=s[Math.floor(s.length/2)]||avg;
     const r={fps:+(1000/avg).toFixed(1),fpsMediana:+(1000/p50).toFixed(1),fps1pc:+(1000/p99).toFixed(1),msMedio:+avg.toFixed(1),msPeor:+(s[s.length-1]||0).toFixed(0),fotogramas:s.length,
-      dibujoMs:+(RND.rT/Math.max(1,RND.rN)).toFixed(1),dibujoMaxMs:+RND.rMax.toFixed(0),llamadas:Math.round(calls/Math.max(1,n)),triangulosK:Math.round(tris/Math.max(1,n)/1000)};
+      dibujoMs:+(RND.rT/Math.max(1,RND.fN||RND.rN)).toFixed(1),bucleMs:+(RND.fT/Math.max(1,RND.fN)).toFixed(1),dibujosPorImagen:+(RND.rN/Math.max(1,RND.fN)).toFixed(1),dibujoMaxMs:+RND.rMax.toFixed(0),llamadas:Math.round(calls/Math.max(1,n)),triangulosK:Math.round(tris/Math.max(1,n)/1000)};
     try{r.geometrias=renderer.info.memory.geometries;r.texturas=renderer.info.memory.textures;r.programas=(renderer.info.programs||[]).length;}catch(e){}
     try{if(performance.memory)r.memoriaMB=Math.round(performance.memory.usedJSHeapSize/1048576);}catch(e){}
     try{let v=0,bp=0;scene.traverseVisible(o=>{if(o.isSkinnedMesh)v++;});r.mallasConEsqueleto=v;r.personasModeloNuevo=BP.list?BP.list.filter(g=>g.visible).length:0;r.caminantes=walkers.length;}catch(e){}
@@ -30,6 +32,7 @@ function rndMeasure(ms){return new Promise(res=>{let gOn=null;try{if(K11G.ok){gO
 // captura del lienzo justo después de dibujarse (en el mismo fotograma; sin conservar el búfer)
 function rndShot(name,w){return new Promise(res=>{requestAnimationFrame(()=>{requestAnimationFrame(()=>{try{const c=renderer.domElement;w=w||480;const h=Math.round(c.height/c.width*w),t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').drawImage(c,0,0,w,h);RND.shots.push({name,img:t.toDataURL('image/jpeg',0.72)});}catch(e){}res();});});});}
 function rndStations(){const P=PLACES||[],pick=[],re=MODE==='roma'?[/^(foro|forum)/i,/colis|anfit|flavi/i,/palat/i,/campo|marte|pante/i,/capit/i,/emporio|tiber|puerto/i]:[/^agora$/i,/^agora/i,/^(acropolis|parten)/i,/pire/i,/cerami|dipil/i,/pnyx|pnix/i,/academ|liceo/i];
+  if(MODE!=='roma'&&typeof AG!=='undefined')pick.push({id:'agora',name:'Ágora',x:AG.x,z:AG.z});   // el Ágora no es un «place»
   const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');   // «Ágora» y «Dípilon» llevan tilde (antes salía el Acrocorinto en lugar de la Acrópolis)
   for(const r of re){const p=P.find(q=>r.test(nrm(q.id))||r.test(nrm(q.name)));if(p&&!pick.includes(p))pick.push(p);}
   for(const p of P){if(pick.length>=5)break;if(!pick.includes(p)&&Math.abs(p.x)<7000&&Math.abs(p.z)<7000)pick.push(p);}return pick.slice(0,6);}
@@ -61,13 +64,13 @@ async function rndRun(){if(RND.on)return;RND.on=true;RND.log=[];RND.shots=[];RND
   }catch(e){RND.log.push({error:String(e&&e.message||e)});}
   clock.h=h0;RND.on=false;rndBanner('');rndReport(sys);}
 async function rndReport(sys){const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  const cols=['sitio','fps','fps1pc','msPeor','dibujoMs','graficaMs','llamadas','triangulosK','personasModeloNuevo','mallasConEsqueleto','memoriaMB'],cn={sitio:'Sitio',fps:'FPS medios',fps1pc:'FPS en el 1 % peor',msPeor:'Peor fotograma (ms)',dibujoMs:'Dibujo (ms)',graficaMs:'Gráfica (ms)',llamadas:'Llamadas de dibujo',triangulosK:'Triángulos (miles)',personasModeloNuevo:'Personas modelo nuevo',mallasConEsqueleto:'Mallas animadas',memoriaMB:'Memoria (MB)'};
+  const cols=['sitio','fps','fps1pc','msPeor','bucleMs','dibujoMs','graficaMs','llamadas','triangulosK','personasModeloNuevo','mallasConEsqueleto','memoriaMB'],cn={sitio:'Sitio',fps:'FPS medios',fps1pc:'FPS en el 1 % peor',msPeor:'Peor fotograma (ms)',bucleMs:'Fotograma del juego (ms)',dibujoMs:'Dibujo (ms)',graficaMs:'Gráfica (ms)',llamadas:'Llamadas de dibujo',triangulosK:'Triángulos (miles)',personasModeloNuevo:'Personas modelo nuevo',mallasConEsqueleto:'Mallas animadas',memoriaMB:'Memoria (MB)'};
   const tr=r=>'<tr>'+cols.map(c=>'<td>'+esc(r[c]===undefined?'—':r[c])+'</td>').join('')+'</tr>';
   const html='<!doctype html><meta charset="utf-8"><title>Prueba de rendimiento · Nóstos</title><body style="font-family:Georgia,serif;max-width:980px;margin:auto;padding:16px;background:#f4ede0;color:#2b231c">'+
     '<h1>Prueba de rendimiento · Nóstos</h1><p>'+new Date().toLocaleString()+'. Sube este archivo a la conversación para que se pueda optimizar el juego para este ordenador.</p>'+
     '<h2>Ordenador</h2><ul>'+Object.entries(sys).map(([k,v])=>'<li><b>'+esc(k)+'</b>: '+esc(v)+'</li>').join('')+'</ul>'+
     '<h2>Por sitios</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr>'+cols.map(c=>'<th>'+cn[c]+'</th>').join('')+'</tr>'+RND.log.map(tr).join('')+'</table>'+
-    '<h2>¿Qué ajuste ayuda más?</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Ajuste</th><th>FPS medios</th><th>FPS en el 1 % peor</th><th>Dibujo (ms)</th></tr>'+RND.ab.map(([n,r])=>'<tr><td>'+esc(n)+'</td><td>'+r.fps+'</td><td>'+r.fps1pc+'</td><td>'+r.dibujoMs+'</td></tr>').join('')+'</table>'+
+    '<h2>¿Qué ajuste ayuda más?</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Ajuste</th><th>FPS medios</th><th>FPS en el 1 % peor</th><th>Dibujo (ms)</th><th>Fotograma del juego (ms)</th><th>Gráfica (ms)</th></tr>'+RND.ab.map(([n,r])=>'<tr><td>'+esc(n)+'</td><td>'+r.fps+'</td><td>'+r.fps1pc+'</td><td>'+r.dibujoMs+'</td><td>'+(r.bucleMs===undefined?'—':r.bucleMs)+'</td><td>'+(r.graficaMs===undefined?'—':r.graficaMs)+'</td></tr>').join('')+'</table>'+
     '<h2>Funciones que más tardan</h2>'+RND.log.map(r=>'<h3>'+esc(r.sitio||'')+'</h3><pre style="white-space:pre-wrap;font-size:12px">'+esc(r.funcionesLentas||r.error||'')+'</pre>').join('')+
     '<h2>Capturas</h2>'+RND.shots.map(s=>'<figure><img src="'+s.img+'" style="max-width:100%"><figcaption>'+esc(s.name)+'</figcaption></figure>').join('')+
     '<h2>Datos</h2><pre id="datos" style="white-space:pre-wrap;font-size:11px">'+esc(JSON.stringify({sys,sitios:RND.log,ajustes:RND.ab},null,1))+'</pre></body>';
