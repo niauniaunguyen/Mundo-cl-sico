@@ -187,7 +187,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `178_competir.js` | 65 | COMPETIR: juegos atléticos, debates y teatro |
 | `179_coleccionar.js` | 76 | COLECCIONAR Y DESCUBRIR: monedas, el cuaderno de viaje y un perro |
 | `180_aula_y_grupo.js` | 70 | AULA Y GRUPO: modo examen, concurso en línea y accesibilidad ampliada |
-| `181_materiales.js` | 79 | MATERIALES: variación, desgaste, brillo y visor de modelos |
+| `181_materiales.js` | 89 | MATERIALES: variación, desgaste, brillo y visor de modelos |
 | `182_relieves_y_detalle.js` | 101 | RELIEVES DE LOS TEMPLOS Y DETALLE SEGÚN LA DISTANCIA |
 | `183_ropa_y_figura.js` | 64 | ROPA CON CAÍDA Y FIGURA MÁS NATURAL |
 | `184_personajes_blender.js` | 94 | PERSONAJES HECHOS EN BLENDER (primera prueba en el juego: Atenas) |
@@ -347,4 +347,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `339_personas_8.js` | 177 | PERSONAS 8: diez mejoras de las figuras de Blender (5/12) |
 | `340_figuras_lejanas.js` | 23 | FIGURAS LEJANAS (5/12, segunda prueba del mini-PC con Intel N100) |
 | `341_optimizacion_6.js` | 172 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
+| `342_graficos_10.js` | 126 | GRÁFICOS 10 (5/12): diez mejoras |
+| `343_jugabilidad_11.js` | 211 | JUGABILIDAD 11 (5/12): nueve oficios y retos |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

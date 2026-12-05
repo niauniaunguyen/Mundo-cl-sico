@@ -10,7 +10,7 @@
 // tres luces distintas y una medida de la escena (llamadas de dibujo, triángulos y milisegundos por fotograma).
 const MFX={hTex:null,hB:new THREE.Vector4(0,0,1,0),cx:1e9,cz:1e9,u:null,done:new Set(),on:true};try{if(ACC.lite)MFX.on=false;}catch(e){}
 const MFX_LOW=(typeof isTouch!=='undefined'&&isTouch)||(typeof ACC!=='undefined'&&ACC.lite);
-function mfxU(){if(MFX.u)return MFX.u;MFX.u={uHgt:{value:null},uHgtB:{value:MFX.hB},uSunD:{value:LIGHTDIR},uSunC:{value:new THREE.Color(1,1,1)},uSkyC:{value:new THREE.Color(0.7,0.8,0.9)},uWet:{value:0}};return MFX.u;}
+function mfxU(){if(MFX.u)return MFX.u;MFX.u={uHgt:{value:null},uHgtB:{value:MFX.hB},uSunD:{value:LIGHTDIR},uSunC:{value:new THREE.Color(1,1,1)},uSkyC:{value:new THREE.Color(0.7,0.8,0.9)},uWet:{value:0},uAge:{value:null},uAgeB:{value:new THREE.Vector4(0,0,1,0)}};return MFX.u;}   // uAge, uAgeB: edad y suciedad de cada zona (342)
 // mapa de alturas del terreno alrededor del jugador (para saber a qué altura del suelo está cada punto de un muro)
 function mfxBake(cx,cz){const N=192,S=960,d=new Float32Array(N*N*4),x0=cx-S/2,z0=cz-S/2;
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){let h=0;try{h=terrainH(x0+(i+0.5)*S/N,z0+(j+0.5)*S/N);}catch(e){}d[(j*N+i)*4]=h;}
@@ -21,10 +21,10 @@ const MFX_GLSL='float mfH(vec2 p){p=mod(p,289.0);return fract(sin(dot(p,vec2(127
   'float mfV(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mfH(i),mfH(i+vec2(1.0,0.0)),f.x),mix(mfH(i+vec2(0.0,1.0)),mfH(i+vec2(1.0,1.0)),f.x),f.y);}\n';
 // kind: 'b' edificio (variación + desgaste), 'm' mármol (además, brillo suave), 'k' metal (brillo y reflejo del cielo)
 function mfx(mat,kind){if(!mat||mat.userData.mfx)return mat;mat.userData.mfx=kind;const prev=mat.onBeforeCompile,pk=mat.customProgramCacheKey&&mat.customProgramCacheKey!==THREE.Material.prototype.customProgramCacheKey?mat.customProgramCacheKey.bind(mat):null;
-  const lam=mat.type==='MeshLambertMaterial';
+  const lam=mat.type==='MeshLambertMaterial',tile=kind==='b'&&typeof PTEX!=='undefined'&&mat.map===PTEX.tile;
   mat.onBeforeCompile=function(sh,r){if(prev)prev.call(this,sh,r);Object.assign(sh.uniforms,mfxU());
     sh.vertexShader='varying vec3 vMfP;\nvarying vec3 vMfN;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 mfw=vec4(transformed,1.0);vec3 mfn=objectNormal;\n#ifdef USE_INSTANCING\nmfw=instanceMatrix*mfw;mfn=mat3(instanceMatrix)*mfn;\n#endif\nmfw=modelMatrix*mfw;vMfP=mfw.xyz;vMfN=normalize(mat3(modelMatrix)*mfn);');
-    let F='uniform sampler2D uHgt;uniform vec4 uHgtB;uniform vec3 uSunD,uSunC,uSkyC;uniform float uWet;\nvarying vec3 vMfP;\nvarying vec3 vMfN;\n'+MFX_GLSL+sh.fragmentShader;
+    let F='uniform sampler2D uHgt;uniform vec4 uHgtB;uniform vec3 uSunD,uSunC,uSkyC;uniform float uWet;uniform sampler2D uAge;uniform vec4 uAgeB;\nvarying vec3 vMfP;\nvarying vec3 vMfN;\n'+MFX_GLSL+sh.fragmentShader;
     if(kind==='b'||kind==='m'||kind==='g'){F=F.replace('#include <color_fragment>','#include <color_fragment>\n{vec3 N=normalize(vMfN);float vert=1.0-abs(N.y);'+
       (kind==='g'?'vec3 q=vMfP*2.2;float gr=mfV(q.xz+q.y*0.7)*0.5+mfV(q.zy*2.3+5.1)*0.3+mfV(q.xy*5.1+2.7)*0.2;diffuseColor.rgb*=0.86+0.24*gr;':'')+
       'float t=mfV(vMfP.xz*0.045+7.3);diffuseColor.rgb*=0.9+0.18*t;diffuseColor.rgb*=mix(vec3(1.0),vec3(1.04,1.0,0.94),mfV(vMfP.xz*0.02+1.7));'+   // tono de cada edificio
@@ -33,13 +33,23 @@ function mfx(mat,kind){if(!mat||mat.userData.mfx)return mat;mat.userData.mfx=kin
       'float g=(1.0-smoothstep(0.05,1.0+0.5*n,hg))*vert*inside*step(-0.6,hg);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.6,0.58,0.48),g*0.85);'+   // suciedad y humedad abajo
       'float hc=abs(N.x)>abs(N.z)?vMfP.z:vMfP.x;float st=smoothstep(0.62,0.95,mfV(vec2(hc*2.3,vMfP.y*0.11)))*smoothstep(0.4,2.5,hg)*vert;diffuseColor.rgb*=1.0-0.13*st*(0.6+0.4*n);'+   // regueros
       'diffuseColor.rgb*=1.0-0.18*uWet*vert;'+
-      'float nf=clamp(-N.z,0.0,1.0)*vert*smoothstep(0.35,0.8,mfV(vMfP.xz*0.9+vMfP.y*0.6));diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.78,0.86,0.66),nf*0.35*(1.0-smoothstep(0.5,4.0,hg)*0.6));}');}   // musgo y verdín en las caras al norte, más abajo (212)   // con lluvia, más oscuro
+      'float nf=clamp(-N.z,0.0,1.0)*vert*smoothstep(0.35,0.8,mfV(vMfP.xz*0.9+vMfP.y*0.6));diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.78,0.86,0.66),nf*0.35*(1.0-smoothstep(0.5,4.0,hg)*0.6));'+
+      // (342 G2, G6) edad de la zona (canal rojo: 0 recién hecho … 1, dos siglos) y suciedad del barrio (canal verde)
+      'float ag=0.45,gm=0.0;if(uAgeB.w>0.5){vec2 au=(vMfP.xz-uAgeB.xy)/uAgeB.z;if(au.x>0.0&&au.x<1.0&&au.y>0.0&&au.y<1.0){vec4 aa=texture2D(uAge,au);ag=aa.r;gm=aa.g;}}'+
+      'diffuseColor.rgb*=mix(1.07,0.93,ag);float st2=smoothstep(0.55,0.9,mfV(vec2(hc*3.1+11.0,vMfP.y*0.07)))*vert*smoothstep(0.2,3.0,hg);diffuseColor.rgb*=1.0-0.22*ag*st2;'+
+      (kind==='m'?'diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.02,0.95,0.82),0.5*ag);':'')+
+      'float sp2=(1.0-smoothstep(0.0,1.4,hg))*vert*inside;float spl=smoothstep(0.55,0.8,mfV(vMfP.xz*5.0+vMfP.y*7.0));diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.55,0.5,0.42),gm*sp2*(0.35+0.45*spl));'+
+      // (342 G7) tejas: tono distinto en cada tejado, alguna rota u oscura, remiendos nuevos y musgo en los viejos
+      (tile?'if(N.y>0.25){float th=mfH(floor(vMfP.xz/5.0));diffuseColor.rgb*=0.9+0.2*th;float br=step(0.94,mfH(floor(vMfP.xz*2.2)+3.7));diffuseColor.rgb*=1.0-0.35*br;'+
+        'float rp=step(0.82,mfH(floor(vMfP.xz/1.6)+9.1))*(1.0-ag);diffuseColor.rgb*=mix(vec3(1.0),vec3(1.12,1.02,0.92),rp);'+
+        'float ms=smoothstep(0.6,0.9,mfV(vMfP.xz*0.7))*ag;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.74,0.84,0.6),0.4*ms);}':'')+
+      '}');}   // musgo y verdín en las caras al norte, más abajo (212)   // con lluvia, más oscuro
     if(kind==='k'){F=F.replace('#include <color_fragment>','#include <color_fragment>\n{float t=mfV(vMfP.xz*3.0+vMfP.y*2.0);diffuseColor.rgb*=0.88+0.2*t;}');}   // pátina irregular
     if(lam&&(kind==='m'||kind==='k')){const ks=kind==='k'?'0.55':'0.11',pw=kind==='k'?'38.0':'18.0',fr=kind==='k'?'0.35':'0.06';
       F=F.replace('#include <envmap_fragment>','{vec3 N=normalize(vMfN);if(!gl_FrontFacing)N=-N;vec3 V=normalize(cameraPosition-vMfP);vec3 H=normalize(uSunD+V);float sp=pow(max(dot(N,H),0.0),'+pw+')*step(0.0,dot(N,uSunD));'+
         'float fres=pow(1.0-max(dot(N,V),0.0),3.0);outgoingLight+=uSunC*sp*'+ks+'*getShadowMask()+uSkyC*fres*'+fr+'*(0.5+0.5*N.y)*diffuseColor.rgb*2.0;}\n#include <envmap_fragment>');}
     sh.fragmentShader=F;};
-  mat.customProgramCacheKey=function(){return (pk?pk():'')+'|mfx'+kind;};mat.needsUpdate=true;return mat;}
+  mat.customProgramCacheKey=function(){return (pk?pk():'')+'|mfx'+kind+(tile?'t':'');};mat.needsUpdate=true;return mat;}
 // a qué clase pertenece un material ya creado
 function mfxKind(m){if(!m||m.userData.mfx||!(m.type==='MeshLambertMaterial'||m.type==='MeshPhongMaterial'))return null;if(m.transparent||m.vertexColors)return null;
   if(m.userData.tpScale&&m.map){if(m.map===PTEX.leaf||m.map===PTEX.bark||m.map===PTEX.ground||m.map===PTEX.grass||m.map===PTEX.rock)return null;return m.map===PTEX.marble?'m':'b';}
