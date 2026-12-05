@@ -18,6 +18,8 @@ function tryMove(nx,nz){
   player.x=p.x;player.z=p.z;return true;
 }
 let last=performance.now(),zt=0,ft=0,ct=0,skyT=0,cullT=1,mt=0;
+// paseantes lejanos: a partir de qué distancia y cada cuántas imágenes se mueven, según el nivel del equipo (274)
+const WLOD={f:0,r(){try{const T=k9Tier();return T==='bajo'?60:T==='medio'?90:140;}catch(e){return 140;}},n(){try{const T=k9Tier();return T==='bajo'?4:T==='medio'?3:2;}catch(e){return 2;}}};
 function frame(now){
   requestAnimationFrame(frame);
   const dt=Math.min(0.05,(now-last)/1000)*(window.__spd||1);last=now;   /* __spd: velocidad del juego (223: jugar solo ×2) */const t=now/1000;
@@ -71,7 +73,11 @@ function frame(now){
   updateSocial(dt,t);
   if(MODE==='roma')updateRome(dt,t);
   // paseantes
-  for(const w of walkers){const g=w.g;if(w.home)continue;
+  const dt0=dt;
+  // los lejanos se mueven cada pocas imágenes con el tiempo acumulado (prueba del 5/12 en un mini-PC: 414 paseantes con choques en cada imagen)
+  const wR2=WLOD.r()**2,wN=WLOD.n(),cpx=camera.position.x,cpz=camera.position.z;WLOD.f++;
+  for(let wi=0;wi<walkers.length;wi++){const w=walkers[wi],g=w.g;if(w.home)continue;let dt=dt0;
+    if((g.position.x-cpx)**2+(g.position.z-cpz)**2>wR2){w.lodA=(w.lodA||0)+dt0;if((WLOD.f+wi)%wN)continue;dt=Math.min(0.25,w.lodA);}w.lodA=0;
     if(w.wait>0){w.wait-=dt;if(w.moving){w.moving=false;personWalk(g,0,0);}continue;}
     let dx=w.tx-g.position.x,dz=w.tz-g.position.z,d=Math.hypot(dx,dz);
     if(d<0.5){if(w.mode==='agora'){const b=w.box||[AG.x-30,AG.x+90,AG.z-70,AG.z+45];for(let k=0;k<8;k++){w.tx=rr(b[0],b[1]);w.tz=rr(b[2],b[3]);if(isFree(w.tx,w.tz,0.6))break;}w.wait=R()<0.4?rr(1,6):0;}

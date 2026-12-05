@@ -107,8 +107,9 @@ if(SIMPLE_GR.efeso){const o0=SIMPLE_GR.efeso.extra;SIMPLE_GR.efeso.extra=functio
   // al empezar, el cursor no se queda en la antorcha (si no, se encendería sola de día)
   const su0=hbSetup;hbSetup=function(){su0();try{const ti=tIdx();if(HBAR.sel===ti&&!(TORCH&&TORCH.on)){HBAR.sel=(ti+1)%9;hbz().sel=HBAR.sel;hbRender(true);}}catch(e){}};}
 // ---- un paso de una persona sin atravesar edificios: si el paso choca, prueba a rodear; si no puede, no se mueve
-function npcStep(g,ux,uz,st){const x=g.position.x,z=g.position.z;if(!isFree(x,z,0.3)){g.position.x+=ux*st;g.position.z+=uz*st;return true;}   // si ya estaba dentro (por un error de colocación), le dejamos salir
-  for(const a of[0,0.5,-0.5,1.0,-1.0,1.5,-1.5]){const c=Math.cos(a),s=Math.sin(a),vx=ux*c-uz*s,vz=ux*s+uz*c,nx=x+vx*st,nz=z+vz*st;if(isFree(nx,nz,0.3)){g.position.x=nx;g.position.z=nz;return true;}}
+function npcStep(g,ux,uz,st){const x=g.position.x,z=g.position.z,u=g.userData;   // si sigue donde lo dejó el último paso, ese sitio ya se comprobó (la mitad de las consultas de choque: prueba del 5/12)
+  if(!(u.npX===x&&u.npZ===z)&&!isFree(x,z,0.3)){g.position.x+=ux*st;g.position.z+=uz*st;return true;}   // si ya estaba dentro (por un error de colocación), le dejamos salir
+  for(const a of[0,0.5,-0.5,1.0,-1.0,1.5,-1.5]){const c=Math.cos(a),s=Math.sin(a),vx=ux*c-uz*s,vz=ux*s+uz*c,nx=x+vx*st,nz=z+vz*st;if(isFree(nx,nz,0.3)){g.position.x=nx;g.position.z=nz;u.npX=nx;u.npZ=nz;return true;}}
   return false;}
 // ============================================================ AVISOS QUE SE ABREN: la tecla Y (o tocar el aviso) lleva a su entrada del Diario o del Códice
 const TLK={last:null};

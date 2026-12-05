@@ -50,7 +50,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `040_caballo.js` | 356 | caballo |
 | `041_dioses.js` | 193 | dioses |
 | `042_entrada.js` | 86 | entrada<br>interacción |
-| `043_bucle.js` | 100 | bucle<br>arranque |
+| `043_bucle.js` | 106 | bucle<br>arranque |
 | `044_modo_historia.js` | 417 | MODO HISTORIA |
 | `045_modo_libre_en_linea_hasta.js` | 52 | MODO LIBRE EN LÍNEA (hasta 15 jugadores, capacidad room) |
 | `046_el_caballo.js` | 59 | el caballo: se gana con un favor y crece recogiendo esferas doradas |
@@ -107,7 +107,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `097_el_zurron_y_los_objetos.js` | 104 | EL ZURRÓN Y LOS OBJETOS DEL VIAJE: casillas configurables, uso según el contexto y quince objetos nuevos |
 | `098_el_campo.js` | 83 | EL CAMPO: caza, pesca, recolección y herbario, fiestas rurales en su fecha, árboles sagrados y mojones, |
 | `099_para_aprender_y_ensenar.js` | 157 | PARA APRENDER Y ENSEÑAR: códice y logros, accesibilidad, panel del profesor, música antigua, |
-| `100_paredes_solidas_en_todos_los.js` | 145 | PAREDES SÓLIDAS EN TODOS LOS EDIFICIOS<br>CUÁNTOS ÉRAMOS: población de Atenas (386 a.C.) y de Roma (80 d.C.)<br>MIRAR CON ATENCIÓN: lo que el juego ha elegido brilla en azul claro |
+| `100_paredes_solidas_en_todos_los.js` | 146 | PAREDES SÓLIDAS EN TODOS LOS EDIFICIOS<br>CUÁNTOS ÉRAMOS: población de Atenas (386 a.C.) y de Roma (80 d.C.)<br>MIRAR CON ATENCIÓN: lo que el juego ha elegido brilla en azul claro |
 | `101_vestuario.js` | 75 | VESTUARIO: ropa, colores, pelo, coronas, calzado y anillos con sus reglas |
 | `102_ambientacion.js` | 125 | AMBIENTACIÓN: detalles pequeños y documentados que se ven o se oyen al pasar |
 | `103_mirar_con_atencion.js` | 50 | MIRAR CON ATENCIÓN: definición y brillo de todo lo interactivo |
@@ -127,7 +127,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `117_el_tabano.js` | 79 | EL TÁBANO: la sombra de Sócrates (modo Atenas) |
 | `118_el_perro.js` | 74 | EL PERRO: la sombra de Diógenes (modo Roma) |
 | `119_el_silencio.js` | 85 | EL SILENCIO: la sombra de Pitágoras en Crotona (modo Atenas) |
-| `120_el_oscuro.js` | 154 | EL OSCURO: la sombra de Heráclito en Éfeso (modo Atenas)<br>AVISOS QUE SE ABREN: la tecla Y (o tocar el aviso) lleva a su entrada del Diario o del Códice<br>LA CURIA JULIA POR DENTRO: el altar y la estatua de la Victoria (Augusto, 29 a.C.) |
+| `120_el_oscuro.js` | 155 | EL OSCURO: la sombra de Heráclito en Éfeso (modo Atenas)<br>AVISOS QUE SE ABREN: la tecla Y (o tocar el aviso) lleva a su entrada del Diario o del Códice<br>LA CURIA JULIA POR DENTRO: el altar y la estatua de la Victoria (Augusto, 29 a.C.) |
 | `121_menu_de_esc.js` | 42 | MENÚ DE ESC: la derecha ordenada (consultar · en el camino · Ajustes · Partida · Ayuda) |
 | `122_vida_en_el_campo_y.js` | 86 | VIDA EN EL CAMPO Y LOS CAMINOS (barata: solo alrededor del jugador, pocas llamadas de dibujo) |
 | `123_bosques.js` | 78 | BOSQUES: cada uno con sus especies, densos (manchas trazadas con ruido) y con su mito, culto o particularidad |

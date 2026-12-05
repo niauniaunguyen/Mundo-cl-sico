@@ -92,6 +92,7 @@ function seal2Tick(dt){if(!state)return;
     if(Math.abs(n-SEAL2.nch)>=3&&performance.now()-(SEAL2.last||0)>30000){SEAL2.nch=n;SEAL2.done=false;SEAL2.t=0;SEAL2.last=performance.now();SEAL2.runs=(SEAL2.runs||1)+1;}return;}   // hay construcciones nuevas (un interior, un destino): otra pasada
   SEAL2.t+=dt;
   if(!SEAL2.snap&&SEAL2.t>1){try{SEAL2.snap=seal2Cands();}catch(e){SEAL2.done=true;console.warn('seal2',e);}return;}
+  if(SEAL2.snap&&SEAL2.t>2&&SEAL2.ms&&SEAL2.ms<=2&&ui==='play'&&((SEAL2.fr=(SEAL2.fr||0)+1)&1))return;   // equipos modestos (258): una imagen sí y otra no
   if(SEAL2.snap&&SEAL2.t>2){if(!SEAL2.job)SEAL2.job=seal2Job(SEAL2.snap);const t0=performance.now(),bud=SEAL2.ms||(ui==='play'?(SEAL2.runs>1?2.5:6):40);let r;try{do{r=SEAL2.job.next();}while(!r.done&&performance.now()-t0<bud);}catch(e){console.warn('seal2',e);r={done:true};}
     if(r.done){SEAL2.done=true;SEAL2.job=null;SEAL2.snap=null;SEAL2.prof.clear();let n=0;for(const c of scene.children)if(!c.userData.noSeal)n++;if(typeof CULL!=='undefined')for(const e of CULL.reg)if(e.out&&!e.gone&&!e.o.userData.noSeal)n++;SEAL2.nch=n;}}}
 
