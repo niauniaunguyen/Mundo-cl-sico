@@ -105,10 +105,19 @@ function displayH(x,z){return MODE==='atenas'&&inCavea(x,z)&&Math.hypot(x-THEA.x
 // plataformas (escalinatas, suelos de templos)
 const platforms=[];
 function addPlat(cx,cz,w,d,a,top){platforms.push({cx,cz,hw:w/2,hd:d/2,c:Math.cos(a),s:Math.sin(a),top});}
+// (5/12, O4) las plataformas se buscan en una rejilla de casillas de 32 m: antes se recorrían todas (miles) en cada consulta, y floorAt
+// se llama cientos de veces por imagen (personas, paredes, cámara); era lo que más tiempo propio gastaba en el Foro y el Ágora.
+const PLGR={n:-1,m:new Map(),S:32};
+function plGrid(){PLGR.m.clear();PLGR.n=platforms.length;const S=PLGR.S;
+  for(const p of platforms){const r=Math.hypot(p.hw,p.hd);const x0=Math.floor((p.cx-r)/S),x1=Math.floor((p.cx+r)/S),z0=Math.floor((p.cz-r)/S),z1=Math.floor((p.cz+r)/S);
+    if((x1-x0+1)*(z1-z0+1)>400){let L=PLGR.m.get('big');if(!L)PLGR.m.set('big',L=[]);L.push(p);continue;}
+    for(let i=x0;i<=x1;i++)for(let j=z0;j<=z1;j++){const k=i*100003+j;let L=PLGR.m.get(k);if(!L)PLGR.m.set(k,L=[]);L.push(p);}}}
 function floorAt(x,z){
   let h=terrainH(x,z);
   for(const C of CAVEAS){const y=caveaH(C,x,z);if(y!==null&&y>h)h=y;}
-  for(const p of platforms){const dx=x-p.cx,dz=z-p.cz;const lx=dx*p.c-dz*p.s,lz=dx*p.s+dz*p.c;if(Math.abs(lx)<=p.hw&&Math.abs(lz)<=p.hd&&p.top>h)h=p.top;}
+  if(PLGR.n!==platforms.length)plGrid();
+  const L1=PLGR.m.get(Math.floor(x/PLGR.S)*100003+Math.floor(z/PLGR.S)),L2=PLGR.m.get('big');
+  for(const L of [L1,L2]){if(!L)continue;for(const p of L){const dx=x-p.cx,dz=z-p.cz;const lx=dx*p.c-dz*p.s,lz=dx*p.s+dz*p.c;if(Math.abs(lx)<=p.hw&&Math.abs(lz)<=p.hd&&p.top>h)h=p.top;}}
   const wv=riverWater(x,z);if(wv!==null&&wv-1.25>h)h=wv-1.25;
   return h;
 }

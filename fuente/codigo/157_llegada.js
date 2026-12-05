@@ -67,7 +67,9 @@ function obTick(dt){if(!state||ui==='start')return;const z=obz();
   if(tgt&&dP<11){const sp=3.6;
     // camino de verdad (rejilla de 1,5 m que rodea paredes y no sube pendientes imposibles); antes, si se atascaba, saltaba al punto siguiente atravesando casas
     if(OB.pathFor!==tgt||(!OB.path&&performance.now()-(OB.pathT||0)>3000)||(OB.stuck>0.8&&performance.now()-(OB.pathT||0)>1500)){   // si no hay camino, se reintenta cada 3 s (antes, en cada fotograma: 1 s por imagen en los mini-PC, prueba del 5/12)
-    OB.path=obPath(gx,gz,tgt[0],tgt[1]);OB.pathFor=tgt;OB.pathT=performance.now();OB.stuck=0;}
+    OB.job=obPathG(gx,gz,tgt[0],tgt[1]);OB.path=null;OB.pathFor=tgt;OB.pathT=performance.now();OB.stuck=0;}
+    // (5/12, O10) la búsqueda se reparte entre fotogramas: como mucho 3 ms en cada uno (antes, entera de una vez: un tirón en los equipos lentos)
+    if(OB.job){const t0=performance.now();for(;;){const r=OB.job.next();if(r.done){OB.path=r.value;OB.job=null;OB.pathT=performance.now();break;}if(performance.now()-t0>3)break;}}
     let nx0=tgt[0],nz0=tgt[1];if(OB.path&&OB.path.length){while(OB.path.length>1&&Math.hypot(OB.path[0][0]-gx,OB.path[0][1]-gz)<0.9)OB.path.shift();nx0=OB.path[0][0];nz0=OB.path[0][1];}
     const a=Math.atan2(nx0-gx,nz0-gz);let ok=false;
     for(const off of[0,0.35,-0.35,0.8,-0.8,1.3,-1.3]){const aa=a+off,nx=gx+Math.sin(aa)*sp*dt,nz=gz+Math.cos(aa)*sp*dt;if(isFree(nx,nz,0.3)&&Math.abs(floorAt(nx,nz)-g.position.y)<0.8){g.position.x=nx;g.position.z=nz;let dr=aa-g.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));g.rotation.y+=dr*Math.min(1,dt*8);ok=true;break;}}
@@ -91,7 +93,8 @@ addEventListener('keydown',e=>{if(e.code!=='Backspace'||!OB.sub||OB.sub.hidden||
 function obSeen(x,z){const v=new THREE.Vector3(x,floorAt(x,z)+1,z);if(v.distanceTo(camera.position)>45)return false;v.project(camera);return v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;}
 // búsqueda de camino A* en una rejilla de 1,5 m: celdas libres (isFree) y sin escalones de más de 0,8 m entre vecinas
 // A* en una rejilla de 1,5 m; la lista abierta es un montón binario (antes se recorría entera en cada paso) y, como mucho, 2.500 celdas
-function obPath(sx,sz,tx,tz){const S=1.5,ox=Math.floor((Math.min(sx,tx)-40)/S)*S,oz=Math.floor((Math.min(sz,tz)-40)/S)*S,W=Math.ceil((Math.abs(tx-sx)+80)/S)+1,H=Math.ceil((Math.abs(tz-sz)+80)/S)+1;if(W*H>60000)return null;
+function obPath(sx,sz,tx,tz){const G=obPathG(sx,sz,tx,tz);for(;;){const r=G.next();if(r.done)return r.value;}}
+function* obPathG(sx,sz,tx,tz){const S=1.5,ox=Math.floor((Math.min(sx,tx)-40)/S)*S,oz=Math.floor((Math.min(sz,tz)-40)/S)*S,W=Math.ceil((Math.abs(tx-sx)+80)/S)+1,H=Math.ceil((Math.abs(tz-sz)+80)/S)+1;if(W*H>60000)return null;
   const ci=(x,z)=>[Math.round((x-ox)/S),Math.round((z-oz)/S)],cx=i=>ox+i*S,K=(i,j)=>j*W+i,[si,sj]=ci(sx,sz),[ti,tj]=ci(tx,tz);
   // rejilla alineada con el mundo: las celdas ya consultadas se guardan entre un cálculo y otro (OB_CELL; las paredes no se mueven)
   if(OB_CELL.size>40000)OB_CELL.clear();
@@ -102,7 +105,7 @@ function obPath(sx,sz,tx,tz){const S=1.5,ox=Math.floor((Math.min(sx,tx)-40)/S)*S
   const push=(f,k)=>{let n=hf.length;hf.push(f);hk.push(k);while(n>0){const p=(n-1)>>1;if(hf[p]<=f)break;hf[n]=hf[p];hk[n]=hk[p];n=p;}hf[n]=f;hk[n]=k;};
   const pop=()=>{const k0=hk[0],lf=hf.pop(),lk=hk.pop(),L=hf.length;if(L){let n=0;for(;;){let c=2*n+1;if(c>=L)break;if(c+1<L&&hf[c+1]<hf[c])c++;if(hf[c]>=lf)break;hf[n]=hf[c];hk[n]=hk[c];n=c;}hf[n]=lf;hk[n]=lk;}return k0;};
   push(Math.hypot(ti-si,tj-sj),K(si,sj));let n=0;
-  while(hf.length&&n++<2500){const k=pop();if(seen.has(k))continue;seen.add(k);const i=k%W,j=(k-i)/W;
+  while(hf.length&&n++<2500){if((n&31)===0)yield 0;const k=pop();if(seen.has(k))continue;seen.add(k);const i=k%W,j=(k-i)/W;
     if(Math.abs(i-ti)<=1&&Math.abs(j-tj)<=1){const out=[[tx,tz]];let c=k;while(came.has(c)){out.unshift([cx(c%W),oz+Math.floor(c/W)*S]);c=came.get(c);}return out;}
     for(const [di,dj] of OB_DIRS){const a=i+di,b=j+dj;if(a<0||b<0||a>=W||b>=H)continue;const kk=K(a,b);if(seen.has(kk)||!ok(a,b))continue;
       if(Math.abs(hgt.get(kk)-hgt.get(k)||0)>0.8)continue;const ng=g.get(k)+(di&&dj?1.4142:1);if(ng<(g.has(kk)?g.get(kk):1e9)){g.set(kk,ng);came.set(kk,k);push(ng+Math.hypot(ti-a,tj-b),kk);}}}

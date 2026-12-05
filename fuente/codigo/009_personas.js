@@ -69,7 +69,7 @@ function faceGeo(browHex,mouth){const F=faceSpots(),k=browHex+(mouth?'m':'');if(
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));return F.geo[k]=g;}
 // o.bare: 'exo' (exomis: hombro y pecho derechos al aire, prendida en el hombro izquierdo) o 'chest' (sin quitón: torso desnudo y el manto
 // envolviendo las piernas, color o.drape); o.border: color de la cenefa, a o.by metros del bajo de la prenda
-function personMat(hex,kind,o){o=o||{};const k=hex+kind+(o.bare||'')+(o.skin||'')+(o.drape||'')+(o.border||'')+(o.by||'')+(o.clavus||'')+(o.praet?'p':'')+(o.pat||'')+(o.patC||'');if(PMAT[k])return PMAT[k];const m=new THREE.MeshLambertMaterial({color:hex,vertexColors:true});
+function personMat(hex,kind,o){o=o||{};const k=hex+kind+(o.bare||'')+(o.skin||'')+(o.drape||'')+(o.border||'')+(o.by||'')+(o.clavus||'')+(o.praet?'p':'')+(o.pat||'')+(o.patC||'');if(PMAT[k])return PMAT[k];const m=new THREE.MeshLambertMaterial({color:hex,vertexColors:true});m.userData.pm={kind,o};   // (341: para pintar igual la copia de una malla)
   const t=kind==='cloth'?personTex().fold:kind==='hair'?personTex().hair:null,sc=kind==='cloth'?2.2:7,base=new THREE.Color(hex);
   if(t){m.map=t;const mode=(o.bare||'')+(o.border?'b':'')+(o.clavus||'')+(o.praet?'p':'')+(o.pat||'');m.customProgramCacheKey=()=>'pm'+kind+mode;m.onBeforeCompile=sh=>{
     sh.uniforms.pmS={value:sc};const rel=h=>{const c=new THREE.Color(h);c.r/=base.r+0.0001;c.g/=base.g+0.0001;c.b/=base.b+0.0001;return c;};sh.uniforms.pmSkin={value:rel(o.skin||'#c99a74')};

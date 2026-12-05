@@ -9,8 +9,11 @@ function agMax(){return 9+0.9*Math.min(10,qLv(MODE==='roma'?'ar':'ar'));}   // s
 // (lacus), ~1 ms por imagen en un ordenador rápido. Ahora la respuesta se guarda 0,4 s (5/12, revisión del modo Roma tras el mini-PC).
 const AGF={t:0,v:false};
 function agFountain(){const n=performance.now();if(n-AGF.t<400)return AGF.v;AGF.t=n;return AGF.v=agFountain0();}
-function agFountain0(){const x=player.x,z=player.z;try{for(const a of ATR.values())for(const o of a)if((o.k==='lacus'||o.k==='spring')&&Math.hypot(o.x-x,o.z-z)<5)return true;}catch(e){}
-  try{for(const p of PLACES)if(/Fuente|fuente|Krene|Lacus/.test(p.name)&&Math.hypot(p.x-x,p.z-z)<6)return true;}catch(e){}return false;}
+// (O6) ATR ya está repartido en casillas de 40 m: basta mirar la casilla del jugador y sus vecinas; y las fuentes de PLACES se apuntan una vez
+const AGF_P={n:-1,L:[]};
+function agFountain0(){const x=player.x,z=player.z,cx=Math.floor(x/40),cz=Math.floor(z/40);
+  try{for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=ATR.get((cx+i)+','+(cz+j));if(a)for(const o of a)if((o.k==='lacus'||o.k==='spring')&&Math.hypot(o.x-x,o.z-z)<5)return true;}}catch(e){}
+  try{if(AGF_P.n!==PLACES.length){AGF_P.n=PLACES.length;AGF_P.L=PLACES.filter(p=>/Fuente|fuente|Krene|Lacus/.test(p.name));}for(const p of AGF_P.L)if(Math.hypot(p.x-x,p.z-z)<6)return true;}catch(e){}return false;}
 function agTick(dt){if(!state||ui!=='play')return;const moving=Math.hypot(GF.vx||0,GF.vz||0)>5.5,riding=MOUNT.riding||FLY.on||BOAT.on;
   if(!riding&&keys.run&&moving&&!AGL.ex){AGL.st-=dt/agMax();if(AGL.st<=0){AGL.st=0;AGL.ex=true;toast('<span class="label">Sin aliento</span><br>Te paras a recuperar el resuello. Anda un poco, o bebe en una fuente.');}}
   else{let k=moving?1/8:1/5;if(agFountain()){k*=4;if(AGL.st<0.95&&performance.now()-AGL.drank>60000){AGL.drank=performance.now();toast('<span class="label">Agua fresca</span><br>Bebes en la fuente y recuperas el aliento.');}}AGL.st=Math.min(1,AGL.st+dt*k);if(AGL.ex&&AGL.st>0.5)AGL.ex=false;}

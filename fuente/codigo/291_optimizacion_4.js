@@ -18,7 +18,7 @@ const DC={on:true,k:1,ri:0,si:0,list:[],tops:new WeakSet(),topL:[],ti:0,i:0,hid:
 // 0 se dibuja; 1 apartada por distancia (sin sombra); 2 solo tapada (la sombra se sigue dibujando: la cámara del sol ve la capa 2)
 const LY=new WeakMap();
 function lyBits(m){return LY.get(m)||0;}
-function lySet(m,bit,on){const b0=LY.get(m)||0,b=on?b0|bit:b0&~bit;if(b===b0)return;if(b)LY.set(m,b);else LY.delete(m);m.layers.mask=!b?1:(b&1)?2:4;}
+function lySet(m,bit,on){const b0=LY.get(m)||0,b=on?b0|bit:b0&~bit;if(b===b0)return;if(b)LY.set(m,b);else LY.delete(m);m.layers.mask=!b?1:(b&~2)?2:4;}   // 4: figura sustituida por su copia de una malla (341), como 1
 try{sun.shadow.camera.layers.enable(2);}catch(e){}
 function dcLim(r){return r<0.6?120:r<1.5?220:r<3?400:r<6?700:r<10?1000:0;}
 // ---------- 1. piezas pequeñas dentro de grupos quietos

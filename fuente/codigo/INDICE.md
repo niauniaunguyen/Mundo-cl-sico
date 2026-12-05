@@ -8,7 +8,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `000_inicio.js` | 61 | idioma (es / ca / en)<br>utilidades |
 | `000_planificador.js` | 22 | PLANIFICADOR Y GANCHOS (O1, O2 · 5/12) |
 | `000b_decodificador_meshopt.js` | 200 | DECODIFICADOR MESHOPT (27/11) |
-| `001_terreno.js` | 119 | terreno |
+| `001_terreno.js` | 128 | terreno |
 | `002_colisiones.js` | 66 | colisiones |
 | `003_escena.js` | 61 | escena |
 | `004_sonido_sintesis_sin_archivos.js` | 65 | sonido (síntesis, sin archivos) |
@@ -163,7 +163,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `154_pruebas_aula.js` | 33 | PROBAR CON ALUMNOS: dónde se atascan, encuesta breve e informe, y menos texto al empezar |
 | `155_vegetacion.js` | 28 | VEGETACIÓN MEJOR: consejos de arte de entornos aplicados |
 | `156_hierba.js` | 84 | HIERBA DE VERDAD: briznas instanciadas alrededor del jugador |
-| `157_llegada.js` | 111 | LA LLEGADA: los primeros minutos con un guía, sin carteles de instrucciones |
+| `157_llegada.js` | 114 | LA LLEGADA: los primeros minutos con un guía, sin carteles de instrucciones |
 | `158_honra.js` | 45 | LA HONRA (timḗ / dignitas): el hilo que une todo lo que haces |
 | `159_personas.js` | 61 | PERSONAS MÁS CUIDADAS: cabeza, pelo, brazos con manos y ropa suavizada |
 | `160_voces_musica.js` | 35 | VOCES Y MÚSICA POR MOMENTOS |
@@ -180,7 +180,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `171_mision_grupo.js` | 50 | MISIÓN DE GRUPO (modo en línea): preparar un banquete entre varios |
 | `172_interiores_roma.js` | 119 | INTERIORES DE ROMA: el Panteón, las Termas de Tito y la Basílica Julia por dentro |
 | `173_arreglos_video.js` | 40 | ARREGLOS DEL VÍDEO DE PARTIDA (16-11): avisos, lluvia bajo techo, el Capitolio y el modo atención |
-| `174_movimiento_dinamico.js` | 53 | JUEGO MÁS DINÁMICO (1): aguante, trepar, saltar a caballo y perseguir al ladrón |
+| `174_movimiento_dinamico.js` | 56 | JUEGO MÁS DINÁMICO (1): aguante, trepar, saltar a caballo y perseguir al ladrón |
 | `175_actividades_dinamicas.js` | 119 | JUEGO MÁS DINÁMICO (2): carreras, recados, incendios, dados, la noche y la búsqueda del tesoro |
 | `176_personas_variedad.js` | 31 | PERSONAS: más variedad y menos detalle a lo lejos |
 | `177_oficios.js` | 89 | OFICIOS, TABLILLA DE CERA Y COCINA |
@@ -346,4 +346,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `338_game_feel_7.js` | 106 | GAME FEEL 7 (5/12): diez mejoras más |
 | `339_personas_8.js` | 177 | PERSONAS 8: diez mejoras de las figuras de Blender (5/12) |
 | `340_figuras_lejanas.js` | 23 | FIGURAS LEJANAS (5/12, segunda prueba del mini-PC con Intel N100) |
+| `341_optimizacion_6.js` | 172 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
