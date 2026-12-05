@@ -6,7 +6,7 @@
 // F3 bordes que ayudan: si en el aire te quedas a menos de medio metro de un borde, te agarras y subes.
 // F4 escalones: cada peldaño suena a piedra y la cámara lo marca; cuesta abajo se va un poco más deprisa.
 // F5 en el agua, chapoteo a cada paso; al salir, gotas un rato.
-// F7 si corres entre la gente y rozas a alguien: «¡Eh!» (en Roma, «¡Cave!», ¡cuidado!), se aparta y frenas un poco.
+// (F7, los roces al correr, ya existían en 129: se quitó de aquí el duplicado; 338 añade el objeto que se cae.)
 // F9 correr levanta polvo en la tierra y la arena, y hojas secas en otoño.
 // F10 gestos (tecla , o botón 🙋): saludar (la gente de alrededor contesta: khaîre / salve), sentarse en el suelo (la cámara baja; te
 //     levantas al moverte), las tabas y hacer saltar un óstrakon en el agua (F20).
@@ -55,12 +55,6 @@ gfHook('337-feel',function(dt){if(!state||!dt)return;const P=player,now=performa
   if(GF6.mantle){const M=GF6.mantle;M.t+=dt/0.2;const k=Math.min(1,M.t),e=k*k*(3-2*k);P.x=M.x0+(M.x1-M.x0)*e;P.z=M.z0+(M.z1-M.z0)*e;P.feet=M.y0+(M.y1-M.y0)*Math.min(1,e*1.4);P.vy=0;if(k>=1){GF6.mantle=null;P.grounded=true;P.lastG=now;}}
   else if(foot&&!P.grounded&&P.vy<1.5&&(keys.w||joy.y<-0.3)){const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),x=P.x+fx*0.55,z=P.z+fz*0.55,hN=floorAt(x,z),d=hN-P.feet;
     if(d>0.05&&d<0.5&&isFree(x,z,0.3)){GF6.mantle={t:0,x0:P.x,z0:P.z,y0:P.feet,x1:P.x+fx*0.7,z1:P.z+fz*0.7,y1:hN};try{sfxRustle();}catch(e){}gf6Buzz(14,0.25);if(!red)GF.dipV=Math.max(GF.dipV,0.03);}}
-  // F7 rozar a alguien corriendo
-  if(foot&&sp>7&&now-GF6.bumpT>2500&&typeof walkers!=='undefined'){for(const w of walkers){const g=w.g;if(!g||!g.visible||w.home)continue;const d=Math.hypot(g.position.x-P.x,g.position.z-P.z);if(d>0.95)continue;if(w.bumpT&&now-w.bumpT<20000)continue;
-    w.bumpT=now;GF6.bumpT=now;const L=MODE==='roma'?['¡Eh, cuidado!','¡Cave!','¡Mira por dónde vas!']:['¡Eh, cuidado!','¡Mira por dónde vas!','¡Ay, mi cesta!'];
-    try{const s=labelSprite(L[Math.floor(Math.random()*L.length)],'',false);s.position.set(g.position.x,g.position.y+2.5,g.position.z);scene.add(s);setTimeout(()=>{scene.remove(s);},1400);}catch(e){}
-    g.rotation.y=Math.atan2(P.x-g.position.x,P.z-g.position.z);g.position.x+=(g.position.x-P.x)/(d||1)*0.35;g.position.z+=(g.position.z-P.z)/(d||1)*0.35;if(w.x!==undefined){w.x=g.position.x;w.z=g.position.z;}if(w.wait!==undefined)w.wait=Math.max(w.wait,1.2);
-    GF.vx*=0.6;GF.vz*=0.6;if(!red)GF.dipV=Math.max(GF.dipV,0.035);if(aOK())gfNoise(AUD.ctx.currentTime,'lowpass',300,0.8,0.12,0.004,0.12);gf6Buzz(18,0.4);break;}}
   // F10 sentado: te levantas al moverte
   if(GF6.sit&&(keys.w||keys.a||keys.s||keys.d||Math.hypot(joy.x,joy.y)>0.3||ui!=='play'&&ui!=='dialog'))gf6Stand();
   // F16 pulso de tímpano
