@@ -35,7 +35,7 @@ function k11Dedupe(){const t0=performance.now(),users=new Map();
 const K11F={roots:new Map(),i:0,list:[]};
 function k11Dyn(o){if(o.isLight||o.isCamera||o===skyMesh||(typeof STARS!=='undefined'&&o===STARS))return true;const u=o.userData||{};if(u.legs||u.bp||u.bpf||u.npb||u.npbHold||u.pj||u.gx8||u.gts||u.chunk||u.ed||u.k9piece)return true;
   if(o.isInstancedMesh||o.isPoints||o.isSprite)return true;return false;}
-function k11Hash(o){let h=0,i=1,dyn=false;o.traverse(c=>{if(dyn)return;if(c.isSkinnedMesh||c.isBone||c.isSprite){dyn=true;return;}   /* con rótulo: personajes que se giran al hablarles */const p=c.position,q=c.quaternion,s=c.scale;h+=(p.x*1.3+p.y*2.1+p.z*3.7+q.x*5+q.y*7+q.z*11+q.w*13+s.x*17+s.y*19+s.z*23)*(i%89+1);i++;});return dyn?NaN:h+i*1e-3;}
+function k11Hash(o){let h=0,i=1,dyn=false;o.traverse(c=>{if(dyn)return;if(c.isSkinnedMesh||c.isBone||(c.isSprite&&c.parent&&c.parent.userData&&(c.parent.userData.legs||c.parent.userData.arms||c.parent.userData.npb))){dyn=true;return;}   /* con rótulo: personajes que se giran al hablarles (antes, cualquier rótulo: los edificios con nombre no se congelaban nunca; 5/12) */const p=c.position,q=c.quaternion,s=c.scale;h+=(p.x*1.3+p.y*2.1+p.z*3.7+q.x*5+q.y*7+q.z*11+q.w*13+s.x*17+s.y*19+s.z*23)*(i%89+1);i++;});return dyn?NaN:h+i*1e-3;}
 function k11Set(o,on){o.traverse(c=>{c.matrixAutoUpdate=on;});if(on)o.matrixWorldNeedsUpdate=true;}
 function k11FreezeTick(){const ch=scene.children;if(!ch.length)return;let W=0;
   for(let k=0;k<350&&ch.length;k++){K11F.i=(K11F.i+1)%ch.length;const o=ch[K11F.i];if(!o||k11Dyn(o))continue;let S=K11F.roots.get(o);const h=k11Hash(o);W++;
