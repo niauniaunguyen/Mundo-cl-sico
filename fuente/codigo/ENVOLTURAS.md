@@ -381,7 +381,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `recarveIsland` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `185`:55 |
 | `rfFloor` | `091_para_que_sirven_los_objetos.js` | 1 | `173`:14 |
 | `rfSetup` | `091_para_que_sirven_los_objetos.js` | 1 | `146`:62 |
-| `rndReport` | `219_prueba_de_rendimiento.js` | 1 | `348`:54 |
+| `rndReport` | `219_prueba_de_rendimiento.js` | 1 | `348`:56 |
 | `romaColosseum` | `029_roma.js` | 1 | `086`:7 |
 | `romaTheatres` | `032_glosario_lateral.js` | 1 | `900`:394 |
 | `save` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `348`:9 |

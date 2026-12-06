@@ -23,6 +23,8 @@ function rmDests(){const I=typeof ISLANDS!=='undefined'?ISLANDS:[],out=[],nrm=s=
   const re=MODE==='roma'?[/pompe/,/ostia/,/alejandr/,/cartag/]:[/esparta/,/corint/,/delfos/,/creta|cnos|knos/];
   for(const r of re){const d=I.find(q=>r.test(nrm(q.id))||r.test(nrm(q.name)));if(d&&!out.includes(d))out.push(d);}
   for(const d of I){if(out.length>=4)break;if(!out.includes(d)&&d.id)out.push(d);}return out.slice(0,4);}
+// en la barca amarrada aún se está en el puerto: se pasa al primer tramo de mar abierto, lejos de la costa
+function rmSea(){if(SW.seg)return;const D=swD(),id=D&&Object.keys(D.segs)[0];if(!id)return;swEnterSeg(id,0,0,true);player.feet=swSeaY()+0.4;player.camY=player.feet+player.eye;SW.h=0;}
 // las mecánicas: [nombre, preparar (devuelve una nota si no se puede), cómo moverse, correr]
 function rmList(){const L=[],ro=MODE==='roma';
   L.push(['Corriendo por la ciudad',async()=>{},'andar',true]);
@@ -30,9 +32,9 @@ function rmList(){const L=[],ro=MODE==='roma';
   L.push(['Volando con las alas de Dédalo (60 m)',async()=>{FLY.on=true;player.feet=terrainH(player.x,player.z)+60;player.vy=0;player.grounded=false;player.pitch=-0.18;},'circulo',true]);
   L.push(['A lomos de Pegaso (250 m)',async()=>{if(!PEGR.g){const Q=(typeof crbHas==='function'&&crbHas('pegaso'))?crbQuad({g:scene},'pegaso',1.0):null;PEGR.g=Q?Q.g:herSimple({g:scene},'#f0f0ee',1.2,1.1).g;PEGR.Q=Q;}
     PEGR.on=true;FLY.on=true;PEGR.g.visible=true;player.feet=terrainH(player.x,player.z)+250;player.vy=0;player.grounded=false;player.pitch=-0.3;},'circulo',true]);
-  L.push(['Remando en mar abierto',async()=>{if(typeof swBoard!=='function'||!SW.bg)return 'no hay barca de mar abierto';const P=PORTS[swz().at]||PORTS.atenas;if(P){player.x=P.x;player.z=P.z;}swBoard();await rndWait(1500);if(!BOAT.on)return 'no se pudo subir a la barca';},'circulo',true]);
+  L.push(['Remando en mar abierto',async()=>{if(typeof swBoard!=='function'||!SW.bg)return 'no hay barca de mar abierto';const P=PORTS[swz().at]||PORTS.atenas;if(P){player.x=P.x;player.z=P.z;}swBoard();await rndWait(1500);if(!BOAT.on)return 'no se pudo subir a la barca';rmSea();},'circulo',true]);
   L.push(['Buceando',async()=>{if(typeof swBoard!=='function'||!SW.bg)return 'no hay barca de mar abierto';const P=PORTS[swz().at]||PORTS.atenas;if(P){player.x=P.x;player.z=P.z;}swBoard();await rndWait(1500);if(!BOAT.on)return 'no se pudo subir a la barca';
-    if(!SW.seg){keys.w=true;keys.run=true;await rndWait(4000);rmKeys();}SW.swim=true;SW.depth=0;SW.air=30;SW.diveHold=true;},'circulo',false]);
+    rmSea();SW.swim=true;SW.depth=0;SW.air=30;SW.diveHold=true;},'circulo',false]);
   for(const d of rmDests())L.push(['Llegada a '+(d.name||d.id),async()=>{if(!czGoDest(d.id))return 'no se encontró el destino';},'andar',false,d.id]);
   L.push(['El Inframundo',async()=>{if(typeof buildInf!=='function')return 'no hay Inframundo';buildInf();player.x=INF.X;player.z=INF.Z+150;player.yaw=0;player.feet=INF.Y;player.camY=player.feet+player.eye;player.vy=0;player.pitch=0.05;curZone=null;},'andar',false]);
   L.push([ro?'De noche en el Foro (lámparas y antorchas)':'De noche en el Ágora (lámparas y antorchas)',async()=>{clock.h=22;updateSky();},'andar',false]);
