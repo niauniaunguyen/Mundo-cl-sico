@@ -45,10 +45,10 @@ async function rmRun(){RM.list=[];const P=player,S={x:P.x,z:P.z,yaw:P.yaw,wx:(()
   try{const st=rndStations()[0];if(st){rndGo(st,[18,18]);S.x=P.x;S.z=P.z;S.yaw=P.yaw;}}catch(e){}
   RM.on=true;const L=rmList();
   try{for(let i=0;i<L.length;i++){const[n,prep,mode,run]=L[i];RND.errAt='mecánica: '+n;rndBanner('Prueba de rendimiento · mecánicas '+(i+1)+' de '+L.length+': '+n+'<br>No toques nada.');
-      rmReset(S);await rndWait(1500);let note=null;try{note=await prep();}catch(e){note='error: '+String(e&&e.message||e).slice(0,120);}
+      rmReset(S);await rndWait(1500);const pg0=(renderer.info.programs||[]).length;let note=null;try{note=await prep();}catch(e){note='error: '+String(e&&e.message||e).slice(0,120);}
       if(note){RM.list.push({mec:n,nota:note});continue;}rmPlay();rmMove(mode,run);
       const e=await rndMeasure(3000);await rndWait(1000);const r=await rndMeasure(7000);
-      r.mec=n;r.entradaPeorMs=e.msPeor;r.entradaFps=e.fps;try{r.y=Math.round(player.feet);}catch(x){}RM.list.push(r);await rndShot('Mecánica: '+n,420);}}
+      r.mec=n;r.programasNuevos=(renderer.info.programs||[]).length-pg0;r.entradaPeorMs=e.msPeor;r.entradaFps=e.fps;try{r.y=Math.round(player.feet);}catch(x){}RM.list.push(r);await rndShot('Mecánica: '+n,420);}}
   catch(e){RM.list.push({mec:'(error)',nota:String(e&&e.message||e)});}
   finally{rmReset(S);clock.h=S.h;try{updateSky();}catch(e){}RM.on=false;}
   RND.mec=RM.list;}
