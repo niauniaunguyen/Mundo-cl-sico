@@ -4,42 +4,42 @@
   {
    "sitio": "Ágora",
    "desglose": {
-    "total": 2295,
-    "piezas sueltas a más de 120 m": [
-     1033,
-     402
-    ],
+    "total": 1437,
     "personas": [
-     446,
-     475
+     534,
+     782
+    ],
+    "piezas sueltas a más de 120 m": [
+     365,
+     317
     ],
     "casas y muros (instancias)": [
-     323,
+     344,
      793
     ],
-    "aves": [
-     196,
-     51
-    ],
     "piezas sueltas cerca": [
-     141,
-     23
+     80,
+     13
     ],
     "rótulos": [
-     103,
+     55,
      0
     ],
     "vegetación": [
-     33,
-     50
+     23,
+     48
     ],
     "piezas ya fundidas": [
-     11,
-     3
+     22,
+     6
     ],
     "partículas y líneas": [
      7,
-     1
+     3
+    ],
+    "aves": [
+     5,
+     76
     ],
     "terreno": [
      2,
@@ -50,38 +50,42 @@
   {
    "sitio": "Partenón",
    "desglose": {
-    "total": 1550,
+    "total": 1263,
     "piezas sueltas a más de 120 m": [
-     660,
-     65
+     423,
+     54
     ],
     "casas y muros (instancias)": [
-     333,
-     1264
+     339,
+     1257
+    ],
+    "personas": [
+     213,
+     291
     ],
     "piezas sueltas cerca": [
-     202,
+     203,
      349
     ],
     "rótulos": [
-     170,
+     48,
      0
     ],
-    "personas": [
-     132,
-     231
+    "piezas ya fundidas": [
+     12,
+     9
     ],
     "vegetación": [
-     22,
-     8
-    ],
-    "piezas ya fundidas": [
-     21,
-     11
+     10,
+     7
     ],
     "partículas y líneas": [
      8,
      3
+    ],
+    "aves": [
+     5,
+     36
     ],
     "terreno": [
      2,
@@ -92,34 +96,34 @@
   {
    "sitio": "El Pireo",
    "desglose": {
-    "total": 672,
+    "total": 749,
+    "piezas sueltas a más de 120 m": [
+     364,
+     544
+    ],
     "casas y muros (instancias)": [
      216,
-     490
-    ],
-    "personas": [
-     167,
-     304
-    ],
-    "piezas sueltas a más de 120 m": [
-     156,
-     206
+     581
     ],
     "piezas sueltas cerca": [
-     61,
+     46,
      11
     ],
-    "vegetación": [
-     46,
-     290
-    ],
-    "rótulos": [
-     14,
-     0
+    "personas": [
+     41,
+     425
     ],
     "piezas ya fundidas": [
-     5,
-     2
+     37,
+     6
+    ],
+    "vegetación": [
+     30,
+     215
+    ],
+    "aves": [
+     6,
+     52
     ],
     "partículas y líneas": [
      5,
@@ -128,6 +132,10 @@
     "terreno": [
      2,
      565
+    ],
+    "rótulos": [
+     2,
+     0
     ]
    }
   }

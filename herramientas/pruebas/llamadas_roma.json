@@ -4,42 +4,42 @@
   {
    "sitio": "Foro Romano",
    "desglose": {
-    "total": 2583,
-    "piezas sueltas a más de 120 m": [
-     800,
-     54
-    ],
+    "total": 1717,
     "personas": [
-     738,
-     556
+     888,
+     2107
     ],
     "casas y muros (instancias)": [
-     528,
-     992
+     292,
+     1027
+    ],
+    "piezas sueltas a más de 120 m": [
+     230,
+     46
     ],
     "piezas sueltas cerca": [
-     310,
-     612
+     208,
+     624
     ],
-    "aves": [
-     119,
-     31
-    ],
-    "rótulos": [
-     39,
-     0
+    "piezas ya fundidas": [
+     48,
+     18
     ],
     "vegetación": [
      24,
      13
     ],
-    "piezas ya fundidas": [
-     14,
-     2
+    "rótulos": [
+     13,
+     0
     ],
     "partículas y líneas": [
-     8,
+     7,
      1
+    ],
+    "aves": [
+     4,
+     63
     ],
     "terreno": [
      3,
@@ -50,21 +50,21 @@
   {
    "sitio": "Anfiteatro Flavio",
    "desglose": {
-    "total": 1718,
+    "total": 1430,
     "piezas sueltas a más de 120 m": [
-     887,
-     684
-    ],
-    "personas": [
-     351,
-     290
+     802,
+     730
     ],
     "casas y muros (instancias)": [
-     309,
-     1520
+     328,
+     1553
+    ],
+    "personas": [
+     161,
+     165
     ],
     "rótulos": [
-     76,
+     52,
      0
     ],
     "vegetación": [
@@ -72,66 +72,70 @@
      41
     ],
     "piezas sueltas cerca": [
-     31,
+     30,
      22
-    ],
-    "aves": [
-     14,
-     4
     ],
     "partículas y líneas": [
      6,
      1
     ],
+    "piezas ya fundidas": [
+     5,
+     0
+    ],
+    "aves": [
+     4,
+     11
+    ],
     "terreno": [
      3,
      1020
-    ],
-    "piezas ya fundidas": [
-     2,
-     0
     ]
    }
   },
   {
    "sitio": "El Palatino",
    "desglose": {
-    "total": 1724,
+    "total": 1581,
     "piezas sueltas a más de 120 m": [
-     937,
-     726
+     817,
+     724
     ],
     "casas y muros (instancias)": [
-     324,
-     767
+     355,
+     801
     ],
     "personas": [
-     241,
-     367
+     182,
+     242
     ],
     "piezas sueltas cerca": [
-     110,
+     118,
      12
     ],
+    "vegetación": [
+     43,
+     75
+    ],
     "rótulos": [
-     58,
+     42,
      0
     ],
-    "vegetación": [
-     42,
-     74
+    "piezas ya fundidas": [
+     11,
+     5
     ],
     "partículas y líneas": [
      6,
      1
     ],
+    "aves": [
+     4,
+     11
+    ],
     "terreno": [
      3,
      1020
-    ],
-    "piezas ya fundidas": [
-     3,
-     1
     ]
    }
   }
