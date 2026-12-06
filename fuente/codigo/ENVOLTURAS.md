@@ -7,12 +7,12 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-437 funciones ampliadas, 839 capas.
+438 funciones ampliadas, 844 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
 | `uxTick` | `091_para_que_sirven_los_objetos.js` | 59 | `146`:39 · `146`:85 · `146`:138 · `146`:156 · `148`:158 · `149`:354 · `151`:84 · `154`:32 · `156`:63 · `157`:89 · `158`:44 · `160`:32 · `164`:18 · `165`:46 · `166`:41 · `168`:45 · `170`:24 · `171`:38 · `172`:68 · `172`:118 · `173`:11 · `174`:55 · `175`:118 · `176`:30 · `179`:75 · `180`:67 · `181`:67 · `182`:69 · `184`:62 · `184`:84 · `186`:125 · `186`:160 · `186`:182 · `196`:38 · `196`:48 · `196`:88 · `198`:60 · `199`:38 · `200`:61 · `202`:76 · `203`:89 · `204`:185 · `205`:174 · `206`:50 · `208`:25 · `208`:149 · `208`:208 · `209`:16 · `211`:120 · `212`:105 · `213`:161 · `214`:130 · `215`:50 · `216`:155 · `217`:91 · `218`:72 · `218`:83 · `220`:35 · `222`:65 |
-| `egxAct0` | `060_egipto_2.js` | 26 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 |
+| `egxAct0` | `060_egipto_2.js` | 27 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 · `349`:94 |
 | `atCands` | `085_mirar_con_atencion.js` | 12 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 |
 | `gmDo` | `068_menu_del_juego.js` | 12 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:140 · `220`:110 · `223`:18 · `227`:151 · `230`:96 · `232`:63 · `235`:113 |
 | `openDialog` | `015_dialogo.js` | 11 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:104 · `322`:33 · `335`:131 |
@@ -111,9 +111,11 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `gsRest` | `128_gestos.js` | 2 | `128`:107 · `129`:84 |
 | `gsRig` | `128_gestos.js` | 2 | `128`:105 · `129`:82 |
 | `guideTarget` | `014_hud.js` | 2 | `205`:173 · `229`:54 |
+| `hbIcon` | `087_la_barra_de_objetos_como.js` | 2 | `097`:15 · `349`:59 |
 | `hbOdre` | `087_la_barra_de_objetos_como.js` | 2 | `090`:114 · `091`:29 |
 | `hbSetup` | `087_la_barra_de_objetos_como.js` | 2 | `120`:108 · `900`:379 |
 | `hbTablilla` | `087_la_barra_de_objetos_como.js` | 2 | `091`:42 · `097`:100 |
+| `heldModel` | `201_objeto_en_la_mano.js` | 2 | `205`:164 · `349`:60 |
 | `impTick` | `259_optimizacion.js` | 2 | `270`:18 · `339`:152 |
 | `infAct` | `072_misiones_finales_de_las_cualidades.js` | 2 | `085`:52 · `097`:98 |
 | `labelSprite` | `009_personas.js` | 2 | `279`:19 · `309`:67 |
@@ -137,6 +139,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `profeOpen` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `162`:32 · `180`:41 |
 | `progAct` | `076_progresion.js` | 2 | `083`:82 · `090`:104 |
 | `pvStart` | `322_personas_vivas.js` | 2 | `339`:54 · `345`:166 |
+| `qcSetup` | `082_canteras_y_pigmentos.js` | 2 | `349`:188 · `900`:391 |
 | `rdAct` | `095_los_caminos_mas_vivos.js` | 2 | `095`:69 · `098`:81 |
 | `rwDiscover` | `077_game_feel_3.js` | 2 | `226`:119 · `337`:120 |
 | `sfxCoin` | `004_sonido_sintesis_sin_archivos.js` | 2 | `077`:24 · `337`:122 |
@@ -276,12 +279,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `gsSet` | `128_gestos.js` | 1 | `128`:106 |
 | `hbAddCnt` | `097_el_zurron_y_los_objetos.js` | 1 | `338`:35 |
 | `hbBolsa` | `087_la_barra_de_objetos_como.js` | 1 | `097`:80 |
-| `hbIcon` | `087_la_barra_de_objetos_como.js` | 1 | `097`:15 |
 | `hbSelect` | `087_la_barra_de_objetos_como.js` | 1 | `218`:32 |
 | `hbStrigil` | `087_la_barra_de_objetos_como.js` | 1 | `097`:71 |
 | `hdAct` | `084_el_hades_griego.js` | 1 | `097`:96 |
 | `hdSetup` | `084_el_hades_griego.js` | 1 | `900`:380 |
-| `heldModel` | `201_objeto_en_la_mano.js` | 1 | `205`:164 |
 | `hmBeacon` | `205_hermes_y_el_caduceo.js` | 1 | `229`:51 |
 | `hmClear` | `205_hermes_y_el_caduceo.js` | 1 | `229`:52 |
 | `honCheck` | `158_honra.js` | 1 | `160`:30 |
@@ -376,7 +377,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `prjTalk` | `262_parejas_de_repaso.js` | 1 | `271`:103 |
 | `progSetup` | `076_progresion.js` | 1 | `900`:390 |
 | `qAdd` | `048_cualidades_del_personaje_y_amistades.js` | 1 | `337`:119 |
-| `qcSetup` | `082_canteras_y_pigmentos.js` | 1 | `900`:391 |
+| `qcBuild` | `082_canteras_y_pigmentos.js` | 1 | `349`:75 |
 | `rawH` | `001_terreno.js` | 1 | `273`:39 |
 | `rcSetup` | `098_el_campo.js` | 1 | `900`:392 |
 | `rdSetup` | `095_los_caminos_mas_vivos.js` | 1 | `900`:393 |

@@ -354,4 +354,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `346_personajes_10.js` | 182 | PERSONAJES 10: lo que faltaba de «terracota viva» (6/12) |
 | `347_menos_llamadas.js` | 66 | MENOS LLAMADAS DE DIBUJO (quinta prueba del mini-PC, 6/12) |
 | `348_prueba_de_mecanicas.js` | 57 | PRUEBA DE RENDIMIENTO: MECÁNICAS (pedido del 6/12, tras el sexto informe del mini-PC) |
+| `349_canteros.js` | 190 | LOS CANTEROS (pedido del 6/12): pico, vetas, taller, obras y el toro de bronce |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
