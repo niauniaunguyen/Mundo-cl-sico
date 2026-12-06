@@ -107,7 +107,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `097_el_zurron_y_los_objetos.js` | 104 | EL ZURRÓN Y LOS OBJETOS DEL VIAJE: casillas configurables, uso según el contexto y quince objetos nuevos |
 | `098_el_campo.js` | 83 | EL CAMPO: caza, pesca, recolección y herbario, fiestas rurales en su fecha, árboles sagrados y mojones, |
 | `099_para_aprender_y_ensenar.js` | 157 | PARA APRENDER Y ENSEÑAR: códice y logros, accesibilidad, panel del profesor, música antigua, |
-| `100_paredes_solidas_en_todos_los.js` | 146 | PAREDES SÓLIDAS EN TODOS LOS EDIFICIOS<br>CUÁNTOS ÉRAMOS: población de Atenas (386 a.C.) y de Roma (80 d.C.)<br>MIRAR CON ATENCIÓN: lo que el juego ha elegido brilla en azul claro |
+| `100_paredes_solidas_en_todos_los.js` | 150 | PAREDES SÓLIDAS EN TODOS LOS EDIFICIOS<br>CUÁNTOS ÉRAMOS: población de Atenas (386 a.C.) y de Roma (80 d.C.)<br>MIRAR CON ATENCIÓN: lo que el juego ha elegido brilla en azul claro |
 | `101_vestuario.js` | 75 | VESTUARIO: ropa, colores, pelo, coronas, calzado y anillos con sus reglas |
 | `102_ambientacion.js` | 125 | AMBIENTACIÓN: detalles pequeños y documentados que se ven o se oyen al pasar |
 | `103_mirar_con_atencion.js` | 50 | MIRAR CON ATENCIÓN: definición y brillo de todo lo interactivo |
@@ -351,5 +351,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `343_jugabilidad_11.js` | 211 | JUGABILIDAD 11 (5/12): nueve oficios y retos |
 | `344_personajes_9_datos.js` | 4 | PERSONAJES 9: fichas de las 20 caras nuevas (generado por herramientas/blender/caras_nuevas.py) |
 | `345_personajes_9.js` | 362 | PERSONAJES 9: terracota viva (6/12) |
-| `346_personajes_10.js` | 176 | PERSONAJES 10: lo que faltaba de «terracota viva» (6/12) |
+| `346_personajes_10.js` | 182 | PERSONAJES 10: lo que faltaba de «terracota viva» (6/12) |
+| `347_menos_llamadas.js` | 54 | MENOS LLAMADAS DE DIBUJO (quinta prueba del mini-PC, 6/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

@@ -46,6 +46,7 @@ function p10Hang(me,bone,obj){if(!bone)return null;const g=PJ10.cur;obj.updateMa
   else{const sk=me.skeleton,i=sk.bones.indexOf(bone);if(i<0)return null;_p10M.copy(sk.boneInverses[i]).multiply(obj.matrix);}
   _p10M.decompose(obj.position,obj.quaternion,obj.scale);obj.castShadow=false;obj.frustumCulled=false;obj.userData.noSeal=1;obj.userData.noCull=1;obj.userData.noInst=1;bone.add(obj);return obj;}
 function p10Geo(pos,idx){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;}
+const P10G={};
 // cinta que sigue la superficie de delante (balteus)
 function p10Band(kind,pts,d,w){const key='band|'+kind+'|'+JSON.stringify(pts);if(P10G[key])return P10G[key];const S=p10Surf(kind);
   const P=pts.map(([x,y])=>new THREE.Vector3(x,y,p10Z(S,x,y,true)+d)),cv=new THREE.CatmullRomCurve3(P);const g=new THREE.TubeGeometry(cv,24,w,6,false);g.scale(1,1,0.35);
@@ -96,10 +97,10 @@ function p10Reg(g){const U=g.userData,Q=U.p9,P=U.p8;if(!Q||Q.p10||!P)return;Q.p1
       else if(H('gr')<(window.__p10t?0.6:0.15)){let bd=144;for(const o of BP.list){const R=o.userData.p9;if(!R||R===Q||R.kid||!R.w||!(R.w.speed>0)||R.fol||(R.nfol||0)>=2||R.w.mode!==w.mode)continue;const d=(o.position.x-g.position.x)**2+(o.position.z-g.position.z)**2;if(d<bd){bd=d;L=R;}}}
       if(L){Q.fol=L;L.nfol=(L.nfol||0)+1;Q.side=H('sd')<0.5?-1:1;PJ10.groups++;}}
   }catch(e){p10Err('reg',e);}PJ10.cur=null;}
-{const f=p9Reg;p9Reg=function(g,w){const r=f.apply(this,arguments);try{p10Reg(g);}catch(e){p10Err('reg2',e);}return r;};}
+{const f=p9Reg;p9Reg=function(g,w){const m0=g.userData.bp1&&g.userData.bp1.me&&g.userData.bp1.me.material;const r=f.apply(this,arguments);try{const Q=g.userData.p9;if(Q&&!Q.m1){Q.m0=m0;Q.m1=g.userData.bp1.me.material;}p10Reg(g);}catch(e){p10Err('reg2',e);}return r;};}
 // ---------------------------------------------------------------- cada pose: ropa al andar, dedos y brazos con el bebé
 {const f=p9Post;p9Post=function(g,P,Q,d){f.apply(this,arguments);try{const A=g.userData.bp,amp=Math.min(1,Math.max(0,A.amp||0)),m=g.userData.bp1.me.material,u=m&&m.userData;if(!u||!u.uW9)return;
-  let ph=0;if(A.walk&&amp>0.05){const cl=A.walk.getClip();ph=(A.walk.time/(cl.duration||1))*Math.PI*2;}u.uW9.value.set(amp,Math.sin(ph),Math.cos(ph),Q.peplo?1:0);
+  if(Q.m1&&m!==Q.m1)return;let ph=0;if(A.walk&&amp>0.05){const cl=A.walk.getClip();ph=(A.walk.time/(cl.duration||1))*Math.PI*2;}u.uW9.value.set(amp,Math.sin(ph),Math.cos(ph),Q.peplo?1:0);
   const B=P.B,hold=P.hold?1:0,bb=Q.baby?1:0;u.uG9.value.set(bb||(Q.aryb?0.9:0.3),bb||hold||0.3,0,0);
   if(Q.baby&&!Q.bchk){Q.bchk=1;if(p10Has(g,'hidria')){Q.baby.parent.remove(Q.baby);Q.baby=null;PJ10.baby--;}}
   if(Q.baby&&B.upperarmL&&B.forearmL&&B.handL&&B.upperarmR&&B.forearmR&&B.handR){const D=PJ10.babyDir;p10Aim(g,B.upperarmL,B.forearmL,D[0]);p10Aim(g,B.forearmL,B.handL,D[1]);p10Aim(g,B.upperarmR,B.forearmR,D[2]);p10Aim(g,B.forearmR,B.handR,D[3]);}}catch(e){p10Err('post',e);}};}
@@ -120,6 +121,10 @@ function p10Hour(){const h=(typeof clock!=='undefined'&&clock.h)||12;let mo=6;tr
   return {f:h>=6.5&&h<11?1.12:summer&&h>=13&&h<16?0.82:h>=18.5&&h<20.5?1.15:1,rest:summer&&h>=13&&h<16,talk:h>=7&&h<11.5};}
 let P10_T=0,P10_T2=0;
 function p10Walk(dt){if(typeof walkers==='undefined'||typeof BP==='undefined')return;const R=p10Hour(),t=performance.now()/1000;PJ10.hour=R;
+  // modo ligero: de lejos (malla aligerada), el material común de su tipo; así las figuras lejanas se dibujan seguidas sin volver a
+  // mandar a la gráfica todos los parámetros de cada persona (en el mini-PC, el dibujo subió de 29 a 39 ms con un material por persona)
+  if(typeof ACC!=='undefined'&&ACC.lite)for(const g of BP.list){const Q=g.userData.p9,U=g.userData.bp1;if(!Q||!U||!Q.m0||!Q.m1||Q.baby)continue;const me=U.me,far=!!U.low;
+    if(far&&me.material===Q.m1){me.material=Q.m0;PJ10.shared=(PJ10.shared||0)+1;}else if(!far&&me.material===Q.m0){me.material=Q.m1;PJ10.shared=Math.max(0,(PJ10.shared||0)-1);}}
   for(const g of BP.list){const Q=g.userData.p9;if(!Q||!Q.w)continue;const w=Q.w;if(w.p10s===undefined)w.p10s=w.speed;
     // seguir al que va delante (a su lado, un poco por detrás; si se aleja mucho, se deshace el grupo)
     const L=Q.fol;if(L&&L.w&&L.g){const lg=L.g,dx=lg.position.x-g.position.x,dz=lg.position.z-g.position.z,d=Math.hypot(dx,dz);if(d>30||!lg.visible){Q.fol=null;L.nfol=Math.max(0,(L.nfol||1)-1);w.speed=w.p10s;continue;}
@@ -137,7 +142,7 @@ function p10Dogs(dt){if(typeof animal!=='function'||typeof BP==='undefined')retu
   // quitar los de dueños lejanos
   for(let i=PJ10.dogs.length-1;i>=0;i--){const D=PJ10.dogs[i],o=D.Q.g;if(!o||!o.visible||Math.hypot(o.position.x-cx,o.position.z-cz)>70){try{scene.remove(D.A.g);}catch(e){}D.Q.dogA=null;PJ10.dogs.splice(i,1);}}
   if(PJ10.dogs.length<5)for(const g of BP.list){const Q=g.userData.p9;if(!Q||!Q.dog||Q.dogA||!g.visible)continue;if(Math.hypot(g.position.x-cx,g.position.z-cz)>40)continue;
-    let A=null;try{A=animal('dog',{c:{coat:Q.dog.coat},s:0.85+p9Rnd(Q.dog.coat+g.id)*0.3});}catch(e){}if(!A||!A.g)break;if(!A.body){try{scene.remove(A.g);}catch(e){}Q.dog=null;continue;}A.g.position.set(g.position.x-0.8,floorAt(g.position.x-0.8,g.position.z),g.position.z);
+    let A=null;try{A=animal('dog',{c:{coat:Q.dog.coat},s:0.85+p9Rnd(Q.dog.coat+g.id)*0.3});}catch(e){}if(!A||!A.g)break;if(!A.body){try{scene.remove(A.g);}catch(e){}Q.dog=null;continue;}A.g.userData.noSeal=1;A.g.userData.dog=1;A.g.userData.noCull=1;A.g.position.set(g.position.x-0.8,floorAt(g.position.x-0.8,g.position.z),g.position.z);
     const D={A,Q,ph:0,side:p9Rnd(g.id+'ds')<0.5?-1:1};Q.dogA=D;PJ10.dogs.push(D);PJ10.dogN++;if(PJ10.dogs.length>=5)break;}}
 function p10DogTick(dt){for(const D of PJ10.dogs){const g=D.A.g,o=D.Q.g;if(!o)continue;const ry=o.rotation.y,fx=Math.sin(ry),fz=Math.cos(ry);
   const tx=o.position.x+fz*0.9*D.side-fx*0.6,tz=o.position.z-fx*0.9*D.side-fz*0.6,dx=tx-g.position.x,dz=tz-g.position.z,d=Math.hypot(dx,dz);
@@ -162,7 +167,8 @@ function p10UV(G,s){if(!G||!s||G.userData.p10uv)return;const uv=G.attributes.uv;
 function p10AtlasLate(){if(PJ10.atlas!==2)return;for(const k in PJ10.slot){if(BP1.low[k]&&!BP1.low[k].userData.p10uv)p10UV(BP1.low[k],PJ10.slot[k]);}
   for(const g of BP.list){const me=g.userData.bp1&&g.userData.bp1.me;if(me&&me.material&&me.material.map&&PJ10.oldTex.has(me.material.map))me.material.map=PJ10.tex;}}
 // ---------------------------------------------------------------- figuras lejanas con el acabado nuevo (una cada 3 s, cuando 339 ya ha hecho las suyas)
-function p10Rebake(){if(typeof p8Bake!=='function'||typeof IMB==='undefined'||typeof BP_MODE==='undefined')return;try{for(const b in PJV[MODE])for(const[v]of PJV[MODE][b])if(BP1.tpl[v]&&!P8.bake[v])return;}catch(e){}
+function p10Rebake(){PJ10.rbT=(PJ10.rbT||0)+3;if(PJ10.rbT<75)return;   // tras 75 s de juego: no coincide con la carga ni con el primer sitio de la prueba de rendimiento
+  if(typeof p8Bake!=='function'||typeof IMB==='undefined'||typeof BP_MODE==='undefined')return;try{for(const b in PJV[MODE])for(const[v]of PJV[MODE][b])if(BP1.tpl[v]&&!P8.bake[v])return;}catch(e){}
   for(const k of BP_MODE[MODE]||[]){if(PJ10.rebake[k]||!BP1.tpl[k]||!IMB.tex[k])continue;const old=IMB.tex[k],was=P8.bake[k];if(was&&was.isWebGLRenderTarget&&PJ10.rebake[k+'!'])continue;
     P8.bake[k]=undefined;PJ10.rebake[k]=1;if(p8Bake(k)){PJ10.rebake[k+'!']=1;if(was&&was.isWebGLRenderTarget)try{was.dispose();}catch(e){}else if(old&&old.dispose&&old!==IMB.tex[k])setTimeout(()=>{try{old.dispose();}catch(e){}},3000);}else P8.bake[k]=was;return;}}
 gfHook('346_personajes_10',function(dt){try{if(!state||ui==='start')return;P10_T+=dt;P10_T2+=dt;p10DogTick(dt);
@@ -171,5 +177,5 @@ gfHook('346_personajes_10',function(dt){try{if(!state||ui==='start')return;P10_T
 // por la mañana se para más gente a hablar (345 prueba con un 35 %)
 {const f=p9Social;p9Social=function(){const R=PJ10.hour;if(R&&R.talk){const r0=Math.random;let n=0;Math.random=function(){const v=r0();return n++<200?v*0.6:v;};try{return f.apply(this,arguments);}finally{Math.random=r0;}}return f.apply(this,arguments);};}
 function p10Report(){return 'Personajes 10: prendas '+JSON.stringify(PJ10.gar)+' · bebés '+PJ10.baby+' · grupos '+PJ10.groups+' · perros '+PJ10.dogs.length+' (de '+PJ10.dogN+') · descansos '+PJ10.rest+' · atlas '+(PJ10.atlas===2?'único':'por tipo')+
-  ' · lejanas repintadas '+Object.keys(PJ10.rebake).filter(k=>k.endsWith('!')).length+' · caras 224 en textura '+(PJ9.oldN||0)+' · '+p10Dbg();}
-function p10Dbg(){let a=0,b=0,c=0,d=0;try{for(const g of BP.list){const Q=g.userData.p9;if(!Q)continue;a++;if(Q.w)b++;if(Q.w&&Q.w.speed>0)c++;if(Q.fol)d++;}}catch(e){}let wm=0;try{wm=walkers.filter(w=>w.speed>0).length+'/'+walkers.length;}catch(e){}return JSON.stringify({p9:a,w:b,mov:c,fol:d,wmov:wm});}
+  ' · lejanas repintadas '+Object.keys(PJ10.rebake).filter(k=>k.endsWith('!')).length+' · lejanas con material común '+(PJ10.shared||0)+' · caras 224 en textura '+(PJ9.oldN||0)+' · '+p10Dbg();}
+function p10Dbg(){let a=0,b=0,c=0,d=0;try{for(const g of BP.list){const Q=g.userData.p9;if(!Q)continue;a++;if(Q.w)b++;if(Q.w&&Q.w.speed>0)c++;if(Q.fol)d++;}}catch(e){}let wm=0;try{wm=walkers.filter(w=>w.speed>0).length+'/'+walkers.length;}catch(e){}let nf=0;const fm=new Set(),m0=new Set();try{for(const g of BP.list){const U=g.userData.bp1,Q=g.userData.p9;if(U&&U.low&&g.visible){nf++;fm.add(U.me.material);if(Q&&Q.m0)m0.add(Q.m0);}}}catch(e){}return JSON.stringify({p9:a,w:b,mov:c,fol:d,wmov:wm,lejanas:nf,matLejanas:fm.size,m0:m0.size});}

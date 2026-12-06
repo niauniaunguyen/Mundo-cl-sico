@@ -24,7 +24,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `dzReport` | `151_diez_ideas.js` | 7 | `154`:17 · `158`:43 · `162`:10 · `166`:44 · `169`:18 · `180`:27 · `192`:62 |
 | `sail` | `016_viajes_en_barco.js` | 7 | `090`:99 · `091`:35 · `099`:114 · `151`:59 · `257`:35 · `260`:81 · `271`:55 |
 | `v2Spd` | `114_vida_2.js` | 7 | `174`:23 · `202`:59 · `254`:140 · `329`:53 · `334`:174 · `337`:37 · `338`:63 |
-| `eduEntries` | `099_para_aprender_y_ensenar.js` | 6 | `100`:119 · `101`:71 · `102`:27 · `105`:504 · `106`:197 · `335`:156 |
+| `eduEntries` | `099_para_aprender_y_ensenar.js` | 6 | `100`:123 · `101`:71 · `102`:27 · `105`:504 · `106`:197 · `335`:156 |
 | `fareOf` | `016_viajes_en_barco.js` | 6 | `052`:509 · `090`:102 · `091`:52 · `097`:70 · `202`:60 · `235`:102 |
 | `gfTick` | `062_game_feel.js` | 6 | `000`:18 · `264`:115 · `274`:93 · `276`:137 · `280`:265 · `281`:76 |
 | `interact` | `042_entrada.js` | 6 | `127`:138 · `168`:44 · `175`:64 · `248`:18 · `271`:20 · `338`:40 |
@@ -49,7 +49,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `updateStats` | `014_hud.js` | 4 | `077`:78 · `199`:35 · `229`:55 · `276`:101 |
 | `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
 | `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
-| `atTick` | `085_mirar_con_atencion.js` | 3 | `100`:144 · `134`:24 · `281`:63 |
+| `atTick` | `085_mirar_con_atencion.js` | 3 | `100`:148 · `134`:24 · `281`:63 |
 | `bp1Mat` | `269_figuras_optimizadas.js` | 3 | `322`:21 · `339`:38 · `345`:156 |
 | `bpConv` | `196_multitudes_con_modelos.js` | 3 | `196`:78 · `218`:20 · `320`:85 |
 | `bpSwap` | `184_personajes_blender.js` | 3 | `196`:28 · `308`:20 · `339`:85 |
@@ -88,7 +88,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `atDescOf` | `103_mirar_con_atencion.js` | 2 | `103`:33 · `103`:48 |
 | `atGround` | `127_mirar_con_atencion_3.js` | 2 | `146`:30 · `281`:103 |
 | `athensDecor` | `034_atenas.js` | 2 | `318`:87 · `900`:407 |
-| `atShow` | `085_mirar_con_atencion.js` | 2 | `100`:143 · `134`:23 |
+| `atShow` | `085_mirar_con_atencion.js` | 2 | `100`:147 · `134`:23 |
 | `betterTrees` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `159`:60 · `183`:49 |
 | `bpTick` | `184_personajes_blender.js` | 2 | `214`:119 · `217`:32 |
 | `buildAvatar` | `040_caballo.js` | 2 | `101`:52 · `900`:411 |
@@ -160,7 +160,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `ambSetup` | `102_ambientacion.js` | 1 | `900`:358 |
 | `amTalk` | `149_atenea_minerva.js` | 1 | `160`:28 |
 | `animalGLB` | `011_construccion_del_mundo.js` | 1 | `198`:24 |
-| `artPerson` | `073_artistas_del_386_a_c.js` | 1 | `100`:126 |
+| `artPerson` | `073_artistas_del_386_a_c.js` | 1 | `100`:130 |
 | `artSetup` | `073_artistas_del_386_a_c.js` | 1 | `900`:359 |
 | `asEnd` | `152_asamblea_senado.js` | 1 | `170`:21 |
 | `atalSetup` | `071_atalanta_atenas_y_camila_roma.js` | 1 | `900`:360 |
@@ -168,7 +168,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `atDone` | `299_atletas_y_juegos.js` | 1 | `299`:178 |
 | `atGlowSet` | `100_paredes_solidas_en_todos_los.js` | 1 | `103`:19 |
 | `atPick` | `085_mirar_con_atencion.js` | 1 | `127`:85 |
-| `atUpdate` | `085_mirar_con_atencion.js` | 1 | `100`:142 |
+| `atUpdate` | `085_mirar_con_atencion.js` | 1 | `100`:146 |
 | `bark` | `015_dialogo.js` | 1 | `345`:336 |
 | `birdMesh` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `242`:22 |
 | `boatExit` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:500 |
@@ -350,11 +350,11 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `origen` | `053_forastero_a.js` | 1 | `276`:28 |
 | `ovidSetup` | `075_las_metamorfosis_de_ovidio_libros.js` | 1 | `900`:388 |
 | `p8Reg` | `339_personas_8.js` | 1 | `345`:248 |
-| `p9Acc` | `345_personajes_9.js` | 1 | `346`:112 |
-| `p9Life` | `345_personajes_9.js` | 1 | `346`:117 |
-| `p9Post` | `345_personajes_9.js` | 1 | `346`:101 |
-| `p9Reg` | `345_personajes_9.js` | 1 | `346`:99 |
-| `p9Social` | `345_personajes_9.js` | 1 | `346`:172 |
+| `p9Acc` | `345_personajes_9.js` | 1 | `346`:113 |
+| `p9Life` | `345_personajes_9.js` | 1 | `346`:118 |
+| `p9Post` | `345_personajes_9.js` | 1 | `346`:102 |
+| `p9Reg` | `345_personajes_9.js` | 1 | `346`:100 |
+| `p9Social` | `345_personajes_9.js` | 1 | `346`:178 |
 | `pad` | `011_construccion_del_mundo.js` | 1 | `188`:35 |
 | `personMat` | `009_personas.js` | 1 | `183`:18 |
 | `phCaption` | `086_el_anfiteatro_flavio_por_dentro.js` | 1 | `151`:81 |

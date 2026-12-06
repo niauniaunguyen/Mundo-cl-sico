@@ -48,6 +48,10 @@ function seal2Profile(P){const g=P.o.geometry,bb=g.boundingBox,v=P.v,h1=P.h1,h2=
   SEAL2.prof.set(key,pr);return pr;}
 function seal2People(){const L=[];for(const a of[npcObjs,signObjs,(typeof EGX_OBJS!=='undefined'?EGX_OBJS:[]),(typeof godObjs!=='undefined'?godObjs:[]),(typeof MUSE_OBJS!=='undefined'?MUSE_OBJS:[])])for(const o of a||[])if(o&&isFinite(o.x)&&isFinite(o.z))L.push([o.x,o.z]);return L;}
 function seal2Enclosed(x,z,R){for(let k=0;k<8;k++){const an=k/8*TAU,ux=Math.cos(an),uz=Math.sin(an);let ok=false;for(let r=0.3;r<=R&&!ok;r+=0.45)ok=seal2Near(x+ux*r,z+uz*r,0.05);if(!ok)return false;}return true;}
+// lo que se cuenta para saber si hay construcciones nuevas: sin lo que va y viene solo (aves, perros, gente, humo, chispas…);
+// antes las palomas que aparecían y desaparecían relanzaban el sellado entero cada 30 s (4 ms de media en el mini-PC)
+function seal2Dyn(o){const u=o.userData;if(!u)return false;return !!(u.noSeal||u.avn||u.arms||u.walk||u.anim||u.pose||u.legs||u.wings||u.noCol||u.veg||u.tick||u.dir||u.seg||u.p8||u.bp||u.dog||o.isPoints||o.isSprite||o.isLine);}
+function seal2Count(){let n=0;for(const c of scene.children)if(!seal2Dyn(c))n++;if(typeof CULL!=='undefined')for(const e of CULL.reg)if(e.out&&!e.gone&&!seal2Dyn(e.o))n++;return n;}
 function seal2Run(prev){const it=seal2Job(prev);let r;do{r=it.next();}while(!r.done);return SEAL2.n;}
 function* seal2Job(prev){const C=seal2Cands(),ppl=seal2People(),lp=new THREE.Vector3(),ln=new THREE.Vector3();let nb=0,ns=0,nc=0;const A=SEAL2.added=SEAL2.added||[];const FOUND=[];SEAL2.fdone=SEAL2.fdone||new Set();
   // donde un camino cruza un muro hay paso (una puerta, una escalera): el eje de los caminos no se cierra nunca
@@ -88,13 +92,13 @@ function* seal2Job(prev){const C=seal2Cands(),ppl=seal2People(),lp=new THREE.Vec
   return SEAL2.n;}
 // en dos tiempos: una foto de las piezas al segundo de juego y el sellado al segundo siguiente, con las que no se han movido
 function seal2Tick(dt){if(!state)return;
-  if(SEAL2.done){SEAL2.ck=(SEAL2.ck||0)+dt;if(SEAL2.ck<6)return;SEAL2.ck=0;let n=0;for(const c of scene.children)if(!c.userData.noSeal)n++;if(typeof CULL!=='undefined')for(const e of CULL.reg)if(e.out&&!e.gone&&!e.o.userData.noSeal)n++;if(SEAL2.nch===undefined){SEAL2.nch=n;return;}
+  if(SEAL2.done){SEAL2.ck=(SEAL2.ck||0)+dt;if(SEAL2.ck<6)return;SEAL2.ck=0;const n=seal2Count();if(SEAL2.nch===undefined){SEAL2.nch=n;return;}
     if(Math.abs(n-SEAL2.nch)>=3&&performance.now()-(SEAL2.last||0)>30000){SEAL2.nch=n;SEAL2.done=false;SEAL2.t=0;SEAL2.last=performance.now();SEAL2.runs=(SEAL2.runs||1)+1;}return;}   // hay construcciones nuevas (un interior, un destino): otra pasada
   SEAL2.t+=dt;
   if(!SEAL2.snap&&SEAL2.t>1){try{SEAL2.snap=seal2Cands();}catch(e){SEAL2.done=true;console.warn('seal2',e);}return;}
   if(SEAL2.snap&&SEAL2.t>2&&SEAL2.ms&&SEAL2.ms<=2&&ui==='play'&&((SEAL2.fr=(SEAL2.fr||0)+1)&1))return;   // equipos modestos (258): una imagen sí y otra no
   if(SEAL2.snap&&SEAL2.t>2){if(!SEAL2.job)SEAL2.job=seal2Job(SEAL2.snap);const t0=performance.now(),bud=SEAL2.ms||(ui==='play'?(SEAL2.runs>1?2.5:6):40);let r;try{do{r=SEAL2.job.next();}while(!r.done&&performance.now()-t0<bud);}catch(e){console.warn('seal2',e);r={done:true};}
-    if(r.done){SEAL2.done=true;SEAL2.job=null;SEAL2.snap=null;SEAL2.prof.clear();let n=0;for(const c of scene.children)if(!c.userData.noSeal)n++;if(typeof CULL!=='undefined')for(const e of CULL.reg)if(e.out&&!e.gone&&!e.o.userData.noSeal)n++;SEAL2.nch=n;}}}
+    if(r.done){SEAL2.done=true;SEAL2.job=null;SEAL2.snap=null;SEAL2.prof.clear();const n=seal2Count();SEAL2.nch=n;}}}
 
 // ============================================================ CUÁNTOS ÉRAMOS: población de Atenas (386 a.C.) y de Roma (80 d.C.)
 // Un escribiente junto al monumento de los Héroes Epónimos (Atenas) y un escriba del Tabularium (Roma). Cifras aproximadas, con su margen.
