@@ -76,13 +76,23 @@ function ffApply(g,mid){const u=g.userData;
     if(u.ff===undefined)u.ff=ffBuild(g,!u.npb)||0;if(!u.ff)return;
     u.ffMid=1;for(const m of u.ff.parts)lySet(m,4,true);lySet(u.ff.P,4,false);OP6.mid++;if(u.npb&&!u.ffFz)ffFreeze(g,true);}
   else{if(!u.ffMid)return;u.ffMid=0;if(u.ffFz)ffFreeze(g,false);for(const m of u.ff.parts)lySet(m,4,false);lySet(u.ff.P,4,true);OP6.mid--;}}
-function ffEligible(o){const u=o.userData;return !!(u&&u.arms&&u.legs&&!u.bp&&!u.bp1&&!u.bpf&&!u.statue&&!u.pj&&!u.noFuse&&!(typeof OB!=='undefined'&&o===OB.g)&&!(typeof AVATAR!=='undefined'&&(o===AVATAR.walk||o===AVATAR.rider)));}
+function ffEligible(o){const u=o.userData;return !!(u&&u.arms&&u.legs&&!u.bp&&!u.bp1&&!u.bpf&&!u.statue&&!u.pj&&!u.noFuse&&!(MG6&&MG6.claim&&MG6.claim.has(o))&&!(typeof OB!=='undefined'&&o===OB.g)&&!(typeof AVATAR!=='undefined'&&(o===AVATAR.walk||o===AVATAR.rider)));}
+// plan 30 fps (6/12): también las figuras que van dentro de un grupo (puestos, callejuelas, estatuas de personas, escenas): antes solo
+// se miraban las que cuelgan directamente de la escena, y las demás seguían con sus 13-21 piezas (unas 250 llamadas en el Ágora)
+FF.reg=new Set();{const f=makePerson;makePerson=function(){const g=f.apply(this,arguments);try{if(g&&g.userData&&g.userData.arms)FF.reg.add(g);}catch(e){}return g;};}
+function ffOn(g){for(let p=g.parent;p;p=p.parent)if(p===scene)return true;return false;}
+function ffList(){const L=scene.children.filter(ffEligible);for(const g of FF.reg)if(g.parent&&g.parent!==scene&&ffEligible(g)&&ffOn(g))L.push(g);
+  if(FF.reg.size>6000)for(const g of FF.reg)if(!g.parent)FF.reg.delete(g);
+  // solo las de menos de 650 m (las demás no se ven o son un punto), de la más cercana a la más lejana: antes se repartía el trabajo
+  // entre unas 1.900 figuras de todo el mapa y las del Ágora tardaban minutos en tener su copia
+  const cx=camera.position.x,cz=camera.position.z,D=new Map();for(const g of L){const e=g.matrixWorld.elements;D.set(g,(e[12]-cx)**2+(e[14]-cz)**2);}
+  FF.i=-1;return L.filter(g=>D.get(g)<650*650).sort((a,b)=>D.get(a)-D.get(b));}
 gfHook('341_figuras_de_una_malla',function(dt){if(!OP6ON||typeof state==='undefined'||!state||ui==='start'||ui==='episode')return;
-  FF.t-=dt;if(FF.t<=0){FF.t=4;try{FF.list=scene.children.filter(ffEligible);}catch(e){op6Err(e);}}
-  const L=FF.list,N=L.length;if(!N)return;const nr=ffNear(),cx=camera.position.x,cz=camera.position.z;let built=0;
-  for(let k=0;k<Math.min(N,60);k++){FF.i=(FF.i+1)%N;const g=L[FF.i];if(!g||g.parent!==scene)continue;const u=g.userData;
-    const d=Math.hypot(g.position.x-cx,g.position.z-cz),mid=d>(u.ffMid?nr*0.9:nr);
-    if(mid&&!u.ffMid&&u.ff===undefined){if(built>=2)continue;built++;}
+  FF.t-=dt;if(FF.t<=0){FF.t=4;try{FF.list=ffList();}catch(e){op6Err(e);}}
+  const L=FF.list,N=L.length;if(!N)return;const nr=ffNear(),cx=camera.position.x,cz=camera.position.z,t0=performance.now();let built=0;
+  for(let k=0;k<Math.min(N,60);k++){FF.i=(FF.i+1)%N;const g=L[FF.i];if(!g||!g.parent||(g.parent!==scene&&!ffOn(g)))continue;const u=g.userData,e=g.matrixWorld.elements;
+    const d=Math.hypot(e[12]-cx,e[14]-cz),mid=d>(u.ffMid?nr*0.9:nr);
+    if(mid&&!u.ffMid&&u.ff===undefined){if(built>=6||(built>=1&&performance.now()-t0>3))continue;built++;}
     try{ffApply(g,mid);if(u.ffFz)ffWatch(g);}catch(e){op6Err(e);}}});
 // ---------------------------------------------------------------- O2: piezas sueltas fundidas por casillas de 64 m (niveles bajo y medio)
 // Cada edificio tiene pocas piezas de cada material (de media, 8 piezas repartidas en varios): fundirlas edificio a edificio apenas ahorra.
@@ -90,7 +100,7 @@ gfHook('341_figuras_de_una_malla',function(dt){if(!OP6ON||typeof state==='undefi
 // grupo para las paredes, los tejados, el detalle por distancia y lo tapado; si un grupo se oculta, sale de la escena o se mueve (épocas,
 // interiores, misiones), o una pieza se oculta, la casilla se deshace y vuelven las piezas.
 const MG6={cells:new Map(),bad:new Map(),q:[],t:0,chk:0,cx:null,cz:null,S:64,claim:new Map(),mv:new WeakSet(),re:0};   // mv: grupos que se han movido alguna vez (351: ya no entran, en vez de estropear toda su casilla)   // claim: grupo → casilla que lo tiene fundido (las de cerca y las lejanas de 351 no se pisan)
-function mg6Ok(m,top){if(!memElig(m)||m.isSkinnedMesh)return false;const G=m.geometry;if(!G.attributes.normal||G.attributes.position.count>400||G.attributes.position.count<3||G.attributes.uv2)return false;
+function mg6Ok(m,top){if(!memElig(m)||m.isSkinnedMesh)return false;const G=m.geometry;if(!G.attributes.normal||G.attributes.position.count>(MG6.maxV||400)||G.attributes.position.count<3||G.attributes.uv2)return false;   /* maxV: 352 deja piezas de hasta 2.000 vértices (estatuas de figura nueva) */
   for(let p=m.parent;p&&p!==top;p=p.parent){if(p.name||!p.visible||p.isSkinnedMesh||p.isBone)return false;for(const k in p.userData)if(!MEM_UD.has(k))return false;}return true;}
 const MG6_UD=new Set(['_cs','r23sh','cbL','instDone','noCol']);
 function mg6Top(o){if(o.parent!==scene||!o.visible||k11Dyn(o))return false;if(o.isMesh)return !o.children.length&&memElig(o);if(!o.isGroup&&o.type!=='Object3D')return false;
@@ -99,7 +109,7 @@ function mg6Build(key,groups){const B=new Map(),src=[];
   for(const top of groups){top.updateMatrixWorld(true);let n=0;
     top.traverse(m=>{if((m===top&&!top.isMesh)||!m.isMesh||!mg6Ok(m,top))return;const G=m.geometry,mt=m.material,uv=!!G.attributes.uv&&!!(mt.map||mt.normalMap||mt.bumpMap||mt.alphaMap),col=!!G.attributes.color;
       const k=mt.uuid+'|'+(uv?1:0)+(col?1:0)+(m.castShadow?1:0)+(m.receiveShadow?1:0);let b=B.get(k);if(!b)B.set(k,b={mt,uv,col,cs:m.castShadow,rs:m.receiveShadow,L:[]});b.L.push(m);n++;});
-    if(n)src.push({g:top,x:top.position.x,z:top.position.z,ry:top.rotation.y});}
+    if(n){const e=top.matrixWorld.elements;src.push({g:top,x:top.position.x,z:top.position.z,ry:top.rotation.y,nest:top.parent!==scene,wx:e[12],wz:e[14],wy:e[13]});}}
   for(const s of src)MG6.claim.set(s.g,key);
   const made=[],pieces=[],v=new THREE.Vector3(),nm=new THREE.Matrix3();
   for(const b of B.values()){if(b.L.length<4)continue;let nv=0,ni=0;for(const m of b.L){const G=m.geometry;nv+=G.attributes.position.count;ni+=G.index?G.index.count:G.attributes.position.count;}
@@ -120,12 +130,14 @@ function mg6Build(key,groups){const B=new Map(),src=[];
   const C={key,M:made,pieces,src};MG6.cells.set(key,C);OP6.grp++;OP6.pieces+=pieces.length;OP6.meshes+=made.length;return C;}
 function mg6Undo(C,bad){for(const s of C.src)if(MG6.claim.get(s.g)===C.key)MG6.claim.delete(s.g);for(const M of C.M){if(M.parent)M.parent.remove(M);try{M.geometry.dispose();}catch(e){}}for(const m of C.pieces)lySet(m,4,false);
   MG6.cells.delete(C.key);OP6.pieces-=C.pieces.length;OP6.meshes-=C.M.length;OP6.grp--;if(bad){MG6.bad.set(C.key,performance.now());OP6.undone=(OP6.undone||0)+1;}}
-function mg6Valid(C){const W=OP6.why||(OP6.why={});const no=k=>{W[k]=(W[k]||0)+1;return k;};for(const s of C.src){const g=s.g;if(g.parent!==scene){no('fuera');return 'fuera';}/* sacado por el descarte por distancia (113): se rehará al volver */if(!g.visible)return no('oculto');if(g.position.x!==s.x||g.position.z!==s.z||g.rotation.y!==s.ry){MG6.mv.add(g);return no('movido');}}
+function mg6Valid(C){const W=OP6.why||(OP6.why={});const no=k=>{W[k]=(W[k]||0)+1;return k;};for(const s of C.src){const g=s.g;if(s.nest){/* plan 30 fps (6/12): figuras dentro de un grupo (estatuas de 352) */if(!g.parent||!ffOn(g)){no('fuera');return 'fuera';}
+      for(let p=g;p&&p!==scene;p=p.parent)if(!p.visible)return no('oculto');const e=g.matrixWorld.elements;if(Math.abs(e[12]-s.wx)>0.01||Math.abs(e[13]-s.wy)>0.01||Math.abs(e[14]-s.wz)>0.01){MG6.mv.add(g);return no('movido');}continue;}
+    if(g.parent!==scene){no('fuera');return 'fuera';}/* sacado por el descarte por distancia (113): se rehará al volver */if(!g.visible)return no('oculto');if(g.position.x!==s.x||g.position.z!==s.z||g.rotation.y!==s.ry){MG6.mv.add(g);return no('movido');}}
   for(const m of C.pieces){if(!m.visible)return no('pieza oculta');if(!m.parent)return no('pieza quitada');}return true;}
 function mg6Tick(dt){let tier='alto';try{tier=k9Tier();}catch(e){}
   if(tier==='alto'){if(MG6.cells.size)for(const C of [...MG6.cells.values()])mg6Undo(C,false);return;}
   // vigilar las casillas hechas (cada medio segundo)
-  MG6.chk-=dt;if(MG6.chk<=0){MG6.chk=0.5;for(const C of [...MG6.cells.values()]){if(C.far)continue;let far=false;try{const s=C.src[0];far=Math.hypot(s.x-player.x,s.z-player.z)>290;/* 351 (6/12): antes 190 m */}catch(e){}if(far)mg6Undo(C,false);else{const r=mg6Valid(C);if(r!==true){mg6Undo(C,r!=='fuera'&&r!=='movido');if(r==='movido')MG6.cx=null;}}}}
+  MG6.chk-=dt;if(MG6.chk<=0){MG6.chk=0.5;for(const C of [...MG6.cells.values()]){if(C.far||C.stf)continue;/* las de estatuas (352) se vigilan allí: antes se deshacían a más de 290 m y 352 las rehacía cada 1,2 s */let far=false;try{const s=C.src[0];far=Math.hypot(s.x-player.x,s.z-player.z)>290;/* 351 (6/12): antes 190 m */}catch(e){}if(far)mg6Undo(C,false);else{const r=mg6Valid(C);if(r!==true){mg6Undo(C,r!=='fuera'&&r!=='movido');if(r==='movido')MG6.cx=null;}}}}
   if(Math.abs(player.x)>6000||Math.abs(player.z)>6000)return;
   MG6.t-=dt;if(MG6.t>0)return;MG6.t=0.7;const S=MG6.S;if(!MG6.q.length){MG6.re-=0.7;if(MG6.re<=0){MG6.re=5;MG6.cx=null;}}   // 351: lo que vuelve a la escena (113) también se funde
   if(MG6.cx===null||Math.hypot(player.x-MG6.cx,player.z-MG6.cz)>60){MG6.cx=player.x;MG6.cz=player.z;const R2=230*230,byC=new Map();

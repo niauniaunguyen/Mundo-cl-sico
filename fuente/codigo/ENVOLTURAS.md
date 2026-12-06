@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-442 funciones ampliadas, 850 capas.
+442 funciones ampliadas, 851 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -43,6 +43,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:26 · `273`:55 · `274`:35 · `900`:427 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |
 | `legHurt` | `210_mas_leyendas.js` | 4 | `253`:30 · `254`:123 · `280`:209 · `290`:110 |
+| `makePerson` | `009_personas.js` | 4 | `116`:318 · `184`:12 · `186`:81 · `341`:82 |
 | `metActions` | `276_metas.js` | 4 | `280`:263 · `332`:158 · `334`:183 · `343`:191 |
 | `pdData` | `162_panel_docente.js` | 4 | `166`:46 · `169`:21 · `180`:28 · `343`:184 |
 | `personWalk` | `052_las_nueve_musas_mnemosine_y.js` | 4 | `129`:80 · `146`:162 · `184`:55 · `319`:36 |
@@ -70,7 +71,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `jpBuild2` | `324_inscripciones_y_atletismo.js` | 3 | `332`:178 · `334`:188 · `343`:205 |
 | `jump` | `042_entrada.js` | 3 | `174`:35 · `253`:43 · `337`:33 |
 | `leyTick` | `208_portal_de_las_leyendas.js` | 3 | `210`:103 · `237`:74 · `280`:225 |
-| `makePerson` | `009_personas.js` | 3 | `116`:318 · `184`:12 · `186`:81 |
 | `mgPay` | `177_oficios.js` | 3 | `179`:39 · `211`:47 · `213`:108 |
 | `newDay` | `014_hud.js` | 3 | `090`:109 · `202`:61 · `337`:126 |
 | `pdRender` | `162_panel_docente.js` | 3 | `169`:23 · `180`:29 · `343`:185 |
@@ -84,7 +84,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `updateTorch` | `040_caballo.js` | 3 | `090`:88 · `201`:57 · `202`:63 |
 | `wxSpeed` | `090_el_tiempo.js` | 3 | `091`:31 · `097`:69 · `298`:66 |
 | `animal` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `093`:23 · `198`:26 |
-| `aqStep` | `189_calidad_automatica.js` | 2 | `331`:46 · `341`:159 |
+| `aqStep` | `189_calidad_automatica.js` | 2 | `331`:46 · `341`:171 |
 | `atDescOf` | `103_mirar_con_atencion.js` | 2 | `103`:33 · `103`:48 |
 | `atGround` | `127_mirar_con_atencion_3.js` | 2 | `146`:30 · `281`:103 |
 | `athensDecor` | `034_atenas.js` | 2 | `318`:87 · `900`:407 |
@@ -99,7 +99,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `dcK` | `291_optimizacion_4.js` | 2 | `294`:37 · `309`:26 |
 | `definePlaces` | `011_construccion_del_mundo.js` | 2 | `284`:21 · `900`:432 |
 | `defineSimple` | `012_escenarios_cuadrados.js` | 2 | `282`:14 · `900`:449 |
-| `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:93 · `900`:450 |
+| `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:99 · `900`:450 |
 | `eduReport` | `099_para_aprender_y_ensenar.js` | 2 | `106`:216 · `111`:140 |
 | `egxSetup` | `060_egipto_2.js` | 2 | `140`:98 · `900`:375 |
 | `fireStart` | `175_actividades_dinamicas.js` | 2 | `180`:65 · `218`:85 |
@@ -303,7 +303,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `int2Fade` | `204_puertas_a_interiores.js` | 1 | `336`:87 |
 | `int2Setup` | `204_puertas_a_interiores.js` | 1 | `208`:17 |
 | `introStep2` | `147_presentacion.js` | 1 | `219`:106 |
-| `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `341`:153 |
+| `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `341`:165 |
 | `jmDlg` | `211_jugar_mas.js` | 1 | `335`:77 |
 | `jmDone` | `211_jugar_mas.js` | 1 | `230`:76 |
 | `jpEvWin` | `324_inscripciones_y_atletismo.js` | 1 | `329`:71 |

@@ -8,11 +8,15 @@
 const STF={S:96,NEAR:60,t:0,chk:0,n:0};
 function stfTick(dt){let tier='alto';try{tier=k9Tier();}catch(e){}const off=tier==='alto'||/[?&]stf=0/.test(location.search);
   STF.chk-=dt;if(STF.chk<=0||off){STF.chk=0.5;for(const C of [...MG6.cells.values()]){if(!C.stf)continue;let bad=off;
-    if(!bad)for(const s of C.src){if(Math.hypot(s.x-player.x,s.z-player.z)<STF.NEAR||!!s.g.userData.flH!==s.fl){bad=true;break;}}
+    if(!bad)for(const s of C.src){if(Math.hypot(s.wx-player.x,s.wz-player.z)<STF.NEAR||!!s.g.userData.flH!==s.fl){bad=true;break;}}
     if(!bad&&mg6Valid(C)!==true)bad=true;if(bad)mg6Undo(C,false);}}
   if(off)return;STF.t-=dt;if(STF.t>0)return;STF.t=1.2;const by=new Map(),S=STF.S;
-  for(const s of STB.list){const g=s.g;if(!g||g.parent!==scene||!g.visible||g.userData.flH||MG6.claim.has(g))continue;if(Math.hypot(g.position.x-player.x,g.position.z-player.z)<STF.NEAR+10)continue;
-    const k='E'+Math.floor(g.position.x/S)+','+Math.floor(g.position.z/S);if(MG6.cells.has(k))continue;let L=by.get(k);if(!L)by.set(k,L=[]);L.push(g);}
-  const t0=performance.now();for(const[k,L]of by){if(performance.now()-t0>3)break;try{const C=mg6Build(k,L);if(C){C.stf=true;for(const s of C.src)s.fl=!!s.g.userData.flH;STF.n++;}}catch(e){op6Err(e);}}}
+  for(const s of STB.list){const g=s.g;if(!g||!g.parent||!g.visible||g.userData.flH||g.userData.ffMid||MG6.claim.has(g)||(g.parent!==scene&&!ffOn(g)))continue;const e=g.matrixWorld.elements;if(Math.hypot(e[12]-player.x,e[14]-player.z)<STF.NEAR+10)continue;   /* también las que van dentro de un grupo (6/12) */
+    const k='E'+Math.floor(e[12]/S)+','+Math.floor(e[14]/S);if(MG6.cells.has(k))continue;let L=by.get(k);if(!L)by.set(k,L=[]);L.push(g);}
+  const t0=performance.now();for(let[k,L]of by){if(performance.now()-t0>3)break;
+    // solo las estatuas que de verdad comparten materiales con las de su casilla (si cada una lleva los suyos, fundir por material
+    // apenas junta nada: esas las hace 341 con su copia de una malla, una llamada cada una)
+    const cnt=new Map();for(const g of L)g.traverse(m=>{if(m.isMesh&&m.material&&!Array.isArray(m.material))cnt.set(m.material.uuid,(cnt.get(m.material.uuid)||0)+1);});
+    L=L.filter(g=>{let n=0,s=0;g.traverse(m=>{if(m.isMesh&&m.material&&!Array.isArray(m.material)){n++;if(cnt.get(m.material.uuid)>=4)s++;}});return n&&s/n>=0.7;});if(!L.length)continue;try{MG6.maxV=2000;let C;try{C=mg6Build(k,L);}finally{MG6.maxV=0;}if(C){C.stf=true;for(const s of C.src)s.fl=!!s.g.userData.flH;STF.n++;}}catch(e){op6Err(e);}}}
 gfHook('352_estatuas_fundidas',function(dt){try{if(OP6ON&&typeof STB!=='undefined'&&typeof state!=='undefined'&&state&&ui!=='start'&&ui!=='episode')stfTick(dt);}catch(e){op6Err(e);}});
 function stfReport(){let n=0,p=0,m=0;for(const C of MG6.cells.values())if(C.stf){n++;p+=C.pieces.length;m+=C.M.length;}return 'Estatuas fundidas: '+n+' casillas · '+p+' piezas → '+m+' mallas';}

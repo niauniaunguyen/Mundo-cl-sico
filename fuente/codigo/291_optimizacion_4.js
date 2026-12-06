@@ -48,12 +48,14 @@ function dcTopsCheck(){const T=DC.topL;if(!T.length)return;for(let c=0;c<40;c++)
     if(!t.dyn&&dcTopMoved(t))t.dyn=true;if(t.dyn){T[DC.ti]=T[T.length-1];T.pop();}else DC.ti++;}}
 // ---------- 2. grupos instanciados sin descarte por la vista
 function dcImSphere(E){const im=E.im,a=im.instanceMatrix.array,n=im.count,G=im.geometry;if(!G.boundingSphere)G.computeBoundingSphere();
+  /* plan 30 fps, fuga (6/12): las del 320 llevan en la forma la esfera de todas las copias ya colocadas (centro a kilómetros del origen); aquí hace falta la de una sola copia */
+  const BS=E.ls||(E.ls=im.userData.memInst?new THREE.Box3().setFromBufferAttribute(G.attributes.position).getBoundingSphere(new THREE.Sphere()):G.boundingSphere);
   im.updateMatrixWorld(true);const W=im.matrixWorld;let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity,s=0;
   for(let i=0;i<n;i++){const o=i*16,sx=a[o]*a[o]+a[o+1]*a[o+1]+a[o+2]*a[o+2];if(sx===0)continue;const x=a[o+12],y=a[o+13],z=a[o+14];
     if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z;const sy=a[o+4]*a[o+4]+a[o+5]*a[o+5]+a[o+6]*a[o+6],sz=a[o+8]*a[o+8]+a[o+9]*a[o+9]+a[o+10]*a[o+10],m=Math.max(sx,sy,sz);if(m>s)s=m;}
   if(x0===Infinity){E.empty=true;return;}E.empty=false;
-  const gr=G.boundingSphere.radius*Math.sqrt(s)*W.getMaxScaleOnAxis();DC.v.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2).applyMatrix4(W);
-  E.c=E.c||new THREE.Vector3();E.c.copy(DC.v);E.r=Math.hypot(x1-x0,y1-y0,z1-z0)/2*W.getMaxScaleOnAxis()+gr+G.boundingSphere.center.length();
+  const gr=BS.radius*Math.sqrt(s)*W.getMaxScaleOnAxis();DC.v.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2).applyMatrix4(W);
+  E.c=E.c||new THREE.Vector3();E.c.copy(DC.v);E.r=Math.hypot(x1-x0,y1-y0,z1-z0)/2*W.getMaxScaleOnAxis()+gr+BS.center.length();
   E.lim=gr<3?1100:gr<12?2200:0;E.ver=im.instanceMatrix.version;E.cnt=im.count;E.wx=W.elements[12];E.wy=W.elements[13];E.wz=W.elements[14];}
 function dcImAdd(o){if(!o.isInstancedMesh||DC.imSet.has(o))return;DC.imSet.add(o);
   if(o.frustumCulled!==false||o.userData.noCull||o.userData.chunk||o.isSkinnedMesh)return;
@@ -64,11 +66,15 @@ function dcImAdd(o){if(!o.isInstancedMesh||DC.imSet.has(o))return;DC.imSet.add(o
 function dcImScan(){scene.traverse(dcImAdd);try{for(const e of CULL.reg)if(e.out&&!e.gone)e.o.traverse(dcImAdd);}catch(e){}}
 DC.newIm=[];{const B=THREE.InstancedMesh;class DcIM extends B{constructor(a,b,c){super(a,b,c);DC.newIm.push([this,performance.now()]);}}try{THREE.InstancedMesh=DcIM;}catch(e){}}
 function dcImPending(t){const L=DC.newIm;let w=0;for(let i=0;i<L.length;i++){const it=L[i];if(t-it[1]<2500&&L.length<5000){L[w++]=it;continue;}if(it[0].parent)dcImAdd(it[0]);}L.length=w;}
+function dcFogFar(){let f=camera.far||5000;try{if(scene.fog&&scene.fog.far)f=Math.min(f,scene.fog.far);}catch(e){}return f;}   /* plan 30 fps, fuga (6/12): más allá no se ve nada */
 function dcImEval(){const F=DC.fr,S=DC.sp,cp=camera.position;let w=0;
-  for(const E of DC.im){const im=E.im;if(!im.parent){if(E.out){lySet(im,1,false);DC.imHid--;}continue;}DC.im[w++]=E;if(E.dyn)continue;
-    const W=im.matrixWorld.elements;if(im.instanceMatrix.version!==E.ver||im.count!==E.cnt||W[12]!==E.wx||W[13]!==E.wy||W[14]!==E.wz){
-      if(++E.ch>4){E.dyn=true;if(E.out){lySet(im,1,false);E.out=false;DC.imHid--;}continue;}dcImSphere(E);}
-    let want=true;if(!E.empty&&E.r<1500){S.center.copy(E.c);S.radius=E.r+(im.castShadow?40:5);want=F.intersectsSphere(S)&&(!E.lim||cp.distanceTo(E.c)-E.r<E.lim*DC.k);}
+  for(const E of DC.im){const im=E.im;if(!im.parent){if(E.out){lySet(im,1,false);DC.imHid--;}continue;}DC.im[w++]=E;
+    const W=im.matrixWorld.elements,chg=im.instanceMatrix.version!==E.ver||im.count!==E.cnt||W[12]!==E.wx||W[13]!==E.wy||W[14]!==E.wz;
+    if(E.dyn){const tn=performance.now();if(chg&&tn-(E.t||0)>1000){E.t=tn;dcImSphere(E);}}   /* plan 30 fps, fuga (6/12): las que cambian a menudo ya no se dibujan siempre: lejos de verdad (pasada la niebla) se apartan */
+    else if(chg){if(++E.ch>4){E.dyn=true;if(E.out){lySet(im,1,false);E.out=false;DC.imHid--;}continue;}dcImSphere(E);}
+    let want=true;if(E.dyn){if(!E.empty&&E.r<1500)want=cp.distanceTo(E.c)-E.r<dcFogFar()+60;}
+    else if(!E.empty&&E.r<1500){S.center.copy(E.c);S.radius=E.r+(im.castShadow?40:5);want=F.intersectsSphere(S)&&(!E.lim||cp.distanceTo(E.c)-E.r<E.lim*DC.k)&&cp.distanceTo(E.c)-E.r<dcFogFar()+60;}
+    if(im.count===0)want=false;   /* plan 30 fps, fuga (6/12): sin copias, three.js r128 gasta igual una llamada */
     if(want&&E.out){lySet(im,1,false);E.out=false;DC.imHid--;}else if(!want&&!E.out&&(im.layers.mask&7)){lySet(im,1,true);E.out=true;DC.imHid++;}}
   DC.im.length=w;}
 // los cambios de copias se olvidan poco a poco: un grupo que cambia de vez en cuando (casas de una misión) no se marca como móvil

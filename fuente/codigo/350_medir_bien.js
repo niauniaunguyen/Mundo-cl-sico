@@ -31,8 +31,8 @@ function f0Break(){return new Promise(res=>{const R=renderer,f=R.renderBufferDir
     return f.apply(this,arguments);};
   const done=()=>{R.renderBufferDirect=f;const out={total:n};for(const[k,v]of Object.entries(C||{}).sort((a,b)=>b[1][0]-a[1][0]))out[k]=[v[0],Math.round(v[1]/1000)];res(out);};
   const tick=()=>{step++;if(step===1){C={};n=0;requestAnimationFrame(tick);}else done();};requestAnimationFrame(tick);
-  setTimeout(()=>{if(step<2){step=2;done();}},3000);});}
-{const f=rndMeasure;rndMeasure=function(){return f.apply(this,arguments).then(async r=>{try{r.desglose=await f0Break();}catch(e){}return r;});};}
+  setTimeout(()=>{if(step<2){step=2;done();}},6000);});}
+{const f=rndMeasure;rndMeasure=function(){return f.apply(this,arguments).then(async r=>{try{r.desglose=await f0Break();if(!r.desglose.total)r.desglose=await f0Break();   /* un tirón de más de 3 s dejaba la fila a cero (Partenón y Liceo en el informe 9) */}catch(e){}return r;});};}
 // tabla del desglose para el informe: filas = sitios y mecánicas, columnas = sistemas («llamadas · miles de triángulos»)
 function f0Table(rows,esc){rows=rows.filter(r=>r&&r.desglose);if(!rows.length)return '';const K=[];for(const r of rows)for(const k in r.desglose)if(k!=='total'&&!K.includes(k))K.push(k);
   K.sort((a,b)=>rows.reduce((s,r)=>s+((r.desglose[b]||[0])[0]),0)-rows.reduce((s,r)=>s+((r.desglose[a]||[0])[0]),0));
