@@ -349,4 +349,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `341_optimizacion_6.js` | 172 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
 | `342_graficos_10.js` | 126 | GRÁFICOS 10 (5/12): diez mejoras |
 | `343_jugabilidad_11.js` | 211 | JUGABILIDAD 11 (5/12): nueve oficios y retos |
+| `344_personajes_9_datos.js` | 4 | PERSONAJES 9: fichas de las 20 caras nuevas (generado por herramientas/blender/caras_nuevas.py) |
+| `345_personajes_9.js` | 338 | PERSONAJES 9: terracota viva (6/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

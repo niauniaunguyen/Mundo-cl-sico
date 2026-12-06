@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-423 funciones ampliadas, 822 capas.
+426 funciones ampliadas, 828 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -50,6 +50,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
 | `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
 | `atTick` | `085_mirar_con_atencion.js` | 3 | `100`:144 · `134`:24 · `281`:63 |
+| `bp1Mat` | `269_figuras_optimizadas.js` | 3 | `322`:21 · `339`:38 · `345`:132 |
 | `bpConv` | `196_multitudes_con_modelos.js` | 3 | `196`:78 · `218`:20 · `320`:85 |
 | `bpSwap` | `184_personajes_blender.js` | 3 | `196`:28 · `308`:20 · `339`:85 |
 | `closeDialog` | `015_dialogo.js` | 3 | `080`:145 · `322`:34 · `335`:159 |
@@ -89,11 +90,11 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `athensDecor` | `034_atenas.js` | 2 | `318`:87 · `900`:407 |
 | `atShow` | `085_mirar_con_atencion.js` | 2 | `100`:143 · `134`:23 |
 | `betterTrees` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `159`:60 · `183`:49 |
-| `bp1Mat` | `269_figuras_optimizadas.js` | 2 | `322`:21 · `339`:38 |
 | `bpTick` | `184_personajes_blender.js` | 2 | `214`:119 · `217`:32 |
 | `buildAvatar` | `040_caballo.js` | 2 | `101`:52 · `900`:411 |
 | `buildDaedalus` | `047_dedalo_encerrado_en_su_propio.js` | 2 | `247`:42 · `900`:366 |
 | `buildGeoGR` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `125`:11 · `900`:412 |
+| `buildSpheres` | `038_esferas_de_sueno.js` | 2 | `345`:329 · `900`:370 |
 | `colSetup` | `086_el_anfiteatro_flavio_por_dentro.js` | 2 | `120`:138 · `900`:405 |
 | `dcK` | `291_optimizacion_4.js` | 2 | `294`:37 · `309`:26 |
 | `definePlaces` | `011_construccion_del_mundo.js` | 2 | `284`:21 · `900`:432 |
@@ -135,6 +136,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `premHTML` | `252_premios_leyendas.js` | 2 | `253`:63 · `280`:258 |
 | `profeOpen` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `162`:32 · `180`:41 |
 | `progAct` | `076_progresion.js` | 2 | `083`:82 · `090`:104 |
+| `pvStart` | `322_personas_vivas.js` | 2 | `339`:54 · `345`:142 |
 | `rdAct` | `095_los_caminos_mas_vivos.js` | 2 | `095`:69 · `098`:81 |
 | `rwDiscover` | `077_game_feel_3.js` | 2 | `226`:119 · `337`:120 |
 | `sfxCoin` | `004_sonido_sintesis_sin_archivos.js` | 2 | `077`:24 · `337`:122 |
@@ -167,6 +169,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `atGlowSet` | `100_paredes_solidas_en_todos_los.js` | 1 | `103`:19 |
 | `atPick` | `085_mirar_con_atencion.js` | 1 | `127`:85 |
 | `atUpdate` | `085_mirar_con_atencion.js` | 1 | `100`:142 |
+| `bark` | `015_dialogo.js` | 1 | `345`:312 |
 | `birdMesh` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `242`:22 |
 | `boatExit` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:500 |
 | `boatTick` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:499 |
@@ -206,7 +209,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `buildSocial` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:425 |
 | `buildSouthSlope` | `011_construccion_del_mundo.js` | 1 | `900`:426 |
 | `buildSparta` | `035_esparta_386_a_c_y.js` | 1 | `310`:11 |
-| `buildSpheres` | `038_esferas_de_sueno.js` | 1 | `900`:370 |
 | `buildThebes` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `307`:39 |
 | `buildTorches` | `011_construccion_del_mundo.js` | 1 | `900`:428 |
 | `buildTour` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:371 |
@@ -227,6 +229,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `defineMainlandLayout` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `307`:26 |
 | `defineRiversGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:433 |
 | `delfosPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:374 |
+| `dlvPutPor` | `335_dialogos_vivos.js` | 1 | `345`:314 |
 | `dogMake` | `179_coleccionar.js` | 1 | `257`:169 |
 | `dogTick` | `179_coleccionar.js` | 1 | `216`:139 |
 | `drawMap` | `020_plano.js` | 1 | `151`:12 |
@@ -346,6 +349,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `openSphere` | `038_esferas_de_sueno.js` | 1 | `330`:184 |
 | `origen` | `053_forastero_a.js` | 1 | `276`:28 |
 | `ovidSetup` | `075_las_metamorfosis_de_ovidio_libros.js` | 1 | `900`:388 |
+| `p8Reg` | `339_personas_8.js` | 1 | `345`:224 |
 | `pad` | `011_construccion_del_mundo.js` | 1 | `188`:35 |
 | `personMat` | `009_personas.js` | 1 | `183`:18 |
 | `phCaption` | `086_el_anfiteatro_flavio_por_dentro.js` | 1 | `151`:81 |
@@ -362,7 +366,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `prjList` | `262_parejas_de_repaso.js` | 1 | `266`:111 |
 | `prjTalk` | `262_parejas_de_repaso.js` | 1 | `271`:103 |
 | `progSetup` | `076_progresion.js` | 1 | `900`:390 |
-| `pvStart` | `322_personas_vivas.js` | 1 | `339`:54 |
 | `qAdd` | `048_cualidades_del_personaje_y_amistades.js` | 1 | `337`:119 |
 | `qcSetup` | `082_canteras_y_pigmentos.js` | 1 | `900`:391 |
 | `rawH` | `001_terreno.js` | 1 | `273`:39 |
