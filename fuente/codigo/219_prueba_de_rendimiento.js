@@ -6,7 +6,12 @@
 // La primera vez recarga la página para que el medidor de funciones (128) quede activo desde el arranque; después empieza sola al jugar.
 const RND={on:false,step:'',log:[],shots:[],ab:[],box:null,rT:0,rN:0,rMax:0,fT:0,fN:0};
 // todo el fotograma del juego (lógica + dibujo): lo que falta hasta el tiempo entre imágenes es la gráfica o el navegador
-{const f=frame;frame=function(){if(!RND.on&&!RND.meas)return f.apply(this,arguments);const t=performance.now();try{return f.apply(this,arguments);}finally{RND.fT+=performance.now()-t;RND.fN++;}};}
+{const f=frame;frame=function(){if(!RND.on&&!RND.meas)return f.apply(this,arguments);const t=performance.now();try{return f.apply(this,arguments);}catch(e){rndErr(e,'fotograma');throw e;}finally{RND.fT+=performance.now()-t;RND.fN++;}};}
+// errores durante la prueba (séptimo informe: en dos mecánicas el fotograma no llegaba a dibujar, 45 «imágenes»/s con 0 ms de dibujo)
+RND.errs=new Map();RND.errAt='';
+function rndErr(e,where){try{const st=String(e&&e.stack||'').split('\n').slice(1,4).map(l=>l.trim().replace(/^at /,'').replace(/\(?(https?:)?[^\s()]*\/([^/\s()]+):(\d+):(\d+)\)?/,'@$3:$4')).join(' < ');
+  const k=(where||'')+': '+String(e&&e.message||e).slice(0,160)+(st?' · '+st.slice(0,240):'');const E=RND.errs.get(k)||{n:0,en:RND.errAt||RND.step||''};E.n++;RND.errs.set(k,E);}catch(x){}}
+addEventListener('error',ev=>{if(RND.on||RND.meas)rndErr(ev.error||ev.message,'página');});
 function rndFlag(v){try{if(v===undefined)return localStorage.getItem('nostos-rend');if(v)localStorage.setItem('nostos-rend',v);else localStorage.removeItem('nostos-rend');}catch(e){return null;}}
 // tiempo que tarda cada orden de dibujo (lo que la CPU pasa preparando el fotograma para la tarjeta gráfica)
 {const f=renderer.render.bind(renderer);renderer.render=function(s,c){if(!RND.on&&!RND.meas)return f(s,c);const t=performance.now();f(s,c);const d=performance.now()-t;RND.rT+=d;RND.rN++;if(d>RND.rMax)RND.rMax=d;};}
@@ -44,7 +49,7 @@ async function rndRun(){if(RND.on)return;RND.on=true;RND.log=[];RND.shots=[];RND
     rndBanner('Prueba de rendimiento: espera a que carguen los personajes… <b>No toques nada.</b>');
     for(let i=0;i<40&&!(BP.ready&&(!BPH.N||Object.keys(BPH.tpl).length>=3));i++)await rndWait(1500);
     const st=rndStations();
-    for(let i=0;i<st.length;i++){const p=st[i];rndBanner('Prueba de rendimiento · sitio '+(i+1)+' de '+st.length+': '+(p.name||p.id)+'<br>No toques nada.');
+    for(let i=0;i<st.length;i++){const p=st[i];RND.errAt='sitio: '+(p.name||p.id);rndBanner('Prueba de rendimiento · sitio '+(i+1)+' de '+st.length+': '+(p.name||p.id)+'<br>No toques nada.');
       clock.h=11;rndGo(p,[18,18]);await rndWait(10000);const r=await rndMeasure(8000);r.sitio=p.name||p.id;RND.log.push(r);await rndShot(r.sitio,420);}
     // ¿qué ajuste ayuda más? En el primer sitio, cada cambio por separado y luego todos juntos
     const p0=st[0];if(p0){rndGo(p0,[18,18]);await rndWait(4000);rndBanner('Prueba de rendimiento · comparando ajustes…<br>No toques nada.');
@@ -53,9 +58,9 @@ async function rndRun(){if(RND.on)return;RND.on=true;RND.log=[];RND.shots=[];RND
       const tests=[['Sin sombras',()=>{sun.castShadow=false;},()=>{sun.castShadow=sh;}],['Sin efectos de luz',()=>{if(typeof GFX!=='undefined')GFX.on=false;},()=>{if(typeof GFX!=='undefined')GFX.on=gf;}],
         ['Resolución más baja (×0,75)',()=>{renderer.setPixelRatio(pr*0.75);},()=>{renderer.setPixelRatio(pr);}],['Menos personas detalladas (20)',()=>{BP.K=Math.min(k,20);},()=>{BP.K=k;}],
         ['Todo lo anterior junto',()=>{sun.castShadow=false;if(typeof GFX!=='undefined')GFX.on=false;renderer.setPixelRatio(pr*0.75);BP.K=Math.min(k,20);},()=>{sun.castShadow=sh;if(typeof GFX!=='undefined')GFX.on=gf;renderer.setPixelRatio(pr);BP.K=k;}]];
-      for(const [n,on,off] of tests){try{on();await rndWait(2500);RND.ab.push([n,await rndMeasure(6000)]);}finally{off();}await rndWait(1500);}
+      for(const [n,on,off] of tests){RND.errAt='ajuste: '+n;try{on();await rndWait(2500);RND.ab.push([n,await rndMeasure(6000)]);}finally{off();}await rndWait(1500);}
       // personajes de cerca (para revisar brazos, barba y ropa en este ordenador)
-      rndBanner('Prueba de rendimiento · fotos de los personajes de cerca…');
+      rndBanner('Prueba de rendimiento · fotos de los personajes de cerca…');RND.errAt='fotos de personajes';
       const Pl=player,fx=-Math.sin(Pl.yaw),fz=-Math.cos(Pl.yaw),sx=Math.cos(Pl.yaw),sz=-Math.sin(Pl.yaw),made=[];
       const kinds=MODE==='roma'?[['tunicado',{scale:0.85}],['togado',{}],['romana',{}],['legionario',{}]]:[['obrero',{scale:0.85}],['ciudadano',{}],['mujer',{}],['hoplita',{}]];
       kinds.forEach(([k,c],j)=>{try{const g=bpMake(k,c);if(!g)return;const o=(j-1.5)*0.85,x=Pl.x+fx*2.6+sx*o,z=Pl.z+fz*2.6+sz*o;g.position.set(x,floorAt(x,z),z);g.rotation.y=Pl.yaw;scene.add(g);made.push(g);}catch(e){}});
@@ -77,8 +82,9 @@ async function rndReport(sys){const esc=s=>String(s).replace(/&/g,'&amp;').repla
     (RND.mec&&RND.mec.length?'<h2>Mecánicas</h2><p>Cada una: los 3 primeros segundos («entrada»: el tirón de cargar o construir lo nuevo) y luego 7 s moviéndose.</p><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Mecánica</th><th>FPS medios</th><th>FPS en el 1 % peor</th><th>Peor fotograma (ms)</th><th>Entrada: peor fotograma (ms)</th><th>Entrada: FPS</th><th>Fotograma del juego (ms)</th><th>Dibujo (ms)</th><th>Gráfica (ms)</th><th>Llamadas</th><th>Triángulos (miles)</th><th>Mallas animadas</th><th>Nota</th></tr>'+RND.mec.map(r=>'<tr>'+[r.mec,r.fps,r.fps1pc,r.msPeor,r.entradaPeorMs,r.entradaFps,r.bucleMs,r.dibujoMs,r.graficaMs,r.llamadas,r.triangulosK,r.mallasConEsqueleto,r.nota||''].map(v=>'<td>'+esc(v===undefined?'—':v)+'</td>').join('')+'</tr>').join('')+'</table>':'')+
     '<h2>¿Qué ajuste ayuda más?</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Ajuste</th><th>FPS medios</th><th>FPS en el 1 % peor</th><th>Dibujo (ms)</th><th>Fotograma del juego (ms)</th><th>Gráfica (ms)</th></tr>'+RND.ab.map(([n,r])=>'<tr><td>'+esc(n)+'</td><td>'+r.fps+'</td><td>'+r.fps1pc+'</td><td>'+r.dibujoMs+'</td><td>'+(r.bucleMs===undefined?'—':r.bucleMs)+'</td><td>'+(r.graficaMs===undefined?'—':r.graficaMs)+'</td></tr>').join('')+'</table>'+
     '<h2>Funciones que más tardan</h2>'+(typeof SEAL2!=='undefined'?'<p>Sellado de paredes: '+(SEAL2.done?'terminado':'en marcha')+' · pasadas '+(SEAL2.runs||1)+' · zonas '+(SEAL2.zones||1)+' · muros '+(SEAL2.n.box+SEAL2.n.seg+SEAL2.n.circ)+'</p>':'')+(typeof p11Report2==='function'?'<p>'+esc(p11Report2())+'</p>':'')+RND.log.concat(RND.mec||[]).filter(r=>r.sitio||r.funcionesLentas).map(r=>'<h3>'+esc(r.sitio||r.mec||'')+'</h3><pre style="white-space:pre-wrap;font-size:12px">'+esc(r.funcionesLentas||r.error||'')+'</pre>').join('')+
+    (RND.errs&&RND.errs.size?'<h2>Errores durante la prueba</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:12px"><tr><th>Veces</th><th>Dónde estaba la prueba</th><th>Error</th></tr>'+[...RND.errs].sort((a,b)=>b[1].n-a[1].n).slice(0,30).map(([k,E])=>'<tr><td>'+E.n+'</td><td>'+esc(E.en)+'</td><td>'+esc(k)+'</td></tr>').join('')+'</table>':'<h2>Errores durante la prueba</h2><p>Ninguno.</p>')+
     '<h2>Capturas</h2>'+RND.shots.map(s=>'<figure><img src="'+s.img+'" style="max-width:100%"><figcaption>'+esc(s.name)+'</figcaption></figure>').join('')+
-    '<h2>Datos</h2><pre id="datos" style="white-space:pre-wrap;font-size:11px">'+esc(JSON.stringify({sys,carga:RND.tl,vuelo:RND.vuelo||RND.vueloNo,sitios:RND.log,mecanicas:RND.mec||[],ajustes:RND.ab},null,1))+'</pre></body>';
+    '<h2>Datos</h2><pre id="datos" style="white-space:pre-wrap;font-size:11px">'+esc(JSON.stringify({sys,carga:RND.tl,vuelo:RND.vuelo||RND.vueloNo,sitios:RND.log,mecanicas:RND.mec||[],ajustes:RND.ab,errores:[...(RND.errs||new Map())].map(([k,E])=>[E.n,E.en,k])},null,1))+'</pre></body>';
   const fn='rendimiento_nostos_'+MODE+'.html';
   const save=async()=>{try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:fn,data:html});return;}}catch(e){}
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();};
