@@ -75,7 +75,7 @@ async function rndReport(sys){const esc=s=>String(s).replace(/&/g,'&amp;').repla
     '<h2>Vuelo de entrada</h2>'+(RND.vuelo?'<table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Duración (s)</th><th>FPS medios</th><th>FPS en el 1 % peor</th><th>Peor fotograma (ms)</th><th>Fotograma del juego (ms)</th><th>Dibujo (ms)</th><th>Gráfica (ms)</th><th>Llamadas</th><th>Triángulos (miles)</th></tr><tr>'+[RND.vuelo.duracionS,RND.vuelo.fps,RND.vuelo.fps1pc,RND.vuelo.msPeor,RND.vuelo.bucleMs,RND.vuelo.dibujoMs,RND.vuelo.graficaMs,RND.vuelo.llamadas,RND.vuelo.triangulosK].map(v=>'<td>'+esc(v===undefined?'—':v)+'</td>').join('')+'</tr></table><pre style="white-space:pre-wrap;font-size:12px">'+esc(RND.vuelo.funcionesLentas||'')+'</pre>':'<p>'+esc(RND.vueloNo||'No se midió.')+'</p>')+
     '<h2>Por sitios</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr>'+cols.map(c=>'<th>'+cn[c]+'</th>').join('')+'</tr>'+RND.log.map(tr).join('')+'</table>'+
     '<h2>¿Qué ajuste ayuda más?</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Ajuste</th><th>FPS medios</th><th>FPS en el 1 % peor</th><th>Dibujo (ms)</th><th>Fotograma del juego (ms)</th><th>Gráfica (ms)</th></tr>'+RND.ab.map(([n,r])=>'<tr><td>'+esc(n)+'</td><td>'+r.fps+'</td><td>'+r.fps1pc+'</td><td>'+r.dibujoMs+'</td><td>'+(r.bucleMs===undefined?'—':r.bucleMs)+'</td><td>'+(r.graficaMs===undefined?'—':r.graficaMs)+'</td></tr>').join('')+'</table>'+
-    '<h2>Funciones que más tardan</h2>'+RND.log.map(r=>'<h3>'+esc(r.sitio||'')+'</h3><pre style="white-space:pre-wrap;font-size:12px">'+esc(r.funcionesLentas||r.error||'')+'</pre>').join('')+
+    '<h2>Funciones que más tardan</h2>'+(typeof SEAL2!=='undefined'?'<p>Sellado de paredes: '+(SEAL2.done?'terminado':'en marcha')+' · pasadas '+(SEAL2.runs||1)+' · zonas '+(SEAL2.zones||1)+' · muros '+(SEAL2.n.box+SEAL2.n.seg+SEAL2.n.circ)+'</p>':'')+RND.log.map(r=>'<h3>'+esc(r.sitio||'')+'</h3><pre style="white-space:pre-wrap;font-size:12px">'+esc(r.funcionesLentas||r.error||'')+'</pre>').join('')+
     '<h2>Capturas</h2>'+RND.shots.map(s=>'<figure><img src="'+s.img+'" style="max-width:100%"><figcaption>'+esc(s.name)+'</figcaption></figure>').join('')+
     '<h2>Datos</h2><pre id="datos" style="white-space:pre-wrap;font-size:11px">'+esc(JSON.stringify({sys,carga:RND.tl,vuelo:RND.vuelo||RND.vueloNo,sitios:RND.log,ajustes:RND.ab},null,1))+'</pre></body>';
   const fn='rendimiento_nostos_'+MODE+'.html';
@@ -119,10 +119,11 @@ function rndPoll(){try{
 if(rndFlag()){RND.poll=setInterval(rndPoll,200);
   {const f=vueloOK;vueloOK=function(){return rndFlag()?true:f.apply(this,arguments);};}
   {const f=startGame;startGame=function(){rndMark('pulsado Historia / Libre');rndBanner('Prueba de rendimiento en marcha: <b>no toques nada</b>. Si sale el cuadro del nombre, ciérralo y sigue sin tocar.');return f.apply(this,arguments);};}
-  (async()=>{while(!(typeof ui!=='undefined'&&ui==='play'&&RND.tlSeen.has('pulsado Historia / Libre')))await rndWait(250);
+  (async()=>{while(!RND.tlSeen.has('pulsado Historia / Libre'))await rndWait(100);   // el vuelo empieza antes de que ui sea 'play' (quinto informe: no se midió)
     // el vuelo espera a que se cierre el cuadro del nombre en una partida nueva: hasta 90 s
     const t0=performance.now();while(!VUELO.on&&performance.now()-t0<90000)await rndWait(100);
     if(VUELO.on){RND.meas=true;try{RND.vuelo=await rndMeasure(120000,()=>VUELO.on);}finally{RND.meas=false;}rndMark('vuelo de entrada: termina');}
     else RND.vueloNo='El vuelo de entrada no empezó en 90 s (¿quedó abierto el cuadro del nombre?).';
+    {const t1=performance.now();while(!(typeof ui!=='undefined'&&ui==='play')&&performance.now()-t1<60000)await rndWait(250);}
     await rndWait(3000);await rndRun();setTimeout(()=>clearInterval(RND.poll),1000);})();}
 {const f=gmDo;gmDo=function(k){if(k==='rend'){try{gmClose&&gmClose();}catch(e){}rndStart();return;}return f.apply(this,arguments);};}

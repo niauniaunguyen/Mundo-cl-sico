@@ -13,19 +13,22 @@ function seal2Skip(o){for(let p=o;p;p=p.parent){if(!p.visible)return true;const 
   if(typeof BOAT!=='undefined'&&BOAT.g&&seal2In(o,BOAT.g))return true;return false;}
 function seal2In(o,g){for(let p=o;p;p=p.parent)if(p===g)return true;return false;}
 // recoge las piezas candidatas: caja orientada en planta de cada malla o instancia
-function seal2Cands(){const out=new Map(),m=new THREE.Matrix4(),c=new THREE.Vector3(),ax=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],ext=[0,0,0];
-  scene.updateMatrixWorld(true);
+// cen {x,z,R}: solo las piezas de esa zona (quinto informe del mini-PC: con toda la ciudad eran 16.564 piezas y la primera pasada
+// no terminaba en toda la prueba, 3-4 ms de cada fotograma). Las matrices ya están al día del último dibujo.
+function seal2Cands(cen){const out=new Map(),m=new THREE.Matrix4(),c=new THREE.Vector3(),ax=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],ext=[0,0,0],pv=new THREE.Vector3();
+  const R2=cen?cen.R*cen.R:0,far=(x,z,r)=>cen&&(x-cen.x)**2+(z-cen.z)**2>(cen.R+r)*(cen.R+r);
   scene.traverse(o=>{if(!o.isMesh||!o.geometry||!o.geometry.attributes||!o.geometry.attributes.position||o.isSkinnedMesh)return;if(seal2Skip(o))return;
     const mt=Array.isArray(o.material)?o.material[0]:o.material;if(!mt||(mt.transparent&&mt.opacity<0.9)||mt.isSpriteMaterial||mt.isPointsMaterial||mt.wireframe)return;
     const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;if(!isFinite(bb.min.x))return;
-    const one=(mw,i)=>{bb.getCenter(c).applyMatrix4(mw);mw.extractBasis(ax[0],ax[1],ax[2]);ext[0]=(bb.max.x-bb.min.x)/2;ext[1]=(bb.max.y-bb.min.y)/2;ext[2]=(bb.max.z-bb.min.z)/2;
+    if(cen&&!o.isInstancedMesh){const e=o.matrixWorld.elements;if(far(e[12],e[14],(g.boundingSphere?g.boundingSphere.radius:bb.max.distanceTo(bb.min))*Math.max(1,o.matrixWorld.getMaxScaleOnAxis())+80))return;}
+    const one=(mw,i)=>{bb.getCenter(c).applyMatrix4(mw);if(cen&&(c.x-cen.x)**2+(c.z-cen.z)**2>R2)return;mw.extractBasis(ax[0],ax[1],ax[2]);ext[0]=(bb.max.x-bb.min.x)/2;ext[1]=(bb.max.y-bb.min.y)/2;ext[2]=(bb.max.z-bb.min.z)/2;
       const L=k=>ax[k].length()||1,ord=[0,1,2].sort((p,q)=>Math.abs(ax[p].y)/L(p)-Math.abs(ax[q].y)/L(q)),v=ord[2];if(Math.abs(ax[v].y)/L(v)<0.97)return;
       const hv=Math.abs(ax[v].y)*ext[v],y0=c.y-hv,y1=c.y+hv;if(y1-y0<1.4)return;
       const hw=k=>2*ext[k]*Math.hypot(ax[k].x,ax[k].z);let h1=ord[0],h2=ord[1];if(hw(h1)<hw(h2)){const t=h1;h1=h2;h2=t;}   // h1: eje largo
       const w=hw(h1),d=hw(h2);if(d<0.08||w<0.25||w>70)return;if(d<3&&w<1.2&&w/d>2.2)return;   // puertas y tablas sueltas
       const gr=terrainH(c.x,c.z),fl=floorAt(c.x,c.z);if(!(Math.abs(y0-gr)<1.3||Math.abs(y0-fl)<1.3||(y0<gr&&y1>gr+1.6)))return;if(fl>y1-0.5)return;
       out.set(o.uuid+'#'+i,{o,i,mw:mw.clone(),x:c.x,z:c.z,y0,y1,w,d,v,h1,h2,ay:ax[v].y,a:Math.atan2(ax[h1].z,ax[h1].x)});};
-    if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);one(m.clone().premultiply(o.matrixWorld),i);}}else one(o.matrixWorld,-1);});
+    if(o.isInstancedMesh){const A=o.instanceMatrix.array;for(let i=0;i<o.count;i++){if(cen){pv.set(A[i*16+12],A[i*16+13],A[i*16+14]).applyMatrix4(o.matrixWorld);if(far(pv.x,pv.z,80))continue;}o.getMatrixAt(i,m);one(m.clone().premultiply(o.matrixWorld),i);}}else one(o.matrixWorld,-1);});
   return out;}
 // ¿esta pieza ya frena al jugador? (su contorno tiene colisión o está encerrada por colisiones en todas direcciones)
 function seal2Covered(P){const ca=Math.cos(P.a),sa=Math.sin(P.a),W=(lx,lz)=>[P.x+lx*ca-lz*sa,P.z+lx*sa+lz*ca];let pts=[];
@@ -53,7 +56,7 @@ function seal2Enclosed(x,z,R){for(let k=0;k<8;k++){const an=k/8*TAU,ux=Math.cos(
 function seal2Dyn(o){const u=o.userData;if(!u)return false;return !!(u.noSeal||u.avn||u.arms||u.walk||u.anim||u.pose||u.legs||u.wings||u.noCol||u.veg||u.tick||u.dir||u.seg||u.p8||u.bp||u.dog||o.isPoints||o.isSprite||o.isLine);}
 function seal2Count(){let n=0;for(const c of scene.children)if(!seal2Dyn(c))n++;if(typeof CULL!=='undefined')for(const e of CULL.reg)if(e.out&&!e.gone&&!seal2Dyn(e.o))n++;return n;}
 function seal2Run(prev){const it=seal2Job(prev);let r;do{r=it.next();}while(!r.done);return SEAL2.n;}
-function* seal2Job(prev){const C=seal2Cands(),ppl=seal2People(),lp=new THREE.Vector3(),ln=new THREE.Vector3();let nb=0,ns=0,nc=0;const A=SEAL2.added=SEAL2.added||[];const FOUND=[];SEAL2.fdone=SEAL2.fdone||new Set();
+function* seal2Job(prev){const C=seal2Cands(SEAL2.cen),ppl=seal2People(),lp=new THREE.Vector3(),ln=new THREE.Vector3();let nb=0,ns=0,nc=0;const A=SEAL2.added=SEAL2.added||[];const FOUND=[];SEAL2.fdone=SEAL2.fdone||new Set();
   // donde un camino cruza un muro hay paso (una puerta, una escalera): el eje de los caminos no se cierra nunca
   const RG=new Map(),RC=10;for(const R of ROADS){const p=R.pts,hw=Math.max(1.5,(R.w||3)/2+0.5);for(let i=0;i+1<p.length;i++){const ax=p[i][0],az=p[i][1],bx=p[i+1][0],bz=p[i+1][1],L=Math.hypot(bx-ax,bz-az);for(let u=0;u<=L;u+=1.5){const x=ax+(bx-ax)*u/(L||1),z=az+(bz-az)*u/(L||1),k=Math.floor(x/RC)+','+Math.floor(z/RC);let a=RG.get(k);if(!a)RG.set(k,a=[]);a.push(x,z,hw);}}}
   const onRoad=(x,z)=>{const i0=Math.floor(x/RC),j0=Math.floor(z/RC);for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++){const a=RG.get(i+','+j);if(!a)continue;for(let q=0;q<a.length;q+=3)if((x-a[q])**2+(z-a[q+1])**2<a[q+2]*a[q+2])return true;}return false;};
@@ -91,13 +94,18 @@ function* seal2Job(prev){const C=seal2Cands(),ppl=seal2People(),lp=new THREE.Vec
   {const p={x:player.x,z:player.z};resolve(p,0.35);player.x=p.x;player.z=p.z;}
   return SEAL2.n;}
 // en dos tiempos: una foto de las piezas al segundo de juego y el sellado al segundo siguiente, con las que no se han movido
+// por zonas: se sella lo que hay a 150 m del jugador; cuando se aleja 70 m del centro de la última pasada, otra pasada (solo con las
+// piezas que no se han visto todavía: 259 las apunta)
+const SEAL2_R=150,SEAL2_STEP=70;
 function seal2Tick(dt){if(!state)return;
-  if(SEAL2.done){SEAL2.ck=(SEAL2.ck||0)+dt;if(SEAL2.ck<6)return;SEAL2.ck=0;const n=seal2Count();if(SEAL2.nch===undefined){SEAL2.nch=n;return;}
+  if(SEAL2.done){SEAL2.ck=(SEAL2.ck||0)+dt;if(SEAL2.ck<(SEAL2.cen?2:6))return;SEAL2.ck=0;
+    if(SEAL2.cen&&Math.hypot(player.x-SEAL2.cen.x,player.z-SEAL2.cen.z)>SEAL2_STEP&&performance.now()-(SEAL2.last||0)>5000){SEAL2.done=false;SEAL2.t=0;SEAL2.last=performance.now();SEAL2.runs=(SEAL2.runs||1)+1;SEAL2.zones=(SEAL2.zones||1)+1;return;}
+    if((SEAL2.ck2=(SEAL2.ck2||0)+1)%3)return;const n=seal2Count();if(SEAL2.nch===undefined){SEAL2.nch=n;return;}
     if(Math.abs(n-SEAL2.nch)>=3&&performance.now()-(SEAL2.last||0)>30000){SEAL2.nch=n;SEAL2.done=false;SEAL2.t=0;SEAL2.last=performance.now();SEAL2.runs=(SEAL2.runs||1)+1;}return;}   // hay construcciones nuevas (un interior, un destino): otra pasada
   SEAL2.t+=dt;
-  if(!SEAL2.snap&&SEAL2.t>1){try{SEAL2.snap=seal2Cands();}catch(e){SEAL2.done=true;console.warn('seal2',e);}return;}
+  if(!SEAL2.snap&&SEAL2.t>1){try{SEAL2.cen={x:player.x,z:player.z,R:SEAL2_R};SEAL2.snap=seal2Cands(SEAL2.cen);}catch(e){SEAL2.done=true;console.warn('seal2',e);}return;}
   if(SEAL2.snap&&SEAL2.t>2&&SEAL2.ms&&SEAL2.ms<=2&&ui==='play'&&((SEAL2.fr=(SEAL2.fr||0)+1)&1))return;   // equipos modestos (258): una imagen sí y otra no
-  if(SEAL2.snap&&SEAL2.t>2){if(!SEAL2.job)SEAL2.job=seal2Job(SEAL2.snap);const t0=performance.now(),bud=SEAL2.ms||(ui==='play'?(SEAL2.runs>1?2.5:6):40);let r;try{do{r=SEAL2.job.next();}while(!r.done&&performance.now()-t0<bud);}catch(e){console.warn('seal2',e);r={done:true};}
+  if(SEAL2.snap&&SEAL2.t>2){if(!SEAL2.job)SEAL2.job=seal2Job(SEAL2.snap);const t0=performance.now(),bud=SEAL2.ms||(ui==='play'||(typeof VUELO!=='undefined'&&VUELO.on)?(SEAL2.runs>1?2.5:6):40);let r;try{do{r=SEAL2.job.next();}while(!r.done&&performance.now()-t0<bud);}catch(e){console.warn('seal2',e);r={done:true};}
     if(r.done){SEAL2.done=true;SEAL2.job=null;SEAL2.snap=null;SEAL2.prof.clear();const n=seal2Count();SEAL2.nch=n;}}}
 
 // ============================================================ CUÁNTOS ÉRAMOS: población de Atenas (386 a.C.) y de Roma (80 d.C.)

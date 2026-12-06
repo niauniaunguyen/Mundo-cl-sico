@@ -66,7 +66,7 @@ function memMerge(I){const t0=performance.now(),movers=instMovers(),roots=memRoo
   for(const M of made){scene.add(M);try{if(typeof RF!=='undefined'&&RF.ok){if(M.isInstancedMesh){const G=M.geometry,m4=new THREE.Matrix4(),b=new THREE.Box3();if(!G.boundingBox)G.computeBoundingBox();const g0=L0box(M);for(let i=0;i<M.count;i++){M.getMatrixAt(i,m4);b.copy(g0).applyMatrix4(m4);if(b.max.y-b.min.y<0.05&&b.max.x-b.min.x<0.5)continue;rfAdd({o:M,i},b);}}else rfBig(M);}}catch(e){}}
   try{if(typeof cullRegister==='function')cullRegister(made.length+50);}catch(e){}
   // el sellado no debe creer que hay construcciones nuevas
-  try{if(typeof SEAL2!=='undefined'&&SEAL2.done){let n=0;for(const c of scene.children)if(!c.userData.noSeal)n++;for(const e of CULL.reg)if(e.out&&!e.gone&&!e.o.userData.noSeal)n++;SEAL2.nch=n;}}catch(e){}
+  try{if(typeof SEAL2!=='undefined'&&SEAL2.done)SEAL2.nch=seal2Count();}catch(e){}
   MEMF.done.add(I.id);MEMF.n++;MEMF.pieces+=taken.length;MEMF.meshes+=made.length;MEMF.inst+=inst.size;MEMF.ms+=performance.now()-t0;return taken.length;}
 function memfTick(dt){if(!cb3Low()||typeof ISLANDS==='undefined')return;MEMF.t+=dt;if(MEMF.t<2)return;MEMF.t=0;
   if(typeof SEAL2==='undefined'||!SEAL2.done||typeof RF==='undefined'||!RF.ok)return;
