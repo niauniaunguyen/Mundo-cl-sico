@@ -1,4 +1,4 @@
-// ============================================================ PRUEBA DE RENDIMIENTO (Esc → Partida → Prueba de rendimiento)
+// ============================================================ PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento)
 // Para medir el juego en el ordenador de quien juega (el entorno de pruebas automático no tiene tarjeta gráfica y no sirve para los FPS).
 // Recorre varios sitios del modo actual, mide en cada uno los FPS (media y 1 % más lento), el tiempo de dibujo, las llamadas de dibujo,
 // los triángulos, la memoria y las funciones del bucle que más tardan (PROFT, 128); prueba qué ajuste ayuda más (sombras, efectos de luz,
@@ -6,10 +6,10 @@
 // La primera vez recarga la página para que el medidor de funciones (128) quede activo desde el arranque; después empieza sola al jugar.
 const RND={on:false,step:'',log:[],shots:[],ab:[],box:null,rT:0,rN:0,rMax:0,fT:0,fN:0};
 // todo el fotograma del juego (lógica + dibujo): lo que falta hasta el tiempo entre imágenes es la gráfica o el navegador
-{const f=frame;frame=function(){if(!RND.on)return f.apply(this,arguments);const t=performance.now();try{return f.apply(this,arguments);}finally{RND.fT+=performance.now()-t;RND.fN++;}};}
+{const f=frame;frame=function(){if(!RND.on&&!RND.meas)return f.apply(this,arguments);const t=performance.now();try{return f.apply(this,arguments);}finally{RND.fT+=performance.now()-t;RND.fN++;}};}
 function rndFlag(v){try{if(v===undefined)return localStorage.getItem('nostos-rend');if(v)localStorage.setItem('nostos-rend',v);else localStorage.removeItem('nostos-rend');}catch(e){return null;}}
 // tiempo que tarda cada orden de dibujo (lo que la CPU pasa preparando el fotograma para la tarjeta gráfica)
-{const f=renderer.render.bind(renderer);renderer.render=function(s,c){if(!RND.on)return f(s,c);const t=performance.now();f(s,c);const d=performance.now()-t;RND.rT+=d;RND.rN++;if(d>RND.rMax)RND.rMax=d;};}
+{const f=renderer.render.bind(renderer);renderer.render=function(s,c){if(!RND.on&&!RND.meas)return f(s,c);const t=performance.now();f(s,c);const d=performance.now()-t;RND.rT+=d;RND.rN++;if(d>RND.rMax)RND.rMax=d;};}
 const rndWait=ms=>new Promise(r=>setTimeout(r,ms));
 function rndBanner(t){if(!RND.box){RND.box=document.createElement('div');RND.box.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:rgba(30,22,14,.92);color:#f3e6c8;font:15px Georgia,serif;padding:10px 16px;border-radius:8px;border:1px solid #b8955a;max-width:90vw;text-align:center;pointer-events:none';document.body.appendChild(RND.box);}RND.box.innerHTML=t;RND.box.hidden=!t;}
 function rndSys(){const o={pantalla:innerWidth+'×'+innerHeight,pixeles:(window.devicePixelRatio||1)+' (juego: '+renderer.getPixelRatio()+')',nucleos:navigator.hardwareConcurrency||'?',memoriaGB:navigator.deviceMemory||'?',navegador:navigator.userAgent,modo:MODE,tactil:typeof isTouch!=='undefined'&&isTouch,ligero:!!(typeof ACC!=='undefined'&&ACC.lite)};
@@ -17,16 +17,16 @@ function rndSys(){const o={pantalla:innerWidth+'×'+innerHeight,pixeles:(window.
   try{o.detalle=typeof GQ!=='undefined'?GQ.q:'?';o.efectosLuz=typeof GFX!=='undefined'?!!GFX.on:'?';o.sombras=renderer.shadowMap.enabled&&sun.castShadow;o.personasDetalladas=BP.K;}catch(e){}
   try{o.nivel=k9Tier()+(ACC.tierSet?' (elegido a mano)':ACC.tierFps?' (medido: '+ACC.tierFps+' imágenes/s)':'');o.graficaModesta=!!ACC.gpuWeak;}catch(e){}return o;}
 // mide 'ms' milisegundos: fotogramas reales (requestAnimationFrame), dibujo, llamadas, triángulos, memoria, gente y funciones lentas
-function rndMeasure(ms){return new Promise(res=>{let gOn=null;try{if(K11G.ok){gOn=K11G.on;K11G.on=true;K11G.n=0;}}catch(e){}const F=[];let last=performance.now();const t0=last;RND.rT=0;RND.rN=0;RND.rMax=0;RND.fT=0;RND.fN=0;try{profReset();}catch(e){}let calls=0,tris=0,n=0;
+function rndMeasure(ms,until){return new Promise(res=>{let gOn=null;try{if(K11G.ok){gOn=K11G.on;K11G.on=true;K11G.n=0;}}catch(e){}const F=[];let last=performance.now();const t0=last;let r0dur=0;RND.rT=0;RND.rN=0;RND.rMax=0;RND.fT=0;RND.fN=0;try{profReset();}catch(e){}let calls=0,tris=0,n=0;
   const tick=()=>{const now=performance.now();F.push(now-last);last=now;try{calls+=renderer.info.render.calls;tris+=renderer.info.render.triangles;n++;}catch(e){}
-    if(now-t0<ms){requestAnimationFrame(tick);return;}
+    if(until?(until()&&now-t0<ms):now-t0<ms){requestAnimationFrame(tick);return;}r0dur=now-t0;
     const s=(F.length>1?F.slice(1):F).sort((a,b)=>a-b),avg=s.reduce((a,b)=>a+b,0)/Math.max(1,s.length),p99=s[Math.floor(s.length*0.99)]||avg,p50=s[Math.floor(s.length/2)]||avg;
     const r={fps:+(1000/avg).toFixed(1),fpsMediana:+(1000/p50).toFixed(1),fps1pc:+(1000/p99).toFixed(1),msMedio:+avg.toFixed(1),msPeor:+(s[s.length-1]||0).toFixed(0),fotogramas:s.length,
       dibujoMs:+(RND.rT/Math.max(1,RND.fN||RND.rN)).toFixed(1),bucleMs:+(RND.fT/Math.max(1,RND.fN)).toFixed(1),dibujosPorImagen:+(RND.rN/Math.max(1,RND.fN)).toFixed(1),dibujoMaxMs:+RND.rMax.toFixed(0),llamadas:Math.round(calls/Math.max(1,n)),triangulosK:Math.round(tris/Math.max(1,n)/1000)};
     try{r.geometrias=renderer.info.memory.geometries;r.texturas=renderer.info.memory.textures;r.programas=(renderer.info.programs||[]).length;}catch(e){}
     try{if(performance.memory)r.memoriaMB=Math.round(performance.memory.usedJSHeapSize/1048576);}catch(e){}
     try{let v=0,bp=0;scene.traverseVisible(o=>{if(o.isSkinnedMesh)v++;});r.mallasConEsqueleto=v;r.personasModeloNuevo=BP.list?BP.list.filter(g=>g.visible).length:0;r.caminantes=walkers.length;}catch(e){}
-    try{r.funcionesLentas=profReport(8);}catch(e){}
+    r.duracionS=+(r0dur/1000).toFixed(1);try{r.funcionesLentas=profReport(8);}catch(e){}
     try{if(gOn!==null){if(K11G.n>3)r.graficaMs=+K11G.ms.toFixed(1);K11G.on=gOn;}}catch(e){}
     res(r);};requestAnimationFrame(tick);});}
 // captura del lienzo justo después de dibujarse (en el mismo fotograma; sin conservar el búfer)
@@ -71,11 +71,13 @@ async function rndReport(sys){const esc=s=>String(s).replace(/&/g,'&amp;').repla
   const html='<!doctype html><meta charset="utf-8"><title>Prueba de rendimiento · Nóstos</title><body style="font-family:Georgia,serif;max-width:980px;margin:auto;padding:16px;background:#f4ede0;color:#2b231c">'+
     '<h1>Prueba de rendimiento · Nóstos</h1><p>'+new Date().toLocaleString()+'. Sube este archivo a la conversación para que se pueda optimizar el juego para este ordenador.</p>'+
     '<h2>Ordenador</h2><ul>'+Object.entries(sys).map(([k,v])=>'<li><b>'+esc(k)+'</b>: '+esc(v)+'</li>').join('')+'</ul>'+
+    '<h2>Carga (segundos desde que se abrió la página)</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Momento</th><th>s desde que se abrió</th><th>s desde que se pulsó Historia / Libre</th></tr>'+(()=>{const c=(RND.tl||[]).find(x=>x[0]==='pulsado Historia / Libre'),tc=c?c[1]:null;return (RND.tl||[]).slice().sort((a,b)=>a[1]-b[1]).map(([n,t])=>'<tr><td>'+esc(n)+'</td><td>'+(t/1000).toFixed(1)+'</td><td>'+(tc!==null&&t>=tc?((t-tc)/1000).toFixed(1):'—')+'</td></tr>').join('');})()+'</table>'+
+    '<h2>Vuelo de entrada</h2>'+(RND.vuelo?'<table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Duración (s)</th><th>FPS medios</th><th>FPS en el 1 % peor</th><th>Peor fotograma (ms)</th><th>Fotograma del juego (ms)</th><th>Dibujo (ms)</th><th>Gráfica (ms)</th><th>Llamadas</th><th>Triángulos (miles)</th></tr><tr>'+[RND.vuelo.duracionS,RND.vuelo.fps,RND.vuelo.fps1pc,RND.vuelo.msPeor,RND.vuelo.bucleMs,RND.vuelo.dibujoMs,RND.vuelo.graficaMs,RND.vuelo.llamadas,RND.vuelo.triangulosK].map(v=>'<td>'+esc(v===undefined?'—':v)+'</td>').join('')+'</tr></table><pre style="white-space:pre-wrap;font-size:12px">'+esc(RND.vuelo.funcionesLentas||'')+'</pre>':'<p>'+esc(RND.vueloNo||'No se midió.')+'</p>')+
     '<h2>Por sitios</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr>'+cols.map(c=>'<th>'+cn[c]+'</th>').join('')+'</tr>'+RND.log.map(tr).join('')+'</table>'+
     '<h2>¿Qué ajuste ayuda más?</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Ajuste</th><th>FPS medios</th><th>FPS en el 1 % peor</th><th>Dibujo (ms)</th><th>Fotograma del juego (ms)</th><th>Gráfica (ms)</th></tr>'+RND.ab.map(([n,r])=>'<tr><td>'+esc(n)+'</td><td>'+r.fps+'</td><td>'+r.fps1pc+'</td><td>'+r.dibujoMs+'</td><td>'+(r.bucleMs===undefined?'—':r.bucleMs)+'</td><td>'+(r.graficaMs===undefined?'—':r.graficaMs)+'</td></tr>').join('')+'</table>'+
     '<h2>Funciones que más tardan</h2>'+RND.log.map(r=>'<h3>'+esc(r.sitio||'')+'</h3><pre style="white-space:pre-wrap;font-size:12px">'+esc(r.funcionesLentas||r.error||'')+'</pre>').join('')+
     '<h2>Capturas</h2>'+RND.shots.map(s=>'<figure><img src="'+s.img+'" style="max-width:100%"><figcaption>'+esc(s.name)+'</figcaption></figure>').join('')+
-    '<h2>Datos</h2><pre id="datos" style="white-space:pre-wrap;font-size:11px">'+esc(JSON.stringify({sys,sitios:RND.log,ajustes:RND.ab},null,1))+'</pre></body>';
+    '<h2>Datos</h2><pre id="datos" style="white-space:pre-wrap;font-size:11px">'+esc(JSON.stringify({sys,carga:RND.tl,vuelo:RND.vuelo||RND.vueloNo,sitios:RND.log,ajustes:RND.ab},null,1))+'</pre></body>';
   const fn='rendimiento_nostos_'+MODE+'.html';
   const save=async()=>{try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:fn,data:html});return;}}catch(e){}
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();};
@@ -83,9 +85,44 @@ async function rndReport(sys){const esc=s=>String(s).replace(/&/g,'&amp;').repla
   const o=eduOverlay('rndBox','Prueba de rendimiento terminada','<p>Media: <b>'+m+' FPS</b> en '+avg.length+' sitios.</p><p>Descarga el informe y súbelo a la conversación: lleva los números de este ordenador y fotos de los personajes de cerca.</p><div id="rndO"></div>');
   try{$('rndO').appendChild(mgBtn('Descargar el informe',save));}catch(e){}
   save();}
-function rndStart(){if(!PROFT.on){rndFlag(MODE||'1');toast('La página se recargará para preparar la prueba. Después entra en la partida y la prueba empezará sola.');setTimeout(()=>location.reload(),2200);return;}
-  setTimeout(rndRun,1500);}
-// si se recargó para la prueba: empieza sola a los 15 s de estar jugando
-{let t=0,armed=!!rndFlag();const f=uxTick;uxTick=function(dt){f(dt);if(!armed||RND.on||ui!=='play')return;t+=dt;if(t>0.5&&!RND.warned){RND.warned=1;rndBanner('La prueba de rendimiento empezará en unos segundos. <b>No toques nada</b> hasta que termine (unos 3 minutos).');}
-  if(t>12){armed=false;rndRun();}};}
+// La prueba se prepara recargando la página (así el medidor de funciones de 128 está activo desde el principio y se mide la carga entera).
+// Tras recargar se elige sola la misma época; en la pantalla de inicio se pulsa «Historia» o «Libre» y la prueba mide, por orden: la carga
+// (momentos clave y cuándo llegan los modelos de los personajes), el vuelo de entrada del mochuelo o del águila, y luego los sitios.
+function rndStart(){rndFlag(MODE||'atenas');toast('La página se recargará para preparar la prueba. Cuando aparezcan los botones, pulsa <b>Historia</b> o <b>Libre</b> y no toques nada más.');setTimeout(()=>location.reload(),2200);}
+// botón en la pantalla de inicio (antes de elegir Historia o Libre)
+function rndStartBtn(){const armed=!!rndFlag(),t=armed?'Prueba de rendimiento preparada: pulsa Historia o Libre':'Prueba de rendimiento';
+  try{const S=document.querySelector('#start .startbtns');if(S&&!$('rndStartB')){const b=document.createElement('button');b.id='rndStartB';b.className='ghost';b.textContent=t;b.onclick=()=>{if(!rndFlag())rndStart();};S.appendChild(b);}else if($('rndStartB'))$('rndStartB').textContent=t;}catch(e){}}
+{const f=introStep2;introStep2=function(){const r=f.apply(this,arguments);try{const L=INTRO.el&&INTRO.el.querySelector('.ilinks');if(L&&!L.querySelector('.rndL')){const b=document.createElement('button');b.className='rndL';
+  const armed=!!rndFlag();b.textContent=armed?'Prueba de rendimiento preparada: pulsa Historia o Libre':'Prueba de rendimiento';b.onclick=()=>{if(!rndFlag())rndStart();};L.appendChild(b);}
+  if(rndFlag())rndBanner('Prueba de rendimiento preparada: pulsa <b>Historia</b> o <b>Libre</b> y después no toques nada (unos 4 minutos).');}catch(e){}return r;};}
+setTimeout(rndStartBtn,0);
+// momentos de la carga: se apuntan la primera vez que se cumplen (cada 200 ms)
+RND.tl=[];RND.tlSeen=new Set();
+function rndMark(n,t){if(RND.tlSeen.has(n))return;RND.tlSeen.add(n);RND.tl.push([n,t===undefined?performance.now():t]);}
+function rndPoll(){try{
+  try{for(const[n,t]of PROF.marks)rndMark('arranque: '+n,t);}catch(e){}
+  if($('go')&&!$('go').disabled)rndMark('botones Historia / Libre activos');
+  if(typeof INTRO!=='undefined'&&INTRO.step>=1)rndMark('presentación: botones visibles');
+  try{for(const k of BP_MODE[MODE]||[]){if(BP1.tpl[k])rndMark('personaje '+k+': modelo de una malla');if(BP1.low[k])rndMark('personaje '+k+': versión aligerada');if(BP.tpl&&BP.tpl[k])rndMark('personaje '+k+': modelo por piezas');if(IMB.tex&&IMB.tex[k])rndMark('personaje '+k+': figuras lejanas');}}catch(e){}
+  try{for(const b in PJV[MODE]||{})for(const[v]of PJV[MODE][b]){if(BP1.tpl[v])rndMark('variante '+v+': modelo');if(P8.bake[v]&&P8.bake[v]!=='…')rndMark('variante '+v+': figuras lejanas');}}catch(e){}
+  try{if(BP.ready)rndMark('personajes de Blender listos (BP.ready)');}catch(e){}
+  try{if(Object.keys(BPH.tpl).length>=3)rndMark('cabezas y cuerpos (BPH) listos');}catch(e){}
+  try{if(PJ9.tex&&PJ9.tex.value)rndMark('caras nuevas cargadas');}catch(e){}
+  try{if(PJ9.reg>0)rndMark('primera persona con el acabado nuevo');if(PJ9.reg>=40)rndMark('40 personas con el acabado nuevo');}catch(e){}
+  try{if(BP.list&&BP.list.some(g=>g.visible))rndMark('primera persona de Blender visible');}catch(e){}
+  try{if(AV.tpl)rndMark('aves de Blender (mochuelo, águila…)');}catch(e){}
+  try{if(PJ10.atlas===2)rndMark('atlas único de personajes');}catch(e){}
+  if(typeof ui!=='undefined'&&ui==='play')rndMark('dentro de la partida');
+  try{if(VUELO.on)rndMark('vuelo de entrada: empieza');else if(RND.tlSeen.has('vuelo de entrada: empieza'))rndMark('vuelo de entrada: termina');}catch(e){}
+}catch(e){}}
+// preparada: medir desde la carga, forzar el vuelo de entrada y, al acabar, recorrer los sitios
+if(rndFlag()){RND.poll=setInterval(rndPoll,200);
+  {const f=vueloOK;vueloOK=function(){return rndFlag()?true:f.apply(this,arguments);};}
+  {const f=startGame;startGame=function(){rndMark('pulsado Historia / Libre');rndBanner('Prueba de rendimiento en marcha: <b>no toques nada</b>. Si sale el cuadro del nombre, ciérralo y sigue sin tocar.');return f.apply(this,arguments);};}
+  (async()=>{while(!(typeof ui!=='undefined'&&ui==='play'&&RND.tlSeen.has('pulsado Historia / Libre')))await rndWait(250);
+    // el vuelo espera a que se cierre el cuadro del nombre en una partida nueva: hasta 90 s
+    const t0=performance.now();while(!VUELO.on&&performance.now()-t0<90000)await rndWait(100);
+    if(VUELO.on){RND.meas=true;try{RND.vuelo=await rndMeasure(120000,()=>VUELO.on);}finally{RND.meas=false;}rndMark('vuelo de entrada: termina');}
+    else RND.vueloNo='El vuelo de entrada no empezó en 90 s (¿quedó abierto el cuadro del nombre?).';
+    await rndWait(3000);await rndRun();setTimeout(()=>clearInterval(RND.poll),1000);})();}
 {const f=gmDo;gmDo=function(k){if(k==='rend'){try{gmClose&&gmClose();}catch(e){}rndStart();return;}return f.apply(this,arguments);};}
