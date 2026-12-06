@@ -7,14 +7,14 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-433 funciones ampliadas, 835 capas.
+435 funciones ampliadas, 837 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
 | `uxTick` | `091_para_que_sirven_los_objetos.js` | 59 | `146`:39 · `146`:85 · `146`:138 · `146`:156 · `148`:158 · `149`:354 · `151`:84 · `154`:32 · `156`:63 · `157`:87 · `158`:44 · `160`:32 · `164`:18 · `165`:46 · `166`:41 · `168`:45 · `170`:24 · `171`:38 · `172`:68 · `172`:118 · `173`:11 · `174`:55 · `175`:118 · `176`:30 · `179`:75 · `180`:67 · `181`:67 · `182`:69 · `184`:62 · `184`:84 · `186`:125 · `186`:160 · `186`:182 · `196`:38 · `196`:48 · `196`:88 · `198`:60 · `199`:38 · `200`:61 · `202`:76 · `203`:89 · `204`:185 · `205`:174 · `206`:50 · `208`:25 · `208`:149 · `208`:208 · `209`:16 · `211`:120 · `212`:105 · `213`:161 · `214`:130 · `215`:50 · `216`:155 · `217`:91 · `218`:72 · `218`:83 · `220`:35 · `222`:65 |
 | `egxAct0` | `060_egipto_2.js` | 26 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 |
 | `atCands` | `085_mirar_con_atencion.js` | 12 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 |
-| `gmDo` | `068_menu_del_juego.js` | 12 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:129 · `220`:110 · `223`:18 · `227`:148 · `230`:96 · `232`:63 · `235`:113 |
+| `gmDo` | `068_menu_del_juego.js` | 12 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:130 · `220`:110 · `223`:18 · `227`:148 · `230`:96 · `232`:63 · `235`:113 |
 | `openDialog` | `015_dialogo.js` | 11 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:104 · `322`:33 · `335`:131 |
 | `updateSky` | `003_escena.js` | 10 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 · `333`:34 |
 | `bpMake` | `184_personajes_blender.js` | 9 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:79 · `233`:81 · `269`:40 · `308`:41 |
@@ -141,7 +141,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `rwDiscover` | `077_game_feel_3.js` | 2 | `226`:119 · `337`:120 |
 | `sfxCoin` | `004_sonido_sintesis_sin_archivos.js` | 2 | `077`:24 · `337`:122 |
 | `spMenu` | `088_los_espiritus.js` | 2 | `090`:112 · `091`:54 |
-| `startGame` | `900_creta_y_arranque.js` | 2 | `219`:121 · `227`:145 |
+| `startGame` | `900_creta_y_arranque.js` | 2 | `219`:122 · `227`:145 |
 | `swLand` | `105_mar_abierto.js` | 2 | `106`:81 · `288`:276 |
 | `swRow` | `105_mar_abierto.js` | 2 | `106`:97 · `288`:245 |
 | `temple` | `008_edificios.js` | 2 | `234`:26 · `272`:52 |
@@ -298,7 +298,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `int2Door` | `204_puertas_a_interiores.js` | 1 | `233`:74 |
 | `int2Fade` | `204_puertas_a_interiores.js` | 1 | `336`:87 |
 | `int2Setup` | `204_puertas_a_interiores.js` | 1 | `208`:17 |
-| `introStep2` | `147_presentacion.js` | 1 | `219`:95 |
+| `introStep2` | `147_presentacion.js` | 1 | `219`:96 |
 | `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `341`:152 |
 | `jmDlg` | `211_jugar_mas.js` | 1 | `335`:77 |
 | `jmDone` | `211_jugar_mas.js` | 1 | `230`:76 |
@@ -381,8 +381,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `recarveIsland` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `185`:55 |
 | `rfFloor` | `091_para_que_sirven_los_objetos.js` | 1 | `173`:14 |
 | `rfSetup` | `091_para_que_sirven_los_objetos.js` | 1 | `146`:62 |
+| `rndReport` | `219_prueba_de_rendimiento.js` | 1 | `348`:54 |
 | `romaColosseum` | `029_roma.js` | 1 | `086`:7 |
 | `romaTheatres` | `032_glosario_lateral.js` | 1 | `900`:394 |
+| `save` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `348`:9 |
 | `seal2Cands` | `100_paredes_solidas_en_todos_los.js` | 1 | `259`:52 |
 | `sealFootprints` | `002_colisiones.js` | 1 | `900`:395 |
 | `sfxOficio` | `057_oficios.js` | 1 | `128`:79 |
@@ -429,7 +431,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `vtProbe` | `168_saltar_muretes.js` | 1 | `174`:29 |
 | `vtTick` | `168_saltar_muretes.js` | 1 | `174`:31 |
 | `vueloBird` | `227_vuelo_de_entrada.js` | 1 | `232`:18 |
-| `vueloOK` | `227_vuelo_de_entrada.js` | 1 | `219`:120 |
+| `vueloOK` | `227_vuelo_de_entrada.js` | 1 | `219`:121 |
 | `vuSetup` | `056_vida_urbana.js` | 1 | `900`:403 |
 | `w2Stall` | `214_graficos_2.js` | 1 | `243`:23 |
 | `warSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `900`:404 |

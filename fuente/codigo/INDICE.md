@@ -224,7 +224,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `216_jugar_mas_3.js` | 157 | JUGAR MÁS (3): juegos de mesa, banquete, teatro, escribir, cartas, atletismo, cocina, |
 | `217_graficos_3.js` | 96 | GRÁFICOS (3): mar con rompientes, suelo mojado, caras que hablan, telas al viento, |
 | `218_correcciones_video_21_11.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11): personajes |
-| `219_prueba_de_rendimiento.js` | 130 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
+| `219_prueba_de_rendimiento.js` | 131 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
 | `220_cazar_fallos.js` | 111 | CAZAR FALLOS EN EL ORDENADOR DE QUIEN JUEGA (Esc → Partida → Cazar fallos) |
 | `221_variedad_de_personajes.js` | 56 | MÁS VARIEDAD EN LA GENTE (vídeo 21/11: «muchos parecen Lisias») |
 | `222_biomas.js` | 66 | BIOMAS POR REGIÓN (auditoría de identidad, 21/11) |
@@ -353,4 +353,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `345_personajes_9.js` | 362 | PERSONAJES 9: terracota viva (6/12) |
 | `346_personajes_10.js` | 182 | PERSONAJES 10: lo que faltaba de «terracota viva» (6/12) |
 | `347_menos_llamadas.js` | 66 | MENOS LLAMADAS DE DIBUJO (quinta prueba del mini-PC, 6/12) |
+| `348_prueba_de_mecanicas.js` | 55 | PRUEBA DE RENDIMIENTO: MECÁNICAS (pedido del 6/12, tras el sexto informe del mini-PC) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
