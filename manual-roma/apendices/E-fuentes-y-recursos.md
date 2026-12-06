@@ -57,7 +57,7 @@ El derecho romano se conoce sobre todo por la compilación de **Justiniano** (52
 | Estrabón | c. 64 a.C.-24 d.C. | *Geografía* | Provincias (Hispania, libro III) |
 | Vitruvio | s. I a.C. | *De architectura* | Arquitectura, técnica |
 | Augusto | 63 a.C.-14 d.C. | *Res Gestae* | Principado |
-| Séneca | c. 4 a.C.-65 d.C. | *Cartas a Lucilio*, diálogos | Estoicismo, sociedad neroniana |
+| Séneca | c. 4 a.C.-65 d.C. | *Cartas a Lucilio*, diálogos, tragedias | Estoicismo, sociedad neroniana |
 | Petronio | m. 66 d.C. | *Satiricón* | Libertos, lengua coloquial |
 | Columela | s. I d.C. | *De re rustica* | Agricultura |
 | Plinio el Viejo | 23-79 d.C. | *Historia natural* | Todo el saber antiguo |
@@ -94,6 +94,9 @@ El derecho romano se conoce sobre todo por la compilación de **Justiniano** (52
 | Nevio | c. 270-201 a.C. | *Bellum Punicum* (fragmentos) | Primera épica nacional |
 | Ennio | 239-169 a.C. | *Annales* (fragmentos) | «Padre» de la poesía latina |
 | Terencio | c. 185-159 a.C. | Comedias | Teatro, círculo de los Escipiones |
+| Cecilio Estacio | m. c. 168 a.C. | Comedias (fragmentos) | Comedia *palliata* |
+| Pacuvio | 220-c. 130 a.C. | Tragedias (fragmentos) | Tragedia republicana |
+| Accio | 170-c. 86 a.C. | Tragedias (fragmentos) | Tragedia republicana, erudición |
 | Catulo | c. 84-54 a.C. | *Poemas* | Poesía amorosa, vida de la élite joven |
 | Valerio Máximo | s. I d.C. | *Hechos y dichos memorables* | Ejemplos morales |
 | Veleyo Patérculo | c. 19 a.C.-después de 30 d.C. | *Historia romana* | Visión de un oficial de Tiberio |
