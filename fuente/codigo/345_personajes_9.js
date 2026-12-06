@@ -30,10 +30,18 @@ const PJ9={tex:{value:null},T:{value:new THREE.Vector4(1,1,0,0)},ok:0,vtf:true,r
 function p9Rnd(s){let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);h^=h>>>16;return (h>>>0)/4294967296;}
 function p9Err(w,e){if(!PJ9.err++)console.warn('p9 '+w,e);}
 // ---------------------------------------------------------------- datos de las caras: textura de campo (RGBA, q+128)
+// las 40 caras de 224 (hasta ahora solo en las figuras por piezas) entran en la misma textura: su fórmula (fvMove, ojos de aquella
+// cabeza en y 1,663 / z 0,078) se evalúa en los puntos de la rejilla al cargar
+const P9_OLD=(()=>{const L=[];try{for(const[sx,arr]of[['male',CARAS.h],['female',CARAS.m]])arr.forEach((c,i)=>{L.push({id:'c224_'+sx[0]+i,n:c.n,sx,m:c.m,w:(c.w||2)*0.6,src:'224',sk:c.sk,pelo:c.pelo,barba:c.barba?1:0,nino:0,old:/anciano|anciana/i.test(c.n)?0.9:0.2,P:c.P});});}catch(e){}return L;})();
+const P9_ALL=(typeof CN9!=='undefined'?CN9.caras:[]).concat(P9_OLD);
+function p9Old(d,f0){const G=CN9.grid,A=G.amp/127;let k=0;for(let j=0;j<P9_OLD.length;j++){const P=P9_OLD[j].P||{},f=f0+j;
+  for(let iy=0;iy<G.ny;iy++)for(let iz=0;iz<G.nz;iz++)for(let ix=0;ix<G.nx;ix++){const x=G.x0+ix*G.h,y=1.663+G.y0+iy*G.h,z=0.078+G.z0+iz*G.h,o=fvMove(x,y,z,P);
+    const i=((f*G.ny+iy)*G.nz+iz)*G.nx+ix;for(let c=0;c<3;c++){const q=Math.max(-127,Math.min(127,Math.round((o[c]-[x,y,z][c])/A)));d[i*4+c]=q+128;}d[i*4+3]=255;k++;}}return k;}
 function p9Load(){if(PJ9.loading||typeof CN9==='undefined'||typeof bpBytes!=='function')return;PJ9.loading=1;
   try{PJ9.vtf=!!(renderer&&renderer.capabilities&&renderer.capabilities.maxVertexTextures>0);}catch(e){PJ9.vtf=false;}if(!PJ9.vtf)return;
-  bpBytes('carasn').then(buf=>{if(!buf)return;const G=CN9.grid,F=CN9.caras.length,W=G.nx*G.nz,H=G.ny*F,s=new Int8Array(buf);if(s.length<W*H*3)return;const d=new Uint8Array(W*H*4);
-    for(let i=0,n=W*H;i<n;i++){d[i*4]=s[i*3]+128;d[i*4+1]=s[i*3+1]+128;d[i*4+2]=s[i*3+2]+128;d[i*4+3]=255;}
+  bpBytes('carasn').then(buf=>{if(!buf)return;const G=CN9.grid,F0=CN9.caras.length,F=P9_ALL.length,W=G.nx*G.nz,H=G.ny*F,s=new Int8Array(buf);if(s.length<W*G.ny*F0*3)return;const d=new Uint8Array(W*H*4);
+    try{PJ9.oldN=p9Old(d,F0)?P9_OLD.length:0;}catch(e){p9Err('caras 224',e);}
+    for(let i=0,n=W*G.ny*F0;i<n;i++){d[i*4]=s[i*3]+128;d[i*4+1]=s[i*3+1]+128;d[i*4+2]=s[i*3+2]+128;d[i*4+3]=255;}
     const t=new THREE.DataTexture(d,W,H,THREE.RGBAFormat,THREE.UnsignedByteType);t.magFilter=t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.flipY=false;t.needsUpdate=true;PJ9.tex.value=t;PJ9.ok=1;}).catch(e=>p9Err('carga',e));}
 // centro de los ojos de cada tipo: punta de la nariz (piel, en el centro, la más adelantada) menos la distancia nariz-ojos de MakeHuman
 function p9Eye(kind,fem){if(PJ9.E[kind])return PJ9.E[kind];let E=null;try{const me=bp1Mesh(BP1.tpl[kind].scene),G=me.geometry,c=G.attributes.color,p=G.attributes.position;let bz=-9,by=0;
@@ -63,11 +71,19 @@ const P9_PIG=['#c8a040','#9c3b2e','#c77a7a','#3d5a99','#4f7a4a','#e6dccb','#2b26
 function p9Pig(c,f){if(!c)return;const r=c.r/f,g=c.g/f,b=c.b/f;let best=null,bd=9;for(const p of P9_PIG){const d=(p.r-r)**2+(p.g-g)**2+(p.b-b)**2;if(d<bd){bd=d;best=p;}}
   if(best&&bd<0.6){c.setRGB((r+(best.r-r)*0.45)*f,(g+(best.g-g)*0.45)*f,(b+(best.b-b)*0.45)*f);}}
 // ---------------------------------------------------------------- sombreador
-const P9_KEYS=['uF9','uF9E','uS9','uH9','uA9','uR9','uC9','uD9','uE9L','uE9R'];
+const P9_KEYS=['uF9','uF9E','uS9','uH9','uA9','uR9','uC9','uD9','uE9L','uE9R','uW9','uG9','uKW9L','uKD9L','uKN9L','uKW9R','uKD9R','uKN9R'];
 function p9Uni(u,kind){const e=p8Eyes(kind);u.uF9={value:new THREE.Vector4(-1,0,0,0)};u.uF9E={value:new THREE.Vector3(0,1.57,0.08)};u.uS9={value:new THREE.Vector3(1,1,1)};u.uH9={value:new THREE.Vector4(0,0,0,0)};
-  u.uA9={value:new THREE.Vector4(0,0,1,0)};u.uR9={value:new THREE.Vector4(0,0,0,0)};u.uC9={value:new THREE.Vector4(0,0,0,0)};u.uD9={value:new THREE.Vector4(0,0,0.3,0)};u.uE9L={value:e.L.clone()};u.uE9R={value:e.R.clone()};return u;}
-function p9VS(){const G=CN9.grid,F=CN9.caras.length,f=x=>x.toFixed(4);const W=G.nx*G.nz,H=G.ny*F;
-  return 'uniform sampler2D uF9T;uniform vec4 uF9;uniform vec3 uF9E;uniform vec4 uA9;uniform vec4 uR9;varying float vB9;varying float vH9;varying vec3 vN9;varying vec3 vV9;varying float vD9;attribute float hem9;\n'+
+  u.uA9={value:new THREE.Vector4(0,0,1,0)};u.uR9={value:new THREE.Vector4(0,0,0,0)};u.uC9={value:new THREE.Vector4(0,0,0,0)};u.uD9={value:new THREE.Vector4(0,0,0.3,0)};u.uE9L={value:e.L.clone()};u.uE9R={value:e.R.clone()};
+  u.uW9={value:new THREE.Vector4(0,0,0,0)};u.uG9={value:new THREE.Vector4(0,0,0,0)};const Hd=p9Hands(kind);for(const k of['uKW9L','uKD9L','uKN9L','uKW9R','uKD9R','uKN9R'])u[k]={value:Hd[k].clone()};return u;}
+// manos de cada tipo en la pose de reposo: muñeca (hueso hand), dirección (antebrazo → mano) y palma (hacia el cuerpo)
+const P9_HANDS={};
+function p9Hands(kind){if(P9_HANDS[kind])return P9_HANDS[kind];const r={};try{const me=bp1Mesh(BP1.tpl[kind].scene),sk=me.skeleton,M=new THREE.Matrix4(),pos=n=>{const i=sk.bones.findIndex(b=>b.name===n);if(i<0)return null;M.copy(sk.boneInverses[i]).invert();return new THREE.Vector3().setFromMatrixPosition(M);};
+  for(const[sd,S]of[['L','L'],['R','R']]){const h=pos('hand'+S),f=pos('forearm'+S);if(!h||!f)throw 0;const D=h.clone().sub(f).normalize(),N=new THREE.Vector3(-Math.sign(h.x),0,0);N.addScaledVector(D,-N.dot(D)).normalize();r['uKW9'+sd]=h;r['uKD9'+sd]=D;r['uKN9'+sd]=N;}}
+  catch(e){for(const sd of['L','R']){r['uKW9'+sd]=new THREE.Vector3(0,-9,0);r['uKD9'+sd]=new THREE.Vector3(0,-1,0);r['uKN9'+sd]=new THREE.Vector3(1,0,0);}}return P9_HANDS[kind]=r;}
+function p9VS(){const G=CN9.grid,F=P9_ALL.length,f=x=>x.toFixed(4);const W=G.nx*G.nz,H=G.ny*F;
+  return 'uniform sampler2D uF9T;uniform vec4 uF9;uniform vec4 uW9;uniform vec4 uG9;uniform vec3 uKW9L;uniform vec3 uKD9L;uniform vec3 uKN9L;uniform vec3 uKW9R;uniform vec3 uKD9R;uniform vec3 uKN9R;'+
+  'vec3 rot9(vec3 v,vec3 k,float a){float c=cos(a),s=sin(a);return v*c+cross(k,v)*s+k*dot(k,v)*(1.0-c);}\n'+
+  'uniform vec3 uF9E;uniform vec4 uA9;uniform vec4 uR9;varying float vB9;varying float vH9;varying vec3 vN9;varying vec3 vV9;varying float vD9;attribute float hem9;\n'+
   'vec3 f9S(vec3 r){vec3 g=(r-vec3('+f(G.x0)+','+f(G.y0)+','+f(G.z0)+'))/'+f(G.h)+';if(g.x<0.0||g.y<0.0||g.z<0.0||g.x>'+(G.nx-1)+'.0||g.y>'+(G.ny-1)+'.0||g.z>'+(G.nz-1)+'.0)return vec3(0.0);'+
   'float z0=floor(min(g.z,'+(G.nz-2)+'.0));float fz=g.z-z0;float v=(uF9.x*'+G.ny+'.0+g.y+0.5)/'+H+'.0;float u0=(z0*'+G.nx+'.0+g.x+0.5)/'+W+'.0;'+
   'vec3 a=texture2D(uF9T,vec2(u0,v)).rgb;vec3 b=texture2D(uF9T,vec2(u0+'+(G.nx/W).toFixed(7)+',v)).rgb;return (mix(a,b,fz)*255.0-128.0)*'+(G.amp/127).toFixed(7)+';}\n';}
@@ -83,6 +99,14 @@ const P9_V1='vec3 d9=vec3(0.0);vB9=0.0;vH9=hem9;\n#if defined(USE_COLOR)\n'+
       'if(uA9.w!=0.0&&by>0.008&&by<0.045&&ax>0.008&&ax<0.06)d9.y+=uA9.w*0.004*(1.0-abs(by-0.022)/0.025);'+
       'float dm=by+0.072;if(uR9.x!=0.0&&abs(dm)<0.012&&ax>0.012&&ax<0.042)d9.y+=uR9.x*0.003*clamp((ax-0.012)/0.025,0.0,1.0)*(1.0-abs(dm)/0.012);'+
       'if(uA9.y>2.5&&uA9.y<3.5&&ax<0.02&&by<-0.01&&by>-0.06)d9.x+=0.005*uA9.z*clamp((position.z-uF9E.z-0.01)/0.035,0.0,1.0);}}\n'+
+  // dedos: se cierran hacia la palma (el esqueleto no tiene dedos: se giran los vértices de piel de la mano en torno a los nudillos)
+  'if(uG9.x+uG9.y>0.0&&color.b<0.75&&color.g>0.75&&position.y<1.25){for(int s9=0;s9<2;s9++){vec3 W=s9==0?uKW9L:uKW9R,D=s9==0?uKD9L:uKD9R,N=s9==0?uKN9L:uKN9R;float cu=s9==0?uG9.x:uG9.y;'+
+    'vec3 rl=position-W;float t=dot(rl,D);if(cu>0.0&&t>0.07&&t<0.2&&length(rl-D*t)<0.055){vec3 K=normalize(cross(D,N));vec3 pv=W+D*0.07;float a=cu*1.35*clamp((t-0.07)/0.045,0.0,1.0);'+
+    'd9+=rot9(position-pv,K,a)+pv-position;objectNormal=rot9(objectNormal,K,a);}}}\n'+
+  // peplo: el apoptygma (el doblez que cae del escote a la cintura) se abulta un poco y su borde ondulado deja una línea de sombra
+  'if(uW9.w>0.5&&color.r>0.75&&position.y>1.1&&position.y<1.42&&abs(position.x)<0.22){float hy=1.13+0.007*sin(atan(position.x,position.z)*7.0);d9+=objectNormal*0.009*smoothstep(1.42,1.3,position.y)*step(hy,position.y);if(abs(position.y-hy)<0.008)vB9=2.0;}\n'+
+  // la ropa vuela hacia atrás y se balancea al andar (más abajo, más)
+  'if(uW9.x>0.0&&position.y<1.05&&(color.r>0.25||(color.r<0.1&&color.g>0.9&&color.b>0.9))){float k=1.05-position.y;d9.z-=uW9.x*0.07*k*k;d9.x+=uW9.y*0.03*uW9.x*k;d9.y+=abs(uW9.z)*0.01*uW9.x*k;}\n'+
   '#endif\n';
 const P9_FS='uniform vec4 uT9;uniform vec3 uE9C;uniform vec3 uS9;uniform vec4 uH9;uniform vec4 uA9F;uniform vec4 uR9F;uniform vec4 uC9;uniform vec4 uD9;uniform vec3 uE9L;uniform vec3 uE9R;varying float vB9;varying float vH9;varying vec3 vN9;varying vec3 vV9;varying float vD9;\n'+
   'float h9(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}\n'+
@@ -91,7 +115,7 @@ const P9_FS='uniform vec4 uT9;uniform vec3 uE9C;uniform vec3 uS9;uniform vec4 uH
 const P9_F1='#if defined(USE_COLOR)\n{float nr9=smoothstep(14.0,6.0,vD9),fn9=smoothstep(3.2,1.6,vD9);bool sk=vColor.b<0.75&&vColor.g>0.75,ey0=vColor.r<0.1&&vColor.g>0.9&&vColor.b>0.9,hr=vColor.g<0.75&&!ey0;vec3 q=vP8-uE9C;float de9=min(length(vP8-uE9L),length(vP8-uE9R));bool ey=ey0&&de9<0.02,cl=vColor.r>0.25||(ey0&&de9>0.03);\n'+
   'if(sk)diffuseColor.rgb*=uS9;\n'+
   'if(hr&&uH9.a>0.0){float l=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11));diffuseColor.rgb=mix(diffuseColor.rgb,uH9.rgb*(0.5+1.1*l),0.8*uH9.a);}\n'+
-  'if(vB9>0.5){diffuseColor.rgb=vec3(0.80,0.62,0.50)*uS9*(0.9-0.12*n9(vP8*900.0)*fn9);}\n'+
+  'if(vB9>1.5){diffuseColor.rgb*=0.62;}else if(vB9>0.5){diffuseColor.rgb=vec3(0.80,0.62,0.50)*uS9*(0.9-0.12*n9(vP8*900.0)*fn9);}\n'+
   // arrugas y cicatrices
   'if(sk&&fn9>0.0&&q.z>-0.035&&abs(q.y)<0.13){float a=uA9F.x,ax=abs(q.x);if(a>0.05){'+
     'float fw=step(0.026,q.y)*step(q.y,0.062)*step(ax,0.042)*smoothstep(0.7,0.95,sin(q.y*680.0));'+
@@ -166,8 +190,8 @@ const P9_DIST={atenas:['del demo de Cerámico','del demo de Mélite','de Colito'
   roma:['de la Subura','del Aventino','del Esquilino','del Trastévere','del Velabro','del Campo de Marte','del Celio','del Quirinal']};
 const P9_KIDF={atenas:'nino',roma:'nino'},P9_IRIS=[0.1,0.2,0.3,0.45];
 const P9_SIG=['#9c3b2e','#3d5a99','#c8a040','#4f7a4a','#5a2a4a','#b8714a'].map(h=>new THREE.Color(h));
-function p9Faces(fem,kid){const ro=MODE==='roma',sx=fem?'female':'male';const L=[];CN9.caras.forEach((c,i)=>{if(c.sx!==sx||!!c.nino!==!!kid)return;if(c.m!=='b'&&(c.m==='r')!==ro)return;L.push(i);});return L;}
-function p9Pick(L,x,old){let tot=0;const w=L.map(i=>{const c=CN9.caras[i];let k=c.w||1;if(old)k*=c.old>0.8?4:0.6;else if(c.old>0.8)k=0;tot+=k;return k;});let r=x*tot;for(let j=0;j<L.length;j++){r-=w[j];if(r<0)return L[j];}return L[L.length-1];}
+function p9Faces(fem,kid){const ro=MODE==='roma',sx=fem?'female':'male';const L=[];P9_ALL.forEach((c,i)=>{if(c.sx!==sx||!!c.nino!==!!kid)return;if(c.m!=='b'&&(c.m==='r')!==ro)return;L.push(i);});return L;}
+function p9Pick(L,x,old){let tot=0;const w=L.map(i=>{const c=P9_ALL[i];let k=(c.w||1)*(c.src==='224'?1:1.5);if(old)k*=c.old>0.8?4:0.6;else if(c.old>0.8)k=0;tot+=k;return k;});let r=x*tot;for(let j=0;j<L.length;j++){r-=w[j];if(r<0)return L[j];}return L[L.length-1];}
 function p9Npc(g){try{if(typeof npcObjs==='undefined')return null;const o=npcObjs.find(q=>q.g===g||(q.g&&g.parent===q.g));return o?o.data:null;}catch(e){return null;}}
 function p9Reg(g,w){const U=g.userData,P=U.p8;if(!P||U.p9||!U.bp1)return;const me=U.bp1.me,m0=me.material;if(!m0||!m0.userData||!m0.userData.p9OK)return;
   const kind=P.kind,fem=P.fem,kid=P.kid,old=P.old,H=s=>p9Rnd(P.seed+'p9'+s),ro=MODE==='roma';const Q={kind,fem,kid,old,face:-1,str:0,t:Math.random()*9,tw:0,pw:0,sq:0,turn:0,w};
@@ -175,8 +199,8 @@ function p9Reg(g,w){const U=g.userData,P=U.p8;if(!P||U.p9||!U.bp1)return;const m
   // cara
   const L=p9Faces(fem,kid);let fi=-1,st=0,strong=false;
   if(kid){const par=p9Parent(g);if(par&&par.face>=0&&H('fam')<0.6){fi=par.face;st=0.5;Q.skin=par.skin;Q.hair=par.hair;PJ9.st.fam++;}else if(L.length&&H('k')<0.85){fi=L[0];st=0.9;strong=true;}}
-  else if(L.length){if(H('f')<(old?0.6:0.42)){fi=p9Pick(L,H('w'),old);st=1;strong=true;}else{const A=p9Faces(fem,false).filter(i=>CN9.caras[i].old<0.8);if(A.length){fi=A[Math.floor(H('x')*A.length)];st=0.2+H('s')*0.25;PJ9.st.weak++;}}}
-  Q.face=fi;Q.str=st;const C=fi>=0?CN9.caras[fi]:null;if(strong)PJ9.st.faceN++;if(kid)PJ9.st.kid++;
+  else if(L.length){if(H('f')<(old?0.6:0.42)){fi=p9Pick(L,H('w'),old);st=1;strong=true;}else{const A=p9Faces(fem,false).filter(i=>P9_ALL[i].old<0.8);if(A.length){fi=A[Math.floor(H('x')*A.length)];st=0.2+H('s')*0.25;PJ9.st.weak++;}}}
+  Q.face=fi;Q.str=st;const C=fi>=0?P9_ALL[fi]:null;if(strong)PJ9.st.faceN++;if(kid)PJ9.st.kid++;
   if(C&&strong){Q.skin=Q.skin||C.sk;Q.hair=Q.hair||C.pelo;Q.fid=C.id;}
   // barba: 0 la del modelo, 1 afeitado, 2 larga, 3 bigote
   let beard=0;const bk=P8_BEARD.has(kind);if(bk&&!kid){if(C&&strong){beard=C.barba===0?1:C.barba===2?2:C.barba===3?3:0;}else if(ro&&H('sh')<0.75)beard=1;}if(beard===1)PJ9.st.shave++;
