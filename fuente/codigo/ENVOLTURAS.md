@@ -7,14 +7,14 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-438 funciones ampliadas, 844 capas.
+442 funciones ampliadas, 850 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
 | `uxTick` | `091_para_que_sirven_los_objetos.js` | 59 | `146`:39 · `146`:85 · `146`:138 · `146`:156 · `148`:158 · `149`:354 · `151`:84 · `154`:32 · `156`:63 · `157`:89 · `158`:44 · `160`:32 · `164`:18 · `165`:46 · `166`:41 · `168`:45 · `170`:24 · `171`:38 · `172`:68 · `172`:118 · `173`:11 · `174`:55 · `175`:118 · `176`:30 · `179`:75 · `180`:67 · `181`:67 · `182`:69 · `184`:62 · `184`:84 · `186`:125 · `186`:160 · `186`:182 · `196`:38 · `196`:48 · `196`:88 · `198`:60 · `199`:38 · `200`:61 · `202`:76 · `203`:89 · `204`:185 · `205`:174 · `206`:50 · `208`:25 · `208`:149 · `208`:208 · `209`:16 · `211`:120 · `212`:105 · `213`:161 · `214`:130 · `215`:50 · `216`:155 · `217`:91 · `218`:72 · `218`:83 · `220`:35 · `222`:65 |
 | `egxAct0` | `060_egipto_2.js` | 27 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 · `349`:94 |
+| `gmDo` | `068_menu_del_juego.js` | 13 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:140 · `220`:110 · `223`:18 · `227`:151 · `230`:96 · `232`:63 · `235`:113 · `350`:46 |
 | `atCands` | `085_mirar_con_atencion.js` | 12 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 |
-| `gmDo` | `068_menu_del_juego.js` | 12 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:140 · `220`:110 · `223`:18 · `227`:151 · `230`:96 · `232`:63 · `235`:113 |
 | `openDialog` | `015_dialogo.js` | 11 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:104 · `322`:33 · `335`:131 |
 | `updateSky` | `003_escena.js` | 10 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 · `333`:34 |
 | `bpMake` | `184_personajes_blender.js` | 9 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:79 · `233`:81 · `269`:40 · `308`:49 |
@@ -84,7 +84,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `updateTorch` | `040_caballo.js` | 3 | `090`:88 · `201`:57 · `202`:63 |
 | `wxSpeed` | `090_el_tiempo.js` | 3 | `091`:31 · `097`:69 · `298`:66 |
 | `animal` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `093`:23 · `198`:26 |
-| `aqStep` | `189_calidad_automatica.js` | 2 | `331`:46 · `341`:158 |
+| `aqStep` | `189_calidad_automatica.js` | 2 | `331`:46 · `341`:159 |
 | `atDescOf` | `103_mirar_con_atencion.js` | 2 | `103`:33 · `103`:48 |
 | `atGround` | `127_mirar_con_atencion_3.js` | 2 | `146`:30 · `281`:103 |
 | `athensDecor` | `034_atenas.js` | 2 | `318`:87 · `900`:407 |
@@ -141,6 +141,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `pvStart` | `322_personas_vivas.js` | 2 | `339`:54 · `345`:166 |
 | `qcSetup` | `082_canteras_y_pigmentos.js` | 2 | `349`:188 · `900`:391 |
 | `rdAct` | `095_los_caminos_mas_vivos.js` | 2 | `095`:69 · `098`:81 |
+| `rndReport` | `219_prueba_de_rendimiento.js` | 2 | `348`:56 · `350`:48 |
 | `rwDiscover` | `077_game_feel_3.js` | 2 | `226`:119 · `337`:120 |
 | `sfxCoin` | `004_sonido_sintesis_sin_archivos.js` | 2 | `077`:24 · `337`:122 |
 | `spMenu` | `088_los_espiritus.js` | 2 | `090`:112 · `091`:54 |
@@ -173,6 +174,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `atGlowSet` | `100_paredes_solidas_en_todos_los.js` | 1 | `103`:19 |
 | `atPick` | `085_mirar_con_atencion.js` | 1 | `127`:85 |
 | `atUpdate` | `085_mirar_con_atencion.js` | 1 | `100`:154 |
+| `avnModel` | `242_aves_nuevas.js` | 1 | `351`:45 |
 | `bark` | `015_dialogo.js` | 1 | `345`:336 |
 | `birdMesh` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `242`:22 |
 | `boatExit` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:500 |
@@ -301,7 +303,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `int2Fade` | `204_puertas_a_interiores.js` | 1 | `336`:87 |
 | `int2Setup` | `204_puertas_a_interiores.js` | 1 | `208`:17 |
 | `introStep2` | `147_presentacion.js` | 1 | `219`:106 |
-| `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `341`:152 |
+| `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `341`:153 |
 | `jmDlg` | `211_jugar_mas.js` | 1 | `335`:77 |
 | `jmDone` | `211_jugar_mas.js` | 1 | `230`:76 |
 | `jpEvWin` | `324_inscripciones_y_atletismo.js` | 1 | `329`:71 |
@@ -384,7 +386,9 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `recarveIsland` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `185`:55 |
 | `rfFloor` | `091_para_que_sirven_los_objetos.js` | 1 | `173`:14 |
 | `rfSetup` | `091_para_que_sirven_los_objetos.js` | 1 | `146`:62 |
-| `rndReport` | `219_prueba_de_rendimiento.js` | 1 | `348`:56 |
+| `rmDests` | `348_prueba_de_mecanicas.js` | 1 | `350`:45 |
+| `rndMeasure` | `219_prueba_de_rendimiento.js` | 1 | `350`:35 |
+| `rndStations` | `219_prueba_de_rendimiento.js` | 1 | `350`:42 |
 | `romaColosseum` | `029_roma.js` | 1 | `086`:7 |
 | `romaTheatres` | `032_glosario_lateral.js` | 1 | `900`:394 |
 | `save` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `348`:9 |

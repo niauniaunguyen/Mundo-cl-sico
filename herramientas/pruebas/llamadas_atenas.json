@@ -1,0 +1,135 @@
+{
+ "modo": "atenas",
+ "sitios": [
+  {
+   "sitio": "Ágora",
+   "desglose": {
+    "total": 2295,
+    "piezas sueltas a más de 120 m": [
+     1033,
+     402
+    ],
+    "personas": [
+     446,
+     475
+    ],
+    "casas y muros (instancias)": [
+     323,
+     793
+    ],
+    "aves": [
+     196,
+     51
+    ],
+    "piezas sueltas cerca": [
+     141,
+     23
+    ],
+    "rótulos": [
+     103,
+     0
+    ],
+    "vegetación": [
+     33,
+     50
+    ],
+    "piezas ya fundidas": [
+     11,
+     3
+    ],
+    "partículas y líneas": [
+     7,
+     1
+    ],
+    "terreno": [
+     2,
+     565
+    ]
+   }
+  },
+  {
+   "sitio": "Partenón",
+   "desglose": {
+    "total": 1550,
+    "piezas sueltas a más de 120 m": [
+     660,
+     65
+    ],
+    "casas y muros (instancias)": [
+     333,
+     1264
+    ],
+    "piezas sueltas cerca": [
+     202,
+     349
+    ],
+    "rótulos": [
+     170,
+     0
+    ],
+    "personas": [
+     132,
+     231
+    ],
+    "vegetación": [
+     22,
+     8
+    ],
+    "piezas ya fundidas": [
+     21,
+     11
+    ],
+    "partículas y líneas": [
+     8,
+     3
+    ],
+    "terreno": [
+     2,
+     565
+    ]
+   }
+  },
+  {
+   "sitio": "El Pireo",
+   "desglose": {
+    "total": 672,
+    "casas y muros (instancias)": [
+     216,
+     490
+    ],
+    "personas": [
+     167,
+     304
+    ],
+    "piezas sueltas a más de 120 m": [
+     156,
+     206
+    ],
+    "piezas sueltas cerca": [
+     61,
+     11
+    ],
+    "vegetación": [
+     46,
+     290
+    ],
+    "rótulos": [
+     14,
+     0
+    ],
+    "piezas ya fundidas": [
+     5,
+     2
+    ],
+    "partículas y líneas": [
+     5,
+     1
+    ],
+    "terreno": [
+     2,
+     565
+    ]
+   }
+  }
+ ]
+}

@@ -346,7 +346,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `338_game_feel_7.js` | 106 | GAME FEEL 7 (5/12): diez mejoras más |
 | `339_personas_8.js` | 177 | PERSONAS 8: diez mejoras de las figuras de Blender (5/12) |
 | `340_figuras_lejanas.js` | 23 | FIGURAS LEJANAS (5/12, segunda prueba del mini-PC con Intel N100) |
-| `341_optimizacion_6.js` | 172 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
+| `341_optimizacion_6.js` | 173 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
 | `342_graficos_10.js` | 126 | GRÁFICOS 10 (5/12): diez mejoras |
 | `343_jugabilidad_11.js` | 211 | JUGABILIDAD 11 (5/12): nueve oficios y retos |
 | `344_personajes_9_datos.js` | 4 | PERSONAJES 9: fichas de las 20 caras nuevas (generado por herramientas/blender/caras_nuevas.py) |
@@ -355,4 +355,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `347_menos_llamadas.js` | 66 | MENOS LLAMADAS DE DIBUJO (quinta prueba del mini-PC, 6/12) |
 | `348_prueba_de_mecanicas.js` | 57 | PRUEBA DE RENDIMIENTO: MECÁNICAS (pedido del 6/12, tras el sexto informe del mini-PC) |
 | `349_canteros.js` | 190 | LOS CANTEROS (pedido del 6/12): pico, vetas, taller, obras y el toro de bronce |
+| `350_medir_bien.js` | 55 | PLAN DE 30 FPS · FASE 0: MEDIR BIEN (6/12) |
+| `351_aves_en_una_malla.js` | 62 | PLAN DE 30 FPS · FASE 1.3: LAS AVES EN UNA MALLA (6/12) |
+| `352_estatuas_fundidas.js` | 19 | PLAN DE 30 FPS · FASE 1 (6/12): ESTATUAS LEJANAS FUNDIDAS Y ANTORCHAS DE DÍA |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

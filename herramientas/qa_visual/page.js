@@ -8,7 +8,8 @@ exports.open=async function(query,opts={}){
   await p.route('**/three@0.128.0/examples/js/**',r=>{const u=r.request().url(),f=u.split('/examples/js/')[1];if(f.includes('GLTFLoader'))return r.fulfill({body:fs.readFileSync(NM+'/examples/js/loaders/GLTFLoader.js'),contentType:'text/javascript'});r.fulfill({body:fs.readFileSync(NM+'/examples/js/'+f),contentType:'text/javascript'});});
   await p.route('**/GLTFLoader.js',r=>r.fulfill({body:fs.readFileSync(NM+'/examples/js/loaders/GLTFLoader.js'),contentType:'text/javascript'}));
   p.errs=[];p.on('pageerror',e=>p.errs.push('ERR '+e.message));p.on('console',m=>{if(m.type()==='error')p.errs.push('CON '+m.text().slice(0,300));});
-  await p.goto('http://localhost:8386/'+(process.env.HTMLF||'atenas.html')+query);
+  if(process.env.LIGERO)await p.addInitScript(()=>{try{localStorage.setItem('nostos-acc',JSON.stringify({hwSeen:1,gpuSeen:1,lite:true,tier:'bajo',tierSet:1}));}catch(e){}});   // nivel bajo, como el mini-PC
+  await p.goto('http://localhost:'+(process.env.PUERTO||8386)+'/'+(process.env.HTMLF||'atenas.html')+query);
   p.browser_=b;return p;
 };
 exports.ready=p=>p.waitForFunction(()=>!document.getElementById('go').disabled,null,{timeout:300000});

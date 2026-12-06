@@ -28,7 +28,7 @@ function solCalc(){const D2R=Math.PI/180,phi=solLat()*D2R,N=solDia(),dec=-23.44*
   if(e>-0.03){LIGHTDIR.copy(SUNDIR);if(LIGHTDIR.y<0.08)LIGHTDIR.y=0.08;LIGHTDIR.normalize();sun.intensity=1.4*sstep(clamp((e+0.03)/0.25,0,1));sun.color.setRGB(1,0.8+0.18*day,0.58+0.32*day);}
   else{LIGHTDIR.copy(moon);sun.intensity=0.22*clamp((-e-0.03)/0.1,0,1);sun.color.set('#9fb4d9');}
   hemi.intensity=0.16+0.40*day;hemi.color.copy(_c1.set('#3a4a70').lerp(_c2.set('#c4d8ee'),day));hemi.groundColor.copy(_c1.set('#1c1a20').lerp(_c2.set('#7a6448'),day));
-  STARS.material.opacity=clamp(1-day*1.8,0,1);const night=clamp(1-day*1.4,0,1);for(const tc of TORCHES)tc.s.material.opacity=night;
+  STARS.material.opacity=clamp(1-day*1.8,0,1);const night=clamp(1-day*1.4,0,1);for(const tc of TORCHES){tc.s.material.opacity=night;tc.s.visible=night>0.01;}   // 352 (6/12): de día no se dibujan (eran 60 llamadas de dibujo en el Ágora con opacidad 0)
   const ck=document.getElementById('clock');if(ck)ck.textContent=hourLabel();};}
 // el disco del sol (antes solo había un resplandor): ~0,6° de radio (el real mide 0,27°, se agranda para que se vea en pantalla),
 // blanco amarillento arriba y rojizo cerca del horizonte

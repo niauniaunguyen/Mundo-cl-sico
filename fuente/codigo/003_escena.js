@@ -50,7 +50,7 @@ function updateSky(){
   else{LIGHTDIR.copy(moon);sun.intensity=0.22*clamp((-e-0.03)/0.1,0,1);sun.color.set('#9fb4d9');}
   hemi.intensity=0.16+0.40*day;hemi.color.copy(_c1.set('#3a4a70').lerp(_c2.set('#c4d8ee'),day));hemi.groundColor.copy(_c1.set('#1c1a20').lerp(_c2.set('#7a6448'),day));
   STARS.material.opacity=clamp(1-day*1.8,0,1);
-  const night=clamp(1-day*1.4,0,1);for(const tc of TORCHES)tc.s.material.opacity=night;
+  const night=clamp(1-day*1.4,0,1);for(const tc of TORCHES){tc.s.material.opacity=night;tc.s.visible=night>0.01;}
   const ck=document.getElementById('clock');if(ck)ck.textContent=hourLabel();
 }
 const TORCH_TEX=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,244,210,1)');g.addColorStop(0.22,'rgba(255,176,80,0.9)');g.addColorStop(1,'rgba(255,120,30,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();

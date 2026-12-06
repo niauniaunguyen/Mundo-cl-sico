@@ -89,17 +89,18 @@ gfHook('341_figuras_de_una_malla',function(dt){if(!OP6ON||typeof state==='undefi
 // Se juntan las de todos los grupos quietos de una casilla. Las piezas no se quitan: se apartan de la vista (lySet, bit 4) y siguen en su
 // grupo para las paredes, los tejados, el detalle por distancia y lo tapado; si un grupo se oculta, sale de la escena o se mueve (épocas,
 // interiores, misiones), o una pieza se oculta, la casilla se deshace y vuelven las piezas.
-const MG6={cells:new Map(),bad:new Map(),q:[],t:0,chk:0,cx:null,cz:null,S:64};
+const MG6={cells:new Map(),bad:new Map(),q:[],t:0,chk:0,cx:null,cz:null,S:64,claim:new Map(),mv:new WeakSet(),re:0};   // mv: grupos que se han movido alguna vez (351: ya no entran, en vez de estropear toda su casilla)   // claim: grupo → casilla que lo tiene fundido (las de cerca y las lejanas de 351 no se pisan)
 function mg6Ok(m,top){if(!memElig(m)||m.isSkinnedMesh)return false;const G=m.geometry;if(!G.attributes.normal||G.attributes.position.count>400||G.attributes.position.count<3||G.attributes.uv2)return false;
   for(let p=m.parent;p&&p!==top;p=p.parent){if(p.name||!p.visible||p.isSkinnedMesh||p.isBone)return false;for(const k in p.userData)if(!MEM_UD.has(k))return false;}return true;}
 const MG6_UD=new Set(['_cs','r23sh','cbL','instDone','noCol']);
 function mg6Top(o){if(o.parent!==scene||!o.visible||k11Dyn(o))return false;if(o.isMesh)return !o.children.length&&memElig(o);if(!o.isGroup&&o.type!=='Object3D')return false;
-  for(const k in o.userData)if(!MG6_UD.has(k))return false;try{if(INSG.mv&&INSG.mv.has(o))return false;}catch(e){}return true;}
+  for(const k in o.userData)if(!MG6_UD.has(k))return false;if(MG6.mv.has(o))return false;try{if(INSG.mv&&INSG.mv.has(o))return false;}catch(e){}return true;}
 function mg6Build(key,groups){const B=new Map(),src=[];
   for(const top of groups){top.updateMatrixWorld(true);let n=0;
     top.traverse(m=>{if((m===top&&!top.isMesh)||!m.isMesh||!mg6Ok(m,top))return;const G=m.geometry,mt=m.material,uv=!!G.attributes.uv&&!!(mt.map||mt.normalMap||mt.bumpMap||mt.alphaMap),col=!!G.attributes.color;
       const k=mt.uuid+'|'+(uv?1:0)+(col?1:0)+(m.castShadow?1:0)+(m.receiveShadow?1:0);let b=B.get(k);if(!b)B.set(k,b={mt,uv,col,cs:m.castShadow,rs:m.receiveShadow,L:[]});b.L.push(m);n++;});
     if(n)src.push({g:top,x:top.position.x,z:top.position.z,ry:top.rotation.y});}
+  for(const s of src)MG6.claim.set(s.g,key);
   const made=[],pieces=[],v=new THREE.Vector3(),nm=new THREE.Matrix3();
   for(const b of B.values()){if(b.L.length<4)continue;let nv=0,ni=0;for(const m of b.L){const G=m.geometry;nv+=G.attributes.position.count;ni+=G.index?G.index.count:G.attributes.position.count;}
     const P=new Float32Array(nv*3),N=new Float32Array(nv*3),U=b.uv?new Float32Array(nv*2):null,C=b.col?new Float32Array(nv*3):null,X=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let o=0,q=0;
@@ -114,24 +115,24 @@ function mg6Build(key,groups){const B=new Map(),src=[];
     G.setIndex(new THREE.BufferAttribute(X,1));G.computeBoundingBox();G.computeBoundingSphere();
     const M=new THREE.Mesh(G,b.mt);M.castShadow=b.cs;M.receiveShadow=b.rs;M.matrixAutoUpdate=false;M.userData.mg6=b.L.length;M.userData.noMerge=1;M.userData.noInst=1;M.userData.noSeal=1;M.userData.noRoof=1;M.userData.noCull=1;
     made.push(M);for(const m of b.L)pieces.push(m);}
-  if(!made.length)return null;
+  if(!made.length){for(const s of src)if(MG6.claim.get(s.g)===key)MG6.claim.delete(s.g);return null;}
   for(const M of made){scene.add(M);M.updateMatrixWorld(true);}for(const m of pieces)lySet(m,4,true);
   const C={key,M:made,pieces,src};MG6.cells.set(key,C);OP6.grp++;OP6.pieces+=pieces.length;OP6.meshes+=made.length;return C;}
-function mg6Undo(C,bad){for(const M of C.M){if(M.parent)M.parent.remove(M);try{M.geometry.dispose();}catch(e){}}for(const m of C.pieces)lySet(m,4,false);
+function mg6Undo(C,bad){for(const s of C.src)if(MG6.claim.get(s.g)===C.key)MG6.claim.delete(s.g);for(const M of C.M){if(M.parent)M.parent.remove(M);try{M.geometry.dispose();}catch(e){}}for(const m of C.pieces)lySet(m,4,false);
   MG6.cells.delete(C.key);OP6.pieces-=C.pieces.length;OP6.meshes-=C.M.length;OP6.grp--;if(bad){MG6.bad.set(C.key,performance.now());OP6.undone=(OP6.undone||0)+1;}}
-function mg6Valid(C){const W=OP6.why||(OP6.why={});const no=k=>{W[k]=(W[k]||0)+1;return false;};for(const s of C.src){const g=s.g;if(g.parent!==scene){no('fuera');return 'fuera';}/* sacado por el descarte por distancia (113): se rehará al volver */if(!g.visible)return no('oculto');if(g.position.x!==s.x||g.position.z!==s.z||g.rotation.y!==s.ry)return no('movido');}
+function mg6Valid(C){const W=OP6.why||(OP6.why={});const no=k=>{W[k]=(W[k]||0)+1;return k;};for(const s of C.src){const g=s.g;if(g.parent!==scene){no('fuera');return 'fuera';}/* sacado por el descarte por distancia (113): se rehará al volver */if(!g.visible)return no('oculto');if(g.position.x!==s.x||g.position.z!==s.z||g.rotation.y!==s.ry){MG6.mv.add(g);return no('movido');}}
   for(const m of C.pieces){if(!m.visible)return no('pieza oculta');if(!m.parent)return no('pieza quitada');}return true;}
 function mg6Tick(dt){let tier='alto';try{tier=k9Tier();}catch(e){}
   if(tier==='alto'){if(MG6.cells.size)for(const C of [...MG6.cells.values()])mg6Undo(C,false);return;}
   // vigilar las casillas hechas (cada medio segundo)
-  MG6.chk-=dt;if(MG6.chk<=0){MG6.chk=0.5;for(const C of [...MG6.cells.values()]){let far=false;try{const s=C.src[0];far=Math.hypot(s.x-player.x,s.z-player.z)>190;}catch(e){}if(far)mg6Undo(C,false);else{const r=mg6Valid(C);if(r!==true)mg6Undo(C,r!=='fuera');}}}
+  MG6.chk-=dt;if(MG6.chk<=0){MG6.chk=0.5;for(const C of [...MG6.cells.values()]){if(C.far)continue;let far=false;try{const s=C.src[0];far=Math.hypot(s.x-player.x,s.z-player.z)>290;/* 351 (6/12): antes 190 m */}catch(e){}if(far)mg6Undo(C,false);else{const r=mg6Valid(C);if(r!==true){mg6Undo(C,r!=='fuera'&&r!=='movido');if(r==='movido')MG6.cx=null;}}}}
   if(Math.abs(player.x)>6000||Math.abs(player.z)>6000)return;
-  MG6.t-=dt;if(MG6.t>0)return;MG6.t=0.7;const S=MG6.S;
-  if(MG6.cx===null||Math.hypot(player.x-MG6.cx,player.z-MG6.cz)>60){MG6.cx=player.x;MG6.cz=player.z;const R2=130*130,byC=new Map();
+  MG6.t-=dt;if(MG6.t>0)return;MG6.t=0.7;const S=MG6.S;if(!MG6.q.length){MG6.re-=0.7;if(MG6.re<=0){MG6.re=5;MG6.cx=null;}}   // 351: lo que vuelve a la escena (113) también se funde
+  if(MG6.cx===null||Math.hypot(player.x-MG6.cx,player.z-MG6.cz)>60){MG6.cx=player.x;MG6.cz=player.z;const R2=230*230,byC=new Map();
     for(const o of scene.children){if(!(o.isGroup||o.isMesh)||(o.position.x-player.x)**2+(o.position.z-player.z)**2>R2)continue;const k=Math.floor(o.position.x/S)+','+Math.floor(o.position.z/S);if(MG6.cells.has(k))continue;let L=byC.get(k);if(!L)byC.set(k,L=[]);L.push(o);}
     MG6.q=[...byC.entries()].sort((a,b)=>{const d=k=>{const[i,j]=k.split(',').map(Number);return((i+0.5)*S-player.x)**2+((j+0.5)*S-player.z)**2;};return d(b[0])-d(a[0]);});}
   const t0=performance.now();while(MG6.q.length&&performance.now()-t0<5){const[k,L]=MG6.q.pop();if(MG6.cells.has(k))continue;const bt=MG6.bad.get(k);if(bt&&performance.now()-bt<60000)continue;
-    try{const ok=L.filter(mg6Top);if(ok.length)mg6Build(k,ok);}catch(e){op6Err(e);}}}
+    try{const ok=L.filter(o=>mg6Top(o)&&!MG6.claim.has(o));if(ok.length)mg6Build(k,ok);}catch(e){op6Err(e);}}}
 gfHook('341_piezas_fundidas',function(dt){try{if(OP6ON&&typeof state!=='undefined'&&state&&ui!=='start'&&ui!=='episode')mg6Tick(dt);}catch(e){op6Err(e);}});
 // ---------------------------------------------------------------- O3 (arranque) + O8: congelar todo lo quieto, materiales comunes, sombreadores
 const OP6S={done:false,t:0};
