@@ -50,4 +50,16 @@ function p11Birds(){if(typeof ACC==='undefined'||!ACC.lite)return;const cx=camer
   try{for(const B of X3.pig){const M=B.g.userData.avn;if(!M)continue;const v=vis(B.g,B.st===1);if(M.g.visible!==v)M.g.visible=v;if(!v)n++;}}catch(e){}
   try{for(const s of G5.sp){if(!s.avn||!s.m)continue;const v=vis(s.m,s.fly>0);if(s.avn.g.visible!==v)s.avn.g.visible=v;if(!v)n++;}}catch(e){}PJ11.birds=n;}
 gfHook('347_menos_llamadas',function(dt){try{if(!state||ui==='start')return;PJ11.t+=dt;if(PJ11.t>(PJ11.q.length?0.1:2)){PJ11.t=0;p11Pass();}PJ11.bt=(PJ11.bt||0)+dt;if(PJ11.bt>0.5){PJ11.bt=0;p11Birds();}}catch(e){if(!PJ11.err++)console.warn('p11',e);}});
-function p11Report(){return 'Menos llamadas: '+PJ11.n+' mallas rehechas · grupos '+PJ11.before+' → '+PJ11.after+' · sin cambio '+PJ11.skip+' · materiales de color en vértices '+PJ11.mats.size+' · aves lejanas ocultas '+PJ11.birds+' · en cola '+PJ11.q.length;}
+function p11Report(){return 'Menos llamadas: '+PJ11.n+' mallas rehechas · grupos '+PJ11.before+' → '+PJ11.after+' · sin cambio '+PJ11.skip+' · materiales de color en vértices '+PJ11.mats.size+' · aves lejanas ocultas '+PJ11.birds+' · en cola '+PJ11.q.length+' · '+p11Report2();}
+// 3. (sexto informe, 6/12) Huesos de las personas a distancia. Cada figura animada tiene su esqueleto, y three sube a la gráfica
+//    la textura de sus huesos (16×16, en coma flotante) en cada imagen: en el Ágora, ~180 subidas por imagen. Medido allí: el Ágora
+//    gasta ~8 ms más de dibujo que el Partenón con 175 llamadas más pero 148 mallas animadas más. En modo ligero, el esqueleto de
+//    una persona a más de 15 m se recalcula una imagen sí y otra no, y a más de 35 m una de cada tres (repartidas, no todas a la
+//    vez). A esa distancia un paso de media imagen no se nota; de cerca, todas las imágenes.
+const SKT={on:false,skip:0,upd:0};
+{const U=THREE.Skeleton.prototype.update;THREE.Skeleton.prototype.update=function(){
+  if(SKT.on&&this.__u){const b=this.bones[0];if(b){const e=b.matrixWorld.elements,p=camera.position,d2=(e[12]-p.x)**2+(e[14]-p.z)**2,t=d2<225?1:d2<1225?2:3;
+      if(t>1&&((this.__k=(this.__k===undefined?(Math.random()*6|0):this.__k+1))%t)){SKT.skip++;return;}}}
+  this.__u=1;SKT.upd++;return U.call(this);};}
+slowTick(()=>{try{SKT.on=typeof ACC!=='undefined'&&!!ACC.lite;}catch(e){}},2000,'347_menos_llamadas:huesos');
+function p11Report2(){return 'Huesos a distancia: '+(SKT.on?'activo':'no')+' · actualizados '+SKT.upd+' · saltados '+SKT.skip;}

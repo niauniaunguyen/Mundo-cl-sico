@@ -352,5 +352,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `344_personajes_9_datos.js` | 4 | PERSONAJES 9: fichas de las 20 caras nuevas (generado por herramientas/blender/caras_nuevas.py) |
 | `345_personajes_9.js` | 362 | PERSONAJES 9: terracota viva (6/12) |
 | `346_personajes_10.js` | 182 | PERSONAJES 10: lo que faltaba de «terracota viva» (6/12) |
-| `347_menos_llamadas.js` | 54 | MENOS LLAMADAS DE DIBUJO (quinta prueba del mini-PC, 6/12) |
+| `347_menos_llamadas.js` | 66 | MENOS LLAMADAS DE DIBUJO (quinta prueba del mini-PC, 6/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
