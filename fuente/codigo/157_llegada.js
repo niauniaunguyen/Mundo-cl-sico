@@ -36,6 +36,8 @@ function obSay(t,dur){if(!OB.sub){const d=document.createElement('div');d.id='ob
   const T=obT();OB.sub.innerHTML='<b style="color:#e8a85a">'+T.name+'</b> · '+t+' <a href="#" id="obSkip" style="color:#a89a7a;font-size:.8em;margin-left:8px">saltar presentación (tecla Retroceso ⌫)</a>';OB.sub.hidden=false;OB.subT=dur||9;
   $('obSkip').onclick=e=>{e.preventDefault();obFinish(true);};}
 function obHint(t){toast(t);}
+// lo que dice el guía no se pone encima del vuelo de entrada del pájaro (227): mientras dura, se oculta, y sale al aterrizar
+{const st=document.createElement('style');st.textContent='body.vuelo #obSub{display:none!important}';document.head.appendChild(st);}
 function obActive(){return state&&!storyOn()&&obz().st>0&&!obz().done;}
 function obStart(){const z=obz();if(z.done||z.st>0||storyOn())return;z.st=1;save();OB.route=obRoute();OB.stage=0;obSpawn();obStage(0);}
 function obSpawn(){const ro=MODE==='roma',a=player.yaw,x=player.x-Math.sin(a)*4,z=player.z-Math.cos(a)*4;
@@ -51,7 +53,7 @@ function obFinish(skip){const z=obz();z.done=1;save();if(OB.sub)OB.sub.hidden=tr
   if(OB.g){const g=OB.g;setTimeout(()=>{scene.remove(g);},skip?0:6000);if(!skip){OB.leave=true;}else OB.g=null;}
   if(skip)toast('Presentación saltada. Tus primeros pasos están en el diario (J).');else{try{qAdd('kl',1,'Has conocido la ciudad');}catch(e){}}}
 function obTick(dt){if(!state||ui==='start')return;const z=obz();
-  if(OB.sub&&!OB.sub.hidden){OB.subT-=dt;if(OB.subT<=0)OB.sub.hidden=true;}
+  if(OB.sub&&!OB.sub.hidden&&ui!=='vuelo'){OB.subT-=dt;if(OB.subT<=0)OB.sub.hidden=true;}   // durante el vuelo de entrada (227) no corre el tiempo: se lee al aterrizar
   if(!OB.g)return;const g=OB.g,P=player;
   if(OB.leave){g.position.x+=Math.sin(g.rotation.y)*dt*2;g.position.z+=Math.cos(g.rotation.y)*dt*2;g.position.y=floorAt(g.position.x,g.position.z);personWalk(g,performance.now()/160,1);return;}
   if(z.done||ui!=='play'&&ui!=='dialog'){return;}

@@ -163,7 +163,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `154_pruebas_aula.js` | 33 | PROBAR CON ALUMNOS: dónde se atascan, encuesta breve e informe, y menos texto al empezar |
 | `155_vegetacion.js` | 28 | VEGETACIÓN MEJOR: consejos de arte de entornos aplicados |
 | `156_hierba.js` | 84 | HIERBA DE VERDAD: briznas instanciadas alrededor del jugador |
-| `157_llegada.js` | 114 | LA LLEGADA: los primeros minutos con un guía, sin carteles de instrucciones |
+| `157_llegada.js` | 116 | LA LLEGADA: los primeros minutos con un guía, sin carteles de instrucciones |
 | `158_honra.js` | 45 | LA HONRA (timḗ / dignitas): el hilo que une todo lo que haces |
 | `159_personas.js` | 61 | PERSONAS MÁS CUIDADAS: cabeza, pelo, brazos con manos y ropa suavizada |
 | `160_voces_musica.js` | 35 | VOCES Y MÚSICA POR MOMENTOS |
@@ -232,7 +232,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `224_caras_propuestas.js` | 18 | LAS 40 CARAS PROPUESTAS, EN EL JUEGO (galería de rostros, 21/11) |
 | `225_hud_tematico.js` | 222 | HUD TEMÁTICO (propuesta 1B del lienzo, «pieza de museo», 22/11) |
 | `226_momentos.js` | 122 | MOMENTOS: QUE LO IMPORTANTE SE NOTE (22/11) |
-| `227_vuelo_de_entrada.js` | 153 | EL VUELO DE ENTRADA (22/11) |
+| `227_vuelo_de_entrada.js` | 156 | EL VUELO DE ENTRADA (22/11) |
 | `228_pies_al_suelo.js` | 48 | PIES AL SUELO (22/11) |
 | `229_jugabilidad_4.js` | 160 | JUGABILIDAD (4): diario de misiones, calendario, discursos y cargos (22/11) |
 | `230_jugabilidad_5.js` | 100 | JUGABILIDAD (5): música, trofeos, acertijos, compañía, giros y sesión de clase (22/11) |
@@ -313,7 +313,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `305_misiones_roma.js` | 190 | LAS 50 MISIONES: MODO ROMA (80 d.C.) (29/11) |
 | `306_iberos_y_etruscos.js` | 136 | ÍBEROS Y ETRUSCOS (29/11) |
 | `307_tebas_siete_puertas.js` | 115 | TEBAS DE LAS SIETE PUERTAS, A ESCALA (29/11) |
-| `308_modelos_al_dia.js` | 46 | NADIE CON LA FIGURA ANTIGUA DE CERCA (29/11) |
+| `308_modelos_al_dia.js` | 53 | NADIE CON LA FIGURA ANTIGUA DE CERCA (29/11) |
 | `309_chromebook_2.js` | 90 | CHROMEBOOKS, SEGUNDA RONDA (29/11) |
 | `310_esparta_pausanias.js` | 60 | ESPARTA: LO QUE FALTABA, CON PAUSANIAS (29/11) |
 | `311_chromebook_3.js` | 65 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |

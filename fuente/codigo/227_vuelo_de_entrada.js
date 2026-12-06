@@ -138,6 +138,9 @@ function vueloTick(dt){const b=VUELO.bird;if(!b)return;const owl=VUELO.owl,k=owl
 addEventListener('keydown',e=>{if(!VUELO.on)return;e.stopPropagation();e.preventDefault();if(e.code==='Space'||e.code==='Enter'||e.code==='Escape'||e.code==='NumpadEnter')vueloEnd(true);},true);
 // lo que normalmente aparece al empezar (elegir nombre, tutorial…) espera a que acabe el vuelo
 {const f=pjDlg;pjDlg=function(){if(VUELO.on){const a=arguments;VUELO.after.push(()=>pjDlg.apply(this,a));return;}return f.apply(this,arguments);};}
+// y el guía de la llegada (157: Lisias / Gaya) no empieza a hablar hasta aterrizar: sus palabras salían encima del vuelo
+// (empieza justo al cerrar la ficha del personaje, un instante antes del despegue: también espera si el vuelo está a punto de empezar)
+{const f=obStart;obStart=function(){if(VUELO.on||VUELO.wait>0){if(!VUELO.obIv)VUELO.obIv=setInterval(()=>{if(VUELO.on||VUELO.wait>0)return;clearInterval(VUELO.obIv);VUELO.obIv=null;setTimeout(()=>obStart(),900);},250);return;}return f.apply(this,arguments);};}
 {const f=tutStart;tutStart=function(){if(VUELO.on){VUELO.after.push(()=>tutStart());return;}return f.apply(this,arguments);};}
 // (22/11, vídeo: no se veía) antes solo arrancaba si justo al entrar no había ninguna otra pantalla abierta; ahora espera hasta 20 s a que
 // se pueda jugar, por el bucle del juego y no con temporizadores. Con «reducir el movimiento» del sistema no se muestra, salvo que se

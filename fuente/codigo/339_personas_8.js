@@ -76,7 +76,7 @@ const P8_SAK=['#d8cdb5','#c99a3a','#9c3b2e','#3d4f73','#4a3b33','#7a5a8a'];
 const P8_KIDK={atenas:{m:'joven',f:'mujer'},roma:{m:'togado',f:'romana'}},P8_BEARD=new Set(['ciudadano','anciano','obrero','hoplita','esclavo','senex','legionario','tunicado']);
 function p8Kid(g,w){if(!(g.scale.y<0.8))return false;if(w&&(w.pvAge==='niño'||/^niño/.test(g.userData.bt||'')))return true;return !!(w&&g.scale.y<0.78);}
 function p8Reswap(g,k2){const B=g.userData.bp,nu=bp1Make(k2,g.userData.cfg||{});if(!nu)return false;const old=g.children[0],root=nu.children[0];root.visible=old.visible;g.remove(old);g.add(root);
-  g.children.splice(g.children.indexOf(root),1);g.children.unshift(root);const NB=nu.userData.bp;NB.ph=B.ph;NB.amp=B.amp;NB.sl=B.sl;g.userData.bp=NB;g.userData.bp1=nu.userData.bp1;P8.swap++;return true;}
+  g.children.splice(g.children.indexOf(root),1);g.children.unshift(root);const NB=nu.userData.bp;NB.ph=B.ph;NB.amp=B.amp;NB.sl=B.sl;g.userData.bp=NB;g.userData.bp1=nu.userData.bp1;P8.swap++;try{if(typeof madCarry==='function')madCarry(g,g.userData.cfg);}catch(e){}return true;}
 // los niños no tenían figura de Blender (bpSwap no copia la escala y saldrían de tamaño adulto): se marcan, se les da tipo sin barba,
 // y tras el cambio la figura nueva hereda la escala del niño
 function p8KidTag(){if(typeof walkers==='undefined')return;for(const w of walkers){const g=w.g;if(!g||w.p8k||g.userData.pj||!g.userData.cfg)continue;if(!(g.scale.y<0.8)||!(w.pvAge==='niño'||/^niño/.test(g.userData.bt||'')))continue;
@@ -94,7 +94,7 @@ function p8Reg(g,w){const U=g.userData;if(U.p8||!U.bp1||!U.bp||!U.bp.mix)return;
     if(kid&&MODE==='roma'&&kind!=='servus'&&C){if(fem)p8Add(C,'lunula','#d4af37',[0,0.1,0.14],[Math.PI/2,0,Math.PI*0.85]);else p8Add(C,'bulla','#d4af37',[0,0.1,0.15]);}
     if(!kid&&MODE==='atenas'&&(kind==='mujer'||kind==='anciana')&&x<(kind==='mujer'?0.45:0.3))p8Add(H,'sakkos',P8_SAK[Math.floor(y*P8_SAK.length)],[0,0.13,-0.055],[0.35,0,0],[0.1,0.085,0.115]);
     if(!kid&&MODE==='roma'&&kind==='romana'&&x<0.45)p8Add(H,'rizos',BP1_HAIR[Math.floor(y*BP1_HAIR.length)],[0,0,0]);
-    const z=p8Hash(seed+'carry');
+    const z=(c.carry||U.prop)?1:p8Hash(seed+'carry');   // quien ya lleva su carga (cfg.carry) no recibe otra
     if(!kid&&kind==='mujer'&&z<0.1)p8Add(H,'hidria','#a8502c',[0,0.205,0]);
     else if(!kid&&(kind==='obrero'||kind==='esclavo'||kind==='servus'||kind==='tunicado')&&z<0.09&&C)p8Add(C,'anfora','#b8714a',[0.15,0.27,0],[-1.2,0,0]);
     else if(!kid&&(kind==='mujer'||kind==='romana')&&z<0.19){const g2=new THREE.Group();g2.add(new THREE.Mesh(p8Geo('cesta'),p8Mat('#9a7a45')));const a=new THREE.Mesh(p8Geo('asa'),p8Mat('#7a5a30'));a.position.y=0.13;g2.add(a);

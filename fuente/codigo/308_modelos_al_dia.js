@@ -38,8 +38,15 @@ function madReport(){return 'Figuras: transeúntes de Blender '+BP.list.length+'
 // ---------- quien lleva un cántaro, un ánfora o una cesta, o lleva velo: antes se quedaba siempre con la figura sencilla
 // (bpKind los rechazaba). Ahora usan el modelo de su ropa y se les pone el cántaro, el ánfora o la cesta encima.
 {const f=bpKind;bpKind=function(c){let r=f(c);if(!r&&c&&(c.carry||c.veil)&&!c.glow&&!c.mask&&!c.attrs)r=f(Object.assign({},c,{carry:false,veil:false}));return r;};}
-{const f=bpMake;bpMake=function(k,c){const g=f.apply(this,arguments);try{if(g&&c&&c.carry){const root=g.children[0]||g;let m=null;
-    if(c.carry==='hydria'){m=new THREE.Mesh(PGEO.jar,lam('#a8532f'));m.position.set(0,1.86,0);}
-    else if(c.carry==='amphora'){m=new THREE.Mesh(PGEO.jar,lam('#b5603a'));m.position.set(0.2,1.55,-0.05);m.rotation.z=-0.6;m.scale.setScalar(1.4);}
-    else if(c.carry==='basket'){m=new THREE.Mesh(PGEO.basket,lam('#a8864f'));let hand=null;root.traverse(o=>{if(!hand&&o.isBone&&/^hand\.?R$/.test(o.name))hand=o;});if(hand){m.position.set(0,0,0.05);hand.add(m);m=null;MAD.bk=(MAD.bk||0)+1;}else m.position.set(0.3,0.75,0.1);}
-    if(m){m.castShadow=true;root.add(m);}MAD.carry=(MAD.carry||0)+1;}}catch(e){}return g;};}
+// La carga va pegada a un hueso para que se mueva con la persona: hidria y cesta grande sobre la cabeza, ánfora al hombro (bpProp, 196);
+// la cesta de mano, en la mano derecha. (Antes se ponía también una segunda copia fija en el modelo, a una altura fija: no seguía
+// a la persona y se veía un cántaro flotando encima o al lado del de verdad; aviso del 6/12.)
+function madIn(o,g){for(let p=o;p;p=p.parent)if(p===g)return true;return false;}
+function madCarry(g,c){if(!g||!c||!c.carry)return;const P=g.userData.prop;if(P&&madIn(P,g))return;if(P&&P.parent)P.parent.remove(P);g.userData.prop=null;
+  if(c.carry==='basket'){let hand=null;(g.children[0]||g).traverse(o=>{if(!hand&&o.isBone&&/^hand\.?R$/.test(o.name))hand=o;});
+    if(hand){const m=new THREE.Mesh(PGEO.basket,lam('#a8864f'));m.position.set(0,0,0.05);m.castShadow=true;hand.add(m);g.userData.prop=m;MAD.bk=(MAD.bk||0)+1;return;}}
+  if(typeof bpProp==='function')bpProp(g,c);}
+{const f=bpMake;bpMake=function(k,c){const g=f.apply(this,arguments);try{if(g&&c&&c.carry){madCarry(g,c);MAD.carry=(MAD.carry||0)+1;}}catch(e){}return g;};}
+// al pasar a la figura de una malla (269) o cambiar de tipo (339) se cambia el esqueleto: la carga se vuelve a poner en el nuevo
+function madRecarry(){for(const g of BP.list){const c=g.userData.cfg;if(c&&c.carry&&g.userData.prop&&!madIn(g.userData.prop,g))madCarry(g,c);}}
+{const f=bp1Convert;bp1Convert=function(){const n=f.apply(this,arguments);if(n)try{madRecarry();}catch(e){}return n;};}
