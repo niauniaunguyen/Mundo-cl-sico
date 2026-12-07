@@ -18,7 +18,7 @@ function f0Class(o,geo,mat,birds){
     for(const k in u){if(F0_PEOPLE.test(k))people=true;else if(k==='mg6'||k==='merged')merged=true;else if(k==='veg')veg=true;else if(k==='chunk')chunk=true;}}
   if(people)return 'personas';
   const n=geo.index?geo.index.count:(geo.attributes.position?geo.attributes.position.count:0);
-  if(geo.type==='PlaneGeometry'&&n>9000)return 'terreno';
+  if(geo.type==='PlaneGeometry'&&n>9000||o.userData.k9piece)return 'terreno';   // 274 parte el terreno en trozos (antes salían como piezas sueltas lejanas)
   if(veg)return 'vegetación';
   if(o.isInstancedMesh||chunk)return 'casas y muros (instancias)';
   if(merged)return 'piezas ya fundidas';
@@ -26,8 +26,8 @@ function f0Class(o,geo,mat,birds){
   return d>120?'piezas sueltas a más de 120 m':'piezas sueltas cerca';}
 // un fotograma real del juego (entre dos requestAnimationFrame seguidos), contado llamada a llamada con su coste en triángulos
 function f0Break(){return new Promise(res=>{const R=renderer,f=R.renderBufferDirect,birds=f0Birds();let C=null,n=0,step=0;
-  R.renderBufferDirect=function(cam,sc,geo,mat,o,grp){if(C)try{n++;const k=f0Class(o,geo,mat,birds);const c=C[k]||(C[k]=[0,0]);c[0]++;
-      const cnt=grp?grp.count:(geo.index?geo.index.count:(geo.attributes.position?geo.attributes.position.count:0));c[1]+=cnt/3*(o.isInstancedMesh?o.count:1);}catch(e){}
+  R.renderBufferDirect=function(cam,sc,geo,mat,o,grp){if(C&&geo.drawRange.count>0)try{n++;   /* drawRange 0: three.js no la dibuja (la malla original del terreno, partida por 274) */const k=f0Class(o,geo,mat,birds);const c=C[k]||(C[k]=[0,0]);c[0]++;
+      const cnt=Math.min(geo.drawRange.count,grp?grp.count:(geo.index?geo.index.count:(geo.attributes.position?geo.attributes.position.count:0)));c[1]+=cnt/3*(o.isInstancedMesh?o.count:1);}catch(e){}
     return f.apply(this,arguments);};
   const done=()=>{R.renderBufferDirect=f;const out={total:n};for(const[k,v]of Object.entries(C||{}).sort((a,b)=>b[1][0]-a[1][0]))out[k]=[v[0],Math.round(v[1]/1000)];res(out);};
   const tick=()=>{step++;if(step===1){C={};n=0;requestAnimationFrame(tick);}else done();};requestAnimationFrame(tick);
