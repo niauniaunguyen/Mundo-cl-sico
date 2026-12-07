@@ -25,7 +25,7 @@ function rndSys(){const o={pantalla:innerWidth+'×'+innerHeight,pixeles:(window.
   try{o.detalle=typeof GQ!=='undefined'?GQ.q:'?';o.efectosLuz=typeof GFX!=='undefined'?!!GFX.on:'?';o.sombras=renderer.shadowMap.enabled&&sun.castShadow;o.personasDetalladas=BP.K;}catch(e){}
   try{o.nivel=k9Tier()+(ACC.tierSet?' (elegido a mano)':ACC.tierFps?' (medido: '+ACC.tierFps+' imágenes/s)':'');o.graficaModesta=!!ACC.gpuWeak;}catch(e){}
   // plan 30 fps (7/12): la dirección y si la fusión de casas por zonas (353) está encendida, para comparar pruebas
-  try{o.direccion=location.search||'(sin parámetros)';o.casasFundidas=zfOn()?'sí':'no (se enciende con ?zf=1)';}catch(e){}return o;}
+  try{o.direccion=location.search||'(sin parámetros)';o.casasFundidas=zfOn()?'sí':'no (se enciende con ?zf=1)';o.cambiosNuevos=[tnReport(),pmReport(),pslReport()].join(' · ')+(/[?&]nuevo=0/.test(location.search)?' (apagados con ?nuevo=0)':'');}catch(e){}return o;}
 // mide 'ms' milisegundos: fotogramas reales (requestAnimationFrame), dibujo, llamadas, triángulos, memoria, gente y funciones lentas
 function rndMeasure(ms,until){return new Promise(res=>{let gOn=null;try{if(K11G.ok){gOn=K11G.on;K11G.on=true;K11G.n=0;}}catch(e){}const F=[];let last=performance.now();const t0=last;let r0dur=0;RND.rT=0;RND.rN=0;RND.rMax=0;RND.fT=0;RND.fN=0;try{profReset();}catch(e){}let calls=0,tris=0,n=0;
   const tick=()=>{const now=performance.now();F.push(now-last);last=now;try{calls+=renderer.info.render.calls;tris+=renderer.info.render.triangles;n++;}catch(e){}

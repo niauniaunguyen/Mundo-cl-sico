@@ -111,7 +111,7 @@ gfHook('341_figuras_de_una_malla',function(dt){if(!OP6ON||typeof state==='undefi
 // Se juntan las de todos los grupos quietos de una casilla. Las piezas no se quitan: se apartan de la vista (lySet, bit 4) y siguen en su
 // grupo para las paredes, los tejados, el detalle por distancia y lo tapado; si un grupo se oculta, sale de la escena o se mueve (épocas,
 // interiores, misiones), o una pieza se oculta, la casilla se deshace y vuelven las piezas.
-const MG6={cells:new Map(),bad:new Map(),q:[],t:0,chk:0,cx:null,cz:null,S:64,claim:new Map(),mv:new WeakSet(),re:0};   // mv: grupos que se han movido alguna vez (351: ya no entran, en vez de estropear toda su casilla)   // claim: grupo → casilla que lo tiene fundido (las de cerca y las lejanas de 351 no se pisan)
+const MG6={R:230,cells:new Map(),bad:new Map(),q:[],t:0,chk:0,cx:null,cz:null,S:64,claim:new Map(),mv:new WeakSet(),re:0};   // mv: grupos que se han movido alguna vez (351: ya no entran, en vez de estropear toda su casilla)   // claim: grupo → casilla que lo tiene fundido (las de cerca y las lejanas de 351 no se pisan)
 function mg6Ok(m,top){if(!memElig(m)||m.isSkinnedMesh)return false;const G=m.geometry;if(!G.attributes.normal||G.attributes.position.count>(MG6.maxV||400)||G.attributes.position.count<3||G.attributes.uv2)return false;   /* maxV: 352 deja piezas de hasta 2.000 vértices (estatuas de figura nueva) */
   for(let p=m.parent;p&&p!==top;p=p.parent){if(p.name||!p.visible||p.isSkinnedMesh||p.isBone)return false;for(const k in p.userData)if(!MEM_UD.has(k))return false;}return true;}
 const MG6_UD=new Set(['_cs','r23sh','cbL','instDone','noCol']);
@@ -149,10 +149,10 @@ function mg6Valid(C){const W=OP6.why||(OP6.why={});const no=k=>{W[k]=(W[k]||0)+1
 function mg6Tick(dt){let tier='alto';try{tier=k9Tier();}catch(e){}
   if(tier==='alto'){if(MG6.cells.size)for(const C of [...MG6.cells.values()])mg6Undo(C,false);return;}
   // vigilar las casillas hechas (cada medio segundo)
-  MG6.chk-=dt;if(MG6.chk<=0){MG6.chk=0.5;for(const C of [...MG6.cells.values()]){if(C.far||C.stf)continue;/* las de estatuas (352) se vigilan allí: antes se deshacían a más de 290 m y 352 las rehacía cada 1,2 s */let far=false;try{const s=C.src[0];far=Math.hypot(s.x-player.x,s.z-player.z)>290;/* 351 (6/12): antes 190 m */}catch(e){}if(far)mg6Undo(C,false);else{const r=mg6Valid(C);if(r!==true){mg6Undo(C,r!=='fuera'&&r!=='movido');if(r==='movido')MG6.cx=null;}}}}
+  MG6.chk-=dt;if(MG6.chk<=0){MG6.chk=0.5;for(const C of [...MG6.cells.values()]){if(C.far||C.stf)continue;/* las de estatuas (352) se vigilan allí: antes se deshacían a más de 290 m y 352 las rehacía cada 1,2 s */let far=false;try{const s=C.src[0];far=Math.hypot(s.x-player.x,s.z-player.z)>MG6.R+60;/* 351 (6/12): antes 190 m */}catch(e){}if(far)mg6Undo(C,false);else{const r=mg6Valid(C);if(r!==true){mg6Undo(C,r!=='fuera'&&r!=='movido');if(r==='movido')MG6.cx=null;}}}}
   if(Math.abs(player.x)>6000||Math.abs(player.z)>6000)return;
   MG6.t-=dt;if(MG6.t>0)return;MG6.t=0.7;const S=MG6.S;if(!MG6.q.length){MG6.re-=0.7;if(MG6.re<=0){MG6.re=5;MG6.cx=null;}}   // 351: lo que vuelve a la escena (113) también se funde
-  if(MG6.cx===null||Math.hypot(player.x-MG6.cx,player.z-MG6.cz)>60){MG6.cx=player.x;MG6.cz=player.z;const R2=230*230,byC=new Map();
+  if(MG6.cx===null||Math.hypot(player.x-MG6.cx,player.z-MG6.cz)>60){MG6.cx=player.x;MG6.cz=player.z;const R2=MG6.R*MG6.R,byC=new Map();
     for(const o of scene.children){if(!(o.isGroup||o.isMesh)||(o.position.x-player.x)**2+(o.position.z-player.z)**2>R2)continue;const k=Math.floor(o.position.x/S)+','+Math.floor(o.position.z/S);if(MG6.cells.has(k))continue;let L=byC.get(k);if(!L)byC.set(k,L=[]);L.push(o);}
     MG6.q=[...byC.entries()].sort((a,b)=>{const d=k=>{const[i,j]=k.split(',').map(Number);return((i+0.5)*S-player.x)**2+((j+0.5)*S-player.z)**2;};return d(b[0])-d(a[0]);});}
   const t0=performance.now();while(MG6.q.length&&performance.now()-t0<5){const[k,L]=MG6.q.pop();if(MG6.cells.has(k))continue;const bt=MG6.bad.get(k);if(bt&&performance.now()-bt<60000)continue;
