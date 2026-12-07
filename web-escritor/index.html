@@ -9,6 +9,8 @@
 <link rel="canonical" href="https://victorvidal.es/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#05060f">
+<meta name="color-scheme" content="dark">
+<link rel="preload" as="image" href="img/antinautas.webp" imagesrcset="img/antinautas-500.webp 500w, img/antinautas.webp 1000w" imagesizes="320px">
 <meta name="author" content="Víctor Vidal">
 <!-- Tarjeta al compartir en WhatsApp, redes, etc. -->
 <meta property="og:type" content="website">
@@ -44,14 +46,15 @@
     },
     {
       "@type": "Book", "name": "Antinautas", "genre": "Ciencia ficción", "inLanguage": "es",
-      "author": { "@id": "https://victorvidal.es/#autor" }, "datePublished": "2026-12-20"
+      "author": { "@id": "https://victorvidal.es/#autor" }, "datePublished": "2026-12-20",
+      "image": "https://victorvidal.es/img/antinautas.webp"
     }
   ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@300;400;600;700&family=Inter:wght@400;500;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #05060f;
@@ -202,17 +205,6 @@
   .cover.sm .c-title { font-size: 1.35rem; }
   .cover.sm { padding: 16px 14px; }
 
-  /* Antinautas: espacio en negativo (fondo claro, vacío negro) */
-  .cv-anti { background: #dfe4ff; color: #0a0b18; }
-  .cv-anti::before { background:
-      radial-gradient(circle at 50% 30%, #05060f 0 15%, transparent 15.5%),
-      radial-gradient(circle at 50% 30%, transparent 0 16.5%, rgba(255,92,200,.85) 17.5%, rgba(169,112,255,.3) 22%, transparent 27%),
-      radial-gradient(1.5px 1.5px at 18% 22%, #05060f, transparent), radial-gradient(1.5px 1.5px at 78% 30%, #05060f, transparent),
-      radial-gradient(1.5px 1.5px at 66% 82%, #05060f, transparent), radial-gradient(1.5px 1.5px at 28% 76%, #05060f, transparent),
-      radial-gradient(1px 1px at 85% 68%, #05060f, transparent), radial-gradient(1px 1px at 12% 52%, #05060f, transparent),
-      linear-gradient(180deg, #eef1ff, #c4ccff); }
-  .cv-anti .c-title { font-family: "Orbitron", sans-serif; font-weight: 900; letter-spacing: 0.06em; margin-top: 45%; text-shadow: 0 0 12px #eef1ff; }
-  .cover.sm.cv-anti .c-title { font-size: 1.15rem; }
 
 
   /* ---------- Libros ---------- */
@@ -356,7 +348,7 @@
   .yt-card p { color: var(--muted); }
   .yt-card p em { color: var(--text); }
   .yt-handle { font-family: "Orbitron", sans-serif; font-size: 0.75rem; letter-spacing: 0.12em; color: #ff6b6b; }
-  .btn-yt { background: #ff2e2e; color: #fff; border: none; box-shadow: 0 0 24px rgba(255,46,46,.35); align-self: flex-start; }
+  .btn-yt { background: #d41c1c; color: #fff; border: none; box-shadow: 0 0 24px rgba(255,46,46,.35); align-self: flex-start; }
   .btn-yt:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(255,46,46,.55); }
   .yt-screen {
     border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; position: relative;
@@ -377,6 +369,118 @@
   .yt-screen.has-videos { padding: 14px; display: flex; align-items: center; }
   @media (max-width: 880px) { .yt-grid { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .videos { grid-template-columns: 1fr; } }
+
+
+  /* ---------- Accesibilidad ---------- */
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+  .skip {
+    position: absolute; left: 12px; top: -60px; z-index: 200; padding: 10px 16px; border-radius: 8px;
+    background: var(--cyan); color: #05060f; font-weight: 600; transition: top .2s;
+  }
+  .skip:focus { top: 12px; }
+
+  /* ---------- Aviso superior ---------- */
+  .banner {
+    position: relative; z-index: 60; display: flex; align-items: center; justify-content: center;
+    padding: 9px 48px; font-size: 0.88rem; font-weight: 600; text-align: center;
+    background: linear-gradient(90deg, rgba(92,225,255,.18), rgba(169,112,255,.25), rgba(255,92,200,.22));
+    border-bottom: 1px solid var(--line);
+  }
+  .banner a { display: inline-flex; align-items: center; gap: 10px; }
+  .banner a:hover { text-decoration: underline; }
+  .banner-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--magenta); box-shadow: 0 0 10px var(--magenta); flex: none; animation: blink 1.6s steps(2) infinite; }
+  .banner button { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--text); font-size: 1.3rem; cursor: pointer; padding: 4px 10px; }
+
+  /* ---------- Portada (imagen) en el héroe ---------- */
+  .hero-cover .cover-img { position: relative; z-index: 1; max-width: 320px; }
+
+  /* ---------- Enciclopedia ---------- */
+  .enc-tools { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 28px; }
+  .enc-tools input {
+    flex: 1 1 260px; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--line);
+    background: rgba(0,0,0,.35); color: var(--text); font: inherit; outline: none;
+  }
+  .enc-tools input:focus { border-color: var(--cyan); box-shadow: var(--glow); }
+  .enc-filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+  .enc-filtros button {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03);
+    color: var(--muted); font: 600 0.85rem "Inter", sans-serif; cursor: pointer;
+  }
+  .enc-filtros button[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); background: rgba(92,225,255,.08); }
+  .enc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .enc-card {
+    --acc: var(--cyan);
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: var(--radius);
+    padding: 22px; display: flex; flex-direction: column; gap: 10px; transition: box-shadow .4s, border-color .4s;
+  }
+  .enc-card.b-ajolotes { --acc: var(--moss); }
+  .enc-card.b-antinautas { --acc: var(--magenta); }
+  .enc-card.flash { box-shadow: 0 0 0 2px var(--acc), 0 0 40px rgba(92,225,255,.25); }
+  .enc-meta { font-family: "Orbitron", sans-serif; font-size: 0.6rem; letter-spacing: 0.18em; color: var(--acc); text-transform: uppercase; }
+  .enc-card h3 { font-size: 1.3rem; }
+  .enc-card p { color: var(--muted); font-size: 0.93rem; }
+  .enc-rel { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; font-size: 0.8rem; color: var(--muted); align-items: center; }
+  .enc-rel button, .enc-libro {
+    border: 1px solid var(--line); background: none; color: var(--text); border-radius: 999px; padding: 4px 12px;
+    font: 500 0.8rem "Inter", sans-serif; cursor: pointer;
+  }
+  .enc-rel button:hover, .enc-libro:hover { border-color: var(--acc); color: var(--acc); }
+  .enc-libro { align-self: flex-start; }
+  .enc-vacio { color: var(--muted); text-align: center; padding: 30px 0; }
+
+  /* ---------- Lector del primer capítulo ---------- */
+  .reader { background: var(--panel-solid); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; max-width: 820px; margin: 0 auto; }
+  .reader-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .reader-title { font-family: "Orbitron", sans-serif; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--cyan); }
+  .reader-tools { display: flex; gap: 6px; }
+  .reader-tools button { width: 40px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text); cursor: pointer; font-weight: 600; }
+  .reader-tools button:hover { border-color: var(--cyan); color: var(--cyan); }
+  .reader-progress { height: 3px; background: rgba(255,255,255,.06); }
+  .reader-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--magenta)); }
+  .reader-page {
+    max-height: 70vh; overflow-y: auto; padding: 36px clamp(20px, 6vw, 64px);
+    font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; line-height: 1.8; color: #dfe3f7;
+  }
+  .reader-page p { margin-bottom: 1.1em; text-indent: 1.5em; }
+  .reader-page p:first-child { text-indent: 0; }
+  .reader-end { padding: 22px 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .reader-end p { color: var(--muted); }
+
+  /* ---------- Extras para lectores ---------- */
+  .extras-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .extra { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .extra img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; }
+  .extra h3 { font-size: 1.05rem; }
+  .extra p { color: var(--muted); font-size: 0.88rem; }
+  .extra .dl { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+  .extra .dl a { flex: 1; justify-content: center; padding: 9px 12px; font-size: 0.82rem; }
+  .extra-bm { justify-content: center; text-align: center; background: linear-gradient(180deg, rgba(169,112,255,.12), transparent), var(--panel); }
+  .bm-ico { display: flex; gap: 6px; justify-content: center; margin-bottom: 4px; }
+  .bm-ico span { width: 26px; height: 92px; border-radius: 3px; background: linear-gradient(180deg, var(--c), #07061a 70%); box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+  @media (max-width: 1000px) { .extras-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .extras-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Próximo directo ---------- */
+  .directo { border: 1px solid rgba(255,70,70,.35); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; background: rgba(0,0,0,.25); }
+  .directo-live { font-family: "Orbitron", sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; color: #ff6b6b; }
+  .directo-live b { animation: blink 1.6s steps(2) infinite; }
+  .directo strong { font-size: 1.05rem; }
+  .directo-fecha { color: var(--muted); font-size: 0.9rem; }
+  .directo-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .directo-btns .btn { padding: 8px 14px; font-size: 0.82rem; }
+
+  /* ---------- Huevo de pascua: lluvia de pugs ---------- */
+  .pug-rain { position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden; }
+  .pug-rain .pug { position: absolute; top: -90px; animation: pugfall linear forwards; }
+  .pug-rain svg { width: 100%; height: 100%; display: block; }
+  @keyframes pugfall { to { transform: translateY(calc(100vh + 120px)) rotate(var(--rot)); } }
+  .pug-toast {
+    position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 301; pointer-events: none;
+    font-family: "Orbitron", sans-serif; font-weight: 900; font-size: clamp(1.6rem, 6vw, 3.4rem); letter-spacing: .08em;
+    color: #ffe08a; text-shadow: 0 0 20px rgba(255,192,92,.8); animation: toast 2.8s ease forwards;
+  }
+  @keyframes toast { 0% { opacity: 0; transform: translate(-50%, -40%) scale(.8); } 15%, 75% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; } }
 
   /* ---------- Por dónde empezar ---------- */
   .start-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -529,6 +633,13 @@
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="nebula" aria-hidden="true"></div>
+<a class="skip" href="#inicio">Saltar al contenido</a>
+
+<!-- AVISO SUPERIOR: el texto cambia solo el día del lanzamiento -->
+<div class="banner" id="banner" hidden>
+  <a href="#tripulacion" id="banner-link"><span class="banner-dot" aria-hidden="true"></span><span id="banner-text"></span></a>
+  <button type="button" id="banner-close" aria-label="Cerrar aviso">×</button>
+</div>
 
 <header>
   <nav class="wrap nav" aria-label="Principal">
@@ -536,9 +647,9 @@
     <ul id="menu">
       <li><a href="#libros">Libros</a></li>
       <li><a href="#universo">Universo</a></li>
-      <li><a href="#opiniones">Opiniones</a></li>
+      <li><a href="#enciclopedia">Enciclopedia</a></li>
       <li><a href="#canal">YouTube</a></li>
-      <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#extras">Extras</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
     </ul>
     <a href="#tripulacion" class="btn btn-primary btn-nav">Únete a la tripulación</a>
@@ -556,10 +667,11 @@
         <h1>ANTINAUTAS</h1>
         <p class="lead">Leo está convencida de que es un <strong>fantasma</strong>. Tras una vida destrozada, no le sorprende. El problema es que el más allá no es lo que ella esperaba, y no es un fin, sino un comienzo.</p>
         <p class="lead"><strong style="background: linear-gradient(90deg, var(--cyan), var(--violet), var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent;">Una casa encantada en el espacio, ni más ni menos.</strong></p>
-        <p class="lead">Vive su pesadilla el <strong>20 de diciembre</strong>.</p>
+        <p class="lead" id="hero-date">Vive su pesadilla el <strong>20 de diciembre</strong>.</p>
         <div class="hero-actions">
-          <a href="#tripulacion" class="btn btn-primary">Avísame cuando salga →</a>
+          <a href="#tripulacion" class="btn btn-primary" id="hero-cta">Avísame cuando salga →</a>
           <a href="#" class="btn btn-ghost" data-book="antinautas">Más sobre el libro</a>
+          <a href="#capitulo" class="btn btn-ghost" id="hero-leer" hidden>Leer el primer capítulo</a>
         </div>
         <div class="countdown-label" id="cd-label">CUENTA ATRÁS PARA EL DESPEGUE</div>
         <div class="countdown" id="countdown" aria-live="polite">
@@ -571,11 +683,7 @@
       </div>
       <div class="hero-cover reveal">
         <div class="orbit" aria-hidden="true"></div>
-        <div class="cover cv-anti" role="img" aria-label="Portada provisional de Antinautas">
-          <div class="c-series">NOVELA</div>
-          <div class="c-title">Antinautas</div>
-          <div class="c-author">VÍCTOR VIDAL</div>
-        </div>
+        <img class="cover-img" src="img/antinautas.webp" srcset="img/antinautas-500.webp 500w, img/antinautas.webp 1000w" sizes="320px" alt="Portada de Antinautas, de Víctor Vidal" width="1000" height="1500" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -593,19 +701,19 @@
 
       <div class="books">
         <article class="book reveal" data-book="antinautas">
-          <div class="cover sm cv-anti"><div class="c-series">NOVELA</div><div class="c-title">Antinautas</div><div class="c-author">VÍCTOR VIDAL</div></div>
-          <span class="tag soon">20 DIC · PRÓXIMAMENTE</span>
+          <img class="cover-img" src="img/antinautas.webp" srcset="img/antinautas-500.webp 500w, img/antinautas.webp 1000w" sizes="(max-width: 480px) 280px, (max-width: 880px) 45vw, 350px" alt="Portada de Antinautas, de Víctor Vidal" width="1000" height="1500" loading="lazy">
+          <span class="tag soon" id="anti-tag">20 DIC · PRÓXIMAMENTE</span>
           <h3>Antinautas</h3>
           <p>Ciencia ficción · Nuevo</p>
         </article>
         <article class="book reveal" data-book="apugalypse">
-          <img class="cover-img" src="img/apugalypse.webp" alt="Portada de Apugalypse, de Víctor Vidal" width="1001" height="1500" loading="lazy">
+          <img class="cover-img" src="img/apugalypse.webp" srcset="img/apugalypse-500.webp 500w, img/apugalypse.webp 1001w" sizes="(max-width: 480px) 280px, (max-width: 880px) 45vw, 350px" alt="Portada de Apugalypse, de Víctor Vidal" width="1001" height="1500" loading="lazy">
           <span class="tag">CIENCIA FICCIÓN</span>
           <h3>Apugalypse</h3>
           <p>Ciencia ficción</p>
         </article>
         <article class="book reveal" data-book="ajolotes">
-          <img class="cover-img" src="img/el-libro-de-los-ajolotes.webp" alt="Portada de El libro de los ajolotes, de Víctor Vidal" width="1000" height="1500" loading="lazy">
+          <img class="cover-img" src="img/el-libro-de-los-ajolotes.webp" srcset="img/el-libro-de-los-ajolotes-500.webp 500w, img/el-libro-de-los-ajolotes.webp 1000w" sizes="(max-width: 480px) 280px, (max-width: 880px) 45vw, 350px" alt="Portada de El libro de los ajolotes, de Víctor Vidal" width="1000" height="1500" loading="lazy">
           <span class="tag fantasy">FANTASÍA MEDIEVAL · LA EXCEPCIÓN</span>
           <h3>El libro de los ajolotes</h3>
           <p>Fantasía medieval</p>
@@ -631,10 +739,28 @@
           <span class="sun" aria-hidden="true"></span>
           <button class="planet p-sanlaude" data-world="sanlaude" style="left:30%;top:34%" aria-pressed="true"><span class="orb"></span><span class="pname">SANLAUDE</span></button>
           <button class="planet p-axoloth" data-world="axoloth" style="left:74%;top:62%" aria-pressed="false"><span class="orb"></span><span class="pname">AXOLOTH</span></button>
-          <button class="planet p-anti" data-world="antinautas" style="left:66%;top:20%" aria-pressed="false"><span class="orb"></span><span class="pname">??????</span></button>
+          <button class="planet p-anti" data-world="antinautas" style="left:66%;top:20%" aria-pressed="false"><span class="orb"></span><span class="pname" id="pname-anti">??????</span></button>
         </div>
         <article class="ficha" id="ficha" aria-live="polite"></article>
       </div>
+    </div>
+  </section>
+
+  <!-- ENCICLOPEDIA DEL UNIVERSO (EDITA en el bloque ENCICLOPEDIA del script) -->
+  <section class="section" id="enciclopedia">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Archivo de la flota</div>
+          <h2>Enciclopedia del universo</h2>
+        </div>
+      </div>
+      <div class="enc-tools reveal">
+        <input type="search" id="enc-buscar" placeholder="Buscar personajes, lugares, criaturas…" aria-label="Buscar en la enciclopedia">
+        <div class="enc-filtros" id="enc-filtros" role="group" aria-label="Filtrar por tipo"></div>
+      </div>
+      <div class="enc-grid" id="enc-grid"></div>
+      <p class="enc-vacio" id="enc-vacio" hidden>Ninguna entrada coincide con la búsqueda.</p>
     </div>
   </section>
 
@@ -649,7 +775,7 @@
       </div>
       <div class="start-grid">
         <div class="start-card reveal"><span class="num">01</span><h3>Si vienes por la ciencia ficción</h3><p>El show de Truman, pero con zombies, con aliens y con muchos, muchos pugs.</p><a href="#" class="pick" data-book="apugalypse">Empieza por <em>Apugalypse</em> →</a></div>
-        <div class="start-card reveal"><span class="num">02</span><h3>Si quieres lo más nuevo</h3><p>Mi nueva novela, que sale el 20 de diciembre. Apúntate y te aviso ese mismo día.</p><a href="#" class="pick" data-book="antinautas">Descubre <em>Antinautas</em> →</a></div>
+        <div class="start-card reveal"><span class="num">02</span><h3>Si quieres lo más nuevo</h3><p id="start-anti">Mi nueva novela, que sale el 20 de diciembre. Apúntate y te aviso ese mismo día.</p><a href="#" class="pick" data-book="antinautas">Descubre <em>Antinautas</em> →</a></div>
         <div class="start-card reveal"><span class="num">03</span><h3>Si prefieres la fantasía</h3><p>Mi excepción: un viaje a un mundo medieval lejos de las estrellas.</p><a href="#" class="pick" data-book="ajolotes">Lee <em>El libro de los ajolotes</em> →</a></div>
       </div>
     </div>
@@ -670,6 +796,36 @@
       </div>
       <div class="reviews-wrap reveal">
         <div class="reviews" id="reviews"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIMER CAPÍTULO
+       Pega el capítulo dentro de <div id="capitulo-texto">, cada párrafo entre <p> y </p>.
+       Mientras esté vacío, esta sección no se muestra. -->
+  <section class="section" id="capitulo" hidden>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Transmisión interceptada</div>
+          <h2>Lee el primer capítulo</h2>
+        </div>
+      </div>
+      <div class="reader reveal">
+        <div class="reader-bar">
+          <span class="reader-title" id="capitulo-titulo">ANTINAUTAS · CAPÍTULO 1</span>
+          <div class="reader-tools">
+            <button type="button" id="rd-menos" aria-label="Letra más pequeña">A−</button>
+            <button type="button" id="rd-mas" aria-label="Letra más grande">A+</button>
+          </div>
+        </div>
+        <div class="reader-progress" aria-hidden="true"><i id="rd-prog"></i></div>
+        <div class="reader-page" id="capitulo-texto" tabindex="0">
+        </div>
+        <div class="reader-end">
+          <p>¿Quieres saber qué pasa después?</p>
+          <a href="#" class="btn btn-primary" data-book="antinautas">Ver el libro →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -711,7 +867,7 @@
       </div>
       <div class="news-grid">
         <a href="#" class="news-card big reveal" data-book="antinautas">
-          <div class="news-img cv-anti"></div>
+          <div class="news-img" style="background: url(img/antinautas.webp) center 30% / cover;"></div>
           <div class="body">
             <div class="date">NOVIEMBRE · 2026</div>
             <h3>Antinautas despega el 20 de diciembre</h3>
@@ -741,6 +897,7 @@
           <h3>Mi canal de YouTube</h3>
           <p>Historias, escritura y todo lo que hay detrás de mis libros.</p>
           <p>¿Sabías que <em>El libro de los ajolotes</em> se escribió en directo, en Twitch?</p>
+          <div class="directo" id="directo" hidden></div>
           <a href="https://www.youtube.com/@historiasdeotromundo" target="_blank" rel="noopener" class="btn btn-yt">Ver el canal →</a>
         </div>
         <div class="yt-screen" id="yt-screen">
@@ -760,8 +917,55 @@
         </div>
       </div>
       <div class="events">
-        <div class="event highlight reveal"><div class="d"><b>20</b><span>DIC</span></div><div><h3>Lanzamiento de Antinautas</h3><p>Ya a la venta en librerías y tiendas online</p></div><a href="#tripulacion" class="btn btn-ghost">Avísame</a></div>
+        <div class="event highlight reveal"><div class="d"><b>20</b><span>DIC</span></div><div><h3>Lanzamiento de Antinautas</h3><p id="ev-anti-p">Ese día sale a la venta</p></div><a href="#tripulacion" class="btn btn-ghost" id="ev-anti-btn">Avísame</a></div>
         <div class="event reveal"><div class="d"><b>··</b><span>PRONTO</span></div><div><h3>Presentaciones y firmas</h3><p>Las fechas se anunciarán primero en la lista de correo</p></div><a href="#tripulacion" class="btn btn-ghost">Avísame</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRAS PARA LECTORES: fondos de pantalla y marcapáginas (archivos en la carpeta descargas/) -->
+  <section class="section" id="extras">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Suministros de a bordo</div>
+          <h2>Extras para lectores</h2>
+        </div>
+      </div>
+      <div class="extras-grid">
+        <div class="extra reveal">
+          <img src="img/antinautas-500.webp" alt="Portada de Antinautas" width="500" height="750" loading="lazy">
+          <h3>Antinautas</h3>
+          <p>Fondo de pantalla</p>
+          <div class="dl">
+            <a class="btn btn-ghost" href="descargas/fondo-antinautas-movil.jpg" download>Móvil</a>
+            <a class="btn btn-ghost" href="descargas/fondo-antinautas-ordenador.jpg" download>Ordenador</a>
+          </div>
+        </div>
+        <div class="extra reveal">
+          <img src="img/apugalypse-500.webp" alt="Portada de Apugalypse" width="500" height="750" loading="lazy">
+          <h3>Apugalypse</h3>
+          <p>Fondo de pantalla</p>
+          <div class="dl">
+            <a class="btn btn-ghost" href="descargas/fondo-apugalypse-movil.jpg" download>Móvil</a>
+            <a class="btn btn-ghost" href="descargas/fondo-apugalypse-ordenador.jpg" download>Ordenador</a>
+          </div>
+        </div>
+        <div class="extra reveal">
+          <img src="img/el-libro-de-los-ajolotes-500.webp" alt="Portada de El libro de los ajolotes" width="500" height="750" loading="lazy">
+          <h3>El libro de los ajolotes</h3>
+          <p>Fondo de pantalla</p>
+          <div class="dl">
+            <a class="btn btn-ghost" href="descargas/fondo-el-libro-de-los-ajolotes-movil.jpg" download>Móvil</a>
+            <a class="btn btn-ghost" href="descargas/fondo-el-libro-de-los-ajolotes-ordenador.jpg" download>Ordenador</a>
+          </div>
+        </div>
+        <div class="extra extra-bm reveal">
+          <div class="bm-ico" aria-hidden="true"><span style="--c:#F25CFF"></span><span style="--c:#5ce1ff"></span><span style="--c:#7fd49a"></span></div>
+          <h3>Marcapáginas</h3>
+          <p>Los tres libros en una hoja A4 para imprimir y recortar.</p>
+          <div class="dl"><a class="btn btn-primary" href="descargas/marcapaginas-victor-vidal.pdf" download>Descargar PDF</a></div>
+        </div>
       </div>
     </div>
   </section>
@@ -808,7 +1012,7 @@
         <p style="margin-top:12px;max-width:34ch">Ciencia ficción para quienes miran el cielo nocturno y se preguntan qué hay más allá.</p>
       </div>
       <div><h4>Libros</h4><ul><li><a href="#" data-book="antinautas">Antinautas</a></li><li><a href="#" data-book="apugalypse">Apugalypse</a></li><li><a href="#" data-book="ajolotes">El libro de los ajolotes</a></li></ul></div>
-      <div><h4>Lectores</h4><ul><li><a href="#empezar">Por dónde empezar</a></li><li><a href="#universo">Mapa del universo</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#progreso">Progreso</a></li><li><a href="#noticias">Blog</a></li></ul></div>
+      <div><h4>Lectores</h4><ul><li><a href="#empezar">Por dónde empezar</a></li><li><a href="#universo">Mapa del universo</a></li><li><a href="#enciclopedia">Enciclopedia</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#extras">Fondos y marcapáginas</a></li><li><a href="#eventos">Eventos</a></li><li><a href="#progreso">Progreso</a></li><li><a href="#noticias">Blog</a></li></ul></div>
       <div><h4>Contacto</h4><ul><li><a href="#">Prensa</a></li><li><a href="#">Escríbeme</a></li><li><a href="#tripulacion">Newsletter</a></li><li><a href="https://www.youtube.com/@historiasdeotromundo" target="_blank" rel="noopener">YouTube</a></li></ul></div>
     </div>
     <p class="copy">© 2026 Víctor Vidal · Todos los derechos reservados</p>
@@ -831,6 +1035,26 @@
 </div>
 
 <script>
+/* =====================================================================
+   AJUSTES GENERALES: EDITA AQUÍ
+   ===================================================================== */
+const CONFIG = {
+  // Fecha y hora del lanzamiento de Antinautas (los meses empiezan en 0: 11 = diciembre).
+  lanzamiento: new Date(2026, 11, 20, 0, 0, 0),
+  // Enlace de compra de Antinautas. Mientras esté vacío, los botones invitan a la lista de correo.
+  enlaceAntinautas: '',
+  // Próximo directo. Con la fecha vacía ('') la tarjeta no se muestra.
+  directo: {
+    fecha: '',               // formato: '2026-12-15T19:00+01:00' (hora de España: +01:00 en invierno, +02:00 en verano)
+    titulo: '',              // p. ej.: 'Escribiendo en directo'
+    plataforma: 'YouTube',   // 'YouTube' o 'Twitch'
+    enlace: 'https://www.youtube.com/@historiasdeotromundo'
+  },
+  // Estadísticas (GoatCounter): tu código, lo que va antes de .goatcounter.com. Vacío = desactivadas.
+  goatcounter: ''
+};
+const lanzado = () => new Date() >= CONFIG.lanzamiento;
+
 /* ---------- Campo de estrellas animado ---------- */
 (() => {
   const c = document.getElementById('stars');
@@ -879,14 +1103,11 @@
 
 /* ---------- Cuenta atrás hasta el lanzamiento ---------- */
 (() => {
-  const LAUNCH = new Date(2026, 11, 20, 0, 0, 0); // 20 de diciembre de 2026 (los meses empiezan en 0)
   const pad = n => String(n).padStart(2, '0');
   function tick() {
-    const diff = LAUNCH - new Date();
+    const diff = CONFIG.lanzamiento - new Date();
     if (diff <= 0) {
-      document.getElementById('hero-eyebrow').textContent = 'Ya disponible';
-      document.getElementById('cd-label').style.display = 'none';
-      document.getElementById('countdown').style.display = 'none';
+      if (window.webLista) aplicarLanzamiento();  // si la página estaba abierta al llegar la hora
       return;
     }
     const s = Math.floor(diff / 1000);
@@ -911,7 +1132,7 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.c
 /* ---------- Datos de los libros: EDITA aquí sinopsis y enlaces ---------- */
 const BOOKS = {
   antinautas: {
-    cv: 'cv-anti', series: 'Ciencia ficción · 20 de diciembre de 2026', title: 'Antinautas',
+    img: 'img/antinautas.webp', series: 'Ciencia ficción · 20 de diciembre de 2026', title: 'Antinautas',
     text: [
       'Leo está convencida de que es un fantasma. Tras una vida destrozada, no le sorprende. El problema es que el más allá no es lo que ella esperaba, y no es un fin, sino un comienzo.',
       'Una casa encantada en el espacio, ni más ni menos.'
@@ -959,7 +1180,7 @@ function openBook(id) {
   modal.classList.add('open');
   modal.querySelector('.modal-close').focus();
 }
-document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openBook(el.dataset.book); }));
+document.addEventListener('click', e => { const el = e.target.closest('[data-book]'); if (el) { e.preventDefault(); openBook(el.dataset.book); } });
 modal.addEventListener('click', e => { if (e.target === modal || e.target.classList.contains('modal-close')) modal.classList.remove('open'); });
 addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
 
@@ -1067,6 +1288,242 @@ const VIDEOS = [
   });
 })();
 
+/* ---------- Enciclopedia: EDITA aquí. Tipos: 'Personaje', 'Lugar', 'Criatura', 'Objeto' ---------- */
+const ENCICLOPEDIA = [
+  { id: 'wyl', nombre: 'Wyl', tipo: 'Personaje', libro: 'apugalypse',
+    texto: 'Vive en un pueblo apacible en el que nada puede salir mal y cumple sus horarios a rajatabla. Es feliz… hasta que llega el pug.',
+    rel: ['sanlaude', 'pug'] },
+  { id: 'pug', nombre: 'El pug', tipo: 'Criatura', libro: 'apugalypse',
+    texto: 'Con él llega la tormenta, y la vida perfecta de Wyl empieza a tambalearse.',
+    rel: ['wyl', 'sanlaude'] },
+  { id: 'sanlaude', nombre: 'Sanlaude', tipo: 'Lugar', libro: 'apugalypse',
+    texto: 'Uno de los mayores misterios del universo.',
+    rel: ['wyl', 'pug'] },
+  { id: 'axoloth', nombre: 'Axoloth', tipo: 'Lugar', libro: 'ajolotes',
+    texto: 'Un mundo azotado por un cambio de ciclo y por una enfermedad que enloquece a los seres del bosque.',
+    rel: ['dioses', 'otra-dimension'] },
+  { id: 'dioses', nombre: 'Los dioses de Axoloth', tipo: 'Criatura', libro: 'ajolotes',
+    texto: 'Una batalla inminente entre ellos certifica que nada bueno avecinan los nuevos tiempos.',
+    rel: ['axoloth'] },
+  { id: 'otra-dimension', nombre: 'Los seres de otra dimensión', tipo: 'Criatura', libro: 'ajolotes',
+    texto: 'Tratan de absorber la energía de Axoloth.',
+    rel: ['axoloth'] },
+  { id: 'leo', nombre: 'Leo', tipo: 'Personaje', libro: 'antinautas',
+    texto: 'Está convencida de que es un fantasma. Tras una vida destrozada, no le sorprende.',
+    rel: ['casa'] },
+  { id: 'casa', nombre: 'La casa encantada', tipo: 'Lugar', libro: 'antinautas',
+    texto: 'Una casa encantada en el espacio, ni más ni menos.',
+    rel: ['leo'] }
+];
+(() => {
+  const grid = document.getElementById('enc-grid');
+  const buscar = document.getElementById('enc-buscar');
+  const filtros = document.getElementById('enc-filtros');
+  const vacio = document.getElementById('enc-vacio');
+  const tipos = ['Todo', ...new Set(ENCICLOPEDIA.map(e => e.tipo))];
+  let tipo = 'Todo';
+  const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  filtros.innerHTML = tipos.map(t => `<button type="button" aria-pressed="${t === 'Todo'}" data-tipo="${t}">${t}</button>`).join('');
+  grid.innerHTML = ENCICLOPEDIA.map(e => `
+    <article class="enc-card b-${e.libro}" id="enc-${e.id}" data-tipo="${e.tipo}" data-busca="${norm(e.nombre + ' ' + e.texto + ' ' + BOOKS[e.libro].title)}">
+      <span class="enc-meta">${e.tipo} · ${BOOKS[e.libro].title}</span>
+      <h3>${e.nombre}</h3>
+      <p>${e.texto}</p>
+      ${e.rel && e.rel.length ? `<div class="enc-rel">Relacionado: ${e.rel.map(r => {
+        const x = ENCICLOPEDIA.find(y => y.id === r);
+        return x ? `<button type="button" data-ir="${r}">${x.nombre}</button>` : '';
+      }).join('')}</div>` : ''}
+      <button type="button" class="enc-libro" data-book="${e.libro}">Ver el libro</button>
+    </article>`).join('');
+  function filtrar() {
+    const q = norm(buscar.value.trim());
+    let visibles = 0;
+    grid.querySelectorAll('.enc-card').forEach(c => {
+      const ok = (tipo === 'Todo' || c.dataset.tipo === tipo) && (!q || c.dataset.busca.includes(q));
+      c.hidden = !ok; if (ok) visibles++;
+    });
+    vacio.hidden = visibles > 0;
+  }
+  buscar.addEventListener('input', filtrar);
+  filtros.addEventListener('click', e => {
+    const b = e.target.closest('[data-tipo]'); if (!b) return;
+    tipo = b.dataset.tipo;
+    filtros.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    filtrar();
+  });
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('[data-ir]'); if (!b) return;
+    const card = document.getElementById('enc-' + b.dataset.ir);
+    if (card.hidden) { buscar.value = ''; tipo = 'Todo'; filtros.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.tipo === 'Todo')); filtrar(); }
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1600);
+  });
+})();
+
+/* ---------- Primer capítulo: se muestra solo si hay párrafos en #capitulo-texto ---------- */
+(() => {
+  const texto = document.getElementById('capitulo-texto');
+  if (!texto.querySelector('p')) return;
+  document.getElementById('capitulo').hidden = false;
+  document.getElementById('hero-leer').hidden = false;
+  let tam = 1.1;
+  const aplicar = () => { texto.style.fontSize = tam + 'rem'; };
+  document.getElementById('rd-mas').addEventListener('click', () => { tam = Math.min(1.5, tam + 0.1); aplicar(); });
+  document.getElementById('rd-menos').addEventListener('click', () => { tam = Math.max(0.9, tam - 0.1); aplicar(); });
+  const prog = document.getElementById('rd-prog');
+  texto.addEventListener('scroll', () => {
+    const max = texto.scrollHeight - texto.clientHeight;
+    prog.style.width = (max > 0 ? (texto.scrollTop / max) * 100 : 100) + '%';
+  }, { passive: true });
+})();
+
+/* ---------- Próximo directo (se rellena en CONFIG.directo) ---------- */
+(() => {
+  const d = CONFIG.directo;
+  if (!d.fecha) return;
+  const ini = new Date(d.fecha);
+  if (isNaN(ini)) return;
+  const fin = new Date(ini.getTime() + 2 * 3600e3);   // se supone que dura 2 horas
+  const ahora = new Date();
+  if (ahora > fin) return;
+  const titulo = d.titulo || 'Directo de Víctor Vidal';
+  const utc = t => t.toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const esc = t => t.replace(/([,;\\])/g, '\\$1');
+  let fecha = ini.toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  fecha = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+  const gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent(titulo) + '&dates=' + utc(ini) + '/' + utc(fin)
+    + '&details=' + encodeURIComponent(d.enlace) + '&location=' + encodeURIComponent(d.enlace);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Victor Vidal//Directos//ES', 'BEGIN:VEVENT',
+    'UID:' + utc(ini) + '@victorvidal', 'DTSTAMP:' + utc(ahora), 'DTSTART:' + utc(ini), 'DTEND:' + utc(fin),
+    'SUMMARY:' + esc(titulo), 'DESCRIPTION:' + esc(d.enlace), 'URL:' + d.enlace, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const enDirecto = ahora >= ini;
+  const el = document.getElementById('directo');
+  el.innerHTML = `
+    <span class="directo-live"><b>●</b> ${enDirecto ? 'EN DIRECTO AHORA' : 'PRÓXIMO DIRECTO'} · ${d.plataforma.toUpperCase()}</span>
+    <strong></strong>
+    <span class="directo-fecha">${fecha}</span>
+    <div class="directo-btns">${enDirecto
+      ? `<a class="btn btn-yt" href="${d.enlace}" target="_blank" rel="noopener">Entrar al directo</a>`
+      : `<a class="btn btn-ghost" href="${gcal}" target="_blank" rel="noopener">Google Calendar</a>
+         <a class="btn btn-ghost" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}" download="directo-victor-vidal.ics">Otro calendario</a>`}</div>`;
+  el.querySelector('strong').textContent = titulo;
+  el.hidden = false;
+})();
+
+/* ---------- Aviso superior ---------- */
+const banner = document.getElementById('banner');
+function pintarAviso() {
+  const fase = lanzado() ? 'lanzado' : 'previo';
+  let cerrado = false;
+  try { cerrado = localStorage.getItem('aviso-cerrado') === fase; } catch (e) {}
+  const a = document.getElementById('banner-link');
+  const t = document.getElementById('banner-text');
+  a.removeAttribute('target'); a.removeAttribute('rel'); delete a.dataset.book;
+  if (fase === 'previo') {
+    t.textContent = 'Antinautas despega el 20 de diciembre · Avísame →'; a.href = '#tripulacion';
+  } else if (CONFIG.enlaceAntinautas) {
+    t.textContent = 'Antinautas ya está disponible · Cómprala →'; a.href = CONFIG.enlaceAntinautas; a.target = '_blank'; a.rel = 'noopener';
+  } else {
+    t.textContent = 'Antinautas ya ha despegado · Descúbrela →'; a.href = '#'; a.dataset.book = 'antinautas';
+  }
+  banner.hidden = cerrado;
+  banner.dataset.fase = fase;
+}
+document.getElementById('banner-close').addEventListener('click', () => {
+  banner.hidden = true;
+  try { localStorage.setItem('aviso-cerrado', banner.dataset.fase); } catch (e) {}
+});
+
+/* ---------- Día del lanzamiento: todo cambia solo ---------- */
+function aplicarLanzamiento() {
+  pintarAviso();
+  if (!lanzado()) return;
+  const link = CONFIG.enlaceAntinautas;
+  document.getElementById('hero-eyebrow').textContent = 'Ya disponible';
+  document.getElementById('cd-label').hidden = true;
+  document.getElementById('countdown').hidden = true;
+  document.getElementById('hero-date').textContent = 'Ya puedes vivir su pesadilla.';
+  const cta = document.getElementById('hero-cta');
+  const evBtn = document.getElementById('ev-anti-btn');
+  if (link) {
+    for (const [el, txt] of [[cta, 'Comprar Antinautas →'], [evBtn, 'Comprar']]) {
+      el.href = link; el.target = '_blank'; el.rel = 'noopener'; el.textContent = txt;
+    }
+    BOOKS.antinautas.links = [['Comprar en Amazon', link]];
+  } else {
+    cta.textContent = 'Descubre Antinautas →'; cta.href = '#'; cta.dataset.book = 'antinautas';
+    evBtn.textContent = 'Ver el libro'; evBtn.href = '#'; evBtn.dataset.book = 'antinautas';
+    BOOKS.antinautas.links = [['Avísame cuando esté en tiendas', '#tripulacion']];
+  }
+  BOOKS.antinautas.series = 'Ciencia ficción · Ya disponible';
+  document.getElementById('anti-tag').textContent = 'NUEVO';
+  document.getElementById('start-anti').textContent = 'Mi nueva novela, ya disponible: una casa encantada en el espacio.';
+  document.getElementById('ev-anti-p').textContent = 'Ya a la venta';
+  // El mundo de Antinautas se desclasifica en el mapa
+  WORLDS.antinautas = {
+    code: 'MUNDO 03 · REGISTRO ABIERTO', name: 'La casa encantada', book: 'antinautas', bookTitle: 'Antinautas',
+    text: 'Una casa encantada en el espacio, ni más ni menos.',
+    data: [['Género', 'Ciencia ficción'], ['Habitantes', 'Leo, convencida de que es un fantasma'], ['Estado', 'Desclasificado el 20 de diciembre de 2026']]
+  };
+  document.getElementById('pname-anti').textContent = 'LA CASA';
+  const sel = document.querySelector('.planet[aria-pressed="true"]');
+  if (sel && sel.dataset.world === 'antinautas') showWorld('antinautas');
+}
+
+/* ---------- Huevo de pascua: escribe "pug" o pulsa 5 veces en Sanlaude ---------- */
+const PUG = '<svg viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="24" ry="21" fill="#e9d3b0"/><path d="M10 22Q5 35 14 39Q16 28 23 21Z" fill="#3a2a22"/><path d="M54 22Q59 35 50 39Q48 28 41 21Z" fill="#3a2a22"/><ellipse cx="32" cy="45" rx="12" ry="9" fill="#3a2a22"/><circle cx="23" cy="32" r="4.6" fill="#1a1210"/><circle cx="41" cy="32" r="4.6" fill="#1a1210"/><circle cx="24.4" cy="30.6" r="1.4" fill="#fff"/><circle cx="42.4" cy="30.6" r="1.4" fill="#fff"/><ellipse cx="32" cy="41" rx="4.2" ry="2.7" fill="#120c0a"/><path d="M28 48Q32 51 36 48" stroke="#e9a0a0" stroke-width="2" fill="none"/><path d="M26 24Q32 21 38 24" stroke="#c9ae88" stroke-width="1.5" fill="none"/></svg>';
+function lluviaDePugs() {
+  if (document.querySelector('.pug-rain')) return;
+  const capa = document.createElement('div');
+  capa.className = 'pug-rain'; capa.setAttribute('aria-hidden', 'true');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (let i = 0; i < (reduce ? 0 : 36); i++) {
+    const p = document.createElement('span');
+    const size = 36 + Math.random() * 40;
+    p.className = 'pug'; p.innerHTML = PUG;
+    p.style.cssText = `left:${Math.random() * 96}%;width:${size}px;height:${size}px;animation-duration:${2.4 + Math.random() * 2.2}s;animation-delay:${Math.random() * 1.6}s;--rot:${(Math.random() * 720 - 360).toFixed(0)}deg`;
+    capa.append(p);
+  }
+  const aviso = document.createElement('div');
+  aviso.className = 'pug-toast'; aviso.textContent = '¡APUGALYPSE!';
+  capa.append(aviso);
+  document.body.append(capa);
+  setTimeout(() => capa.remove(), 6500);
+  medir('huevo-de-pascua-pugs');
+}
+let teclas = '';
+addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea')) return;
+  teclas = (teclas + e.key.toLowerCase()).slice(-3);
+  if (teclas === 'pug') lluviaDePugs();
+});
+let clics = [];
+document.querySelector('.p-sanlaude').addEventListener('click', () => {
+  const t = Date.now();
+  clics = clics.filter(x => t - x < 3000); clics.push(t);
+  if (clics.length >= 5) { clics = []; lluviaDePugs(); }
+});
+
+/* ---------- Estadísticas (GoatCounter): solo si CONFIG.goatcounter tiene tu código ---------- */
+function medir(nombre) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: nombre, title: nombre, event: true }); } catch (e) {}
+}
+if (CONFIG.goatcounter) {
+  const gc = document.createElement('script');
+  gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
+  gc.dataset.goatcounter = 'https://' + CONFIG.goatcounter + '.goatcounter.com/count';
+  document.head.append(gc);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  const h = a.getAttribute('href') || '';
+  if (/amzn\.|amazon\./.test(h)) medir('clic-amazon-' + (modal.classList.contains('open') ? document.getElementById('m-title').textContent : 'web'));
+  else if (/youtube\.com|youtu\.be|twitch\.tv/.test(h)) medir('clic-directo-o-canal');
+  else if (a.hasAttribute('download')) medir('descarga-' + h.split('/').pop());
+  else if (h === '#tripulacion') medir('clic-avisame');
+});
+
 /* ---------- Newsletter (conecta aquí MailerLite o Buttondown) ---------- */
 document.getElementById('nl').addEventListener('submit', e => {
   e.preventDefault();
@@ -1082,6 +1539,10 @@ const io = new IntersectionObserver(entries => entries.forEach(en => {
   io.unobserve(en.target);
 }), { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- Al terminar de cargar: estado del lanzamiento ---------- */
+window.webLista = true;
+aplicarLanzamiento();
 </script>
 </body>
 </html>
