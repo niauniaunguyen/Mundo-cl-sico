@@ -45,7 +45,8 @@ function bp1Convert(max){let n=0;for(const g of BP.list){if(n>=max)break;const B
   const NB=nu.userData.bp;NB.ph=B.ph;NB.amp=B.amp;g.userData.bp=NB;g.userData.bp1=nu.userData.bp1;n++;BP1.conv++;}return n;}
 // nivel de detalle: geometría completa de cerca, aligerada de lejos; sombra solo de cerca
 const _bp1V=new THREE.Vector3();   // reutilizado: sin objetos nuevos en cada vuelta (menos trabajo para el recolector de memoria)
-function bp1Lod(){const cx=camera.position.x,cz=camera.position.z,N2=BP1.near*BP1.near,lists=[BP.list,(typeof BPF!=='undefined'?BPF.list:[])];
+function bp1Lod(){let nr=BP1.near;try{if(k9Tier()==='bajo')nr=Math.min(nr,10);}catch(e){}   /* plan 30 fps (7/12): en el nivel bajo, la completa solo a menos de 10 m (informe 10: ~50.000 triángulos por persona cercana) */
+  const cx=camera.position.x,cz=camera.position.z,N2=nr*nr,lists=[BP.list,(typeof BPF!=='undefined'?BPF.list:[])];
   for(const L of lists)for(const g of L){const U=g.userData.bp1;if(!U||!g.parent)continue;const p=g.getWorldPosition?g.position:null;if(!p)continue;let wx=p.x,wz=p.z;if(g.parent!==scene){g.getWorldPosition(_bp1V);wx=_bp1V.x;wz=_bp1V.z;}
     const far=(wx-cx)**2+(wz-cz)**2>N2,lowG=BP1.low[g.userData.bp.kind];if(!lowG)continue;if(far!==U.low){U.low=far;U.me.geometry=far?lowG:U.full;U.me.castShadow=!far;}}}
 // más figuras de Blender, ahora que cuestan una llamada de dibujo cada una

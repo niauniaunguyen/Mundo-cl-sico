@@ -274,7 +274,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `266_mejoras_en_todos_los_mapas.js` | 112 | MEJORAS EN TODOS LOS MAPAS (27/11) |
 | `267_vida_en_las_ciudades.js` | 168 | VIDA EN LAS CIUDADES (27/11) |
 | `268_figuras_blender_en_escenas.js` | 50 | FIGURAS DE BLENDER EN LAS ESCENAS (27/11) |
-| `269_figuras_optimizadas.js` | 56 | FIGURAS DE BLENDER OPTIMIZADAS (27/11) |
+| `269_figuras_optimizadas.js` | 57 | FIGURAS DE BLENDER OPTIMIZADAS (27/11) |
 | `270_impostores_blender.js` | 27 | FIGURAS LEJANAS SACADAS DE BLENDER (27/11) |
 | `271_jugabilidad_9.js` | 113 | JUGABILIDAD (9): diez propuestas (28/11) |
 | `272_graficos_8.js` | 105 | MÁS MODELOS DE BLENDER Y DETALLES DE LA CIUDAD (27/11) |
@@ -284,7 +284,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `276_metas.js` | 138 | METAS: QUE EL JUGADOR SEPA QUÉ PUEDE CONSEGUIR, Y QUIERA CONSEGUIRLO (28/11) |
 | `277_homero_y_quios.js` | 26 | HOMERO Y QUÍOS: LO QUE TE DICEN POR SER QUIOTA (28/11) |
 | `278_menu_legible.js` | 67 | EL PANEL DE METAS, LEGIBLE (28/11) |
-| `279_optimizacion_3.js` | 101 | OPTIMIZACIÓN SIN PERDER CALIDAD (28/11) |
+| `279_optimizacion_3.js` | 102 | OPTIMIZACIÓN SIN PERDER CALIDAD (28/11) |
 | `280_leyendas_2.js` | 266 | LOS PORTALES DE LEYENDA, MEJORADOS (28/11) |
 | `281_atencion_2000.js` | 109 | MIRAR CON ATENCIÓN: 2000 COSAS QUE OBSERVAR EN CADA ÉPOCA (28/11) |
 | `282_alejandria.js` | 180 | ALEJANDRÍA, REHECHA CON ESTRABÓN Y GOLVIN (modo Roma, 80 d.C.) (28/11) |
@@ -313,7 +313,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `305_misiones_roma.js` | 190 | LAS 50 MISIONES: MODO ROMA (80 d.C.) (29/11) |
 | `306_iberos_y_etruscos.js` | 136 | ÍBEROS Y ETRUSCOS (29/11) |
 | `307_tebas_siete_puertas.js` | 115 | TEBAS DE LAS SIETE PUERTAS, A ESCALA (29/11) |
-| `308_modelos_al_dia.js` | 53 | NADIE CON LA FIGURA ANTIGUA DE CERCA (29/11) |
+| `308_modelos_al_dia.js` | 54 | NADIE CON LA FIGURA ANTIGUA DE CERCA (29/11) |
 | `309_chromebook_2.js` | 90 | CHROMEBOOKS, SEGUNDA RONDA (29/11) |
 | `310_esparta_pausanias.js` | 60 | ESPARTA: LO QUE FALTABA, CON PAUSANIAS (29/11) |
 | `311_chromebook_3.js` | 65 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
@@ -346,7 +346,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `338_game_feel_7.js` | 106 | GAME FEEL 7 (5/12): diez mejoras más |
 | `339_personas_8.js` | 177 | PERSONAS 8: diez mejoras de las figuras de Blender (5/12) |
 | `340_figuras_lejanas.js` | 23 | FIGURAS LEJANAS (5/12, segunda prueba del mini-PC con Intel N100) |
-| `341_optimizacion_6.js` | 185 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
+| `341_optimizacion_6.js` | 197 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
 | `342_graficos_10.js` | 126 | GRÁFICOS 10 (5/12): diez mejoras |
 | `343_jugabilidad_11.js` | 211 | JUGABILIDAD 11 (5/12): nueve oficios y retos |
 | `344_personajes_9_datos.js` | 4 | PERSONAJES 9: fichas de las 20 caras nuevas (generado por herramientas/blender/caras_nuevas.py) |

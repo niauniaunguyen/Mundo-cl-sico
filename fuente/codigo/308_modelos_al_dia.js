@@ -28,6 +28,7 @@ npbTick=function(){if(!BP.ready)return;const cx=camera.position.x,cz=camera.posi
     if(e.f){const g=e.g;for(const ch of [...g.children])if(ch!==e.f.root&&ch!==e.f.hold&&!ch.isSprite){g.remove(ch);e.f.hold.add(ch);}
       e.f.root.visible=near;e.f.hold.visible=!near;if(near)NPB.vis.push(e.f);}});
   if(NPB.nb>NPB.MAXB){const B=NPB.list.filter(e=>e.f&&!e.f.root.visible).sort((a,b)=>b.d2-a.d2);for(const e of B){if(NPB.nb<=NPB.MAXB)break;e.g.remove(e.f.root);e.f.hold.visible=true;e.f=null;NPB.nb--;}}};
+{const f=npbTick;npbTick=function(){const r=f.apply(this,arguments);try{k11NpbLod();}catch(err){}return r;};}   // el detalle por distancia de 279 se perdía al reescribirla (7/12)
 // la postura: muslos hacia delante y rodillas dobladas, después de la animación de reposo de cada fotograma
 const MAD_Q=new THREE.Quaternion(),MAD_X=new THREE.Vector3(1,0,0);
 function madBones(root){const B={};root.traverse(o=>{if(!o.isBone)return;const n=o.name.replace(/[._]/g,'');if(/^thigh[LR]$/.test(n))(B.th=B.th||[]).push(o);else if(/^shin[LR]$/.test(n))(B.sh=B.sh||[]).push(o);});return B.th&&B.sh?B:null;}

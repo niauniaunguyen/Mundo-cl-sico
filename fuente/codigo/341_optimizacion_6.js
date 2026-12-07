@@ -66,16 +66,26 @@ function ffBuild(g,keepLegs){const parts=ffParts(g,keepLegs);if(parts.length<3)r
   let G=FF.geo.get(key);if(!G){if(FF.geo.size>800)FF.geo.clear();G=ffMerge(parts,mats);FF.geo.set(key,G);OP6.fuseGeo++;}
   const P=new THREE.Mesh(G,ffMat());P.userData.ffProxy=1;P.userData.noMerge=1;P.userData.noInst=1;P.userData.noRoof=1;P.castShadow=true;P.matrixAutoUpdate=false;g.add(P);P.updateMatrixWorld(true);lySet(P,4,true);
   OP6.fuse++;return {P,parts,n:parts.length};}
+// copia simplificada para lejos: los vértices que caen en el mismo cubito de 6 cm se juntan en uno (se queda el primero, con su color)
+FF.dec=new WeakMap();FF.tri=[0,0];
+function ffDec(G){let D=FF.dec.get(G);if(D)return D;const P=G.attributes.position,N=G.attributes.normal,C=G.attributes.color,I=G.index.array,cs=0.06,map=new Int32Array(P.count),K=new Map(),pos=[],nor=[],col=[],idx=[];
+  for(let i=0;i<P.count;i++){const k=Math.round(P.getX(i)/cs)+','+Math.round(P.getY(i)/cs)+','+Math.round(P.getZ(i)/cs);let j=K.get(k);
+    if(j===undefined){j=pos.length/3;K.set(k,j);pos.push(P.getX(i),P.getY(i),P.getZ(i));nor.push(N.getX(i),N.getY(i),N.getZ(i));col.push(C.getX(i),C.getY(i),C.getZ(i));}map[i]=j;}
+  for(let t=0;t<I.length;t+=3){const a=map[I[t]],b=map[I[t+1]],c=map[I[t+2]];if(a!==b&&b!==c&&a!==c)idx.push(a,b,c);}
+  D=new THREE.BufferGeometry();D.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));D.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));D.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  D.setIndex(pos.length/3>65535?new THREE.Uint32BufferAttribute(idx,1):new THREE.Uint16BufferAttribute(idx,1));D.computeBoundingSphere();FF.dec.set(G,D);FF.tri[0]+=I.length/3;FF.tri[1]+=idx.length/3;return D;}
+function ffFarMake(g,F){const Q=new THREE.Mesh(ffDec(F.P.geometry),ffMat());Q.userData.ffProxy=1;Q.userData.noMerge=1;Q.userData.noInst=1;Q.userData.noRoof=1;Q.castShadow=true;Q.matrixAutoUpdate=false;
+  g.add(Q);Q.updateMatrixWorld(true);lySet(Q,4,true);F.Pf=Q;}
 function ffStale(g,F){if(F.parts.length!==ffParts(g,!g.userData.npb).length)return true;for(const m of F.parts){let p=m;while(p&&p!==g)p=p.parent;if(!p)return true;}return false;}
 // O3: un personaje quieto, visto con su copia, no recalcula matrices; si alguien lo mueve, se nota en la siguiente vuelta
 function ffFreeze(g,on){const u=g.userData;if(on){g.updateMatrixWorld(true);g.traverse(c=>{c.matrixAutoUpdate=false;});u.ffFz=[g.position.x,g.position.y,g.position.z,g.rotation.y,g.scale.y];OP6.frz++;}
   else{g.traverse(c=>{c.matrixAutoUpdate=true;});g.matrixWorldNeedsUpdate=true;u.ffFz=null;OP6.frz--;}}
 function ffWatch(g){const f=g.userData.ffFz;if(!f)return;if(f[0]!==g.position.x||f[1]!==g.position.y||f[2]!==g.position.z||f[3]!==g.rotation.y||f[4]!==g.scale.y){g.updateMatrix();g.updateMatrixWorld(true);f[0]=g.position.x;f[1]=g.position.y;f[2]=g.position.z;f[3]=g.rotation.y;f[4]=g.scale.y;}}
 function ffApply(g,mid){const u=g.userData;
-  if(mid){if(u.ffMid)return;if(u.ff&&ffStale(g,u.ff)){if(u.ff.P.parent)u.ff.P.parent.remove(u.ff.P);u.ff=undefined;}
+  if(mid){if(u.ffMid)return;if(u.ff&&ffStale(g,u.ff)){if(u.ff.P.parent)u.ff.P.parent.remove(u.ff.P);if(u.ff.Pf&&u.ff.Pf.parent)u.ff.Pf.parent.remove(u.ff.Pf);u.ffFar=false;u.ff=undefined;}
     if(u.ff===undefined)u.ff=ffBuild(g,!u.npb)||0;if(!u.ff)return;
     u.ffMid=1;for(const m of u.ff.parts)lySet(m,4,true);lySet(u.ff.P,4,false);OP6.mid++;if(u.npb&&!u.ffFz)ffFreeze(g,true);}
-  else{if(!u.ffMid)return;u.ffMid=0;if(u.ffFz)ffFreeze(g,false);for(const m of u.ff.parts)lySet(m,4,false);lySet(u.ff.P,4,true);OP6.mid--;}}
+  else{if(!u.ffMid)return;u.ffMid=0;if(u.ff.Pf)lySet(u.ff.Pf,4,true);u.ffFar=false;if(u.ffFz)ffFreeze(g,false);for(const m of u.ff.parts)lySet(m,4,false);lySet(u.ff.P,4,true);OP6.mid--;}}
 function ffEligible(o){const u=o.userData;return !!(u&&u.arms&&u.legs&&!u.bp&&!u.bp1&&!u.bpf&&!u.statue&&!u.pj&&!u.noFuse&&!(MG6&&MG6.claim&&MG6.claim.has(o))&&!(typeof OB!=='undefined'&&o===OB.g)&&!(typeof AVATAR!=='undefined'&&(o===AVATAR.walk||o===AVATAR.rider)));}
 // plan 30 fps (6/12): también las figuras que van dentro de un grupo (puestos, callejuelas, estatuas de personas, escenas): antes solo
 // se miraban las que cuelgan directamente de la escena, y las demás seguían con sus 13-21 piezas (unas 250 llamadas en el Ágora)
@@ -93,7 +103,9 @@ gfHook('341_figuras_de_una_malla',function(dt){if(!OP6ON||typeof state==='undefi
   for(let k=0;k<Math.min(N,60);k++){FF.i=(FF.i+1)%N;const g=L[FF.i];if(!g||!g.parent||(g.parent!==scene&&!ffOn(g)))continue;const u=g.userData,e=g.matrixWorld.elements;
     const d=Math.hypot(e[12]-cx,e[14]-cz),mid=d>(u.ffMid?nr*0.9:nr);
     if(mid&&!u.ffMid&&u.ff===undefined){if(built>=6||(built>=1&&performance.now()-t0>3))continue;built++;}
-    try{ffApply(g,mid);if(u.ffFz)ffWatch(g);}catch(e){op6Err(e);}}});
+    try{ffApply(g,mid);if(u.ffFz)ffWatch(g);
+      // plan 30 fps (7/12): lejos, la copia simplificada (informe 10: las figuras de más de 90 m eran ~180.000 triángulos en el Ágora)
+      if(u.ffMid&&u.ff){const far=d>(u.ffFar?62:70);if(far!==!!u.ffFar&&(!far||u.ff.Pf||built<6)){if(far&&!u.ff.Pf){built++;ffFarMake(g,u.ff);}if(u.ff.Pf){u.ffFar=far;lySet(u.ff.P,4,far);lySet(u.ff.Pf,4,!far);}}}}catch(e){op6Err(e);}}});
 // ---------------------------------------------------------------- O2: piezas sueltas fundidas por casillas de 64 m (niveles bajo y medio)
 // Cada edificio tiene pocas piezas de cada material (de media, 8 piezas repartidas en varios): fundirlas edificio a edificio apenas ahorra.
 // Se juntan las de todos los grupos quietos de una casilla. Las piezas no se quitan: se apartan de la vista (lySet, bit 4) y siguen en su

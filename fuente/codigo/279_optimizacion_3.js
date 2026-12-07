@@ -50,9 +50,10 @@ try{const f=npcDress;npcDress=function(){BP1.on++;try{return f.apply(this,argume
 // solo se animan las de menos de 60 m (en móvil y ligero, menos)
 const K11N={anim:60,lowD:28};
 try{const lite=typeof ACC!=='undefined'&&ACC.lite,touch=typeof isTouch!=='undefined'&&isTouch;if(lite){NPB.R=140;NPB.K=110;NPB.MAXB=150;K11N.anim=30;K11N.lowD=18;}else if(touch){NPB.R=200;NPB.K=180;NPB.MAXB=240;K11N.anim=40;}else{NPB.R=320;NPB.K=320;NPB.MAXB=420;}}catch(e){}
-{const f=npbTick;npbTick=function(){const r=f.apply(this,arguments);try{const L2=K11N.lowD*K11N.lowD;for(const e of NPB.list){const F=e.f;if(!F)continue;F.d2=e.d2;
+function k11NpbLod(){let lo=K11N.lowD;try{if(k9Tier()==='bajo')lo=Math.min(lo,10);}catch(e){}const L2=lo*lo;for(const e of NPB.list){const F=e.f;if(!F)continue;F.d2=e.d2;
   if(!F.me){F.root.traverse(o=>{if(!F.me&&o.isSkinnedMesh)F.me=o;});if(F.me)F.me.userData.full=F.me.geometry;}const me=F.me;if(!me)continue;const low=BP1.low[e.g.userData.npbKind],far=e.d2>L2;
-  if(low&&me.userData.isLow!==far){me.userData.isLow=far;me.geometry=far?low:me.userData.full;}me.castShadow=!far;}}catch(err){}return r;};}
+  if(low&&me.userData.isLow!==far){me.userData.isLow=far;me.geometry=far?low:me.userData.full;}me.castShadow=!far;}}
+{const f=npbTick;npbTick=function(){const r=f.apply(this,arguments);try{k11NpbLod();}catch(err){}return r;};}   // 308 vuelve a escribir npbTick: allí se engancha otra vez (7/12)
 function k11NpbFill(){let n=0;try{const W=new Set(walkers.map(w=>w.g));for(const g of NPB.all){if(g.userData.npb||!g.parent||W.has(g)||(g.parent.userData&&g.parent.userData.old===g))continue;if(npcOk(g)){NPB.list.push({g,f:null,d2:1e12});n++;}}}catch(e){}return n;}
 {const f=npbAnim;npbAnim=function(dt){const all=NPB.vis,A2=K11N.anim*K11N.anim;NPB.vis=all.filter(F=>!(F.d2>A2));try{return f.apply(this,arguments);}finally{NPB.vis=all;}};}
 // ---------- sin sombra lo diminuto
