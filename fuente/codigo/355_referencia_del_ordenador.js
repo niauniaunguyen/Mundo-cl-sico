@@ -1,6 +1,6 @@
 // ============================================================ PLAN DE 30 FPS · MEDIR BIEN (9/12): ¿IBA EL ORDENADOR IGUAL DE RÁPIDO?
 // Informes 12 y 13: las mecánicas que ningún cambio tocó (remar, bucear, Lesbos) iban a la mitad que en el 11, con las mismas llamadas y
-// triángulos: el ordenador iba más lento (calor, ahorro de energía, otros programas, la ventana tapada…). Sin saberlo, un informe
+// triángulos: el ordenador iba más lento (en esos dos, poca batería y ahorro de energía). Sin saberlo, un informe
 // compara cosas que no son comparables. La prueba apunta ahora: una tarea fija de cálculo al empezar y al terminar (en ms: más es más
 // lento), cuántas veces la ventana dejó de verse o perdió el foco (el navegador frena las ventanas ocultas) y la batería.
 // Prefijo rf, objeto ORC (RF ya existe).
