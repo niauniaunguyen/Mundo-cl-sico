@@ -359,4 +359,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `351_aves_en_una_malla.js` | 62 | PLAN DE 30 FPS · FASE 1.3: LAS AVES EN UNA MALLA (6/12) |
 | `352_estatuas_fundidas.js` | 23 | PLAN DE 30 FPS · FASE 1 (6/12): ESTATUAS LEJANAS FUNDIDAS Y ANTORCHAS DE DÍA |
 | `353_zonas_fundidas.js` | 95 | PLAN DE 30 FPS · FASE 1 (7/12): LAS ZONAS DE CASAS CERCANAS, FUNDIDAS |
+| `354_casas_lejanas.js` | 44 | PLAN DE 30 FPS · FASE 2 (8/12): LAS CASAS Y MUROS LEJANOS, MÁS SENCILLOS |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
