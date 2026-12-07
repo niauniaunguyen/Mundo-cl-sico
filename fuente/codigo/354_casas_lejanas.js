@@ -1,4 +1,4 @@
-// ============================================================ PLAN DE 30 FPS · FASE 2 (8/12): LAS CASAS Y MUROS LEJANOS, MÁS SENCILLOS
+// ============================================================ PLAN DE 30 FPS · FASE 3 ADELANTADA (8/12; en el plan, «casas con un modelo más simple»): LAS CASAS Y MUROS LEJANOS, MÁS SENCILLOS
 // Informe 12: en el mini-PC pesan más los triángulos que las llamadas. Las casas y muros de Blender (005, chunked) son ~0,8 millones
 // de triángulos en el Ágora, y unos dos tercios están en grupos (una InstancedMesh por pieza y celda de 420 m) cuya copia más cercana
 // queda a más de 180 m. A esos grupos enteros se les cambia la geometría por una versión simplificada de la misma pieza (vértices
