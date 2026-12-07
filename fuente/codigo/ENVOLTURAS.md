@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-442 funciones ampliadas, 852 capas.
+444 funciones ampliadas, 854 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -387,8 +387,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `rfFloor` | `091_para_que_sirven_los_objetos.js` | 1 | `173`:14 |
 | `rfSetup` | `091_para_que_sirven_los_objetos.js` | 1 | `146`:62 |
 | `rmDests` | `348_prueba_de_mecanicas.js` | 1 | `350`:45 |
+| `rmRun` | `348_prueba_de_mecanicas.js` | 1 | `355`:19 |
 | `rndMeasure` | `219_prueba_de_rendimiento.js` | 1 | `350`:35 |
 | `rndStations` | `219_prueba_de_rendimiento.js` | 1 | `350`:42 |
+| `rndSys` | `219_prueba_de_rendimiento.js` | 1 | `355`:14 |
 | `romaColosseum` | `029_roma.js` | 1 | `086`:7 |
 | `romaTheatres` | `032_glosario_lateral.js` | 1 | `900`:394 |
 | `save` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `348`:9 |
