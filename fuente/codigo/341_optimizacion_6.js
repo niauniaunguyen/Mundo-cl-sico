@@ -30,7 +30,7 @@ const OP6ON=!(typeof location!=='undefined'&&/[?&]op6=0/.test(location.search));
 const OP6={fuse:0,fuseGeo:0,mid:0,frz:0,grp:0,pieces:0,meshes:0,mats:0,compMs:0,frzAll:0,frzMs:0,freed:0,gpu:'',isfHit:0,isfMiss:0,err:null};
 function op6Err(e){if(!OP6.err)OP6.err=String(e&&e.message||e).slice(0,140);}
 // ---------------------------------------------------------------- O1 + O3: figuras de una malla
-const FF={mat:null,geo:new Map(),cols:new Map(),list:[],t:0,i:0,near:{bajo:22,medio:30,alto:45},v:new THREE.Vector3(),c:new THREE.Color()};
+const FF={farD:70,mat:null,geo:new Map(),cols:new Map(),list:[],t:0,i:0,near:{bajo:22,medio:30,alto:45},v:new THREE.Vector3(),c:new THREE.Color()};
 function ffMat(){return FF.mat||(FF.mat=new THREE.MeshLambertMaterial({vertexColors:true}));}
 function ffNear(){try{return FF.near[k9Tier()]||45;}catch(e){return 45;}}
 function ffC(h){let c=FF.cols.get(h);if(!c){c=new THREE.Color(h);FF.cols.set(h,c);}return c;}
@@ -105,7 +105,7 @@ gfHook('341_figuras_de_una_malla',function(dt){if(!OP6ON||typeof state==='undefi
     if(mid&&!u.ffMid&&u.ff===undefined){if(built>=6||(built>=1&&performance.now()-t0>3))continue;built++;}
     try{ffApply(g,mid);if(u.ffFz)ffWatch(g);
       // plan 30 fps (7/12): lejos, la copia simplificada (informe 10: las figuras de más de 90 m eran ~180.000 triángulos en el Ágora)
-      if(u.ffMid&&u.ff){const far=d>(u.ffFar?62:70);if(far!==!!u.ffFar&&(!far||u.ff.Pf||built<6)){if(far&&!u.ff.Pf){built++;ffFarMake(g,u.ff);}if(u.ff.Pf){u.ffFar=far;lySet(u.ff.P,4,far);lySet(u.ff.Pf,4,!far);}}}}catch(e){op6Err(e);}}});
+      if(u.ffMid&&u.ff){const far=d>(u.ffFar?FF.farD-8:FF.farD);if(far!==!!u.ffFar&&(!far||u.ff.Pf||built<6)){if(far&&!u.ff.Pf){built++;ffFarMake(g,u.ff);}if(u.ff.Pf){u.ffFar=far;lySet(u.ff.P,4,far);lySet(u.ff.Pf,4,!far);}}}}catch(e){op6Err(e);}}});
 // ---------------------------------------------------------------- O2: piezas sueltas fundidas por casillas de 64 m (niveles bajo y medio)
 // Cada edificio tiene pocas piezas de cada material (de media, 8 piezas repartidas en varios): fundirlas edificio a edificio apenas ahorra.
 // Se juntan las de todos los grupos quietos de una casilla. Las piezas no se quitan: se apartan de la vista (lySet, bit 4) y siguen en su
