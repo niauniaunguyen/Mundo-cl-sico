@@ -11,7 +11,9 @@
 // vegetación (el viento la mueve en el sombreador), las versiones lejanas de 043 y las piezas pesadas que 311 parte. ?zf=0 lo apaga;
 // ?zfs=420 prueba otro tamaño de zona. Prefijo zf, objeto ZF.
 const ZF={S:+((location.search.match(/[?&]zfs=(\d+)/)||[])[1]||1260),NEAR:350,FAR:520,cells:new Map(),job:null,t:0,chk:0,n:0,verts:0,ms:0,patched:0,undone:0,mats:new Map(),err:null};
-function zfOn(){let t='alto';try{t=k9Tier();}catch(e){}return t!=='alto'&&!/[?&]zf=0/.test(location.search);}
+// Informe 12 del mini-PC (con la fusión) frente al 11 (sin ella): peor casi en todas partes (Ágora 9,9 → 8,8 fps, Academia 26,6 → 15,6,
+// Liceo 18,3 → 10): allí pesan más los triángulos que las llamadas. Queda apagado; ?zf=1 lo enciende para probar.
+function zfOn(){let t='alto';try{t=k9Tier();}catch(e){}return t!=='alto'&&/[?&]zf=1/.test(location.search);}
 // las piezas pesadas que 311 reparte entre cerca y lejos (cambia sus copias cada medio segundo) se quedan como están
 function zfHeavy(im){if(im.userData.cb3s)return true;let lo=false;try{lo=cb3Low();}catch(e){}if(!lo)return false;const G=im.geometry;return (G.index?G.index.count:G.attributes.position.count)/3>=2500;}
 function zfOk(im){if(!im.isInstancedMesh||im.userData.veg||zfHeavy(im)||!im.parent||im.parent!==scene||!im.visible||im.count<1)return false;const m=im.material;
