@@ -224,7 +224,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `216_jugar_mas_3.js` | 157 | JUGAR MÁS (3): juegos de mesa, banquete, teatro, escribir, cartas, atletismo, cocina, |
 | `217_graficos_3.js` | 96 | GRÁFICOS (3): mar con rompientes, suelo mojado, caras que hablan, telas al viento, |
 | `218_correcciones_video_21_11.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11): personajes |
-| `219_prueba_de_rendimiento.js` | 143 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
+| `219_prueba_de_rendimiento.js` | 144 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
 | `220_cazar_fallos.js` | 111 | CAZAR FALLOS EN EL ORDENADOR DE QUIEN JUEGA (Esc → Partida → Cazar fallos) |
 | `221_variedad_de_personajes.js` | 56 | MÁS VARIEDAD EN LA GENTE (vídeo 21/11: «muchos parecen Lisias») |
 | `222_biomas.js` | 66 | BIOMAS POR REGIÓN (auditoría de identidad, 21/11) |
@@ -364,4 +364,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `356_terreno_por_niveles.js` | 84 | PLAN DE 30 FPS · FASE 3 ADELANTADA (10/12): EL TERRENO, MÁS SENCILLO LEJOS |
 | `357_personas_a_media_distancia.js` | 49 | PLAN DE 30 FPS · FASE 2 (10/12): LAS PERSONAS A MEDIA DISTANCIA, MÁS SENCILLAS |
 | `358_piezas_sueltas_lejanas.js` | 30 | PLAN DE 30 FPS · FASE 1 (10/12): LAS PIEZAS SUELTAS LEJANAS |
+| `359_desglose_del_fotograma.js` | 173 | PLAN DE 30 FPS · FASE 2 (8/12): EN QUÉ SE VA EL FOTOGRAMA |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

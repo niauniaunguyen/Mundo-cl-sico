@@ -27,7 +27,7 @@ function rndSys(){const o={pantalla:innerWidth+'×'+innerHeight,pixeles:(window.
   // plan 30 fps (7/12): la dirección y si la fusión de casas por zonas (353) está encendida, para comparar pruebas
   try{o.direccion=location.search||'(sin parámetros)';o.casasFundidas=zfOn()?'sí':'no (se enciende con ?zf=1)';o.cambiosNuevos=[tnReport(),pmReport(),pslReport()].join(' · ')+(/[?&]nuevo=0/.test(location.search)?' (apagados con ?nuevo=0)':'');}catch(e){}return o;}
 // mide 'ms' milisegundos: fotogramas reales (requestAnimationFrame), dibujo, llamadas, triángulos, memoria, gente y funciones lentas
-function rndMeasure(ms,until){return new Promise(res=>{let gOn=null;try{if(K11G.ok){gOn=K11G.on;K11G.on=true;K11G.n=0;}}catch(e){}const F=[];let last=performance.now();const t0=last;let r0dur=0;RND.rT=0;RND.rN=0;RND.rMax=0;RND.fT=0;RND.fN=0;try{profReset();}catch(e){}let calls=0,tris=0,n=0;
+function rndMeasure(ms,until){return new Promise(res=>{let gOn=null;try{if(K11G.ok){gOn=K11G.on;K11G.on=true;K11G.n=0;}}catch(e){}const F=[];let last=performance.now();const t0=last;let r0dur=0;RND.rT=0;RND.rN=0;RND.rMax=0;RND.fT=0;RND.fN=0;try{profReset();}catch(e){}try{if(typeof dsgStart==='function')dsgStart();}catch(e){}let calls=0,tris=0,n=0;
   const tick=()=>{const now=performance.now();F.push(now-last);last=now;try{calls+=renderer.info.render.calls;tris+=renderer.info.render.triangles;n++;}catch(e){}
     if(until?(until()&&now-t0<ms):now-t0<ms){requestAnimationFrame(tick);return;}r0dur=now-t0;
     const s=(F.length>1?F.slice(1):F).sort((a,b)=>a-b),avg=s.reduce((a,b)=>a+b,0)/Math.max(1,s.length),p99=s[Math.floor(s.length*0.99)]||avg,p50=s[Math.floor(s.length/2)]||avg;
@@ -38,6 +38,7 @@ function rndMeasure(ms,until){return new Promise(res=>{let gOn=null;try{if(K11G.
     try{let v=0,bp=0;scene.traverseVisible(o=>{if(o.isSkinnedMesh)v++;});r.mallasConEsqueleto=v;r.personasModeloNuevo=BP.list?BP.list.filter(g=>g.visible).length:0;r.caminantes=walkers.length;}catch(e){}
     r.duracionS=+(r0dur/1000).toFixed(1);try{r.funcionesLentas=profReport(8);}catch(e){}
     try{if(gOn!==null){if(K11G.n>3)r.graficaMs=+K11G.ms.toFixed(1);K11G.on=gOn;}}catch(e){}
+    try{if(typeof dsgStop==='function')r.tiempos=dsgStop();}catch(e){}   // 359: en qué se va el fotograma
     res(r);};requestAnimationFrame(tick);});}
 // captura del lienzo justo después de dibujarse (en el mismo fotograma; sin conservar el búfer)
 function rndShot(name,w){return new Promise(res=>{requestAnimationFrame(()=>{requestAnimationFrame(()=>{try{const c=renderer.domElement;w=w||480;const h=Math.round(c.height/c.width*w),t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').drawImage(c,0,0,w,h);RND.shots.push({name,img:t.toDataURL('image/jpeg',0.72)});}catch(e){}res();});});});}
