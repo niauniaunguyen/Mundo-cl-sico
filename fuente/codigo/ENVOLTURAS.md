@@ -52,7 +52,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
 | `atTick` | `085_mirar_con_atencion.js` | 3 | `100`:156 · `134`:24 · `281`:63 |
 | `bp1Mat` | `269_figuras_optimizadas.js` | 3 | `322`:21 · `339`:38 · `345`:156 |
-| `bpConv` | `196_multitudes_con_modelos.js` | 3 | `196`:78 · `218`:20 · `320`:88 |
+| `bpConv` | `196_multitudes_con_modelos.js` | 3 | `196`:78 · `218`:20 · `320`:85 |
 | `bpSwap` | `184_personajes_blender.js` | 3 | `196`:28 · `308`:20 · `339`:85 |
 | `closeDialog` | `015_dialogo.js` | 3 | `080`:145 · `322`:34 · `335`:159 |
 | `cullRegister` | `113_templos_por_dentro.js` | 3 | `258`:16 · `274`:51 · `279`:68 |
