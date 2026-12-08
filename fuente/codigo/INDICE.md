@@ -362,6 +362,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `354_casas_lejanas.js` | 44 | PLAN DE 30 FPS · FASE 3 ADELANTADA (8/12; en el plan, «casas con un modelo más simple»): LAS CASAS Y MUROS LEJ |
 | `355_referencia_del_ordenador.js` | 21 | PLAN DE 30 FPS · MEDIR BIEN (9/12): ¿IBA EL ORDENADOR IGUAL DE RÁPIDO? |
 | `356_terreno_por_niveles.js` | 84 | PLAN DE 30 FPS · FASE 3 ADELANTADA (10/12): EL TERRENO, MÁS SENCILLO LEJOS |
-| `357_personas_a_media_distancia.js` | 47 | PLAN DE 30 FPS · FASE 2 (10/12): LAS PERSONAS A MEDIA DISTANCIA, MÁS SENCILLAS |
+| `357_personas_a_media_distancia.js` | 49 | PLAN DE 30 FPS · FASE 2 (10/12): LAS PERSONAS A MEDIA DISTANCIA, MÁS SENCILLAS |
 | `358_piezas_sueltas_lejanas.js` | 28 | PLAN DE 30 FPS · FASE 1 (10/12): LAS PIEZAS SUELTAS LEJANAS |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

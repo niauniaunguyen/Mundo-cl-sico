@@ -25,6 +25,8 @@ function pmDec(G){const sig=pmSig(G);let E=PMD.mid.get(G);if(E&&E.sig===sig)retu
     for(const nm of names){const S=A[nm],w=S.itemSize,C=S.array.constructor,arr=new C(rep.length*w);for(let j=0;j<rep.length;j++)for(let e=0;e<w;e++)arr[j*w+e]=S.array[rep[j]*w+e];D.setAttribute(nm,new THREE.BufferAttribute(arr,w,S.normalized));}
     D.setIndex(rep.length>65535?new THREE.Uint32BufferAttribute(idx,1):new THREE.Uint16BufferAttribute(idx,1));
     D.boundingSphere=G.boundingSphere.clone();if(G.boundingBox)D.boundingBox=G.boundingBox.clone();D.userData.pmMid=1;PMD.tri=[nt/3,idx.length/3];}
+  // la anterior se libera (three.js la guarda hasta dispose): las figuras que la llevaban pasan a la nueva en la vuelta siguiente
+  if(E&&E.D&&E.D!==D){const O=E.D;setTimeout(()=>{try{O.dispose();}catch(e){}},1000);}PMD.rebuilt=(PMD.rebuilt||0)+1;
   PMD.mid.set(G,{sig,D});return D;}
 // las mallas con esqueleto de las figuras de Blender (paseantes, escenas y gentío)
 function pmMeshes(){const L=[];const add=me=>{if(me&&me.isSkinnedMesh)L.push(me);};
