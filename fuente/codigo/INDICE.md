@@ -224,7 +224,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `216_jugar_mas_3.js` | 157 | JUGAR MÁS (3): juegos de mesa, banquete, teatro, escribir, cartas, atletismo, cocina, |
 | `217_graficos_3.js` | 96 | GRÁFICOS (3): mar con rompientes, suelo mojado, caras que hablan, telas al viento, |
 | `218_correcciones_video_21_11.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11): personajes |
-| `219_prueba_de_rendimiento.js` | 149 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
+| `219_prueba_de_rendimiento.js` | 150 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
 | `220_cazar_fallos.js` | 111 | CAZAR FALLOS EN EL ORDENADOR DE QUIEN JUEGA (Esc → Partida → Cazar fallos) |
 | `221_variedad_de_personajes.js` | 56 | MÁS VARIEDAD EN LA GENTE (vídeo 21/11: «muchos parecen Lisias») |
 | `222_biomas.js` | 66 | BIOMAS POR REGIÓN (auditoría de identidad, 21/11) |
@@ -369,4 +369,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `361_interfaz_ligera.js` | 22 | PLAN DE 30 FPS · FASE 2: INTERFAZ LIGERA |
 | `362_escena_por_casillas.js` | 51 | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
 | `363_ciudad_horneada.js` | 21 | PLAN DE 30 FPS · FASE 2: LA CIUDAD HORNEADA |
+| `364_niebla_ajustable.js` | 20 | PLAN DE 30 FPS: LA NIEBLA, AJUSTABLE |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

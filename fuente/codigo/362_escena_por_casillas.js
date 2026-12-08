@@ -40,7 +40,7 @@ gfHook('362_escena_por_casillas',function(){try{ecTick();}catch(e){if(!ECZ.err)E
   ECZ.on=1;const orig=scene.children;let kept;
   try{kept=[];for(let i=0;i<orig.length;i++){const o=orig[i];if(!o.__ec)kept.push(o);}
     cam.updateMatrixWorld();_ecM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);_ecF.setFromProjectionMatrix(_ecM);
-    const far=cam.far||5000,cp=cam.getWorldPosition(_ecV);let sk=0;
+    const far=ECZ.farD>0?Math.min(cam.far||5000,ECZ.farD):(cam.far||5000),cp=cam.getWorldPosition(_ecV);let sk=0;
     for(const C of ECZ.cells.values()){if(!C.m.length)continue;if(C.s.center.distanceTo(cp)-C.s.radius>far||!_ecF.intersectsSphere(C.s)){sk+=C.m.length;continue;}
       for(let i=0;i<C.m.length;i++){const o=C.m[i];if(o.parent===scene)kept.push(o);}}
     ECZ.kept=kept.length;ECZ.skip=sk;}catch(e){if(!ECZ.err)ECZ.err=String(e&&e.message||e).slice(0,120);return R.apply(this,arguments);}
