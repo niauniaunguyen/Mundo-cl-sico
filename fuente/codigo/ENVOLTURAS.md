@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-448 funciones ampliadas, 860 capas.
+449 funciones ampliadas, 861 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -459,3 +459,4 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `x3PigTick` | `217_graficos_3.js` | 1 | `242`:30 |
 | `x4Missions` | `229_jugabilidad_4.js` | 1 | `276`:108 |
 | `x4Panel` | `229_jugabilidad_4.js` | 1 | `278`:38 |
+| `zfTick` | `353_zonas_fundidas.js` | 1 | `363`:18 |
