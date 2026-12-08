@@ -367,4 +367,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `359_desglose_del_fotograma.js` | 244 | PLAN DE 30 FPS · FASE 2 (8/12): EN QUÉ SE VA EL FOTOGRAMA |
 | `360_congelar_antes.js` | 39 | PLAN DE 30 FPS · FASE 2 (12/12): CONGELAR LO QUIETO ANTES |
 | `361_interfaz_ligera.js` | 22 | PLAN DE 30 FPS · FASE 2: INTERFAZ LIGERA |
+| `362_escena_por_casillas.js` | 51 | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
