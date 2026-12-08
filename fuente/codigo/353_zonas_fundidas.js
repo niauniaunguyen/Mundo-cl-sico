@@ -54,7 +54,7 @@ function zfValid(C){for(let i=0;i<C.src.length;i++){const im=C.src[i],s=C.snap[i
 // una malla apagada (043 enciende y apaga por distancia; las épocas también) se queda en la fundida con sus copias plegadas en un punto
 function zfCollapse(P,R){for(const o of R.o){const x=P[o*3],y=P[o*3+1],z=P[o*3+2];for(let j=1;j<R.n;j++){const k=(o+j)*3;P[k]=x;P[k+1]=y;P[k+2]=z;}}}
 // las casas detalladas (264) apartan y devuelven copias sueltas: se reescriben solo esas, sin rehacer la zona
-function zfPatch(C){let k=0;for(let i=0;i<C.src.length;i++){const im=C.src[i],s=C.snap[i],cv=im.instanceColor?im.instanceColor.version:0,vc=im.visible!==s.vis;
+function zfPatch(C){let k=0;for(const r of C.rs)if(r.R.im.count>r.R.o.length){ZF.why='más copias que al fundir';return;}for(let i=0;i<C.src.length;i++){const im=C.src[i],s=C.snap[i],cv=im.instanceColor?im.instanceColor.version:0,vc=im.visible!==s.vis;
     if(!vc&&im.instanceMatrix.version===s.v&&cv===s.cv)continue;
     const a=im.instanceMatrix.array,ca=im.instanceColor?im.instanceColor.array:null;im.updateMatrixWorld();
     for(const r of C.rs){if(r.R.im!==im)continue;const R=r.R,G=r.M.geometry,at=G.attributes,X=G.index.array,P=at.position.array;let lo=1e12,hi=-1,ilo=1e12,ihi=-1;
@@ -71,7 +71,12 @@ function zfPatch(C){let k=0;for(let i=0;i<C.src.length;i++){const im=C.src[i],s=
     C.snap[i]=zfSnap(im);}
   if(k)ZF.patched+=k;}
 function zfUndo(key){const C=ZF.cells.get(key);if(!C)return;ZF.cells.delete(key);ZF.undone++;for(const M of C.M){scene.remove(M);try{M.geometry.dispose();}catch(e){}ZF.verts-=M.geometry.attributes.position.count;}for(const im of C.src)lySet(im,4,false);}
-function zfDone(key,out){const src=[],M=[],rs=[];for(const r of out){for(const im of r.src){if(!src.includes(im))src.push(im);}M.push(r.M);for(const R of r.ref)rs.push({R,M:r.M});}
+// 8/12 (fotos del informe 17, con ?zf=1): cuñas negras que convergen en un punto. En las gráficas Intel (D3D11) un índice que apunta
+// más allá de los vértices se dibuja como un vértice en (0,0,0), el origen del mundo para estas mallas. Si una malla original cambia
+// de número de copias mientras se construye la zona, puede pasar: se comprueba y, si ocurre, la zona no se usa.
+function zfIdxOk(G){const X=G.index.array,n=G.attributes.position.count;for(let i=0;i<X.length;i++)if(X[i]>=n)return false;const P=G.attributes.position.array;for(let i=0;i<P.length;i++)if(!isFinite(P[i]))return false;return true;}
+function zfDone(key,out){for(const r of out)if(!zfIdxOk(r.M.geometry)){ZF.bad=(ZF.bad||0)+1;ZF.why='índices fuera de rango';for(const x of out)try{x.M.geometry.dispose();}catch(e){}return;}
+  const src=[],M=[],rs=[];for(const r of out){for(const im of r.src){if(!src.includes(im))src.push(im);}M.push(r.M);for(const R of r.ref)rs.push({R,M:r.M});}
   const C={key,M,src,rs,snap:[]};C.snap=C.src.map(zfSnap);
   // lo que cambió mientras se hacía: se mira con las versiones del principio, guardadas por zfBuild
   for(const m of M){scene.add(m);m.updateMatrixWorld(true);ZF.verts+=m.geometry.attributes.position.count;}for(const im of src)lySet(im,4,true);ZF.cells.set(key,C);ZF.n++;
