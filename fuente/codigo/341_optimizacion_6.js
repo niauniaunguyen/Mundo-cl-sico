@@ -112,7 +112,7 @@ gfHook('341_figuras_de_una_malla',function(dt){if(!OP6ON||typeof state==='undefi
 // grupo para las paredes, los tejados, el detalle por distancia y lo tapado; si un grupo se oculta, sale de la escena o se mueve (épocas,
 // interiores, misiones), o una pieza se oculta, la casilla se deshace y vuelven las piezas.
 const MG6={R:230,cells:new Map(),bad:new Map(),q:[],t:0,chk:0,cx:null,cz:null,S:64,claim:new Map(),mv:new WeakSet(),re:0};   // mv: grupos que se han movido alguna vez (351: ya no entran, en vez de estropear toda su casilla)   // claim: grupo → casilla que lo tiene fundido (las de cerca y las lejanas de 351 no se pisan)
-function mg6Ok(m,top){if(!memElig(m)||m.isSkinnedMesh)return false;const G=m.geometry;if(!G.attributes.normal||G.attributes.position.count>(MG6.maxV||400)||G.attributes.position.count<3||G.attributes.uv2)return false;   /* maxV: 352 deja piezas de hasta 2.000 vértices (estatuas de figura nueva) */
+function mg6Ok(m,top){if(!memElig(m)||m.isSkinnedMesh)return false;const G=m.geometry;if(!G.attributes.normal||G.attributes.position.count>(MG6.maxV||MG6.baseV||400)||G.attributes.position.count<3||G.attributes.uv2)return false;   /* maxV: 352 deja piezas de hasta 2.000 vértices (estatuas de figura nueva) */
   for(let p=m.parent;p&&p!==top;p=p.parent){if(p.name||!p.visible||p.isSkinnedMesh||p.isBone)return false;for(const k in p.userData)if(!MEM_UD.has(k))return false;}return true;}
 const MG6_UD=new Set(['_cs','r23sh','cbL','instDone','noCol']);
 function mg6Top(o){if(o.parent!==scene||!o.visible||k11Dyn(o))return false;if(o.isMesh)return !o.children.length&&memElig(o);if(!o.isGroup&&o.type!=='Object3D')return false;
