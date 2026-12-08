@@ -10,6 +10,9 @@
 const MEMF={done:new Set(),n:0,inst:0,pieces:0,meshes:0,ms:0,t:0,err:0,q:null};
 function memDynUp(o){for(let p=o.parent;p&&p!==scene;p=p.parent){const u=p.userData||{};if(u.arms||u.legs||u.walk||u.anim||u.pose||u.wings||u.tick||u.bp||u.npb||u.pj||u.qa||u.fp||u.noMerge||u.noInst||u.ed||u.dir||u.seg||u.cfg)return true;if(p.isSkinnedMesh||p.isBone)return true;}return false;}
 const MEM_UD=new Set(['_cs','cbL']);   // marcas que ponen el descarte (113) y el detalle (309): no impiden fundir
+// plan 30 fps (12/12): 259 marca con instNo las piezas sueltas que no se pueden repetir como instancias; esa marca impedía también
+// fundirlas (341): ~90 llamadas sueltas en el Ágora. ?mi=0 (o ?nuevo=0) lo deja como antes.
+if(!/[?&](mi|nuevo)=0/.test(location.search))MEM_UD.add('instNo');
 function memElig(m){if(!m.isMesh||m.isInstancedMesh||!m.visible||m.name||Array.isArray(m.material))return false;for(const k in m.userData)if(!MEM_UD.has(k))return false;
   const t=m.material;if(!t||t.transparent||t.type==='MeshBasicMaterial'||t.type==='ShaderMaterial'||(t.emissive&&t.emissive.getHex()>0)||t.alphaTest>0)return false;
   const G=m.geometry;if(!G||!G.attributes||!G.attributes.position||G.morphAttributes&&Object.keys(G.morphAttributes).length)return false;for(const k in G.attributes)if(G.attributes[k].isInterleavedBufferAttribute)return false;return true;}
