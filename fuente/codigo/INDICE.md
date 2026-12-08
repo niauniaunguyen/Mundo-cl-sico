@@ -325,7 +325,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `317_mapas_fieles_roma_3.js` | 90 | MAPAS FIELES: MODO ROMA, TERCERA TANDA (30/11): resto de ciudades y paisajes |
 | `318_mapas_fieles_4.js` | 91 | MAPAS FIELES: CUARTA TANDA (30/11, modo Atenas): santuarios, paisajes y Creta |
 | `319_chromebook_4.js` | 54 | CHROMEBOOK, CUARTA RONDA (4/12): 15 imágenes/s en un Chromebook real |
-| `320_memoria.js` | 111 | MEMORIA (4/12): los destinos, fundidos en pocas mallas<br>PERSONAS: directamente con la figura de una malla (nivel bajo)<br>RELIEVES DE LOS DESTINOS: lo que sobra, fuera (nivel bajo) |
+| `320_memoria.js` | 114 | MEMORIA (4/12): los destinos, fundidos en pocas mallas<br>PERSONAS: directamente con la figura de una malla (nivel bajo)<br>RELIEVES DE LOS DESTINOS: lo que sobra, fuera (nivel bajo) |
 | `321_personas_de_blender.js` | 22 | MÁS PERSONAS CON LA FIGURA DE BLENDER (4/12) |
 | `322_personas_vivas.js` | 38 | PERSONAS MÁS VIVAS Y MÁS VARIADAS (4/12, ronda 12 de los modelos) |
 | `323_juego_por_los_mapas.js` | 169 | MÁS JUEGO EN CADA MAPA (4/12): carreras a caballo, juegos de mesa y de calle, recados<br>1. CARRERAS A CABALLO<br>2. JUEGOS DE MESA Y DE CALLE<br>3. RECADOS CONTRARRELOJ ENCADENADOS |
