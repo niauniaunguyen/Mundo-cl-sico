@@ -142,7 +142,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `pvStart` | `322_personas_vivas.js` | 2 | `339`:54 · `345`:166 |
 | `qcSetup` | `082_canteras_y_pigmentos.js` | 2 | `349`:188 · `900`:391 |
 | `rdAct` | `095_los_caminos_mas_vivos.js` | 2 | `095`:69 · `098`:81 |
-| `rndReport` | `219_prueba_de_rendimiento.js` | 2 | `348`:56 · `350`:48 |
+| `rndReport` | `219_prueba_de_rendimiento.js` | 2 | `348`:65 · `350`:48 |
 | `rwDiscover` | `077_game_feel_3.js` | 2 | `226`:119 · `337`:120 |
 | `sfxCoin` | `004_sonido_sintesis_sin_archivos.js` | 2 | `077`:24 · `337`:122 |
 | `spMenu` | `088_los_espiritus.js` | 2 | `090`:112 · `091`:54 |

@@ -353,7 +353,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `345_personajes_9.js` | 362 | PERSONAJES 9: terracota viva (6/12) |
 | `346_personajes_10.js` | 182 | PERSONAJES 10: lo que faltaba de «terracota viva» (6/12) |
 | `347_menos_llamadas.js` | 66 | MENOS LLAMADAS DE DIBUJO (quinta prueba del mini-PC, 6/12) |
-| `348_prueba_de_mecanicas.js` | 57 | PRUEBA DE RENDIMIENTO: MECÁNICAS (pedido del 6/12, tras el sexto informe del mini-PC) |
+| `348_prueba_de_mecanicas.js` | 66 | PRUEBA DE RENDIMIENTO: MECÁNICAS (pedido del 6/12, tras el sexto informe del mini-PC) |
 | `349_canteros.js` | 190 | LOS CANTEROS (pedido del 6/12): pico, vetas, taller, obras y el toro de bronce |
 | `350_medir_bien.js` | 55 | PLAN DE 30 FPS · FASE 0: MEDIR BIEN (6/12) |
 | `351_aves_en_una_malla.js` | 62 | PLAN DE 30 FPS · FASE 1.3: LAS AVES EN UNA MALLA (6/12) |
@@ -363,5 +363,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `355_referencia_del_ordenador.js` | 21 | PLAN DE 30 FPS · MEDIR BIEN (9/12): ¿IBA EL ORDENADOR IGUAL DE RÁPIDO? |
 | `356_terreno_por_niveles.js` | 84 | PLAN DE 30 FPS · FASE 3 ADELANTADA (10/12): EL TERRENO, MÁS SENCILLO LEJOS |
 | `357_personas_a_media_distancia.js` | 49 | PLAN DE 30 FPS · FASE 2 (10/12): LAS PERSONAS A MEDIA DISTANCIA, MÁS SENCILLAS |
-| `358_piezas_sueltas_lejanas.js` | 28 | PLAN DE 30 FPS · FASE 1 (10/12): LAS PIEZAS SUELTAS LEJANAS |
+| `358_piezas_sueltas_lejanas.js` | 29 | PLAN DE 30 FPS · FASE 1 (10/12): LAS PIEZAS SUELTAS LEJANAS |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

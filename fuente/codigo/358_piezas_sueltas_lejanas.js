@@ -4,7 +4,8 @@
 // coordenadas del mundo con el origen en 0,0): ~170-200 llamadas de verdad lejanas, pero solo ~40.000 triángulos: lo que cuesta es cada
 // llamada (~37 µs en el mini-PC). Son piezas de edificios, puestos y escenas que la fusión por casillas de 64 m de 341 (MG6) no
 // alcanzaba: solo funde a menos de 230 m (y deshace a más de 290).
-// (1) En los niveles bajo y medio, ese radio pasa a PSL.R m (y deshace a PSL.R+60).
+// (1) En los niveles bajo y medio, ese radio pasa a PSL.R m (y deshace a PSL.R+60), y mientras quedan casillas en cola se mira cada
+// 0,2 s en vez de cada 0,7 (con ~200 casillas en ese radio, la cola tardaba más de dos minutos; 5 ms cada vez, como antes).
 // (2) Justo antes de dibujar cada cosa con la cámara principal, si su esfera mide en pantalla menos de PSL.px píxeles de radio (un
 // punto de ~1,5 píxeles) y está a más de 25 m, no se dibuja (sigue en la escena, con su sombra). Son pocas (casi todo lo diminuto son
 // ojos y dedos de figuras cercanas), pero no cuesta nada. Fuera: copias (InstancedMesh), figuras con esqueleto, rótulos, partículas,
@@ -23,5 +24,5 @@ function pslSkip(cam,geo,mat,o){if(!PSL.on||cam!==camera||!cam.isPerspectiveCame
   const px=bs.radius*Math.sqrt(s2/d2)*PSL.F;if(px<PSL.px){PSL.skip++;return true;}return false;}
 function pslInstall(){if(PSL.inst||typeof renderer==='undefined'||!renderer)return;const f=renderer.renderBufferDirect;
   renderer.renderBufferDirect=function(cam,sc,geo,mat,o,grp){try{if(pslSkip(cam,geo,mat,o))return;}catch(e){if(!PSL.e){PSL.e=String(e&&e.message||e).slice(0,140);console.warn('psl',e);}}return f.apply(this,arguments);};PSL.inst=true;}
-gfHook('358_piezas_sueltas_lejanas',function(){try{pslInstall();PSL.on=pslOn();if(typeof MG6!=='undefined')MG6.R=PSL.on?PSL.R:230;}catch(e){if(!PSL.e)PSL.e=String(e&&e.message||e).slice(0,140);}});
+gfHook('358_piezas_sueltas_lejanas',function(){try{pslInstall();PSL.on=pslOn();if(typeof MG6!=='undefined'){MG6.R=PSL.on?PSL.R:230;MG6.tq=PSL.on?0.2:0;}}catch(e){if(!PSL.e)PSL.e=String(e&&e.message||e).slice(0,140);}});
 function pslReport(){return 'Piezas lejanas: fusión por casillas hasta '+(typeof MG6!=='undefined'?MG6.R:'?')+' m ('+(typeof MG6!=='undefined'?MG6.cells.size:0)+' casillas) · de menos de '+PSL.px+' píxel sin dibujar: '+(PSL.on?PSL.last+' en la última imagen':'apagado')+(PSL.e?' · error: '+PSL.e:'');}

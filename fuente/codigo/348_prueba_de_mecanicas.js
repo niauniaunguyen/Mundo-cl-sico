@@ -40,17 +40,26 @@ function rmList(){const L=[],ro=MODE==='roma';
   L.push([ro?'De noche en el Foro (lámparas y antorchas)':'De noche en el Ágora (lámparas y antorchas)',async()=>{clock.h=22;updateSky();},'andar',false]);
   L.push(['Tormenta',async()=>{wxz().man='tormenta';},'andar',false]);
   return L;}
+RM.maxS=90;
+function rmStopBtn(on){let b=RM.btn;if(!on){if(b)b.remove();RM.btn=null;return;}if(b)return;b=RM.btn=document.createElement('button');b.textContent='Terminar ya con lo medido';
+  b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:10000;background:#5a2a1a;color:#f3e6c8;font:15px Georgia,serif;padding:10px 16px;border-radius:8px;border:1px solid #b8955a;cursor:pointer';
+  b.onclick=()=>{RM.stop=true;b.textContent='Terminando…';b.disabled=true;if(RM.stopRes)RM.stopRes();};document.body.appendChild(b);}
 async function rmRun(){RM.list=[];const P=player,S={x:P.x,z:P.z,yaw:P.yaw,wx:(()=>{try{return wxz().man;}catch(e){return 'auto';}})(),horseAway:!!(MOUNT.g&&!MOUNT.g.visible),h:clock.h};
   // se sale siempre desde el primer sitio de la prueba (el Ágora o el Foro)
   try{const st=rndStations()[0];if(st){rndGo(st,[18,18]);S.x=P.x;S.z=P.z;S.yaw=P.yaw;}}catch(e){}
   RM.on=true;const L=rmList();
-  try{for(let i=0;i<L.length;i++){const[n,prep,mode,run]=L[i];RND.errAt='mecánica: '+n;rndBanner('Prueba de rendimiento · mecánicas '+(i+1)+' de '+L.length+': '+n+'<br>No toques nada.');
-      rmReset(S);await rndWait(1500);const pg0=(renderer.info.programs||[]).length;const cl0=RND.ctxLost||0;let note=null;try{note=await prep();}catch(e){note='error: '+String(e&&e.message||e).slice(0,120);}
-      if(note){RM.list.push({mec:n,nota:note});continue;}rmPlay();rmMove(mode,run);
-      const e=await rndMeasure(3000);await rndWait(1000);const r=await rndMeasure(7000);
-      r.mec=n;if((RND.ctxLost||0)>cl0)r.nota='la tarjeta gráfica se reinició (contexto perdido)';r.programasNuevos=(renderer.info.programs||[]).length-pg0;r.entradaPeorMs=e.msPeor;r.entradaFps=e.fps;try{r.y=Math.round(player.feet);}catch(x){}RM.list.push(r);await rndShot('Mecánica: '+n,420);}}
+  // 8/12 (informe con ?nuevo=0 parado en la mecánica 18): cada mecánica tiene 90 s como mucho (si no, se apunta «se atascó» y se
+  // sigue), y el botón «Terminar ya» da el informe con lo medido hasta ese momento
+  RM.stop=false;rmStopBtn(true);
+  try{for(let i=0;i<L.length&&!RM.stop;i++){const[n,prep,mode,run]=L[i];RND.errAt='mecánica: '+n;rndBanner('Prueba de rendimiento · mecánicas '+(i+1)+' de '+L.length+': '+n+'<br>No toques nada.');
+      const one=async()=>{rmReset(S);await rndWait(1500);const pg0=(renderer.info.programs||[]).length;const cl0=RND.ctxLost||0;let note=null;try{note=await prep();}catch(e){note='error: '+String(e&&e.message||e).slice(0,120);}
+        if(note)return {mec:n,nota:note};rmPlay();rmMove(mode,run);
+        const e=await rndMeasure(3000);await rndWait(1000);const r=await rndMeasure(7000);
+        r.mec=n;if((RND.ctxLost||0)>cl0)r.nota='la tarjeta gráfica se reinició (contexto perdido)';r.programasNuevos=(renderer.info.programs||[]).length-pg0;r.entradaPeorMs=e.msPeor;r.entradaFps=e.fps;try{r.y=Math.round(player.feet);}catch(x){}return r;};
+      const t0=performance.now();let tm=null;const r=await Promise.race([one(),new Promise(res=>{tm=setTimeout(()=>res({mec:n,nota:'se atascó (más de '+RM.maxS+' s): se pasa a la siguiente'}),RM.maxS*1000);}),new Promise(res=>{RM.stopRes=()=>res({mec:n,nota:'prueba terminada a mano aquí'});})]);
+      clearTimeout(tm);RM.stopRes=null;r.segundos=Math.round((performance.now()-t0)/1000);RM.list.push(r);if(!r.nota||r.fps!==undefined)await rndShot('Mecánica: '+n,420);}}
   catch(e){RM.list.push({mec:'(error)',nota:String(e&&e.message||e)});}
-  finally{rmReset(S);clock.h=S.h;try{updateSky();}catch(e){}RM.on=false;}
+  finally{rmStopBtn(false);rmReset(S);clock.h=S.h;try{updateSky();}catch(e){}RM.on=false;}
   RND.mec=RM.list;}
 // se mete al final de la prueba, justo antes del informe
 {const f=rndReport;rndReport=async function(sys){try{RND.on=true;await rmRun();}catch(e){RND.mec=[{mec:'(error)',nota:String(e&&e.message||e)}];}finally{RND.on=false;rndBanner('');}return f.apply(this,arguments);};}
