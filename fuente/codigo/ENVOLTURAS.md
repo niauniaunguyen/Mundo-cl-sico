@@ -7,13 +7,13 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-447 funciones ampliadas, 858 capas.
+448 funciones ampliadas, 860 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
 | `uxTick` | `091_para_que_sirven_los_objetos.js` | 59 | `146`:39 · `146`:85 · `146`:138 · `146`:156 · `148`:158 · `149`:354 · `151`:84 · `154`:32 · `156`:63 · `157`:89 · `158`:44 · `160`:32 · `164`:18 · `165`:46 · `166`:41 · `168`:45 · `170`:24 · `171`:38 · `172`:68 · `172`:118 · `173`:11 · `174`:55 · `175`:118 · `176`:30 · `179`:75 · `180`:67 · `181`:67 · `182`:69 · `184`:62 · `184`:84 · `186`:125 · `186`:160 · `186`:182 · `196`:38 · `196`:48 · `196`:88 · `198`:60 · `199`:38 · `200`:61 · `202`:76 · `203`:89 · `204`:185 · `205`:174 · `206`:50 · `208`:25 · `208`:149 · `208`:208 · `209`:16 · `211`:120 · `212`:105 · `213`:161 · `214`:130 · `215`:50 · `216`:155 · `217`:91 · `218`:72 · `218`:83 · `220`:35 · `222`:65 |
 | `egxAct0` | `060_egipto_2.js` | 27 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 · `349`:94 |
-| `gmDo` | `068_menu_del_juego.js` | 13 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:145 · `220`:110 · `223`:18 · `227`:151 · `230`:96 · `232`:63 · `235`:113 · `350`:46 |
+| `gmDo` | `068_menu_del_juego.js` | 13 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:148 · `220`:110 · `223`:18 · `227`:151 · `230`:96 · `232`:63 · `235`:113 · `350`:46 |
 | `atCands` | `085_mirar_con_atencion.js` | 12 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 |
 | `openDialog` | `015_dialogo.js` | 11 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:104 · `322`:33 · `335`:131 |
 | `updateSky` | `003_escena.js` | 10 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 · `333`:34 |
@@ -42,6 +42,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `buildIslandMesh` | `012_escenarios_cuadrados.js` | 4 | `161`:13 · `222`:45 · `292`:15 · `900`:446 |
 | `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:26 · `273`:55 · `274`:35 · `900`:427 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |
+| `drawCompass` | `014_hud.js` | 4 | `218`:27 · `225`:219 · `226`:110 · `361`:18 |
 | `legHurt` | `210_mas_leyendas.js` | 4 | `253`:30 · `254`:123 · `280`:209 · `290`:110 |
 | `makePerson` | `009_personas.js` | 4 | `116`:318 · `184`:12 · `186`:81 · `341`:92 |
 | `metActions` | `276_metas.js` | 4 | `280`:263 · `332`:158 · `334`:183 · `343`:191 |
@@ -58,7 +59,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `cullRegister` | `113_templos_por_dentro.js` | 3 | `258`:16 · `274`:51 · `279`:68 |
 | `cyPay` | `096_la_ciudad_mas_viva.js` | 3 | `327`:13 · `329`:52 · `332`:143 |
 | `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 3 | `125`:39 · `222`:53 · `900`:451 |
-| `drawCompass` | `014_hud.js` | 3 | `218`:27 · `225`:219 · `226`:110 |
 | `entablature` | `007_campos_del_atica_y_de.js` | 3 | `182`:12 · `193`:17 · `265`:28 |
 | `epiEnd` | `038_esferas_de_sueno.js` | 3 | `331`:33 · `332`:133 · `334`:176 |
 | `findFocus` | `042_entrada.js` | 3 | `218`:25 · `248`:16 · `338`:30 |
@@ -147,7 +147,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `rwDiscover` | `077_game_feel_3.js` | 2 | `226`:119 · `337`:120 |
 | `sfxCoin` | `004_sonido_sintesis_sin_archivos.js` | 2 | `077`:24 · `337`:122 |
 | `spMenu` | `088_los_espiritus.js` | 2 | `090`:112 · `091`:54 |
-| `startGame` | `900_creta_y_arranque.js` | 2 | `219`:137 · `227`:148 |
+| `startGame` | `900_creta_y_arranque.js` | 2 | `219`:140 · `227`:148 |
 | `swLand` | `105_mar_abierto.js` | 2 | `106`:81 · `288`:276 |
 | `swRow` | `105_mar_abierto.js` | 2 | `106`:97 · `288`:245 |
 | `temple` | `008_edificios.js` | 2 | `234`:26 · `272`:52 |
@@ -242,6 +242,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `dogMake` | `179_coleccionar.js` | 1 | `257`:169 |
 | `dogTick` | `179_coleccionar.js` | 1 | `216`:139 |
 | `drawMap` | `020_plano.js` | 1 | `151`:12 |
+| `drawMini` | `040_caballo.js` | 1 | `361`:19 |
 | `dvAirMax` | `289_buceo_2.js` | 1 | `289`:154 |
 | `dvHud` | `288_buceo.js` | 1 | `289`:177 |
 | `eduTeacher` | `099_para_aprender_y_ensenar.js` | 1 | `111`:144 |
@@ -304,7 +305,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `int2Door` | `204_puertas_a_interiores.js` | 1 | `233`:74 |
 | `int2Fade` | `204_puertas_a_interiores.js` | 1 | `336`:87 |
 | `int2Setup` | `204_puertas_a_interiores.js` | 1 | `208`:17 |
-| `introStep2` | `147_presentacion.js` | 1 | `219`:111 |
+| `introStep2` | `147_presentacion.js` | 1 | `219`:114 |
 | `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `341`:177 |
 | `jmDlg` | `211_jugar_mas.js` | 1 | `335`:77 |
 | `jmDone` | `211_jugar_mas.js` | 1 | `230`:76 |
@@ -443,7 +444,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `vtProbe` | `168_saltar_muretes.js` | 1 | `174`:29 |
 | `vtTick` | `168_saltar_muretes.js` | 1 | `174`:31 |
 | `vueloBird` | `227_vuelo_de_entrada.js` | 1 | `232`:18 |
-| `vueloOK` | `227_vuelo_de_entrada.js` | 1 | `219`:136 |
+| `vueloOK` | `227_vuelo_de_entrada.js` | 1 | `219`:139 |
 | `vuSetup` | `056_vida_urbana.js` | 1 | `900`:403 |
 | `w2Stall` | `214_graficos_2.js` | 1 | `243`:23 |
 | `warSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `900`:404 |
