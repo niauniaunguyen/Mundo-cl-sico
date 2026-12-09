@@ -98,3 +98,14 @@ La vejez (*senectus*, desde los 60 años, más o menos) era respetada en la teor
 - Catulo, poemas 61-62; Plinio el Joven, *Cartas* (las cartas a su esposa Calpurnia y sobre familias); la *Laudatio Turiae* (*CIL* VI 1527).
 - Cicerón, *Sobre la vejez* (Alianza / Gredos).
 - Néstor F. Marqués, *Un año en la antigua Roma*, Espasa, 2018.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Los retratos de Pompeya nos ponen frente a frente con familias reales.
+
+<div class="galeria">
+<figure><img src="../img/arte/c14-terencio.jpg" alt="Terencio Neón y su esposa" loading="lazy"><figcaption><strong>Terencio Neón y su esposa</strong><span class="ficha">Fresco de Pompeya, h. 55-79 d. C. Museo Arqueológico Nacional de Nápoles.</span>Una pareja de Pompeya se hace retratar con los atributos de la cultura escrita: él sostiene un rollo y ella unas tablillas y un estilo. El retrato de un matrimonio que quería mostrarse culto.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Fresco_portrait_of_the_baker_Terentius_Neo_and_his_wife%2C_from_Pompeii.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c15-cornelia.jpg" alt="Cornelia, madre de los Gracos" loading="lazy"><figcaption><strong>Cornelia, madre de los Gracos</strong><span class="ficha">Angelica Kauffmann, h. 1785. Virginia Museum of Fine Arts, Richmond.</span>Ante una visitante que presume de joyas, Cornelia presenta a sus hijos: «Estas son mis joyas» (Valerio Máximo IV, 4). La matrona ideal según la tradición romana.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Kauffmann_Cornelia_mater_Gracchorum.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

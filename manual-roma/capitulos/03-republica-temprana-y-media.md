@@ -156,3 +156,14 @@ Las conquistas transformaron profundamente a Roma.
 - Tito Livio, libros XXI-XXX (la guerra de Aníbal).
 - Harriet Flower (ed.), *The Cambridge Companion to the Roman Republic*, 2004 (2.ª ed. 2014).
 - Klaus Bringmann, *Historia de la República romana*, Akal, 2006 (orig. 2002).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+La República fue leída por los modernos como escuela de virtud cívica… y de sacrificio.
+
+<div class="galeria">
+<figure><img src="../img/arte/c03-bruto.jpg" alt="Los lictores llevan a Bruto los cuerpos de sus hijos" loading="lazy"><figcaption><strong>Los lictores llevan a Bruto los cuerpos de sus hijos</strong><span class="ficha">Jacques-Louis David, 1789. Museo del Louvre, París.</span>Lucio Junio Bruto, fundador de la República, hizo ejecutar a sus propios hijos por conspirar a favor de los Tarquinios. Expuesto en el Salón de 1789, el cuadro se leyó en clave revolucionaria.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:David_Brutus.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c03-anibal.jpg" alt="Tormenta de nieve: Aníbal y su ejército cruzan los Alpes" loading="lazy"><figcaption><strong>Tormenta de nieve: Aníbal y su ejército cruzan los Alpes</strong><span class="ficha">J. M. W. Turner, 1812. Tate Britain, Londres.</span>El ejército cartaginés, diminuto, es engullido por un torbellino de nieve. Turner convirtió la segunda guerra púnica en una meditación sobre la fragilidad humana ante la naturaleza.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_-_Snow_Storm%2C_Hannibal_and_his_Army_Crossing_the_Alps_-_WGA23167.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

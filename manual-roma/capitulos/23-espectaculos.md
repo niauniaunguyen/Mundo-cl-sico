@@ -134,3 +134,15 @@ El juego de este repositorio recrea funciones de Plauto y Terencio en los teatro
 - Plauto y Terencio, *Comedias* (Cátedra / Gredos).
 - Películas: *Espartaco* (Stanley Kubrick, 1960), *Ben-Hur* (William Wyler, 1959, con su famosa carrera de cuadrigas) y *Gladiator* (Ridley Scott, 2000), con todas sus licencias históricas.
 - Visitas: el Coliseo y el Circo Máximo en Roma; en España, el teatro, el anfiteatro y el circo de Mérida, el anfiteatro de Itálica, el circo y el anfiteatro de Tarragona y el teatro de Cartagena.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Gérôme fijó para siempre la imagen del gladiador; los mosaicos antiguos nos dan la versión romana.
+
+<div class="galeria">
+<figure><img src="../img/arte/c23-pollice.jpg" alt="Pollice verso" loading="lazy"><figcaption><strong>Pollice verso</strong><span class="ficha">Jean-Léon Gérôme, 1872. Phoenix Art Museum.</span>El público pide la muerte del vencido con el pulgar. En realidad no sabemos con certeza qué gesto significaba la muerte; la imagen procede del cuadro, no de las fuentes.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Jean-Leon_Gerome_Pollice_Verso.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c23-avecaesar.jpg" alt="Ave Caesar, morituri te salutant" loading="lazy"><figcaption><strong>Ave Caesar, morituri te salutant</strong><span class="ficha">Jean-Léon Gérôme, 1859. Yale University Art Gallery.</span>La fórmula solo está atestiguada una vez, en la naumaquia de Claudio en el lago Fucino (Suetonio, <em>Claudio</em> 21); Gérôme la generalizó.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_Ave_Caesar%21_Morituri_te_salutant_%281859%29.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c23-zliten.jpg" alt="Gladiadores en el mosaico de Zliten" loading="lazy"><figcaption><strong>Gladiadores en el mosaico de Zliten</strong><span class="ficha">Mosaico, Libia romana, s. I-III d. C. (datación discutida). Museo de Trípoli.</span>Combates de gladiadores, músicos y ejecuciones de condenados (<em>damnatio ad bestias</em>) en el borde de un suelo: la visión que los romanos tenían de sus propios espectáculos.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Gladiators_from_the_Zliten_mosaic_3.JPG">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

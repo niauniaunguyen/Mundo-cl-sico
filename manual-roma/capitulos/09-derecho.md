@@ -125,3 +125,13 @@ En el Bajo Imperio se notó una creciente **influencia cristiana**, aunque más 
 - *El Digesto de Justiniano* (trad. de Álvaro d'Ors y otros, Aranzadi, 1968-1975).
 - Juan Iglesias, *Las fuentes del derecho romano*, Civitas, 1989.
 - Cicerón, *Discursos contra Verres* y *En defensa de Sexto Roscio Amerino* (Gredos).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+El derecho romano llegó a Europa sobre todo a través de la compilación de Justiniano.
+
+<div class="galeria">
+<figure><img src="../img/arte/c09-justiniano.jpg" alt="Justiniano y su corte" loading="lazy"><figcaption><strong>Justiniano y su corte</strong><span class="ficha">Mosaico, h. 547. Basílica de San Vitale, Rávena.</span>El emperador que ordenó el <em>Corpus iuris civilis</em> aparece con nimbo, rodeado de clérigos, funcionarios y soldados: la imagen del legislador cristiano en la Antigüedad tardía.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Mosaic_of_Justinianus_I_-_Basilica_San_Vitale_%28Ravenna%29.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

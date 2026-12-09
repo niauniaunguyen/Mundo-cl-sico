@@ -75,3 +75,14 @@ La ropa era cara. Todo el proceso de fabricación de los tejidos era manual: esq
 - Quintiliano, *Institución oratoria* 11.3.137-149: cómo llevar la toga para un discurso.
 - Ovidio, *Arte de amar* III (consejos de belleza y moda para mujeres) y *Cosméticos para el rostro femenino* (en Ovidio, *Obra amatoria*, Alianza / Gredos).
 - Tertuliano, *Sobre el manto* (*De pallio*).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Mosaicos y frescos son nuestra mejor fuente para saber cómo vestían los romanos.
+
+<div class="galeria">
+<figure><img src="../img/arte/c21-bikini.jpg" alt="Las «muchachas en biquini»" loading="lazy"><figcaption><strong>Las «muchachas en biquini»</strong><span class="ficha">Mosaico, s. IV d. C. Villa romana del Casale, Piazza Armerina (Sicilia).</span>Jóvenes atletas con <em>strophium</em> (banda de pecho) y <em>subligar</em> hacen ejercicio y reciben premios. Una prenda moderna que en Roma era ropa deportiva o interior.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Casale_Bikini.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c05-augusto.jpg" alt="Augusto de Prima Porta" loading="lazy"><figcaption><strong>Augusto de Prima Porta</strong><span class="ficha">Mármol, s. I d. C. Museos Vaticanos.</span>Coraza y manto militar (<em>paludamentum</em>) frente a la toga cívica: el vestido romano era también un lenguaje político.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

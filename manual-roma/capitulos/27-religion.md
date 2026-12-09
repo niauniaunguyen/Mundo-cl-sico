@@ -139,3 +139,14 @@ Los romanos no buscaban tanto conocer el futuro como **saber si los dioses aprob
 - Cicerón, *Sobre la naturaleza de los dioses* y *Sobre la adivinación*; Ovidio, *Fastos*; Livio (prodigios, Bacanales); Varrón, *Antigüedades divinas* (fragmentos en Agustín, *La ciudad de Dios*, libros VI-VII).
 - Catón, *Sobre la agricultura* 131-141 (plegarias y ritos campesinos).
 - Martín de Braga, *Sobre la corrección de los rústicos*.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+La religión romana se practicaba sobre todo en casa, ante el larario.
+
+<div class="galeria">
+<figure><img src="../img/arte/c27-larario.jpg" alt="Larario de la Casa de los Vettii, Pompeya" loading="lazy"><figcaption><strong>Larario de la Casa de los Vettii, Pompeya</strong><span class="ficha">Luigi Bazzani, acuarela, 1895.</span>Un pequeño templo de estuco en el que, según la pintura conservada, el genio del dueño de la casa aparece entre dos lares danzantes, con la serpiente protectora debajo. Ante él la familia hacía sus ofrendas.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Lararium_of_a_family_altar%2C_seen_in_situ_after_excavation%2C_House_of_Aulus_Vettius%2C_Pompeii%2C_c36-39_CE%2C_1895_watercolor_by_Luigi_Bazzani.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c19-vendimia.jpg" alt="La fiesta de la vendimia" loading="lazy"><figcaption><strong>La fiesta de la vendimia</strong><span class="ficha">Lawrence Alma-Tadema, 1871. Hamburger Kunsthalle.</span>Procesión con músicos y estatua divina: los ritos públicos eran también espectáculo y fiesta.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:The_Vintage_Festival.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

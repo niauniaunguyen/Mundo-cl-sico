@@ -93,3 +93,14 @@ La integración de los vencidos es una de las claves que explican tanto la durac
 
 - Visitas: el Museo Nacional de Arte Romano de Mérida, el Museo del Teatro Romano de Cartagena, Itálica, Tarraco, Baelo Claudia, Segóbriga, Las Médulas, Lugo; en Roma, el Foro, el Palatino, el Coliseo, el Panteón, los Museos Capitolinos y el Museo Nacional Romano; Ostia, Pompeya y Herculano.
 - Rutilio Namaciano, *El retorno* (*De reditu suo*); Rodrigo Caro, «Canción a las ruinas de Itálica»; Marguerite Yourcenar, *Memorias de Adriano*.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Las ruinas de Roma han sido, durante siglos, una lección sobre el tiempo.
+
+<div class="galeria">
+<figure><img src="../img/arte/c32-desolacion.jpg" alt="Desolación" loading="lazy"><figcaption><strong>Desolación</strong><span class="ficha">Thomas Cole, 1836. New-York Historical Society.</span>La capital del imperio, reducida a una columna solitaria cubierta de hiedra. Ninguna obra resume mejor la fascinación romántica por la caída de Roma.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c30-ovidio.jpg" alt="Italia antigua: Ovidio desterrado de Roma" loading="lazy"><figcaption><strong>Italia antigua: Ovidio desterrado de Roma</strong><span class="ficha">J. M. W. Turner, 1838. Colección particular.</span>La Roma idealizada de los pintores, una de las formas más duraderas del legado romano.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Turner_Ovid_Banished_from_Rome.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

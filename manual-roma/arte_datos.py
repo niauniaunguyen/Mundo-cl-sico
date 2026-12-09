@@ -89,7 +89,7 @@ DATOS = {
          "La *salutatio*: los clientes acuden a casa del poderoso. Las relaciones de patronazgo estructuraban toda la sociedad romana."),
     ]),
     "13": ("La esclavitud aparece en el arte moderno sobre todo a través de la escena del mercado.", [
-        ("c13-esclavos", "Venta de esclavos en Roma", "Jean-Léon Gérôme, 1884.",
+        ("c13-esclavos", "Venta de esclavos en Roma", "Jean-Léon Gérôme, 1884. Walters Art Museum, Baltimore.",
          "Una mujer es exhibida ante los compradores con el cartel (*titulus*) que detalla su origen y cualidades, como exigía el edicto de los ediles. Gérôme mezcla precisión documental y voyeurismo orientalista."),
     ]),
     "14": ("Los retratos de Pompeya nos ponen frente a frente con familias reales.", [
@@ -120,7 +120,7 @@ DATOS = {
         ("c31-panteon", "Interior del Panteón", "Giovanni Paolo Panini, h. 1734. National Gallery of Art, Washington.",
          "La cúpula de hormigón más grande de la Antigüedad, con su óculo abierto al cielo, llena de visitantes del siglo XVIII. Panini exagera un poco el espacio para que quepa todo."),
         ("c27-larario", "Larario de la Casa de los Vettii", "Luigi Bazzani, acuarela, 1895.",
-         "El atrio de una gran *domus* pompeyana poco después de su excavación, con el santuario doméstico pintado. Las acuarelas de Bazzani documentan colores hoy desvaídos."),
+         "El santuario doméstico de una gran *domus* pompeyana, pintado poco después de su excavación. Las acuarelas de Bazzani documentan colores de paredes y estucos hoy desvaídos."),
     ]),
     "19": ("Las fiestas del calendario romano fueron un tema predilecto de la pintura académica.", [
         ("c19-saturnales", "Las Saturnales", "Antoine-François Callet, 1783.",
@@ -176,7 +176,7 @@ DATOS = {
     ]),
     "27": ("La religión romana se practicaba sobre todo en casa, ante el larario.", [
         ("c27-larario", "Larario de la Casa de los Vettii, Pompeya", "Luigi Bazzani, acuarela, 1895.",
-         "El genio del dueño de la casa entre dos lares danzantes, y debajo la serpiente protectora. Así era el pequeño santuario donde la familia hacía sus ofrendas diarias."),
+         "Un pequeño templo de estuco en el que, según la pintura conservada, el genio del dueño de la casa aparece entre dos lares danzantes, con la serpiente protectora debajo. Ante él la familia hacía sus ofrendas."),
         ("c19-vendimia", "La fiesta de la vendimia", "Lawrence Alma-Tadema, 1871. Hamburger Kunsthalle.",
          "Procesión con músicos y estatua divina: los ritos públicos eran también espectáculo y fiesta."),
     ]),

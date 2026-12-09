@@ -99,3 +99,14 @@ Edward Gibbon escribió que, si se pidiera señalar el periodo de la historia en
 - Augusto, *Res Gestae*; Suetonio, *Vidas de los doce Césares*; Tácito, *Anales* e *Historias*; Dión Casio, *Historia romana*; Plinio el Joven, *Cartas* (libro X) y *Panegírico de Trajano*.
 - Peter Garnsey y Richard Saller, *El Imperio romano: economía, sociedad y cultura*, Crítica, 1991.
 - Fergus Millar, *El Imperio romano y sus pueblos limítrofes*, Siglo XXI (Historia Universal, vol. 8).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+El Principado inventó una imagen del poder que aún hoy reconocemos.
+
+<div class="galeria">
+<figure><img src="../img/arte/c05-augusto.jpg" alt="Augusto de Prima Porta" loading="lazy"><figcaption><strong>Augusto de Prima Porta</strong><span class="ficha">Mármol, primera mitad del s. I d. C. (quizá copia de un original en bronce de h. 20 a. C.). Museos Vaticanos.</span>El emperador como general idealizado: la coraza muestra la devolución de las enseñas de Craso por los partos; el Cupido sobre el delfín alude al origen divino de la familia Julia.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c05-agrippa.jpg" alt="Una audiencia en casa de Agripa" loading="lazy"><figcaption><strong>Una audiencia en casa de Agripa</strong><span class="ficha">Lawrence Alma-Tadema, 1876. Dick Institute, Kilmarnock.</span>Marco Agripa, mano derecha de Augusto, desciende la escalinata de su palacio entre clientes y peticionarios: la corte imperial imaginada con precisión arqueológica victoriana.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Lawrence_Alma-Tadema_-_An_Audience_at_Agrippa%27s.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

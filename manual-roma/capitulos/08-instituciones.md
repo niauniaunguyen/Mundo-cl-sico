@@ -119,3 +119,13 @@ En la Antigüedad tardía, el cargo de decurión se convirtió en una **carga he
 - Quinto Tulio Cicerón, *Breve manual de campaña electoral* (varias ediciones en castellano).
 - Claude Nicolet, *Le métier de citoyen dans la Rome républicaine* (1976; ed. inglesa *The World of the Citizen in Republican Rome*, 1980).
 - Paul Veyne, *Le Pain et le cirque. Sociologie historique d'un pluralisme politique* (1976; ed. inglesa abreviada *Bread and Circuses*, 1990).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Las instituciones republicanas, sobre todo el Senado, inspiraron a los parlamentos modernos y a sus decoradores.
+
+<div class="galeria">
+<figure><img src="../img/arte/c04-ciceron.jpg" alt="Cicerón denuncia a Catilina" loading="lazy"><figcaption><strong>Cicerón denuncia a Catilina</strong><span class="ficha">Cesare Maccari, 1882-1888. Palazzo Madama (Senado de Italia), Roma.</span>El cónsul pronuncia la primera <em>Catilinaria</em> (63 a. C.) mientras Catilina se sienta aislado. Que el fresco decore el Senado italiano dice mucho del prestigio de la institución romana.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Cicero_Denounces_Catiline_in_the_Roman_Senate_by_Cesare_Maccari_-_4.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

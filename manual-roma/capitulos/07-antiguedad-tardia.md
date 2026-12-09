@@ -168,3 +168,15 @@ En la práctica, la mayoría de los especialistas combinan varios factores. Lo q
 - Paul Veyne, *El sueño de Constantino*, Paidós, 2008.
 - Michael Kulikowski, *Late Roman Spain and Its Cities*, Johns Hopkins, 2004.
 - Anthony Kaldellis, *The New Roman Empire: A History of Byzantium*, Oxford, 2023: la continuidad romana en Oriente.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+El final del Imperio de Occidente y el triunfo del cristianismo fueron leídos como tragedia o como renacimiento.
+
+<div class="galeria">
+<figure><img src="../img/arte/c07-milvio.jpg" alt="La batalla del puente Milvio" loading="lazy"><figcaption><strong>La batalla del puente Milvio</strong><span class="ficha">Giulio Romano y taller de Rafael, 1520-1524. Sala de Constantino, Museos Vaticanos.</span>La victoria de Constantino sobre Majencio (312) pintada en el corazón del Vaticano: el triunfo del primer emperador cristiano como fundamento del poder papal.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Battle_of_the_Milvian_Bridge_by_Giulio_Romano%2C_1520-24.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c07-saqueo.jpg" alt="El saqueo de Roma por los bárbaros en 410" loading="lazy"><figcaption><strong>El saqueo de Roma por los bárbaros en 410</strong><span class="ficha">Joseph-Noël Sylvestre, 1890. Musée Paul Valéry, Sète.</span>Los godos de Alarico derriban una estatua imperial. En realidad el saqueo fue relativamente contenido, pero su impacto simbólico —recordemos <em>La ciudad de Dios</em> de Agustín— fue enorme.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Sack_of_Rome_by_the_Visigoths_on_24_August_410_by_JN_Sylvestre_1890.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c07-destruccion.jpg" alt="Destrucción" loading="lazy"><figcaption><strong>Destrucción</strong><span class="ficha">Thomas Cole, 1836. New-York Historical Society.</span>Cuarto lienzo de <em>El curso del imperio</em>: invasores saquean la capital. Cole no representa una Roma concreta, pero la referencia al saqueo de 455 por los vándalos era evidente para sus contemporáneos.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

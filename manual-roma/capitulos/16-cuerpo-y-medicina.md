@@ -80,3 +80,13 @@ Las categorías con que los romanos pensaban la sexualidad no coinciden con las 
 - Celso, *Sobre la medicina* (Gredos); Plinio el Viejo, *Historia natural*, libros XX-XXXII.
 - Galeno, *Sobre la localización de las enfermedades*, y la autobiográfica *Sobre la consolación de la pena* (*De indolentia*, descubierta en 2005).
 - Dioscórides, *Plantas y remedios medicinales* (Gredos).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+La medicina también dejó sus imágenes en las paredes de Pompeya.
+
+<div class="galeria">
+<figure><img src="../img/arte/c16-iapix.jpg" alt="Iápige cura a Eneas" loading="lazy"><figcaption><strong>Iápige cura a Eneas</strong><span class="ficha">Fresco de Pompeya (Casa de Sirico), s. I d. C. Museo Arqueológico Nacional de Nápoles.</span>El médico Iápige extrae con unas pinzas una punta de flecha del muslo de Eneas (<em>Eneida</em> XII), mientras Venus trae la hierba curativa. Una rara imagen antigua de cirugía.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Iapyx_removing_arrowhead_from_Aeneas.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

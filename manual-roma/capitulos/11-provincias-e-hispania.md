@@ -138,3 +138,14 @@ La conquista de Hispania fue la más larga de todas las que emprendió Roma: cas
 - Cicerón, *Verrinas* (Gredos).
 - Tácito, *Agrícola* (Gredos / Alianza).
 - Greg Woolf, *Becoming Roman: The Origins of Provincial Civilization in Gaul*, Cambridge, 1998.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Hispania tuvo su propia mitología de la resistencia, fijada por la pintura de historia del siglo XIX.
+
+<div class="galeria">
+<figure><img src="../img/arte/c11-numancia.jpg" alt="Último día de Numancia" loading="lazy"><figcaption><strong>Último día de Numancia</strong><span class="ficha">Alejo Vera, 1881. Museo del Prado (depositado en Soria).</span>Los numantinos prefieren la muerte a la rendición ante Escipión Emiliano (133 a. C.). Una imagen central del nacionalismo histórico español.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Numancia_Alejo_Vera_Estaca_1881.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c11-viriato.jpg" alt="La muerte de Viriato, jefe de los lusitanos" loading="lazy"><figcaption><strong>La muerte de Viriato, jefe de los lusitanos</strong><span class="ficha">José de Madrazo, h. 1807-1808. Museo del Prado, Madrid.</span>Los lusitanos lloran a su caudillo, asesinado mientras dormía por compañeros comprados por Roma (139 a. C.). La composición sigue el modelo neoclásico de David.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Muerte_de_Viriato_por_Jos%C3%A9_Madrazo.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

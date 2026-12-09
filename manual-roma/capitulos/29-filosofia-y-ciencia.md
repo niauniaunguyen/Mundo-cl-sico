@@ -88,3 +88,14 @@ Pero historiadores más recientes, como **Kevin Greene** («Technological Innova
 
 - Cicerón, *Sobre los deberes*, *Tusculanas*, *Sobre la vejez* y *Sobre la amistad*; Lucrecio, *De rerum natura*; Séneca, *Cartas a Lucilio* y *Sobre la brevedad de la vida*; Epicteto, *Manual*; Marco Aurelio, *Meditaciones*; Boecio, *La consolación de la filosofía*.
 - Plinio el Joven, *Cartas* 3.5 y 6.16 (la vida de trabajo y la muerte de Plinio el Viejo).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Filósofos y sabios aparecen en el arte romano y en su relectura moderna.
+
+<div class="galeria">
+<figure><img src="../img/arte/c29-academia.jpg" alt="La Academia de Platón" loading="lazy"><figcaption><strong>La Academia de Platón</strong><span class="ficha">Mosaico de Pompeya (villa de T. Siminio Estéfano), s. I a. C. Museo Arqueológico Nacional de Nápoles.</span>Siete filósofos discuten junto a un reloj de sol y una esfera celeste. La identificación con la escuela de Platón es probable pero no segura.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Plato%27s_Academy_mosaic_from_Pompeii.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c29-seneca.jpg" alt="La muerte de Séneca" loading="lazy"><figcaption><strong>La muerte de Séneca</strong><span class="ficha">Taller de Rubens, retocado por el maestro, h. 1615. Museo del Prado, Madrid.</span>El filósofo cordobés, obligado por Nerón a suicidarse (65 d. C.), dicta sus últimas palabras con las venas abiertas en la bañera, como cuenta Tácito (<em>Anales</em> XV, 62-64).<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Atelier_van_Peter_Paul_Rubens_en_opgewerkt_door_Peter_Paul_Rubens_-_De_dood_van_Seneca_-_P003048_-_Museo_del_Prado.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

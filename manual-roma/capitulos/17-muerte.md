@@ -94,3 +94,14 @@ Las creencias romanas sobre el más allá eran **diversas y vagas**, y no había
 
 - Polibio 6.53-54; Ovidio, *Fastos*, febrero y mayo; Lucrecio, *De rerum natura* III; Petronio, *Satiricón* 71-72 (el testamento y la tumba de Trimalción).
 - Virgilio, *Eneida*, libro VI.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+La muerte fue en Roma ocasión de memoria: retratos, epitafios y monumentos.
+
+<div class="galeria">
+<figure><img src="../img/arte/c17-fayum.jpg" alt="Retrato de momia de El Fayum" loading="lazy"><figcaption><strong>Retrato de momia de El Fayum</strong><span class="ficha">Encáustica sobre tabla, Egipto romano, s. II d. C.</span>Pintados en vida o poco después de la muerte, se colocaban sobre el rostro de la momia. Conservan la mirada de personas corrientes del Imperio.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Fayum_mummy_portrait_%28100-120_AD%29_-_British_museum%2C_EA74706.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c32-desolacion.jpg" alt="Desolación" loading="lazy"><figcaption><strong>Desolación</strong><span class="ficha">Thomas Cole, 1836. New-York Historical Society.</span>Último lienzo de <em>El curso del imperio</em>: también las ciudades mueren. Las ruinas de Roma alimentaron la meditación sobre la muerte en el arte europeo.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

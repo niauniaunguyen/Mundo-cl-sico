@@ -121,3 +121,13 @@ Los precios eran muy variables según el lugar, la época y la cosecha, y las ci
 
 - Catón, Varrón y Columela, tratados de agricultura (Gredos); Plinio el Viejo, *Historia natural*, libros XVIII (agricultura) y XXXIII-XXXVII (metales, piedras, gemas); Petronio, la carrera mercantil de Trimalción (*Satiricón* 75-77).
 - Visitas: el Monte Testaccio en Roma; Las Médulas (León); la factoría de salazones de Baelo Claudia; la Torre de Hércules (La Coruña); el Museo de Arte Romano de Mérida.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+El comercio dejó en Ostia, el puerto de Roma, un extraordinario catálogo en mosaico.
+
+<div class="galeria">
+<figure><img src="../img/arte/c25-ostia.jpg" alt="Mosaico de la Plaza de las Corporaciones" loading="lazy"><figcaption><strong>Mosaico de la Plaza de las Corporaciones</strong><span class="ficha">Ostia, finales del s. II d. C.</span>Delante de cada oficina, un mosaico indicaba a qué se dedicaba la corporación: naves, faros, ánforas y medidas de grano. Muchas eran de navieros de África y otras provincias.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Ostia_antica-08.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

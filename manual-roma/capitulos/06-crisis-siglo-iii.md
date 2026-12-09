@@ -86,3 +86,14 @@ En resumen, hubo una **crisis político-militar** real, con guerras en varios fr
 - Lactancio, *Sobre la muerte de los perseguidores* (Gredos).
 - Kyle Harper, *El fatal destino de Roma*, Crítica, 2019, caps. 4-5.
 - David Potter, *The Roman Empire at Bay, AD 180-395*, Routledge, 2.ª ed., 2014.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+La crisis del siglo III y sus emperadores «excéntricos» alimentaron una imagen de decadencia que la historiografía actual matiza mucho.
+
+<div class="galeria">
+<figure><img src="../img/arte/c06-heliogabalo.jpg" alt="Las rosas de Heliogábalo" loading="lazy"><figcaption><strong>Las rosas de Heliogábalo</strong><span class="ficha">Lawrence Alma-Tadema, 1888. Colección particular.</span>Ilustra una anécdota de la <em>Historia Augusta</em>: el emperador habría asfixiado a sus invitados bajo una lluvia de pétalos. Fuente poco fiable, imagen inolvidable.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:The_Roses_of_Heliogabalus.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c06-valeriano.jpg" alt="La humillación del emperador Valeriano por Sapor" loading="lazy"><figcaption><strong>La humillación del emperador Valeriano por Sapor</strong><span class="ficha">Hans Holbein el Joven, h. 1521. Kunstmuseum Basilea.</span>Según Lactancio, el rey persa usaba al emperador cautivo (260 d. C.) como escabel para montar a caballo. Holbein lo dibujó como ejemplo moral para el ayuntamiento de Basilea.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:HumiliationValerianusHolbein.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

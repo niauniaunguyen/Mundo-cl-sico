@@ -119,3 +119,15 @@ El año romano tenía más de cuarenta fiestas públicas fijas (*feriae publicae
 - Ovidio, *Fastos* (Gredos / Akal): poema sobre el calendario de enero a junio.
 - Macrobio, *Saturnales* (Akal).
 - Censorino, *Sobre el día del nacimiento* (*De die natali*, 238 d.C.): el tiempo, los años y los calendarios.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Las fiestas del calendario romano fueron un tema predilecto de la pintura académica.
+
+<div class="galeria">
+<figure><img src="../img/arte/c19-saturnales.jpg" alt="Las Saturnales" loading="lazy"><figcaption><strong>Las Saturnales</strong><span class="ficha">Antoine-François Callet, 1783.</span>La fiesta de diciembre en que se invertía el orden social: banquetes, regalos, juego y esclavos servidos por sus amos. Callet la pintó como alegoría del invierno.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Saturnalia_by_Antoine_Callet.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c19-vendimia.jpg" alt="La fiesta de la vendimia" loading="lazy"><figcaption><strong>La fiesta de la vendimia</strong><span class="ficha">Lawrence Alma-Tadema, 1871. Hamburger Kunsthalle.</span>Una procesión báquica con músicos, ménades y la estatua del dios: la religión romana como fiesta colectiva, reconstruida a partir de relieves y frescos.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:The_Vintage_Festival.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c19-primavera.jpg" alt="Primavera" loading="lazy"><figcaption><strong>Primavera</strong><span class="ficha">Lawrence Alma-Tadema, 1894. J. Paul Getty Museum, Los Ángeles.</span>Una procesión de niños y muchachas coronados de flores desciende por una escalinata de mármol; evoca las fiestas primaverales romanas, aunque no reproduce ninguna concreta.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Alma_Tadema_Spring.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

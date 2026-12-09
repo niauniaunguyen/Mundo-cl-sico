@@ -177,3 +177,15 @@ Catulo, olvidado durante casi toda la Edad Media, fue redescubierto por los huma
 - Para empezar con el teatro: Plauto, *Anfitrión*, *La comedia de la olla* y *Los Menecmos*; Terencio, *Los hermanos*; Séneca, *Medea* y *Fedra*, mejor leídas junto a las versiones griegas de Eurípides y, después, junto a las de Molière, Shakespeare o Racine.
 - Antologías: *Antología de la poesía latina* (Alianza, trad. de Luis Alberto de Cuenca y Antonio Alvar).
 - Para empezar: Catulo, los epigramas de Marcial, el libro IV de la *Eneida*, las *Metamorfosis* de Ovidio, la *Cena de Trimalción* y *El asno de oro*.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Los poetas latinos inspiraron tanto el arte antiguo como el moderno.
+
+<div class="galeria">
+<figure><img src="../img/arte/c30-virgilio.jpg" alt="Virgilio entre las musas" loading="lazy"><figcaption><strong>Virgilio entre las musas</strong><span class="ficha">Mosaico, s. III d. C. Museo del Bardo, Túnez.</span>El único retrato antiguo conocido de Virgilio (si es él): sostiene un rollo con un verso de la <em>Eneida</em> entre Clío y Melpómene.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Virgil_Mosaic_Bardo_Museum_Tunis.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c30-ingres.jpg" alt="Virgilio lee la Eneida ante Augusto, Octavia y Livia" loading="lazy"><figcaption><strong>Virgilio lee la Eneida ante Augusto, Octavia y Livia</strong><span class="ficha">J.-A.-D. Ingres, h. 1812-1819 (varias versiones).</span>Según la <em>Vida</em> de Donato, Octavia se desmayó al oír los versos dedicados a su hijo muerto, Marcelo (<em>Eneida</em> VI, 860-886).<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Jean-Auguste-Dominique_Ingres%2C_Auguste_%C3%A9coutant_la_lecture_de_l%27En%C3%A9ide_%28c_1814%29.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c30-ovidio.jpg" alt="Italia antigua: Ovidio desterrado de Roma" loading="lazy"><figcaption><strong>Italia antigua: Ovidio desterrado de Roma</strong><span class="ficha">J. M. W. Turner, 1838. Colección particular.</span>Una Roma dorada al atardecer, vista por el poeta que debe abandonarla (8 d. C.) para morir en el exilio de Tomis.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Turner_Ovid_Banished_from_Rome.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

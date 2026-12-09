@@ -98,3 +98,14 @@ El agua era uno de los grandes orgullos de Roma. La ciudad tuvo **once acueducto
 ## Para saber más
 
 - Juvenal, *Sátira* III (la vida en Roma); Marcial; Frontino, *Los acueductos de Roma*; Vitruvio, *Los diez libros de arquitectura*, libro VI (la casa) y VIII (el agua).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+La arquitectura de Roma, sus calles y edificios, fue el gran tema de los «vedutisti» del siglo XVIII.
+
+<div class="galeria">
+<figure><img src="../img/arte/c31-panteon.jpg" alt="Interior del Panteón" loading="lazy"><figcaption><strong>Interior del Panteón</strong><span class="ficha">Giovanni Paolo Panini, h. 1734. National Gallery of Art, Washington.</span>La cúpula de hormigón más grande de la Antigüedad, con su óculo abierto al cielo, llena de visitantes del siglo XVIII. Panini exagera un poco el espacio para que quepa todo.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Giovanni_Paolo_Panini%2C_Interior_of_the_Pantheon%2C_Rome%2C_c._1734%2C_NGA_165.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c27-larario.jpg" alt="Larario de la Casa de los Vettii" loading="lazy"><figcaption><strong>Larario de la Casa de los Vettii</strong><span class="ficha">Luigi Bazzani, acuarela, 1895.</span>El santuario doméstico de una gran <em>domus</em> pompeyana, pintado poco después de su excavación. Las acuarelas de Bazzani documentan colores de paredes y estucos hoy desvaídos.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Lararium_of_a_family_altar%2C_seen_in_situ_after_excavation%2C_House_of_Aulus_Vettius%2C_Pompeii%2C_c36-39_CE%2C_1895_watercolor_by_Luigi_Bazzani.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

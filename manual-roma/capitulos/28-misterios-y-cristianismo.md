@@ -89,3 +89,15 @@ La cristianización transformó profundamente la sociedad romana, aunque de form
 - Apuleyo, *El asno de oro* XI; Apuleyo, *Apología*.
 - Prudencio, *Peristephanon* (los himnos a los mártires hispanos).
 - Flavio Josefo, *La guerra de los judíos* (Gredos).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Los cultos mistéricos y el cristianismo primitivo crearon imágenes nuevas, entre lo secreto y lo popular.
+
+<div class="galeria">
+<figure><img src="../img/arte/c28-misterios.jpg" alt="Frescos de la Villa de los Misterios" loading="lazy"><figcaption><strong>Frescos de la Villa de los Misterios</strong><span class="ficha">Pompeya, h. 60-40 a. C.</span>Un friso de figuras casi a tamaño natural que parece representar una iniciación en los misterios de Dioniso. Su interpretación exacta sigue discutiéndose.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Roman_fresco_Villa_dei_Misteri_Pompeii_005.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c28-pastor.jpg" alt="El Buen Pastor" loading="lazy"><figcaption><strong>El Buen Pastor</strong><span class="ficha">Arte paleocristiano, s. III-IV d. C.</span>El joven con una oveja sobre los hombros, tomado de la iconografía pagana (el <em>criophoros</em>), se convirtió en una de las primeras imágenes de Cristo.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Good_shepherd_01_small.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c28-martires.jpg" alt="La última oración de los mártires cristianos" loading="lazy"><figcaption><strong>La última oración de los mártires cristianos</strong><span class="ficha">Jean-Léon Gérôme, 1863-1883. Walters Art Museum, Baltimore.</span>Los cristianos rezan en la arena mientras salen las fieras. Una imagen muy influyente, aunque hoy sabemos que las persecuciones fueron intermitentes y localizadas.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

@@ -115,3 +115,14 @@ El **patronazgo** era una relación personal, desigual y recíproca, entre un po
 - Cicerón, *Sobre los deberes* (Tecnos / Alianza).
 - Florence Dupont, *La vida cotidiana del ciudadano romano durante la República*, Temas de Hoy, 1992.
 - Paul Veyne, *La sociedad romana*, Mondadori.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+El lujo de las élites romanas fue, para los moralistas antiguos y modernos, el síntoma de la decadencia.
+
+<div class="galeria">
+<figure><img src="../img/arte/c12-decadencia.jpg" alt="Los romanos de la decadencia" loading="lazy"><figcaption><strong>Los romanos de la decadencia</strong><span class="ficha">Thomas Couture, 1847. Musée d'Orsay, París.</span>Una orgía en un atrio mientras las estatuas de los antepasados miran con reproche. Couture ilustra unos versos de Juvenal y critica, de paso, a la burguesía de la Francia de Luis Felipe.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Thomas_Couture_-_Romans_during_the_Decadence_-_Google_Art_Project.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c05-agrippa.jpg" alt="Una audiencia en casa de Agripa" loading="lazy"><figcaption><strong>Una audiencia en casa de Agripa</strong><span class="ficha">Lawrence Alma-Tadema, 1876. Dick Institute, Kilmarnock.</span>La <em>salutatio</em>: los clientes acuden a casa del poderoso. Las relaciones de patronazgo estructuraban toda la sociedad romana.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Lawrence_Alma-Tadema_-_An_Audience_at_Agrippa%27s.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

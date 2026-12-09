@@ -89,3 +89,13 @@ Una diferencia esencial con la esclavitud moderna de las Américas es que en Rom
 
 - Séneca, *Cartas a Lucilio* 47; Petronio, *Satiricón*; Columela, *Sobre la agricultura* I.8; Apuleyo, *El asno de oro* IX.12 (el molino).
 - Jerry Toner, *How to Manage Your Slaves by Marcus Sidonius Falx* (2014): manual ficticio de un amo romano, documentado con fuentes reales.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+La esclavitud aparece en el arte moderno sobre todo a través de la escena del mercado.
+
+<div class="galeria">
+<figure><img src="../img/arte/c13-esclavos.jpg" alt="Venta de esclavos en Roma" loading="lazy"><figcaption><strong>Venta de esclavos en Roma</strong><span class="ficha">Jean-Léon Gérôme, 1884. Walters Art Museum, Baltimore.</span>Una mujer es exhibida ante los compradores con el cartel (<em>titulus</em>) que detalla su origen y cualidades, como exigía el edicto de los ediles. Gérôme mezcla precisión documental y voyeurismo orientalista.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Jean_Leon_Gerome_Selling_Slaves_in_Rome.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

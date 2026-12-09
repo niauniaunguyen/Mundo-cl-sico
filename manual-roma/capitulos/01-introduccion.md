@@ -157,3 +157,14 @@ Los capítulos 2 a 7 cuentan la historia política por épocas y conviene leerlo
 - Gonzalo Bravo, *Historia de la Roma antigua*, Alianza, 1998.
 - Michael Crawford (ed.), *Sources for Ancient History*, Cambridge, 1983. Cómo se trabaja con las fuentes.
 - Peregrine Horden y Nicholas Purcell, *The Corrupting Sea: A Study of Mediterranean History*, Blackwell, 2000.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Desde el Renacimiento, Roma ha sido para los artistas un espejo en el que mirar el auge y la caída de las civilizaciones.
+
+<div class="galeria">
+<figure><img src="../img/arte/c01-cole.jpg" alt="La consumación del imperio" loading="lazy"><figcaption><strong>La consumación del imperio</strong><span class="ficha">Thomas Cole, 1836. New-York Historical Society.</span>Tercer lienzo de la serie <em>El curso del imperio</em>: una capital imaginaria, claramente romana, en su apogeo de mármol y triunfo. Cole la pintó como advertencia a la joven república estadounidense.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c31-romaantigua.jpg" alt="Roma antigua" loading="lazy"><figcaption><strong>Roma antigua</strong><span class="ficha">Giovanni Paolo Panini, 1757. Metropolitan Museum of Art, Nueva York.</span>Una galería imaginaria repleta de «vistas» de los monumentos y estatuas más célebres de la Roma antigua: el catálogo visual de lo que un viajero del Grand Tour esperaba encontrar.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Ancient_Rome_Panini.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

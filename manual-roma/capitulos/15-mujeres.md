@@ -88,3 +88,15 @@ La religión era el ámbito en el que las mujeres tenían más presencia públic
 - Livio 34.1-8 (la *lex Oppia*); Juvenal, *Sátira* VI (misoginia satírica, que no debe leerse como una descripción); Plinio, *Cartas* (Calpurnia, Fannia, Arria).
 - *Pasión de Perpetua y Felicidad*; *Itinerario de Egeria*.
 - Sulpicia, *Poemas*, en Tibulo, *Elegías* (Gredos / Cátedra).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Las mujeres romanas nos miran todavía desde los retratos funerarios y los frescos.
+
+<div class="galeria">
+<figure><img src="../img/arte/c15-fayum.jpg" alt="Retrato de El Fayum" loading="lazy"><figcaption><strong>Retrato de El Fayum</strong><span class="ficha">Encáustica sobre tabla, Egipto romano, s. II d. C.</span>Los retratos de momia de El Fayum son los rostros más vívidos de la Antigüedad: peinados, joyas y vestidos siguen la moda de Roma.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Fayum_mummy_portrait%2C_female_%28circa_150_AD%29%2C_Christie%27s.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c24-safo.jpg" alt="Muchacha con tablillas («Safo»)" loading="lazy"><figcaption><strong>Muchacha con tablillas («Safo»)</strong><span class="ficha">Fresco de Pompeya, h. 50-79 d. C. Museo Arqueológico Nacional de Nápoles.</span>Una joven se lleva el estilo a los labios mientras sostiene unas tablillas de cera. Más que la poetisa griega, quizá sea una dama pompeyana que quiso ser recordada como mujer instruida.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Sappho_fresco_%28from_Pompeii%29_-_cropped.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c15-cornelia.jpg" alt="Cornelia, madre de los Gracos" loading="lazy"><figcaption><strong>Cornelia, madre de los Gracos</strong><span class="ficha">Angelica Kauffmann, h. 1785. Virginia Museum of Fine Arts, Richmond.</span>El modelo de la matrona, pintado por una de las pocas mujeres que triunfaron en la pintura de historia del siglo XVIII.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Kauffmann_Cornelia_mater_Gracchorum.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

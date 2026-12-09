@@ -92,3 +92,14 @@ La **cena** de la élite era mucho más que una comida: era un ritual social cla
 
 - Catón, *De agri cultura* (recetas de pan y de *placenta*, un pastel); Apicio, *De re coquinaria*; Petronio, *Satiricón*; Marcial, libros XIII-XIV (*Xenia* y *Apophoreta*, etiquetas en verso para regalos de comida).
 - Sally Grainger, *Cooking Apicius: Roman Recipes for Today* (2006).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Comida y banquete fueron también motivo artístico para los propios romanos.
+
+<div class="galeria">
+<figure><img src="../img/arte/c20-asarotos.jpg" alt="El suelo sin barrer (*asárotos oîkos*)" loading="lazy"><figcaption><strong>El suelo sin barrer (<em>asárotos oîkos</em>)</strong><span class="ficha">Mosaico romano, s. II d. C., según un modelo de Soso de Pérgamo.</span>Espinas de pescado, conchas, cáscaras y patas de ave «caídas» de la mesa: un divertido trampantojo para el suelo de un comedor, descrito ya por Plinio el Viejo (XXXVI, 184).<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Restes_du_banquet%2C_mosa%C3%AFque.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c12-decadencia.jpg" alt="Los romanos de la decadencia" loading="lazy"><figcaption><strong>Los romanos de la decadencia</strong><span class="ficha">Thomas Couture, 1847. Musée d'Orsay, París.</span>El banquete como emblema del exceso: la mirada moderna, heredera de Juvenal y Petronio, sobre la mesa romana.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Thomas_Couture_-_Romans_during_the_Decadence_-_Google_Art_Project.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

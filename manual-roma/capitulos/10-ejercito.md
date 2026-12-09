@@ -105,3 +105,14 @@ El equipo de los soldados romanos se conoce por tres tipos de fuentes: los texto
 - Polibio VI 19-42 (la legión republicana y el campamento); César, *Guerra de las Galias*; Josefo, *Guerra de los judíos* III; Vegecio, *Compendio de técnica militar* (Cátedra).
 - Alan Bowman, *Life and Letters on the Roman Frontier: Vindolanda and Its People* (1994).
 - Adrian Goldsworthy, *Grandes generales del ejército romano*, Ariel, 2005.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Los propios romanos dejaron el mejor retrato de su ejército: los relieves de los monumentos triunfales.
+
+<div class="galeria">
+<figure><img src="../img/arte/c10-trajana.jpg" alt="Legionarios en la Columna Trajana" loading="lazy"><figcaption><strong>Legionarios en la Columna Trajana</strong><span class="ficha">Relieve, 113 d. C. (vaciado del Museo Nacional de Historia de Rumanía, Bucarest).</span>Los soldados de Trajano construyen fortificaciones durante las guerras dácicas. La columna muestra más a los legionarios trabajando —talando, cavando, construyendo— que combatiendo.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Trajan%27s_Column_-_NMR_-_panel_009_C.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c04-vercingetorix.jpg" alt="Vercingétorix arroja sus armas a los pies de César" loading="lazy"><figcaption><strong>Vercingétorix arroja sus armas a los pies de César</strong><span class="ficha">Lionel Royer, 1899. Musée Crozatier, Le Puy-en-Velay.</span>La victoria de Alesia, culminación de un asedio de manual con doble línea de circunvalación, fue también un triunfo de la ingeniería militar romana.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

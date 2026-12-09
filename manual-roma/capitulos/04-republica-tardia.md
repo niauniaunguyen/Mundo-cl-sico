@@ -156,3 +156,14 @@ La ciudad creció enormemente: hacia finales del siglo I a.C. tenía quizá entr
 - Plutarco, *Vidas paralelas*: Gracos, Mario, Sila, Sertorio, Pompeyo, Craso, César, Cicerón, Catón el Joven, Bruto y Antonio.
 - Apiano, *Historia romana. Guerras civiles* (Gredos).
 - Adrian Goldsworthy, *César. La biografía definitiva*, La Esfera de los Libros, 2007.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Las guerras civiles y la caída de la República dieron a la pintura de historia del siglo XIX sus escenas más dramáticas.
+
+<div class="galeria">
+<figure><img src="../img/arte/c04-cesar.jpg" alt="La muerte de César" loading="lazy"><figcaption><strong>La muerte de César</strong><span class="ficha">Jean-Léon Gérôme, 1859-1867. Walters Art Museum, Baltimore.</span>Gérôme evita el momento del apuñalamiento: el cadáver de César yace a los pies de la estatua de Pompeyo mientras los conjurados se alejan blandiendo sus puñales.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Death_of_Caesar_-_Walters_37884.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c04-vercingetorix.jpg" alt="Vercingétorix arroja sus armas a los pies de César" loading="lazy"><figcaption><strong>Vercingétorix arroja sus armas a los pies de César</strong><span class="ficha">Lionel Royer, 1899. Musée Crozatier, Le Puy-en-Velay.</span>La rendición de Alesia (52 a. C.) vista por la Francia de la Tercera República, que había hecho del jefe arverno un héroe nacional.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

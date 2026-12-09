@@ -111,3 +111,15 @@ El latín fue durante siglos, después de la caída del Imperio de Occidente, la
 - Suetonio, *Gramáticos y retóricos*; Agustín, *Confesiones* I (su infancia escolar en Tagaste).
 - Tácito, *Diálogo de los oradores*, sobre la decadencia de la oratoria en el Imperio.
 - Las tablillas de Vindolanda pueden consultarse en línea (*Vindolanda Tablets Online*).
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Leer y escribir eran signos de prestigio que los romanos quisieron llevar a sus retratos.
+
+<div class="galeria">
+<figure><img src="../img/arte/c24-safo.jpg" alt="Muchacha con tablillas («Safo»)" loading="lazy"><figcaption><strong>Muchacha con tablillas («Safo»)</strong><span class="ficha">Fresco de Pompeya, h. 50-79 d. C. Museo Arqueológico Nacional de Nápoles.</span>Tablillas de cera y estilo: los instrumentos con que todo niño romano aprendía a escribir.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Sappho_fresco_%28from_Pompeii%29_-_cropped.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c14-terencio.jpg" alt="Terencio Neón y su esposa" loading="lazy"><figcaption><strong>Terencio Neón y su esposa</strong><span class="ficha">Fresco de Pompeya, h. 55-79 d. C. Museo Arqueológico Nacional de Nápoles.</span>Rollo de papiro, díptico y estilo: la alfabetización como marca de estatus en una ciudad de provincias.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Fresco_portrait_of_the_baker_Terentius_Neo_and_his_wife%2C_from_Pompeii.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c29-academia.jpg" alt="La Academia de Platón" loading="lazy"><figcaption><strong>La Academia de Platón</strong><span class="ficha">Mosaico de Pompeya, s. I a. C. Museo Arqueológico Nacional de Nápoles.</span>Siete sabios conversan bajo un árbol: la educación superior romana miraba siempre a Grecia.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Plato%27s_Academy_mosaic_from_Pompeii.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

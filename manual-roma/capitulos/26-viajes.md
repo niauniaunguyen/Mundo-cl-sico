@@ -93,3 +93,14 @@ Roma construyó unos **80 000-100 000 km de vías principales**, y muchos más d
 - *Itinerario de Egeria* (hay varias traducciones al español).
 - ORBIS: <https://orbis.stanford.edu>.
 - Visitas: la vía Apia antigua (Roma); el Puente de Alcántara; el puente romano de Mérida; la Vía Nova en el Parque Natural Baixa Limia-Serra do Xurés.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Las obras públicas romanas fueron, desde el siglo XVIII, objeto de admiración de viajeros y pintores.
+
+<div class="galeria">
+<figure><img src="../img/arte/c26-pontgard.jpg" alt="El Pont du Gard" loading="lazy"><figcaption><strong>El Pont du Gard</strong><span class="ficha">Hubert Robert, 1786. Museo del Louvre, París.</span>El acueducto de Nimes (s. I d. C.) dominando el paisaje. Robert, «Robert de las ruinas», pintó los monumentos romanos de Provenza para Luis XVI.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Pont-du-gard-hubert-robert-1786.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c25-ostia.jpg" alt="Mosaico de la Plaza de las Corporaciones" loading="lazy"><figcaption><strong>Mosaico de la Plaza de las Corporaciones</strong><span class="ficha">Ostia, finales del s. II d. C.</span>Barcos mercantes como los que unían Roma con África, Hispania y Oriente: el mar fue la gran vía del Imperio.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Ostia_antica-08.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

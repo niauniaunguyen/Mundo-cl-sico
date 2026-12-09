@@ -151,3 +151,15 @@ La historia de los objetos muestra que el mito siguió creciendo después de Rom
 - T. J. Cornell, *Los orígenes de Roma, c. 1000-264 a.C.*, Crítica, 1999.
 - Christopher Smith, *Early Rome and Latium: Economy and Society c. 1000 to 500 BC*, Oxford, 1996.
 - Jacques Heurgon, *Roma y el Mediterráneo occidental hasta las guerras púnicas*, Labor (Nueva Clío), 1971.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Los relatos de los orígenes —leyendas más que historia— fueron uno de los grandes repertorios de la pintura europea.
+
+<div class="galeria">
+<figure><img src="../img/arte/c02-rubens.jpg" alt="Rómulo y Remo" loading="lazy"><figcaption><strong>Rómulo y Remo</strong><span class="ficha">Pedro Pablo Rubens, h. 1615-1616. Pinacoteca Capitolina, Roma.</span>La loba amamanta a los gemelos junto al Tíber, personificado como dios fluvial, mientras el pastor Fáustulo los descubre. El pájaro carpintero recuerda a Marte, padre de los niños.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Rubens%2C_Peter_Paul_-_Romulus_and_Remus_-_1614-1616.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c02-sabinas.jpg" alt="La intervención de las sabinas" loading="lazy"><figcaption><strong>La intervención de las sabinas</strong><span class="ficha">Jacques-Louis David, 1799. Museo del Louvre, París.</span>Hersilia, esposa de Rómulo, se interpone entre su marido y su padre, el sabino Tacio. David pintó la reconciliación tras los años del Terror: una llamada a la concordia civil.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:The_Intervention_of_the_Sabine_Women.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c02-horacios.jpg" alt="El juramento de los Horacios" loading="lazy"><figcaption><strong>El juramento de los Horacios</strong><span class="ficha">Jacques-Louis David, 1784. Museo del Louvre, París.</span>Los tres hermanos juran ante su padre combatir contra los Curiacios de Alba Longa (Livio I, 24-26). Se convirtió en icono del neoclasicismo y de la virtud cívica prerrevolucionaria.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:David-Oath_of_the_Horatii-1784.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

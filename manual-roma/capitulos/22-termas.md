@@ -95,3 +95,14 @@ Las termas eran una de las proezas de la **ingeniería** romana, y un enorme con
 - Marcial, *Epigramas* (passim); Petronio, *Satiricón* 27-28 (Trimalción en los baños).
 - Vitruvio, *De architectura* 5.10, sobre la construcción de los baños.
 - Visitas: las termas de Caracalla y de Diocleciano en Roma; las de Pompeya y Herculano; los baños de Bath; en España, las termas de Itálica, Baelo Claudia, Los Bañales o Campo Valdés.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+Las termas, lugar de placer y de sociabilidad, fascinaron a los pintores victorianos.
+
+<div class="galeria">
+<figure><img src="../img/arte/c22-caracalla.jpg" alt="Las termas de Caracalla" loading="lazy"><figcaption><strong>Las termas de Caracalla</strong><span class="ficha">Lawrence Alma-Tadema, 1899. Colección particular.</span>Damas romanas conversan junto a una piscina bajo bóvedas de mosaico. Alma-Tadema estudió los restos de las termas y los combinó con fantasía.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:The_Baths_at_Caracalla.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c22-tepidarium.jpg" alt="El tepidario" loading="lazy"><figcaption><strong>El tepidario</strong><span class="ficha">Lawrence Alma-Tadema, 1881. Lady Lever Art Gallery, Port Sunlight.</span>Una mujer descansa con un estrígilo en la mano en la sala templada de unas termas. Imagen erótica para el público victoriano, pero con objetos documentados en Pompeya.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Lawrence_Alma-Tadema_%281836-1912%29_-_The_Tepidarium_-_LL_3130_-_Lady_Lever_Art_Gallery.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->

@@ -109,3 +109,15 @@ La pintura sobre tabla, la más valorada en la Antigüedad, se ha perdido casi p
 
 - Vitruvio, *Los diez libros de arquitectura* (Alianza / Akal); Plinio el Viejo, *Historia natural*, libros XXXIV-XXXVI (bronce, pintura, piedra y escultores).
 - Visitas: el Panteón, los foros imperiales y el Ara Pacis en Roma; Pompeya y Herculano; en España, el Museo Nacional de Arte Romano de Mérida, el acueducto de Segovia, el puente de Alcántara, las murallas de Lugo, Itálica y las villas de La Olmeda y Carranque.
+
+<!-- arte:inicio -->
+## Roma en el arte
+
+El arte romano fue redescubierto y celebrado como modelo desde el Renacimiento.
+
+<div class="galeria">
+<figure><img src="../img/arte/c31-romaantigua.jpg" alt="Roma antigua" loading="lazy"><figcaption><strong>Roma antigua</strong><span class="ficha">Giovanni Paolo Panini, 1757. Metropolitan Museum of Art, Nueva York.</span>Un salón imaginario lleno de cuadros de monumentos (Panteón, Coliseo, Columna Trajana…) y de esculturas célebres: el canon artístico del siglo XVIII.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Ancient_Rome_Panini.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c31-panteon.jpg" alt="Interior del Panteón" loading="lazy"><figcaption><strong>Interior del Panteón</strong><span class="ficha">Giovanni Paolo Panini, h. 1734. National Gallery of Art, Washington.</span>La obra maestra de la arquitectura romana, intacta gracias a su conversión en iglesia en el 609.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Giovanni_Paolo_Panini%2C_Interior_of_the_Pantheon%2C_Rome%2C_c._1734%2C_NGA_165.jpg">Wikimedia Commons</a></span></figcaption></figure>
+<figure><img src="../img/arte/c28-misterios.jpg" alt="Frescos de la Villa de los Misterios" loading="lazy"><figcaption><strong>Frescos de la Villa de los Misterios</strong><span class="ficha">Pompeya, h. 60-40 a. C.</span>El «segundo estilo» pompeyano: grandes figuras sobre el famoso fondo rojo.<span class="credito">Imagen: <a href="https://commons.wikimedia.org/wiki/File:Roman_fresco_Villa_dei_Misteri_Pompeii_005.jpg">Wikimedia Commons</a></span></figcaption></figure>
+</div>
+<!-- arte:fin -->
