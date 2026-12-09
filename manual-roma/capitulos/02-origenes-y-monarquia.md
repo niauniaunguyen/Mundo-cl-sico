@@ -53,6 +53,21 @@ Ya adultos, los gemelos descubrieron su origen, mataron a Amulio y devolvieron e
 
 ### Los primeros episodios
 
+<aside class="lateral cur" markdown="1">
+
+#### Curiosidades: el Capitolio
+
+- **Dos cumbres.** La más pequeña de las siete colinas tenía dos cimas: el *Capitolium*, con el templo de Júpiter, y la ciudadela (*Arx*). Entre ambas estaba el asilo de Rómulo, hoy la plaza del Campidoglio.
+- **Una cabeza.** Al excavar los cimientos del templo apareció, según Livio (1.55), una cabeza humana: Roma sería la «cabeza» (*caput*) del mundo, y de ahí el nombre de *Capitolium*.
+- **El gran templo.** Dedicado a **Júpiter, Juno y Minerva** en el 509 a.C., según la tradición, allí terminaban los **triunfos**. Ardió tres veces (83 a.C., 69 y 80 d.C.) y se reconstruyó cada vez.
+- **Las ocas de Juno.** Sus graznidos despertaron a **Marco Manlio** y salvaron la ciudadela del asalto de los galos (c. 390 a.C.; Livio 5.47).
+- **Moneda.** Junto al templo de **Juno Moneta** funcionó la ceca de Roma: de ahí *moneda* y el inglés *money*.
+- **La roca Tarpeya.** Desde ella se despeñaba a los traidores, entre ellos el propio Manlio (384 a.C.). «La roca Tarpeya está cerca del Capitolio»: de la gloria a la caída hay un paso.
+- **Hoy.** Sobre el *Tabularium*, el archivo del Estado, se alza el ayuntamiento de Roma. Los **Museos Capitolinos** (1471) son el museo público más antiguo del mundo; guardan la **Loba Capitolina**, de fecha discutida, y el **Marco Aurelio** ecuestre de la plaza que diseñó **Miguel Ángel**.
+- **Un nombre viajero.** Las colonias levantaron sus propios capitolios (en Hispania, los tres templos de **Baelo Claudia**), y el nombre pasó al **Capitolio** de Washington.
+
+</aside>
+
 La tradición añade una serie de episodios que explican rasgos de la Roma posterior:
 
 - **El asilo.** Para poblar la ciudad, Rómulo abrió un asilo en el Capitolio donde acogió a fugitivos, esclavos huidos y desterrados de todas partes. Roma nacía como una ciudad de inmigrantes.
