@@ -51,6 +51,7 @@ def convertir(path):
     h = h.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
     h = re.sub(r'<a href="(https?://[^"]+)">', r'<a href="\1" rel="noopener">', h)
     h = re.sub(r'src="\.\./img/([\w.-]+\.svg)"', lambda m: 'src="data:image/svg+xml;base64,' + base64.b64encode((BASE / "img" / m.group(1)).read_bytes()).decode() + '"', h)
+    h = h.replace('src="../img/arte/', 'src="img/arte/')
     return titulo, h
 
 

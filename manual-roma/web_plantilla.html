@@ -84,6 +84,13 @@ main{border-top:1px solid var(--rule)}
 .cap aside.lateral.cur li{margin:.45em 0}
 .cap .curiosidades{display:flow-root;margin:1.5em 0;padding:14px 20px;background:var(--soft);border-left:4px solid var(--red);border-radius:0 6px 6px 0;max-width:70ch}
 .cap .curiosidades h5{margin:0 0 .4em;color:var(--red)}
+.cap .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin:1.2em 0 2em;clear:both}
+.cap .galeria figure{margin:0;background:var(--soft);border:1px solid var(--rule);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.cap .galeria img{display:block;width:100%;height:220px;object-fit:cover;object-position:center 30%;background:#ddd}
+.cap .galeria figcaption{padding:10px 14px 12px;font-size:.84em;line-height:1.45}
+.cap .galeria figcaption strong{display:block;font-family:Cinzel,serif;font-size:1.02em;margin-bottom:2px}
+.cap .galeria .ficha{display:block;color:var(--mut);font-size:.95em;margin-bottom:5px}
+.cap .galeria .credito{display:block;margin-top:6px;color:var(--mut);font-size:.88em}
 @media(max-width:700px){.cap aside.lateral{float:none;width:auto;margin:1em 0}}
 .cap blockquote{margin:1.5em 0;padding:4px 0 4px 18px;border-left:3px solid var(--ochre);font-style:italic}
 .scroll{overflow-x:auto;margin:1.2em 0}
