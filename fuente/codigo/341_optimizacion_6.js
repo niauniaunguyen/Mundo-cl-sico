@@ -154,10 +154,10 @@ function mg6Tick(dt){let tier='alto';try{tier=k9Tier();}catch(e){}
   if(Math.abs(player.x)>6000||Math.abs(player.z)>6000)return;
   MG6.t-=dt;if(MG6.t>0)return;MG6.t=MG6.q.length&&MG6.tq?MG6.tq:0.7;const S=MG6.S;if(!MG6.q.length){MG6.re-=0.7;if(MG6.re<=0){MG6.re=5;MG6.cx=null;}}   // 351: lo que vuelve a la escena (113) también se funde
   if(MG6.cx===null||Math.hypot(player.x-MG6.cx,player.z-MG6.cz)>60){MG6.cx=player.x;MG6.cz=player.z;const R2=MG6.R*MG6.R,byC=new Map();
-    for(const o of scene.children){if(!(o.isGroup||o.isMesh)||(o.position.x-player.x)**2+(o.position.z-player.z)**2>R2)continue;const k=Math.floor(o.position.x/S)+','+Math.floor(o.position.z/S);if(MG6.cells.has(k))continue;let L=byC.get(k);if(!L)byC.set(k,L=[]);L.push(o);}
-    MG6.q=[...byC.entries()].sort((a,b)=>{const d=k=>{const[i,j]=k.split(',').map(Number);return((i+0.5)*S-player.x)**2+((j+0.5)*S-player.z)**2;};return d(b[0])-d(a[0]);});}
+    for(const o of scene.children){if(!(o.isGroup||o.isMesh)||(o.position.x-player.x)**2+(o.position.z-player.z)**2>R2)continue;let k=Math.floor(o.position.x/S)+','+Math.floor(o.position.z/S);if(MG6.cells.has(k)){if(!MG6.extra||MG6.claim.has(o))continue;let i=0,k0=k;while(MG6.cells.has(k)&&i<3)k=k0+'+'+(++i);if(MG6.cells.has(k))continue;}   /* 368: lo que llega a una casilla ya fundida va a otra casilla «extra» */let L=byC.get(k);if(!L)byC.set(k,L=[]);L.push(o);}
+    MG6.q=[...byC.entries()].sort((a,b)=>{const d=k=>{const[i,j]=k.split('+')[0].split(',').map(Number);return((i+0.5)*S-player.x)**2+((j+0.5)*S-player.z)**2;};return d(b[0])-d(a[0]);});}
   const t0=performance.now();while(MG6.q.length&&performance.now()-t0<5){const[k,L]=MG6.q.pop();if(MG6.cells.has(k))continue;const bt=MG6.bad.get(k);if(bt&&performance.now()-bt<60000)continue;
-    try{const ok=L.filter(o=>mg6Top(o)&&!MG6.claim.has(o));if(ok.length)mg6Build(k,ok);}catch(e){op6Err(e);}}}
+    try{const ok=L.filter(o=>mg6Top(o)&&!MG6.claim.has(o));if(ok.length){if(!mg6Build(k,ok)&&MG6.extra)MG6.bad.set(k,performance.now());}}catch(e){op6Err(e);}}}
 gfHook('341_piezas_fundidas',function(dt){try{if(OP6ON&&typeof state!=='undefined'&&state&&ui!=='start'&&ui!=='episode')mg6Tick(dt);}catch(e){op6Err(e);}});
 // ---------------------------------------------------------------- O3 (arranque) + O8: congelar todo lo quieto, materiales comunes, sombreadores
 const OP6S={done:false,t:0};

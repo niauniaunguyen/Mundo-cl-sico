@@ -373,7 +373,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `365_menos_trabajo_lejano.js` | 40 | PLAN DE 20 FPS (9/12): MENOS TRABAJO EN LO LEJANO Y EN LO QUE NO SE NOTA |
 | `366_gente_mas_barata.js` | 18 | PLAN DE 20 FPS · 2 (9/12): LA GENTE, MÁS BARATA EN EL PROCESADOR |
 | `367_rotulos_en_una_hoja.js` | 44 | PLAN DE 20 FPS · 3 (9/12): LOS «RÓTULOS» (SPRITES) DIBUJADOS POR LOTES |
-| `368_material_unico.js` | 16 | PLAN DE 20 FPS · 4 (9/12): UN SOLO MATERIAL PARA LO DE COLOR LISO |
+| `368_material_unico.js` | 17 | PLAN DE 20 FPS · 4 (9/12): UN SOLO MATERIAL PARA LO DE COLOR LISO |
 | `369_casas_por_tipo.js` | 41 | PLAN DE 20 FPS · 5 (9/12): CASAS Y MUROS, UNA LISTA POR TIPO DE PIEZA |
-| `370_gente_en_la_grafica.js` | 71 | PLAN DE 20 FPS · 6 (9/12): LA GENTE, ANIMADA EN LA TARJETA GRÁFICA |
+| `370_gente_en_la_grafica.js` | 73 | PLAN DE 20 FPS · 6 (9/12): LA GENTE, ANIMADA EN LA TARJETA GRÁFICA |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
