@@ -8,7 +8,40 @@ Los romanos de época histórica contaban dos relatos sobre sus orígenes. Duran
 
 ### Eneas, el troyano
 
+<aside class="lateral" markdown="1">
+
+#### Los Penates
+
+<img src="../img/penates.svg" alt="Ilustración de los Penates: dos jóvenes sentados con lanzas dentro de un pequeño templo, sobre un altar con fuego">
+
+*Los Penates como dos jóvenes sentados con lanzas, según la descripción de Dionisio de Halicarnaso. Ilustración libre, no copia de una obra antigua.*
+
+**Qué eran.** Los ***di Penates*** eran los dioses protectores de la despensa (*penus*) y, por extensión, de la casa y de la familia. Siempre en plural, no tenían nombres individuales ni mitos propios. Se veneraban junto al hogar, con **Vesta** y los **Lares**, y se les ofrecía en la mesa una parte de la comida y un poco de sal (véase el [capítulo 27](27-religion.md)). Cuando una familia se mudaba, se llevaba sus Penates.
+
+**Los Penates del Estado.** Roma tenía también unos **Penates públicos**, guardados en el santuario más secreto del templo de Vesta, que solo podían ver las vestales. Según la tradición eran los que Eneas había salvado de Troya y llevado a Lavinio; por eso los cónsules, al tomar posesión del cargo, iban a Lavinio a ofrecerles sacrificios.
+
+**Lo que sabemos.** Las fuentes no coinciden sobre su aspecto. El historiador griego Timeo, que se informó en Lavinio, decía que eran objetos sagrados de hierro y de bronce y cerámica troyana. **Dionisio de Halicarnaso** (*Antigüedades romanas* 1.67-68) vio en un templo de la Velia, en Roma, dos jóvenes sentados con lanzas, que identificó con los Penates. Con esa misma iconografía aparecen dos cabezas juveniles en un denario de Gayo Sulpicio (c. 106 a.C.), con la leyenda D·P·P (*Di Penates Publici*), y dos figuras sentadas en un templete en el relieve del sacrificio de Eneas del **Ara Pacis** de Augusto. Su culto doméstico fue prohibido, con el resto de los cultos paganos, por Teodosio en el 392 (*Código Teodosiano* 16.10.12).
+
+**En español.** De ellos viene la expresión coloquial «volver a sus penates», es decir, a su casa.
+
+</aside>
+
 El primer relato hacía de los romanos descendientes de los troyanos. Cuando los griegos tomaron Troya, el príncipe **Eneas**, hijo de la diosa Venus y del mortal Anquises, escapó de la ciudad en llamas llevando a su anciano padre a hombros, de la mano a su hijo Ascanio (también llamado Iulo) y consigo las imágenes de los dioses de su hogar, los Penates. Tras un largo viaje por el Mediterráneo, que incluyó una estancia en Cartago y un amor trágico con su reina Dido, llegó a la desembocadura del Tíber. Allí, después de una guerra con los rútulos de Turno, se casó con **Lavinia**, hija del rey Latino, y fundó la ciudad de Lavinio. Su hijo Ascanio fundó a su vez **Alba Longa**, en los montes Albanos, donde reinaron sus descendientes durante unos tres siglos.
+
+<div class="curiosidades" markdown="1">
+
+#### Curiosidades: los montes Albanos
+
+- **Un volcán dormido.** Los montes Albanos (*Colli Albani*), unos 20 km al sureste de Roma, son lo que queda de un gran complejo volcánico, el **Volcán Lacial**. Sus últimas grandes erupciones se produjeron hace decenas de miles de años; todavía hoy registran pequeños terremotos y emisiones de gases. La toba y la ceniza de sus erupciones forman el suelo sobre el que se construyó Roma.
+- **Lagos en los cráteres.** Los lagos de **Albano** y de **Nemi** ocupan antiguos cráteres. Según Tito Livio (5.15-19), durante la guerra contra Veyes (c. 398 a.C.) los romanos excavaron en la roca un túnel de desagüe de casi dos kilómetros para controlar el nivel del lago Albano, obedeciendo a un oráculo; el emisario todavía funciona.
+- **El monte sagrado de los latinos.** En la cumbre más alta, el **monte Albano** (hoy Monte Cavo, 949 m), estaba el santuario de **Júpiter Laciar**, donde todos los pueblos latinos celebraban cada año las **Ferias Latinas**, presididas en época republicana por los cónsules de Roma. Algunos generales a los que el Senado negaba el triunfo lo celebraban por su cuenta en este monte; el primero fue Papirio Masón en el 231 a.C.
+- **Diana de Nemi.** Junto al lago de Nemi se encontraba el bosque sagrado de **Diana Nemorense**, cuyo sacerdote, el *rex Nemorensis*, era un esclavo fugitivo que obtenía el cargo matando a su predecesor. Esta costumbre inspiró *La rama dorada* (1890) del antropólogo James G. Frazer. En el lago se hallaron y recuperaron, entre 1928 y 1932, dos enormes **barcos de Calígula**, que se destruyeron en un incendio en 1944.
+- **Piedra y vino.** De las canteras albanas procedía el **peperino** (*lapis Albanus*), una piedra volcánica gris muy usada en las construcciones de Roma, y de sus laderas, un vino apreciado que cita Horacio.
+- **¿Dónde estaba Alba Longa?** La tradición la situaba en la orilla del lago Albano, al pie del monte, cerca de la actual **Castel Gandolfo**, la residencia de verano de los papas, construida sobre la villa del emperador Domiciano. Nunca se han encontrado restos de la ciudad, pero sí necrópolis de la Edad del Hierro con urnas funerarias en forma de cabaña, que muestran que la zona estaba densamente poblada antes de la fundación de Roma.
+- **Un campamento imperial.** En el siglo III, Septimio Severo instaló en la vecina Albano la *legio II Parthica*, la primera legión acantonada en Italia; los restos de su campamento (*Castra Albana*) se ven aún en la ciudad.
+
+</div>
+
 
 La leyenda de Eneas en Italia es antigua: se conocen estatuillas de Eneas con Anquises en Etruria desde finales del siglo VI a.C., y en Lavinio se veneraba un santuario que se identificaba con su tumba. Los griegos la difundieron porque les permitía integrar a los pueblos de Occidente en su propio mundo mítico. **Virgilio** le dio su forma definitiva en la *Eneida* (publicada en el 19 a.C., tras su muerte), que hizo de Eneas el modelo de la ***pietas*** romana: el deber hacia los dioses, la patria y la familia, por encima de los deseos personales. La **gens Julia**, la familia de César y de Augusto, sostenía descender de Iulo y, por tanto, de Venus; de ahí el interés de Augusto por esta historia.
 

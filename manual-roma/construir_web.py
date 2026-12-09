@@ -2,6 +2,7 @@
 
 Uso:  pip install markdown  &&  python manual-roma/construir_web.py
 """
+import base64
 import html
 import pathlib
 import re
@@ -45,10 +46,11 @@ def convertir(path):
     lineas = path.read_text(encoding="utf-8").splitlines()
     titulo = lineas[0].lstrip("# ").strip()
     cuerpo = [l for l in lineas[1:] if not l.startswith("[←") and not l.startswith("[Índice") and not l.startswith("[← Índice")]
-    h = markdown.markdown(enlaces("\n".join(cuerpo)), extensions=["tables", "sane_lists"])
+    h = markdown.markdown(enlaces("\n".join(cuerpo)), extensions=["tables", "sane_lists", "md_in_html"])
     h = re.sub(r"<(/?)h([2-4])>", lambda m: f"<{m.group(1)}h{int(m.group(2)) + 1}>", h)
     h = h.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
     h = re.sub(r'<a href="(https?://[^"]+)">', r'<a href="\1" rel="noopener">', h)
+    h = re.sub(r'src="\.\./img/([\w.-]+\.svg)"', lambda m: 'src="data:image/svg+xml;base64,' + base64.b64encode((BASE / "img" / m.group(1)).read_bytes()).decode() + '"', h)
     return titulo, h
 
 
