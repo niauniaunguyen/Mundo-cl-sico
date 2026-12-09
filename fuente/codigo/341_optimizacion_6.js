@@ -120,16 +120,17 @@ function mg6Top(o){if(o.parent!==scene||!o.visible||k11Dyn(o))return false;if(o.
 function mg6Build(key,groups){const B=new Map(),src=[];
   for(const top of groups){top.updateMatrixWorld(true);let n=0;
     top.traverse(m=>{if((m===top&&!top.isMesh)||!m.isMesh||!mg6Ok(m,top))return;const G=m.geometry,mt=m.material,uv=!!G.attributes.uv&&!!(mt.map||mt.normalMap||mt.bumpMap||mt.alphaMap),col=!!G.attributes.color;
-      const k=mt.uuid+'|'+(uv?1:0)+(col?1:0)+(m.castShadow?1:0)+(m.receiveShadow?1:0);let b=B.get(k);if(!b)B.set(k,b={mt,uv,col,cs:m.castShadow,rs:m.receiveShadow,L:[]});b.L.push(m);n++;});
+      const pl=typeof mtuPlain==='function'&&mtuPlain(mt);   /* 368: los de color liso, todos juntos con el color en los vértices */
+      const k=(pl?'LISO':mt.uuid)+'|'+(uv&&!pl?1:0)+(col||pl?1:0)+(m.castShadow?1:0)+(m.receiveShadow?1:0);let b=B.get(k);if(!b)B.set(k,b={mt:pl?mtuMat(mt):mt,uv:uv&&!pl,col:col||pl,pl,cs:m.castShadow,rs:m.receiveShadow,L:[]});b.L.push(m);n++;});
     if(n){const e=top.matrixWorld.elements;src.push({g:top,x:top.position.x,z:top.position.z,ry:top.rotation.y,nest:top.parent!==scene,wx:e[12],wz:e[14],wy:e[13]});}}
   for(const s of src)MG6.claim.set(s.g,key);
   const made=[],pieces=[],v=new THREE.Vector3(),nm=new THREE.Matrix3();
-  for(const b of B.values()){if(b.L.length<4)continue;let nv=0,ni=0;for(const m of b.L){const G=m.geometry;nv+=G.attributes.position.count;ni+=G.index?G.index.count:G.attributes.position.count;}
+  for(const b of B.values()){if(b.L.length<(MG6.minP||4))continue;let nv=0,ni=0;for(const m of b.L){const G=m.geometry;nv+=G.attributes.position.count;ni+=G.index?G.index.count:G.attributes.position.count;}
     const P=new Float32Array(nv*3),N=new Float32Array(nv*3),U=b.uv?new Float32Array(nv*2):null,C=b.col?new Float32Array(nv*3):null,X=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let o=0,q=0;
     for(const m of b.L){const G=m.geometry,pa=G.attributes.position,na=G.attributes.normal,n=pa.count,mm=m.matrixWorld;nm.getNormalMatrix(mm);
       for(let i=0;i<n;i++){const k=(o+i)*3;v.fromBufferAttribute(pa,i).applyMatrix4(mm);P[k]=v.x;P[k+1]=v.y;P[k+2]=v.z;v.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();N[k]=v.x;N[k+1]=v.y;N[k+2]=v.z;}
       if(U){const ua=G.attributes.uv;for(let i=0;i<n;i++){U[(o+i)*2]=ua.getX(i);U[(o+i)*2+1]=ua.getY(i);}}
-      if(C){const ca=G.attributes.color;for(let i=0;i<n;i++){C[(o+i)*3]=ca.getX(i);C[(o+i)*3+1]=ca.getY(i);C[(o+i)*3+2]=ca.getZ(i);}}
+      if(C){const cc=b.pl?m.material.color:null,ca=(!b.pl||m.material.vertexColors)?G.attributes.color:null;for(let i=0;i<n;i++){const r=ca?ca.getX(i):1,g2=ca?ca.getY(i):1,bl=ca?ca.getZ(i):1;C[(o+i)*3]=cc?r*cc.r:r;C[(o+i)*3+1]=cc?g2*cc.g:g2;C[(o+i)*3+2]=cc?bl*cc.b:bl;}}
       const q0=q;if(G.index){const ia=G.index.array;for(let i=0;i<ia.length;i++)X[q++]=ia[i]+o;}else for(let i=0;i<n;i++)X[q++]=o+i;
       if(mm.determinant()<0)for(let t=q0;t<q;t+=3){const a=X[t+1];X[t+1]=X[t+2];X[t+2]=a;}
       o+=n;}
