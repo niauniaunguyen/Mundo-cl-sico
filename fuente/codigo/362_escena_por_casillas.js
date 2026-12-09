@@ -38,13 +38,13 @@ function ecTick(){if(!ecOn())return;const ch=scene.children,n=ch.length;if(!n)re
 gfHook('362_escena_por_casillas',function(){try{ecTick();}catch(e){if(!ECZ.err)ECZ.err=String(e&&e.message||e).slice(0,120);}});
 {const R=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||!cam||!cam.isCamera||!ECZ.cells.size||!ecOn()){ECZ.on=0;return R.apply(this,arguments);}
   ECZ.on=1;const orig=scene.children;let kept;
-  try{kept=[];for(let i=0;i<orig.length;i++){const o=orig[i];if(!o.__ec)kept.push(o);}
+  try{kept=[];let hid=0;for(let i=0;i<orig.length;i++){const o=orig[i];if(o.__ec)continue;if(!o.visible&&ECZ.hid!==0){hid++;continue;}kept.push(o);}ECZ.nh=hid;   // v417: lo oculto tampoco (informe 20: ~7.900 trozos de vegetación instanciados y ocultos como hijos directos)
     cam.updateMatrixWorld();_ecM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);_ecF.setFromProjectionMatrix(_ecM);
     const far=ECZ.farD>0?Math.min(cam.far||5000,ECZ.farD):(cam.far||5000),cp=cam.getWorldPosition(_ecV);let sk=0;
     for(const C of ECZ.cells.values()){if(!C.m.length)continue;if(C.s.center.distanceTo(cp)-C.s.radius>far||!_ecF.intersectsSphere(C.s)){sk+=C.m.length;continue;}
-      for(let i=0;i<C.m.length;i++){const o=C.m[i];if(o.parent===scene)kept.push(o);}}
+      for(let i=0;i<C.m.length;i++){const o=C.m[i];if(o.parent===scene&&(o.visible||ECZ.hid===0))kept.push(o);}}
     ECZ.kept=kept.length;ECZ.skip=sk;}catch(e){if(!ECZ.err)ECZ.err=String(e&&e.message||e).slice(0,120);return R.apply(this,arguments);}
   const L=kept.length;scene.children=kept;try{return R.apply(this,arguments);}finally{scene.children=orig;
     // si algo se añadió o quitó de la escena mientras se dibujaba, se pasa a la lista de verdad
     if(kept.length!==L||kept.some((o,i)=>i<L&&o.parent!==scene)){for(const o of kept)if(o.parent===scene&&orig.indexOf(o)<0)orig.push(o);for(let i=orig.length-1;i>=0;i--)if(orig[i].parent!==scene)orig.splice(i,1);}}};}
-function ecReport(){return 'Escena por casillas: '+(ecOn()?'sí':'no')+' · '+ECZ.n+' piezas en '+ECZ.cells.size+' casillas · en la última imagen se le pasaron a three.js '+ECZ.kept+' hijos y se saltaron '+ECZ.skip+' · movidas '+ECZ.moved+(ECZ.err?' · ERROR '+ECZ.err:'');}
+function ecReport(){return 'Escena por casillas: '+(ecOn()?'sí':'no')+' · '+ECZ.n+' piezas en '+ECZ.cells.size+' casillas · en la última imagen se le pasaron a three.js '+ECZ.kept+' hijos y se saltaron '+ECZ.skip+' (más '+(ECZ.nh||0)+' ocultos) · movidas '+ECZ.moved+(ECZ.err?' · ERROR '+ECZ.err:'');}
