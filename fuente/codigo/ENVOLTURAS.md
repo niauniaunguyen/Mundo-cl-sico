@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-449 funciones ampliadas, 861 capas.
+453 funciones ampliadas, 865 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -269,10 +269,14 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `figApply` | `183_ropa_y_figura.js` | 1 | `241`:13 |
 | `finishRoofs` | `008_edificios.js` | 1 | `900`:435 |
 | `finSetup` | `072_misiones_finales_de_las_cualidades.js` | 1 | `900`:378 |
+| `flDist` | `340_figuras_lejanas.js` | 1 | `365`:23 |
 | `fxCuadTxt` | `053_forastero_a.js` | 1 | `192`:63 |
 | `fxJournal` | `053_forastero_a.js` | 1 | `083`:37 |
 | `fxRostral` | `173_arreglos_video.js` | 1 | `173`:38 |
 | `g4Grade` | `231_graficos_4.js` | 1 | `232`:66 |
+| `g4Pigeons` | `231_graficos_4.js` | 1 | `365`:26 |
+| `g4Puddles` | `231_graficos_4.js` | 1 | `365`:28 |
+| `g4Smoke` | `231_graficos_4.js` | 1 | `365`:27 |
 | `g5Sparrow` | `236_graficos_5.js` | 1 | `242`:37 |
 | `g5Sparrows` | `236_graficos_5.js` | 1 | `319`:33 |
 | `g5Tick` | `236_graficos_5.js` | 1 | `242`:38 |

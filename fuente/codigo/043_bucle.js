@@ -77,7 +77,7 @@ function frame(now){
   // los lejanos se mueven cada pocas imágenes con el tiempo acumulado (prueba del 5/12 en un mini-PC: 414 paseantes con choques en cada imagen)
   const wR2=WLOD.r()**2,wN=WLOD.n(),cpx=camera.position.x,cpz=camera.position.z;WLOD.f++;
   for(let wi=0;wi<walkers.length;wi++){const w=walkers[wi],g=w.g;if(w.home)continue;let dt=dt0;
-    if((g.position.x-cpx)**2+(g.position.z-cpz)**2>wR2){w.lodA=(w.lodA||0)+dt0;if((WLOD.f+wi)%wN)continue;dt=Math.min(0.25,w.lodA);}w.lodA=0;
+    const wd2=(g.position.x-cpx)**2+(g.position.z-cpz)**2;if(wd2>wR2){w.lodA=(w.lodA||0)+dt0;const wF=WLOD.far&&wd2>WLOD.far;if((WLOD.f+wi)%(wF?WLOD.nf:wN))continue;dt=Math.min(wF?0.5:0.25,w.lodA);}   // 365: más allá de las personas a la vista, cada WLOD.nfw.lodA=0;
     if(w.wait>0){w.wait-=dt;if(w.moving){w.moving=false;personWalk(g,0,0);}continue;}
     let dx=w.tx-g.position.x,dz=w.tz-g.position.z,d=Math.hypot(dx,dz);
     if(d<0.5){if(w.mode==='agora'){const b=w.box||[AG.x-30,AG.x+90,AG.z-70,AG.z+45];for(let k=0;k<8;k++){w.tx=rr(b[0],b[1]);w.tz=rr(b[2],b[3]);if(isFree(w.tx,w.tz,0.6))break;}w.wait=R()<0.4?rr(1,6):0;}
