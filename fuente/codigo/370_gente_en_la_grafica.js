@@ -66,5 +66,7 @@ function gpuCol(u,k,d){const v=u&&u[k]&&u[k].value;if(!v)return d;return v.isCol
       B.M.count=L.g.length;B.M.instanceMatrix.needsUpdate=true;for(const k in B.A)B.A[k].needsUpdate=true;scene.add(B.M);used.push(B.M);n+=L.g.length;calls++;}
     GPU.n=n;GPU.calls=calls;
   }catch(e){if(!GPU.err)GPU.err=String(e&&e.message||e).slice(0,140);for(const g of hid)g.visible=true;hid.length=0;for(const M of used)scene.remove(M);used.length=0;GPU.cur=[];}
-  try{return R.apply(this,arguments);}finally{for(const g of hid)g.visible=true;for(const M of used)scene.remove(M);}};}
+  try{return R.apply(this,arguments);}
+  catch(e){if(!used.length)throw e;GPU.err=String(e&&e.message||e).slice(0,160);GPU.off=1;for(const g of hid)g.visible=true;for(const M of used)scene.remove(M);hid.length=0;used.length=0;GPU.cur=[];return R.apply(this,arguments);}   // si falla, se apaga y se dibuja como antes
+  finally{for(const g of hid)g.visible=true;for(const M of used)scene.remove(M);}};}
 function gpuReport(){return 'Gente en la gráfica: '+(gpuOn()?'sí':'no')+' · '+GPU.n+' personas en '+GPU.calls+' llamadas · tipos horneados '+GPU.baked+(GPU.err?' · ERROR '+GPU.err:'');}
