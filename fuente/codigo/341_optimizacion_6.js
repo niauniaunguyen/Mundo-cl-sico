@@ -100,7 +100,7 @@ function ffList(){const L=scene.children.filter(ffEligible);for(const g of FF.re
 gfHook('341_figuras_de_una_malla',function(dt){if(!OP6ON||typeof state==='undefined'||!state||ui==='start'||ui==='episode')return;
   FF.t-=dt;if(FF.t<=0){FF.t=4;try{FF.list=ffList();}catch(e){op6Err(e);}}
   const L=FF.list,N=L.length;if(!N)return;const nr=ffNear(),cx=camera.position.x,cz=camera.position.z,t0=performance.now();let built=0;
-  for(let k=0;k<Math.min(N,60);k++){FF.i=(FF.i+1)%N;const g=L[FF.i];if(!g||!g.parent||(g.parent!==scene&&!ffOn(g)))continue;const u=g.userData,e=g.matrixWorld.elements;
+  for(let k=0;k<Math.min(N,FF.per||60);k++){FF.i=(FF.i+1)%N;const g=L[FF.i];if(!g||!g.parent||(g.parent!==scene&&!ffOn(g)))continue;const u=g.userData,e=g.matrixWorld.elements;
     const d=Math.hypot(e[12]-cx,e[14]-cz),mid=d>(u.ffMid?nr*0.9:nr);
     if(mid&&!u.ffMid&&u.ff===undefined){if(built>=6||(built>=1&&performance.now()-t0>3))continue;built++;}
     try{ffApply(g,mid);if(u.ffFz)ffWatch(g);

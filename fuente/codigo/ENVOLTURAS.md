@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-453 funciones ampliadas, 865 capas.
+454 funciones ampliadas, 867 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -133,6 +133,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `netPresence` | `045_modo_libre_en_linea_hasta.js` | 2 | `211`:117 · `213`:151 |
 | `npbAnim` | `186_caras_cuerpos_y_estatuas.js` | 2 | `279`:58 · `308`:37 |
 | `npbTick` | `186_caras_cuerpos_y_estatuas.js` | 2 | `279`:56 · `308`:31 |
+| `npcStep` | `120_el_oscuro.js` | 2 | `319`:37 · `366`:15 |
 | `openMap` | `020_plano.js` | 2 | `154`:12 · `343`:139 |
 | `pjGreet` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `129`:79 · `277`:25 |
 | `placeModules` | `005_modelos_de_blender.js` | 2 | `264`:88 · `342`:112 |
@@ -353,7 +354,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `natSpring` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `102`:84 |
 | `nileX` | `059_egipto.js` | 1 | `285`:17 |
 | `npcDress` | `186_caras_cuerpos_y_estatuas.js` | 1 | `279`:48 |
-| `npcStep` | `120_el_oscuro.js` | 1 | `319`:37 |
 | `o10Blocked` | `259_optimizacion.js` | 1 | `319`:48 |
 | `o8Tick` | `259_optimizacion.js` | 1 | `279`:64 |
 | `obFinish` | `157_llegada.js` | 1 | `276`:116 |
@@ -447,6 +447,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `vocSetup` | `078_vocabulario.js` | 1 | `900`:402 |
 | `vtProbe` | `168_saltar_muretes.js` | 1 | `174`:29 |
 | `vtTick` | `168_saltar_muretes.js` | 1 | `174`:31 |
+| `vuAct` | `056_vida_urbana.js` | 1 | `366`:14 |
 | `vueloBird` | `227_vuelo_de_entrada.js` | 1 | `232`:18 |
 | `vueloOK` | `227_vuelo_de_entrada.js` | 1 | `219`:140 |
 | `vuSetup` | `056_vida_urbana.js` | 1 | `900`:403 |
