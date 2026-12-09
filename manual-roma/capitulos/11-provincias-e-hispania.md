@@ -110,7 +110,7 @@ La conquista de Hispania fue la más larga de todas las que emprendió Roma: cas
 - **Antonio García y Bellido**, *España y los españoles hace dos mil años según la «Geografía» de Strábon* (1945) y *Colonia Aelia Augusta Italica* (1960): el gran pionero de la arqueología romana en España.
 - **José María Blázquez**, *Historia económica de la Hispania romana* (1978) y numerosas obras.
 - **Leonard Curchin**, *España romana: conquista y asimilación* (Gredos, 1996), y *The Romanization of Central Spain* (2004).
-- **John S. Richardson**, *Hispania y los romanos* (Crítica, 1998): la conquista y el gobierno de Hispania desde la perspectiva romana.
+- **John S. Richardson**, *Hispania y los romanos* (Crítica, 1994): la conquista y el gobierno de Hispania desde la perspectiva romana.
 - **Simon Keay**, *Roman Spain* (1988): una síntesis arqueológica.
 - **Julio Mangas**, *Esclavos y libertos en la España romana* (1971).
 - **Patrick Le Roux**, *Romains d'Espagne* (1995).

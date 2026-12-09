@@ -146,7 +146,7 @@ Las conquistas transformaron profundamente a Roma.
 - **Arthur Eckstein**, *Mediterranean Anarchy, Interstate War, and the Arrival of Rome* (2006): Roma no era excepcionalmente agresiva. El sistema interestatal del Mediterráneo era anárquico, sin autoridad superior, y todos los Estados eran militaristas. Lo que distinguía a Roma era su capacidad para integrar a los aliados.
 - **Ernst Badian**, *Foreign Clientelae* (1958): Roma trató a los Estados vencidos como clientes, aplicando a las relaciones exteriores el modelo del patronazgo.
 - **Nathan Rosenstein**, *Rome at War: Farms, Families, and Death in the Middle Republic* (2004): estudia las consecuencias demográficas del servicio militar para las familias campesinas y matiza la tesis de su ruina.
-- **Adrian Goldsworthy**, *Las guerras púnicas* (Ariel, 2002); **Serge Lancel**, *Aníbal* (Crítica, 1997); **Richard Miles**, *Cartago debe ser destruida* (Pasado & Presente, 2011), que ofrece la perspectiva cartaginesa; **Pedro Barceló**, *Aníbal de Cartago* (Alianza, 2000).
+- **Adrian Goldsworthy**, *La caída de Cartago. Las guerras púnicas, 265-146 a.C.* (Ariel, 2002); **Serge Lancel**, *Aníbal* (Crítica, 1997); **Richard Miles**, *Cartago debe ser destruida* (Pasado & Presente, 2011), que ofrece la perspectiva cartaginesa; **Pedro Barceló**, *Aníbal de Cartago* (Alianza, 2000).
 - **Keith Hopkins**, *Conquerors and Slaves* (1978): el vínculo entre la conquista, la esclavitud y la transformación del campo italiano.
 - **Erich Gruen**, *The Hellenistic World and the Coming of Rome* (1984): la expansión romana en Oriente, entendida a través de los conceptos y prácticas diplomáticas griegas.
 

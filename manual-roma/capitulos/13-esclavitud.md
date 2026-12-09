@@ -81,7 +81,7 @@ Una diferencia esencial con la esclavitud moderna de las Américas es que en Rom
 - **Henrik Mouritsen**, *The Freedman in the Roman World* (2011).
 - **Walter Scheidel**, «Human Mobility in Roman Italy, II: The Slave Population» (*JRS* 95, 2005).
 - **Kyle Harper**, *Slavery in the Late Roman World* (2011).
-- **Julio Mangas**, *Esclavos y libertos en la España romana* (Universidad de Salamanca, 1971); **Pedro López Barja de Quiroga**, *Historia de la manumisión en Roma* (Gredos, 2007).
+- **Julio Mangas**, *Esclavos y libertos en la España romana* (Universidad de Salamanca, 1971); **Pedro López Barja de Quiroga**, *Historia de la manumisión en Roma. De los orígenes a los Severos* (Universidad Complutense, *Gerión* Anejos 11, 2007).
 - **Brent Shaw**, *Spartacus and the Slave Wars: A Brief History with Documents* (2001): las fuentes antiguas sobre las rebeliones, traducidas y comentadas.
 - **Orlando Patterson**, *Slavery and Social Death* (1982): un estudio comparado de la esclavitud en decenas de sociedades, que la define como «muerte social».
 

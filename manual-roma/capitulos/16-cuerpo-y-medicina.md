@@ -72,7 +72,7 @@ Las categorías con que los romanos pensaban la sexualidad no coinciden con las 
 - **Helen King**, *Hippocrates' Woman* (1998), sobre la medicina y el cuerpo femenino.
 - **Robert Sallares**, *Malaria and Rome* (2002); **Kyle Harper**, *El fatal destino de Roma* (Crítica, 2019): la enfermedad como actor histórico.
 - **Craig A. Williams**, *Roman Homosexuality* (1999, 2.ª ed. 2010); **Amy Richlin**, *The Garden of Priapus* (1983); **Rebecca Langlands**, *Sexual Morality in Ancient Rome* (2006).
-- **Paul Veyne**, «La homosexualidad en Roma», en Ariès, Béjin, Foucault y otros, *Sexualidades occidentales* (Paidós, 1987).
+- **Paul Veyne**, «La homosexualidad en Roma», en Ariès, Béjin, Foucault y otros, *Sexualidades occidentales* (orig. *Sexualités occidentales*, 1982; hay traducción española).
 - **Michel Foucault**, *Historia de la sexualidad, 3: La inquietud de sí* (Siglo XXI, 1987).
 
 ## Para saber más

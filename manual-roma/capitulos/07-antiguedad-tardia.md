@@ -162,7 +162,7 @@ En la práctica, la mayoría de los especialistas combinan varios factores. Lo q
 ## Para saber más
 
 - Amiano Marcelino, *Historia* (Akal / Gredos); Lactancio, *Sobre la muerte de los perseguidores*; Eusebio de Cesarea, *Vida de Constantino* (Gredos); Hidacio, *Crónica*; Orosio, *Historias contra los paganos* (Gredos); Procopio, *Historia de las guerras* (Gredos).
-- Averil Cameron, *El Bajo Imperio romano (284-430 d.C.)*, Encuentro, 2001.
+- Averil Cameron, *El Bajo Imperio romano (284-430 d.C.)*, Encuentro (orig. 1993).
 - Javier Arce, *El último siglo de la España romana (284-409)*, Alianza, 1982, y *Esperando a los árabes. Los visigodos en Hispania (507-711)*, Marcial Pons, 2011.
 - Santiago Castellanos, *Constantino. Crónica de un emperador*, Debate, 2010.
 - Paul Veyne, *El sueño de Constantino*, Paidós, 2008.

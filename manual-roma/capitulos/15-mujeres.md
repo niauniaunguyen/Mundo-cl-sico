@@ -73,7 +73,7 @@ La religión era el ámbito en el que las mujeres tenían más presencia públic
 
 ## 15.7 Qué dicen los especialistas
 
-- **Sarah B. Pomeroy**, *Diosas, rameras, esposas y esclavas* (Akal, 1987; orig. 1975): el libro que fundó los estudios sobre las mujeres en la Antigüedad.
+- **Sarah B. Pomeroy**, *Diosas, rameras, esposas y esclavas* (Akal; orig. 1975): el libro que fundó los estudios sobre las mujeres en la Antigüedad.
 - **Mary R. Lefkowitz y Maureen B. Fant**, *Women's Life in Greece and Rome: A Source Book in Translation* (1982, 4.ª ed. 2016): una antología de fuentes.
 - **Jane F. Gardner**, *Women in Roman Law and Society* (1986).
 - **Suzanne Dixon**, *Reading Roman Women* (2001): cómo leer las fuentes masculinas sobre las mujeres.

@@ -26,7 +26,7 @@ La bibliografía sobre Roma es inmensa: cada año se publican miles de libros y 
 - ★ **Mary Beard** (Cambridge), *SPQR. Una historia de la antigua Roma* (Crítica, 2016). Brillante, crítica y accesible; de los orígenes al 212 d.C.
 - ★ **Pierre Grimal**, *La civilización romana* (Paidós, 1999; orig. 1960). Clásico francés sobre la vida y la mentalidad.
 - **Juan Manuel Roldán Hervás**, *Historia de Roma* (Ediciones Universidad de Salamanca, 1995). Manual universitario español de referencia.
-- **J. M. Roldán, J. M. Blázquez y A. del Castillo**, *Historia de Roma* (2 vols., Cátedra, 1989-1995).
+- **J. M. Roldán, J. M. Blázquez y A. del Castillo**, *Historia de Roma* (2 vols., Cátedra; el vol. II, *El Imperio romano (siglos I-III)*, es de 1989).
 - **F. J. Lomas Salmonte y P. López Barja de Quiroga**, *Historia de Roma* (Akal, 2004).
 - **Gonzalo Bravo**, *Historia de la Roma antigua* (Alianza, 1998).
 - **Theodor Mommsen**, *Historia de Roma* (1854-1856; varias eds. esp.). Premio Nobel de Literatura 1902.
@@ -47,7 +47,7 @@ La bibliografía sobre Roma es inmensa: cada año se publican miles de libros y 
 - **Arthur Eckstein**, *Mediterranean Anarchy, Interstate War, and the Arrival of Rome* (2006).
 - **Ernst Badian**, *Foreign Clientelae* (1958); *Publicans and Sinners* (1972).
 - **Keith Hopkins**, *Conquerors and Slaves* (1978).
-- **Adrian Goldsworthy**, *Las guerras púnicas* (Ariel, 2002); *César* (La Esfera de los Libros, 2007).
+- **Adrian Goldsworthy**, *La caída de Cartago. Las guerras púnicas, 265-146 a.C.* (Ariel, 2002); *César* (La Esfera de los Libros, 2007).
 - **Serge Lancel**, *Aníbal* (Crítica, 1997); **Pedro Barceló**, *Aníbal de Cartago* (Alianza, 2000); **Richard Miles**, *Cartago debe ser destruida* (Pasado & Presente, 2011).
 - **Ronald Syme**, *La revolución romana* (Taurus, 1989; Crítica, 2010).
 - **Erich Gruen**, *The Last Generation of the Roman Republic* (1974).
@@ -83,7 +83,7 @@ La bibliografía sobre Roma es inmensa: cada año se publican miles de libros y 
 
 - ★ **Peter Brown**, *El mundo en la Antigüedad tardía* (Taurus, 1989; orig. 1971).
 - **A. H. M. Jones**, *The Later Roman Empire 284-602* (1964).
-- **Averil Cameron**, *El Bajo Imperio romano (284-430 d.C.)* (Encuentro, 2001).
+- **Averil Cameron**, *El Bajo Imperio romano (284-430 d.C.)* (Encuentro; orig. 1993).
 - ★ **Peter Heather**, *La caída del Imperio romano* (Crítica, 2006).
 - ★ **Bryan Ward-Perkins**, *La caída de Roma y el fin de la civilización* (Espasa, 2007).
 - **Guy Halsall**, *Barbarian Migrations and the Roman West, 376-568* (2007).
@@ -127,7 +127,7 @@ La bibliografía sobre Roma es inmensa: cada año se publican miles de libros y 
 - **Antonio García y Bellido**, *España y los españoles hace dos mil años* (1945); *Arte romano* (CSIC, 1955).
 - **José María Blázquez**, *Historia económica de la Hispania romana* (1978).
 - ★ **Leonard A. Curchin**, *España romana: conquista y asimilación* (Gredos, 1996).
-- **John S. Richardson**, *Hispania y los romanos* (Crítica, 1998).
+- **John S. Richardson**, *Hispania y los romanos* (Crítica, 1994).
 - **Julio Mangas**, *Esclavos y libertos en la España romana* (1971).
 - **Patrick Le Roux**, *Romains d'Espagne* (1995).
 - **José Remesal Rodríguez**, *La annona militaris y la exportación de aceite bético a Germania* (1986).
@@ -140,7 +140,7 @@ La bibliografía sobre Roma es inmensa: cada año se publican miles de libros y 
 - **Ramsay MacMullen**, *Roman Social Relations* (1974).
 - **Richard Saller**, *Personal Patronage under the Early Empire* (1982); *Patriarchy, Property and Death in the Roman Family* (1994).
 - **Andrew Wallace-Hadrill** (ed.), *Patronage in Ancient Society* (1989).
-- **Paul Veyne**, *El pan y el circo* (Paidós); «El Imperio romano», en *Historia de la vida privada*, vol. 1 (Taurus, 1987).
+- **Paul Veyne**, *El pan y el circo* (orig. *Le pain et le cirque*, 1976); «El Imperio romano», en *Historia de la vida privada*, vol. 1 (Taurus, 1987).
 - ★ **Robert Knapp**, *Los olvidados de Roma* (Ariel, 2011).
 - **Keith Hopkins**, *Death and Renewal* (1983).
 - **Walter Scheidel y Steven Friesen**, «The Size of the Economy and the Distribution of Income in the Roman Empire» (*JRS* 99, 2009).
@@ -151,7 +151,7 @@ La bibliografía sobre Roma es inmensa: cada año se publican miles de libros y 
 - **Christian Laes**, *Children in the Roman Empire* (2011).
 - **Tim Parkin**, *Demography and Roman Society* (1992); *Old Age in the Roman World* (2003).
 - **Jane F. Gardner**, *Women in Roman Law and Society* (1986).
-- ★ **Sarah B. Pomeroy**, *Diosas, rameras, esposas y esclavas* (Akal, 1987).
+- ★ **Sarah B. Pomeroy**, *Diosas, rameras, esposas y esclavas* (Akal; orig. 1975).
 - **Mary R. Lefkowitz y Maureen B. Fant**, *Women's Life in Greece and Rome* (4.ª ed., 2016).
 - **Emily Hemelrijk**, *Matrona Docta* (1999); *Hidden Lives, Public Personae* (2015).
 - **Patricia González Gutiérrez**, *Soror. Mujeres en Roma* (Desperta Ferro, 2021).
@@ -159,7 +159,7 @@ La bibliografía sobre Roma es inmensa: cada año se publican miles de libros y 
 - **Sandra Joshel**, *Slavery in the Roman World* (2010).
 - **Henrik Mouritsen**, *The Freedman in the Roman World* (2011).
 - **Kyle Harper**, *Slavery in the Late Roman World* (2011); *From Shame to Sin* (2013).
-- **Pedro López Barja de Quiroga**, *Historia de la manumisión en Roma* (Gredos, 2007).
+- **Pedro López Barja de Quiroga**, *Historia de la manumisión en Roma. De los orígenes a los Severos* (Universidad Complutense, *Gerión* Anejos 11, 2007).
 - **Craig Williams**, *Roman Homosexuality* (1999, 2010); **Amy Richlin**, *The Garden of Priapus* (1983); **Thomas McGinn**, *Prostitution, Sexuality, and the Law in Ancient Rome* (1998).
 
 ## 8. Vida cotidiana
@@ -179,7 +179,7 @@ La bibliografía sobre Roma es inmensa: cada año se publican miles de libros y 
 - **Emily Gowers**, *The Loaded Table* (1993); **Andrew Dalby**, *Empire of Pleasures* (2000); **Peter Garnsey**, *Food and Society in Classical Antiquity* (1999); **Sally Grainger y Christopher Grocock**, *Apicius* (2006).
 - **Judith L. Sebesta y Larissa Bonfante** (eds.), *The World of Roman Costume* (1994); **Kelly Olson**, *Dress and the Roman Woman* (2008).
 - **Valerie Hope**, *Roman Death* (2009); **J. M. C. Toynbee**, *Death and Burial in the Roman World* (1971).
-- **Thomas Wiedemann**, *Emperors and Gladiators* (1992); **Alison Futrell**, *Blood in the Arena* (1997); **Donald Kyle**, *Spectacles of Death in Ancient Rome* (1998); **Keith Hopkins y Mary Beard**, *El Coliseo* (Planeta, 2006); **Alfonso Mañas**, *Gladiadores* (Ariel, 2013).
+- **Thomas Wiedemann**, *Emperors and Gladiators* (1992); **Alison Futrell**, *Blood in the Arena* (1997); **Donald Kyle**, *Spectacles of Death in Ancient Rome* (1998); **Keith Hopkins y Mary Beard**, *El Coliseo* (Crítica, 2024; orig. 2005); **Alfonso Mañas**, *Gladiadores* (Ariel, 2013).
 - **Lionel Casson**, *Travel in the Ancient World* (1974); *Las bibliotecas del mundo antiguo* (Bellaterra, 2003).
 - **Henri-Irénée Marrou**, *Historia de la educación en la Antigüedad* (Akal, 1985); **Stanley Bonner**, *Education in Ancient Rome* (1977); **William V. Harris**, *Ancient Literacy* (1989).
 - **Vivian Nutton**, *Ancient Medicine* (2004, 2013); **Ralph Jackson**, *Doctors and Diseases in the Roman Empire* (1988); **Susan Mattern**, *The Prince of Medicine* (2013).
@@ -272,9 +272,9 @@ Estudios más concretos que se mencionan en los capítulos, ordenados por temas.
 
 ### Religión
 - **Ittai Gradel**, *Emperor Worship and Roman Religion* (2002).
-- **Roger Beck**, *The Religion of the Mithras Cult in the Roman Empire* (2006); **David Ulansey**, *Los orígenes del culto mitraico* (Trotta, 1998; orig. 1989).
+- **Roger Beck**, *The Religion of the Mithras Cult in the Roman Empire* (2006); **David Ulansey**, *The Origins of the Mithraic Mysteries* (1989).
 - **G. E. M. de Ste. Croix**, «Why Were the Early Christians Persecuted?» (*Past & Present*, 1963); **Candida Moss**, *The Myth of Persecution* (2013); **Bart D. Ehrman**, *The Triumph of Christianity* (2018).
-- **En español:** **Santiago Montero Herrero**, *Diccionario de adivinos, magos y astrólogos de la Antigüedad* (Trotta, 1997); **Francisco Marco Simón**, sobre la religión celtibérica; **Blanca García Fernández-Albalat**, *Guerra y religión en la Gallaecia y la Lusitania antiguas* (1990); **Antonio Piñero**, sobre los orígenes del cristianismo; **Manuel Sotomayor**, sobre el cristianismo en la Hispania romana; **Josep Vilella**, sobre Prisciliano y los concilios hispanos.
+- **En español:** **Santiago Montero Herrero**, *Diccionario de adivinos, magos y astrólogos de la Antigüedad* (Trotta, 1997); **Francisco Marco Simón**, sobre la religión celtibérica; **Blanca García Fernández-Albalat**, *Guerra y religión en la Gallaecia y la Lusitania antiguas* (Ediciós do Castro, 1990); **Antonio Piñero**, sobre los orígenes del cristianismo; **Manuel Sotomayor**, sobre el cristianismo en la Hispania romana; **Josep Vilella**, sobre Prisciliano y los concilios hispanos.
 
 ### Literatura y arte
 - **Stephen Greenblatt**, *El giro* (Crítica, 2012), sobre el redescubrimiento de Lucrecio.

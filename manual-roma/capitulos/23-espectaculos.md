@@ -122,10 +122,10 @@ El juego de este repositorio recrea funciones de Plauto y Terencio en los teatro
 
 - **Los gladiadores y el anfiteatro.** **Keith Hopkins**, «Murderous Games», en *Death and Renewal* (1983); **Thomas Wiedemann**, *Emperors and Gladiators* (1992); **Alison Futrell**, *Blood in the Arena: The Spectacle of Roman Power* (1997); **Donald G. Kyle**, *Spectacles of Death in Ancient Rome* (1998); **Georges Ville**, *La gladiature en Occident des origines à la mort de Domitien* (1981), el estudio de referencia; **Garrett Fagan**, *The Lure of the Arena: Social Psychology and the Crowd at the Roman Games* (2011).
 - **Las ejecuciones.** **Kathleen Coleman**, «Fatal Charades: Roman Executions Staged as Mythological Enactments» (*Journal of Roman Studies* 80, 1990), y su edición comentada del *Libro de los espectáculos* de Marcial (2006).
-- **El Coliseo.** **Keith Hopkins y Mary Beard**, *El Coliseo* (Planeta, 2006; orig. 2005), una historia del edificio y de los mitos modernos sobre él.
+- **El Coliseo.** **Keith Hopkins y Mary Beard**, *El Coliseo* (Crítica, 2024; orig. 2005), una historia del edificio y de los mitos modernos sobre él.
 - **El circo.** **John H. Humphrey**, *Roman Circuses: Arenas for Chariot Racing* (1986), el estudio arquitectónico de referencia; **Fik Meijer**, *Chariot Racing in the Roman Empire* (2010).
 - **El teatro.** **Richard C. Beacham**, *The Roman Theatre and Its Audience* (1991).
-- **El ocio en general.** **Paul Veyne**, *El pan y el circo* (Paidós); **Jerry Toner**, *Leisure and Ancient Rome* (1995).
+- **El ocio en general.** **Paul Veyne**, *El pan y el circo* (orig. *Le pain et le cirque*, 1976); **Jerry Toner**, *Leisure and Ancient Rome* (1995).
 - **En español.** **Alfonso Mañas Bastida**, *Gladiadores. El gran espectáculo de Roma* (Ariel, 2013); **Fernando Lillo Redonet**, sobre el cine de gladiadores y su uso didáctico; los congresos de Mérida sobre el anfiteatro y el circo romanos, dirigidos por **José María Álvarez Martínez** y **Trinidad Nogales**.
 
 ## Para saber más

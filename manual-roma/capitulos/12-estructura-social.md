@@ -100,7 +100,7 @@ El **patronazgo** era una relación personal, desigual y recíproca, entre un po
 
 - **Ronald Syme** (*La revolución romana*, 1939) y **Friedrich Münzer** (*Römische Adelsparteien und Adelsfamilien*, 1920): la política vista a través de las familias y sus alianzas matrimoniales y políticas, el método llamado **prosopografía**.
 - **Richard Saller**, *Personal Patronage under the Early Empire* (1982); **Andrew Wallace-Hadrill** (ed.), *Patronage in Ancient Society* (1989).
-- **Paul Veyne**, *El pan y el circo* (Paidós, 2015; orig. 1976): el evergetismo como sistema de redistribución y de prestigio, que no se explica solo por el cálculo político.
+- **Paul Veyne**, *El pan y el circo* (orig. *Le pain et le cirque*, 1976): el evergetismo como sistema de redistribución y de prestigio, que no se explica solo por el cálculo político.
 - **Peter Garnsey**, *Social Status and Legal Privilege in the Roman Empire* (1970): la desigualdad ante la ley y el origen de la distinción entre *honestiores* y *humiliores*.
 - **Ramsay MacMullen**, *Roman Social Relations 50 B.C. to A.D. 284* (1974): una visión desde abajo, muy atenta a los desprecios de clase de las élites.
 - **Robert Knapp**, *Los olvidados de Roma: prostitutas, forajidos, esclavos, gladiadores y gente corriente* (Ariel, 2011).
