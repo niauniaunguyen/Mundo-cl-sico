@@ -1,0 +1,162 @@
+// ============================================================ PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento)
+// Para medir el juego en el ordenador de quien juega (el entorno de pruebas automático no tiene tarjeta gráfica y no sirve para los FPS).
+// Recorre varios sitios del modo actual, mide en cada uno los FPS (media y 1 % más lento), el tiempo de dibujo, las llamadas de dibujo,
+// los triángulos, la memoria y las funciones del bucle que más tardan (PROFT, 128); prueba qué ajuste ayuda más (sombras, efectos de luz,
+// resolución, número de personas detalladas); hace capturas de los personajes de cerca, y al final ofrece descargar un informe en HTML.
+// La primera vez recarga la página para que el medidor de funciones (128) quede activo desde el arranque; después empieza sola al jugar.
+const RND={on:false,step:'',log:[],shots:[],ab:[],box:null,rT:0,rN:0,rMax:0,fT:0,fN:0};
+// todo el fotograma del juego (lógica + dibujo): lo que falta hasta el tiempo entre imágenes es la gráfica o el navegador
+{const f=frame;frame=function(){if(!RND.on&&!RND.meas)return f.apply(this,arguments);const t=performance.now();try{return f.apply(this,arguments);}catch(e){rndErr(e,'fotograma');throw e;}finally{RND.fT+=performance.now()-t;RND.fN++;}};}
+// errores durante la prueba (séptimo informe: en dos mecánicas el fotograma no llegaba a dibujar, 45 «imágenes»/s con 0 ms de dibujo)
+RND.errs=new Map();RND.errAt='';
+function rndErr(e,where){try{const st=String(e&&e.stack||'').split('\n').slice(1,4).map(l=>l.trim().replace(/^at /,'').replace(/\(?(https?:)?[^\s()]*\/([^/\s()]+):(\d+):(\d+)\)?/,'@$3:$4')).join(' < ');
+  const k=(where||'')+': '+String(e&&e.message||e).slice(0,160)+(st?' · '+st.slice(0,240):'');const E=RND.errs.get(k)||{n:0,en:RND.errAt||RND.step||''};E.n++;RND.errs.set(k,E);}catch(x){}}
+addEventListener('error',ev=>{if(RND.on||RND.meas)rndErr(ev.error||ev.message,'página');});
+// pérdida del contexto gráfico (Windows reinicia la tarjeta tras un tirón largo): mientras está perdido, three no dibuja nada
+RND.ctx=[];try{const C=renderer.domElement;C.addEventListener('webglcontextlost',()=>{RND.ctxLost=(RND.ctxLost||0)+1;RND.ctx.push(['perdido',RND.errAt||'',Math.round(performance.now()/1000)]);},false);
+  C.addEventListener('webglcontextrestored',()=>{RND.ctx.push(['recuperado',RND.errAt||'',Math.round(performance.now()/1000)]);},false);}catch(e){}
+function rndFlag(v){try{if(v===undefined)return localStorage.getItem('nostos-rend');if(v)localStorage.setItem('nostos-rend',v);else localStorage.removeItem('nostos-rend');}catch(e){return null;}}
+// tiempo que tarda cada orden de dibujo (lo que la CPU pasa preparando el fotograma para la tarjeta gráfica)
+{const f=renderer.render.bind(renderer);renderer.render=function(s,c){if(!RND.on&&!RND.meas)return f(s,c);const t=performance.now();f(s,c);const d=performance.now()-t;RND.rT+=d;RND.rN++;if(d>RND.rMax)RND.rMax=d;};}
+const rndWait=ms=>new Promise(r=>setTimeout(r,ms));
+function rndBanner(t){if(!RND.box){RND.box=document.createElement('div');RND.box.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:rgba(30,22,14,.92);color:#f3e6c8;font:15px Georgia,serif;padding:10px 16px;border-radius:8px;border:1px solid #b8955a;max-width:90vw;text-align:center;pointer-events:none';document.body.appendChild(RND.box);}RND.box.innerHTML=t;RND.box.hidden=!t;}
+function rndSys(){const o={pantalla:innerWidth+'×'+innerHeight,pixeles:(window.devicePixelRatio||1)+' (juego: '+renderer.getPixelRatio()+')',nucleos:navigator.hardwareConcurrency||'?',memoriaGB:navigator.deviceMemory||'?',navegador:navigator.userAgent,modo:MODE,tactil:typeof isTouch!=='undefined'&&isTouch,ligero:!!(typeof ACC!=='undefined'&&ACC.lite)};
+  try{const gl=renderer.getContext(),x=gl.getExtension('WEBGL_debug_renderer_info');o.grafica=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);o.webgl2=!!renderer.capabilities.isWebGL2;}catch(e){}
+  try{o.detalle=typeof GQ!=='undefined'?GQ.q:'?';o.efectosLuz=typeof GFX!=='undefined'?!!GFX.on:'?';o.sombras=renderer.shadowMap.enabled&&sun.castShadow;o.personasDetalladas=BP.K;}catch(e){}
+  try{o.nivel=k9Tier()+(ACC.tierSet?' (elegido a mano)':ACC.tierFps?' (medido: '+ACC.tierFps+' imágenes/s)':'');o.graficaModesta=!!ACC.gpuWeak;}catch(e){}
+  // plan 30 fps (7/12): la dirección y si la fusión de casas por zonas (353) está encendida, para comparar pruebas
+  try{o.direccion=location.search||'(sin parámetros)';o.casasFundidas=zfOn()?'sí (ciudad horneada)':'no';o.cambiosNuevos=[tnReport(),pmReport(),pslReport(),(typeof ilReport==='function'?ilReport():''),(typeof ecReport==='function'?ecReport():''),(typeof hcReport==='function'?hcReport():''),(typeof nbReport==='function'?nbReport():''),(typeof pczReport==='function'?pczReport():''),(typeof gmbReport==='function'?gmbReport():''),(typeof ruhReport==='function'?ruhReport():''),(typeof mtuReport==='function'?mtuReport():''),(typeof cptReport==='function'?cptReport():''),(typeof gpuReport==='function'?gpuReport():''),(typeof bqReport==='function'?bqReport():''),(typeof pdReport==='function'?pdReport():''),(typeof gccReport==='function'?gccReport():''),(typeof aviReport==='function'?aviReport():''),(typeof fz2Report==='function'?fz2Report():'')].join(' · ')+(/[?&]nuevo=0/.test(location.search)?' (apagados con ?nuevo=0)':'');}catch(e){}return o;}
+// mide 'ms' milisegundos: fotogramas reales (requestAnimationFrame), dibujo, llamadas, triángulos, memoria, gente y funciones lentas
+// 12/12: ¿cuánto cuesta al navegador pintar la interfaz encima del juego? Se ocultan todos los elementos de la página salvo el lienzo
+function rndHud(on){const C=renderer.domElement;if(!on){RND.hud=[];for(let a=C;a&&a!==document.body;a=a.parentElement){const P=a.parentElement;if(!P)break;for(const e of P.children){if(e===a||e.tagName==='SCRIPT'||e.tagName==='STYLE')continue;RND.hud.push([e,e.style.getPropertyValue('display'),e.style.getPropertyPriority('display')]);e.style.setProperty('display','none','important');}}}
+  else{for(const[e,v,pr]of RND.hud||[]){if(v)e.style.setProperty('display',v,pr);else e.style.removeProperty('display');}RND.hud=[];}}
+function rndMeasure(ms,until){return new Promise(res=>{let gOn=null;try{if(K11G.ok){gOn=K11G.on;K11G.on=true;K11G.n=0;}}catch(e){}const F=[];let last=performance.now();const t0=last;let r0dur=0;RND.rT=0;RND.rN=0;RND.rMax=0;RND.fT=0;RND.fN=0;try{profReset();}catch(e){}try{if(typeof dsgStart==='function')dsgStart();}catch(e){}let calls=0,tris=0,n=0;
+  const tick=()=>{const now=performance.now();F.push(now-last);last=now;try{calls+=renderer.info.render.calls;tris+=renderer.info.render.triangles;n++;}catch(e){}
+    if(until?(until()&&now-t0<ms):now-t0<ms){requestAnimationFrame(tick);return;}r0dur=now-t0;
+    const s=(F.length>1?F.slice(1):F).sort((a,b)=>a-b),avg=s.reduce((a,b)=>a+b,0)/Math.max(1,s.length),p99=s[Math.floor(s.length*0.99)]||avg,p50=s[Math.floor(s.length/2)]||avg;
+    const r={fps:+(1000/avg).toFixed(1),fpsMediana:+(1000/p50).toFixed(1),fps1pc:+(1000/p99).toFixed(1),msMedio:+avg.toFixed(1),msPeor:+(s[s.length-1]||0).toFixed(0),fotogramas:s.length,
+      dibujoMs:+(RND.rT/Math.max(1,RND.fN||RND.rN)).toFixed(1),bucleMs:+(RND.fT/Math.max(1,RND.fN)).toFixed(1),dibujosPorImagen:+(RND.rN/Math.max(1,RND.fN)).toFixed(1),dibujoMaxMs:+RND.rMax.toFixed(0),llamadas:Math.round(calls/Math.max(1,n)),triangulosK:Math.round(tris/Math.max(1,n)/1000)};
+    try{r.geometrias=renderer.info.memory.geometries;r.texturas=renderer.info.memory.textures;r.programas=(renderer.info.programs||[]).length;}catch(e){}
+    try{if(performance.memory)r.memoriaMB=Math.round(performance.memory.usedJSHeapSize/1048576);}catch(e){}
+    try{let v=0,bp=0;scene.traverseVisible(o=>{if(o.isSkinnedMesh)v++;});r.mallasConEsqueleto=v;r.personasModeloNuevo=BP.list?BP.list.filter(g=>g.visible).length:0;r.caminantes=walkers.length;}catch(e){}
+    r.duracionS=+(r0dur/1000).toFixed(1);try{r.funcionesLentas=profReport(8);}catch(e){}
+    try{if(gOn!==null){if(K11G.n>3)r.graficaMs=+K11G.ms.toFixed(1);K11G.on=gOn;}}catch(e){}
+    try{if(typeof dsgStop==='function')r.tiempos=dsgStop();}catch(e){}   // 359: en qué se va el fotograma
+    res(r);};requestAnimationFrame(tick);});}
+// captura del lienzo justo después de dibujarse (en el mismo fotograma; sin conservar el búfer)
+function rndShot(name,w){return new Promise(res=>{requestAnimationFrame(()=>{requestAnimationFrame(()=>{try{const c=renderer.domElement;w=w||480;const h=Math.round(c.height/c.width*w),t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').drawImage(c,0,0,w,h);RND.shots.push({name,img:t.toDataURL('image/jpeg',0.72)});}catch(e){}res();});});});}
+function rndStations(){const P=PLACES||[],pick=[],re=MODE==='roma'?[/colis|anfit|flavi/i,/palat/i,/campo|marte|pante/i,/capit/i,/emporio|tiber|puerto/i]:[/^agora$/i,/^agora/i,/^(acropolis|parten)/i,/pire/i,/cerami|dipil/i,/pnyx|pnix/i,/academ|liceo/i];
+  if(MODE!=='roma'&&typeof AG!=='undefined')pick.push({id:'agora',name:'Ágora',x:AG.x,z:AG.z});   // el Ágora no es un «place»
+  // En Roma, el equivalente es la plaza del Foro Romano (no hay «place» con ese nombre: /^foro/ cogía el Foro de Augusto); se mide desde los Rostra, 25 m hacia la plaza
+  if(MODE==='roma'){const r=P.find(q=>q.id==='ro_rostra');if(r)pick.push({id:'foro',name:'Foro Romano',x:r.x+25,z:r.z});}
+  const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');   // «Ágora» y «Dípilon» llevan tilde (antes salía el Acrocorinto en lugar de la Acrópolis)
+  for(const r of re){const p=P.find(q=>r.test(nrm(q.id))||r.test(nrm(q.name)));if(p&&!pick.includes(p))pick.push(p);}
+  for(const p of P){if(pick.length>=5)break;if(!pick.includes(p)&&Math.abs(p.x)<7000&&Math.abs(p.z)<7000)pick.push(p);}return pick.slice(0,6);}
+function rndGo(p,off,yawTo){const Pl=player;Pl.x=p.x+off[0];Pl.z=p.z+off[1];const dx=(yawTo?yawTo.x:p.x)-Pl.x,dz=(yawTo?yawTo.z:p.z)-Pl.z;Pl.yaw=Math.atan2(-dx,-dz);Pl.pitch=0.03;try{Pl.feet=floorAt(Pl.x,Pl.z);}catch(e){}try{closeDialog();}catch(e){}}
+// prueba doble (11/12): «todo» = como está; «sinHoy» = sin la gente completa solo de cerca (373) ni el recorte de las aves (351);
+// «sinNada» = además sin las piezas diminutas ni el recorte de las casas detalladas (372, lo del 10/12)
+function rndDbl(){const G=typeof GCC!=='undefined'?GCC:{},A=typeof AVI!=='undefined'?AVI:{},P=typeof PDZ!=='undefined'?PDZ:{};
+  return [['todo','Todo puesto',()=>{},()=>{}],['sinHoy','Sin lo de hoy (gente completa solo de cerca, aves recortadas)',()=>{G.off=1;A.allLod=1;},()=>{delete G.off;delete A.allLod;}],
+    ['sinNada','Sin lo de hoy ni lo de ayer (además, casas detalladas y piezas diminutas como antes)',()=>{G.off=1;A.allLod=1;P.off=1;},()=>{delete G.off;delete A.allLod;delete P.off;}]];}
+function rndDblTable(esc){const L=RND.log.filter(r=>r&&r.dbl&&r.dbl.todo);if(!L.length)return '';const C=rndDbl(),f=(r)=>r?(r.fps+' · '+(r.graficaMs===undefined?'—':r.graficaMs)+' · '+(r.triangulosK===undefined?'—':r.triangulosK)):'—';
+  const avg=(k,q)=>{const v=L.map(r=>r.dbl[k]&&+r.dbl[k][q]).filter(x=>isFinite(x));return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:'—';};
+  return '<h2>Prueba doble: lo de ayer y lo de hoy, sitio a sitio</h2><p>En cada sitio, tres medidas de 6 s seguidas (el orden cambia de un sitio a otro). En cada casilla: FPS medios · gráfica (ms) · triángulos (miles). Lo que aporta lo de hoy = «Todo puesto» − «Sin lo de hoy»; lo que aporta lo de ayer = «Sin lo de hoy» − «Sin lo de hoy ni lo de ayer».</p><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Sitio</th>'+C.map(c=>'<th>'+esc(c[1])+'</th>').join('')+'</tr>'+
+    L.map(r=>'<tr><td>'+esc(r.sitio)+'</td>'+C.map(c=>'<td>'+f(r.dbl[c[0]])+'</td>').join('')+'</tr>').join('')+
+    '<tr><td><b>Media</b></td>'+C.map(c=>'<td><b>'+avg(c[0],'fps')+' · '+avg(c[0],'graficaMs')+' · '+avg(c[0],'triangulosK')+'</b></td>').join('')+'</tr></table>';}
+async function rndRun(){if(RND.on)return;RND.on=true;RND.log=[];RND.shots=[];RND.ab=[];const sys=rndSys(),h0=clock.h;rndFlag('');
+  try{
+    rndBanner('Prueba de rendimiento: espera a que carguen los personajes… <b>No toques nada.</b>');
+    for(let i=0;i<40&&!(BP.ready&&(!BPH.N||Object.keys(BPH.tpl).length>=3));i++)await rndWait(1500);
+    const st=rndStations();
+    for(let i=0;i<st.length;i++){const p=st[i];RND.errAt='sitio: '+(p.name||p.id);rndBanner('Prueba de rendimiento · sitio '+(i+1)+' de '+st.length+': '+(p.name||p.id)+'<br>No toques nada.');
+      clock.h=11;rndGo(p,[18,18]);await rndWait(10000);const r=await rndMeasure(8000);r.sitio=p.name||p.id;RND.log.push(r);await rndShot(r.sitio,420);
+      // prueba doble (11/12): en cada sitio, lo de hoy y lo de ayer quitados por turnos, con el orden cambiado de un sitio a otro
+      try{r.dbl={};const C=rndDbl(),ord=i%3===0?[0,1,2]:i%3===1?[1,2,0]:[2,0,1];for(const j of ord){const[k,,on,off]=C[j];RND.errAt='prueba doble: '+(p.name||p.id)+' · '+k;rndBanner('Prueba de rendimiento · sitio '+(i+1)+' de '+st.length+': '+(p.name||p.id)+' · parte '+(j+1)+' de 3<br>No toques nada.');
+        try{on();await rndWait(2500);r.dbl[k]=await rndMeasure(6000);}finally{off();}await rndWait(800);}}catch(e){}}
+    // ¿qué ajuste ayuda más? En el primer sitio, cada cambio por separado y luego todos juntos
+    const p0=st[0];if(p0){rndGo(p0,[18,18]);await rndWait(4000);rndBanner('Prueba de rendimiento · comparando ajustes…<br>No toques nada.');
+      const base=await rndMeasure(6000);RND.ab.push(['Como está ahora',base]);
+      const pr=renderer.getPixelRatio(),sh=sun.castShadow,gf=typeof GFX!=='undefined'?GFX.on:false,k=BP.K;
+      const tests=[['Sin sombras',()=>{sun.castShadow=false;},()=>{sun.castShadow=sh;}],['Sin efectos de luz',()=>{if(typeof GFX!=='undefined')GFX.on=false;},()=>{if(typeof GFX!=='undefined')GFX.on=gf;}],
+        ['Resolución más baja (×0,75)',()=>{renderer.setPixelRatio(pr*0.75);},()=>{renderer.setPixelRatio(pr);}],['Menos personas detalladas (20)',()=>{BP.K=Math.min(k,20);},()=>{BP.K=k;}],
+        ['Sin la interfaz (botones, brújula y mapa ocultos)',()=>{rndHud(false);},()=>{rndHud(true);}],['Niebla cerca (450 m)',()=>{RND.fog0=ACC.fogD;ACC.fogD=450;},()=>{if(RND.fog0)ACC.fogD=RND.fog0;else delete ACC.fogD;}],['Niebla muy cerca (300 m)',()=>{RND.fog0=ACC.fogD;ACC.fogD=300;},()=>{if(RND.fog0)ACC.fogD=RND.fog0;else delete ACC.fogD;}],['Lo oculto, otra vez en la escena (como antes)',()=>{ECZ.hid=0;},()=>{delete ECZ.hid;}],['Gente en las calles: mucha',()=>{RND.cr0=ACC.crowd;ACC.crowd='mucha';},()=>{if(RND.cr0)ACC.crowd=RND.cr0;else delete ACC.crowd;}],['Casas y rótulos como antes (una lista por zona)',()=>{CPT.off=1;RUH.off=1;},()=>{delete CPT.off;delete RUH.off;}],['Piezas diminutas como antes (todas dibujadas)',()=>{PDZ.off=1;},()=>{delete PDZ.off;}],['Gente animada como antes (huesos)',()=>{GPU.off=1;},()=>{delete GPU.off;}],['Personas a la vista: todas (sin límite)',()=>{RND.pd0=ACC.peopleD;ACC.peopleD=-1;},()=>{if(RND.pd0)ACC.peopleD=RND.pd0;else delete ACC.peopleD;}],
+        ['Sin el minimapa',()=>{ILG.noMini=1;$('mini').style.visibility='hidden';},()=>{ILG.noMini=0;$('mini').style.visibility='';}],
+        ['Sin la brújula',()=>{ILG.noComp=1;$('compass').style.visibility='hidden';},()=>{ILG.noComp=0;$('compass').style.visibility='';}],
+        [ILG.on?'Interfaz ligera quitada (como antes)':'Interfaz ligera puesta',()=>{ILG.off=ILG.on?1:0;if(!ILG.on){ILG.off=0;ILG.force=1;}ilApply();},()=>{ILG.off=0;ILG.force=0;ilApply();}],['Todo lo anterior junto',()=>{sun.castShadow=false;if(typeof GFX!=='undefined')GFX.on=false;renderer.setPixelRatio(pr*0.75);BP.K=Math.min(k,20);},()=>{sun.castShadow=sh;if(typeof GFX!=='undefined')GFX.on=gf;renderer.setPixelRatio(pr);BP.K=k;}]];
+      for(const [n,on,off] of tests){RND.errAt='ajuste: '+n;try{on();await rndWait(2500);RND.ab.push([n,await rndMeasure(6000)]);}finally{off();}await rndWait(1500);}
+      // personajes de cerca (para revisar brazos, barba y ropa en este ordenador)
+      rndBanner('Prueba de rendimiento · fotos de los personajes de cerca…');RND.errAt='fotos de personajes';
+      const Pl=player,fx=-Math.sin(Pl.yaw),fz=-Math.cos(Pl.yaw),sx=Math.cos(Pl.yaw),sz=-Math.sin(Pl.yaw),made=[];
+      const kinds=MODE==='roma'?[['tunicado',{scale:0.85}],['togado',{}],['romana',{}],['legionario',{}]]:[['obrero',{scale:0.85}],['ciudadano',{}],['mujer',{}],['hoplita',{}]];
+      kinds.forEach(([k,c],j)=>{try{const g=bpMake(k,c);if(!g)return;const o=(j-1.5)*0.85,x=Pl.x+fx*2.6+sx*o,z=Pl.z+fz*2.6+sz*o;g.position.set(x,floorAt(x,z),z);g.rotation.y=Pl.yaw;scene.add(g);made.push(g);}catch(e){}});
+      Pl.pitch=0.12;await rndWait(4000);await rndShot('Personajes de cerca (de frente)',900);
+      for(const g of made)g.rotation.y=Pl.yaw+Math.PI*0.5;await rndWait(1500);await rndShot('Personajes de cerca (de lado)',900);
+      for(const g of made)g.rotation.y=Pl.yaw+Math.PI;await rndWait(1500);await rndShot('Personajes de cerca (de espaldas)',900);
+      for(const g of made){scene.remove(g);try{BP_YOUNG&&BP_YOUNG.delete(g);}catch(e){}}}
+  }catch(e){RND.log.push({error:String(e&&e.message||e)});}
+  clock.h=h0;RND.on=false;rndBanner('');rndReport(sys);}
+async function rndReport(sys){const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const cols=['sitio','fps','fps1pc','msPeor','bucleMs','dibujoMs','graficaMs','llamadas','triangulosK','personasModeloNuevo','mallasConEsqueleto','memoriaMB'],cn={sitio:'Sitio',fps:'FPS medios',fps1pc:'FPS en el 1 % peor',msPeor:'Peor fotograma (ms)',bucleMs:'Fotograma del juego (ms)',dibujoMs:'Dibujo (ms)',graficaMs:'Gráfica (ms)',llamadas:'Llamadas de dibujo',triangulosK:'Triángulos (miles)',personasModeloNuevo:'Personas modelo nuevo',mallasConEsqueleto:'Mallas animadas',memoriaMB:'Memoria (MB)'};
+  const tr=r=>'<tr>'+cols.map(c=>'<td>'+esc(r[c]===undefined?'—':r[c])+'</td>').join('')+'</tr>';
+  const html='<!doctype html><meta charset="utf-8"><title>Prueba de rendimiento · Nóstos</title><body style="font-family:Georgia,serif;max-width:980px;margin:auto;padding:16px;background:#f4ede0;color:#2b231c">'+
+    '<h1>Prueba de rendimiento · Nóstos</h1><p>'+new Date().toLocaleString()+'. Sube este archivo a la conversación para que se pueda optimizar el juego para este ordenador.</p>'+
+    '<h2>Ordenador</h2><ul>'+Object.entries(sys).map(([k,v])=>'<li><b>'+esc(k)+'</b>: '+esc(v)+'</li>').join('')+'</ul>'+
+    '<h2>Carga (segundos desde que se abrió la página)</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Momento</th><th>s desde que se abrió</th><th>s desde que se pulsó Historia / Libre</th></tr>'+(()=>{const c=(RND.tl||[]).find(x=>x[0]==='pulsado Historia / Libre'),tc=c?c[1]:null;return (RND.tl||[]).slice().sort((a,b)=>a[1]-b[1]).map(([n,t])=>'<tr><td>'+esc(n)+'</td><td>'+(t/1000).toFixed(1)+'</td><td>'+(tc!==null&&t>=tc?((t-tc)/1000).toFixed(1):'—')+'</td></tr>').join('');})()+'</table>'+
+    '<h2>Vuelo de entrada</h2>'+(RND.vuelo?'<table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Duración (s)</th><th>FPS medios</th><th>FPS en el 1 % peor</th><th>Peor fotograma (ms)</th><th>Fotograma del juego (ms)</th><th>Dibujo (ms)</th><th>Gráfica (ms)</th><th>Llamadas</th><th>Triángulos (miles)</th></tr><tr>'+[RND.vuelo.duracionS,RND.vuelo.fps,RND.vuelo.fps1pc,RND.vuelo.msPeor,RND.vuelo.bucleMs,RND.vuelo.dibujoMs,RND.vuelo.graficaMs,RND.vuelo.llamadas,RND.vuelo.triangulosK].map(v=>'<td>'+esc(v===undefined?'—':v)+'</td>').join('')+'</tr></table><pre style="white-space:pre-wrap;font-size:12px">'+esc(RND.vuelo.funcionesLentas||'')+'</pre>':'<p>'+esc(RND.vueloNo||'No se midió.')+'</p>')+
+    '<h2>Por sitios</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr>'+cols.map(c=>'<th>'+cn[c]+'</th>').join('')+'</tr>'+RND.log.map(tr).join('')+'</table>'+rndDblTable(esc)+(typeof f0Table==='function'?f0Table(RND.log.concat(RND.mec||[]),esc):'')+
+    (RND.mec&&RND.mec.length?'<h2>Mecánicas</h2><p>Cada una: los 3 primeros segundos («entrada»: el tirón de cargar o construir lo nuevo) y luego 7 s moviéndose.</p><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Mecánica</th><th>FPS medios</th><th>FPS en el 1 % peor</th><th>Peor fotograma (ms)</th><th>Entrada: peor fotograma (ms)</th><th>Entrada: FPS</th><th>Sombreadores nuevos</th><th>Fotograma del juego (ms)</th><th>Dibujo (ms)</th><th>Gráfica (ms)</th><th>Llamadas</th><th>Triángulos (miles)</th><th>Mallas animadas</th><th>Nota</th></tr>'+RND.mec.map(r=>'<tr>'+[r.mec,r.fps,r.fps1pc,r.msPeor,r.entradaPeorMs,r.entradaFps,r.programasNuevos,r.bucleMs,r.dibujoMs,r.graficaMs,r.llamadas,r.triangulosK,r.mallasConEsqueleto,r.nota||''].map(v=>'<td>'+esc(v===undefined?'—':v)+'</td>').join('')+'</tr>').join('')+'</table>':'')+
+    '<h2>¿Qué ajuste ayuda más?</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:14px"><tr><th>Ajuste</th><th>FPS medios</th><th>FPS en el 1 % peor</th><th>Dibujo (ms)</th><th>Fotograma del juego (ms)</th><th>Gráfica (ms)</th></tr>'+RND.ab.map(([n,r])=>'<tr><td>'+esc(n)+'</td><td>'+r.fps+'</td><td>'+r.fps1pc+'</td><td>'+r.dibujoMs+'</td><td>'+(r.bucleMs===undefined?'—':r.bucleMs)+'</td><td>'+(r.graficaMs===undefined?'—':r.graficaMs)+'</td></tr>').join('')+'</table>'+
+    '<h2>Funciones que más tardan</h2>'+(typeof SEAL2!=='undefined'?'<p>Sellado de paredes: '+(SEAL2.done?'terminado':'en marcha')+' · pasadas '+(SEAL2.runs||1)+' · zonas '+(SEAL2.zones||1)+' · muros '+(SEAL2.n.box+SEAL2.n.seg+SEAL2.n.circ)+'</p>':'')+(typeof p11Report2==='function'?'<p>'+esc(p11Report2())+'</p>':'')+RND.log.concat(RND.mec||[]).filter(r=>r.sitio||r.funcionesLentas).map(r=>'<h3>'+esc(r.sitio||r.mec||'')+'</h3><pre style="white-space:pre-wrap;font-size:12px">'+esc(r.funcionesLentas||r.error||'')+'</pre>').join('')+
+    (RND.errs&&RND.errs.size?'<h2>Errores durante la prueba</h2><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:12px"><tr><th>Veces</th><th>Dónde estaba la prueba</th><th>Error</th></tr>'+[...RND.errs].sort((a,b)=>b[1].n-a[1].n).slice(0,30).map(([k,E])=>'<tr><td>'+E.n+'</td><td>'+esc(E.en)+'</td><td>'+esc(k)+'</td></tr>').join('')+'</table>':'<h2>Errores durante la prueba</h2><p>Ninguno.</p>')+
+    '<h2>Contexto gráfico</h2>'+(RND.ctx&&RND.ctx.length?'<p>La tarjeta gráfica se reinició durante la prueba (mientras, no se dibuja nada):</p><ul>'+RND.ctx.map(([k,en,t])=>'<li>'+esc(k)+' a los '+t+' s · '+esc(en)+'</li>').join('')+'</ul>':'<p>Sin pérdidas.</p>')+
+    '<h2>Capturas</h2>'+RND.shots.map(s=>'<figure><img src="'+s.img+'" style="max-width:100%"><figcaption>'+esc(s.name)+'</figcaption></figure>').join('')+
+    '<h2>Datos</h2><pre id="datos" style="white-space:pre-wrap;font-size:11px">'+esc(JSON.stringify({sys,carga:RND.tl,vuelo:RND.vuelo||RND.vueloNo,sitios:RND.log,mecanicas:RND.mec||[],ajustes:RND.ab,contexto:RND.ctx||[],errores:[...(RND.errs||new Map())].map(([k,E])=>[E.n,E.en,k])},null,1))+'</pre></body>';
+  const fn='rendimiento_nostos_'+MODE+'.html';
+  const save=async()=>{try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:fn,data:html});return;}}catch(e){}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();};
+  const avg=RND.log.filter(r=>r.fps).map(r=>r.fps);const m=avg.length?(avg.reduce((a,b)=>a+b,0)/avg.length).toFixed(0):'?';
+  const o=eduOverlay('rndBox','Prueba de rendimiento terminada','<p>Media: <b>'+m+' FPS</b> en '+avg.length+' sitios.</p><p>Descarga el informe y súbelo a la conversación: lleva los números de este ordenador y fotos de los personajes de cerca.</p><div id="rndO"></div>');
+  try{$('rndO').appendChild(mgBtn('Descargar el informe',save));}catch(e){}
+  save();}
+// La prueba se prepara recargando la página (así el medidor de funciones de 128 está activo desde el principio y se mide la carga entera).
+// Tras recargar se elige sola la misma época; en la pantalla de inicio se pulsa «Historia» o «Libre» y la prueba mide, por orden: la carga
+// (momentos clave y cuándo llegan los modelos de los personajes), el vuelo de entrada del mochuelo o del águila, y luego los sitios.
+function rndStart(){rndFlag(MODE||'atenas');toast('La página se recargará para preparar la prueba. Cuando aparezcan los botones, pulsa <b>Historia</b> o <b>Libre</b> y no toques nada más.');setTimeout(()=>location.reload(),2200);}
+// botón en la pantalla de inicio (antes de elegir Historia o Libre)
+function rndStartBtn(){const armed=!!rndFlag(),t=armed?'Prueba de rendimiento preparada: pulsa Historia o Libre':'Prueba de rendimiento';
+  try{const S=document.querySelector('#start .startbtns');if(S&&!$('rndStartB')){const b=document.createElement('button');b.id='rndStartB';b.className='ghost';b.textContent=t;b.onclick=()=>{if(!rndFlag())rndStart();};S.appendChild(b);}else if($('rndStartB'))$('rndStartB').textContent=t;}catch(e){}}
+{const f=introStep2;introStep2=function(){const r=f.apply(this,arguments);try{const L=INTRO.el&&INTRO.el.querySelector('.ilinks');if(L&&!L.querySelector('.rndL')){const b=document.createElement('button');b.className='rndL';
+  const armed=!!rndFlag();b.textContent=armed?'Prueba de rendimiento preparada: pulsa Historia o Libre':'Prueba de rendimiento';b.onclick=()=>{if(!rndFlag())rndStart();};L.appendChild(b);}
+  if(rndFlag())rndBanner('Prueba de rendimiento preparada: pulsa <b>Historia</b> o <b>Libre</b> y después no toques nada (unos 8 minutos).');}catch(e){}return r;};}
+setTimeout(rndStartBtn,0);
+// momentos de la carga: se apuntan la primera vez que se cumplen (cada 200 ms)
+RND.tl=[];RND.tlSeen=new Set();
+function rndMark(n,t){if(RND.tlSeen.has(n))return;RND.tlSeen.add(n);RND.tl.push([n,t===undefined?performance.now():t]);}
+function rndPoll(){try{
+  try{for(const[n,t]of PROF.marks)rndMark('arranque: '+n,t);}catch(e){}
+  if($('go')&&!$('go').disabled)rndMark('botones Historia / Libre activos');
+  if(typeof INTRO!=='undefined'&&INTRO.step>=1)rndMark('presentación: botones visibles');
+  try{for(const k of BP_MODE[MODE]||[]){if(BP1.tpl[k])rndMark('personaje '+k+': modelo de una malla');if(BP1.low[k])rndMark('personaje '+k+': versión aligerada');if(BP.tpl&&BP.tpl[k])rndMark('personaje '+k+': modelo por piezas');if(IMB.tex&&IMB.tex[k])rndMark('personaje '+k+': figuras lejanas');}}catch(e){}
+  try{for(const b in PJV[MODE]||{})for(const[v]of PJV[MODE][b]){if(BP1.tpl[v])rndMark('variante '+v+': modelo');if(P8.bake[v]&&P8.bake[v]!=='…')rndMark('variante '+v+': figuras lejanas');}}catch(e){}
+  try{if(BP.ready)rndMark('personajes de Blender listos (BP.ready)');}catch(e){}
+  try{if(Object.keys(BPH.tpl).length>=3)rndMark('cabezas y cuerpos (BPH) listos');}catch(e){}
+  try{if(PJ9.tex&&PJ9.tex.value)rndMark('caras nuevas cargadas');}catch(e){}
+  try{if(PJ9.reg>0)rndMark('primera persona con el acabado nuevo');if(PJ9.reg>=40)rndMark('40 personas con el acabado nuevo');}catch(e){}
+  try{if(BP.list&&BP.list.some(g=>g.visible))rndMark('primera persona de Blender visible');}catch(e){}
+  try{if(AV.tpl)rndMark('aves de Blender (mochuelo, águila…)');}catch(e){}
+  try{if(PJ10.atlas===2)rndMark('atlas único de personajes');}catch(e){}
+  if(typeof ui!=='undefined'&&ui==='play')rndMark('dentro de la partida');
+  try{if(VUELO.on)rndMark('vuelo de entrada: empieza');else if(RND.tlSeen.has('vuelo de entrada: empieza'))rndMark('vuelo de entrada: termina');}catch(e){}
+}catch(e){}}
+// preparada: medir desde la carga, forzar el vuelo de entrada y, al acabar, recorrer los sitios
+if(rndFlag()){RND.poll=setInterval(rndPoll,200);
+  {const f=vueloOK;vueloOK=function(){return rndFlag()?true:f.apply(this,arguments);};}
+  {const f=startGame;startGame=function(){rndMark('pulsado Historia / Libre');rndBanner('Prueba de rendimiento en marcha: <b>no toques nada</b>. Si sale el cuadro del nombre, ciérralo y sigue sin tocar.');return f.apply(this,arguments);};}
+  (async()=>{while(!RND.tlSeen.has('pulsado Historia / Libre'))await rndWait(100);   // el vuelo empieza antes de que ui sea 'play' (quinto informe: no se midió)
+    // el vuelo espera a que se cierre el cuadro del nombre en una partida nueva: hasta 90 s
+    const t0=performance.now();while(!VUELO.on&&performance.now()-t0<90000)await rndWait(100);
+    if(VUELO.on){RND.meas=true;try{RND.vuelo=await rndMeasure(120000,()=>VUELO.on);}finally{RND.meas=false;}rndMark('vuelo de entrada: termina');}
+    else RND.vueloNo='El vuelo de entrada no empezó en 90 s (¿quedó abierto el cuadro del nombre?).';
+    {const t1=performance.now();while(!(typeof ui!=='undefined'&&ui==='play')&&performance.now()-t1<60000)await rndWait(250);}
+    await rndWait(3000);await rndRun();setTimeout(()=>clearInterval(RND.poll),1000);})();}
+{const f=gmDo;gmDo=function(k){if(k==='rend'){try{gmClose&&gmClose();}catch(e){}rndStart();return;}return f.apply(this,arguments);};}

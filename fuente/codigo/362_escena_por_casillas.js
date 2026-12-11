@@ -1,0 +1,50 @@
+// ============================================================ PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS
+// Medido sin pantalla en el Ágora (9/12): la escena tiene ~27.700 hijos directos; de las ~9.700 mallas sueltas que se dibujan, solo
+// ~535 caen en el encuadre y ~9.500 están a más de 500 m (otros destinos, islas, piezas sueltas lejanas). Aun así, en cada imagen
+// three.js las recorre todas dos veces: al recolocarlas (updateMatrixWorld, ~10 ms en el mini-PC) y al decidir qué se ve (~18 ms).
+// Aquí, en los niveles bajo y medio y sin sombras, las mallas sueltas y los grupos quietos (sin huesos, no instanciados, no personas)
+// se apuntan en casillas de 64 m con su esfera; al dibujar, la escena se le da a three.js sin las casillas que quedan fuera del
+// encuadre o más allá del plano lejano (se cambia scene.children por una lista más corta y se devuelve al acabar). Si una pieza se
+// mueve, se quita de la casilla y vuelve a dibujarse como antes. ?ec=0 (o ?nuevo=0) lo deja como antes. Prefijo ec, objeto ECZ.
+const ECZ={on:0,cells:new Map(),n:0,i:0,j:0,kept:0,skip:0,moved:0,err:'',cs:64,big:40,t:0};
+const _ecF=new THREE.Frustum(),_ecM=new THREE.Matrix4(),_ecS=new THREE.Sphere(),_ecV=new THREE.Vector3();
+function ecOn(){if(ECZ.off)return false;let t='alto';try{t=k9Tier();}catch(e){}if(t==='alto'||/[?&](ec|nuevo)=0/.test(location.search))return false;
+  try{if(sun.castShadow&&renderer.shadowMap.enabled)return false;}catch(e){}return true;}
+// ¿se puede apuntar? hija directa de la escena, quieta, no persona, con esfera finita y no muy grande: una malla suelta o un grupo
+// (un edificio de varias piezas) sin huesos, instancias, puntos, líneas ni piezas que se dibujen siempre
+const _ecB=new THREE.Box3(),_ecS2=new THREE.Sphere(),_ecRet=new THREE.Sphere();
+function ecOk(o){if(o.parent!==scene||!(o.isMesh||o.isGroup||o.type==='Object3D')||o.isInstancedMesh||o.isSkinnedMesh)return false;
+  try{if(k11Dyn(o))return false;}catch(e){return false;}const u=o.userData||{};if(u.arms||u.legs||u.statue||u.ffm||u.legsR)return false;
+  o.updateMatrixWorld(true);_ecB.makeEmpty();let bad=false,nm=0;
+  o.traverse(c=>{if(bad)return;if(c.isSkinnedMesh||c.isBone||c.isInstancedMesh||c.isPoints||c.isLine||c.isLOD||c.isLight||c.isCamera||c.frustumCulled===false){bad=true;return;}
+    const v=c.userData||{};if(v.arms||v.legs||v.npb||v.bp||v.pj){bad=true;return;}
+    if(c.isMesh||c.isSprite){const g=c.geometry;if(!g||!g.attributes||!g.attributes.position){bad=true;return;}if(!g.boundingSphere)g.computeBoundingSphere();
+      const t=_ecS2.copy(g.boundingSphere).applyMatrix4(c.matrixWorld);if(!isFinite(t.radius)||!isFinite(t.center.x)){bad=true;return;}nm++;
+      _ecB.expandByPoint(t.center.clone().addScalar(t.radius));_ecB.expandByPoint(t.center.clone().addScalar(-t.radius));}});
+  if(bad||!nm||_ecB.isEmpty())return false;const s=_ecB.getBoundingSphere(_ecRet);return s.radius<=ECZ.big?s:false;}
+function ecAdd(o,s){const k=Math.floor(s.center.x/ECZ.cs)+','+Math.floor(s.center.z/ECZ.cs);let C=ECZ.cells.get(k);
+  if(!C){C={m:[],s:new THREE.Sphere(new THREE.Vector3((Math.floor(s.center.x/ECZ.cs)+0.5)*ECZ.cs,s.center.y,(Math.floor(s.center.z/ECZ.cs)+0.5)*ECZ.cs),0)};ECZ.cells.set(k,C);}
+  // la esfera de la casilla: centro fijo en el plano; abarca la de cada pieza
+  const d=C.s.center.distanceTo(s.center)+s.radius;if(d>C.s.radius)C.s.radius=d;
+  C.m.push(o);o.__ec=C;o.__ecP=[o.position.x,o.position.y,o.position.z,o.quaternion.x,o.quaternion.y,o.quaternion.z,o.scale.x];ECZ.n++;}
+function ecOut(o){const C=o.__ec;if(!C)return;const i=C.m.indexOf(o);if(i>=0){C.m[i]=C.m[C.m.length-1];C.m.pop();}o.__ec=null;ECZ.n--;}
+function ecMoved(o){const P=o.__ecP,p=o.position,q=o.quaternion;return p.x!==P[0]||p.y!==P[1]||p.z!==P[2]||q.x!==P[3]||q.y!==P[4]||q.z!==P[5]||o.scale.x!==P[6];}
+// apuntar poco a poco (hasta ~1,5 ms por imagen) y revisar si algo se ha movido o ya no está
+function ecTick(){if(!ecOn())return;const ch=scene.children,n=ch.length;if(!n)return;const t0=performance.now();
+  for(let k=0;k<n;k++){if((k&63)===63&&performance.now()-t0>1.2)break;ECZ.i=(ECZ.i+1)%n;const o=ch[ECZ.i];if(!o||o.__ec||o.__ecNo)continue;const s=ecOk(o);if(s)ecAdd(o,s);else o.__ecNo=1;}
+  // revisión: 400 piezas apuntadas por imagen
+  let r=0;for(const C of ECZ.cells.values()){for(let i=C.m.length-1;i>=0&&r<400;i--){const o=C.m[i];r++;if(o.parent!==scene||ecMoved(o)){ECZ.moved++;ecOut(o);o.__ecNo=o.parent===scene?1:0;}}if(r>=400)break;}}
+// las piezas que se mueven quedan fuera para siempre (__ecNo); una revisión lenta las devuelve si llevan mucho quietas: no hace falta
+gfHook('362_escena_por_casillas',function(){try{ecTick();}catch(e){if(!ECZ.err)ECZ.err=String(e&&e.message||e).slice(0,120);}});
+{const R=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||!cam||!cam.isCamera||!ECZ.cells.size||!ecOn()){ECZ.on=0;return R.apply(this,arguments);}
+  ECZ.on=1;const orig=scene.children;let kept;
+  try{kept=[];let hid=0;for(let i=0;i<orig.length;i++){const o=orig[i];if(o.__ec)continue;if(!o.visible&&ECZ.hid!==0){hid++;continue;}kept.push(o);}ECZ.nh=hid;   // v417: lo oculto tampoco (informe 20: ~7.900 trozos de vegetación instanciados y ocultos como hijos directos)
+    cam.updateMatrixWorld();_ecM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);_ecF.setFromProjectionMatrix(_ecM);
+    const far=ECZ.farD>0?Math.min(cam.far||5000,ECZ.farD):(cam.far||5000),cp=cam.getWorldPosition(_ecV);let sk=0;
+    for(const C of ECZ.cells.values()){if(!C.m.length)continue;if(C.s.center.distanceTo(cp)-C.s.radius>far||!_ecF.intersectsSphere(C.s)){sk+=C.m.length;continue;}
+      for(let i=0;i<C.m.length;i++){const o=C.m[i];if(o.parent===scene&&(o.visible||ECZ.hid===0))kept.push(o);}}
+    ECZ.kept=kept.length;ECZ.skip=sk;}catch(e){if(!ECZ.err)ECZ.err=String(e&&e.message||e).slice(0,120);return R.apply(this,arguments);}
+  const L=kept.length;scene.children=kept;try{return R.apply(this,arguments);}finally{scene.children=orig;
+    // si algo se añadió o quitó de la escena mientras se dibujaba, se pasa a la lista de verdad
+    if(kept.length!==L||kept.some((o,i)=>i<L&&o.parent!==scene)){for(const o of kept)if(o.parent===scene&&orig.indexOf(o)<0)orig.push(o);for(let i=orig.length-1;i>=0;i--)if(orig[i].parent!==scene)orig.splice(i,1);}}};}
+function ecReport(){return 'Escena por casillas: '+(ecOn()?'sí':'no')+' · '+ECZ.n+' piezas en '+ECZ.cells.size+' casillas · en la última imagen se le pasaron a three.js '+ECZ.kept+' hijos y se saltaron '+ECZ.skip+' (más '+(ECZ.nh||0)+' ocultos) · movidas '+ECZ.moved+(ECZ.err?' · ERROR '+ECZ.err:'');}
