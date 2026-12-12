@@ -17,7 +17,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `007_campos_del_atica_y_de.js` | 95 | campos del Ática y de la campiña romana<br>texturas pintadas (policromía) |
 | `008_edificios.js` | 140 | edificios |
 | `009_personas.js` | 145 | personas |
-| `010_contenido.js` | 928 | CONTENIDO |
+| `010_contenido.js` | 929 | CONTENIDO |
 | `011_construccion_del_mundo.js` | 840 | construcción del mundo<br>caminos: Grecia e Italia recorribles a pie |
 | `012_escenarios_cuadrados.js` | 220 | ESCENARIOS CUADRADOS |
 | `013_destinos_nuevos_grecia_italia_hispania.js` | 457 | destinos nuevos (Grecia, Italia, Hispania): piezas comunes<br>estado y guardado<br>jugador |
