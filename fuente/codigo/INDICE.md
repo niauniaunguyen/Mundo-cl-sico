@@ -381,4 +381,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `372_piezas_diminutas.js` | 78 | PLAN DE 20 FPS · 8 (10/12): PIEZAS DIMINUTAS FUERA Y PIEZAS REDONDAS LEJANAS MÁS SENCILLAS |
 | `373_gente_completa_solo_cerca.js` | 20 | PLAN DE 20 FPS · 9 (11/12): LA VERSIÓN COMPLETA DE LA GENTE, SOLO DE CERCA |
 | `374_escena_quieta.js` | 71 | PLAN DE 30 FPS · INFORME 22 (11/12): LA ESCENA QUIETA Y MENOS LLAMADAS EN EL ÁGORA |
+| `375_citas_liricas_en_el_banquete.js` | 37 | CITAS LÍRICAS EN LOS BANQUETES (12/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
