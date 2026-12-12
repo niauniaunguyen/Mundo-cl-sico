@@ -5,12 +5,12 @@
 // 650 m, y también los que quedan a la espalda (la lista entera entra si una parte se ve).
 // Aquí, justo antes de dibujar con la cámara principal (niveles bajo y medio), cada lista de vegetación repetida (copias de 40 a 1.500
 // triángulos) se reparte en dos copias: los árboles cercanos con su modelo de siempre y los que están a más de VGL.D m con una versión
-// sencilla del mismo (vértices juntados en cubitos, cada vez más grandes hasta quedarse con ~un tercio de los triángulos); los que caen fuera del encuadre o miden menos de
-// un píxel no van en ninguna. Solo se rehace cuando la cámara se mueve o gira, o la lista cambia. Con sombras, las listas que dan
+// sencilla del mismo (vértices juntados en cubitos, cada vez más grandes hasta quedarse con ~un tercio de los triángulos); los que caen fuera del encuadre
+// (ensanchado 15° por lado) o miden menos de un píxel no van en ninguna. Solo se rehace al andar 3 m, girar más de 10° o cambiar la lista. Con sombras, las listas que dan
 // sombra se dejan como estaban (la sombra de un árbol de fuera del encuadre puede caer dentro). Los árboles detallados de cerca (215,
 // de miles de triángulos) no se tocan. Va antes que 369 en el orden de dibujo, así que ve ya sus listas juntadas.
 // ?vl=0 (o ?nuevo=0) lo apaga; VGL.off=1 en marcha. Prefijo vgl, objeto VGL.
-const VGL={D:{bajo:60,medio:90},E:new WeakMap(),dec:new Map(),sph:new Map(),cam:new Float64Array(16),moved:true,lists:0,n:0,nf:0,out:0,tiny:0,tri0:0,tri1:0,dtri:[0,0],err:null,
+const VGL={D:{bajo:60,medio:90},E:new WeakMap(),dec:new Map(),sph:new Map(),cam:new Float64Array(16),moved:true,lists:0,n:0,nf:0,out:0,tiny:0,tri0:0,tri1:0,re:0,ok:0,dtri:[0,0],err:null,
   off:/[?&](vl|nuevo)=0/.test(location.search)};
 function vglTier(){if(VGL.off)return null;let t='alto';try{t=k9Tier();}catch(e){}return t==='alto'?null:t;}
 // la esfera de UNA copia (la de la geometría es la de toda la zona: 043 la pone así para descartar la lista entera)
@@ -38,7 +38,7 @@ function vglIm(old,G,src,cap){if(old&&old.userData.cap>=cap&&!!old.instanceColor
   M.userData.veg=1;M.userData.vgl=1;M.userData.noMerge=1;M.userData.noCull=1;M.userData.cap=c;M.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   if(src.instanceColor){M.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(c*3),3);M.instanceColor.setUsage(THREE.DynamicDrawUsage);}
   if(old)try{old.dispose&&old.dispose();}catch(e){}return M;}
-const _vglF=new THREE.Frustum(),_vglM=new THREE.Matrix4();
+const _vglF=new THREE.Frustum(),_vglM=new THREE.Matrix4(),_vglP=new THREE.Matrix4();
 function vglSplit(o,E,D,Kp,cp){const G=o.geometry,bs=vglSph(G),a=o.instanceMatrix.array,n=o.count,ca=o.instanceColor?o.instanceColor.array:null;
   if(!E.near||E.near.userData.cap<n||!!E.near.instanceColor!==!!ca){E.near=vglIm(E.near,E.gN||(E.gN=vglShare(G)),o,n);}else E.near.material=o.material;
   const dg=vglDec(G);if(dg){if(!E.far||E.far.userData.cap<n||!!E.far.instanceColor!==!!ca)E.far=vglIm(E.far,dg,o,n);else E.far.material=o.material;}
@@ -55,8 +55,13 @@ function vglSplit(o,E,D,Kp,cp){const G=o.geometry,bs=vglSph(G),a=o.instanceMatri
   E.nn=nn;E.nf=nf;E.out=out;E.tiny=tiny;E.t=(G.index?G.index.count:G.attributes.position.count)/3;E.td=dg?(dg.index.count/3):E.t;}
 {const R=renderer.render;renderer.render=function(sc,cam){const tier=(sc===scene&&cam===camera)?vglTier():null;if(!tier)return R.apply(this,arguments);
   const hid=[],add=[];
-  try{cam.updateMatrixWorld();const me=cam.matrixWorld.elements,C=VGL.cam;let mv=false;for(let k=0;k<16;k++){if(Math.abs(me[k]-C[k])>(k>=12?0.4:2e-4)){mv=true;break;}}
-    if(mv){for(let k=0;k<16;k++)C[k]=me[k];_vglM.multiplyMatrices(cam.projectionMatrix,_vglM.copy(cam.matrixWorld).invert());_vglF.setFromProjectionMatrix(_vglM);}
+  try{cam.updateMatrixWorld();const me=cam.matrixWorld.elements,C=VGL.cam;
+    // informe 23: rehacerlo en cada giro (la prueba gira sin parar) costaba más de lo que ahorraba; ahora el encuadre se toma 15° más
+    // ancho por cada lado y solo se rehace al andar 3 m o girar más de 10°
+    const mv=!VGL.ok||Math.hypot(me[12]-C[12],me[13]-C[13],me[14]-C[14])>3||me[8]*C[8]+me[9]*C[9]+me[10]*C[10]<0.985;
+    if(mv){VGL.ok=1;VGL.re++;for(let k=0;k<16;k++)C[k]=me[k];const nr=cam.near||0.1,fr=cam.far||2000,tv=Math.tan(Math.min(80,(cam.fov||60)/2+15)*Math.PI/180),
+      th=Math.tan(Math.min(80,Math.atan(Math.tan((cam.fov||60)*Math.PI/360)*(cam.aspect||1))*180/Math.PI+15)*Math.PI/180);
+      _vglP.makePerspective(-nr*th,nr*th,nr*tv,-nr*tv,nr,fr);_vglM.multiplyMatrices(_vglP,_vglM.copy(cam.matrixWorld).invert());_vglF.setFromProjectionMatrix(_vglM);}
     const sh=renderer.shadowMap.enabled,D=VGL.D[tier]||60,Kp=renderer.domElement.height/2/Math.tan((cam.fov||60)*Math.PI/360),cp=cam.position;
     let lists=0,nn=0,nf=0,out=0,tiny=0,t0=0,t1=0;
     for(const o of sc.children){if(!o.isInstancedMesh||!o.visible||!o.userData.veg||o.userData.vgl||o.count<8||Array.isArray(o.material)||!cam.layers.test(o.layers))continue;
@@ -70,5 +75,5 @@ function vglSplit(o,E,D,Kp,cp){const G=o.geometry,bs=vglSph(G),a=o.instanceMatri
     VGL.lists=lists;VGL.n=nn;VGL.nf=nf;VGL.out=out;VGL.tiny=tiny;VGL.tri0=t0;VGL.tri1=t1;
   }catch(e){if(!VGL.err)VGL.err=String(e&&e.message||e).slice(0,140);for(const o of hid)o.visible=true;hid.length=0;for(const M of add)sc.remove(M);add.length=0;}
   try{return R.apply(this,arguments);}finally{for(const o of hid)o.visible=true;for(const M of add)sc.remove(M);}};}
-function vglReport(){return 'Vegetación lejana: '+(vglTier()?'sí':'no')+' · '+VGL.lists+' listas · árboles y matas: '+VGL.n+' completos, '+VGL.nf+' sencillos (a más de '+(VGL.D[vglTier()]||'?')+' m), '+VGL.out+' fuera del encuadre, '+VGL.tiny+' de menos de un píxel · '+
+function vglReport(){return 'Vegetación lejana: '+(vglTier()?'sí':'no')+' · '+VGL.lists+' listas · árboles y matas: '+VGL.n+' completos, '+VGL.nf+' sencillos (a más de '+(VGL.D[vglTier()]||'?')+' m), '+VGL.out+' fuera del encuadre, '+VGL.tiny+' de menos de un píxel · rehecho '+VGL.re+' veces · '+
   Math.round(VGL.tri0/1000)+'k → '+Math.round(VGL.tri1/1000)+'k triángulos · piezas simplificadas '+Math.round(VGL.dtri[0])+' → '+Math.round(VGL.dtri[1])+' triángulos'+(VGL.err?' · ERROR '+VGL.err:'');}

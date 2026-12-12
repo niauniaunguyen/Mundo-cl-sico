@@ -81,6 +81,7 @@ function frame(now){
     if(w.wait>0){w.wait-=dt;if(w.moving){w.moving=false;personWalk(g,0,0);}continue;}
     let dx=w.tx-g.position.x,dz=w.tz-g.position.z,d=Math.hypot(dx,dz);
     if(d<0.5){if(w.mode==='agora'){const b=w.box||[AG.x-30,AG.x+90,AG.z-70,AG.z+45];for(let k=0;k<8;k++){w.tx=rr(b[0],b[1]);w.tz=rr(b[2],b[3]);if(isFree(w.tx,w.tz,0.6))break;}w.wait=R()<0.4?rr(1,6):0;}
+      else if(!g.userData.road){if(Math.hypot(g.position.x-w.x,g.position.z-w.z)>0.6){w.tx=w.x;w.tz=w.z;}else w.wait=w.mode==='idle'?Infinity:rr(2,6);}   // informe 23: los quietos que se levantan (137, 346) no tienen camino: vuelven a su sitio
       else{const rd=g.userData.road;let sI=g.userData.seg+(g.userData.dir>0?1:0);if(sI<=0||sI>=rd.pts.length-1){g.userData.dir*=-1;}g.userData.seg=clamp(g.userData.seg+(g.userData.dir>0?1:-1),0,rd.pts.length-2);const tp=rd.pts[g.userData.dir>0?g.userData.seg+1:g.userData.seg];const off=(g.userData.dir>0?1:-1)*1.6;w.tx=tp[0]+off;w.tz=tp[1]+off;}
       continue;}
     const pd=Math.hypot(player.x-g.position.x,player.z-g.position.z);if(pd<1.4)continue;

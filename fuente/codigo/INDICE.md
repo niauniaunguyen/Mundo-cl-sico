@@ -50,7 +50,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `040_caballo.js` | 356 | caballo |
 | `041_dioses.js` | 193 | dioses |
 | `042_entrada.js` | 86 | entrada<br>interacción |
-| `043_bucle.js` | 106 | bucle<br>arranque |
+| `043_bucle.js` | 107 | bucle<br>arranque |
 | `044_modo_historia.js` | 417 | MODO HISTORIA |
 | `045_modo_libre_en_linea_hasta.js` | 52 | MODO LIBRE EN LÍNEA (hasta 15 jugadores, capacidad room) |
 | `046_el_caballo.js` | 59 | el caballo: se gana con un favor y crece recogiendo esferas doradas |
@@ -374,7 +374,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `366_gente_mas_barata.js` | 18 | PLAN DE 20 FPS · 2 (9/12): LA GENTE, MÁS BARATA EN EL PROCESADOR |
 | `367_rotulos_en_una_hoja.js` | 44 | PLAN DE 20 FPS · 3 (9/12): LOS «RÓTULOS» (SPRITES) DIBUJADOS POR LOTES |
 | `368_material_unico.js` | 17 | PLAN DE 20 FPS · 4 (9/12): UN SOLO MATERIAL PARA LO DE COLOR LISO |
-| `368_vegetacion_lejana.js` | 75 | PLAN DE 30 FPS · INFORME 22 (11/12): LA VEGETACIÓN LEJANA, MÁS SENCILLA Y SOLO LA DEL ENCUADRE |
+| `368_vegetacion_lejana.js` | 80 | PLAN DE 30 FPS · INFORME 22 (11/12): LA VEGETACIÓN LEJANA, MÁS SENCILLA Y SOLO LA DEL ENCUADRE |
 | `369_casas_por_tipo.js` | 41 | PLAN DE 20 FPS · 5 (9/12): CASAS Y MUROS, UNA LISTA POR TIPO DE PIEZA |
 | `370_gente_en_la_grafica.js` | 73 | PLAN DE 20 FPS · 6 (9/12): LA GENTE, ANIMADA EN LA TARJETA GRÁFICA |
 | `371_brujula_quieta.js` | 20 | PLAN DE 20 FPS · 7 (10/12): BRÚJULA QUIETA Y GENTE LIGERA ANTES |
