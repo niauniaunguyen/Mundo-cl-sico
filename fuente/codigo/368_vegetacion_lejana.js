@@ -53,6 +53,11 @@ function vglSplit(o,E,D,Kp,cp){const G=o.geometry,bs=vglSph(G),a=o.instanceMatri
   E.near.count=nn;E.near.instanceMatrix.needsUpdate=true;if(NC)E.near.instanceColor.needsUpdate=true;
   if(dg){E.far.count=nf;E.far.instanceMatrix.needsUpdate=true;if(FC)E.far.instanceColor.needsUpdate=true;}
   E.nn=nn;E.nf=nf;E.out=out;E.tiny=tiny;E.t=(G.index?G.index.count:G.attributes.position.count)/3;E.td=dg?(dg.index.count/3):E.t;}
+// informe 23 · 2: antes se recorrían en cada imagen todos los hijos de la escena (~11.000) buscando listas de vegetación; ahora se
+// apuntan cada 90 imágenes (o si cambia el número de hijos) y se les suman las que 369 acaba de juntar
+VGL.cache=[];VGL.cf=0;VGL.cn=-1;VGL.cl=[];
+function vglCands(sc){const ch=sc.children;if(VGL.cf--<=0||Math.abs(ch.length-VGL.cn)>8){VGL.cf=90;VGL.cn=ch.length;VGL.cache.length=0;for(const o of ch)if(o.isInstancedMesh&&o.userData.veg&&!o.userData.vgl&&!o.userData.cpt)VGL.cache.push(o);}
+  const L=VGL.cl;L.length=0;for(const o of VGL.cache)if(o.parent===sc)L.push(o);try{for(const o of CPT.used)if(o.userData.veg&&o.parent===sc)L.push(o);}catch(e){}return L;}
 {const R=renderer.render;renderer.render=function(sc,cam){const tier=(sc===scene&&cam===camera)?vglTier():null;if(!tier)return R.apply(this,arguments);
   const hid=[],add=[];
   try{cam.updateMatrixWorld();const me=cam.matrixWorld.elements,C=VGL.cam;
@@ -64,7 +69,7 @@ function vglSplit(o,E,D,Kp,cp){const G=o.geometry,bs=vglSph(G),a=o.instanceMatri
       _vglP.makePerspective(-nr*th,nr*th,nr*tv,-nr*tv,nr,fr);_vglM.multiplyMatrices(_vglP,_vglM.copy(cam.matrixWorld).invert());_vglF.setFromProjectionMatrix(_vglM);}
     const sh=renderer.shadowMap.enabled,D=VGL.D[tier]||60,Kp=renderer.domElement.height/2/Math.tan((cam.fov||60)*Math.PI/360),cp=cam.position;
     let lists=0,nn=0,nf=0,out=0,tiny=0,t0=0,t1=0;
-    for(const o of sc.children){if(!o.isInstancedMesh||!o.visible||!o.userData.veg||o.userData.vgl||o.count<8||Array.isArray(o.material)||!cam.layers.test(o.layers))continue;
+    for(const o of vglCands(sc)){if(!o.isInstancedMesh||!o.visible||!o.userData.veg||o.userData.vgl||o.count<8||Array.isArray(o.material)||!cam.layers.test(o.layers))continue;
       if(sh&&o.castShadow)continue;const G=o.geometry,tri=(G.index?G.index.count:G.attributes.position.count)/3;if(tri<40||tri>1500)continue;
       const w=o.matrixWorld.elements;if(w[12]!==0||w[13]!==0||w[14]!==0||w[0]!==1||w[5]!==1||w[10]!==1)continue;
       let E=VGL.E.get(o);if(!E){E={sig:''};VGL.E.set(o,E);}

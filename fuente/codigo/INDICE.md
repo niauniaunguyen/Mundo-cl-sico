@@ -10,7 +10,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `000b_decodificador_meshopt.js` | 200 | DECODIFICADOR MESHOPT (27/11) |
 | `001_terreno.js` | 128 | terreno |
 | `002_colisiones.js` | 66 | colisiones |
-| `003_escena.js` | 61 | escena |
+| `003_escena.js` | 71 | escena |
 | `004_sonido_sintesis_sin_archivos.js` | 65 | sonido (síntesis, sin archivos) |
 | `005_modelos_de_blender.js` | 153 | modelos de Blender<br>caminos |
 | `006_murallas_circuito_de_temistocles_reconstruido.js` | 96 | murallas (circuito de Temístocles, reconstruido por Conón)<br>malla del terreno<br>columnas instanciadas (dóricas y jónicas) |
@@ -224,7 +224,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `216_jugar_mas_3.js` | 157 | JUGAR MÁS (3): juegos de mesa, banquete, teatro, escribir, cartas, atletismo, cocina, |
 | `217_graficos_3.js` | 96 | GRÁFICOS (3): mar con rompientes, suelo mojado, caras que hablan, telas al viento, |
 | `218_correcciones_video_21_11.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11): personajes |
-| `219_prueba_de_rendimiento.js` | 163 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
+| `219_prueba_de_rendimiento.js` | 191 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
 | `220_cazar_fallos.js` | 111 | CAZAR FALLOS EN EL ORDENADOR DE QUIEN JUEGA (Esc → Partida → Cazar fallos) |
 | `221_variedad_de_personajes.js` | 56 | MÁS VARIEDAD EN LA GENTE (vídeo 21/11: «muchos parecen Lisias») |
 | `222_biomas.js` | 66 | BIOMAS POR REGIÓN (auditoría de identidad, 21/11) |
@@ -361,25 +361,30 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `353_zonas_fundidas.js` | 100 | PLAN DE 30 FPS · FASE 1 (7/12): LAS ZONAS DE CASAS CERCANAS, FUNDIDAS |
 | `354_casas_lejanas.js` | 44 | PLAN DE 30 FPS · FASE 3 ADELANTADA (8/12; en el plan, «casas con un modelo más simple»): LAS CASAS Y MUROS LEJ |
 | `355_referencia_del_ordenador.js` | 21 | PLAN DE 30 FPS · MEDIR BIEN (9/12): ¿IBA EL ORDENADOR IGUAL DE RÁPIDO? |
-| `356_terreno_por_niveles.js` | 84 | PLAN DE 30 FPS · FASE 3 ADELANTADA (10/12): EL TERRENO, MÁS SENCILLO LEJOS |
+| `356_terreno_por_niveles.js` | 87 | PLAN DE 30 FPS · FASE 3 ADELANTADA (10/12): EL TERRENO, MÁS SENCILLO LEJOS |
 | `357_personas_a_media_distancia.js` | 49 | PLAN DE 30 FPS · FASE 2 (10/12): LAS PERSONAS A MEDIA DISTANCIA, MÁS SENCILLAS |
 | `358_piezas_sueltas_lejanas.js` | 30 | PLAN DE 30 FPS · FASE 1 (10/12): LAS PIEZAS SUELTAS LEJANAS |
 | `359_desglose_del_fotograma.js` | 244 | PLAN DE 30 FPS · FASE 2 (8/12): EN QUÉ SE VA EL FOTOGRAMA |
 | `360_congelar_antes.js` | 39 | PLAN DE 30 FPS · FASE 2 (12/12): CONGELAR LO QUIETO ANTES |
 | `361_interfaz_ligera.js` | 22 | PLAN DE 30 FPS · FASE 2: INTERFAZ LIGERA |
-| `362_escena_por_casillas.js` | 51 | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
+| `362_escena_por_casillas.js` | 57 | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
 | `363_ciudad_horneada.js` | 21 | PLAN DE 30 FPS · FASE 2: LA CIUDAD HORNEADA |
 | `364_niebla_ajustable.js` | 20 | PLAN DE 30 FPS: LA NIEBLA, AJUSTABLE |
 | `365_menos_trabajo_lejano.js` | 40 | PLAN DE 20 FPS (9/12): MENOS TRABAJO EN LO LEJANO Y EN LO QUE NO SE NOTA |
 | `366_gente_mas_barata.js` | 18 | PLAN DE 20 FPS · 2 (9/12): LA GENTE, MÁS BARATA EN EL PROCESADOR |
 | `367_rotulos_en_una_hoja.js` | 44 | PLAN DE 20 FPS · 3 (9/12): LOS «RÓTULOS» (SPRITES) DIBUJADOS POR LOTES |
-| `368_material_unico.js` | 17 | PLAN DE 20 FPS · 4 (9/12): UN SOLO MATERIAL PARA LO DE COLOR LISO |
-| `368_vegetacion_lejana.js` | 80 | PLAN DE 30 FPS · INFORME 22 (11/12): LA VEGETACIÓN LEJANA, MÁS SENCILLA Y SOLO LA DEL ENCUADRE |
-| `369_casas_por_tipo.js` | 41 | PLAN DE 20 FPS · 5 (9/12): CASAS Y MUROS, UNA LISTA POR TIPO DE PIEZA |
+| `368_material_unico.js` | 28 | PLAN DE 20 FPS · 4 (9/12): UN SOLO MATERIAL PARA LO DE COLOR LISO |
+| `368_vegetacion_lejana.js` | 85 | PLAN DE 30 FPS · INFORME 22 (11/12): LA VEGETACIÓN LEJANA, MÁS SENCILLA Y SOLO LA DEL ENCUADRE |
+| `369_casas_por_tipo.js` | 109 | PLAN DE 20 FPS · 5 (9/12): CASAS Y MUROS, UNA LISTA POR TIPO DE PIEZA |
 | `370_gente_en_la_grafica.js` | 73 | PLAN DE 20 FPS · 6 (9/12): LA GENTE, ANIMADA EN LA TARJETA GRÁFICA |
 | `371_brujula_quieta.js` | 20 | PLAN DE 20 FPS · 7 (10/12): BRÚJULA QUIETA Y GENTE LIGERA ANTES |
 | `372_piezas_diminutas.js` | 78 | PLAN DE 20 FPS · 8 (10/12): PIEZAS DIMINUTAS FUERA Y PIEZAS REDONDAS LEJANAS MÁS SENCILLAS |
-| `373_gente_completa_solo_cerca.js` | 20 | PLAN DE 20 FPS · 9 (11/12): LA VERSIÓN COMPLETA DE LA GENTE, SOLO DE CERCA |
+| `373_gente_completa_solo_cerca.js` | 22 | PLAN DE 20 FPS · 9 (11/12): LA VERSIÓN COMPLETA DE LA GENTE, SOLO DE CERCA |
 | `374_escena_quieta.js` | 71 | PLAN DE 30 FPS · INFORME 22 (11/12): LA ESCENA QUIETA Y MENOS LLAMADAS EN EL ÁGORA |
 | `375_citas_liricas_en_el_banquete.js` | 37 | CITAS LÍRICAS EN LOS BANQUETES (12/12) |
+| `376_envolturas_medidas.js` | 16 | INFORME 23 · 2: CADA ENVOLTURA DEL DIBUJO, MEDIDA POR SEPARADO |
+| `377_materiales_compartidos.js` | 49 | INFORME 23 · 4: LOS MATERIALES IGUALES, COMPARTIDOS |
+| `378_ganchos_por_turnos.js` | 24 | INFORME 23 · 6: LAS TAREAS DEL BUCLE QUE NO HACEN FALTA EN CADA IMAGEN, POR TURNOS |
+| `379_sombreadores_antes.js` | 28 | INFORME 23 · 8: LOS SOMBREADORES, PREPARADOS ANTES DE HACER FALTA |
+| `380_lamparas_cercanas.js` | 31 | INFORME 23 · 9: SOLO LAS LÁMPARAS MÁS CERCANAS DAN LUZ DE VERDAD |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

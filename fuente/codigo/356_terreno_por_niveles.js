@@ -13,7 +13,7 @@ function tnOn(){let t='alto';try{t=k9Tier();}catch(e){}return t!=='alto'&&!/[?&]
 // prepara una malla nueva (al empezar, y en Roma, que rehace el suelo): sus trozos y qué bloques dibuja cada uno
 function tnInit(m){const g=m.geometry,P=g.parameters,seg=P&&P.widthSegments;TN.m=m;TN.g=g;TN.B=0;TN.P=[];TN.on=false;
   if(!seg||!g.index)return;let B=0;for(const b of [20,16,8,10])if(seg%b===0){B=b;break;}if(!B)return;
-  TN.n=seg;TN.B=B;TN.pv=-1;TN.cx=TN.cz=1e9;TN.nb=seg/B;TN.S=[1,2,4,8].filter(s=>B%s===0);TN.lv=new Uint8Array(TN.nb*TN.nb);
+  TN.n=seg;TN.B=B;TN.pv=-1;TN.cx=TN.cz=1e9;TN.nb=seg/B;TN.S=[1,2,4,8].filter(s=>B%s===0);TN.S0=TN.S.length;{const z=TN.S[TN.S.length-1];if(B>z&&B%z===0)TN.S=TN.S.concat([B]);}/* informe 23 · 7: y el bloque entero de una vez (paso B) */TN.lv=new Uint8Array(TN.nb*TN.nb);
   const pos=g.attributes.position,x0=pos.getX(0),z0=pos.getZ(0),st=P.width/seg;
   let L=m.children.filter(c=>c.isMesh&&c.userData.k9piece&&c.geometry.index&&c.geometry.attributes.position===pos);
   const whole=!L.length;if(whole)L=[m];   // sin trozos: la malla entera
@@ -39,9 +39,12 @@ function tnErr(){const pos=TN.g.attributes.position,Y=pos.array,G=TN.n+1,B=TN.B,
     if(T.bb0)b.union(T.bb0);T.bb=b;T.bs=b.getBoundingSphere(new THREE.Sphere());}
   TN.pv=pos.version;}
 // qué paso le toca a cada bloque desde (cx,cy,cz)
-function tnLevels(cx,cy,cz){const nb=TN.nb,S=TN.S,L=new Uint8Array(nb*nb);
+// informe 23 · 7: en los sitios lentos de fuera, el terreno eran 125.000-181.000 triángulos. Lejos se admite ahora un error 1,8 veces mayor
+// y hay un paso más (el bloque entero de una vez: 20 celdas). ?tg=0 (o ?nuevo=0) lo deja como antes; TN.xOff=1 en marcha.
+TN.KX=1.8;function tnX(){return !TN.xOff&&!/[?&](tg|nuevo)=0/.test(location.search);}
+function tnLevels(cx,cy,cz){const nb=TN.nb,S=TN.S,L=new Uint8Array(nb*nb),x=tnX(),qn=x?S.length:Math.min(S.length,TN.S0||S.length);
   for(let k=0;k<nb*nb;k++){const b=TN.box,o=k*6,dx=Math.max(b[o]-cx,0,cx-b[o+3]),dy=Math.max(b[o+1]-cy,0,cy-b[o+4]),dz=Math.max(b[o+2]-cz,0,cz-b[o+5]),d=Math.hypot(dx,dy,dz);
-    let q=0;if(d>TN.NEAR){const tol=Math.max(0.2,d*TN.K);while(q+1<S.length&&TN.err[q+1][k]<=tol)q++;}L[k]=q;}
+    let q=0;if(d>TN.NEAR){const tol=Math.max(0.2,d*TN.K*(x?TN.KX:1));while(q+1<qn&&TN.err[q+1][k]<=tol)q++;}L[k]=q;}
   // entre bloques vecinos, como mucho un nivel de diferencia (los saltos grandes se notan)
   for(let it=0;it<3;it++)for(let by=0;by<nb;by++)for(let bx=0;bx<nb;bx++){const k=by*nb+bx;let m=9;
     if(bx>0)m=Math.min(m,L[k-1]);if(bx<nb-1)m=Math.min(m,L[k+1]);if(by>0)m=Math.min(m,L[k-nb]);if(by<nb-1)m=Math.min(m,L[k+nb]);if(L[k]>m+1)L[k]=m+1;}
@@ -75,9 +78,9 @@ function tnTick(){if(typeof terrainInner==='undefined'||!terrainInner||!terrainI
   if(!tnOn()){tnOff();return;}
   const now=performance.now();if(now<TN.t)return;TN.t=now+300;
   const pos=TN.g.attributes.position;if(pos.version!==TN.pv){const t0=performance.now();tnErr();TN.ms=Math.round(performance.now()-t0);TN.cx=1e9;}
-  const c=camera.position;if(TN.on&&Math.hypot(c.x-TN.cx,c.z-TN.cz)<25)return;
+  const c=camera.position,xx=tnX();if(xx!==TN.xw){TN.xw=xx;TN.cx=1e9;}if(TN.on&&Math.hypot(c.x-TN.cx,c.z-TN.cz)<25)return;
   const L=tnLevels(c.x,c.y,c.z);TN.cx=c.x;TN.cz=c.z;
   if(TN.on){let same=true;for(let k=0;k<L.length;k++)if(L[k]!==TN.lv[k]){same=false;break;}if(same)return;}
   tnBuild(L);TN.lv=L;}
 gfHook('356_terreno_por_niveles',function(){try{if(typeof state!=='undefined'&&state)tnTick();}catch(e){if(!TN.e){TN.e=String(e&&e.message||e).slice(0,140);console.warn('tn',e);}}});
-function tnReport(){const h=[0,0,0,0];if(TN.lv)for(const v of TN.lv)h[v]++;return 'Terreno por niveles: '+(TN.on?'sí':'no')+' ('+TN.P.length+' trozos) · '+Math.round(TN.tri[0]/1000)+'k → '+Math.round(TN.tri[1]/1000)+'k triángulos en total · bloques por paso '+TN.S.map((s,i)=>s+':'+h[i]).join(' ')+' · '+TN.builds+' rehechos · errores '+TN.ms+' ms'+(TN.e?' · error: '+TN.e:'');}
+function tnReport(){const h=[0,0,0,0,0,0];if(TN.lv)for(const v of TN.lv)h[v]++;return 'Terreno por niveles: '+(TN.on?'sí':'no')+' ('+TN.P.length+' trozos) · '+Math.round(TN.tri[0]/1000)+'k → '+Math.round(TN.tri[1]/1000)+'k triángulos en total · bloques por paso '+TN.S.map((s,i)=>s+':'+h[i]).join(' ')+(tnX()?' (con el paso grande)':' (sin el paso grande)')+' · '+TN.builds+' rehechos · errores '+TN.ms+' ms'+(TN.e?' · error: '+TN.e:'');}

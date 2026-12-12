@@ -12,7 +12,8 @@ src = (raiz / 'fuente' / 'atenas.src.html').read_text(encoding='utf-8')
 mods = sorted((raiz / 'fuente' / 'codigo').glob('*.js'))
 assert mods, 'no hay módulos en fuente/codigo'
 assert src.count('@@CODIGO@@') == 1, 'falta el marcador @@CODIGO@@'
-src = src.replace('@@CODIGO@@', ''.join(m.read_text(encoding='utf-8') for m in mods))
+# cada módulo empieza apuntando su nombre en __MOD (376 lo usa para medir por separado cada envoltura del dibujo)
+src = src.replace('@@CODIGO@@', ''.join(("var __MOD='%s';\n" % m.stem) + m.read_text(encoding='utf-8') for m in mods))
 glb = (raiz / 'modelos' / 'atenas_modelos.glb').read_bytes()
 glb2 = (raiz / 'modelos' / 'animales.glb').read_bytes()   # animales (modelos/animales.blend)
 img = (raiz / 'modelos' / 'escuela_de_atenas.jpg').read_bytes()

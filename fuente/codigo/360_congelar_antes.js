@@ -32,7 +32,7 @@ function fz2Sphere(o){let bad=false;_fz2B.makeEmpty();o.updateMatrixWorld(true);
 function fz2FvOn(){if(FZ2.fvOff)return false;try{if(sun.castShadow&&renderer.shadowMap.enabled)return false;}catch(e){}return fz2On()&&!/[?&](fv|nuevo)=0/.test(location.search);}
 FZ2.fvHid=0;FZ2.fvN=0;
 {const R=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||cam!==camera||!fz2FvOn())return R.apply(this,arguments);
-  const H=[];try{cam.updateMatrixWorld();_fz2M.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);_fz2F.setFromProjectionMatrix(_fz2M);const ch=scene.children;let n=0;
-    for(let i=0;i<ch.length;i++){const o=ch[i];if(!o.visible||o.matrixAutoUpdate)continue;const S=K11F.roots.get(o);if(!S||!S.fz||!S.bs)continue;n++;if(!_fz2F.intersectsSphere(S.bs)){o.visible=false;H.push(o);}}
+  const H=[];try{cam.updateMatrixWorld();_fz2M.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);_fz2F.setFromProjectionMatrix(_fz2M);let n=0;   // informe 23: solo los grupos congelados (antes, todos los hijos de la escena en cada imagen)
+    for(const[o,S]of K11F.roots){if(!S||!S.fz||!S.bs||o.parent!==scene||!o.visible||o.matrixAutoUpdate)continue;n++;if(!_fz2F.intersectsSphere(S.bs)){o.visible=false;H.push(o);}}
     FZ2.fvN=n;}catch(e){FZ2.fvErr=String(e&&e.message||e).slice(0,120);}
   FZ2.fvHid=H.length;try{return R.apply(this,arguments);}finally{for(const o of H)o.visible=true;}};}

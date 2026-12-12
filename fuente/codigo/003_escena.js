@@ -5,6 +5,16 @@ const canvas=document.getElementById('c');
 const AA_ON=(()=>{try{const a=JSON.parse(localStorage.getItem('nostos-acc')||'{}');if(a.lite||a.aula||a.tier==='bajo'||a.tier==='medio')return false;if(a.tier==='alto')return true;}catch(e){}
   const nc=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||8;return !(nc<=4||mem<=4);})();
 const renderer=new THREE.WebGLRenderer({canvas,antialias:AA_ON,powerPreference:'high-performance'});
+// 380 (informe 23): todas las luces de punto quedan apuntadas al crearse, para encender solo las más cercanas
+// Su visibilidad pasa a ser «la que pide el juego» (__want) y, con 380 encendido, además «elegida» (__sel): así three.js cuenta siempre
+// el mismo número de luces (cambiarlo obliga a recompilar todos los sombreadores). ?lm=0 (o ?nuevo=0) lo deja como antes.
+const LMP={all:new Set(),on:!/[?&](lm|nuevo)=0/.test(location.search)};
+{const PL=THREE.PointLight;THREE.PointLight=class extends PL{constructor(...a){super(...a);LMP.all.add(this);this.__want=true;this.__sel=false;
+  Object.defineProperty(this,'visible',{configurable:true,get(){return this.__want&&(!LMP.on||this.__sel||this.castShadow||this.__ext);},set(v){this.__want=!!v;}});}};}
+// 376 (informe 23): cada módulo que envuelve renderer.render queda apuntado como una capa con su nombre (__MOD), para medir cuánto tarda
+// cada envoltura por separado; la función que se ve desde fuera es siempre la misma por capa, y lo que hace se puede cambiar después (L.w)
+const RLT={L:[]};{let cur=null;const mk=(fn,name)=>{const L={name,fn,w:null};RLT.L.push(L);return L.p=function(){return (L.w||L.fn).apply(this,arguments);};};
+  cur=mk(renderer.render,'three.js');Object.defineProperty(renderer,'render',{configurable:true,get(){return cur;},set(fn){cur=mk(fn,typeof __MOD==='string'?__MOD:'?');}});}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();

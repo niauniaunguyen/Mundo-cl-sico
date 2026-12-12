@@ -10,7 +10,9 @@ const GCC={set:new Set(),t:0,fix:0,last:0,max:0};
 function gccOn(){if(GCC.off||/[?&](gc|nuevo)=0/.test(location.search))return false;let t='alto';try{t=k9Tier();}catch(e){}return t!=='alto';}
 {const R=renderer.render,_v=new THREE.Vector3();renderer.render=function(sc,cam){
   if(sc===scene&&cam===camera&&typeof BP1!=='undefined'&&gccOn())try{const now=performance.now();
-    if(now>GCC.t){GCC.t=now+1500;GCC.set.clear();scene.traverse(o=>{const U=o.userData&&o.userData.bp1;if(U&&U.me&&U.full)GCC.set.add(o);});}
+    if(now>GCC.t){GCC.t=now+1500;const add=o=>{const U=o.userData&&o.userData.bp1;if(U&&U.me&&U.full)GCC.set.add(o);};
+      // informe 23: recorrer la escena entera (~41.000 objetos) cada 1,5 s daba un tirón; ahora, dos niveles cada 1,5 s y la escena entera cada 20 s
+      if(now>(GCC.tf||0)){GCC.tf=now+20000;GCC.set.clear();scene.traverse(add);}else{for(const o of scene.children){add(o);for(const c of o.children)add(c);}}}
     let nr=BP1.near||18;try{if(k9Tier()==='bajo')nr=Math.min(nr,10);}catch(e){}const lim=(nr+2)*(nr+2),cx=cam.position.x,cz=cam.position.z;let n=0;
     for(const g of GCC.set){const U=g.userData.bp1;if(!U||U.me.geometry!==U.full||!g.parent)continue;const lowG=BP1.low[g.userData.bp&&g.userData.bp.kind];if(!lowG)continue;
       U.me.getWorldPosition(_v);if((_v.x-cx)**2+(_v.z-cz)**2<=lim)continue;U.me.geometry=lowG;U.low=true;U.me.castShadow=false;n++;}
