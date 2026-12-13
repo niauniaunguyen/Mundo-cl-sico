@@ -66,10 +66,16 @@ function rndDblTable(esc){const L=RND.log.filter(r=>r&&r.dbl&&r.dbl.todo);if(!L.
 // ---------------------------------------------------------------- informe 23: la comparación alterna
 // Antes, cada ajuste se medía una vez y se comparaba con una sola medida tomada al principio; en el informe 23 todas las filas salían
 // «mejor» que esa medida (el equipo se iba calentando) y dos medidas seguidas en el mismo sitio variaban de 20 a 33 FPS. Ahora cada cambio
-// se mide sin y con, tres veces seguidas y alternando el orden (sin-con, con-sin, sin-con), en dos sitios (el Ágora, donde manda el
+// se mide sin y con, cuatro veces seguidas y alternando el orden (sin-con, con-sin, sin-con, con-sin), en dos sitios (el Ágora, donde manda el
 // procesador, y la Puerta Hálade, donde manda la tarjeta gráfica), al principio de la prueba. De cada pareja sale cuántos ms por imagen
-// ahorra el cambio; el informe da la mediana y el rango: si el rango pasa por cero, «no se nota».
+// ahorra el cambio; el informe da la media (anula una tendencia lineal) y el rango: si el rango pasa por cero, «no se nota».
+// Informe 24: fila 0 de control (no cambia nada) y una fila con todo lo nuevo apagado a la vez.
 function rndAlt(){const R=[];
+  // control: no cambia nada; si sale «ayuda» o «empeora», el método o el equipo engañan (mide el ruido de la propia prueba)
+  R.push(['0 · Control: no cambia nada (lo que varía solo)',()=>{},()=>{}]);
+  // todo lo de las v426-v427 que se puede apagar en marcha, a la vez: la respuesta más clara a «¿han servido?»
+  R.push(['Todo lo nuevo de las v426-v427 apagado a la vez (1, 3, 4, 6, 7, 11)',()=>{try{CPT.noSplit=1;}catch(e){}try{ECZ.inFoff=1;}catch(e){}try{mshAB(true);}catch(e){}try{GTN.off=true;}catch(e){}try{TN.xOff=1;}catch(e){}try{MDC.off=true;}catch(e){}},
+    ()=>{try{delete CPT.noSplit;}catch(e){}try{delete ECZ.inFoff;}catch(e){}try{mshAB(false);}catch(e){}try{GTN.off=false;}catch(e){}try{delete TN.xOff;}catch(e){}try{MDC.off=false;}catch(e){}}]);
   if(typeof CPT!=='undefined')R.push(['1 · Casas y muros: todas las copias con el modelo completo (como antes)',()=>{CPT.noSplit=1;},()=>{delete CPT.noSplit;}]);
   if(typeof ECZ!=='undefined')R.push(['3 · Casillas enteras en el encuadre, comprobadas pieza a pieza (como antes)',()=>{ECZ.inFoff=1;},()=>{delete ECZ.inFoff;}]);
   if(typeof mshAB==='function')R.push(['4 · Materiales sin compartir (como antes)',()=>{mshAB(true);},()=>{mshAB(false);}]);
@@ -81,10 +87,13 @@ function rndAlt(){const R=[];
   return R;}
 const rndMed=a=>{const b=a.filter(x=>isFinite(x)).sort((x,y)=>x-y);return b.length?b[Math.floor(b.length/2)]:undefined;};
 async function rndPairs(sin,con,sinFirst,settle,ms){const S=[],C=[];
-  for(let k=0;k<3;k++){const ord=((k%2===0)===sinFirst)?['sin','con']:['con','sin'];
+  // informe 24: con 3 parejas (2 en un orden y 1 en el otro) una tendencia (el equipo que se calienta, la ciudad que acaba de cargar)
+  // cargaba la diferencia siempre hacia el mismo lado. Con 4 parejas alternas (sin-con, con-sin, sin-con, con-sin) y la MEDIA de las
+  // diferencias, una tendencia lineal se anula
+  for(let k=0;k<4;k++){const ord=((k%2===0)===sinFirst)?['sin','con']:['con','sin'];
     for(const w of ord){if(w==='sin')sin();try{await rndWait(settle);const m=await rndMeasure(ms);(w==='sin'?S:C).push(m);}finally{if(w==='sin')con();}}}
   const d=S.map((x,i)=>+(x.msMedio-C[i].msMedio).toFixed(1)),q=(A,k)=>rndMed(A.map(x=>x[k]));
-  return {fpsSin:q(S,'fps'),fpsCon:q(C,'fps'),msAhorro:rndMed(d),min:Math.min(...d),max:Math.max(...d),pares:d,gSin:q(S,'graficaMs'),gCon:q(C,'graficaMs'),bSin:q(S,'bucleMs'),bCon:q(C,'bucleMs'),
+  return {fpsSin:q(S,'fps'),fpsCon:q(C,'fps'),msAhorro:+(d.reduce((s,x)=>s+x,0)/d.length).toFixed(1),min:Math.min(...d),max:Math.max(...d),pares:d,gSin:q(S,'graficaMs'),gCon:q(C,'graficaMs'),bSin:q(S,'bucleMs'),bCon:q(C,'bucleMs'),
     dSin:q(S,'dibujoMs'),dCon:q(C,'dibujoMs'),triSin:q(S,'triangulosK'),triCon:q(C,'triangulosK'),llSin:q(S,'llamadas'),llCon:q(C,'llamadas'),p1Sin:q(S,'fps1pc'),p1Con:q(C,'fps1pc')};}
 async function rndAltRun(st){RND.alt=[];const nrm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'');
   const ag=st.find(p=>p.id==='agora')||st[0],ha=st.find(p=>/halade/i.test(nrm(p.name))||/halade/i.test(nrm(p.id)))||st[st.length-1];
@@ -92,13 +101,13 @@ async function rndAltRun(st){RND.alt=[];const nrm=x=>String(x||'').normalize('NF
   for(const p of sites){clock.h=11;rndGo(p,[18,18]);await rndWait(9000);
     for(let r=0;r<rows.length;r++){const[n,sin,con]=rows[r];c++;RND.errAt='comparación: '+n+' · '+(p.name||p.id);
       rndBanner('Prueba de rendimiento · comparando cambios '+c+' de '+tot+' ('+(p.name||p.id)+')<br>No toques nada.');
-      try{const R=await rndPairs(sin,con,r%2===0,1000,2500);R.n=n;R.sitio=p.name||p.id;RND.alt.push(R);}catch(e){RND.alt.push({n,sitio:p.name||p.id,error:String(e&&e.message||e)});}}}
+      try{const R=await rndPairs(sin,con,r%2===0,1500,2500);R.n=n;R.sitio=p.name||p.id;RND.alt.push(R);}catch(e){RND.alt.push({n,sitio:p.name||p.id,error:String(e&&e.message||e)});}}}
   // 9 · las lámparas, de noche en el Ágora (cambiar cuántas luces cuentan recompila los sombreadores: más tiempo para asentarse)
   if(typeof LMP!=='undefined'&&ag){c++;clock.h=22;rndGo(ag,[18,18]);RND.errAt='comparación: lámparas de noche';rndBanner('Prueba de rendimiento · comparando cambios '+c+' de '+tot+' (Ágora de noche)<br>No toques nada.');await rndWait(9000);
     const on0=LMP.on;try{const R=await rndPairs(()=>{LMP.on=false;},()=>{LMP.on=on0;},true,4000,2500);R.n='9 · Todas las lámparas con luz (como antes)';R.sitio=(ag.name||'Ágora')+' de noche';RND.alt.push(R);}catch(e){}finally{LMP.on=on0;}clock.h=11;}}
 function rndAltTable(esc){const L=RND.alt||[];if(!L.length)return '';const v=x=>x===undefined||x===null||!isFinite(x)?'—':x;
   const ver=r=>r.error?'error':r.min>0?'<b>ayuda</b>':r.max<0?'<b>empeora</b>':'no se nota';
-  return '<h2>Comparación alterna: cada cambio, sin y con, tres veces</h2><p>Cada fila: tres parejas de medidas de 2,5 s seguidas («sin» = como antes, «con» = como está ahora), alternando el orden. «ms ahorrados» = ms por imagen sin − con, en cada pareja (mediana, y entre corchetes la peor y la mejor pareja): si el rango pasa por cero, no se distingue del ruido. Los cambios 2 (envolturas), 5 (textura y tinte en los vértices), 8 (sombreadores antes) y 10 (menos basura por imagen) no se pueden encender y apagar en marcha: se ven en el desglose, en las llamadas, en las llegadas y en el 1 % peor.</p>'+
+  return '<h2>Comparación alterna: cada cambio, sin y con, cuatro veces</h2><p>Cada fila: cuatro parejas de medidas de 2,5 s seguidas («sin» = como antes, «con» = como está ahora), alternando el orden. La fila 0 no cambia nada: dice cuánto varía la prueba sola. «ms ahorrados» = ms por imagen sin − con, en cada pareja (media, y entre corchetes la peor y la mejor pareja): si el rango pasa por cero, no se distingue del ruido. Los cambios 2 (envolturas), 5 (textura y tinte en los vértices), 8 (sombreadores antes) y 10 (menos basura por imagen) no se pueden encender y apagar en marcha: se ven en el desglose, en las llamadas, en las llegadas y en el 1 % peor.</p>'+
     '<table border="1" cellpadding="4" style="border-collapse:collapse;font-size:13px"><tr><th>Cambio quitado en «sin»</th><th>Sitio</th><th>FPS sin → con</th><th>ms ahorrados por imagen</th><th>Veredicto</th><th>Fotograma del juego (ms) sin → con</th><th>Dibujo (ms) sin → con</th><th>Gráfica (ms) sin → con</th><th>Llamadas sin → con</th><th>Triángulos (miles) sin → con</th><th>1 % peor sin → con</th></tr>'+
     L.map(r=>'<tr><td>'+esc(r.n)+'</td><td>'+esc(r.sitio)+'</td>'+(r.error?'<td colspan="9">'+esc(r.error)+'</td>':'<td>'+v(r.fpsSin)+' → '+v(r.fpsCon)+'</td><td>'+v(r.msAhorro)+' ['+v(r.min)+' … '+v(r.max)+']</td><td>'+ver(r)+'</td><td>'+v(r.bSin)+' → '+v(r.bCon)+'</td><td>'+v(r.dSin)+' → '+v(r.dCon)+'</td><td>'+v(r.gSin)+' → '+v(r.gCon)+'</td><td>'+v(r.llSin)+' → '+v(r.llCon)+'</td><td>'+v(r.triSin)+' → '+v(r.triCon)+'</td><td>'+v(r.p1Sin)+' → '+v(r.p1Con)+'</td>')+'</tr>').join('')+'</table>';}
 async function rndRun(){if(RND.on)return;RND.on=true;RND.log=[];RND.shots=[];RND.ab=[];const sys=rndSys(),h0=clock.h;rndFlag('');
