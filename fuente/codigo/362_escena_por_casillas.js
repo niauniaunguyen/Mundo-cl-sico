@@ -52,5 +52,8 @@ gfHook('362_escena_por_casillas',function(){try{ecTick();}catch(e){if(!ECZ.err)E
   const L=kept.length;scene.children=kept;try{return R.apply(this,arguments);}finally{scene.children=orig;if(ECZ.fc)for(const o of ECZ.fc)o.frustumCulled=true;
     // si algo se añadió o quitó de la escena mientras se dibujaba, se pasa a la lista de verdad
     if(kept.length!==L||kept.some((o,i)=>i<L&&o.parent!==scene)){for(const o of kept)if(o.parent===scene&&orig.indexOf(o)<0)orig.push(o);for(let i=orig.length-1;i>=0;i--)if(orig[i].parent!==scene)orig.splice(i,1);}}};}
+// INFORME 27: en la comparación alterna, dar por vistas las casillas enteras dentro del encuadre salió peor en los dos sitios y en las
+// cuatro parejas (Ágora −10 ms, Hálade −13 ms por imagen). Desde la v432 queda apagado; ?ef=1 lo enciende (la fila 3 de la prueba lo mide).
+ECZ.inF0=/[?&]ef=1/.test(location.search)?0:1;ECZ.inFoff=ECZ.inF0;
 function ecInF(){return !ECZ.inFoff&&!/[?&](ef|nuevo)=0/.test(location.search);}
 function ecReport(){return 'Escena por casillas: '+(ecOn()?'sí':'no')+(ecInF()?' (casillas enteras en el encuadre sin comprobar pieza a pieza: '+(ECZ.nin||0)+' piezas en la última imagen)':'')+' · '+ECZ.n+' piezas en '+ECZ.cells.size+' casillas · en la última imagen se le pasaron a three.js '+ECZ.kept+' hijos y se saltaron '+ECZ.skip+' (más '+(ECZ.nh||0)+' ocultos) · movidas '+ECZ.moved+(ECZ.err?' · ERROR '+ECZ.err:'');}

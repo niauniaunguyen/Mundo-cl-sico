@@ -75,15 +75,16 @@ function rndAlt(){const R=[];
   R.push(['0 · Control: no cambia nada (lo que varía solo)',()=>{},()=>{}]);
   // todo lo de las v426-v427 que se puede apagar en marcha, a la vez: la respuesta más clara a «¿han servido?»
   R.push(['Todo lo nuevo de las v426-v427 apagado a la vez (1, 3, 4, 6, 7, 11)',()=>{try{CPT.noSplit=1;}catch(e){}try{ECZ.inFoff=1;}catch(e){}try{mshAB(true);}catch(e){}try{GTN.off=true;}catch(e){}try{TN.xOff=1;}catch(e){}try{MDC.off=true;}catch(e){}},
-    ()=>{try{delete CPT.noSplit;}catch(e){}try{delete ECZ.inFoff;}catch(e){}try{mshAB(false);}catch(e){}try{GTN.off=false;}catch(e){}try{delete TN.xOff;}catch(e){}try{MDC.off=false;}catch(e){}}]);
+    ()=>{try{delete CPT.noSplit;}catch(e){}try{ECZ.inFoff=ECZ.inF0;}catch(e){}try{mshAB(false);}catch(e){}try{GTN.off=false;}catch(e){}try{delete TN.xOff;}catch(e){}try{MDC.off=false;}catch(e){}}]);
   if(typeof CPT!=='undefined')R.push(['1 · Casas y muros: todas las copias con el modelo completo (como antes)',()=>{CPT.noSplit=1;},()=>{delete CPT.noSplit;}]);
-  if(typeof ECZ!=='undefined')R.push(['3 · Casillas enteras en el encuadre, comprobadas pieza a pieza (como antes)',()=>{ECZ.inFoff=1;},()=>{delete ECZ.inFoff;}]);
+  if(typeof ECZ!=='undefined')R.push(['3 · Casillas enteras en el encuadre sin comprobar pieza a pieza (apagado desde la v432; aquí «con» = encendido)',()=>{ECZ.inFoff=1;},()=>{ECZ.inFoff=0;},()=>{ECZ.inFoff=ECZ.inF0;}]);
   if(typeof mshAB==='function')R.push(['4 · Materiales sin compartir (como antes)',()=>{mshAB(true);},()=>{mshAB(false);}]);
   if(typeof GTN!=='undefined')R.push(['6 · Todos los ganchos del bucle en cada imagen (como antes)',()=>{GTN.off=true;},()=>{GTN.off=false;}]);
   if(typeof TN!=='undefined')R.push(['7 · Terreno lejano como antes',()=>{TN.xOff=1;},()=>{delete TN.xOff;}]);
   if(typeof VGL!=='undefined')R.push(['Vegetación lejana completa (como antes)',()=>{VGL._o=VGL.off;VGL.off=1;},()=>{VGL.off=VGL._o;}]);
   if(typeof VRC!=='undefined'&&!VRC.url)R.push(['13 · Tapado sin memoria ni descanso con la cámara quieta (como antes)',()=>{VRC.off=true;},()=>{VRC.off=false;}]);
   if(typeof QSB!=='undefined'&&!QSB.url)R.push(['15 · Todos los grupos revisados en cada imagen (como antes)',()=>{QSB.off=true;},()=>{QSB.off=false;}]);
+  if(typeof QSB!=='undefined'&&!QSB.url&&QSB.pp)R.push(['16 · La gente lejana recolocada en cada imagen (como antes)',()=>{QSB.pp=false;QSB.pOn=false;},()=>{QSB.pp=true;}]);
   if(typeof CPT2!=='undefined'&&!CPT2.url)R.push(['14 · Detalle por distancia y pies en cada imagen (como antes)',()=>{CPT2.off=true;},()=>{CPT2.off=false;}]);
   if(typeof MGL!=='undefined'&&mglOn())R.push(['12 · Lo lejano (520-1.600 m) pieza a pieza, sin fusión lejana (como antes)',()=>{MGL.off=true;try{mg6Tick(0);}catch(e){}},()=>{MGL.off=false;try{mg6Tick(0);}catch(e){}}]);
   if(typeof MDC!=='undefined')R.push(['11 · Copias con el mismo material que las piezas sueltas (como antes)',()=>{MDC.off=true;},()=>{MDC.off=false;}]);
@@ -105,7 +106,7 @@ async function rndAltRun(st){RND.alt=[];const nrm=x=>String(x||'').normalize('NF
   for(const p of sites){clock.h=11;rndGo(p,[18,18]);await rndWait(9000);
     for(let r=0;r<rows.length;r++){const[n,sin,con]=rows[r];c++;RND.errAt='comparación: '+n+' · '+(p.name||p.id);
       rndBanner('Prueba de rendimiento · comparando cambios '+c+' de '+tot+' ('+(p.name||p.id)+')<br>No toques nada.');
-      try{const R=await rndPairs(sin,con,r%2===0,1500,2500);R.n=n;R.sitio=p.name||p.id;RND.alt.push(R);}catch(e){RND.alt.push({n,sitio:p.name||p.id,error:String(e&&e.message||e)});}}}
+      try{const R=await rndPairs(sin,con,r%2===0,1500,2500);R.n=n;R.sitio=p.name||p.id;RND.alt.push(R);}catch(e){RND.alt.push({n,sitio:p.name||p.id,error:String(e&&e.message||e)});}finally{try{if(rows[r][3])rows[r][3]();}catch(e){}}}}
   // 9 · las lámparas, de noche en el Ágora (cambiar cuántas luces cuentan recompila los sombreadores: más tiempo para asentarse)
   if(typeof LMP!=='undefined'&&ag){c++;clock.h=22;rndGo(ag,[18,18]);RND.errAt='comparación: lámparas de noche';rndBanner('Prueba de rendimiento · comparando cambios '+c+' de '+tot+' (Ágora de noche)<br>No toques nada.');await rndWait(9000);
     const on0=LMP.on;try{const R=await rndPairs(()=>{LMP.on=false;},()=>{LMP.on=on0;},true,4000,2500);R.n='9 · Todas las lámparas con luz (como antes)';R.sitio=(ag.name||'Ágora')+' de noche';RND.alt.push(R);}catch(e){}finally{LMP.on=on0;}clock.h=11;}}

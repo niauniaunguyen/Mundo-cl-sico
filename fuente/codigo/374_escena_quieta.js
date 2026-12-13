@@ -13,16 +13,20 @@
 const ESQ={off:/[?&](mw|nuevo)=0/.test(location.search),mm:!/[?&](mm|nuevo)=0/.test(location.search),n0:0,n1:0,nw:0,arr:0,inst:0,err:null};
 // ---------------------------------------------------------------- (1) recolocar solo lo que se mueve
 {const P0=THREE.Object3D.prototype.updateMatrixWorld;
-  THREE.Object3D.prototype.updateMatrixWorld=function(t){if(ESQ.off)return P0.call(this,t);
-    if(this.matrixAutoUpdate){const p=this.position,q=this.quaternion,s=this.scale;let c=this.__mc;
-      if(c===undefined||this.matrixWorldNeedsUpdate||c[0]!==p.x||c[1]!==p.y||c[2]!==p.z||c[3]!==q._x||c[4]!==q._y||c[5]!==q._z||c[6]!==q._w||c[7]!==s.x||c[8]!==s.y||c[9]!==s.z){
-        if(c===undefined)c=this.__mc=new Float64Array(10);c[0]=p.x;c[1]=p.y;c[2]=p.z;c[3]=q._x;c[4]=q._y;c[5]=q._z;c[6]=q._w;c[7]=s.x;c[8]=s.y;c[9]=s.z;
-        this.updateMatrix();ESQ.n1++;}else ESQ.n0++;}
+  THREE.Object3D.prototype.updateMatrixWorld=function(t){if(ESQ.off)return P0.call(this,t);t=esqSelf(this,t);
+    const ch=this.children;for(let i=0,n=ch.length;i<n;i++)ch[i].updateMatrixWorld(t);};
+  // la matriz propia (y la del mundo) de un objeto, sin sus hijos; devuelve si los hijos deben rehacer la suya (387 baja por niveles)
+  function esqSelf(o,t){const self=o;
+    if(self.matrixAutoUpdate){const p=self.position,q=self.quaternion,s=self.scale;let c=self.__mc;
+      if(c===undefined||self.matrixWorldNeedsUpdate||c[0]!==p.x||c[1]!==p.y||c[2]!==p.z||c[3]!==q._x||c[4]!==q._y||c[5]!==q._z||c[6]!==q._w||c[7]!==s.x||c[8]!==s.y||c[9]!==s.z){
+        if(c===undefined)c=self.__mc=new Float64Array(10);c[0]=p.x;c[1]=p.y;c[2]=p.z;c[3]=q._x;c[4]=q._y;c[5]=q._z;c[6]=q._w;c[7]=s.x;c[8]=s.y;c[9]=s.z;
+        self.updateMatrix();ESQ.n1++;}else ESQ.n0++;}
     // la del mundo, si cambió la propia o la del padre (cada objeto cuenta las veces que la rehace: así también vale si se cambia de grupo
     // o si el grupo se movió mientras estaba fuera)
-    const pa=this.parent;if(this.matrixWorldNeedsUpdate||t||(pa!==null&&this.__pv!==pa.__wv)||this.__pp!==pa){if(pa===null)this.matrixWorld.copy(this.matrix);else this.matrixWorld.multiplyMatrices(pa.matrixWorld,this.matrix);
-      this.matrixWorldNeedsUpdate=false;this.__pv=pa===null?0:pa.__wv;this.__pp=pa;this.__wv=(this.__wv|0)+1;ESQ.nw++;t=true;}
-    const ch=this.children;for(let i=0,n=ch.length;i<n;i++)ch[i].updateMatrixWorld(t);};
+    const pa=self.parent;if(self.matrixWorldNeedsUpdate||t||(pa!==null&&self.__pv!==pa.__wv)||self.__pp!==pa){if(pa===null)self.matrixWorld.copy(self.matrix);else self.matrixWorld.multiplyMatrices(pa.matrixWorld,self.matrix);
+      self.matrixWorldNeedsUpdate=false;self.__pv=pa===null?0:pa.__wv;self.__pp=pa;self.__wv=(self.__wv|0)+1;ESQ.nw++;t=true;}
+    return t;}
+  window.esqSelf=esqSelf;
   // la escena no se mueve nunca: si se rehiciera su matriz en cada imagen (como hace three.js), arrastraría a todos sus hijos
   if(scene.updateMatrixWorld){const f=scene.updateMatrixWorld;scene.updateMatrixWorld=function(t){scene.matrixAutoUpdate=!!ESQ.off;return f.apply(this,arguments);};}}
 // ---------------------------------------------------------------- (2) la fusión por casillas, también con piezas de varios materiales

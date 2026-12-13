@@ -224,7 +224,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `216_jugar_mas_3.js` | 157 | JUGAR MÁS (3): juegos de mesa, banquete, teatro, escribir, cartas, atletismo, cocina, |
 | `217_graficos_3.js` | 96 | GRÁFICOS (3): mar con rompientes, suelo mojado, caras que hablan, telas al viento, |
 | `218_correcciones_video_21_11.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11): personajes |
-| `219_prueba_de_rendimiento.js` | 215 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
+| `219_prueba_de_rendimiento.js` | 216 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
 | `220_cazar_fallos.js` | 111 | CAZAR FALLOS EN EL ORDENADOR DE QUIEN JUEGA (Esc → Partida → Cazar fallos) |
 | `221_variedad_de_personajes.js` | 56 | MÁS VARIEDAD EN LA GENTE (vídeo 21/11: «muchos parecen Lisias») |
 | `222_biomas.js` | 66 | BIOMAS POR REGIÓN (auditoría de identidad, 21/11) |
@@ -367,7 +367,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `359_desglose_del_fotograma.js` | 244 | PLAN DE 30 FPS · FASE 2 (8/12): EN QUÉ SE VA EL FOTOGRAMA |
 | `360_congelar_antes.js` | 39 | PLAN DE 30 FPS · FASE 2 (12/12): CONGELAR LO QUIETO ANTES |
 | `361_interfaz_ligera.js` | 22 | PLAN DE 30 FPS · FASE 2: INTERFAZ LIGERA |
-| `362_escena_por_casillas.js` | 57 | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
+| `362_escena_por_casillas.js` | 60 | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
 | `363_ciudad_horneada.js` | 21 | PLAN DE 30 FPS · FASE 2: LA CIUDAD HORNEADA |
 | `364_niebla_ajustable.js` | 20 | PLAN DE 30 FPS: LA NIEBLA, AJUSTABLE |
 | `365_menos_trabajo_lejano.js` | 40 | PLAN DE 20 FPS (9/12): MENOS TRABAJO EN LO LEJANO Y EN LO QUE NO SE NOTA |
@@ -380,7 +380,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `371_brujula_quieta.js` | 20 | PLAN DE 20 FPS · 7 (10/12): BRÚJULA QUIETA Y GENTE LIGERA ANTES |
 | `372_piezas_diminutas.js` | 78 | PLAN DE 20 FPS · 8 (10/12): PIEZAS DIMINUTAS FUERA Y PIEZAS REDONDAS LEJANAS MÁS SENCILLAS |
 | `373_gente_completa_solo_cerca.js` | 22 | PLAN DE 20 FPS · 9 (11/12): LA VERSIÓN COMPLETA DE LA GENTE, SOLO DE CERCA |
-| `374_escena_quieta.js` | 71 | PLAN DE 30 FPS · INFORME 22 (11/12): LA ESCENA QUIETA Y MENOS LLAMADAS EN EL ÁGORA |
+| `374_escena_quieta.js` | 75 | PLAN DE 30 FPS · INFORME 22 (11/12): LA ESCENA QUIETA Y MENOS LLAMADAS EN EL ÁGORA |
 | `375_citas_liricas_en_el_banquete.js` | 37 | CITAS LÍRICAS EN LOS BANQUETES (12/12) |
 | `376_envolturas_medidas.js` | 16 | INFORME 23 · 2: CADA ENVOLTURA DEL DIBUJO, MEDIDA POR SEPARADO |
 | `377_materiales_compartidos.js` | 49 | INFORME 23 · 4: LOS MATERIALES IGUALES, COMPARTIDOS |
@@ -393,5 +393,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `384_visibilidad_recordada.js` | 32 | PLAN «COMO SKYRIM» · FASE 4 (13/12): VISIBILIDAD RECORDADA |
 | `385_capas_por_turnos.js` | 20 | PLAN «COMO SKYRIM» · FASE 5 (13/12): CAPAS DEL DIBUJO SOLO CUANDO HACEN FALTA |
 | `386_modo_rendimiento_calidad.js` | 28 | PLAN «COMO SKYRIM» · FASE 6 (13/12): MODO RENDIMIENTO / CALIDAD |
-| `387_grupos_quietos.js` | 22 | INFORME 25 (13/12): LOS GRUPOS QUE LLEVAN RATO QUIETOS SE REVISAN MENOS |
+| `387_grupos_quietos.js` | 41 | INFORME 25 (13/12): LOS GRUPOS QUE LLEVAN RATO QUIETOS SE REVISAN MENOS |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
