@@ -10,6 +10,14 @@
 // las mallas lejanas y vuelve a mostrar sus piezas al instante (para la prueba alterna), sin deshacerlas. Prefijo mgl.
 const MGL={R:1600,S:128,off:false,url:/[?&](fl|nuevo)=0/.test(location.search),shown:true,n:0,built:0,undone:0,ms:0,maxMs:0};
 function mglOn(){return !MGL.url;}
+// FASE 7 (13/12): antes la fusión solo funcionaba a menos de 6 km del centro (Atenas o Roma); los destinos (Corinto, Esparta, Delfos,
+// Alejandría…) están más lejos y se dibujaban pieza a pieza. Ahora vale en todas partes menos en los sitios «aparte», donde todo
+// cambia al entrar y salir: interiores (Y 2.400), Hades (Y 4.200), leyendas y esferas. ?dz=0 (o ?nuevo=0) vuelve a la regla de 6 km.
+const MGZ={url:/[?&](dz|nuevo)=0/.test(location.search)};
+function mg6Zona(){if(MGZ.url)return Math.abs(player.x)<=6000&&Math.abs(player.z)<=6000;
+  try{if(player.y>1000||camera.position.y>1000)return false;}catch(e){}
+  try{if(typeof INT2!=='undefined'&&INT2.in)return false;}catch(e){}try{if(typeof INF2!=='undefined'&&INF2.in)return false;}catch(e){}
+  try{if(typeof legIn==='function'&&legIn())return false;}catch(e){}return true;}
 function mglCenter(k){const[i,j]=k.slice(1).split('+')[0].split(',').map(Number);return [(i+0.5)*MGL.S,(j+0.5)*MGL.S];}
 function mglKeyDist(k){if(k[0]==='L'){const c=mglCenter(k);return (c[0]-player.x)**2+(c[1]-player.z)**2;}const[i,j]=k.split('+')[0].split(',').map(Number);return((i+0.5)*MG6.S-player.x)**2+((j+0.5)*MG6.S-player.z)**2;}
 // enseñar u ocultar las casillas lejanas sin deshacerlas (prueba alterna)
@@ -21,7 +29,7 @@ mg6Tick=function(dt){let tier='alto';try{tier=k9Tier();}catch(e){}
   MG6.chk-=dt;if(MG6.chk<=0){MG6.chk=0.5;for(const C of [...MG6.cells.values()]){if(C.far||C.stf)continue;let far=false;
       try{if(C.L){const c=mglCenter(C.key),d=Math.hypot(c[0]-player.x,c[1]-player.z);far=d<MG6.R-100||d>MGL.R+150||!mglOn();}else{const s=C.src[0];far=Math.hypot(s.x-player.x,s.z-player.z)>MG6.R+60;}}catch(e){}
       if(far){mg6Undo(C,false);if(C.L)MGL.undone++;}else{const r=mg6Valid(C);if(r!==true){mg6Undo(C,r!=='fuera'&&r!=='movido');if(r==='movido')MG6.cx=null;}}}}
-  if(Math.abs(player.x)>6000||Math.abs(player.z)>6000)return;
+  if(!mg6Zona())return;
   MG6.t-=dt;if(MG6.t>0)return;MG6.t=MG6.q.length&&MG6.tq?MG6.tq:0.7;const S=MG6.S;if(!MG6.q.length){MG6.re-=0.7;if(MG6.re<=0){MG6.re=5;MG6.cx=null;}}
   if(MG6.cx===null||Math.hypot(player.x-MG6.cx,player.z-MG6.cz)>60){MG6.cx=player.x;MG6.cz=player.z;const R2=MG6.R*MG6.R,L=mglOn(),RL2=MGL.R*MGL.R,dl=(MG6.R-40)**2,byC=new Map();
     for(const o of scene.children){if(!(o.isGroup||o.isMesh))continue;const d2=(o.position.x-player.x)**2+(o.position.z-player.z)**2;let k=null;
