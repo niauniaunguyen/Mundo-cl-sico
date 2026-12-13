@@ -2060,3 +2060,15 @@ Todo el juego está traducido (interfaz y contenido de las dos épocas). Si en e
 - 387: (a) por niveles: si un grupo cambia, se baja a sus hijos y cada uno lleva su cuenta de quieto (`?qh=0` lo quita); (b) gente lejana en bajo/medio: a >40 m se recoloca 1 de cada 2 imágenes, >80 m 1 de 3, detrás de la cámara 1 de 4 (`?qp=0`; QSB.pp). Mismo fotograma: 8.400 → ~3.000 objetos por llamada.
 - 362: «casillas enteras sin comprobar pieza a pieza» salió peor en las 4 parejas de los dos sitios (−10/−13 ms): apagado por defecto (`?ef=1` lo enciende; ECZ.inF0). Fila 3 invertida («con» = encendido) y las filas admiten un 4.º elemento que se llama al acabar.
 - 219: fila 16 (QSB.pp).
+
+## v433 (13/12) · ideas de juegos populares (J1-J10)
+- 388 (J1): orden de lo opaco por grupo, renderOrder, programa de sombreador, material y distancia (`renderer.setOpaqueSort`); cambios de programa en el Ágora 134 → 46. `?so=0`; PSO.off en marcha.
+- 389 (J2): figuras de piezas andando = una malla con atributo `aLeg` y el paso calculado en el sombreador a partir de la posición (misma fórmula que personWalk, error 0,000 m). Copias de 341 sin piezas sueltas; 387 solo recoloca la raíz lejos (`pwPersonUpd`). Solo bajo/medio; `?pw=0`.
+- 382 (J3): hasta 8 casillas de más por sitio para objetos `mg6Top`; `k11t` en MEM_UD; extras también en las casillas lejanas. `?ex=0`.
+- 390 (J4): descarte de grupos quietos en una lista plana de esferas (incluye InstancedMesh por instancia); se esconden solo durante el render. Sin sombras. `?lp=0`.
+- 391/391b (J5): visibilidad del 293/384 guardada en localStorage y una semilla precalculada (`herramientas/pruebas/visibilidad_semilla.js` + `.py`, 41 vistas en Atenas). `?vg=0`.
+- 392 (J6): ganchos aplazables con presupuesto por imagen (bajo 3 ms, medio 4, alto 6), prioridad por espera, forzados a 2K imágenes. `?pb=0`.
+- 043 (J7-J8): paseantes a media distancia (30 m bajo, 45 medio) cada 2 imágenes; cercanos a paso fijo de 20 Hz con posición y paso estimados entre pasos. `?wl=0`, `?wf=0`. Arreglado `w.lodA=0` que estaba dentro de un comentario.
+- 393 (J9): k11Dedupe/k11Tiny por trozos de 1,5 ms; casillas de fusión partidas (`+s`) si saldrían de más de 12 ms. `?tt=0`.
+- 394 (J10): en menús/diálogos o 12 s tras un salto de >200 m, más tiempo para fusión y figuras; al vaciarse la cola, `renderer.compile` una vez. `?pc=0`. (J10 ya era un nombre de 332: aquí PCL.)
+- 219: filas J (todo a la vez), J1, J4, J6, J7-J8; informes nuevos en cambiosNuevos.

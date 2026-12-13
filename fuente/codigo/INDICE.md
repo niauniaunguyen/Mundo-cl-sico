@@ -50,7 +50,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `040_caballo.js` | 356 | caballo |
 | `041_dioses.js` | 193 | dioses |
 | `042_entrada.js` | 86 | entrada<br>interacción |
-| `043_bucle.js` | 107 | bucle<br>arranque |
+| `043_bucle.js` | 120 | bucle<br>arranque |
 | `044_modo_historia.js` | 417 | MODO HISTORIA |
 | `045_modo_libre_en_linea_hasta.js` | 52 | MODO LIBRE EN LÍNEA (hasta 15 jugadores, capacidad room) |
 | `046_el_caballo.js` | 59 | el caballo: se gana con un favor y crece recogiendo esferas doradas |
@@ -224,7 +224,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `216_jugar_mas_3.js` | 157 | JUGAR MÁS (3): juegos de mesa, banquete, teatro, escribir, cartas, atletismo, cocina, |
 | `217_graficos_3.js` | 96 | GRÁFICOS (3): mar con rompientes, suelo mojado, caras que hablan, telas al viento, |
 | `218_correcciones_video_21_11.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11): personajes |
-| `219_prueba_de_rendimiento.js` | 216 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
+| `219_prueba_de_rendimiento.js` | 223 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
 | `220_cazar_fallos.js` | 111 | CAZAR FALLOS EN EL ORDENADOR DE QUIEN JUEGA (Esc → Partida → Cazar fallos) |
 | `221_variedad_de_personajes.js` | 56 | MÁS VARIEDAD EN LA GENTE (vídeo 21/11: «muchos parecen Lisias») |
 | `222_biomas.js` | 66 | BIOMAS POR REGIÓN (auditoría de identidad, 21/11) |
@@ -388,10 +388,17 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `379_sombreadores_antes.js` | 28 | INFORME 23 · 8: LOS SOMBREADORES, PREPARADOS ANTES DE HACER FALTA |
 | `380_lamparas_cercanas.js` | 31 | INFORME 23 · 9: SOLO LAS LÁMPARAS MÁS CERCANAS DAN LUZ DE VERDAD |
 | `381_material_propio_de_las_copias.js` | 35 | MIENTRAS SE CARGA EL MINI PC (13/12): CADA GRUPO DE COPIAS CON SU MATERIAL |
-| `382_fusion_lejana.js` | 55 | PLAN «COMO SKYRIM» · FASE 2 (13/12): LA FUSIÓN TAMBIÉN EN LO LEJANO |
+| `382_fusion_lejana.js` | 65 | PLAN «COMO SKYRIM» · FASE 2 (13/12): LA FUSIÓN TAMBIÉN EN LO LEJANO |
 | `383_version_lejana.js` | 70 | PLAN «COMO SKYRIM» · FASE 3 (13/12): VERSIÓN LEJANA DE CADA CASILLA |
 | `384_visibilidad_recordada.js` | 32 | PLAN «COMO SKYRIM» · FASE 4 (13/12): VISIBILIDAD RECORDADA |
 | `385_capas_por_turnos.js` | 20 | PLAN «COMO SKYRIM» · FASE 5 (13/12): CAPAS DEL DIBUJO SOLO CUANDO HACEN FALTA |
 | `386_modo_rendimiento_calidad.js` | 28 | PLAN «COMO SKYRIM» · FASE 6 (13/12): MODO RENDIMIENTO / CALIDAD |
 | `387_grupos_quietos.js` | 41 | INFORME 25 (13/12): LOS GRUPOS QUE LLEVAN RATO QUIETOS SE REVISAN MENOS |
+| `388_orden_por_sombreador.js` | 18 | IDEAS DE JUEGOS (13/12) · J1: LAS LLAMADAS, ORDENADAS POR SOMBREADOR |
+| `389_paso_en_la_grafica.js` | 89 | IDEAS DE JUEGOS (13/12) · J2: LAS FIGURAS DE PIEZAS, UNA MALLA QUE ANDA EN LA GRÁFICA |
+| `390_descarte_plano.js` | 43 | IDEAS DE JUEGOS (13/12) · J4: DESCARTE EN LISTA PLANA DE LOS GRUPOS QUIETOS |
+| `391_visibilidad_guardada.js` | 32 | IDEAS DE JUEGOS (13/12) · J5: LA VISIBILIDAD, PRECALCULADA Y GUARDADA |
+| `392_presupuesto_por_importancia.js` | 32 | IDEAS DE JUEGOS (13/12) · J6: UN PRESUPUESTO DE TIEMPO PARA LAS TAREAS DE FONDO |
+| `393_trabajo_troceado.js` | 42 | IDEAS DE JUEGOS (13/12) · J9: EL TRABAJO PESADO, TROCEADO POR TIEMPO |
+| `394_precalentar.js` | 21 | IDEAS DE JUEGOS (13/12) · PCL: PRECALENTAR AL LLEGAR Y EN LOS MENÚS |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

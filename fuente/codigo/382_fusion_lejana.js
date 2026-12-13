@@ -22,6 +22,15 @@ function mglCenter(k){const[i,j]=k.slice(1).split('+')[0].split(',').map(Number)
 function mglKeyDist(k){if(k[0]==='L'){const c=mglCenter(k);return (c[0]-player.x)**2+(c[1]-player.z)**2;}const[i,j]=k.split('+')[0].split(',').map(Number);return((i+0.5)*MG6.S-player.x)**2+((j+0.5)*MG6.S-player.z)**2;}
 // enseñar u ocultar las casillas lejanas sin deshacerlas (prueba alterna)
 function mglShow(on){MGL.shown=on;for(const C of MG6.cells.values()){if(!C.L)continue;for(const M of C.M)M.visible=on;for(const m of C.pieces)lySet(m,4,on);}}
+// IDEAS DE JUEGOS (13/12) · J3: LO QUE LLEGA TARDE A UNA CASILLA YA HECHA. Como las «copias» de Horizon o Far Cry (todo lo repetido y quieto
+// en pocas listas), aquí con la fusión por casillas: medido en el Ágora, ~270 piezas quietas y aptas seguían sueltas (una llamada cada
+// una) porque su casilla ya estaba hecha cuando llegaron (destinos bajo demanda, interiores, épocas): a las cercanas solo les quedaban
+// 3 casillas «extra» y las lejanas (L) ninguna. Ahora hasta MGX.n (8) extra en las dos (solo con grupos que se pueden fundir).
+// ?ex=0 lo deja como antes.
+const MGX={off:/[?&](ex|nuevo)=0/.test(location.search),n:8,c:0,l:0};
+// Y la marca «k11t» (279: «ya mirada para quitarle la sombra si es diminuta») no dice nada de si una pieza se puede fundir, pero como
+// no estaba entre las permitidas (MEM_UD) dejaba fuera ~210 piezas a la vista en el Ágora (90 de ellas de varios materiales).
+if(!MGX.off){try{MEM_UD.add('k11t');}catch(e){}}
 mg6Tick=function(dt){let tier='alto';try{tier=k9Tier();}catch(e){}
   if(tier==='alto'){if(MG6.cells.size)for(const C of [...MG6.cells.values()])mg6Undo(C,false);return;}
   const want=!MGL.off;if(want!==MGL.shown)mglShow(want);
@@ -33,8 +42,8 @@ mg6Tick=function(dt){let tier='alto';try{tier=k9Tier();}catch(e){}
   MG6.t-=dt;if(MG6.t>0)return;MG6.t=MG6.q.length&&MG6.tq?MG6.tq:0.7;const S=MG6.S;if(!MG6.q.length){MG6.re-=0.7;if(MG6.re<=0){MG6.re=5;MG6.cx=null;}}
   if(MG6.cx===null||Math.hypot(player.x-MG6.cx,player.z-MG6.cz)>60){MG6.cx=player.x;MG6.cz=player.z;const R2=MG6.R*MG6.R,L=mglOn(),RL2=MGL.R*MGL.R,dl=(MG6.R-40)**2,byC=new Map();
     for(const o of scene.children){if(!(o.isGroup||o.isMesh))continue;const d2=(o.position.x-player.x)**2+(o.position.z-player.z)**2;let k=null;
-      if(L&&d2>R2*0.25&&d2<=RL2){const kl='L'+Math.floor(o.position.x/MGL.S)+','+Math.floor(o.position.z/MGL.S);const c=mglCenter(kl);if((c[0]-player.x)**2+(c[1]-player.z)**2>dl){if(MG6.cells.has(kl))continue;k=kl;}}
-      if(k===null){if(d2>R2)continue;k=Math.floor(o.position.x/S)+','+Math.floor(o.position.z/S);if(MG6.cells.has(k)){if(!MG6.extra||MG6.claim.has(o))continue;let i=0,k0=k;while(MG6.cells.has(k)&&i<3)k=k0+'+'+(++i);if(MG6.cells.has(k))continue;}}
+      if(L&&d2>R2*0.25&&d2<=RL2){const kl='L'+Math.floor(o.position.x/MGL.S)+','+Math.floor(o.position.z/MGL.S);const c=mglCenter(kl);if((c[0]-player.x)**2+(c[1]-player.z)**2>dl){if(MG6.cells.has(kl)){if(MGX.off||MG6.claim.has(o)||!mg6Top(o))continue;let i=0;const k0=kl;let kk=kl;while(MG6.cells.has(kk)&&i<MGX.n)kk=k0+'+'+(++i);if(MG6.cells.has(kk))continue;k=kk;MGX.l++;}else k=kl;}}
+      if(k===null){if(d2>R2)continue;k=Math.floor(o.position.x/S)+','+Math.floor(o.position.z/S);if(MG6.cells.has(k)){if(!MG6.extra||MG6.claim.has(o)||(!MGX.off&&!mg6Top(o)))continue;let i=0,k0=k;const nx=MGX.off?3:MGX.n;while(MG6.cells.has(k)&&i<nx)k=k0+'+'+(++i);if(MG6.cells.has(k))continue;if(i>3)MGX.c++;}}
       let A=byC.get(k);if(!A)byC.set(k,A=[]);A.push(o);}
     MG6.q=[...byC.entries()].sort((a,b)=>mglKeyDist(b[0])-mglKeyDist(a[0]));}
   mglWork(5);};
@@ -52,3 +61,4 @@ MGL.qMin=10;MGL.hn=0;
 gfHook('382_prisa',function(){try{if(MGL.noHu||typeof state==='undefined'||!state||ui==='start'||ui==='episode')return;let t='alto';try{t=k9Tier();}catch(e){}if(t==='alto')return;
   const now=performance.now();if(MGL.px===undefined||Math.hypot(player.x-MGL.px,player.z-MGL.pz)>200)MGL.rush=now+15000;MGL.px=player.x;MGL.pz=player.z;
   MGL.hurry=MG6.q.length>0&&(MG6.q.length>MGL.qMin||now<MGL.rush)&&mg6Zona();if(MGL.hurry){mglWork(MGL.bud);MGL.hn++;}}catch(e){}});
+function mgxReport(){return 'Copias repetidas sueltas (J3): '+(MGX.off?'no':'sí')+' · hasta '+MGX.n+' casillas de más por sitio · extra cercanas '+MGX.c+' · extra lejanas '+MGX.l;}

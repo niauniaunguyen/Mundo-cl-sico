@@ -19,7 +19,7 @@ function tryMove(nx,nz){
 }
 let last=performance.now(),zt=0,ft=0,ct=0,skyT=0,cullT=1,mt=0;
 // paseantes lejanos: a partir de qué distancia y cada cuántas imágenes se mueven, según el nivel del equipo (274)
-const WLOD={f:0,r(){try{const T=k9Tier();return T==='bajo'?60:T==='medio'?90:140;}catch(e){return 140;}},n(){try{const T=k9Tier();return T==='bajo'?4:T==='medio'?3:2;}catch(e){return 2;}}};
+const WLOD={j7:!/[?&](wl|nuevo)=0/.test(location.search),j8:!/[?&](wf|nuevo)=0/.test(location.search),hz:20,dr:0,mid2:0,midR(){try{const T=k9Tier();return T==='bajo'?30:T==='medio'?45:0;}catch(e){return 0;}},f:0,r(){try{const T=k9Tier();return T==='bajo'?60:T==='medio'?90:140;}catch(e){return 140;}},n(){try{const T=k9Tier();return T==='bajo'?4:T==='medio'?3:2;}catch(e){return 2;}}};
 function frame(now){
   requestAnimationFrame(frame);
   const dt=Math.min(0.05,(now-last)/1000)*(window.__spd||1);last=now;   /* __spd: velocidad del juego (223: jugar solo ×2) */const t=now/1000;
@@ -75,9 +75,22 @@ function frame(now){
   // paseantes
   const dt0=dt;
   // los lejanos se mueven cada pocas imágenes con el tiempo acumulado (prueba del 5/12 en un mini-PC: 414 paseantes con choques en cada imagen)
-  const wR2=WLOD.r()**2,wN=WLOD.n(),cpx=camera.position.x,cpz=camera.position.z;WLOD.f++;
+  const wR2=WLOD.r()**2,wN=WLOD.n(),cpx=camera.position.x,cpz=camera.position.z;WLOD.f++;{const m=WLOD.midR();WLOD.mid2=m>0?m*m:1e18;}
   for(let wi=0;wi<walkers.length;wi++){const w=walkers[wi],g=w.g;if(w.home)continue;let dt=dt0;
-    const wd2=(g.position.x-cpx)**2+(g.position.z-cpz)**2;if(wd2>wR2){w.lodA=(w.lodA||0)+dt0;const wF=WLOD.far&&wd2>WLOD.far;if((WLOD.f+wi)%(wF?WLOD.nf:wN))continue;dt=Math.min(wF?0.5:0.25,w.lodA);}   // 365: más allá de las personas a la vista, cada WLOD.nfw.lodA=0;
+    // 365: más allá de las personas a la vista, cada WLOD.nf. IDEAS DE JUEGOS (13/12) · J7: una franja intermedia (WLOD.mid: 30 m en el nivel
+    // bajo, 45 en el medio) va 1 imagen de cada 2; entre turno y turno, cada lejano que anda sigue con su última velocidad (estima, como
+    // en los juegos en red), y en su turno se deshace la estima antes de dar el paso de verdad. Antes, w.lodA no se ponía a cero (había
+    // quedado dentro de este comentario): los lejanos daban siempre pasos de 0,25 s, pasara el tiempo que pasara. ?wl=0 lo deja como antes.
+    // J8: los cercanos, cuando el juego va a más de 22 imágenes por segundo, deciden y chocan a 20 Hz fijos (WLOD.hz); entre medias
+    // siguen por estima y con el paso de las piernas al día. Por debajo de 22, como siempre (en cada imagen). ?wf=0 lo apaga.
+    const wd2=(g.position.x-cpx)**2+(g.position.z-cpz)**2,wMid=WLOD.j7&&wd2>WLOD.mid2,wFix=!wMid&&wd2<=wR2&&WLOD.j8&&dt0<0.045;
+    if(wd2>wR2||wMid||wFix){w.lodA=(w.lodA||0)+dt0;const wF=WLOD.far&&wd2>WLOD.far,wn=wd2>wR2?(wF?WLOD.nf:wN):2;
+      if(wFix?w.lodA<1/WLOD.hz:(WLOD.f+wi)%wn){if(wFix&&w.moving&&w.vx!==undefined&&!(w.wait>0)){const e=Math.hypot(w.vx,w.vz)*dt0*4.6*(w.sf||1);w.ph=(w.ph||0)+e;w.phE=(w.phE||0)+e;personWalk(g,w.ph,1);}if((WLOD.j7||wFix)&&w.moving&&w.vx!==undefined&&!(w.wait>0)){const ex=w.vx*dt0,ez=w.vz*dt0;g.position.x+=ex;g.position.z+=ez;w.drx=(w.drx||0)+ex;w.drz=(w.drz||0)+ez;WLOD.dr++;}continue;}
+      dt=Math.min(wF?0.5:0.25,w.lodA);if(WLOD.j7||wFix){w.lodA=0;if(w.drx){g.position.x-=w.drx;g.position.z-=w.drz;}w.drx=0;w.drz=0;if(w.phE){w.ph-=w.phE;w.phE=0;}
+        // la velocidad del paso anterior (posición de ahora menos la de su comienzo, entre su tiempo); si salta (teletransporte), ninguna
+        if(w.px0!==undefined&&w.dtS>0){const vx=(g.position.x-w.px0)/w.dtS,vz=(g.position.z-w.pz0)/w.dtS;if(vx*vx+vz*vz<9){w.vx=vx;w.vz=vz;}else w.vx=undefined;}
+        w.px0=g.position.x;w.pz0=g.position.z;w.dtS=dt;}}
+    else if(w.drx||w.phE){g.position.x-=w.drx||0;g.position.z-=w.drz||0;w.drx=0;w.drz=0;w.vx=undefined;if(w.phE){w.ph-=w.phE;w.phE=0;}}
     if(w.wait>0){w.wait-=dt;if(w.moving){w.moving=false;personWalk(g,0,0);}continue;}
     let dx=w.tx-g.position.x,dz=w.tz-g.position.z,d=Math.hypot(dx,dz);
     if(d<0.5){if(w.mode==='agora'){const b=w.box||[AG.x-30,AG.x+90,AG.z-70,AG.z+45];for(let k=0;k<8;k++){w.tx=rr(b[0],b[1]);w.tz=rr(b[2],b[3]);if(isFree(w.tx,w.tz,0.6))break;}w.wait=R()<0.4?rr(1,6):0;}

@@ -18,7 +18,7 @@ const QSB={url:/[?&](qs|nuevo)=0/.test(location.search),off:false,Q:90,K:4,fr:0,
 function qsbPerson(c,fr){const e=c.matrixWorld.elements,dx=e[12]-QSB.cx,dy=e[13]-QSB.cy,dz=e[14]-QSB.cz,d2=dx*dx+dy*dy+dz*dz;if(d2<1600)return false;
   const n=(dx*QSB.fx+dy*QSB.fy+dz*QSB.fz<0)?4:d2>6400?3:2;if(c.__qp===undefined)c.__qp=(Math.random()*12)|0;if((fr+c.__qp)%n===0)return false;QSB.ps++;return true;}
 function qsbOne(c,fr,Q,K,i,t){
-  if(!t&&QSB.pOn&&(c.userData.legs!==undefined||c.userData.bp!==undefined)&&!c.matrixWorldNeedsUpdate){if(qsbPerson(c,fr))return;QSB.pr++;c.updateMatrixWorld(false);return;}
+  if(!t&&QSB.pOn&&(c.userData.legs!==undefined||c.userData.bp!==undefined)&&!c.matrixWorldNeedsUpdate){if(qsbPerson(c,fr))return;QSB.pr++;if(typeof pwPersonUpd==='function')pwPersonUpd(c);else c.updateMatrixWorld(false);return;}
   const q=c.__qs|0;if(!t&&q>=Q&&!c.matrixWorldNeedsUpdate&&((fr+(c.__qp|0))%K)!==0){QSB.skip++;return;}
   if(c.__qp===undefined)c.__qp=i%K;QSB.run++;const b=ESQ.n1+ESQ.nw;
   if(QSB.deep&&!t&&c.children.length>=QSB.minCh&&c.updateMatrixWorld===THREE.Object3D.prototype.updateMatrixWorld&&q<Q){
