@@ -28,7 +28,7 @@ function hlXs(im){let X=HL.xs.get(im);if(X&&X.v===im.instanceMatrix.version&&X.n
 function hlNear(im,px,pz){const X=hlXs(im);let m=1e18;for(let i=0;i<X.k;i+=2){const dx=X.xs[i]-px,dz=X.xs[i+1]-pz,d=dx*dx+dz*dz;if(d<m)m=d;}return Math.sqrt(m);}
 function hlSet(im,far){const u=im.userData;if(far){if(u.hlG)return;const D=hlDec(im.geometry);if(!D)return;
     // la geometría sencilla de este grupo: los atributos de la compartida, con la esfera del grupo (para el descarte por la vista)
-    const g=new THREE.BufferGeometry();for(const k in D.attributes)g.setAttribute(k,D.attributes[k]);g.setIndex(D.index);g.boundingSphere=im.geometry.boundingSphere;if(im.geometry.boundingBox)g.boundingBox=im.geometry.boundingBox;
+    const g=geoShare(D);g.boundingSphere=im.geometry.boundingSphere;if(im.geometry.boundingBox)g.boundingBox=im.geometry.boundingBox;
     u.hlG=im.geometry;u.hlF=g;im.geometry=g;HL.on++;}
   else if(u.hlG){im.geometry=u.hlG;u.hlG=null;HL.on--;}}
 function hlTick(){const now=performance.now();if(!hlOn()){if(HL.on)for(const c of CHUNKS)if(c.im&&c.im.userData.hlG)hlSet(c.im,false);return;}

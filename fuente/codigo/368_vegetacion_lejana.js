@@ -32,7 +32,7 @@ function vglDec(G){const key=G.attributes.position;if(VGL.dec.has(key))return VG
       D.setIndex(rep.length>65535?new THREE.Uint32BufferAttribute(idx,1):new THREE.Uint16BufferAttribute(idx,1));D.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e9);VGL.dtri[0]+=nt/3;VGL.dtri[1]+=idx.length/3;break;}
   }catch(e){if(!VGL.err)VGL.err=String(e&&e.message||e).slice(0,140);D=null;}
   VGL.dec.set(key,D);return D;}
-function vglShare(G){const S=new THREE.BufferGeometry();for(const k in G.attributes)S.setAttribute(k,G.attributes[k]);if(G.index)S.setIndex(G.index);S.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e9);return S;}
+function vglShare(G){const S=geoShare(G);S.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e9);return S;}
 function vglIm(old,G,src,cap){if(old&&old.userData.cap>=cap&&!!old.instanceColor===!!src.instanceColor){old.material=src.material;return old;}let c=64;while(c<cap)c*=2;
   const M=new THREE.InstancedMesh(G,src.material,c);M.frustumCulled=false;M.matrixAutoUpdate=false;M.castShadow=src.castShadow;M.receiveShadow=src.receiveShadow;M.renderOrder=src.renderOrder;M.layers.mask=src.layers.mask;
   M.userData.veg=1;M.userData.vgl=1;M.userData.noMerge=1;M.userData.noCull=1;M.userData.cap=c;M.instanceMatrix.setUsage(THREE.DynamicDrawUsage);

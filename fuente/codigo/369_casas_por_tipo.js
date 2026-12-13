@@ -10,7 +10,7 @@ function cptOn(){if(CPT.off||/[?&](ct|nuevo)=0/.test(location.search))return fal
 function cptId(o){let i=CPT.ids.get(o);if(!i){i=CPT.nid++;CPT.ids.set(o,i);}return i;}
 const _cptF=new THREE.Frustum(),_cptM=new THREE.Matrix4(),_cptV=new THREE.Vector3();
 function cptIm(B,n,src){if(B.M&&B.cap>=n&&!!B.M.instanceColor===!!B.col)return B.M;let cap=64;while(cap<n)cap*=2;
-  const g=src.geometry,G=new THREE.BufferGeometry();for(const k in g.attributes)G.setAttribute(k,g.attributes[k]);if(g.index)G.setIndex(g.index);G.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e9);
+  const g=src.geometry,G=geoShare(g);G.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e9);
   const M=new THREE.InstancedMesh(G,src.material,cap);M.frustumCulled=false;M.matrixAutoUpdate=false;M.castShadow=src.castShadow;M.receiveShadow=src.receiveShadow;M.renderOrder=src.renderOrder;
   M.layers.mask=src.layers.mask;M.userData.cpt=1;M.userData.noMerge=1;M.userData.noCull=1;if(src.userData.veg)M.userData.veg=1;M.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   if(B.col){M.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3);M.instanceColor.setUsage(THREE.DynamicDrawUsage);}
@@ -46,7 +46,7 @@ function cptImG(B,k,G,n,src,col){const o=B[k];if(o&&o.userData.cap>=n&&!!o.insta
 const _cplF=new THREE.Frustum(),_cplM=new THREE.Matrix4(),_cplP=new THREE.Matrix4();
 // reparte las copias de las listas L (índices de CHUNKS) en B.near / B.far
 function cptSplit(B,L,D,Kp,cp,cull){const src=CHUNKS[L[0]].im,G=src.geometry,bs=vglSph(G);let n=0,col=false;for(const i of L){const im=CHUNKS[i].im;n+=im.count;if(im.instanceColor)col=true;}
-  if(!B.gN||B.gN.__src!==G){B.gN=new THREE.BufferGeometry();for(const k in G.attributes)B.gN.setAttribute(k,G.attributes[k]);if(G.index)B.gN.setIndex(G.index);B.gN.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e9);B.gN.__src=G;}
+  if(!B.gN||B.gN.__src!==G){B.gN=geoShare(G);B.gN.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e9);B.gN.__src=G;}
   const dg=cptDec(G),NM=cptImG(B,'near',B.gN,n,src,col),FM=dg?cptImG(B,'far',dg,n,src,col):null;
   const NA=NM.instanceMatrix.array,FA=FM?FM.instanceMatrix.array:null,NC=col?NM.instanceColor.array:null,FC=col&&FM?FM.instanceColor.array:null,P=_cplF.planes,cx=bs.center.x,cy=bs.center.y,cz=bs.center.z;
   let nn=0,nf=0,out=0,tiny=0;

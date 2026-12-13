@@ -18,7 +18,7 @@ function pdSize(G){const P=G.attributes.position;let s=PDZ.sz.get(P);if(s!==unde
   for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);if(x<a[0])a[0]=x;if(y<a[1])a[1]=y;if(z<a[2])a[2]=z;if(x>b[0])b[0]=x;if(y>b[1])b[1]=y;if(z>b[2])b[2]=z;}
   s=Math.max(b[0]-a[0],b[1]-a[1],b[2]-a[2],0.01);PDZ.sz.set(P,s);return s;}
 function pdTri(G){return (G.index?G.index.count:G.attributes.position.count)/3;}
-function pdMesh(src,geo,cap){const g=new THREE.BufferGeometry();for(const k in geo.attributes)g.setAttribute(k,geo.attributes[k]);if(geo.index)g.setIndex(geo.index);g.boundingSphere=new THREE.Sphere();
+function pdMesh(src,geo,cap){const g=geoShare(geo);g.boundingSphere=new THREE.Sphere();
   const M=new THREE.InstancedMesh(g,src.material,cap);M.matrixAutoUpdate=false;M.castShadow=src.castShadow;M.receiveShadow=src.receiveShadow;M.renderOrder=src.renderOrder;M.layers.mask=src.layers.mask;
   M.userData.pd=1;M.userData.noMerge=1;M.instanceMatrix.setUsage(THREE.DynamicDrawUsage);if(src.instanceColor){M.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3);M.instanceColor.setUsage(THREE.DynamicDrawUsage);}
   return M;}

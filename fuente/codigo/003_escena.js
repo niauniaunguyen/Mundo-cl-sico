@@ -15,6 +15,15 @@ const LMP={all:new Set(),on:!/[?&](lm|nuevo)=0/.test(location.search)};
 // cada envoltura por separado; la función que se ve desde fuera es siempre la misma por capa, y lo que hace se puede cambiar después (L.w)
 const RLT={L:[]};{let cur=null;const mk=(fn,name)=>{const L={name,fn,w:null};RLT.L.push(L);return L.p=function(){return (L.w||L.fn).apply(this,arguments);};};
   cur=mk(renderer.render,'three.js');Object.defineProperty(renderer,'render',{configurable:true,get(){return cur;},set(fn){cur=mk(fn,typeof __MOD==='string'?__MOD:'?');}});}
+// 13/12: GEOMETRÍAS QUE COMPARTEN DATOS. Varios módulos (354, 368, 369, 372) crean una geometría nueva con los mismos atributos que
+// otra (para darle otra esfera o usarla en copias). En three r128, al liberar (dispose) una de las dos se borran de la gráfica los datos
+// de esos atributos, pero la otra conserva su «VAO» apuntando a lo borrado: se dibujaba basura (triángulos negros enormes cruzando la
+// pantalla). geoShare(src) hace esa geometría y ata las dos: si se libera una, también se avisa a three.js de la otra, que se vuelve a
+// preparar sola la próxima vez que se dibuje. (Un parche general en BufferGeometry retenía geometrías que se crean en cada imagen: no.)
+const GSH={n:0};
+function geoShare(src){const g=new THREE.BufferGeometry();for(const k in src.attributes)g.setAttribute(k,src.attributes[k]);if(src.index)g.setIndex(src.index);
+  let busy=false;const one=x=>()=>{if(busy)return;busy=true;GSH.n++;try{x.dispose();}finally{busy=false;}};
+  src.addEventListener('dispose',one(g));g.addEventListener('dispose',one(src));return g;}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
