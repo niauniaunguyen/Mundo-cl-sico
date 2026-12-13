@@ -15,15 +15,16 @@ const LMP={all:new Set(),on:!/[?&](lm|nuevo)=0/.test(location.search)};
 // cada envoltura por separado; la función que se ve desde fuera es siempre la misma por capa, y lo que hace se puede cambiar después (L.w)
 const RLT={L:[]};{let cur=null;const mk=(fn,name)=>{const L={name,fn,w:null};RLT.L.push(L);return L.p=function(){return (L.w||L.fn).apply(this,arguments);};};
   cur=mk(renderer.render,'three.js');Object.defineProperty(renderer,'render',{configurable:true,get(){return cur;},set(fn){cur=mk(fn,typeof __MOD==='string'?__MOD:'?');}});}
-// 13/12: GEOMETRÍAS QUE COMPARTEN DATOS. Varios módulos (354, 368, 369, 372) crean una geometría nueva con los mismos atributos que
-// otra (para darle otra esfera o usarla en copias). En three r128, al liberar (dispose) una de las dos se borran de la gráfica los datos
-// de esos atributos, pero la otra conserva su «VAO» apuntando a lo borrado: se dibujaba basura (triángulos negros enormes cruzando la
-// pantalla). geoShare(src) hace esa geometría y ata las dos: si se libera una, también se avisa a three.js de la otra, que se vuelve a
-// preparar sola la próxima vez que se dibuje. (Un parche general en BufferGeometry retenía geometrías que se crean en cada imagen: no.)
-const GSH={n:0};
+// 13/12: GEOMETRÍAS QUE COMPARTEN DATOS. Varios módulos (005 chunked, 354, 368, 369, 372) crean una geometría nueva con los mismos
+// atributos que otra (para darle otra esfera o usarla en copias). En three r128, liberar (dispose) cualquiera de ellas borra de la
+// gráfica los datos de esos atributos, que son de todas: las demás conservaban su «VAO» apuntando a lo borrado y se dibujaba basura
+// (triángulos negros enormes cruzando la pantalla). geoShare(src) hace la copia así: liberar la copia no borra nada (los datos son de
+// la original); liberar la original avisa a three.js de cada copia, que se vuelve a preparar sola la próxima vez que se dibuje.
+// (Atarlas en los dos sentidos multiplicaba los avisos: 3 millones en la carga, al liberar trozos que comparten una pieza de Blender.)
+const GSH={n:0,skip:0};
 function geoShare(src){const g=new THREE.BufferGeometry();for(const k in src.attributes)g.setAttribute(k,src.attributes[k]);if(src.index)g.setIndex(src.index);
-  let busy=false;const one=x=>()=>{if(busy)return;busy=true;GSH.n++;try{x.dispose();}finally{busy=false;}};
-  src.addEventListener('dispose',one(g));g.addEventListener('dispose',one(src));return g;}
+  const d0=g.dispose;let fw=false;g.dispose=function(){if(fw)return d0.call(this);GSH.skip++;};
+  src.addEventListener('dispose',()=>{GSH.n++;fw=true;try{g.dispose();}finally{fw=false;}});return g;}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();

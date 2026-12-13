@@ -1,0 +1,37 @@
+// ============================================================ PLAN «COMO SKYRIM» · FASE 2 (13/12): LA FUSIÓN TAMBIÉN EN LO LEJANO
+// Medido sin pantalla en el Ágora (nivel bajo): de 419 llamadas de «piezas sueltas», 335 eran piezas que la fusión por casillas (341,
+// MG6) acepta pero nunca procesaba: 399 de sus grupos estaban a más de 520 m (MG6.R), hasta donde llega la fusión; se dibujaban pieza a
+// pieza hasta el horizonte. Simulado: con casillas de 64, 128 o 256 m quedan 244, 216 o 195 llamadas: lo que importa es el radio.
+// Como la versión lejana de Skyrim (lo cercano detallado, lo lejano en pocas piezas grandes): entre MG6.R y MGL.R (1.600 m) los grupos
+// se funden en casillas de MGL.S (128 m), con clave «L…». Una casilla lejana se hace si su centro está a más de MG6.R−40 m y se deshace
+// si te acercas a menos de MG6.R−100 (entonces sus grupos pasan a las casillas de 64 m de siempre) o te alejas a más de MGL.R+150.
+// Mismas piezas, misma validación (mg6Valid: si un grupo se mueve, se oculta o sale, la casilla se deshace), mismo material único.
+// Este mg6Tick sustituye al de 341: es el mismo más la franja lejana. ?fl=0 (o ?nuevo=0) la apaga; MGL.off=true en marcha esconde
+// las mallas lejanas y vuelve a mostrar sus piezas al instante (para la prueba alterna), sin deshacerlas. Prefijo mgl.
+const MGL={R:1600,S:128,off:false,url:/[?&](fl|nuevo)=0/.test(location.search),shown:true,n:0,built:0,undone:0,ms:0,maxMs:0};
+function mglOn(){return !MGL.url;}
+function mglCenter(k){const[i,j]=k.slice(1).split('+')[0].split(',').map(Number);return [(i+0.5)*MGL.S,(j+0.5)*MGL.S];}
+function mglKeyDist(k){if(k[0]==='L'){const c=mglCenter(k);return (c[0]-player.x)**2+(c[1]-player.z)**2;}const[i,j]=k.split('+')[0].split(',').map(Number);return((i+0.5)*MG6.S-player.x)**2+((j+0.5)*MG6.S-player.z)**2;}
+// enseñar u ocultar las casillas lejanas sin deshacerlas (prueba alterna)
+function mglShow(on){MGL.shown=on;for(const C of MG6.cells.values()){if(!C.L)continue;for(const M of C.M)M.visible=on;for(const m of C.pieces)lySet(m,4,on);}}
+mg6Tick=function(dt){let tier='alto';try{tier=k9Tier();}catch(e){}
+  if(tier==='alto'){if(MG6.cells.size)for(const C of [...MG6.cells.values()])mg6Undo(C,false);return;}
+  const want=!MGL.off;if(want!==MGL.shown)mglShow(want);
+  // vigilar las casillas hechas (cada medio segundo)
+  MG6.chk-=dt;if(MG6.chk<=0){MG6.chk=0.5;for(const C of [...MG6.cells.values()]){if(C.far||C.stf)continue;let far=false;
+      try{if(C.L){const c=mglCenter(C.key),d=Math.hypot(c[0]-player.x,c[1]-player.z);far=d<MG6.R-100||d>MGL.R+150||!mglOn();}else{const s=C.src[0];far=Math.hypot(s.x-player.x,s.z-player.z)>MG6.R+60;}}catch(e){}
+      if(far){mg6Undo(C,false);if(C.L)MGL.undone++;}else{const r=mg6Valid(C);if(r!==true){mg6Undo(C,r!=='fuera'&&r!=='movido');if(r==='movido')MG6.cx=null;}}}}
+  if(Math.abs(player.x)>6000||Math.abs(player.z)>6000)return;
+  MG6.t-=dt;if(MG6.t>0)return;MG6.t=MG6.q.length&&MG6.tq?MG6.tq:0.7;const S=MG6.S;if(!MG6.q.length){MG6.re-=0.7;if(MG6.re<=0){MG6.re=5;MG6.cx=null;}}
+  if(MG6.cx===null||Math.hypot(player.x-MG6.cx,player.z-MG6.cz)>60){MG6.cx=player.x;MG6.cz=player.z;const R2=MG6.R*MG6.R,L=mglOn(),RL2=MGL.R*MGL.R,dl=(MG6.R-40)**2,byC=new Map();
+    for(const o of scene.children){if(!(o.isGroup||o.isMesh))continue;const d2=(o.position.x-player.x)**2+(o.position.z-player.z)**2;let k=null;
+      if(L&&d2>R2*0.25&&d2<=RL2){const kl='L'+Math.floor(o.position.x/MGL.S)+','+Math.floor(o.position.z/MGL.S);const c=mglCenter(kl);if((c[0]-player.x)**2+(c[1]-player.z)**2>dl){if(MG6.cells.has(kl))continue;k=kl;}}
+      if(k===null){if(d2>R2)continue;k=Math.floor(o.position.x/S)+','+Math.floor(o.position.z/S);if(MG6.cells.has(k)){if(!MG6.extra||MG6.claim.has(o))continue;let i=0,k0=k;while(MG6.cells.has(k)&&i<3)k=k0+'+'+(++i);if(MG6.cells.has(k))continue;}}
+      let A=byC.get(k);if(!A)byC.set(k,A=[]);A.push(o);}
+    MG6.q=[...byC.entries()].sort((a,b)=>mglKeyDist(b[0])-mglKeyDist(a[0]));}
+  const t0=performance.now();while(MG6.q.length&&performance.now()-t0<5){const[k,A]=MG6.q.pop();if(MG6.cells.has(k))continue;const bt=MG6.bad.get(k);if(bt&&performance.now()-bt<60000)continue;
+    try{const ok=A.filter(o=>mg6Top(o)&&!MG6.claim.has(o));if(ok.length){const tb=performance.now(),C=mg6Build(k,ok);
+        if(C&&k[0]==='L'){C.L=1;MGL.built++;const ms=performance.now()-tb;MGL.ms+=ms;if(ms>MGL.maxMs)MGL.maxMs=ms;if(!MGL.shown){for(const M of C.M)M.visible=false;for(const m of C.pieces)lySet(m,4,false);}}
+        else if(!C&&MG6.extra)MG6.bad.set(k,performance.now());}}catch(e){op6Err(e);}}};
+function mglReport(){let n=0,m=0,p=0;try{for(const C of MG6.cells.values())if(C.L){n++;m+=C.M.length;p+=C.pieces.length;}}catch(e){}
+  return 'Fusión lejana: '+(mglOn()?(MGL.off?'escondida':'sí'):'no')+' · '+n+' casillas de '+MGL.S+' m entre '+(typeof MG6!=='undefined'?MG6.R:'?')+' y '+MGL.R+' m · '+p+' piezas en '+m+' mallas · hechas '+MGL.built+', deshechas '+MGL.undone+' · al hacerlas '+(MGL.built?Math.round(MGL.ms/MGL.built):0)+' ms de media, la más lenta '+Math.round(MGL.maxMs)+' ms';}

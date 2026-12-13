@@ -53,7 +53,7 @@ function chunked(geo,mat,items,opt){
   for(const list of cells.values()){
     let cx=0,cy=0,cz=0;for(const it of list){v.setFromMatrixPosition(it.m);cx+=v.x;cy+=v.y;cz+=v.z;}cx/=list.length;cy/=list.length;cz/=list.length;
     let r=0;for(const it of list){v.setFromMatrixPosition(it.m);sc.setFromMatrixScale(it.m);r=Math.max(r,Math.hypot(v.x-cx,v.y-cy,v.z-cz)+gr*Math.max(sc.x,sc.y,sc.z));}
-    const g=new THREE.BufferGeometry();for(const k in geo.attributes)g.setAttribute(k,geo.attributes[k]);if(geo.index)g.setIndex(geo.index);
+    const g=geoShare(geo);   // 003: atada a la original (si se libera una, la otra se rehace; antes, basura en pantalla)
     g.boundingSphere=new THREE.Sphere(new THREE.Vector3(cx,cy,cz),r);
     const im=new THREE.InstancedMesh(g,mat,list.length);list.forEach((it,i)=>{im.setMatrixAt(i,it.m);if(it.c)im.setColorAt(i,it.c);});
     im.castShadow=opt.shadow!==false;im.receiveShadow=!!opt.receive;im.userData.chunk=true;if(opt.veg)im.userData.veg=true;if(opt.low)im.userData.low=true;im.frustumCulled=true;im.matrixAutoUpdate=false;im.updateMatrix();scene.add(im);CHUNKS.push({im,x:cx,z:cz,far:(opt.far||1700)*CHUNK_FAR_K,near:opt.near||0});}
