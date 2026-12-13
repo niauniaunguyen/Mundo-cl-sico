@@ -8,7 +8,7 @@
 // Mismas piezas, misma validación (mg6Valid: si un grupo se mueve, se oculta o sale, la casilla se deshace), mismo material único.
 // Este mg6Tick sustituye al de 341: es el mismo más la franja lejana. ?fl=0 (o ?nuevo=0) la apaga; MGL.off=true en marcha esconde
 // las mallas lejanas y vuelve a mostrar sus piezas al instante (para la prueba alterna), sin deshacerlas. Prefijo mgl.
-const MGL={R:1600,S:128,off:false,url:/[?&](fl|nuevo)=0/.test(location.search),shown:true,n:0,built:0,undone:0,ms:0,maxMs:0};
+const MGL={noHu:/[?&](cp|nuevo)=0/.test(location.search),bud:4,rush:0,hurry:false,R:1600,S:128,off:false,url:/[?&](fl|nuevo)=0/.test(location.search),shown:true,n:0,built:0,undone:0,ms:0,maxMs:0};
 function mglOn(){return !MGL.url;}
 // FASE 7 (13/12): antes la fusión solo funcionaba a menos de 6 km del centro (Atenas o Roma); los destinos (Corinto, Esparta, Delfos,
 // Alejandría…) están más lejos y se dibujaban pieza a pieza. Ahora vale en todas partes menos en los sitios «aparte», donde todo
@@ -37,9 +37,18 @@ mg6Tick=function(dt){let tier='alto';try{tier=k9Tier();}catch(e){}
       if(k===null){if(d2>R2)continue;k=Math.floor(o.position.x/S)+','+Math.floor(o.position.z/S);if(MG6.cells.has(k)){if(!MG6.extra||MG6.claim.has(o))continue;let i=0,k0=k;while(MG6.cells.has(k)&&i<3)k=k0+'+'+(++i);if(MG6.cells.has(k))continue;}}
       let A=byC.get(k);if(!A)byC.set(k,A=[]);A.push(o);}
     MG6.q=[...byC.entries()].sort((a,b)=>mglKeyDist(b[0])-mglKeyDist(a[0]));}
-  const t0=performance.now();while(MG6.q.length&&performance.now()-t0<5){const[k,A]=MG6.q.pop();if(MG6.cells.has(k))continue;const bt=MG6.bad.get(k);if(bt&&performance.now()-bt<60000)continue;
+  mglWork(5);};
+function mglWork(bud){const t0=performance.now();while(MG6.q.length&&performance.now()-t0<bud){const[k,A]=MG6.q.pop();if(MG6.cells.has(k))continue;const bt=MG6.bad.get(k);if(bt&&performance.now()-bt<60000)continue;
     try{const ok=A.filter(o=>mg6Top(o)&&!MG6.claim.has(o));if(ok.length){const tb=performance.now(),C=mg6Build(k,ok);
         if(C&&k[0]==='L'){C.L=1;MGL.built++;const ms=performance.now()-tb;MGL.ms+=ms;if(ms>MGL.maxMs)MGL.maxMs=ms;if(!MGL.shown){for(const M of C.M)M.visible=false;for(const m of C.pieces)lySet(m,4,false);}}
-        else if(!C&&MG6.extra)MG6.bad.set(k,performance.now());}}catch(e){op6Err(e);}}};
+        else if(!C&&MG6.extra)MG6.bad.set(k,performance.now());}}catch(e){op6Err(e);}}}
 function mglReport(){let n=0,m=0,p=0;try{for(const C of MG6.cells.values())if(C.L){n++;m+=C.M.length;p+=C.pieces.length;}}catch(e){}
   return 'Fusión lejana: '+(mglOn()?(MGL.off?'escondida':'sí'):'no')+' · '+n+' casillas de '+MGL.S+' m entre '+(typeof MG6!=='undefined'?MG6.R:'?')+' y '+MGL.R+' m · '+p+' piezas en '+m+' mallas · hechas '+MGL.built+', deshechas '+MGL.undone+' · al hacerlas '+(MGL.built?Math.round(MGL.ms/MGL.built):0)+' ms de media, la más lenta '+Math.round(MGL.maxMs)+' ms';}
+
+// informe 25: la cola de casillas iba despacio (al acabar la prueba, 20 casillas en el Ágora): el gancho de 341 va por turnos (378: una
+// imagen de cada 3 en el bajo) y cada vez trabaja 5 ms. Mientras la cola tenga más de MGL.qMin grupos por hacer, o durante 15 s tras un
+// salto de más de 200 m (llegar a un sitio), aquí se trabaja además en CADA imagen, MGL.bud ms (4). ?cp=0 (o ?nuevo=0) lo apaga.
+MGL.qMin=10;MGL.hn=0;
+gfHook('382_prisa',function(){try{if(MGL.noHu||typeof state==='undefined'||!state||ui==='start'||ui==='episode')return;let t='alto';try{t=k9Tier();}catch(e){}if(t==='alto')return;
+  const now=performance.now();if(MGL.px===undefined||Math.hypot(player.x-MGL.px,player.z-MGL.pz)>200)MGL.rush=now+15000;MGL.px=player.x;MGL.pz=player.z;
+  MGL.hurry=MG6.q.length>0&&(MG6.q.length>MGL.qMin||now<MGL.rush)&&mg6Zona();if(MGL.hurry){mglWork(MGL.bud);MGL.hn++;}}catch(e){}});

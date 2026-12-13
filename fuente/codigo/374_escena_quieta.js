@@ -10,7 +10,7 @@
 //     (341, mg6Build) no las aceptaba. Ahora sí: cada cara va a la malla de su material (o a la de color por vértice de 368), y la pieza
 //     se aparta como las demás. Niveles bajo y medio (donde funde 341). ?mm=0 (o ?nuevo=0) lo deja como antes.
 // Prefijo esq, objeto ESQ.
-const ESQ={off:/[?&](mw|nuevo)=0/.test(location.search),mm:!/[?&](mm|nuevo)=0/.test(location.search),n0:0,n1:0,arr:0,inst:0,err:null};
+const ESQ={off:/[?&](mw|nuevo)=0/.test(location.search),mm:!/[?&](mm|nuevo)=0/.test(location.search),n0:0,n1:0,nw:0,arr:0,inst:0,err:null};
 // ---------------------------------------------------------------- (1) recolocar solo lo que se mueve
 {const P0=THREE.Object3D.prototype.updateMatrixWorld;
   THREE.Object3D.prototype.updateMatrixWorld=function(t){if(ESQ.off)return P0.call(this,t);
@@ -21,7 +21,7 @@ const ESQ={off:/[?&](mw|nuevo)=0/.test(location.search),mm:!/[?&](mm|nuevo)=0/.t
     // la del mundo, si cambió la propia o la del padre (cada objeto cuenta las veces que la rehace: así también vale si se cambia de grupo
     // o si el grupo se movió mientras estaba fuera)
     const pa=this.parent;if(this.matrixWorldNeedsUpdate||t||(pa!==null&&this.__pv!==pa.__wv)||this.__pp!==pa){if(pa===null)this.matrixWorld.copy(this.matrix);else this.matrixWorld.multiplyMatrices(pa.matrixWorld,this.matrix);
-      this.matrixWorldNeedsUpdate=false;this.__pv=pa===null?0:pa.__wv;this.__pp=pa;this.__wv=(this.__wv|0)+1;t=true;}
+      this.matrixWorldNeedsUpdate=false;this.__pv=pa===null?0:pa.__wv;this.__pp=pa;this.__wv=(this.__wv|0)+1;ESQ.nw++;t=true;}
     const ch=this.children;for(let i=0,n=ch.length;i<n;i++)ch[i].updateMatrixWorld(t);};
   // la escena no se mueve nunca: si se rehiciera su matriz en cada imagen (como hace three.js), arrastraría a todos sus hijos
   if(scene.updateMatrixWorld){const f=scene.updateMatrixWorld;scene.updateMatrixWorld=function(t){scene.matrixAutoUpdate=!!ESQ.off;return f.apply(this,arguments);};}}
