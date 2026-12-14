@@ -456,7 +456,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `vcPedagogo` | `267_vida_en_las_ciudades.js` | 1 | `268`:34 |
 | `viajeHTML` | `134_tu_viaje_poco_a_poco.js` | 1 | `238`:35 |
 | `visSetup` | `089_mejoras_visuales_2.js` | 1 | `900`:400 |
-| `visSwitch` | `384_visibilidad_recordada.js` | 1 | `391`:25 |
+| `visSwitch` | `384_visibilidad_recordada.js` | 1 | `391`:30 |
 | `vmFrum` | `081_vida_y_muerte.js` | 1 | `083`:80 |
 | `vmSetup` | `081_vida_y_muerte.js` | 1 | `900`:401 |
 | `vocSetup` | `078_vocabulario.js` | 1 | `900`:402 |

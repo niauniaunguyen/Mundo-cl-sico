@@ -397,8 +397,8 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `388_orden_por_sombreador.js` | 18 | IDEAS DE JUEGOS (13/12) · J1: LAS LLAMADAS, ORDENADAS POR SOMBREADOR |
 | `389_paso_en_la_grafica.js` | 89 | IDEAS DE JUEGOS (13/12) · J2: LAS FIGURAS DE PIEZAS, UNA MALLA QUE ANDA EN LA GRÁFICA |
 | `390_descarte_plano.js` | 43 | IDEAS DE JUEGOS (13/12) · J4: DESCARTE EN LISTA PLANA DE LOS GRUPOS QUIETOS |
-| `391_visibilidad_guardada.js` | 32 | IDEAS DE JUEGOS (13/12) · J5: LA VISIBILIDAD, PRECALCULADA Y GUARDADA |
-| `391b_visibilidad_semilla.js` | 3 | (inicio del código) |
+| `391_visibilidad_guardada.js` | 37 | IDEAS DE JUEGOS (13/12) · J5: LA VISIBILIDAD, PRECALCULADA Y GUARDADA |
+| `391b_visibilidad_semilla.js` | 4 | (inicio del código) |
 | `392_presupuesto_por_importancia.js` | 32 | IDEAS DE JUEGOS (13/12) · J6: UN PRESUPUESTO DE TIEMPO PARA LAS TAREAS DE FONDO |
 | `393_trabajo_troceado.js` | 42 | IDEAS DE JUEGOS (13/12) · J9: EL TRABAJO PESADO, TROCEADO POR TIEMPO |
 | `394_precalentar.js` | 21 | IDEAS DE JUEGOS (13/12) · PCL: PRECALENTAR AL LLEGAR Y EN LOS MENÚS |

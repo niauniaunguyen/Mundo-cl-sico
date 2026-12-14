@@ -2066,7 +2066,7 @@ Todo el juego está traducido (interfaz y contenido de las dos épocas). Si en e
 - 389 (J2): figuras de piezas andando = una malla con atributo `aLeg` y el paso calculado en el sombreador a partir de la posición (misma fórmula que personWalk, error 0,000 m). Copias de 341 sin piezas sueltas; 387 solo recoloca la raíz lejos (`pwPersonUpd`). Solo bajo/medio; `?pw=0`.
 - 382 (J3): hasta 8 casillas de más por sitio para objetos `mg6Top`; `k11t` en MEM_UD; extras también en las casillas lejanas. `?ex=0`.
 - 390 (J4): descarte de grupos quietos en una lista plana de esferas (incluye InstancedMesh por instancia); se esconden solo durante el render. Sin sombras. `?lp=0`.
-- 391/391b (J5): visibilidad del 293/384 guardada en localStorage y una semilla precalculada (`herramientas/pruebas/visibilidad_semilla.js` + `.py`, 41 vistas en Atenas). `?vg=0`.
+- 391/391b (J5): visibilidad del 293/384 guardada en localStorage y una semilla precalculada (`herramientas/pruebas/visibilidad_semilla.js` + `.py`; 41 vistas en Atenas, 42 en Roma). Si falta la casilla exacta, sirve la más cercana hasta ±2 casillas con el mismo rumbo (`vsvFind`). `?vg=0`.
 - 392 (J6): ganchos aplazables con presupuesto por imagen (bajo 3 ms, medio 4, alto 6), prioridad por espera, forzados a 2K imágenes. `?pb=0`.
 - 043 (J7-J8): paseantes a media distancia (30 m bajo, 45 medio) cada 2 imágenes; cercanos a paso fijo de 20 Hz con posición y paso estimados entre pasos. `?wl=0`, `?wf=0`. Arreglado `w.lodA=0` que estaba dentro de un comentario.
 - 393 (J9): k11Dedupe/k11Tiny por trozos de 1,5 ms; casillas de fusión partidas (`+s`) si saldrían de más de 12 ms. `?tt=0`.
