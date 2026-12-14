@@ -2072,3 +2072,16 @@ Todo el juego está traducido (interfaz y contenido de las dos épocas). Si en e
 - 393 (J9): k11Dedupe/k11Tiny por trozos de 1,5 ms; casillas de fusión partidas (`+s`) si saldrían de más de 12 ms. `?tt=0`.
 - 394 (J10): en menús/diálogos o 12 s tras un salto de >200 m, más tiempo para fusión y figuras; al vaciarse la cola, `renderer.compile` una vez. `?pc=0`. (J10 ya era un nombre de 332: aquí PCL.)
 - 219: filas J (todo a la vez), J1, J4, J6, J7-J8; informes nuevos en cambiosNuevos.
+
+## v434 (14/12) · más ideas de juegos populares (K1-K10)
+- 401 (K1): grupos de gente escondidos a más de PCZ.D+90 m pasan a un Group fuera de la escena (`GLF.box`, siguen teniendo padre para 116/198); vuelven a <D+60 m o al hacerse visibles. Sin pantalla: 130-230 grupos fuera. `?ga=0`.
+- 399 (K2): la lista de dibujo se reutiliza en bajo/medio sin sombras si la cámara no se movió (>0,25 m o >1° la rehace) y como mucho 1 de cada 2 imágenes; en esas imágenes `scene.children` se cambia por las luces activas y `finish` limpia lo invisible/sin padre. 42 % de imágenes sin recorrer la escena. `?lr=0`.
+- 402 (K3+K4): fotos (impostores) de 8 vistas en un atlas de 2048 para piezas sueltas lejanas (K4 monumentos ≥2.500 triángulos a >300 m, K3 cualquiera a >520 m); se rehacen si el sol gira >10°. Ganancia pequeña: ~11 piezas, ~23 mil triángulos, porque casi todo lo lejano ya está fundido en casillas gigantes o en copias. `?im=0`, `?fo=0`.
+- 398 (K5): calima en bajo solo cuando el equipo va justo (AQ.lvl<2, AQ.pr<0,9 o tope K8): niebla hasta 1.150 m y cámara hasta 1.190 m (cielo escalado). `?ca=0`; CAL.force para la fila 219.
+- 400 (K6): si la resolución baja de 0,95, se dibuja en un objetivo pequeño y se escala con bilineal + RCAS (nitidez de FSR 1); permite bajar a 0,5. No con GFX/DOF. `?en=0`.
+- 397 (K7): orden de lo opaco de cerca a lejos (por franjas) cuando manda la gráfica; por sombreador cuando manda el procesador (3 votos seguidos). `?qf=0`.
+- 396 (K8): tope de 30 imágenes estables si la media pasa de 21 ms y >30 % pasan de 22 ms; se quita con medida de gráfica o probando 3 s cada 30 s. Pasa a AQ los FPS reales con tope. `?rc=0`.
+- K9: 360 y 259 sin desestructurar Map por imagen (forEach); dzUnderRoof (151) guardado mientras el jugador se mueve <0,4 m y <300 ms.
+- 403 (K10): tiempo real de la gráfica con EXT_disjoint_timer_query_webgl2 (media por sitio); lo usan K7 y K8. Sin pantalla no existe. `?gq=0`.
+- 219: filas K (todo), K2, K3-K4, K1, K6 (si está activo), K5 (invertida), K7; informes nuevos en cambiosNuevos.
+- Las manchas negras dentadas en la colina de la Acrópolis en capturas sin pantalla ya salían con todo K apagado: no es de v434.

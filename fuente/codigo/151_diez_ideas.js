@@ -62,7 +62,10 @@ function dzDress(){try{const w=vestz().wear||{},ro=MODE==='roma',v=Object.values
   else{if(/púrpura|purpura|oro|joya/i.test(v))return'Mira tu ropa fina y se muestra muy cortés: aquí hay dinero.';if(/exomis|corta/i.test(v))return'Por tu ropa de trabajo te habla de tú a tú, como a un artesano.';}}catch(e){}return'';}
 {const f=openDialog;openDialog=function(n){f(n);try{const t=dzDress();if(t&&n&&n.topics&&!dzz().ev['dr:'+n.id+':'+(state.day||1)]){dzz().ev['dr:'+n.id+':'+(state.day||1)]=1;$('dBody').insertAdjacentHTML('beforeend','<p class="sub">'+t+'</p>');}}catch(e){}};}
 // ---------------------------------------------------------------- 7. sonido amortiguado bajo techo
-function dzUnderRoof(){const X=player.x,Z=player.z;for(const f of footprints){if(!f.w||Math.abs(f.x-X)>60||Math.abs(f.z-Z)>60)continue;const a=f.a||0,c=Math.cos(a),s2=Math.sin(a),dx=X-f.x,dz=Z-f.z,lx=dx*c-dz*s2,lz=dx*s2+dz*c;
+// K9 (v434): se pregunta en cada imagen (173) y recorre todas las huellas; ahora se repite la respuesta mientras el jugador no se mueva 0,4 m (o 0,3 s)
+const _dzC={x:1e9,z:1e9,t:0,v:false};
+function dzUnderRoof(){const n=performance.now();if(Math.abs(player.x-_dzC.x)<0.4&&Math.abs(player.z-_dzC.z)<0.4&&n-_dzC.t<300)return _dzC.v;_dzC.x=player.x;_dzC.z=player.z;_dzC.t=n;return _dzC.v=dzUnderRoof0();}
+function dzUnderRoof0(){const X=player.x,Z=player.z;for(const f of footprints){if(!f.w||Math.abs(f.x-X)>60||Math.abs(f.z-Z)>60)continue;const a=f.a||0,c=Math.cos(a),s2=Math.sin(a),dx=X-f.x,dz=Z-f.z,lx=dx*c-dz*s2,lz=dx*s2+dz*c;
   if(Math.abs(lx)<f.w/2-0.8&&Math.abs(lz)<f.d/2-0.8&&(f.house||/Templo|Basílica|Curia|Stoa|Pórtico|Partenón|Termas|Odeón|Casa|casa/.test(f.name||'')))return true;}return false;}
 function dzMuffle(){try{if(!AUD||!AUD.master||!AUD.ctx)return;const inside=dzUnderRoof()||(typeof hdIn==='function'&&hdIn())||(typeof cavIn==='function'&&cavIn());
   if(!AUD.dzF){const f=AUD.ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=20000;const m=AUD.master,dst=m.context.destination;try{m.disconnect(dst);}catch(e){return;}m.connect(f);f.connect(dst);AUD.dzF=f;}

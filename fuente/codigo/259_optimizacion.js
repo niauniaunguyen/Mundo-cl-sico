@@ -123,7 +123,7 @@ function o7Tick(dt){O7.t+=dt;if(ui!=='play')return;
   if(!O7.done&&O7.t>3){O7.done=true;try{renderer.compile(scene,camera);}catch(e){}}
   if(!(typeof K8!=='undefined'&&k8On())||O7.t<5)return;O7.t=3.01;
   scene.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;const n=o7Lambert(o.material);if(n!==o.material)o.material=n;});
-  for(const[a,b]of O7.map)if(a!==b){b.color.copy(a.color);b.opacity=a.opacity;b.visible=a.visible;}}
+  O7.map.forEach((b,a)=>{if(a!==b){b.color.copy(a.color);b.opacity=a.opacity;b.visible=a.visible;}});}   // K9: sin arreglo por entrada
 // ---------------------------------------------------------------- O8 sombras
 const O8={f:0};
 function o8Tick(){try{if(!renderer.shadowMap.enabled){renderer.shadowMap.autoUpdate=true;return;}renderer.shadowMap.autoUpdate=false;O8.f++;if(O8.f%2===0||O8.jump)renderer.shadowMap.needsUpdate=true;

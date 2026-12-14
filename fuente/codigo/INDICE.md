@@ -157,7 +157,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `148_aprender.js` | 159 | APRENDER MEJOR: diez ayudas para quien juega para aprender |
 | `149_atenea_minerva.js` | 357 | ATENEA EN EL PARTENÓN Y MINERVA EN EL CAPITOLIO: la diosa enseña |
 | `150_hecate.js` | 23 | HÉCATE EN LOS UMBRALES (Atenas) y TRIVIA / LOS DIOSES DE LA PUERTA (Roma) |
-| `151_diez_ideas.js` | 86 | DIEZ MEJORAS DE JUEGO |
+| `151_diez_ideas.js` | 89 | DIEZ MEJORAS DE JUEGO |
 | `152_asamblea_senado.js` | 71 | APRENDER HACIENDO (1): votar en la Asamblea (Atenas) y asistir al Senado (Roma) |
 | `153_taller_templo.js` | 47 | APRENDER HACIENDO (2): el taller del templo — señalar las piezas para repararlo |
 | `154_pruebas_aula.js` | 33 | PROBAR CON ALUMNOS: dónde se atascan, encuesta breve e informe, y menos texto al empezar |
@@ -224,7 +224,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `216_jugar_mas_3.js` | 157 | JUGAR MÁS (3): juegos de mesa, banquete, teatro, escribir, cartas, atletismo, cocina, |
 | `217_graficos_3.js` | 96 | GRÁFICOS (3): mar con rompientes, suelo mojado, caras que hablan, telas al viento, |
 | `218_correcciones_video_21_11.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11): personajes |
-| `219_prueba_de_rendimiento.js` | 223 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
+| `219_prueba_de_rendimiento.js` | 232 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
 | `220_cazar_fallos.js` | 111 | CAZAR FALLOS EN EL ORDENADOR DE QUIEN JUEGA (Esc → Partida → Cazar fallos) |
 | `221_variedad_de_personajes.js` | 56 | MÁS VARIEDAD EN LA GENTE (vídeo 21/11: «muchos parecen Lisias») |
 | `222_biomas.js` | 66 | BIOMAS POR REGIÓN (auditoría de identidad, 21/11) |
@@ -402,4 +402,12 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `392_presupuesto_por_importancia.js` | 32 | IDEAS DE JUEGOS (13/12) · J6: UN PRESUPUESTO DE TIEMPO PARA LAS TAREAS DE FONDO |
 | `393_trabajo_troceado.js` | 42 | IDEAS DE JUEGOS (13/12) · J9: EL TRABAJO PESADO, TROCEADO POR TIEMPO |
 | `394_precalentar.js` | 21 | IDEAS DE JUEGOS (13/12) · PCL: PRECALENTAR AL LLEGAR Y EN LOS MENÚS |
+| `396_ritmo_estable.js` | 37 | IDEAS DE JUEGOS (14/12) · K8: RITMO ESTABLE PARA QUE EL EQUIPO NO SE CALIENTE |
+| `397_orden_segun_quien_frena.js` | 20 | IDEAS DE JUEGOS (14/12) · K7: ORDEN DE DIBUJO SEGÚN QUIÉN FRENA |
+| `398_calima.js` | 23 | IDEAS DE JUEGOS (14/12) · K5: CALIMA CON LÍMITE DE DIBUJO (SOLO EN EL NIVEL BAJO) |
+| `399_lista_reutilizada.js` | 38 | IDEAS DE JUEGOS (14/12) · K2: LA LISTA DE DIBUJO SE REUTILIZA |
+| `400_escalado_nitido.js` | 50 | IDEAS DE JUEGOS (14/12) · K6: MENOS RESOLUCIÓN SIN QUE SE VEA BORROSO |
+| `401_gente_lejana_aparte.js` | 29 | IDEAS DE JUEGOS (14/12) · K1: LO LEJANO Y ESCONDIDO, FUERA DE LA ESCENA |
+| `402_fotos_de_lejos.js` | 87 | IDEAS DE JUEGOS (14/12) · K3 + K4: LO LEJANO EN «FOTOS DESDE 8 LADOS», EN UNA SOLA LLAMADA |
+| `403_tiempo_de_la_grafica.js` | 24 | IDEAS DE JUEGOS (14/12) · K10: MEDIR EL TIEMPO DE LA GRÁFICA DE VERDAD |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
