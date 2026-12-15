@@ -425,4 +425,12 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `415_clase_grecia.js` | 376 | MODO CLASE · LECCIONES DE LA ÉPOCA DE ATENAS (386 a.C.) |
 | `416_clase_roma.js` | 195 | MODO CLASE · LECCIONES DE LA ÉPOCA DE ROMA (80 d.C.) |
 | `417_dibujos_internos_directos.js` | 14 | INFORME 28: DIBUJOS INTERNOS DIRECTOS A THREE.JS |
+| `418_dibujo_multiple.js` | 135 | IDEAS DE JUEGOS (15/12) · N1: DIBUJO MÚLTIPLE DE LAS CASILLAS FUNDIDAS |
+| `419_quietud_escalonada.js` | 27 | IDEAS DE JUEGOS (15/12) · N4: QUIETUD ESCALONADA AL RECOLOCAR |
+| `420_compilar_en_paralelo.js` | 65 | IDEAS DE JUEGOS (15/12) · N5 + N6: SOMBREADORES DE TODA LA ESCENA, EN PARALELO Y SIN ESPERAR |
+| `421_destino_antes_de_llegar.js` | 19 | IDEAS DE JUEGOS (15/12) · N7: EL DESTINO SE PREPARA DETRÁS DE LA PANTALLA DEL VIAJE |
+| `422_imagenes_sin_basura.js` | 22 | IDEAS DE JUEGOS (15/12) · N9: IMÁGENES SIN BASURA |
+| `423_grupos_sin_nada_que_dibujar.js` | 29 | IDEAS DE JUEGOS (15/12) · N3: LISTAS DE DIBUJO PREPARADAS (FUERA LOS GRUPOS SIN NADA QUE DIBUJAR) |
+| `424_luces_iguales_en_el_fondo.js` | 22 | TANDA N (15/12) · LAS MISMAS LUCES EN EL FONDO LEJANO QUE EN LA IMAGEN |
+| `425_medir_la_fusion.js` | 16 | IDEAS DE JUEGOS (15/12) · N8: ¿MERECE LA PENA GUARDAR LO FUNDIDO EN EL NAVEGADOR? |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
