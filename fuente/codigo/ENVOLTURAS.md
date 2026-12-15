@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-469 funciones ampliadas, 889 capas.
+472 funciones ampliadas, 893 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -41,6 +41,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `regionName` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `082`:49 · `084`:9 · `105`:503 · `275`:63 · `900`:311 |
 | `toast` | `014_hud.js` | 5 | `120`:132 · `128`:68 · `173`:8 · `200`:37 · `226`:113 |
 | `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:184 · `396`:34 · `400`:47 |
+| `bpTick` | `184_personajes_blender.js` | 4 | `214`:119 · `217`:32 · `370`:50 · `405`:11 |
 | `buildIslandMesh` | `012_escenarios_cuadrados.js` | 4 | `161`:13 · `222`:45 · `292`:15 · `900`:446 |
 | `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:26 · `273`:55 · `274`:35 · `900`:427 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |
@@ -54,9 +55,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
 | `atTick` | `085_mirar_con_atencion.js` | 3 | `100`:156 · `134`:24 · `281`:63 |
 | `bp1Mat` | `269_figuras_optimizadas.js` | 3 | `322`:21 · `339`:38 · `345`:156 |
-| `bpConv` | `196_multitudes_con_modelos.js` | 3 | `196`:78 · `218`:20 · `320`:85 |
+| `bpConv` | `196_multitudes_con_modelos.js` | 3 | `196`:78 · `218`:20 · `320`:93 |
 | `bpSwap` | `184_personajes_blender.js` | 3 | `196`:28 · `308`:20 · `339`:85 |
-| `bpTick` | `184_personajes_blender.js` | 3 | `214`:119 · `217`:32 · `370`:47 |
 | `closeDialog` | `015_dialogo.js` | 3 | `080`:145 · `322`:34 · `335`:159 |
 | `cullRegister` | `113_templos_por_dentro.js` | 3 | `258`:16 · `274`:51 · `279`:68 |
 | `cyPay` | `096_la_ciudad_mas_viva.js` | 3 | `327`:13 · `329`:52 · `332`:143 |
@@ -159,6 +159,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `tutStart` | `049_discipulos.js` | 2 | `157`:87 · `227`:144 |
 | `wxTick` | `090_el_tiempo.js` | 2 | `097`:68 · `204`:187 |
 | `x4Btn` | `229_jugabilidad_4.js` | 2 | `276`:106 · `276`:127 |
+| `abTBTick` | `203_arbustos_de_detalle.js` | 1 | `406`:13 |
 | `accSave` | `099_para_aprender_y_ensenar.js` | 1 | `154`:31 |
 | `accSpeak` | `099_para_aprender_y_ensenar.js` | 1 | `160`:15 |
 | `acroteria` | `008_edificios.js` | 1 | `265`:17 |
@@ -228,6 +229,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `buildWalls` | `011_construccion_del_mundo.js` | 1 | `900`:431 |
 | `buildWorld` | `011_construccion_del_mundo.js` | 1 | `900`:442 |
 | `bwSteps` | `011_construccion_del_mundo.js` | 1 | `313`:6 |
+| `c21Rocks` | `218_correcciones_video_21_11.js` | 1 | `406`:15 |
 | `cb3Report` | `311_chromebook_3.js` | 1 | `311`:64 |
 | `coinEl` | `199_moneda_en_pantalla.js` | 1 | `225`:216 |
 | `colsTick` | `?` | 1 | `193`:47 |
@@ -278,6 +280,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `finishRoofs` | `008_edificios.js` | 1 | `900`:435 |
 | `finSetup` | `072_misiones_finales_de_las_cualidades.js` | 1 | `900`:378 |
 | `flDist` | `340_figuras_lejanas.js` | 1 | `365`:23 |
+| `fpcDecide` | `396_ritmo_estable.js` | 1 | `408`:22 |
 | `fxCuadTxt` | `053_forastero_a.js` | 1 | `192`:63 |
 | `fxJournal` | `053_forastero_a.js` | 1 | `083`:37 |
 | `fxRostral` | `173_arreglos_video.js` | 1 | `173`:38 |

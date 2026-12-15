@@ -1437,9 +1437,11 @@ function faunaAdd(sp,x,z,o){o=o||{};const A=animal(o.model||sp,o);if(!A.body){sc
   F.obj={kind:'fauna',x,z,F,data:{name:(faunaInfo(F.info)||[sp])[0],role:''}};return F;}
 function faunaPose(F,p){const L=F.A.legs;if(p==='lie'){F.A.g.position.y-=0.42*(F.A.g.scale.x);L.forEach((l,i)=>{l.rotation.x=i<2?-1.45:1.3;});if(F.A.body)F.A.body.position.y=0;}
   else if(p==='sit'){if(F.A.body)F.A.body.rotation.x=-0.45;L.forEach((l,i)=>{l.rotation.x=i<2?0.25:-1.2;});}}
-function faunaTick(dt){const T=performance.now()/1000,px=player.x,pz=player.z;FAUNA.cullT=(FAUNA.cullT||0)+dt;const cull=FAUNA.cullT>0.4;if(cull)FAUNA.cullT=0;
+function faunaTick(dt0){const T=performance.now()/1000,px=player.x,pz=player.z;FAUNA.cullT=(FAUNA.cullT||0)+dt0;const L8f=typeof l8On==='function'&&l8On();const cull=FAUNA.cullT>0.4;if(cull)FAUNA.cullT=0;
   FAUNA.fr=((FAUNA.fr||0)+1)%3;
-  for(const F of FAUNA){const g=F.A.g;if(cull){g.visible=Math.abs(g.position.x-px)<190&&Math.abs(g.position.z-pz)<190;if(F.drv)F.drv.visible=g.visible;}if(!g.visible)continue;if(FAUNA.fr&&Math.abs(g.position.x-px)+Math.abs(g.position.z-pz)>90)continue;   /* lejos: uno de cada tres fotogramas */
+  for(const F of FAUNA){const g=F.A.g;if(cull){g.visible=Math.abs(g.position.x-px)<190&&Math.abs(g.position.z-pz)<190;if(F.drv)F.drv.visible=g.visible;}if(!g.visible)continue;let dt=dt0;
+    if(L8f){const m=Math.abs(g.position.x-px)+Math.abs(g.position.z-pz),k=m<30?1:m<70?2:m<130?4:8;F.l8a=(F.l8a||0)+dt0;F.l8n=(F.l8n||0)+1;if(F.l8n<k){L8.fs++;continue;}dt=Math.min(F.l8a,0.25);F.l8a=0;F.l8n=0;L8.fd++;}   /* L8: lógica de los animales según la distancia, con el tiempo acumulado (no van más lentos) */
+    else if(FAUNA.fr&&Math.abs(g.position.x-px)+Math.abs(g.position.z-pz)>90)continue;   /* lejos: uno de cada tres fotogramas */
     const A=F.A;if(F.stray&&dogCurious(F,dt,T))continue;
     if(F.beh==='follow'&&F.lead){const L=F.lead.g?F.lead.g.position:F.lead;const ox=L.x+(F.ox||1),oz=L.z+(F.oz||1);F.tx=ox;F.tz=oz;F.w=0;}
     if(F.beh==='road'){const rd=F.road;let tp=rd.pts[F.dir>0?F.seg+1:F.seg];const tx=tp[0]+1.8,tz=tp[1]+1.8,dx=tx-g.position.x,dz=tz-g.position.z,d=Math.hypot(dx,dz);

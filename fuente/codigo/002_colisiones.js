@@ -1,6 +1,6 @@
 // ============================================================ colisiones
 const CELL=20,cgrid=new Map();
-const ck=(i,j)=>i+','+j;
+const ck=(i,j)=>i*1048576+j;   // L9 (v435): clave numérica en vez de texto: sin basura ni troceo de cadenas en cada consulta
 function gridAdd(o,x0,z0,x1,z1){for(let i=Math.floor(x0/CELL);i<=Math.floor(x1/CELL);i++)for(let j=Math.floor(z0/CELL);j<=Math.floor(z1/CELL);j++){const k=ck(i,j);let a=cgrid.get(k);if(!a){a=[];cgrid.set(k,a);}a.push(o);}}
 function addSeg(x1,z1,x2,z2,t=0.25){gridAdd({s:1,x1,z1,x2,z2,t},Math.min(x1,x2)-t,Math.min(z1,z2)-t,Math.max(x1,x2)+t,Math.max(z1,z2)+t);}
 function addCirc(x,z,r){gridAdd({s:0,x,z,r},x-r,z-r,x+r,z+r);}

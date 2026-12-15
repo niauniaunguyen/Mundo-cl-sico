@@ -20,6 +20,13 @@ function memRoots(I){const out=new Set(),R2=Math.pow(I.R*1.4,2);const near=(x,z)
   for(const o of scene.children)if(o!==skyMesh&&!o.isLight&&near(o.position.x,o.position.z))out.add(o);
   for(const e of CULL.reg)if(!e.gone&&near(e.cx,e.cz))out.add(e.o);return out;}
 function L0box(M){const G=M.geometry,P=G.attributes.position,b=new THREE.Box3();b.setFromBufferAttribute(P);return b;}   // la caja de la forma sin colocar (la del grupo es la de todas las copias)
+// L6 (v435): la transformación de vértices, con cuentas directas. Medido: es la mayor parte del coste de cada fundido.
+function memFastOk(pa,na){return pa.itemSize===3&&na.itemSize===3&&!pa.normalized&&!na.normalized&&pa.array instanceof Float32Array&&na.array instanceof Float32Array&&pa.array.length>=pa.count*3&&na.array.length>=pa.count*3;}
+function memXform(pa,na,n,e,q,P,N,o){const a0=e[0],a1=e[1],a2=e[2],a4=e[4],a5=e[5],a6=e[6],a8=e[8],a9=e[9],a10=e[10],a12=e[12],a13=e[13],a14=e[14],
+    b0=q[0],b1=q[1],b2=q[2],b3=q[3],b4=q[4],b5=q[5],b6=q[6],b7=q[7],b8=q[8];
+  for(let i=0,j=0;i<n;i++,j+=3){const x=pa[j],y=pa[j+1],z=pa[j+2];P[o+j]=a0*x+a4*y+a8*z+a12;P[o+j+1]=a1*x+a5*y+a9*z+a13;P[o+j+2]=a2*x+a6*y+a10*z+a14;
+    const u=na[j],w=na[j+1],t=na[j+2];let nx=b0*u+b3*w+b6*t,ny=b1*u+b4*w+b7*t,nz=b2*u+b5*w+b8*t;const l=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;N[o+j]=nx/l;N[o+j+1]=ny/l;N[o+j+2]=nz/l;}
+  MEMF.fast=(MEMF.fast||0)+n;}
 function memMerge(I){const t0=performance.now(),movers=instMovers(),roots=memRoots(I),buckets=new Map(),taken=[];
   for(const r of roots){if(k11Dyn(r)&&!r.isMesh)continue;r.updateMatrixWorld(true);
     r.traverse(m=>{if(!m.isMesh||!memOk(m,movers))return;const G=m.geometry,mt=m.material,uv=!!G.attributes.uv,col=!!G.attributes.color,k=mt.uuid+'|'+(uv?1:0)+(col?1:0)+(m.castShadow?1:0)+(m.receiveShadow?1:0);
@@ -40,7 +47,8 @@ function memMerge(I){const t0=performance.now(),movers=instMovers(),roots=memRoo
   for(const B of buckets.values()){if(B.L.length<4)continue;
     const P=new Float32Array(B.nv*3),N=new Float32Array(B.nv*3),U=B.uv?new Float32Array(B.nv*2):null,C=B.col?new Float32Array(B.nv*3):null,X=B.nv>65535?new Uint32Array(B.ni):new Uint16Array(B.ni);let o=0,q=0;
     for(const m of B.L){const G=m.geometry,pa=G.attributes.position,na=G.attributes.normal,n=pa.count;nm.getNormalMatrix(m.matrixWorld);
-      for(let i=0;i<n;i++){v.fromBufferAttribute(pa,i).applyMatrix4(m.matrixWorld);P[(o+i)*3]=v.x;P[(o+i)*3+1]=v.y;P[(o+i)*3+2]=v.z;v.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();N[(o+i)*3]=v.x;N[(o+i)*3+1]=v.y;N[(o+i)*3+2]=v.z;}
+      if(memFastOk(pa,na))memXform(pa.array,na.array,n,m.matrixWorld.elements,nm.elements,P,N,o*3);   // L6: cuentas directas sobre las listas (sin objetos ni llamadas por vértice)
+      else for(let i=0;i<n;i++){v.fromBufferAttribute(pa,i).applyMatrix4(m.matrixWorld);P[(o+i)*3]=v.x;P[(o+i)*3+1]=v.y;P[(o+i)*3+2]=v.z;v.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();N[(o+i)*3]=v.x;N[(o+i)*3+1]=v.y;N[(o+i)*3+2]=v.z;}
       if(U){const ua=G.attributes.uv;for(let i=0;i<n;i++){U[(o+i)*2]=ua.getX(i);U[(o+i)*2+1]=ua.getY(i);}}
       if(C){const ca=G.attributes.color;for(let i=0;i<n;i++){C[(o+i)*3]=ca.getX(i);C[(o+i)*3+1]=ca.getY(i);C[(o+i)*3+2]=ca.getZ(i);}}
       if(G.index){const ia=G.index.array;for(let i=0;i<ia.length;i++)X[q++]=ia[i]+o;}else for(let i=0;i<n;i++)X[q++]=o+i;

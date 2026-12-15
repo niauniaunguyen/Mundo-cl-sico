@@ -59,7 +59,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `049_discipulos.js` | 391 | discípulos: escuelas, encargos y rivalidades<br>tutorial de los primeros segundos (una vez por partida) |
 | `050_calendario_de_fiestas.js` | 415 | calendario de fiestas: un año religioso condensado |
 | `051_conversaciones_que_se_oyen_por.js` | 93 | conversaciones que se oyen por la calle (el jugador solo escucha)<br>carreteros: en cada salida, por unas monedas te llevan hasta el borde del mapa |
-| `052_las_nueve_musas_mnemosine_y.js` | 1525 | las nueve Musas, Mnemósine y el Olimpo |
+| `052_las_nueve_musas_mnemosine_y.js` | 1527 | las nueve Musas, Mnemósine y el Olimpo |
 | `053_forastero_a.js` | 240 | forastero/a: patria, estatus legal (meteco / ciudadanía), hospitalidad, cuaderno de comparaciones y regreso (n |
 | `054_el_culto_domestico_romano.js` | 78 | el culto doméstico romano: Lares, Penates, Genio y Juno, Vesta y el hogar, Manes y Lemures |
 | `055_los_fastos.js` | 46 | los fastos: el calendario romano mes a mes (modo Roma) |
@@ -273,7 +273,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `265_templos_y_calles.js` | 63 | TEMPLOS Y CALLES (27/11) |
 | `266_mejoras_en_todos_los_mapas.js` | 112 | MEJORAS EN TODOS LOS MAPAS (27/11) |
 | `267_vida_en_las_ciudades.js` | 168 | VIDA EN LAS CIUDADES (27/11) |
-| `268_figuras_blender_en_escenas.js` | 50 | FIGURAS DE BLENDER EN LAS ESCENAS (27/11) |
+| `268_figuras_blender_en_escenas.js` | 51 | FIGURAS DE BLENDER EN LAS ESCENAS (27/11) |
 | `269_figuras_optimizadas.js` | 57 | FIGURAS DE BLENDER OPTIMIZADAS (27/11) |
 | `270_impostores_blender.js` | 27 | FIGURAS LEJANAS SACADAS DE BLENDER (27/11) |
 | `271_jugabilidad_9.js` | 113 | JUGABILIDAD (9): diez propuestas (28/11) |
@@ -325,7 +325,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `317_mapas_fieles_roma_3.js` | 90 | MAPAS FIELES: MODO ROMA, TERCERA TANDA (30/11): resto de ciudades y paisajes |
 | `318_mapas_fieles_4.js` | 91 | MAPAS FIELES: CUARTA TANDA (30/11, modo Atenas): santuarios, paisajes y Creta |
 | `319_chromebook_4.js` | 54 | CHROMEBOOK, CUARTA RONDA (4/12): 15 imágenes/s en un Chromebook real |
-| `320_memoria.js` | 111 | MEMORIA (4/12): los destinos, fundidos en pocas mallas<br>PERSONAS: directamente con la figura de una malla (nivel bajo)<br>RELIEVES DE LOS DESTINOS: lo que sobra, fuera (nivel bajo) |
+| `320_memoria.js` | 119 | MEMORIA (4/12): los destinos, fundidos en pocas mallas<br>PERSONAS: directamente con la figura de una malla (nivel bajo)<br>RELIEVES DE LOS DESTINOS: lo que sobra, fuera (nivel bajo) |
 | `321_personas_de_blender.js` | 22 | MÁS PERSONAS CON LA FIGURA DE BLENDER (4/12) |
 | `322_personas_vivas.js` | 38 | PERSONAS MÁS VIVAS Y MÁS VARIADAS (4/12, ronda 12 de los modelos) |
 | `323_juego_por_los_mapas.js` | 169 | MÁS JUEGO EN CADA MAPA (4/12): carreras a caballo, juegos de mesa y de calle, recados<br>1. CARRERAS A CABALLO<br>2. JUEGOS DE MESA Y DE CALLE<br>3. RECADOS CONTRARRELOJ ENCADENADOS |
@@ -376,7 +376,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `368_material_unico.js` | 28 | PLAN DE 20 FPS · 4 (9/12): UN SOLO MATERIAL PARA LO DE COLOR LISO |
 | `368_vegetacion_lejana.js` | 85 | PLAN DE 30 FPS · INFORME 22 (11/12): LA VEGETACIÓN LEJANA, MÁS SENCILLA Y SOLO LA DEL ENCUADRE |
 | `369_casas_por_tipo.js` | 109 | PLAN DE 20 FPS · 5 (9/12): CASAS Y MUROS, UNA LISTA POR TIPO DE PIEZA |
-| `370_gente_en_la_grafica.js` | 73 | PLAN DE 20 FPS · 6 (9/12): LA GENTE, ANIMADA EN LA TARJETA GRÁFICA |
+| `370_gente_en_la_grafica.js` | 80 | PLAN DE 20 FPS · 6 (9/12): LA GENTE, ANIMADA EN LA TARJETA GRÁFICA |
 | `371_brujula_quieta.js` | 20 | PLAN DE 20 FPS · 7 (10/12): BRÚJULA QUIETA Y GENTE LIGERA ANTES |
 | `372_piezas_diminutas.js` | 78 | PLAN DE 20 FPS · 8 (10/12): PIEZAS DIMINUTAS FUERA Y PIEZAS REDONDAS LEJANAS MÁS SENCILLAS |
 | `373_gente_completa_solo_cerca.js` | 22 | PLAN DE 20 FPS · 9 (11/12): LA VERSIÓN COMPLETA DE LA GENTE, SOLO DE CERCA |
@@ -410,4 +410,10 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `401_gente_lejana_aparte.js` | 29 | IDEAS DE JUEGOS (14/12) · K1: LO LEJANO Y ESCONDIDO, FUERA DE LA ESCENA |
 | `402_fotos_de_lejos.js` | 87 | IDEAS DE JUEGOS (14/12) · K3 + K4: LO LEJANO EN «FOTOS DESDE 8 LADOS», EN UNA SOLA LLAMADA |
 | `403_tiempo_de_la_grafica.js` | 24 | IDEAS DE JUEGOS (14/12) · K10: MEDIR EL TIEMPO DE LA GRÁFICA DE VERDAD |
+| `404_fondo_lejano.js` | 130 | IDEAS DE JUEGOS (15/12) · L3: EL FONDO LEJANO, A MENOS RITMO |
+| `405_presupuesto_de_animacion.js` | 28 | IDEAS DE JUEGOS (15/12) · L2: PRESUPUESTO DE ANIMACIÓN |
+| `406_vida_lejana_de_los_animales.js` | 25 | (inicio del código) |
+| `407_voces_de_sonido.js` | 27 | (inicio del código) |
+| `408_bateria_y_calor.js` | 25 | (inicio del código) |
+| `409_texturas_comprimidas.js` | 80 | (inicio del código) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

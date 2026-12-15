@@ -2085,3 +2085,16 @@ Todo el juego está traducido (interfaz y contenido de las dos épocas). Si en e
 - 403 (K10): tiempo real de la gráfica con EXT_disjoint_timer_query_webgl2 (media por sitio); lo usan K7 y K8. Sin pantalla no existe. `?gq=0`.
 - 219: filas K (todo), K2, K3-K4, K1, K6 (si está activo), K5 (invertida), K7; informes nuevos en cambiosNuevos.
 - Las manchas negras dentadas en la colina de la Acrópolis en capturas sin pantalla ya salían con todo K apagado: no es de v434.
+
+## v435 (15/12) · tercera tanda de ideas de juegos populares (L1-L10)
+- 370 (L1): la gente en la gráfica (VAT) también para figuras dentro de grupos (BP anidadas, posición por matrixWorld) y para las figuras de Blender sueltas (BPF, 268) a más de 40 m, quietas. `?g1=0`. Ganancia pequeña: casi todas las figuras lejanas ya eran de 370.
+- 405 (L2): presupuesto de animación (como el Animation Budget Allocator): cada figura cada 1/2/3/4 imágenes según 12/30/60 m, 6 si no se ve, con el tiempo acumulado; tope 18 (bajo) / 30 (medio) por imagen; no toca las de 370. Sin pantalla ~1,3 de 10 figuras al día por imagen. `?ab=0`.
+- 404 (L3): fondo lejano a menos ritmo: lo opaco y fijo a más de 280 m (bajo) / 350 m (medio) sale del dibujo normal y se dibuja por trozos (5/4) en una imagen doble que se reproyecta (rotación + profundidad). Sin pantalla: ~730 piezas fuera, 141 llamadas y ~23 ms por trozo (repartido). Solo WebGL2, sin sombras, no en alto. `?fj=0`.
+- 409 (L4): texturas comprimidas DXT1 al vuelo en un trabajador (con todos los niveles), solo «map» opaco de materiales opacos, lados potencia de 2 y ≥256×256 en total, 15 s sin cambiar; si la original cambia se deshace. Necesita WEBGL_compressed_texture_s3tc: el navegador sin pantalla de las pruebas no lo tiene, así que solo se probó el compresor aparte (decodificado: 34 dB, niveles hasta 1×1, imagen bien orientada). `?tc=0`. Mirar txcReport en el próximo informe.
+- 408 (L5): batería (<60 % sin enchufar) o calor (cuenta fija cada 40 s >1,35× la de referencia) mantienen el tope de 30 de K8. `?bc=0`.
+- 320 (L6): la transformación de vértices al fundir, con cuentas directas sobre las listas (memXform). No se pasó a un trabajador: copiar los datos cuesta lo mismo que la cuenta. ~45 mil vértices por destino.
+- 407 (L7): límite de voces: 24 fuentes de ruido a la vez (16 en bajo) y 48 osciladores por cuarto de segundo (32); bucles y lo pulsado nunca. `?vz=0`. No se hizo la caché de sonidos sintetizados (cada uno de los ~40 módulos los crea a su manera).
+- 052/406 (L8): animales a 1/2/4/8 imágenes según 30/70/130 m con tiempo acumulado (sin pantalla: 1.500 pensados, 9.000 saltados); arbustos de detalle (203) sin rehacer si el jugador no se movió 1,5 m; rocas escaneadas (218) cada vez más espaciadas (hasta ~30 s) si no encuentran nada, vuelve a 4 s al moverse 150 m. `?l8=0`.
+- L9: claves numéricas en la rejilla de choques (002, `ck`), vector compartido en 268.
+- 404 (L10): en la imagen del fondo lejano, Standard/Physical sin cambios propios se dibujan con un Lambert equivalente. En Atenas sin pantalla no hubo ninguno (lo lejano ya es Lambert/Phong): ganancia solo donde haya materiales físicos lejos. `?l10=0`.
+- 219: informes nuevos en cambiosNuevos (flj, l10, anb, l8, voz, byc, l9, mem, txc).
