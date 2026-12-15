@@ -232,7 +232,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `224_caras_propuestas.js` | 18 | LAS 40 CARAS PROPUESTAS, EN EL JUEGO (galería de rostros, 21/11) |
 | `225_hud_tematico.js` | 222 | HUD TEMÁTICO (propuesta 1B del lienzo, «pieza de museo», 22/11) |
 | `226_momentos.js` | 122 | MOMENTOS: QUE LO IMPORTANTE SE NOTE (22/11) |
-| `227_vuelo_de_entrada.js` | 156 | EL VUELO DE ENTRADA (22/11) |
+| `227_vuelo_de_entrada.js` | 164 | EL VUELO DE ENTRADA (22/11) |
 | `228_pies_al_suelo.js` | 48 | PIES AL SUELO (22/11) |
 | `229_jugabilidad_4.js` | 160 | JUGABILIDAD (4): diario de misiones, calendario, discursos y cargos (22/11) |
 | `230_jugabilidad_5.js` | 100 | JUGABILIDAD (5): música, trofeos, acertijos, compañía, giros y sesión de clase (22/11) |
@@ -433,4 +433,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `423_grupos_sin_nada_que_dibujar.js` | 29 | IDEAS DE JUEGOS (15/12) · N3: LISTAS DE DIBUJO PREPARADAS (FUERA LOS GRUPOS SIN NADA QUE DIBUJAR) |
 | `424_luces_iguales_en_el_fondo.js` | 22 | TANDA N (15/12) · LAS MISMAS LUCES EN EL FONDO LEJANO QUE EN LA IMAGEN |
 | `425_medir_la_fusion.js` | 16 | IDEAS DE JUEGOS (15/12) · N8: ¿MERECE LA PENA GUARDAR LO FUNDIDO EN EL NAVEGADOR? |
+| `426_vuelo_jugable.js` | 140 | EL VUELO DE ENTRADA, A VECES JUGABLE (15/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

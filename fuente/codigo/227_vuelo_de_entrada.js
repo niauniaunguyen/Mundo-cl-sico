@@ -89,28 +89,35 @@ function vueloUI(){vueloCSS();const ro=MODE==='roma',d=document.createElement('d
 function vueloStart(){if(VUELO.on||!state||typeof THREE==='undefined')return;const owl=MODE!=='roma';
   try{VUELO.pts=vueloPath(owl);}catch(e){return;}
   VUELO.on=true;VUELO.owl=owl;VUELO.ph='fly';VUELO.t=0;VUELO.sp=owl?15:19;VUELO.s=0;VUELO.title=false;VUELO.left=0;VUELO.flapT=0;
-  VUELO.sDet=VUELO.pts.sC+(owl?45:60);VUELO.cam=null;VUELO.ui0=ui;ui='vuelo';
+  VUELO.sDet=VUELO.pts.sC+(owl?45:60);VUELO.T1=0;VUELO.dts=0;VUELO.lt=0;VUELO.game=false;VUELO.gameTried=false;VUELO.free=null;VUELO.cam=null;VUELO.ui0=ui;ui='vuelo';
   if(VUELO.bird){scene.remove(VUELO.bird);}VUELO.bird=vueloBird(owl);scene.add(VUELO.bird);
   document.body.classList.add('vuelo');VUELO.el=vueloUI();try{releasePointer();}catch(e){}vueloWind(true);}
-function vueloEnd(skip){if(!VUELO.on)return;VUELO.on=false;VUELO.ph='';ui='play';document.body.classList.remove('vuelo');vueloWind(false);
+function vueloEnd(skip){if(!VUELO.on)return;try{if(VUELO.game)avjEnd(true,true);}catch(e){}VUELO.on=false;VUELO.ph='';ui='play';document.body.classList.remove('vuelo');vueloWind(false);
   const d=VUELO.el;VUELO.el=null;if(d){d.classList.remove('in');d.querySelector('.ttl').classList.remove('on');setTimeout(()=>d.remove(),900);}
   if(skip||!VUELO.bird){if(VUELO.bird)scene.remove(VUELO.bird);VUELO.bird=null;}else VUELO.left=6;   // el ave sigue su camino unos segundos y desaparece
   try{if(AVATAR.walk&&!AVATAR.view3)AVATAR.walk.visible=false;}catch(e){}
   try{requestPointer();}catch(e){}try{updateStats();}catch(e){}
   const a=VUELO.after.splice(0);a.forEach((f,i)=>setTimeout(f,300+i*200));}
+// (15/12) el paso de tiempo, suavizado: con imágenes de duración desigual (cargas, fusión) el ave avanzaba a saltos; ahora usa una media
+// que sigue al tiempo real (hasta 0,1 s por imagen) y no a cada imagen suelta
+function vueloDt(){const now=performance.now(),raw=Math.min(0.1,Math.max(0.001,(now-(VUELO.lt||now-16))/1000));VUELO.lt=now;
+  VUELO.dts=VUELO.dts?VUELO.dts+(raw-VUELO.dts)*0.2:raw;return VUELO.dts;}
 // ---- cámara: se engancha a placeCamera (lo último que coloca la cámara en cada fotograma)
 const VU_V=new THREE.Vector3(),VU_L=new THREE.Vector3(),VU_Q=new THREE.Quaternion(),VU_O=new THREE.Object3D();
 function vueloLook(pos,look){VU_O.position.copy(pos);VU_O.up.set(0,1,0);VU_O.lookAt(look);VU_O.rotateY(Math.PI);return VU_O.quaternion.clone();}  // la cámara mira por -Z
 function vueloTick(dt){const b=VUELO.bird;if(!b)return;const owl=VUELO.owl,k=owl?1:2.6;
   // el ave avanza por la ruta (y, al final, sigue hacia delante)
+  if(VUELO.free){const fw=VUELO.free.clone();b.position.addScaledVector(fw,VUELO.sp*dt);b.lookAt(b.position.clone().add(fw));vueloFlap(b,VUELO.t,dt,Math.sin(VUELO.t*0.7)>0.3);return {p:b.position.clone(),fw,k};}   // tras el minijuego (426): sigue recto desde donde está
   VUELO.s+=VUELO.sp*dt;const p=vueloAt(VUELO.s),pn=vueloAt(VUELO.s+3);let fw=pn.clone().sub(p);if(VUELO.s>=VUELO.pts.L){fw=VUELO.pts.F.clone().setY(0.25);p.add(fw.clone().multiplyScalar(VUELO.s-VUELO.pts.L));}
-  fw.normalize();const prev=b.userData.fw||fw.clone(),turn=prev.x*fw.z-prev.z*fw.x;b.userData.bank=(b.userData.bank||0)*0.92+Math.max(-0.6,Math.min(0.6,-turn*40))*0.08;b.userData.fw=fw.clone();
+  fw.normalize();const prev=b.userData.fw||fw.clone(),turn=(prev.x*fw.z-prev.z*fw.x)/Math.max(dt,1e-3),ab=1-Math.exp(-dt*5);   // giro por segundo, no por imagen
+  b.userData.bank=(b.userData.bank||0)+(Math.max(-0.6,Math.min(0.6,-turn*0.67))-(b.userData.bank||0))*ab;b.userData.fw=fw.clone();
   b.position.copy(p);b.lookAt(p.clone().add(fw));b.rotateZ(b.userData.bank);
   const climbing=fw.y>0.08,glide=owl?(Math.sin(VUELO.t*0.9)>0.55&&!climbing):!(climbing||Math.sin(VUELO.t*0.5)>0.8);vueloFlap(b,VUELO.t,dt,glide);
   return {p,fw,k};}
 {const f=placeCamera;placeCamera=function(){const r=f.apply(this,arguments);
-  if(!VUELO.on){if(VUELO.bird&&VUELO.left>0){VUELO.left-=1/60;try{vueloTick(1/60);}catch(e){}if(VUELO.left<=0){scene.remove(VUELO.bird);VUELO.bird=null;}}return r;}
-  try{const dt=Math.min(0.05,(performance.now()-(VUELO.lt||performance.now()))/1000)||0.016;VUELO.lt=performance.now();VUELO.t+=dt;
+  if(!VUELO.on){if(VUELO.bird&&VUELO.left>0){const dt=vueloDt();VUELO.left-=dt;try{vueloTick(dt);}catch(e){}if(VUELO.left<=0){scene.remove(VUELO.bird);VUELO.bird=null;}}return r;}
+  try{const dt=vueloDt();VUELO.t+=dt;
+    if(VUELO.game){try{avjTick(dt);}catch(e){console.warn('avj',e);try{avjEnd(true);}catch(e2){}}return r;}
     const B=vueloTick(dt);if(!B)return r;const {p,fw,k}=B,side=new THREE.Vector3(fw.z,0,-fw.x).normalize();
     // la cámara del jugador, tal como la ha dejado placeCamera
     const pCam=camera.position.clone(),qCam=camera.quaternion.clone();
@@ -121,6 +128,7 @@ function vueloTick(dt){const b=VUELO.bird;if(!b)return;const owl=VUELO.owl,k=owl
     const oW=want.clone().sub(p),lW=look.clone().sub(p);if(!VUELO.cam)VUELO.cam={o:oW.clone(),lo:lW.clone(),p:want.clone(),l:look.clone()};const c=VUELO.cam,a=1-Math.exp(-dt*4);
     if(VUELO.ph==='fly'){c.o.lerp(oW,a);c.lo.lerp(lW,a);c.p.copy(p).add(c.o);c.l.copy(p).add(c.lo);
       if(!VUELO.title&&VUELO.s>VUELO.pts.sC*0.35){VUELO.title=true;const tt=VUELO.el&&VUELO.el.querySelector('.ttl');if(tt){tt.classList.add('on');setTimeout(()=>tt.classList.remove('on'),4200);}try{rwChord();}catch(e){}}
+      if(VUELO.s>=VUELO.sDet&&typeof avjMaybe==='function'&&avjMaybe(c.p,c.l))return r;
       if(VUELO.s>=VUELO.sDet){VUELO.ph='land';VUELO.t2=0;VUELO.fromP=c.p.clone();VUELO.fromQ=vueloLook(c.p,c.l);}
       const fl=floorAt(c.p.x,c.p.z)+2;if(c.p.y<fl)c.p.y=fl;camera.position.copy(c.p);camera.quaternion.copy(vueloLook(c.p,c.l));}
     else{VUELO.t2+=dt;const fx=-Math.sin(player.yaw),fz=-Math.cos(player.yaw);
@@ -128,14 +136,14 @@ function vueloTick(dt){const b=VUELO.bird;if(!b)return;const owl=VUELO.owl,k=owl
       let bk=4.6;for(let t=0.6;t<=4.6;t+=0.3){const qx=player.x-fx*t,qz=player.z-fz*t;if(!isFree(qx,qz,0.25)||floorAt(qx,qz)>player.feet+2.6){bk=Math.max(1.2,t-0.45);break;}}
       const tp=new THREE.Vector3(player.x-fx*bk,player.feet+2.1,player.z-fz*bk),tq=vueloLook(tp,new THREE.Vector3(player.x+fx*2,player.feet+1.3,player.z+fz*2));
       try{const w=AVATAR.walk;if(w&&!MOUNT.riding){w.visible=true;w.position.set(player.x,player.feet,player.z);w.rotation.y=player.yaw+Math.PI;}}catch(e){}
-      const T1=3.4,T2=1.1,T3=1.2,sm=x=>x*x*x*(x*(x*6-15)+10);
+      const T1=VUELO.T1||3.4,T2=1.1,T3=1.2,sm=x=>x*x*x*(x*(x*6-15)+10);
       if(VUELO.t2<T1){const e=sm(Math.min(1,VUELO.t2/T1)),mid=VUELO.fromP.clone().lerp(tp,e);mid.y+=Math.sin(Math.PI*e)*6;camera.position.copy(mid);camera.quaternion.copy(VUELO.fromQ.clone().slerp(tq,e));}
       else if(VUELO.t2<T1+T2){camera.position.copy(tp);camera.quaternion.copy(tq);}
       else if(VUELO.t2<T1+T2+T3){const e=sm((VUELO.t2-T1-T2)/T3);camera.position.copy(tp.clone().lerp(pCam,e));camera.quaternion.copy(tq.clone().slerp(qCam,e));}
       else{camera.position.copy(pCam);camera.quaternion.copy(qCam);vueloEnd(false);}}
   }catch(e){vueloEnd(true);}return r;};}
 // ---- teclas: durante el vuelo, Espacio / Intro / Esc lo saltan y no llega nada más al juego
-addEventListener('keydown',e=>{if(!VUELO.on)return;e.stopPropagation();e.preventDefault();if(e.code==='Space'||e.code==='Enter'||e.code==='Escape'||e.code==='NumpadEnter')vueloEnd(true);},true);
+addEventListener('keydown',e=>{if(!VUELO.on)return;e.stopPropagation();e.preventDefault();if(VUELO.game){if(e.code==='Escape')vueloEnd(true);return;}if(e.code==='Space'||e.code==='Enter'||e.code==='Escape'||e.code==='NumpadEnter')vueloEnd(true);},true);
 // lo que normalmente aparece al empezar (elegir nombre, tutorial…) espera a que acabe el vuelo
 {const f=pjDlg;pjDlg=function(){if(VUELO.on){const a=arguments;VUELO.after.push(()=>pjDlg.apply(this,a));return;}return f.apply(this,arguments);};}
 // y el guía de la llegada (157: Lisias / Gaya) no empieza a hablar hasta aterrizar: sus palabras salían encima del vuelo

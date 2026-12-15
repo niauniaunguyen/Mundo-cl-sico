@@ -7,13 +7,13 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-477 funciones ampliadas, 900 capas.
+479 funciones ampliadas, 902 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
 | `uxTick` | `091_para_que_sirven_los_objetos.js` | 59 | `146`:39 · `146`:85 · `146`:138 · `146`:156 · `148`:158 · `149`:354 · `151`:87 · `154`:32 · `156`:63 · `157`:89 · `158`:44 · `160`:32 · `164`:18 · `165`:46 · `166`:41 · `168`:45 · `170`:24 · `171`:38 · `172`:68 · `172`:118 · `173`:11 · `174`:55 · `175`:118 · `176`:30 · `179`:75 · `180`:67 · `181`:67 · `182`:69 · `184`:62 · `184`:84 · `186`:125 · `186`:160 · `186`:182 · `196`:38 · `196`:48 · `196`:88 · `198`:60 · `199`:38 · `200`:61 · `202`:76 · `203`:89 · `204`:185 · `205`:174 · `206`:50 · `208`:25 · `208`:149 · `208`:208 · `209`:16 · `211`:120 · `212`:105 · `213`:161 · `214`:130 · `215`:50 · `216`:155 · `217`:91 · `218`:72 · `218`:83 · `220`:35 · `222`:65 |
 | `egxAct0` | `060_egipto_2.js` | 27 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 · `349`:94 |
-| `gmDo` | `068_menu_del_juego.js` | 13 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:233 · `220`:110 · `223`:18 · `227`:151 · `230`:96 · `232`:63 · `235`:113 · `350`:46 |
+| `gmDo` | `068_menu_del_juego.js` | 13 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:233 · `220`:110 · `223`:18 · `227`:159 · `230`:96 · `232`:63 · `235`:113 · `350`:46 |
 | `atCands` | `085_mirar_con_atencion.js` | 12 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 |
 | `openDialog` | `015_dialogo.js` | 11 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:104 · `322`:33 · `335`:131 |
 | `updateSky` | `003_escena.js` | 10 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 · `333`:34 |
@@ -50,7 +50,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `metActions` | `276_metas.js` | 4 | `280`:263 · `332`:158 · `334`:183 · `343`:191 |
 | `pdData` | `162_panel_docente.js` | 4 | `166`:46 · `169`:21 · `180`:28 · `343`:184 |
 | `personWalk` | `052_las_nueve_musas_mnemosine_y.js` | 4 | `129`:80 · `146`:162 · `184`:55 · `319`:36 |
-| `placeCamera` | `040_caballo.js` | 4 | `227`:111 · `337`:153 · `338`:43 · `414`:118 |
+| `placeCamera` | `040_caballo.js` | 4 | `227`:117 · `337`:153 · `338`:43 · `414`:118 |
 | `updateStats` | `014_hud.js` | 4 | `077`:78 · `199`:35 · `229`:55 · `276`:101 |
 | `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
 | `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
@@ -149,14 +149,14 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `rwDiscover` | `077_game_feel_3.js` | 2 | `226`:119 · `337`:120 |
 | `sfxCoin` | `004_sonido_sintesis_sin_archivos.js` | 2 | `077`:24 · `337`:122 |
 | `spMenu` | `088_los_espiritus.js` | 2 | `090`:112 · `091`:54 |
-| `startGame` | `900_creta_y_arranque.js` | 2 | `219`:225 · `227`:148 |
+| `startGame` | `900_creta_y_arranque.js` | 2 | `219`:225 · `227`:156 |
 | `swLand` | `105_mar_abierto.js` | 2 | `106`:81 · `288`:276 |
 | `swRow` | `105_mar_abierto.js` | 2 | `106`:97 · `288`:245 |
 | `temple` | `008_edificios.js` | 2 | `234`:26 · `272`:52 |
 | `terrainH` | `001_terreno.js` | 2 | `233`:88 · `900`:309 |
 | `toggleTorch` | `040_caballo.js` | 2 | `090`:84 · `091`:8 |
 | `treesGLB` | `005_modelos_de_blender.js` | 2 | `126`:11 · `155`:23 |
-| `tutStart` | `049_discipulos.js` | 2 | `157`:87 · `227`:144 |
+| `tutStart` | `049_discipulos.js` | 2 | `157`:87 · `227`:152 |
 | `wxTick` | `090_el_tiempo.js` | 2 | `097`:68 · `204`:187 |
 | `x4Btn` | `229_jugabilidad_4.js` | 2 | `276`:106 · `276`:127 |
 | `abTBTick` | `203_arbustos_de_detalle.js` | 1 | `406`:13 |
@@ -377,7 +377,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `o8Tick` | `259_optimizacion.js` | 1 | `279`:64 |
 | `obFinish` | `157_llegada.js` | 1 | `276`:116 |
 | `obSay` | `157_llegada.js` | 1 | `160`:18 |
-| `obStart` | `157_llegada.js` | 1 | `227`:143 |
+| `obStart` | `157_llegada.js` | 1 | `227`:151 |
 | `ofSetup` | `057_oficios.js` | 1 | `900`:387 |
 | `openJournal` | `019_biblioteca.js` | 1 | `128`:74 |
 | `openSphere` | `038_esferas_de_sueno.js` | 1 | `330`:184 |
@@ -391,12 +391,13 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `p9Reg` | `345_personajes_9.js` | 1 | `346`:100 |
 | `p9Social` | `345_personajes_9.js` | 1 | `346`:178 |
 | `pad` | `011_construccion_del_mundo.js` | 1 | `188`:35 |
+| `pclCalm` | `394_precalentar.js` | 1 | `426`:23 |
 | `pczD` | `365_menos_trabajo_lejano.js` | 1 | `386`:17 |
 | `personMat` | `009_personas.js` | 1 | `183`:18 |
 | `phCaption` | `086_el_anfiteatro_flavio_por_dentro.js` | 1 | `151`:84 |
 | `pieceAt` | `031_roma.js` | 1 | `272`:54 |
 | `pjAvatar` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `101`:51 |
-| `pjDlg` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `227`:140 |
+| `pjDlg` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `227`:148 |
 | `placeNewNPCs` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:438 |
 | `placeNPCs` | `011_construccion_del_mundo.js` | 1 | `900`:437 |
 | `placeReliefs` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:439 |
@@ -407,6 +408,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `prjList` | `262_parejas_de_repaso.js` | 1 | `266`:111 |
 | `prjTalk` | `262_parejas_de_repaso.js` | 1 | `271`:103 |
 | `progSetup` | `076_progresion.js` | 1 | `900`:390 |
+| `pscCalm` | `420_compilar_en_paralelo.js` | 1 | `426`:24 |
 | `qAdd` | `048_cualidades_del_personaje_y_amistades.js` | 1 | `337`:119 |
 | `qcBuild` | `082_canteras_y_pigmentos.js` | 1 | `349`:75 |
 | `qsbOne` | `387_grupos_quietos.js` | 1 | `419`:13 |
