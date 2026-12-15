@@ -69,7 +69,7 @@ function k11Tiny(){let n=0;scene.traverse(o=>{if(!o.isMesh||!o.castShadow||o.isI
 // ---------- tiempo de la tarjeta gráfica (EXT_disjoint_timer_query_webgl2; Chrome lo da en muchos equipos, no en todos)
 const K11G={ext:null,q:null,ms:0,n:0,ok:false,on:false};
 try{const gl=renderer.getContext();K11G.ext=gl.getExtension('EXT_disjoint_timer_query_webgl2');K11G.ok=!!K11G.ext;
-  if(K11G.ok){const f=renderer.render.bind(renderer);renderer.render=function(s,c){if(!K11G.on||s!==scene)return f(s,c);const gl=renderer.getContext(),X=K11G.ext;
+  if(K11G.ok){const f=renderer.render.bind(renderer);renderer.render=function(s,c){let busy=false;try{busy=GTQ.act;}catch(e){}if(!K11G.on||s!==scene||busy)return f(s,c);const gl=renderer.getContext(),X=K11G.ext;
     if(K11G.q&&gl.getQueryParameter(K11G.q,gl.QUERY_RESULT_AVAILABLE)){if(!gl.getParameter(X.GPU_DISJOINT_EXT)){const ns=gl.getQueryParameter(K11G.q,gl.QUERY_RESULT);K11G.ms=K11G.ms*0.9+ns/1e6*0.1;K11G.n++;}gl.deleteQuery(K11G.q);K11G.q=null;}
     if(K11G.q)return f(s,c);const q=gl.createQuery();gl.beginQuery(X.TIME_ELAPSED_EXT,q);try{return f(s,c);}finally{gl.endQuery(X.TIME_ELAPSED_EXT);K11G.q=q;}};}}catch(e){}
 {const f=k9Report;k9Report=function(){let t=f.apply(this,arguments);t+='\nTarjeta gráfica: '+(K11G.ok?(K11G.n?K11G.ms.toFixed(1)+' ms por imagen':'midiendo… (vuelve a copiar el informe en unos segundos)'):'el navegador no da este dato')+

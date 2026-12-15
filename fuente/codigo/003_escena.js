@@ -10,10 +10,12 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:AA_ON,powerPreference:'
 // el mismo número de luces (cambiarlo obliga a recompilar todos los sombreadores). ?lm=0 (o ?nuevo=0) lo deja como antes.
 const LMP={all:new Set(),on:!/[?&](lm|nuevo)=0/.test(location.search)};
 {const PL=THREE.PointLight;THREE.PointLight=class extends PL{constructor(...a){super(...a);LMP.all.add(this);this.__want=true;this.__sel=false;
-  Object.defineProperty(this,'visible',{configurable:true,get(){if(!this.__want)return false;if(!LMP.on||this.__sel||this.castShadow||this.__ext)return true;
+  Object.defineProperty(this,'visible',{configurable:true,get(){if(!this.__want)return false;if(!LMP.on||this.__sel||this.castShadow)return true;
     // (M10, 15/12) siempre true/false: three.js solo descarta con «=== false», y antes salía undefined (todas las lámparas contaban).
-    // Las de otras escenas (vista de materiales, fotos de lejos) cuentan siempre, aunque aún no haya pasado lmpTick.
-    let p=this.parent;if(p){while(p.parent)p=p.parent;if(p!==scene&&p.isScene){this.__ext=1;return true;}}return false;},set(v){this.__want=!!v;}});}};}
+    // Las de otras escenas (vista de materiales, fotos de lejos) cuentan siempre, aunque aún no haya pasado lmpTick. Se mira cada vez
+    // (informe 28): los destinos se construyen en una escena aparte y luego pasan a la del juego; marcarlas para siempre las hacía
+    // contar siempre (3 → 6 luces de punto al llegar a Egina: 14 sombreadores recompilados, un tirón de 4,7 s).
+    let p=this.parent;if(p){while(p.parent)p=p.parent;if(p!==scene&&p.isScene)return true;}return false;},set(v){this.__want=!!v;}});}};}
 // 376 (informe 23): cada módulo que envuelve renderer.render queda apuntado como una capa con su nombre (__MOD), para medir cuánto tarda
 // cada envoltura por separado; la función que se ve desde fuera es siempre la misma por capa, y lo que hace se puede cambiar después (L.w)
 const RLT={L:[]};{let cur=null;const mk=(fn,name)=>{const L={name,fn,w:null};RLT.L.push(L);return L.p=function(){return (L.w||L.fn).apply(this,arguments);};};

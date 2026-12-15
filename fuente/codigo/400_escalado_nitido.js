@@ -41,7 +41,7 @@ function esnInit(){if(ESN.mat)return;
     // en la pantalla: escalar y devolver la nitidez (una llamada más, que se suma a las de la escena)
     const I=renderer.info,ar=I.autoReset,ac=renderer.autoClear;I.autoReset=false;renderer.autoClear=false;
     ESN.mat.uniforms.tD.value=ESN.rt.texture;ESN.mat.uniforms.px.value.set(1/v.x,1/v.y);ESN.mat.uniforms.sharp.value=ESN.sharp;
-    try{R.call(this,ESN.sc,ESN.cam);}finally{I.autoReset=ar;renderer.autoClear=ac;}ESN.n++;return r;}
+    try{(typeof RLT!=='undefined'&&RLT.L[0]?RLT.L[0].fn:R).call(this,ESN.sc,ESN.cam);}finally{I.autoReset=ar;renderer.autoClear=ac;}ESN.n++;return r;}
   catch(e){if(!ESN.err)ESN.err=String(e&&e.message||e).slice(0,120);ESN.off=true;try{esnApply();}catch(x){}return R.apply(this,arguments);}};}
 // la calidad automática puede bajar hasta 0,5 cuando ya no le queda nada más que bajar
 try{const f=aqStep;aqStep=function(fps){const r=f.apply(this,arguments);try{if(r===''&&fps<30&&!ESN.off&&AQ.lvl===0&&AQ.pr>0.5+1e-3&&AQ.pr<=0.6+1e-3){AQ.pr=0.5;aqApply();return 'pr-';}}catch(e){}return r;};}catch(e){}
