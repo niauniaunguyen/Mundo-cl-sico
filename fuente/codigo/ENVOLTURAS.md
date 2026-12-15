@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-472 funciones ampliadas, 893 capas.
+473 funciones ampliadas, 894 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -42,8 +42,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `toast` | `014_hud.js` | 5 | `120`:132 · `128`:68 · `173`:8 · `200`:37 · `226`:113 |
 | `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:184 · `396`:34 · `400`:47 |
 | `bpTick` | `184_personajes_blender.js` | 4 | `214`:119 · `217`:32 · `370`:50 · `405`:11 |
-| `buildIslandMesh` | `012_escenarios_cuadrados.js` | 4 | `161`:13 · `222`:45 · `292`:15 · `900`:446 |
-| `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:26 · `273`:55 · `274`:35 · `900`:427 |
+| `buildIslandMesh` | `012_escenarios_cuadrados.js` | 4 | `161`:18 · `222`:45 · `292`:15 · `900`:446 |
+| `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:31 · `273`:55 · `274`:35 · `900`:427 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |
 | `legHurt` | `210_mas_leyendas.js` | 4 | `253`:30 · `254`:123 · `280`:209 · `290`:110 |
 | `makePerson` | `009_personas.js` | 4 | `116`:318 · `184`:12 · `186`:81 · `341`:92 |
@@ -339,7 +339,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `k9Report` | `274_optimizacion_chromebook.js` | 1 | `279`:75 |
 | `k9ReportOpen` | `274_optimizacion_chromebook.js` | 1 | `279`:78 |
 | `k9Tier` | `274_optimizacion_chromebook.js` | 1 | `386`:13 |
-| `ldRun` | `900_creta_y_arranque.js` | 1 | `161`:22 |
+| `l10Px` | `404_fondo_lejano.js` | 1 | `411`:24 |
+| `ldRun` | `900_creta_y_arranque.js` | 1 | `161`:27 |
 | `legBlock` | `210_mas_leyendas.js` | 1 | `280`:214 |
 | `legShieldTick` | `210_mas_leyendas.js` | 1 | `280`:213 |
 | `legTick` | `210_mas_leyendas.js` | 1 | `280`:206 |

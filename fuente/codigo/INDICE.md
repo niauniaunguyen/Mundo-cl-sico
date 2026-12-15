@@ -10,7 +10,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `000b_decodificador_meshopt.js` | 200 | DECODIFICADOR MESHOPT (27/11) |
 | `001_terreno.js` | 128 | terreno |
 | `002_colisiones.js` | 66 | colisiones |
-| `003_escena.js` | 81 | escena |
+| `003_escena.js` | 84 | escena |
 | `004_sonido_sintesis_sin_archivos.js` | 65 | sonido (síntesis, sin archivos) |
 | `005_modelos_de_blender.js` | 153 | modelos de Blender<br>caminos |
 | `006_murallas_circuito_de_temistocles_reconstruido.js` | 96 | murallas (circuito de Temístocles, reconstruido por Conón)<br>malla del terreno<br>columnas instanciadas (dóricas y jónicas) |
@@ -167,7 +167,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `158_honra.js` | 45 | LA HONRA (timḗ / dignitas): el hilo que une todo lo que haces |
 | `159_personas.js` | 61 | PERSONAS MÁS CUIDADAS: cabeza, pelo, brazos con manos y ropa suavizada |
 | `160_voces_musica.js` | 35 | VOCES Y MÚSICA POR MOMENTOS |
-| `161_rendimiento.js` | 33 | RENDIMIENTO: el relieve de los destinos se guarda tras la primera carga |
+| `161_rendimiento.js` | 38 | RENDIMIENTO: el relieve de los destinos se guarda tras la primera carga |
 | `162_panel_docente.js` | 33 | PANEL DE CLASE PARA EL DOCENTE (sin servidor: los datos no salen del ordenador) |
 | `163_atencion_calles_roma.js` | 11 | MIRAR CON ATENCIÓN: altares de las encrucijadas, fuentes y miliarios de las calles de Roma |
 | `164_girarse_al_hablar.js` | 19 | GIRARSE AL HABLAR: quien te habla se vuelve hacia ti |
@@ -416,4 +416,9 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `407_voces_de_sonido.js` | 27 | (inicio del código) |
 | `408_bateria_y_calor.js` | 25 | (inicio del código) |
 | `409_texturas_comprimidas.js` | 80 | (inicio del código) |
+| `410_mallas_ligeras.js` | 70 | (inicio del código) |
+| `410a_meshopt_para_trabajador.js` | 485 | MESHOPTIMIZER PARA EL TRABAJADOR (v436, M4 y M6) |
+| `411_luces_por_distancia.js` | 26 | (inicio del código) |
+| `412_sombras_guardadas.js` | 55 | (inicio del código) |
+| `413_compilar_sin_esperar.js` | 15 | IDEAS DE JUEGOS (15/12) · M10: MENOS VARIANTES DE SOMBREADOR Y COMPILAR SIN ESPERAR |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
