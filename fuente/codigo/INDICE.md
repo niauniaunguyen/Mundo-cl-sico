@@ -421,4 +421,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `411_luces_por_distancia.js` | 26 | (inicio del código) |
 | `412_sombras_guardadas.js` | 55 | (inicio del código) |
 | `413_compilar_sin_esperar.js` | 15 | IDEAS DE JUEGOS (15/12) · M10: MENOS VARIANTES DE SOMBREADOR Y COMPILAR SIN ESPERAR |
+| `414_modo_clase.js` | 161 | MODO CLASE (15/12): LECCIONES SUELTAS PARA EL AULA |
+| `415_clase_grecia.js` | 376 | MODO CLASE · LECCIONES DE LA ÉPOCA DE ATENAS (386 a.C.) |
+| `416_clase_roma.js` | 195 | MODO CLASE · LECCIONES DE LA ÉPOCA DE ROMA (80 d.C.) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

@@ -1,7 +1,7 @@
 // ============================================================ PRESENTACIÓN AL ELEGIR ÉPOCA
 // Al escoger Atenas o Roma: el cuadro a pantalla completa (Rafael en Atenas; el Vesubio de noche en Roma), el texto de la época subiendo
 // en perspectiva, como los títulos de La guerra de las galaxias, y abajo el barco de la carga. Sin botones mientras carga.
-// Al terminar: «Un jugador» y «Multijugador» (aún no disponible); con «Un jugador», «Historia» o «Libre», y unos enlaces pequeños.
+// Al terminar: «Un jugador» y «Multijugador» (aún no disponible); con «Un jugador», «Historia», «Libre» o «Clase» (414), y unos enlaces pequeños.
 const INTRO={el:null,poll:null,step:0};
 function introCSS(){if($('introCSS'))return;const st=document.createElement('style');st.id='introCSS';st.textContent=`
 #intro{position:fixed;inset:0;z-index:55;background:#050403;overflow:hidden;color:#f1e8d8}
@@ -53,7 +53,7 @@ function introStep1(){const d=INTRO.el,B=d.querySelector('.ibtns');B.innerHTML='
   B.append(introBtn('Un jugador','',introStep2),introBtn('Multijugador','aún no disponible',null,true));
   d.classList.add('ready');setTimeout(()=>{const b=B.querySelector('button');b&&b.focus();},400);}
 function introStep2(){const d=INTRO.el,B=d.querySelector('.ibtns');B.innerHTML='';d.classList.add('step2');
-  B.append(introBtn('Historia','diez capítulos guiados',()=>introGo('goStory')),introBtn('Libre','explora a tu ritmo',()=>introGo('go')));
+  B.append(introBtn('Historia','diez capítulos guiados',()=>introGo('goStory')),introBtn('Libre','explora a tu ritmo',()=>introGo('go')),introBtn('Clase','lecciones para el aula',()=>{introEnd();if(typeof startClase==='function')startClase();}));
   const L=d.querySelector('.ilinks');L.innerHTML='';const lk=(t,id)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{const o=$(id);if(o)o.click();if(id!=='bBack')introEnd();};L.appendChild(b);};
   lk('Volver','');L.lastChild.onclick=()=>{d.classList.remove('step2');introStep1();};
   if($('loadStart'))lk('Cargar partida','loadStart');if($('libStart'))lk('Leer la biblioteca','libStart');lk('Cambiar de época','bBack');
