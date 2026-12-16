@@ -434,4 +434,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `424_luces_iguales_en_el_fondo.js` | 22 | TANDA N (15/12) · LAS MISMAS LUCES EN EL FONDO LEJANO QUE EN LA IMAGEN |
 | `425_medir_la_fusion.js` | 16 | IDEAS DE JUEGOS (15/12) · N8: ¿MERECE LA PENA GUARDAR LO FUNDIDO EN EL NAVEGADOR? |
 | `426_vuelo_jugable.js` | 140 | EL VUELO DE ENTRADA, A VECES JUGABLE (15/12) |
+| `427_carga_rapida.js` | 25 | CARGA MÁS RÁPIDA SIN CAMBIAR EL MUNDO (16/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
