@@ -67,7 +67,7 @@ function tnBuild(L){let tot=0;
     if(!ch){tot+=T.n/3;continue;}
     if(!T.idx){T.idx=new THREE.Uint32BufferAttribute(new Uint32Array(T.blocks.length*TN.B*TN.B*6),1);T.idx.setUsage(THREE.DynamicDrawUsage);}
     let n=0;for(const k of T.blocks)n=tnBlock(T.idx.array,n,L,k);T.n=n;tot+=n/3;
-    T.idx.updateRange.offset=0;T.idx.updateRange.count=n;T.idx.needsUpdate=true;const g=T.g;
+    T.idx.updateRange.offset=0;T.idx.updateRange.count=Math.max(n,T.idx.updateRange.count);T.idx.needsUpdate=true;const g=T.g;
     if(g.index!==T.idx){g.setIndex(T.idx);if(T.bb){g.boundingBox=T.bb;g.boundingSphere=T.bs;}}
     g.setDrawRange(0,n);}   // el índice tiene sitio para todo: se dibuja solo lo escrito
   TN.tri=[TN.n*TN.n*2,tot];TN.builds++;TN.on=true;}

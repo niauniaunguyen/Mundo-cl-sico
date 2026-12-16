@@ -256,7 +256,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `248_ariadna.js` | 22 | ARIADNA (vídeo 23/11: «me gustaría que se pudiera hablar con Ariadna; el modo atención no dice quién es») |
 | `249_criaturas_blender.js` | 53 | CRIATURAS DE LOS PORTALES, HECHAS EN BLENDER (23/11) |
 | `250_trabajos_de_heracles.js` | 161 | LOS DEMÁS TRABAJOS DE HERACLES EN LOS PORTALES DE LEYENDA (23/11) |
-| `251_bestiario_leyendas.js` | 340 | BESTIARIO: 37 PORTALES DE LEYENDA MÁS (23/11: «hazlos todos», hasta llegar a 50 criaturas) |
+| `251_bestiario_leyendas.js` | 341 | BESTIARIO: 37 PORTALES DE LEYENDA MÁS (23/11: «hazlos todos», hasta llegar a 50 criaturas) |
 | `252_premios_leyendas.js` | 88 | PREMIOS DE LOS PORTALES DE LEYENDA (23/11) |
 | `253_desbloqueos_heroe.js` | 71 | LO QUE SE DESBLOQUEA CON LAS LEYENDAS (23/11: «aplícalos todos») |
 | `254_catabasis.js` | 143 | LA CATÁBASIS: BAJAR AL HADES (rogue-like) (24/11) |
@@ -316,7 +316,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `308_modelos_al_dia.js` | 54 | NADIE CON LA FIGURA ANTIGUA DE CERCA (29/11) |
 | `309_chromebook_2.js` | 90 | CHROMEBOOKS, SEGUNDA RONDA (29/11) |
 | `310_esparta_pausanias.js` | 60 | ESPARTA: LO QUE FALTABA, CON PAUSANIAS (29/11) |
-| `311_chromebook_3.js` | 65 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
+| `311_chromebook_3.js` | 78 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
 | `312_mapas_fieles.js` | 163 | MAPAS FIELES: KIT Y PRIMERA TANDA (30/11)<br>PRIMERA TANDA: modo Atenas (386 a.C.) |
 | `313_mapas_fieles_2.js` | 74 | MAPAS FIELES: SEGUNDA TANDA (30/11, modo Atenas) |
 | `314_mapas_fieles_3.js` | 95 | MAPAS FIELES: TERCERA TANDA (30/11, modo Atenas) |
@@ -358,7 +358,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `350_medir_bien.js` | 55 | PLAN DE 30 FPS · FASE 0: MEDIR BIEN (6/12) |
 | `351_aves_en_una_malla.js` | 76 | PLAN DE 30 FPS · FASE 1.3: LAS AVES EN UNA MALLA (6/12) |
 | `352_estatuas_fundidas.js` | 23 | PLAN DE 30 FPS · FASE 1 (6/12): ESTATUAS LEJANAS FUNDIDAS Y ANTORCHAS DE DÍA |
-| `353_zonas_fundidas.js` | 100 | PLAN DE 30 FPS · FASE 1 (7/12): LAS ZONAS DE CASAS CERCANAS, FUNDIDAS |
+| `353_zonas_fundidas.js` | 109 | PLAN DE 30 FPS · FASE 1 (7/12): LAS ZONAS DE CASAS CERCANAS, FUNDIDAS |
 | `354_casas_lejanas.js` | 44 | PLAN DE 30 FPS · FASE 3 ADELANTADA (8/12; en el plan, «casas con un modelo más simple»): LAS CASAS Y MUROS LEJ |
 | `355_referencia_del_ordenador.js` | 21 | PLAN DE 30 FPS · MEDIR BIEN (9/12): ¿IBA EL ORDENADOR IGUAL DE RÁPIDO? |
 | `356_terreno_por_niveles.js` | 87 | PLAN DE 30 FPS · FASE 3 ADELANTADA (10/12): EL TERRENO, MÁS SENCILLO LEJOS |
@@ -425,7 +425,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `415_clase_grecia.js` | 376 | MODO CLASE · LECCIONES DE LA ÉPOCA DE ATENAS (386 a.C.) |
 | `416_clase_roma.js` | 195 | MODO CLASE · LECCIONES DE LA ÉPOCA DE ROMA (80 d.C.) |
 | `417_dibujos_internos_directos.js` | 14 | INFORME 28: DIBUJOS INTERNOS DIRECTOS A THREE.JS |
-| `418_dibujo_multiple.js` | 135 | IDEAS DE JUEGOS (15/12) · N1: DIBUJO MÚLTIPLE DE LAS CASILLAS FUNDIDAS |
+| `418_dibujo_multiple.js` | 138 | IDEAS DE JUEGOS (15/12) · N1: DIBUJO MÚLTIPLE DE LAS CASILLAS FUNDIDAS |
 | `419_quietud_escalonada.js` | 27 | IDEAS DE JUEGOS (15/12) · N4: QUIETUD ESCALONADA AL RECOLOCAR |
 | `420_compilar_en_paralelo.js` | 65 | IDEAS DE JUEGOS (15/12) · N5 + N6: SOMBREADORES DE TODA LA ESCENA, EN PARALELO Y SIN ESPERAR |
 | `421_destino_antes_de_llegar.js` | 19 | IDEAS DE JUEGOS (15/12) · N7: EL DESTINO SE PREPARA DETRÁS DE LA PANTALLA DEL VIAJE |
@@ -435,4 +435,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `425_medir_la_fusion.js` | 16 | IDEAS DE JUEGOS (15/12) · N8: ¿MERECE LA PENA GUARDAR LO FUNDIDO EN EL NAVEGADOR? |
 | `426_vuelo_jugable.js` | 140 | EL VUELO DE ENTRADA, A VECES JUGABLE (15/12) |
 | `427_carga_rapida.js` | 25 | CARGA MÁS RÁPIDA SIN CAMBIAR EL MUNDO (16/12) |
+| `428_clase_docente.js` | 122 | MODO CLASE PARA EL DOCENTE (16/12): ANTES Y DESPUÉS, REPASO, FICHAS E INFORME |
+| `429_licencias_ampliadas.js` | 18 | LICENCIAS HISTÓRICAS AMPLIADAS (16/12) |
+| `430_accesibilidad_y_comienzo.js` | 83 | ACCESIBILIDAD 3 Y EL PRIMER CUARTO DE HORA (16/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

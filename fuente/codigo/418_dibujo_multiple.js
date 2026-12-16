@@ -89,9 +89,12 @@ function mdwAdd(m){let P=MDW.P.get(mdwKey(m));if(!P)P=mdwPool(m);const G=m.geome
   const r={m,i0,ni,v0,nv,s:G.boundingSphere.clone(),P,mat0:m.material};P.R.push(r);MDW.src.set(m,r);
   lySet(m,64,true);try{G.dispose();}catch(e){}MDW.reg++;return true;}
 // subir solo lo nuevo (bufferSubData con updateRange)
+// (16/12, P3) si el tramo anterior aún no subió (el depósito no se dibujó entre dos altas: updateRange.count sigue sin volver a −1),
+// se une con el nuevo; antes lo pisaba y en la tarjeta podían quedar vértices sin subir (a cero: negros y en el origen).
+function mdwRange(a,o,c){const u=a.updateRange;if(u.count>0){const e=Math.max(u.offset+u.count,o+c);u.offset=Math.min(u.offset,o);u.count=e-u.offset;}else{u.offset=o;u.count=c;}a.needsUpdate=true;}
 function mdwFlush(P){const d=P.dirty;if(!d)return;P.dirty=null;const B=P.G.attributes;
-  for(const k of ['position','normal','uv','color','layer']){const a=B[k];if(!a)continue;a.updateRange.offset=d.v0*a.itemSize;a.updateRange.count=(d.v1-d.v0)*a.itemSize;a.needsUpdate=true;}
-  const ix=P.G.index;ix.updateRange.offset=d.i0;ix.updateRange.count=d.i1-d.i0;ix.needsUpdate=true;}
+  for(const k of ['position','normal','uv','color','layer']){const a=B[k];if(!a)continue;mdwRange(a,d.v0*a.itemSize,(d.v1-d.v0)*a.itemSize);}
+  mdwRange(P.G.index,d.i0,d.i1-d.i0);}
 function mdwDrop(r){MDW.src.delete(r.m);const P=r.P,i=P.R.indexOf(r);if(i>=0)P.R.splice(i,1);P.dead+=r.ni;if(r.m.parent)lySet(r.m,64,false);MDW.unreg++;}
 // rehacer un depósito sin huecos (o quitarlo si se quedó vacío)
 function mdwRebuild(P){const R=P.R.slice();for(const r of R){MDW.src.delete(r.m);}P.R.length=0;P.nv=P.ni=P.dead=0;

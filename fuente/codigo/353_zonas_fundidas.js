@@ -28,7 +28,7 @@ function zfBuckets(L){const B=new Map();for(const im of L){const k=im.material.u
   b.L.push(im);const G=im.geometry;b.nv+=im.count*G.attributes.position.count;b.ni+=im.count*(G.index?G.index.count:G.attributes.position.count);}return [...B.values()].filter(b=>b.L.length>=2||b.L[0].count>=4);}
 // escribe una copia ya colocada en la malla fundida (también al cambiar una sola casa)
 const _zfM=new THREE.Matrix4(),_zfW=new THREE.Matrix4(),_zfN=new THREE.Matrix3(),_zfV=new THREE.Vector3(),_zfC=new THREE.Color();
-function zfBake(im,i,P,N,C,A,o){const G=im.geometry,pa=G.attributes.position,na=G.attributes.normal,n=pa.count,ic=im.instanceColor,v=_zfV;
+function zfBake(im,i,P,N,C,A,o,g){const G=g||im.geometry,pa=G.attributes.position,na=G.attributes.normal,n=pa.count,ic=im.instanceColor,v=_zfV;
   im.getMatrixAt(i,_zfM);_zfW.multiplyMatrices(im.matrixWorld,_zfM);_zfN.getNormalMatrix(_zfW);const base=_zfW.elements[13];
   if(ic)_zfC.setRGB(ic.getX(i),ic.getY(i),ic.getZ(i));else _zfC.setRGB(1,1,1);
   for(let j=0;j<n;j++){const k=(o+j)*3;v.fromBufferAttribute(pa,j).applyMatrix4(_zfW);P[k]=v.x;P[k+1]=v.y;P[k+2]=v.z;v.fromBufferAttribute(na,j).applyMatrix3(_zfN);const l=v.length()||1;N[k]=v.x/l;N[k+1]=v.y/l;N[k+2]=v.z/l;
@@ -38,8 +38,8 @@ function zfFlip(X,q0,q1){for(let t=q0;t<q1;t+=3){const a=X[t+1];X[t+1]=X[t+2];X[
 // el trabajo, por pasos: cada paso escribe las copias de una malla (o un trozo de ellas)
 function* zfBuild(key,L){const out=[];
   for(const b of zfBuckets(L)){if(b.nv>900000)continue;const P=new Float32Array(b.nv*3),N=new Float32Array(b.nv*3),C=new Float32Array(b.nv*3),A=new Float32Array(b.nv),X=b.nv>65535?new Uint32Array(b.ni):new Uint16Array(b.ni);let o=0,q=0;const ref=[];
-    for(const im of b.L){im.updateMatrixWorld();const G=im.geometry,n=G.attributes.position.count,ix=G.index?G.index.array:null,ni=ix?ix.length:n,R={im,o:[],q:[],fl:[],n,ni,vis:im.visible};ref.push(R);
-      for(let i=0;i<im.count;i++){const fl=zfBake(im,i,P,N,C,A,o);const q0=q;if(ix){for(let t=0;t<ix.length;t++)X[q++]=ix[t]+o;}else for(let t=0;t<n;t++)X[q++]=o+t;
+    for(const im of b.L){im.updateMatrixWorld();const G=im.geometry,n=G.attributes.position.count,ix=G.index?G.index.array:null,ni=ix?ix.length:n,R={im,g:G,o:[],q:[],fl:[],n,ni,vis:im.visible};ref.push(R);
+      for(let i=0;i<im.count;i++){const fl=zfBake(im,i,P,N,C,A,o,G);const q0=q;if(ix){for(let t=0;t<ix.length;t++)X[q++]=ix[t]+o;}else for(let t=0;t<n;t++)X[q++]=o+t;
         if(fl)zfFlip(X,q0,q);R.o.push(o);R.q.push(q0);R.fl.push(fl);o+=n;if((i&15)===15)yield 0;}
       yield 0;}
     const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,3));G.setAttribute('color',new THREE.BufferAttribute(C,3));
@@ -49,12 +49,21 @@ function* zfBuild(key,L){const out=[];
     Object.assign(Me.userData,{merged:1,zf:1,noMerge:1,noInst:1,noSeal:1,noRoof:1,noCull:1,noCol:1});out.push({M:Me,src:b.L,ref});yield 0;}
   return out;}
 // lo que se guarda de cada malla original para saber qué copias cambian
-function zfSnap(im){return {c:im.count,v:im.instanceMatrix.version,cv:im.instanceColor?im.instanceColor.version:0,vis:im.visible,m:im.instanceMatrix.array.slice(0,im.count*16),col:im.instanceColor?im.instanceColor.array.slice(0,im.count*3):null};}
-function zfValid(C){for(let i=0;i<C.src.length;i++){const im=C.src[i],s=C.snap[i];const w=im.parent!==scene?'fuera':im.count!==s.c?'copias '+s.c+'→'+im.count:'';if(w){ZF.why=w+' '+(im.name||'');return false;}}return true;}
+function zfSnap(im){return {g:im.geometry,c:im.count,v:im.instanceMatrix.version,cv:im.instanceColor?im.instanceColor.version:0,vis:im.visible,m:im.instanceMatrix.array.slice(0,im.count*16),col:im.instanceColor?im.instanceColor.array.slice(0,im.count*3):null};}
+function zfValid(C){for(let i=0;i<C.src.length;i++){const im=C.src[i],s=C.snap[i];const w=im.parent!==scene?'fuera':im.count!==s.c?'copias '+s.c+'→'+im.count:im.geometry!==s.g?'otra forma (354)':'';if(w){ZF.why=w+' '+(im.name||'');return false;}}return true;}
 // una malla apagada (043 enciende y apaga por distancia; las épocas también) se queda en la fundida con sus copias plegadas en un punto
 function zfCollapse(P,R){for(const o of R.o){const x=P[o*3],y=P[o*3+1],z=P[o*3+2];for(let j=1;j<R.n;j++){const k=(o+j)*3;P[k]=x;P[k+1]=y;P[k+2]=z;}}}
+// (16/12, P3: las cuñas negras del Areópago) LA CAUSA: las casas lejanas (354) cambian la forma de la malla original por otra más
+// sencilla (y al revés al acercarte), con otro número de vértices por copia. La zona ya fundida seguía reescribiendo copias con la forma
+// nueva en los huecos de la vieja: cada copia se salía de su sitio y pisaba a la vecina; las apartadas (matriz a cero, en el origen)
+// dejaban triángulos medio en el origen: las cuñas y manchas negras. Ahora la zona recuerda su forma (R.g), hornea siempre con ella y,
+// si la original cambia de forma, la zona se deshace (zfValid) y se vuelve a fundir luego. Además, varias mallas originales caen en la MISMA malla fundida (mismo material): al reescribir dos
+// en el mismo paso, o dos veces antes de que se dibuje, cada tramo pisaba el anterior y a la tarjeta solo subía el último. Las copias
+// que 264 aparta van con la matriz a cero (todos sus vértices en el origen, negros): medio subidas, dibujaban cuñas negras hasta el
+// origen. Ahora el tramo pendiente (count>0: three.js lo vuelve a −1 al subirlo) se une con el nuevo.
+function zfRange(a,o,c){const u=a.updateRange;if(u.count>0){const e=Math.max(u.offset+u.count,o+c);u.offset=Math.min(u.offset,o);u.count=e-u.offset;}else{u.offset=o;u.count=c;}a.needsUpdate=true;}
 // las casas detalladas (264) apartan y devuelven copias sueltas: se reescriben solo esas, sin rehacer la zona
-function zfPatch(C){let k=0;for(const r of C.rs)if(r.R.im.count>r.R.o.length){ZF.why='más copias que al fundir';return;}for(let i=0;i<C.src.length;i++){const im=C.src[i],s=C.snap[i],cv=im.instanceColor?im.instanceColor.version:0,vc=im.visible!==s.vis;
+function zfPatch(C){let k=0;for(const r of C.rs){if(r.R.im.count>r.R.o.length){ZF.why='más copias que al fundir';return;}if(r.R.im.geometry!==r.R.g){ZF.why='otra forma';return;}}for(let i=0;i<C.src.length;i++){const im=C.src[i],s=C.snap[i],cv=im.instanceColor?im.instanceColor.version:0,vc=im.visible!==s.vis;
     if(!vc&&im.instanceMatrix.version===s.v&&cv===s.cv)continue;
     const a=im.instanceMatrix.array,ca=im.instanceColor?im.instanceColor.array:null;im.updateMatrixWorld();
     for(const r of C.rs){if(r.R.im!==im)continue;const R=r.R,G=r.M.geometry,at=G.attributes,X=G.index.array,P=at.position.array;let lo=1e12,hi=-1,ilo=1e12,ihi=-1;
@@ -62,12 +71,12 @@ function zfPatch(C){let k=0;for(const r of C.rs)if(r.R.im.count>r.R.o.length){ZF
       else{const all=!R.vis;R.vis=true;
         for(let j=0;j<im.count;j++){let ch=all;if(!ch)for(let e=0;e<16;e++)if(a[j*16+e]!==s.m[j*16+e]){ch=true;break;}
           if(!ch&&ca)for(let e=0;e<3;e++)if(ca[j*3+e]!==s.col[j*3+e]){ch=true;break;}
-          if(!ch)continue;const o=R.o[j],fl=zfBake(im,j,P,at.normal.array,at.color.array,at.aBase.array,o);lo=Math.min(lo,o);hi=Math.max(hi,o+R.n);k++;
+          if(!ch)continue;const o=R.o[j],fl=zfBake(im,j,P,at.normal.array,at.color.array,at.aBase.array,o,R.g);lo=Math.min(lo,o);hi=Math.max(hi,o+R.n);k++;
           if(fl!==R.fl[j]&&_zfW.determinant()!==0){zfFlip(X,R.q[j],R.q[j]+R.ni);R.fl[j]=fl;ilo=Math.min(ilo,R.q[j]);ihi=Math.max(ihi,R.q[j]+R.ni);}}}
-      if(hi>=0){for(const[nm,w]of [['position',3],['normal',3],['color',3],['aBase',1]]){const B=at[nm];B.updateRange.offset=lo*w;B.updateRange.count=(hi-lo)*w;B.needsUpdate=true;}
+      if(hi>=0){for(const[nm,w]of [['position',3],['normal',3],['color',3],['aBase',1]])zfRange(at[nm],lo*w,(hi-lo)*w);
         // la caja solo crece (para que el descarte por la vista no corte nada)
         const bb=G.boundingBox;for(let v=lo;v<hi;v++)bb.expandByPoint(_zfV.fromArray(P,v*3));bb.getBoundingSphere(G.boundingSphere);}
-      if(ihi>=0){G.index.updateRange.offset=ilo;G.index.updateRange.count=ihi-ilo;G.index.needsUpdate=true;}}
+      if(ihi>=0)zfRange(G.index,ilo,ihi-ilo);}
     C.snap[i]=zfSnap(im);}
   if(k)ZF.patched+=k;}
 function zfUndo(key){const C=ZF.cells.get(key);if(!C)return;ZF.cells.delete(key);ZF.undone++;for(const M of C.M){scene.remove(M);try{M.geometry.dispose();}catch(e){}ZF.verts-=M.geometry.attributes.position.count;}for(const im of C.src)lySet(im,4,false);}

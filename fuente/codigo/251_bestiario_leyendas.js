@@ -331,7 +331,8 @@ bestThrower('ciclopes',{t:'La fragua de los Cíclopes',who:'Los Cíclopes',at:['
   rule:'Los Cíclopes forjan rayos para Zeus y, enfadados por la visita, <b>lanzan yunques y escoria</b> de dos en dos: los círculos avisan. Apártate.',win:'«Veinte orbes. Los Cíclopes vuelven al yunque: hay rayos que terminar.»',
   myth:'En Hesíodo (Teogonía 139-146), los Cíclopes Brontes, Estéropes y Arges, «trueno, relámpago y rayo», hijos de Urano, forjaron el rayo de Zeus. Más tarde se les hizo ayudantes de Hefesto en sus fraguas de Lemnos o bajo los volcanes de Sicilia y de las islas Eolias (Calímaco, Himno a Ártemis 46-86; Virgilio, Eneida VIII 416-453).'});
 // ---- portales: más de uno por destino (cada uno un poco más allá)
-{const f=leyDestTick;leyDestTick=function(){if(!leyOpen()||typeof ISLANDS==='undefined')return;const L=LEY_DEST[MODE==='roma'?'roma':'atenas'],cnt={};
+// sustituye a propósito a leyDestTick (240): hace lo mismo, con varios portales por destino
+{leyDestTick=function(){if(!leyOpen()||typeof ISLANDS==='undefined')return;const L=LEY_DEST[MODE==='roma'?'roma':'atenas'],cnt={};
   for(const[id,room]of L){cnt[id]=(cnt[id]||0)+1;const key=id+':'+room;if(MNT.dest[key]||(cnt[id]===1&&MNT.dest[id]))continue;const I=ISLANDS.find(q=>q.id===id);if(!I||!LEG[room])continue;
     if(Math.hypot(player.x-I.x,player.z-I.z)>I.R*1.4)continue;const c=I.town||I,n=cnt[id]-1,a0=n*0.9,ox=22*Math.cos(a0)-14*Math.sin(a0),oz=22*Math.sin(a0)+14*Math.cos(a0),f2=findFree(c.x+ox,c.z+oz,1.6)||[c.x+ox,c.z+oz],a=Math.atan2(c.x-f2[0],c.z-f2[1])+Math.PI;
     const o=int2Door({id:'ley_'+room,room,x:f2[0],z:f2[1],a,name:'Portal de leyenda',sub:LEG[room].title()});o.g.position.y=floorAt(f2[0],f2[1]);leyRed(o);MNT.dest[key]=o;if(n===0)MNT.dest[id]=o;}};}

@@ -45,12 +45,25 @@ const CB3_PX=new Map();
 function cb3Tall(G){if(!G.boundingBox)G.computeBoundingBox();const b=G.boundingBox;return (b.max.y-b.min.y)>1.2*Math.max(b.max.x-b.min.x,b.max.z-b.min.z);}
 // casas y piezas anchas: una caja de su tamaño (12 triángulos)
 function cb3Box(G){if(!G.boundingBox)G.computeBoundingBox();const b=G.boundingBox,g=new THREE.BoxGeometry(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z).translate((b.max.x+b.min.x)/2,(b.max.y+b.min.y)/2,(b.max.z+b.min.z)/2).toNonIndexed();const R=new THREE.BufferGeometry();R.setAttribute('position',g.attributes.position);R.setAttribute('normal',g.attributes.normal);return R;}
+// (16/12, P3: los grumos negros de las laderas de la Acrópolis) la caja o silueta no tiene coordenadas de textura: con el material de la
+// pieza completa, el relieve (normalMap/bumpMap) calcula la normal con las derivadas de esas coordenadas (todas 0) y sale inválida: negro.
+// La versión sencilla lleva una copia del material sin relieve y sin textura, con el color medio de la textura (una por material).
+// Las triplanares (036, userData.tpScale) leen la textura por la posición en el mundo y no necesitan coordenadas: se quedan como están.
+const CB3_LM=new Map();
+function cb3Avg(t){try{const im=t&&t.image;if(!im||!(im.width>0))return null;const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(im,0,0,1,1);
+  const d=x.getImageData(0,0,1,1).data;return new THREE.Color(d[0]/255,d[1]/255,d[2]/255);}catch(e){return null;}}
+function cb3LowMat(m){if(!m||Array.isArray(m))return m;const tp=m.userData&&m.userData.tpScale!==undefined;if(!m.normalMap&&!m.bumpMap&&(!m.map||tp))return m;
+  let L=CB3_LM.get(m);if(L)return L;L=m.clone();L.normalMap=null;L.bumpMap=null;if(!tp&&L.map){const a=cb3Avg(L.map);if(a&&L.color)L.color.multiply(a);L.map=null;}
+  L.userData=Object.assign({},m.userData,{cb3lowMat:1});CB3_LM.set(m,L);return L;}
 function cb3Heavy(c){const im=c.im,G=im.geometry;if(!im.isInstancedMesh||im.userData.veg||im.userData.cb3s||!im.userData.chunk||im.count<1)return false;const t=(G.index?G.index.count:G.attributes.position.count)/3;return t>=2500;}
 function cb3Split(c){const im=c.im;im.userData.cb3s=1;const n=im.count,src=new Float32Array(im.instanceMatrix.array.subarray(0,n*16));
   // la silueta, una por geometría (compartida); y una copia por grupo con la misma esfera envolvente (para el descarte por la vista)
-  let base=CB3_PX.get(im.geometry.attributes.position);if(!base){base=cb3Tall(im.geometry)?cb3Proxy(im.geometry):cb3Box(im.geometry);CB3_PX.set(im.geometry.attributes.position,base);}
-  const lg=new THREE.BufferGeometry();for(const k in base.attributes)lg.setAttribute(k,base.attributes[k]);lg.boundingSphere=im.geometry.boundingSphere;
-  const low=new THREE.InstancedMesh(lg,im.material,n);low.count=0;low.castShadow=false;low.receiveShadow=false;low.frustumCulled=true;low.matrixAutoUpdate=false;low.userData.noSeal=1;low.userData.noCull=1;low.userData.cb3low=1;
+  let base=CB3_PX.get(im.geometry.attributes.position);if(!base){const m0=im.material,tx=m0&&!Array.isArray(m0)&&(m0.normalMap||m0.bumpMap||(m0.map&&!(m0.userData&&m0.userData.tpScale!==undefined)));
+    // (16/12, P3) con textura o relieve: la versión simplificada de 354 (conserva las coordenadas de textura y la forma); si no hay, caja o silueta
+    let d=null;if(tx&&typeof hlDec==='function'){try{d=hlDec(im.geometry);}catch(e){d=null;}}
+    base=d||(cb3Tall(im.geometry)?cb3Proxy(im.geometry):cb3Box(im.geometry));CB3_PX.set(im.geometry.attributes.position,base);}
+  const lg=new THREE.BufferGeometry();for(const k in base.attributes)lg.setAttribute(k,base.attributes[k]);if(base.index)lg.setIndex(base.index);lg.boundingSphere=im.geometry.boundingSphere;
+  const low=new THREE.InstancedMesh(lg,(base.attributes.uv?im.material:cb3LowMat(im.material)),n);low.count=0;low.castShadow=false;low.receiveShadow=false;low.frustumCulled=true;low.matrixAutoUpdate=false;low.userData.noSeal=1;low.userData.noCull=1;low.userData.cb3low=1;
   im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);low.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(low);
   if(im.instanceColor){low.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(n*3),3);low.instanceColor.setUsage(THREE.DynamicDrawUsage);im.instanceColor.setUsage(THREE.DynamicDrawUsage);}
   const E={c,im,low,src,n,col:im.instanceColor?new Float32Array(im.instanceColor.array.subarray(0,n*3)):null,lim:cb3Tall(im.geometry)?40:80,xs:new Float32Array(n),zs:new Float32Array(n)};for(let i=0;i<n;i++){E.xs[i]=src[i*16+12];E.zs[i]=src[i*16+14];}CB3S.list.push(E);CB3S.made++;}
