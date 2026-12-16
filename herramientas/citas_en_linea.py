@@ -28,8 +28,8 @@ W={
  'Tito Livio':([L+'phi0914/phi001/*eng*.xml',L+'phi0914/phi001/*lat*.xml'],'book','chapter','p'),
  'Dionisio de Halicarnaso':([G+'tlg0081/tlg001/*grc2.xml'],'book','chapter','p'),
  'Diodoro Sículo':([G+'tlg0060/tlg001/*grc*.xml'],'book','chapter','p'),
- 'Dion Casio':([G+'tlg0385/tlg001/*grc2.xml'],'book','chapter','p'),
- 'Plinio el Viejo, Historia natural':([L+'phi0978/phi001/*lat2.xml'],'book','chapter','p'),
+ 'Dion Casio':([G+'tlg0385/tlg001/*grc2.xml','gut:dio_foster/*.txt'],'book','chapter','p'),   # Perseus solo trae XXXVI-LV en griego; el resto, la traducción de H. B. Foster (1905, Project Gutenberg)
+ 'Plinio el Viejo, Historia natural':([L+'phi0978/phi001/*lat2.xml',L+'phi0978/phi001/*eng1.xml'],'book','chapter|section','p'),   # se cita por capítulo (Loeb o Bostock) o por parágrafo: vale cualquiera de los tres
  'Vitruvio':([L+'phi1056/phi001/*eng2.xml',L+'phi1056/phi001/*lat2.xml'],'book','chapter','p'),
  'Estrabón':([G+'tlg0099/tlg001/*eng*.xml',G+'tlg0099/tlg001/*grc2.xml'],'book','chapter','p'),
  'Jenofonte, Helénicas':([G+'tlg0032/tlg001/*eng2.xml',G+'tlg0032/tlg001/*grc2.xml'],'book','chapter','p'),
@@ -57,6 +57,13 @@ def descargar():
             subprocess.check_call(['git','clone','-q','--depth','1','--filter=blob:none','--sparse','https://github.com/PerseusDL/canonical-'+repo,d],env=dict(os.environ,GIT_LFS_SKIP_SMUDGE='1'))
         dirs=sorted({re.match(r'canonical-%s/data/(%s\d+)/'%(repo,pre),f).group(1) for fs,_,_,_ in W.values() for f in fs if f.startswith('canonical-'+repo)})
         subprocess.check_call(['git','-C',d,'sparse-checkout','set','--no-cone']+['/data/%s/'%x for x in dirs])
+    d=os.path.join(PER,'dio_foster');os.makedirs(d,exist_ok=True)
+    import urllib.request
+    for n in (18047,11607,10162,10883,10890):
+        f=os.path.join(d,'%d.txt'%n)
+        if not os.path.exists(f):
+            rq=urllib.request.Request('https://www.gutenberg.org/cache/epub/%d/pg%d.txt'%(n,n),headers={'User-Agent':'NostosEdu/1.0 (educational non-commercial)'})
+            open(f,'wb').write(urllib.request.urlopen(rq).read())
 
 # ---------- lectura de los TEI: trozos de texto con sus niveles (libro, capítulo, línea, ficha…)
 TEI='{http://www.tei-c.org/ns/1.0}'
@@ -69,6 +76,7 @@ def chunks(path):
     try: root=ET.parse(path).getroot()
     except ET.ParseError: return out
     body=root.find('.//'+TEI+'body')
+    if body is None: body=root.find('.//body')   # TEI P4 sin espacio de nombres (Bostock)
     if body is None: return out
     def setlev(k,n):
         if k not in LEVELS: return
@@ -80,7 +88,10 @@ def chunks(path):
         if tag in ('note','bibl','head','ref'):   # notas del traductor fuera
             if e.tail: out.append((dict(cur),e.tail))
             return
-        if tag=='div' and e.get('type')=='textpart':
+        if tag in ('div1','div2','div3') and e.get('type') in LEVELS:
+            n=num(e.get('n'))
+            if n is not None: setlev(e.get('type'),n)
+        elif tag=='div' and e.get('type')=='textpart':
             st=e.get('subtype');n=num(e.get('n'))
             if st=='subsection' and 'section' not in cur: st='section'
             if n is not None: setlev(st,n)
@@ -97,11 +108,24 @@ def chunks(path):
         for c in e: walk(c)
         if e.tail: out.append((dict(cur),e.tail))
     walk(body);return out
+def gutdio(path):
+    # Dio's Rome (trad. H. B. Foster, Project Gutenberg 18047, 11607, 10162, 10883, 10890): «DIO'S ROMAN HISTORY / 61» abre cada libro
+    # y «[Sidenote:--21--]» cada capítulo
+    t=open(path,encoding='utf-8',errors='replace').read();out=[]
+    parts=re.split(r"DIO'S ROMAN HISTORY\s*\n\s*(\d+)\s*\n",t)
+    for i in range(1,len(parts),2):
+        b=int(parts[i])
+        for m in re.finditer(r"\[Sidenote:\s*--(\d+)--\]((?:(?!\[Sidenote:\s*--\d+--\]).)*)",parts[i+1],re.S):
+            out.append(({'book':b,'chapter':int(m.group(1))},m.group(2)))
+    return out
 _CACHE={}
 def texts(work):
     if work in _CACHE: return _CACHE[work]
     fs,bl,nl,ty=W[work];R=[]
     for pat in fs:
+        if pat.startswith('gut:'):
+            for p in sorted(glob.glob(os.path.join(PER,pat[4:]))): R.extend(gutdio(p))
+            continue
         for p in sorted(glob.glob(os.path.join(PER,pat))): R.extend(chunks(p))
     _CACHE[work]=R;return R
 def passage(work,b,n,m,slack):
@@ -113,10 +137,9 @@ def passage(work,b,n,m,slack):
     for lev,t in R:
         if bl and lev.get(bl)!=b: continue
         if nl=='*': out.append(t);continue
-        x=lev.get(nl)
-        if nl=='section' and x is None: x=lev.get('chapter')
-        if x is None: continue
-        if lo<=x<=hi: out.append(t)
+        xs=[lev.get(a) for a in nl.split('|')]
+        if nl=='section' and xs[0] is None: xs=[lev.get('chapter')]
+        if any(x is not None and lo<=x<=hi for x in xs): out.append(t)
     return ' '.join(out)
 
 # ---------- nombres: comparación tolerante (acentos, transliteración griega, latín/inglés/español)
@@ -209,7 +232,10 @@ def main():
        'frase no está en el pasaje aunque el hecho sí (Pericles en su propio discurso), la cita remite a un autor distinto del que la criba',
        'supone (Pseudo-Jenofonte frente a Aristóteles) o el «nombre» es una palabra del rótulo («Leyenda ·»). Errores reales encontrados y',
        'corregidos: la sacerdotisa del Hereo de Argos que provocó el incendio del 423 se llama Crisis (Χρυσίς, Tucídides IV 133), no Criseida.',
-       'Las «sin texto» son sobre todo Plinio (Perseus numera los capítulos de otra manera) y Dion Casio (no está entero en el repositorio).','',
+       'Plinio se coteja con el latín de Mayhoff (capítulo y parágrafo) y el inglés de Bostock (su propio capítulo): vale cualquiera de las tres',
+       'numeraciones. Dion Casio, con el griego de Perseus (libros XXXVI-LV) y la traducción completa de H. B. Foster (1905, Project Gutenberg).',
+       'Las 179 citas de los dos se revisaron además a mano, una a una, también las «sin nombres». Error encontrado y corregido: los jinetes',
+       'del Gránico de Lisipo que Metelo llevó a Roma están en Plinio XXXIV 64, no en XXXVI 43 (113, templo de Júpiter Estátor).','',
        '| Resultado | Citas |','|---|---|']+['| %s | %d |'%(a,c) for a,c in res.most_common()]+['','## Por obra','','| Obra | Cotejadas | Casan en el pasaje exacto | Sin texto en Perseus |','|---|---|---|---|']
     o+=['| %s | %d | %d | %d |'%(k,tot[k],nok[k],notext[k]) for k in tot]
     o+=['','## No casan (revisar)','']
