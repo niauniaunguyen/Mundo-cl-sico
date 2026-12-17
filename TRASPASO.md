@@ -2204,3 +2204,17 @@ Prueba en el navegador (ambos modos, sin errores): diálogos de las diez novedad
 - No hechos:
   - G7 cejas en las caras del sombreador (344/345): habría que rehacer el campo de la cara;
   - G10 trama en los cambios de detalle de casas y árboles: los materiales se comparten y las mallas están fundidas, así que no hay una distancia de corte por objeto que fundir (solo las figuras la tienen, 342 G1).
+
+## v444 (17/12) · Pompeya en toda Italia (437, modo Roma)
+
+- **Voces:** los personajes inventados del modo Roma, en la ciudad o en un destino de Italia o de Sicilia, tienen la opción «¿Qué sabes de lo de Pompeya?». Responden según su región, con su fuente. Hay unas 50: 24 en Roma y el resto repartidas por 16 regiones. A los personajes históricos no se les añaden palabras.
+- **Gente:** los paseantes de los destinos italianos dicen frases regionales sobre la erupción (`VSB_BARK`).
+- **Conversaciones:** tres nuevas en Roma (051), en el Emporio, la Subura y las termas.
+- **Noticias:**
+  - al llegar por primera vez a cada región, una noticia local (`VSB_NEWS`);
+  - en Roma, cada 3 días, el pregón de los curadores de Campania, la epidemia, el sobrino de Plinio, la colecta y el vino;
+  - después, a veces una familia de refugiados pide ayuda (Eusébeia).
+- **Temblores:** en Campania y en Pompeya, de vez en cuando, la cámara tiembla un instante.
+- **Misión «La hermana de Pompeya»:** Cornelia (Subura) → Marco el remero (Cumas y Bayas) → Sexto el escribano de los curadores (Neápolis) → Aulo Cornelio (Ostia, almacenes) → vuelta a Cornelia. Recompensa: 40 sestercios. Los cuatro personajes son inventados. Que los refugiados acabaran en Neápolis, Puteoli, Cumas, Nuceria y Ostia se basa en S. L. Tuck (2019).
+- **Fuentes:** Plinio el Joven VI 16 y 20; Suetonio, Tito 8.3-4; Dion LXVI 21-24; Séneca, Cuestiones naturales VI 1 y 27; Tácito, Anales XV 22; Estrabón V 4.8, VI 1.6 y VI 2.8; Plinio el Viejo XIV 70 y XXXI 94.
+- **Prueba en el navegador (Roma, sin errores):** misión completa de principio a fin, voces en Roma y en los destinos, 13 frases añadidas, noticias y temblor. `?vsb=0` lo apaga. Partida en `state.qj.vsb`.

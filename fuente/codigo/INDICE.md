@@ -444,4 +444,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `434_plano_notas_cuaderno.js` | 83 | JUGABILIDAD Q (17/12), 9-10: NOTAS EN EL PLANO · LO QUE DICE LA FUENTE · CUADERNO DE VIAJE |
 | `435_optimizacion_q.js` | 48 | OPTIMIZACIÓN Q (17/12): MEMORIA A LA VISTA, INTERFAZ QUIETA, MENÚS SOBRE IMAGEN FIJA |
 | `436_graficos_q.js` | 67 | GRÁFICOS Q (17/12) |
+| `437_pompeya_en_italia.js` | 134 | POMPEYA EN TODA ITALIA (17/12, modo Roma) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
