@@ -2161,3 +2161,46 @@ Medido sin pantalla en el Ágora (nivel bajo). Interruptores: `?md=0 ?ta=0 ?gv=0
 - Resultado en `docs/citas_en_linea.md`: 544 casan en el pasaje exacto, 45 solo en los vecinos, 162 no casan, 77 sin texto, 1586 sin nombres que comparar.
 - Revisadas a mano todas las que no casan y las vecinas: casi todas son límites de la criba (texto solo en griego, autor distinto, hecho sin nombre). Error real corregido: la sacerdotisa de Hera en Argos es Crisis (Tucídides IV 133), no Criseida (035).
 - Plinio y Dion Casio también cotejados: Plinio vale por capítulo de Mayhoff, parágrafo o capítulo de Bostock (Perseus lat2 + eng1, este en TEI P4 con div1/div2); Dion Casio LVI-LXXX sale de la traducción de Foster (Gutenberg 18047, 11607, 10162, 10883, 10890; `--descargar` la baja a `perseusdl/dio_foster`). Revisadas a mano las 179 citas: corregida la de los jinetes de Lisipo (Plinio XXXIV 64, en 113).
+
+## v443 (17/12) · Q: 10 de jugabilidad, 10 de optimización y 10 de gráficos
+
+**Jugabilidad (431-434, prefijos qj/rmr/vch/exc/dlm/pmt/gvi/btx/hil/mnt/mfu/cdv; todo en `state.qj`)**
+1. Rumores (431): seis por modo, con dos testigos cada uno; el veredicto (cierto, falso, exagerado, dudoso) se compara con la fuente.
+2. Vecinos con horario (431): cuatro por modo, que cambian de sitio por la mañana, al mediodía, por la tarde y por la noche, con recados y una amistad que crece. Su agenda aparece en la Ficha del diario.
+3. Excavación por estratos (432): dos pozos por modo; las capas se ordenan de arriba abajo y el hallazgo se entrega en su lugar.
+4. Dilemas cívicos (432): cinco por modo (Isócrates XVII, Lisias VII y XXII, Leyes XI, Demóstenes XX; Frontino, Digesto…). Tienen consecuencias dos días después y crean reputación.
+5. Préstamo marítimo (432): Lampis en el Pireo y Sulpicio Fausto en el Emporio; tres rutas con su interés. La vuelta o el naufragio se deciden el día pactado.
+6. Guía de visitantes (433): unos viajeros de Rodas o de Gades te siguen por cuatro paradas con preguntas.
+7. Búsquedas con el texto antiguo (433): se lee un pasaje de Pausanias, Ovidio, Marcial, Dion, Estrabón o Dionisio, y se encuentra el lugar con una foto (a menos de 170 m y mirándolo); si el modo foto aún está bloqueado (134), basta ponerse delante y pulsar «Estoy delante».
+8. Hilo entre épocas (433): en Atenas, Teodoto te pinta un vaso. Lo guarda localStorage `nostos-hilo`. En Roma, Eros el anticuario de los Saepta lo vende 465 años después.
+9. Notas en el plano (434): el botón ✎ clava notas y el botón 📜 muestra «lo que dice la fuente» (Heraclides Crítico, Tucídides II 15; Plinio III 66, Estrabón V 3.8), junto con lo recorrido.
+10. Cuaderno de viaje (434): guarda miniaturas de las fotos (hasta 12, en `nostos-cuaderno-<modo>`), con lugares, notas, rumores, excavaciones, vecinos y el vaso. Se puede imprimir o descargar desde la Ficha.
+
+**Optimización (435 y cargador en `construir.py`)**
+- O1 Textos fuera del código: probado con acorn y no aplicado. Al sacar los 5.944 textos de 200 caracteres o más (1,9 M), compilar juego.js pasa de 214 a 222 ms (node, vm.Script). Lo que cuesta es analizar el código, no los textos.
+- O2 Desglose de memoria (435): cada medición de la prueba añade `memoria` (montón JS, formas y texturas en escena y su peso estimado, copia de vértices en JS, guardado del navegador) y `cambiosInterfazPorS`. Atenas en el navegador de pruebas: 104.526 mallas, 48.687 formas, 10,3 M vértices, ~418 MB de vértices y ~265 MB de texturas.
+- O3 Soltar la copia de vértices: no se hace. 292 vuelve a subir a la gráfica desde esa copia, y 353 la reescribe. La cifra de O2 dice cuánto ganaría hacerlo coordinado con ellos.
+- O4 Olvidar destinos viejos: ya lo hacía 292 (suelta de la gráfica lo que lleva un rato fuera).
+- O5 Gente en un trabajador: no se hace a ciegas. Los pasos chocan con las colisiones del mundo, que viven en el hilo principal. Primero hay que ver en la prueba (`tiempos`, 359) cuánto pesan los paseantes.
+- O6 Interfaz quieta (435): el aviso «Hablar con…» solo se reescribe si cambia, y las piezas fijas de la interfaz llevan `contain`.
+- O7 Menús sobre imagen fija (435): con el diario, el plano, la biblioteca o el cuaderno abiertos, la escena se dibuja tres veces y luego se deja quieta. Para desactivarlo, `?mf=0`.
+- O8 Gente lejana como láminas: ya existía (259 figuras planas, 270 impostores de Blender en una malla).
+- O9 Atlas de materiales: ya lo cubren el material único de color por vértice (368, 377) y el dibujo múltiple (418).
+- O10 Caché de código de V8 (cargador): si en una visita anterior se vio que el servidor comprime juego.js (localStorage `nostos-src`, comprobado 45 s después de arrancar) o si lo sirve el modo sin conexión, se carga con `<script src>`. Así Chrome guarda el código compilado (en node, de 220 a 38 ms). Si falla, se usa juegoz.txt como antes. En el artefacto de Claude (un solo HTML) no aplica.
+
+**Gráficos (436, prefijo gq, objeto GQQ, `?gq=0`)**
+Prueba en el navegador (ambos modos, sin errores): diálogos de las diez novedades, nota en el plano, cuaderno e imagen fija con menús. El navegador de pruebas va en modo ligero, así que G6 no se ha podido ver.
+- Ya existían y no se repiten:
+  - G1 triglifos, mútulos y gotas (182, 193);
+  - G2 entablamentos por distancia (193, a menos de 500 m);
+  - G3 pintadas electorales y grafitos (214 W7, 236 V9), paredes con historia (217 X8) y umbrales (336);
+  - G4 edad de cada edificio (342 G2);
+  - G5 bronces con ojos incrustados (186) y brillo del mármol y del metal (181);
+  - G7 boca que se mueve al hablar (128).
+- Nuevos:
+  - G6 mármol translúcido: a contraluz, los cantos del mármol se encienden con un tono cálido, dentro del sombreado de 181 (no en el modo ligero);
+  - G8 suelos de mármol pulido en los interiores (204), con un reflejo fijo de la sala;
+  - G9 gárgolas con cabeza de león en la sima de los templos de Atenas que hace `temple()` (los de Roma usan otro constructor y no las llevan todavía) (en el Partenón, solo en las esquinas), con chorros cuando llueve fuerte. Son dos dibujos en total.
+- No hechos:
+  - G7 cejas en las caras del sombreador (344/345): habría que rehacer el campo de la cara;
+  - G10 trama en los cambios de detalle de casas y árboles: los materiales se comparten y las mallas están fundidas, así que no hay una distancia de corte por objeto que fundir (solo las figuras la tienen, 342 G1).

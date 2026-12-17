@@ -438,4 +438,10 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `428_clase_docente.js` | 122 | MODO CLASE PARA EL DOCENTE (16/12): ANTES Y DESPUÉS, REPASO, FICHAS E INFORME |
 | `429_licencias_ampliadas.js` | 18 | LICENCIAS HISTÓRICAS AMPLIADAS (16/12) |
 | `430_accesibilidad_y_comienzo.js` | 83 | ACCESIBILIDAD 3 Y EL PRIMER CUARTO DE HORA (16/12) |
+| `431_rumores_y_vecinos.js` | 160 | JUGABILIDAD Q (17/12), 1 y 2: RUMORES Y FUENTES · VECINOS CON HORARIO |
+| `432_estratos_dilemas_prestamo.js` | 166 | JUGABILIDAD Q (17/12), 3-5: ESTRATOS · DILEMAS · PRÉSTAMO MARÍTIMO |
+| `433_guia_busquedas_hilo.js` | 105 | JUGABILIDAD Q (17/12), 6-8: GUÍA DE VISITANTES · BÚSQUEDAS CON EL TEXTO · HILO ENTRE ÉPOCAS |
+| `434_plano_notas_cuaderno.js` | 83 | JUGABILIDAD Q (17/12), 9-10: NOTAS EN EL PLANO · LO QUE DICE LA FUENTE · CUADERNO DE VIAJE |
+| `435_optimizacion_q.js` | 48 | OPTIMIZACIÓN Q (17/12): MEMORIA A LA VISTA, INTERFAZ QUIETA, MENÚS SOBRE IMAGEN FIJA |
+| `436_graficos_q.js` | 67 | GRÁFICOS Q (17/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
