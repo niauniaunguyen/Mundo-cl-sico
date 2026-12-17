@@ -446,4 +446,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `436_graficos_q.js` | 67 | GRÁFICOS Q (17/12) |
 | `437_pompeya_en_italia.js` | 134 | POMPEYA EN TODA ITALIA (17/12, modo Roma) |
 | `438_pompeya_visible.js` | 103 | POMPEYA EN TODA ITALIA, LO QUE SE VE (17/12, modo Roma; sigue a 437) |
+| `439_game_feel_8.js` | 157 | GAME FEEL 8 (17/12): ideas de juegos famosos (1 de 3) |
+| `440_game_feel_9.js` | 174 | GAME FEEL 9 (17/12): ideas de juegos famosos (2 de 3) |
+| `441_game_feel_10.js` | 223 | GAME FEEL 10 (17/12): ideas de juegos famosos (3 de 3) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
