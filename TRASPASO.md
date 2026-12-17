@@ -2218,3 +2218,13 @@ Prueba en el navegador (ambos modos, sin errores): diálogos de las diez novedad
 - **Misión «La hermana de Pompeya»:** Cornelia (Subura) → Marco el remero (Cumas y Bayas) → Sexto el escribano de los curadores (Neápolis) → Aulo Cornelio (Ostia, almacenes) → vuelta a Cornelia. Recompensa: 40 sestercios. Los cuatro personajes son inventados. Que los refugiados acabaran en Neápolis, Puteoli, Cumas, Nuceria y Ostia se basa en S. L. Tuck (2019).
 - **Fuentes:** Plinio el Joven VI 16 y 20; Suetonio, Tito 8.3-4; Dion LXVI 21-24; Séneca, Cuestiones naturales VI 1 y 27; Tácito, Anales XV 22; Estrabón V 4.8, VI 1.6 y VI 2.8; Plinio el Viejo XIV 70 y XXXI 94.
 - **Prueba en el navegador (Roma, sin errores):** misión completa de principio a fin, voces en Roma y en los destinos, 13 frases añadidas, noticias y temblor. `?vsb=0` lo apaga. Partida en `state.qj.vsb`.
+
+## v445 (17/12) · Pompeya visible (438, modo Roma)
+
+- **Ceniza:** manchas grises en el suelo y los tejados, y montones, en Campania, Pompeya y Cumas. Algunos días cae ceniza fina alrededor de la cámara; en Pompeya, siempre.
+- **Campamentos de refugiados** en Capua y junto a Neápolis: tiendas, fardos, una hoguera con humo y 5 personas en cada uno.
+- **Carros por la Vía Apia** (Capua, Samnio, Caudio y Nemi): carro con mula y dos caminantes que van y vuelven. Solo se animan a menos de 700 m.
+- **Pompeya:** montículos de lapilli, bocas de túnel con postes y cestos, y cavadores con el pico en movimiento que buscan bienes enterrados. En una excavación sacan en andas una estatua de bronce. Suetonio (Tito 8.4) cuenta que los bienes de los muertos sin herederos se destinaron a rehacer las ciudades; los túneles de saqueo antiguos están documentados en la excavación.
+- **Roma:** bajo un toldo de la Subura hay una familia de refugiados.
+- Todo se construye la primera vez que se llega a cada sitio. `?vsb=0` lo apaga, igual que 437. Prefijo `pvx` (`vsv` ya lo usaba 391).
+- **Prueba en el navegador (Roma, sin errores):** sitios campania, capua y pompeii, 3 carros, 12 cavadores. Las capturas no quedaron bien encuadradas porque la cámara de prueba cayó en otros puntos; falta revisarlo en partida real.

@@ -445,4 +445,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `435_optimizacion_q.js` | 48 | OPTIMIZACIÓN Q (17/12): MEMORIA A LA VISTA, INTERFAZ QUIETA, MENÚS SOBRE IMAGEN FIJA |
 | `436_graficos_q.js` | 67 | GRÁFICOS Q (17/12) |
 | `437_pompeya_en_italia.js` | 134 | POMPEYA EN TODA ITALIA (17/12, modo Roma) |
+| `438_pompeya_visible.js` | 103 | POMPEYA EN TODA ITALIA, LO QUE SE VE (17/12, modo Roma; sigue a 437) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
