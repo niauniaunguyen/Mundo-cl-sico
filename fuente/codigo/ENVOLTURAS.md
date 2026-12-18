@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-487 funciones ampliadas, 935 capas.
+490 funciones ampliadas, 938 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -236,6 +236,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `buildWorld` | `011_construccion_del_mundo.js` | 1 | `900`:442 |
 | `bwSteps` | `011_construccion_del_mundo.js` | 1 | `313`:6 |
 | `c21Rocks` | `218_correcciones_video_21_11.js` | 1 | `406`:15 |
+| `casaTravel` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `445`:139 |
 | `cb3Report` | `311_chromebook_3.js` | 1 | `311`:77 |
 | `clsEnd` | `414_modo_clase.js` | 1 | `428`:41 |
 | `clsPick` | `414_modo_clase.js` | 1 | `428`:88 |
@@ -249,6 +250,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `cySetup` | `096_la_ciudad_mas_viva.js` | 1 | `900`:373 |
 | `daedalusTalk` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `240`:36 |
 | `dcPre` | `291_optimizacion_4.js` | 1 | `385`:12 |
+| `decoOpen` | `257_jugabilidad_7.js` | 1 | `445`:138 |
+| `decoVisit` | `257_jugabilidad_7.js` | 1 | `445`:140 |
 | `defineMainlandLayout` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `307`:26 |
 | `defineRiversGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:433 |
 | `delfosPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:374 |
