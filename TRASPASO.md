@@ -5,7 +5,7 @@ Juego 3D en primera persona para el navegador, en español. Al empezar se elige 
 - **Archivo jugable:** `atenas.html` + la carpeta `datos/` (desde v266: la página, de unos 70 KB, trae con un cargador el código `datos/juego.js` y los datos —modelos de Blender, personajes, imágenes, relieve real— antes de arrancar; ningún archivo pasa de 16 MB, el límite de una página de Claude). `Nóstos.html` es todo junto, para usar sin conexión (no se guarda en git; lo genera construir.py). `?modo=roma` o `?modo=atenas` en la dirección se salta el selector.
 - **Código fuente (desde la v208):** la plantilla `fuente/atenas.src.html` (HTML, CSS e interfaz, con el marcador `@@CODIGO@@`) y el código en módulos `fuente/codigo/NNN_nombre.js`, que `fuente/construir.py` une en orden alfabético. **Antes de tocar nada, lee `fuente/LEEME.md`** (estructura, reglas y pruebas) y mira `fuente/codigo/INDICE.md` para saber en qué módulo está cada cosa. Tras cada cambio: `node herramientas/pruebas/comprobar.js`; antes de publicar, `herramientas/pruebas/todo.sh --navegador`.
 - **Modelos:** `modelos/atenas_modelos.blend` (escena de Blender con todas las piezas) y `modelos/atenas_modelos.glb` (lo que carga el juego).
-- **Publicado como artefacto:** https://claude.ai/artifact/HPMmRcZdwLro9kjKtCX2U9 (versión 441 del artefacto, v449 del juego). Para actualizarlo desde otra sesión, hay que leerlo primero con la acción `read` del artefacto y luego publicar pasando esa misma URL como `url`. Así se conserva el enlace.
+- **Publicado como artefacto:** https://claude.ai/artifact/HPMmRcZdwLro9kjKtCX2U9 (versión 442 del artefacto, v450 del juego). Para actualizarlo desde otra sesión, hay que leerlo primero con la acción `read` del artefacto y luego publicar pasando esa misma URL como `url`. Así se conserva el enlace.
 - **Motor:** Three.js r128 (UMD desde cdnjs) y `GLTFLoader` r128 desde jsDelivr (`three@0.128.0/examples/js/loaders/GLTFLoader.js`). Sin compilación: todo el código va inline, dentro de `(function(){ ... })();`.
 
 ## Qué contiene
@@ -2271,3 +2271,19 @@ Cada actividad es una persona con E (como la tanda Q, 431) y se abre en un panel
   - `?sor=0` o `?nuevo=0` desactiva el módulo.
   - `sorReport()` aparece en la prueba de rendimiento.
 - **Prueba:** se hizo en Roma. Los 4 aparecen colocados y los diálogos se abren con 5 temas y examen. No hubo errores.
+
+## v450 (18/12) · Tracios en Atenas y en Roma (447)
+Seis personajes inventados sacados del documento «Tracia: historia, cultura y creencias». Prefijo `trc`; `?trc=0` (o `?nuevo=0`) los quita.
+- **Atenas:**
+  - Dizas, sacerdote de Bendis, junto al Bendideion.
+  - Sadalas, peltasta de Ifícrates, en el puerto.
+  - Trata, nodriza, en el Ágora.
+  - Mucasis, sanador de Zalmoxis, cerca del enfermo.
+  - Se añaden a `NPCS`, `LESSONS` y `SRC`. Las posiciones se fijan envolviendo `placeNPCs` (solo fuera de Roma).
+- **Roma:**
+  - Bitis, gladiador *thraex*.
+  - Mucapor, marinero de Miseno.
+  - Los dos están junto al Anfiteatro Flavio. Se añaden a `ROMA_NPCS` y `ROMA_SRC`, y las posiciones se fijan envolviendo `romaNPCs`.
+- Cada uno tiene 5 temas y una pregunta de prueba.
+- `trcReport()` está en la prueba de rendimiento.
+- Comprobado: 4/4 colocados en Atenas y 2/2 en Roma; los diálogos se abren y no hay errores.

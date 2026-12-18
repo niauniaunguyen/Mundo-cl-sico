@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-491 funciones ampliadas, 939 capas.
+491 funciones ampliadas, 941 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -146,6 +146,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `npcStep` | `120_el_oscuro.js` | 2 | `319`:37 · `366`:15 |
 | `pjGreet` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `129`:79 · `277`:25 |
 | `placeModules` | `005_modelos_de_blender.js` | 2 | `264`:88 · `342`:112 |
+| `placeNPCs` | `011_construccion_del_mundo.js` | 2 | `447`:92 · `900`:437 |
 | `playerLook` | `040_caballo.js` | 2 | `076`:135 · `101`:50 |
 | `premHTML` | `252_premios_leyendas.js` | 2 | `253`:63 · `280`:258 |
 | `profeOpen` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `162`:32 · `180`:41 |
@@ -154,6 +155,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `qAdd` | `048_cualidades_del_personaje_y_amistades.js` | 2 | `337`:119 · `442`:106 |
 | `rdAct` | `095_los_caminos_mas_vivos.js` | 2 | `095`:69 · `098`:81 |
 | `rndReport` | `219_prueba_de_rendimiento.js` | 2 | `348`:65 · `350`:48 |
+| `romaNPCs` | `030_roma.js` | 2 | `446`:69 · `447`:97 |
 | `rwDiscover` | `077_game_feel_3.js` | 2 | `226`:119 · `337`:120 |
 | `sfxCoin` | `004_sonido_sintesis_sin_archivos.js` | 2 | `077`:24 · `337`:122 |
 | `spMenu` | `088_los_espiritus.js` | 2 | `090`:112 · `091`:54 |
@@ -411,7 +413,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `pjAvatar` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `101`:51 |
 | `pjDlg` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `227`:148 |
 | `placeNewNPCs` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:438 |
-| `placeNPCs` | `011_construccion_del_mundo.js` | 1 | `900`:437 |
 | `placeReliefs` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:439 |
 | `placeWalkers` | `011_construccion_del_mundo.js` | 1 | `900`:440 |
 | `popSetup` | `100_paredes_solidas_en_todos_los.js` | 1 | `900`:389 |
@@ -435,7 +436,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `rndStations` | `219_prueba_de_rendimiento.js` | 1 | `350`:42 |
 | `rndSys` | `219_prueba_de_rendimiento.js` | 1 | `355`:14 |
 | `romaColosseum` | `029_roma.js` | 1 | `086`:7 |
-| `romaNPCs` | `030_roma.js` | 1 | `446`:69 |
 | `romaTheatres` | `032_glosario_lateral.js` | 1 | `900`:394 |
 | `save` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `348`:9 |
 | `seal2Cands` | `100_paredes_solidas_en_todos_los.js` | 1 | `259`:52 |
