@@ -449,4 +449,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `439_game_feel_8.js` | 157 | GAME FEEL 8 (17/12): ideas de juegos famosos (1 de 3) |
 | `440_game_feel_9.js` | 174 | GAME FEEL 9 (17/12): ideas de juegos famosos (2 de 3) |
 | `441_game_feel_10.js` | 223 | GAME FEEL 10 (17/12): ideas de juegos famosos (3 de 3) |
+| `442_ideas_adivinanzas_aduana.js` | 213 | JUGABILIDAD R (18/12), 1-3: GABINETE DE IDEAS · DUELO DE ADIVINANZAS · ADUANA |
+| `443_bodega_quien_colonia.js` | 173 | JUGABILIDAD R (18/12), 4-6: ESTIBAR LA BODEGA · ¿QUIÉN ES QUIÉN? · FUNDAR UNA COLONIA |
+| `444_perfume_remos_copista_escasez.js` | 179 | JUGABILIDAD R (18/12), 7-10: PERFUMERÍA · REMAR AL COMPÁS · EL COPISTA · AÑO DE ESCASEZ |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
