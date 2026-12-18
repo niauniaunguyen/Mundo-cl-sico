@@ -453,4 +453,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `443_bodega_quien_colonia.js` | 173 | JUGABILIDAD R (18/12), 4-6: ESTIBAR LA BODEGA · ¿QUIÉN ES QUIÉN? · FUNDAR UNA COLONIA |
 | `444_perfume_remos_copista_escasez.js` | 179 | JUGABILIDAD R (18/12), 7-10: PERFUMERÍA · REMAR AL COMPÁS · EL COPISTA · AÑO DE ESCASEZ |
 | `445_decorar_a_tu_gusto.js` | 143 | DECORAR LA CASA A TU GUSTO (18/12) |
+| `446_sabidurias_de_oriente.js` | 73 | SABIDURÍAS DE ORIENTE EN LA ROMA DEL 80 (18/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

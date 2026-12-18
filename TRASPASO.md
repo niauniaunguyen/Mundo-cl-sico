@@ -5,7 +5,7 @@ Juego 3D en primera persona para el navegador, en español. Al empezar se elige 
 - **Archivo jugable:** `atenas.html` + la carpeta `datos/` (desde v266: la página, de unos 70 KB, trae con un cargador el código `datos/juego.js` y los datos —modelos de Blender, personajes, imágenes, relieve real— antes de arrancar; ningún archivo pasa de 16 MB, el límite de una página de Claude). `Nóstos.html` es todo junto, para usar sin conexión (no se guarda en git; lo genera construir.py). `?modo=roma` o `?modo=atenas` en la dirección se salta el selector.
 - **Código fuente (desde la v208):** la plantilla `fuente/atenas.src.html` (HTML, CSS e interfaz, con el marcador `@@CODIGO@@`) y el código en módulos `fuente/codigo/NNN_nombre.js`, que `fuente/construir.py` une en orden alfabético. **Antes de tocar nada, lee `fuente/LEEME.md`** (estructura, reglas y pruebas) y mira `fuente/codigo/INDICE.md` para saber en qué módulo está cada cosa. Tras cada cambio: `node herramientas/pruebas/comprobar.js`; antes de publicar, `herramientas/pruebas/todo.sh --navegador`.
 - **Modelos:** `modelos/atenas_modelos.blend` (escena de Blender con todas las piezas) y `modelos/atenas_modelos.glb` (lo que carga el juego).
-- **Publicado como artefacto:** https://claude.ai/artifact/HPMmRcZdwLro9kjKtCX2U9 (versión 440 del artefacto, v448 del juego). Para actualizarlo desde otra sesión, hay que leerlo primero con la acción `read` del artefacto y luego publicar pasando esa misma URL como `url`. Así se conserva el enlace.
+- **Publicado como artefacto:** https://claude.ai/artifact/HPMmRcZdwLro9kjKtCX2U9 (versión 441 del artefacto, v449 del juego). Para actualizarlo desde otra sesión, hay que leerlo primero con la acción `read` del artefacto y luego publicar pasando esa misma URL como `url`. Así se conserva el enlace.
 - **Motor:** Three.js r128 (UMD desde cdnjs) y `GLTFLoader` r128 desde jsDelivr (`three@0.128.0/examples/js/loaders/GLTFLoader.js`). Sin compilación: todo el código va inline, dentro de `(function(){ ... })();`.
 
 ## Qué contiene
@@ -2256,3 +2256,18 @@ Cada actividad es una persona con E (como la tanda Q, 431) y se abre en un panel
 - **Acceso:** menú de gestos (tecla ,) solo dentro de la casa propia; botón en «Decorar la casa» (envoltura de `decoOpen`); aviso la primera vez que entras (envoltura de `casaTravel`). `decoVisit` envuelto: la vecina comenta un objeto colocado (DCF_SAY).
 - **Partida:** `state.casa.dcf[A|R]={inv,items:[{k,x,z,r}],lv}`, coordenadas relativas a CASA.X/Z. Se construye en un grupo propio (slowTick '445_decorar' por firma). `?dcf=0` o `?nuevo=0` lo apaga. `dcfReport()` en la prueba de rendimiento.
 - **Probado** en Atenas y Roma: 14 de 16 colocados (2 chocaban con muebles fijos, como debe ser), giro, quitar, belleza 284/340, visitas y cierre; sin errores.
+
+## v449 (18/12) · Sabidurías de Oriente en la Roma del 80 (446)
+- **Origen:** la investigación «Filosofías orientales en Roma» (documento aparte). Solo lo que existía en el 80; nada de Mitra organizado, hermetismo, *Oráculos caldeos* ni maniqueos.
+- **Cuatro personajes nuevos de `ROMA_NPCS`, todos inventados:**
+  - **Antíoco**, astrólogo «caldeo», junto al Circo Máximo: Beroso, el horóscopo, las expulsiones, Trasilo y Seleuco, y las críticas de Carnéades y Cicerón.
+  - **Hermón de Alejandría**, mercader de pimienta, en el Emporio: la ruta del monzón, brahmanes y sarmanes según Megástenes, Zarmanóchegas y la embajada de Taprobana.
+  - **Aulo Papirio**, pitagórico de los Sextios, en el Campo de Marte: el vegetarianismo, Séneca (*Cartas* 108), el examen de cada noche y Nigidio Fígulo.
+  - **Artavasdes**, armenio del séquito de Tiridates, en el Foro: la coronación del 66, los magos como sacerdotes, el dualismo de Zoroastro, Nerón y Mitra.
+- **Formato:** cada uno lleva temas, examen y fuentes en `ROMA_SRC`.
+- **Temas nuevos para personajes que ya había:** dos en `MORE.josefo` (las escuelas judías y Filón) y uno en `MORE.sarapion` (Isis leída como filosofía). Se han añadido fuentes de Josefo.
+- **Posiciones y opciones:**
+  - Las posiciones se fijan envolviendo `romaNPCs`.
+  - `?sor=0` o `?nuevo=0` desactiva el módulo.
+  - `sorReport()` aparece en la prueba de rendimiento.
+- **Prueba:** se hizo en Roma. Los 4 aparecen colocados y los diálogos se abren con 5 temas y examen. No hubo errores.
