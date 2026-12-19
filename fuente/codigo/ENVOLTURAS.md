@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-491 funciones ampliadas, 943 capas.
+495 funciones ampliadas, 951 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -82,6 +82,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `newDay` | `014_hud.js` | 3 | `090`:109 · `202`:61 · `337`:126 |
 | `openMap` | `020_plano.js` | 3 | `154`:12 · `343`:139 · `430`:74 |
 | `phToggle` | `086_el_anfiteatro_flavio_por_dentro.js` | 3 | `089`:37 · `134`:22 · `211`:114 |
+| `qAdd` | `048_cualidades_del_personaje_y_amistades.js` | 3 | `337`:119 · `442`:106 · `454`:164 |
 | `qcSetup` | `082_canteras_y_pigmentos.js` | 3 | `349`:188 · `431`:32 · `900`:391 |
 | `readSign` | `015_dialogo.js` | 3 | `190`:53 · `192`:57 · `202`:62 |
 | `rndMeasure` | `219_prueba_de_rendimiento.js` | 3 | `350`:35 · `435`:30 · `435`:32 |
@@ -109,6 +110,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:99 · `900`:450 |
 | `eduReport` | `099_para_aprender_y_ensenar.js` | 2 | `106`:216 · `111`:140 |
 | `egxSetup` | `060_egipto_2.js` | 2 | `140`:98 · `900`:375 |
+| `faunaTalk` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `098`:11 · `455`:160 |
 | `fireStart` | `175_actividades_dinamicas.js` | 2 | `180`:65 · `218`:85 |
 | `floorAt` | `001_terreno.js` | 2 | `105`:501 · `900`:308 |
 | `gdTick` | `115_rutinas_y_sonido_por_zonas.js` | 2 | `203`:73 · `206`:31 |
@@ -133,6 +135,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `leyHud` | `208_portal_de_las_leyendas.js` | 2 | `254`:133 · `280`:210 |
 | `loadModels` | `005_modelos_de_blender.js` | 2 | `264`:28 · `900`:443 |
 | `lrnSummary` | `148_aprender.js` | 2 | `151`:41 · `154`:25 |
+| `mfx` | `181_materiales.js` | 2 | `436`:16 · `457`:74 |
 | `mg6Build` | `341_optimizacion_6.js` | 2 | `383`:67 · `393`:33 |
 | `moBeacon` | `226_momentos.js` | 2 | `235`:60 · `439`:64 |
 | `momento` | `226_momentos.js` | 2 | `235`:61 · `337`:121 |
@@ -152,7 +155,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `profeOpen` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `162`:32 · `180`:41 |
 | `progAct` | `076_progresion.js` | 2 | `083`:82 · `090`:104 |
 | `pvStart` | `322_personas_vivas.js` | 2 | `339`:54 · `345`:166 |
-| `qAdd` | `048_cualidades_del_personaje_y_amistades.js` | 2 | `337`:119 · `442`:106 |
 | `rdAct` | `095_los_caminos_mas_vivos.js` | 2 | `095`:69 · `098`:81 |
 | `rndReport` | `219_prueba_de_rendimiento.js` | 2 | `348`:65 · `350`:48 |
 | `romaNPCs` | `030_roma.js` | 2 | `446`:69 · `447`:97 |
@@ -163,6 +165,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `swLand` | `105_mar_abierto.js` | 2 | `106`:81 · `288`:276 |
 | `swRow` | `105_mar_abierto.js` | 2 | `106`:97 · `288`:245 |
 | `terrainH` | `001_terreno.js` | 2 | `233`:88 · `900`:309 |
+| `terrainMat` | `036_acabado.js` | 2 | `273`:77 · `457`:69 |
 | `toggleTorch` | `040_caballo.js` | 2 | `090`:84 · `091`:8 |
 | `tutStart` | `049_discipulos.js` | 2 | `157`:87 · `227`:152 |
 | `wxTick` | `090_el_tiempo.js` | 2 | `097`:68 · `204`:187 |
@@ -259,6 +262,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `delfosPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:374 |
 | `dlvPutPor` | `335_dialogos_vivos.js` | 1 | `345`:338 |
 | `dogMake` | `179_coleccionar.js` | 1 | `257`:169 |
+| `dogTalk` | `062_game_feel.js` | 1 | `455`:157 |
 | `dogTick` | `179_coleccionar.js` | 1 | `216`:139 |
 | `drawMini` | `040_caballo.js` | 1 | `361`:19 |
 | `dsgStart` | `359_desglose_del_fotograma.js` | 1 | `376`:14 |
@@ -281,7 +285,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `farmRain` | `066_la_granja.js` | 1 | `090`:106 |
 | `farmSetup` | `066_la_granja.js` | 1 | `900`:377 |
 | `faunaAdd` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `272`:26 |
-| `faunaTalk` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `098`:11 |
 | `faunaTick` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `205`:176 |
 | `festOfDay` | `050_calendario_de_fiestas.js` | 1 | `055`:44 |
 | `ffBuild` | `341_optimizacion_6.js` | 1 | `389`:61 |
@@ -375,8 +378,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `makeBeast` | `038_esferas_de_sueno.js` | 1 | `198`:25 |
 | `makePersonGLB` | `009_personas.js` | 1 | `241`:14 |
 | `mareShow` | `046_el_caballo.js` | 1 | `900`:383 |
+| `memfTick` | `320_memoria.js` | 1 | `458`:51 |
 | `metHTML` | `276_metas.js` | 1 | `281`:67 |
-| `mfx` | `181_materiales.js` | 1 | `436`:16 |
 | `mglWork` | `382_fusion_lejana.js` | 1 | `393`:35 |
 | `miBoard` | `303_misiones_motor.js` | 1 | `303`:119 |
 | `mktSetup` | `058_dias_de_mercado.js` | 1 | `900`:384 |
@@ -422,6 +425,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `prjTalk` | `262_parejas_de_repaso.js` | 1 | `271`:103 |
 | `progSetup` | `076_progresion.js` | 1 | `900`:390 |
 | `pscCalm` | `420_compilar_en_paralelo.js` | 1 | `426`:24 |
+| `pscOne` | `420_compilar_en_paralelo.js` | 1 | `458`:43 |
 | `qcBuild` | `082_canteras_y_pigmentos.js` | 1 | `349`:75 |
 | `qsbOne` | `387_grupos_quietos.js` | 1 | `419`:13 |
 | `rawH` | `001_terreno.js` | 1 | `273`:39 |
@@ -458,7 +462,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `swOwnerTalk` | `105_mar_abierto.js` | 1 | `111`:103 |
 | `termoPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:397 |
 | `terrainH0` | `001_terreno.js` | 1 | `001`:94 |
-| `terrainMat` | `036_acabado.js` | 1 | `273`:77 |
 | `thfSpawn` | `174_movimiento_dinamico.js` | 1 | `180`:66 |
 | `thfTick` | `174_movimiento_dinamico.js` | 1 | `179`:68 |
 | `toggleWings` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `240`:65 |
@@ -488,6 +491,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `vueloBird` | `227_vuelo_de_entrada.js` | 1 | `232`:18 |
 | `vueloOK` | `227_vuelo_de_entrada.js` | 1 | `219`:224 |
 | `vuSetup` | `056_vida_urbana.js` | 1 | `900`:403 |
+| `w10Buy` | `448_obras_y_oficios.js` | 1 | `454`:165 |
 | `w2Stall` | `214_graficos_2.js` | 1 | `243`:23 |
 | `warSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `900`:404 |
 | `wildBuild` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `093`:232 |
