@@ -116,7 +116,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `106_vida_en_el_mar_sw2.js` | 218 | VIDA EN EL MAR (SW2): periplo, barcos, viento y vela, tormentas, piratas, encuentros míticos, pecios y rumbos  |
 | `107_guia_de_navegacion.js` | 65 | GUÍA DE NAVEGACIÓN: flechas 3D alrededor de la barca hacia cada destino (Y para ocultarlas)<br>AGUA: oleaje animado, reflejo del cielo según el ángulo (Fresnel) y destellos del sol |
 | `108_roma.js` | 113 | ROMA: Sicilia (Siracusa y el Etna), Cerdeña (Caralis) y Córcega (Aleria) |
-| `109_roma.js` | 370 | ROMA: el resto de Italia, Sicilia y las provincias (año 80 d.C.) |
+| `109_roma.js` | 368 | ROMA: el resto de Italia, Sicilia y las provincias (año 80 d.C.) |
 | `110_roma.js` | 86 | ROMA: mapas de transición que unen a pie los destinos nuevos |
 | `111_roma.js` | 163 | ROMA: lo que les faltaba a los mapas nuevos — esferas de sueño, segunda misión del barquero, casas de Oriente<br>ROMA: capítulo extra del modo Historia — «Las historias de Tácito» (se ofrece al terminar la historia)<br>PROFESORADO Y PUBLICACIÓN: mapas visitados, informe ampliado, hoja de la clase y aviso de versión nueva |
 | `112_roma.js` | 45 | ROMA: casas propias de cada provincia y un tercer tema para los personajes nuevos |
@@ -322,7 +322,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `314_mapas_fieles_3.js` | 95 | MAPAS FIELES: TERCERA TANDA (30/11, modo Atenas) |
 | `315_mapas_fieles_roma.js` | 147 | MAPAS FIELES: MODO ROMA (80 d.C.), PRIMERA TANDA (30/11) |
 | `316_mapas_fieles_roma_2.js` | 96 | MAPAS FIELES: MODO ROMA, SEGUNDA TANDA (30/11): prioridad media |
-| `317_mapas_fieles_roma_3.js` | 90 | MAPAS FIELES: MODO ROMA, TERCERA TANDA (30/11): resto de ciudades y paisajes |
+| `317_mapas_fieles_roma_3.js` | 89 | MAPAS FIELES: MODO ROMA, TERCERA TANDA (30/11): resto de ciudades y paisajes |
 | `318_mapas_fieles_4.js` | 91 | MAPAS FIELES: CUARTA TANDA (30/11, modo Atenas): santuarios, paisajes y Creta |
 | `319_chromebook_4.js` | 54 | CHROMEBOOK, CUARTA RONDA (4/12): 15 imágenes/s en un Chromebook real |
 | `320_memoria.js` | 119 | MEMORIA (4/12): los destinos, fundidos en pocas mallas<br>PERSONAS: directamente con la figura de una malla (nivel bajo)<br>RELIEVES DE LOS DESTINOS: lo que sobra, fuera (nivel bajo) |
@@ -467,4 +467,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `457_graficos_u.js` | 117 | GRÁFICOS U (19/12): diez retoques baratos que no estaban |
 | `458_optimizacion_u.js` | 95 | OPTIMIZACIÓN U (19/12): lo que quedaba de la revisión de la v453, medido antes de tocar |
 | `459_personajes_historicos_u.js` | 245 | PERSONAJES HISTÓRICOS U (19/12): diez más en cada modo |
+| `460_ostia_80.js` | 235 | OSTIA EN EL AÑO 80 d.C. (19/12)  ·  ?ost80=0 vuelve a la Ostia anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

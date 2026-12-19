@@ -2361,3 +2361,18 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - Las licencias (lugar o fecha) están en la nota de cada fuente.
 - **Eudoxo**: 010 decía «nacido hacia el 390» y Teeteto (038) lo llamaba «un joven que trabaja con nosotros». Ahora 010 da las dos fechas (408 / 390) y sigue la tardía, y Teeteto ya no lo nombra.
 - Informe de la prueba: `hpuReport`.
+
+
+## v457 (19/12) · Ostia del año 80 (460) y correcciones
+- **460** (`?ost80=0`): Ostia rehecha en su orden real (río al norte, mar al oeste), con distancias comprimidas a 0,4-0,6 (lo dice la estela `ost_escala`).
+  - Calles de basalto: decumano (Puerta Marina → foro → Puerta Romana → Via Ostiensis), cardo (río → foro → Puerta Laurentina), Via della Foce y calles secundarias.
+  - Foro sobre restos del castrum, con pórticos; templo de Roma y Augusto (sur, mármol); templo del norte sin dedicación (el Capitolio es de Adriano y no sale).
+  - Teatro de Agripa (`theatre`, cávea hacia el decumano) y plaza porticada detrás con oficinas, sin mosaicos ni templo central.
+  - Grandi Horrea (Claudio) y Horrea de Hortensio (patio de columnas); los cuatro templetes en podio común (dioses con «?»); área sacra con Hércules, templo tetrástilo y el relieve del arúspice.
+  - Murallas de toba de 63-58 a.C. con torres y tres puertas con arco; fuera, Bona Dea, sinagoga (fecha discutida) y tumba de Cartilio Poplícola.
+  - Termas pequeñas, panadería con molinos, puesto de la cohorte de Claudio (sitio inventado), castellum aquae, muelle con tres barcazas caudicarias, necrópolis de la Ostiensis y la Laurentina, salinas al este.
+  - Barrio generado (semilla fija): insulae de 1-3 pisos de opus reticulatum con hiladas de ladrillo, tiendas y balcones, y domus de atrio. Todo fundido en una malla por color (unas 15 mallas).
+  - Suelo de la ciudad allanado a 2,2 m (envoltura de `islandBase`) y los allanamientos del «pueblo» y el «sitio» bajados de 4 m a 2,2 (envoltura de `defineSimple`).
+  - 28 estelas con fuentes; unas 115 casas (PSRC) y 4 personajes inventados con diálogo (`QJ.h.ost`): barquero lenunculario, codicario, guardia de la cohorte y pontífice de Vulcano.
+- **Errores corregidos**: dos teatros (109 y 317) → uno; la estela de 317 ponía mosaicos en el 80; «suelos levantados» en `ostia_horrea`; el templo genérico «de Vulcano» (sitio desconocido) quitado; las 50 casas genéricas (`houses:-1`) quitadas. `ostia_corporaciones` y `ost_teatro` se conservan (misiones) con texto corregido.
+- Informe de la prueba: `ost80Report`.
