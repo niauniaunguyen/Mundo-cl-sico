@@ -8,7 +8,10 @@ Archivos:
 
 Para regenerar:
 1. Ejecuta `node gen.js <carpeta>`. Escribe `<carpeta>/culturas.json`.
-2. Copia `land-50m.json` del paquete npm `world-atlas@2.0.2` a la misma carpeta.
-3. Actualiza el artefacto con `mapas.html` y esos dos JSON como archivos.
+2. Ejecuta `node prep.js <carpeta>/culturas.json land-110m.json <carpeta>/culturas.json`. Recorta cada territorio por la costa y calcula el punto más interior para su nombre. Necesita `polygon-clipping@0.15.7`, `polylabel@1.1.0` y `topojson-client@3.1.0`.
+3. Copia `land-50m.json` del paquete npm `world-atlas@2.0.2` a la misma carpeta. `land-110m.json` viene del mismo paquete.
+4. Actualiza el artefacto con `mapas.html` y esos dos JSON como archivos.
 
 Las fronteras son aproximadas. Si un polígono sale invertido, `feat()` lo corrige.
+
+Rótulos: un nombre solo se muestra si cabe dentro de su territorio recortado y no pisa otro. Prueba con tres tamaños de letra y con una, dos o tres líneas. Al terminar el zoom, busca además un sitio en la parte visible del territorio.
