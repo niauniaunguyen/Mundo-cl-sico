@@ -458,4 +458,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `448_obras_y_oficios.js` | 235 | JUGABILIDAD S (19/12), 1-4: TEMPLO BLOQUE A BLOQUE · BANCO DE TRABAJO · MECANISMOS · HUERTO |
 | `449_saber_y_viajes.js` | 243 | JUGABILIDAD S (19/12), 5-10: ORÁCULO · NAVEGAR · LEER · COCINA · ATLAS · ACUEDUCTO |
 | `450_revision_rendimiento.js` | 8 | (inicio del código) |
+| `451_pincel_telar_colmenas.js` | 222 | JUGABILIDAD T (19/12), 1-3: PINCEL Y FRAGMENTOS · TINTES Y TELAR · COLMENAS |
+| `452_mirador_cuaderno_tesoro_palabra.js` | 157 | JUGABILIDAD T (19/12), 4-7: MIRADORES · CUADERNO DE NATURALISTA · INVENTARIO DEL TESORO · PALABRA DEL DÍA |
+| `453_exvotos_rapsoda_xenia.js` | 139 | JUGABILIDAD T (19/12), 8-10: ¿QUIÉN LO DEDICÓ? · EL RAPSODA · LAZOS DE HOSPITALIDAD |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

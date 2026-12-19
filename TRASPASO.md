@@ -2331,3 +2331,17 @@ Sonda sin pantalla (`scratchpad/rev/probe_in.js`): cuenta recorridos de la escen
 - **450 barra de objetos (`?hbr=0`):** 091 y 097 tocaban la página en cada fotograma aunque nada cambiara; sin forzar, ahora 4 veces por segundo.
 - Revisado y correcto (no se toca): `cullSkip` (una vez por grupo, `_cs`), 368 vegetación (ya con firma), `drawCompass` (ya con clave), rótulos perezosos de 309, humo de 342 (un material por bocanada, poco).
 - Pendiente si hiciera falta: `qsbOne` fuerza `updateMatrixWorld(true)` de ~600 grupos por fotograma cuando cambian; `memMerge` sigue fusionando los primeros minutos; `pscOne` llama a `renderer.compile` varias veces.
+
+## v454 (19/12) · Jugabilidad T: 10 propuestas más inspiradas en juegos famosos (451-453)
+Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la tanda):
+- **451 `arq` Pincel y fragmentos (Minecraft, arqueología):** 4 montones de «Tierra removida» (Cerámico/Dípilon; Foro Boario en Roma). Limpiar con el ratón; ir deprisa raja el fragmento. 4 fragmentos → puzle de girar y encajar con el alfarero → reconocer estilo y fecha. Si tienes casa, la vasija va al inventario de decorar (445: `hidria` / `anforas`).
+- **451 `tel` Tintes y telar (Minecraft, estandartes):** 3 encargos por modo con fondo + capas y tintes de precios reales relativos; nota y cobro menos tintes.
+- **451 `col` Colmenas (Minecraft, abejas):** un año en 6 turnos; da `miel` y `cera` (inventario w10). Bonificación si hiciste el huerto (448). Funciones con prefijo `w11col…` donde chocaban (086 ya tenía `colSetup`).
+- **452 `mir` Miradores (Zelda):** 4 por modo; giro de 16 s nombrando lugares (texto del letrero); ojo en el plano (gancho a `drawMap`, `mapV`).
+- **452 `dbn` Dibujos del natural (Pokémon Snap):** complementa el cuaderno de 326 (también marca `state.seen['wa:'+sp]`). N dibuja si el animal sigue a la vista 2,6 s; estrellas por distancia/centrado. N consume la tecla solo si hay un animal (si no, sigue silenciando el sonido, 042).
+- **452 `tes` Inventario del tesoro (Animal Crossing + diferencias):** paradosis con faltas, pesos o salas cambiadas y un objeto nuevo; vitrina de 6 donaciones desde el inventario w10.
+- **452 `pal` Palabra del día (Wordle):** sustituye a la aduana propuesta, que ya existía en 442. Palabras de origen griego (Atenas) o latino (Roma); diaria por fecha real.
+- **453 `exv` ¿Quién lo dedicó? (Obra Dinn):** solo ofrendas visibles en el 386 (posteriores al 480). Confirmación de dos en dos.
+- **453 `rap` El rapsoda (ritmo):** F breve / J larga; Odisea I 1 y I 3; Metamorfosis I 1 y Geórgicas I 1, escandidos.
+- **453 `xen` Lazos de hospitalidad (Stardew):** 5 anfitriones por modo, creados al acercarse (260 m, `xenEnsure`), uno en la ciudad y el resto en destinos; regalo + pregunta de etiqueta al día; téssera a 4, carta a 8, de por vida a 10.
+- Informe de la prueba: `w11Report1/2/3`.
