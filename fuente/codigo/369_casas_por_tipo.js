@@ -59,7 +59,7 @@ function cptSplit(B,L,D,Kp,cp,cull){const src=CHUNKS[L[0]].im,G=src.geometry,bs=
       const d=Math.hypot(x-cp.x,y-cp.y,z-cp.z);if(cull&&d>r&&r/d*Kp<1){tiny++;continue;}
       if(FA&&d-r>D){FA.set(a.subarray(e,e+16),nf*16);if(FC){if(ca)FC.set(ca.subarray(q*3,q*3+3),nf*3);else FC.fill(1,nf*3,nf*3+3);}nf++;}
       else{NA.set(a.subarray(e,e+16),nn*16);if(NC){if(ca)NC.set(ca.subarray(q*3,q*3+3),nn*3);else NC.fill(1,nn*3,nn*3+3);}nn++;}}}
-  NM.count=nn;NM.instanceMatrix.needsUpdate=true;if(NC)NM.instanceColor.needsUpdate=true;if(FM){FM.count=nf;FM.instanceMatrix.needsUpdate=true;if(FC)FM.instanceColor.needsUpdate=true;}
+  NM.count=nn;(typeof gx7Rng==='function'&&gx7Rng(NM.instanceMatrix,nn*16));NM.instanceMatrix.needsUpdate=true;if(NC){(typeof gx7Rng==='function'&&gx7Rng(NM.instanceColor,nn*3));NM.instanceColor.needsUpdate=true;}if(FM){FM.count=nf;(typeof gx7Rng==='function'&&gx7Rng(FM.instanceMatrix,nf*16));FM.instanceMatrix.needsUpdate=true;if(FC){(typeof gx7Rng==='function'&&gx7Rng(FM.instanceColor,nf*3));FM.instanceColor.needsUpdate=true;}}
   B.nn=nn;B.nf=nf;B.out=out;B.tiny=tiny;B.hasFar=!!FM;B.t=(G.index?G.index.count:G.attributes.position.count)/3;B.td=dg?dg.index.count/3:B.t;B.n=n;}
 // la clave de cada lista se guarda (antes se rehacía como texto en cada imagen para cada lista visible: basura para el recolector)
 function cptKey(im){let K=CPT.kc&&CPT.kc.get(im);const g=im.geometry,m=im.material;
@@ -98,7 +98,7 @@ function cptKey(im){let K=CPT.kc&&CPT.kc.get(im);const g=im.geometry,m=im.materi
       if(sig!==B.s||B.sig!=='ok'){let o=0;const MA=M.instanceMatrix.array,CA=M.instanceColor?M.instanceColor.array:null;
         for(const i of L){const im=CHUNKS[i].im,c=im.count;MA.set(im.instanceMatrix.array.subarray(0,c*16),o*16);
           if(CA){if(im.instanceColor)CA.set(im.instanceColor.array.subarray(0,c*3),o*3);else CA.fill(1,o*3,(o+c)*3);}o+=c;}
-        M.count=n;M.instanceMatrix.needsUpdate=true;if(CA)M.instanceColor.needsUpdate=true;B.s=sig;B.sig='ok';CPT.rebuilt++;}
+        M.count=n;(typeof gx7Rng==='function'&&gx7Rng(M.instanceMatrix,n*16));M.instanceMatrix.needsUpdate=true;if(CA){(typeof gx7Rng==='function'&&gx7Rng(M.instanceColor,n*3));M.instanceColor.needsUpdate=true;}B.s=sig;B.sig='ok';CPT.rebuilt++;}
       if(M.material!==src.material)M.material=src.material;
       for(const i of L){const im=CHUNKS[i].im;im.visible=false;hid.push(im);}scene.add(M);used.push(M);calls++;copies+=n;}
     CPT.calls=calls;CPT.copies=copies;CPT.sp=split;

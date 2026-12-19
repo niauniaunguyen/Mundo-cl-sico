@@ -14,7 +14,7 @@ function imbMesh(k){if(IMB.mesh[k])return IMB.mesh[k];const tx=IMB.tex[k];if(!tx
   geo.setAttribute('aA',new THREE.InstancedBufferAttribute(new Float32Array(N*3).fill(1),3));geo.setAttribute('aB',new THREE.InstancedBufferAttribute(new Float32Array(N*3).fill(1),3));scene.add(m);IMB.mesh[k]=m;return m;}
 function imbCols(w){if(w.imbC)return w.imbC;const c=(w.g.userData&&w.g.userData.cfg)||{},hA=(c.himation||c.veil)?(typeof c.veil==='string'?c.veil:c.himation):null,hB=c.chiton||null;
   const A=hA?new THREE.Color(hA).multiplyScalar(1.25):new THREE.Color(1,1,1),B=hB?new THREE.Color(hB).multiplyScalar(1.08):new THREE.Color(1,1,1);return w.imbC=[A,B];}
-const _imbM=new THREE.Matrix4();
+const _imbM=new THREE.Matrix4();IMB.rng=!/[?&]rng=0/.test(location.search);   // v453: solo se sube a la gráfica la parte usada de cada lista (antes, las 600 plazas en cada fotograma)
 {const f=impTick;impTick=function(dt){if(typeof walkers==='undefined'||!IMP.on)return f.apply(this,arguments);imbLoad();
   const counts={},mine=[];for(const k in IMB.mesh)counts[k]=0;
   for(const w of walkers){if(!w.imp||!w.g)continue;const k=(w.g.userData.bp&&w.g.userData.bp.kind)||(typeof bpfKind==='function'?bpfKind(w.g.userData.cfg):null);if(!k||!IMB.tex[k])continue;const m=imbMesh(k);if(!m)continue;
@@ -22,5 +22,5 @@ const _imbM=new THREE.Matrix4();
     _imbM.identity();const e=_imbM.elements;e[0]=s;e[1]=w.g.rotation.y;e[2]=(w.ph0!==undefined?w.ph0:(w.ph0=Math.random()));e[5]=mv;e[10]=1;e[12]=p.x;e[13]=p.y;e[14]=p.z;e[3]=w.imbF!==undefined?w.imbF:1;m.setMatrixAt(i,_imbM);
     const[A,B]=imbCols(w),gA=m.geometry.attributes.aA,gB=m.geometry.attributes.aB;gA.setXYZ(i,A.r,A.g,A.b);gB.setXYZ(i,B.r,B.g,B.b);counts[k]=i+1;w.imp=false;mine.push(w);}
   let dim=1;try{dim=clamp(0.28+(sun.intensity||0)*0.55+(typeof hemi!=='undefined'?hemi.intensity*0.25:0),0.25,1.15);}catch(e){}
-  for(const k in IMB.mesh){const m=IMB.mesh[k];m.count=counts[k]||0;m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;m.geometry.attributes.aA.needsUpdate=true;m.geometry.attributes.aB.needsUpdate=true;m.material.uniforms.uTime.value+=dt;m.material.uniforms.uDim.value=dim;}
+  for(const k in IMB.mesh){const m=IMB.mesh[k];m.count=counts[k]||0;m.visible=m.count>0;if(m.count||!IMB.rng){const c=m.count,A=m.geometry.attributes;if(IMB.rng){m.instanceMatrix.updateRange.offset=0;m.instanceMatrix.updateRange.count=c*16;A.aA.updateRange.offset=A.aB.updateRange.offset=0;A.aA.updateRange.count=A.aB.updateRange.count=c*3;}m.instanceMatrix.needsUpdate=true;A.aA.needsUpdate=true;A.aB.needsUpdate=true;}m.material.uniforms.uTime.value+=dt;m.material.uniforms.uDim.value=dim;}
   IMB.n=mine.length;const r=f.apply(this,arguments);for(const w of mine)w.imp=true;return r;};}   // el resto (sin modelo), con la silueta de 259

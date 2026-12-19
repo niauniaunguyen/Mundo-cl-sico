@@ -266,7 +266,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `258_equipos_modestos.js` | 20 | EQUIPOS MODESTOS (prueba del 25/11: Chromebook del instituto) |
 | `259_optimizacion.js` | 149 | OPTIMIZACIÓN: diez propuestas (27/11) |
 | `260_jugabilidad_8.js` | 125 | JUGABILIDAD (8): diez actividades (27/11) |
-| `261_graficos_7.js` | 125 | GRÁFICOS (7): diez propuestas (27/11) |
+| `261_graficos_7.js` | 126 | GRÁFICOS (7): diez propuestas (27/11) |
 | `262_parejas_de_repaso.js` | 98 | PAREJAS DE REPASO (27/11) |
 | `263_gatos_y_comadrejas.js` | 34 | GATOS Y COMADREJAS (27/11) |
 | `264_edificios_detallados.js` | 116 | EDIFICIOS DETALLADOS (27/11) |
@@ -284,7 +284,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `276_metas.js` | 138 | METAS: QUE EL JUGADOR SEPA QUÉ PUEDE CONSEGUIR, Y QUIERA CONSEGUIRLO (28/11) |
 | `277_homero_y_quios.js` | 26 | HOMERO Y QUÍOS: LO QUE TE DICEN POR SER QUIOTA (28/11) |
 | `278_menu_legible.js` | 67 | EL PANEL DE METAS, LEGIBLE (28/11) |
-| `279_optimizacion_3.js` | 102 | OPTIMIZACIÓN SIN PERDER CALIDAD (28/11) |
+| `279_optimizacion_3.js` | 108 | OPTIMIZACIÓN SIN PERDER CALIDAD (28/11) |
 | `280_leyendas_2.js` | 266 | LOS PORTALES DE LEYENDA, MEJORADOS (28/11) |
 | `281_atencion_2000.js` | 109 | MIRAR CON ATENCIÓN: 2000 COSAS QUE OBSERVAR EN CADA ÉPOCA (28/11) |
 | `282_alejandria.js` | 180 | ALEJANDRÍA, REHECHA CON ESTRABÓN Y GOLVIN (modo Roma, 80 d.C.) (28/11) |
@@ -297,7 +297,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `289_buceo_2.js` | 208 | EL BUCEO (2): LA RESPIRACIÓN, LA FAUNA, EL PORTAL, EL PALACIO DE POSEIDÓN Y LA ATLÁNTIDA (28/11) |
 | `290_talos_hefesto.js` | 127 | DÉDALO, EL TALLER DE HEFESTO Y EL NUEVO TALOS (modo Atenas) (28/11) |
 | `291_optimizacion_4.js` | 103 | OPTIMIZACIÓN 4: DETALLE POR DISTANCIA Y GRUPOS INSTANCIADOS (29/11) |
-| `292_destinos_bajo_demanda.js` | 71 | DESTINOS E INTERIORES: LO LEJANO NO OCUPA LA TARJETA GRÁFICA (29/11) |
+| `292_destinos_bajo_demanda.js` | 72 | DESTINOS E INTERIORES: LO LEJANO NO OCUPA LA TARJETA GRÁFICA (29/11) |
 | `293_oclusion.js` | 110 | LO TAPADO NO SE DIBUJA (descarte por oclusión, 29/11) |
 | `294_vuelo_ligero.js` | 41 | EL VUELO DE ENTRADA, MÁS LIGERO (29/11) |
 | `295_inframundo_completo.js` | 334 | EL INFRAMUNDO COMPLETO (29/11) |
@@ -316,7 +316,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `308_modelos_al_dia.js` | 54 | NADIE CON LA FIGURA ANTIGUA DE CERCA (29/11) |
 | `309_chromebook_2.js` | 90 | CHROMEBOOKS, SEGUNDA RONDA (29/11) |
 | `310_esparta_pausanias.js` | 60 | ESPARTA: LO QUE FALTABA, CON PAUSANIAS (29/11) |
-| `311_chromebook_3.js` | 87 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
+| `311_chromebook_3.js` | 90 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
 | `312_mapas_fieles.js` | 163 | MAPAS FIELES: KIT Y PRIMERA TANDA (30/11)<br>PRIMERA TANDA: modo Atenas (386 a.C.) |
 | `313_mapas_fieles_2.js` | 74 | MAPAS FIELES: SEGUNDA TANDA (30/11, modo Atenas) |
 | `314_mapas_fieles_3.js` | 95 | MAPAS FIELES: TERCERA TANDA (30/11, modo Atenas) |
@@ -377,7 +377,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `368_vegetacion_lejana.js` | 85 | PLAN DE 30 FPS · INFORME 22 (11/12): LA VEGETACIÓN LEJANA, MÁS SENCILLA Y SOLO LA DEL ENCUADRE |
 | `369_casas_por_tipo.js` | 109 | PLAN DE 20 FPS · 5 (9/12): CASAS Y MUROS, UNA LISTA POR TIPO DE PIEZA |
 | `370_gente_en_la_grafica.js` | 83 | PLAN DE 20 FPS · 6 (9/12): LA GENTE, ANIMADA EN LA TARJETA GRÁFICA |
-| `371_brujula_quieta.js` | 20 | PLAN DE 20 FPS · 7 (10/12): BRÚJULA QUIETA Y GENTE LIGERA ANTES |
+| `371_brujula_quieta.js` | 21 | PLAN DE 20 FPS · 7 (10/12): BRÚJULA QUIETA Y GENTE LIGERA ANTES |
 | `372_piezas_diminutas.js` | 78 | PLAN DE 20 FPS · 8 (10/12): PIEZAS DIMINUTAS FUERA Y PIEZAS REDONDAS LEJANAS MÁS SENCILLAS |
 | `373_gente_completa_solo_cerca.js` | 22 | PLAN DE 20 FPS · 9 (11/12): LA VERSIÓN COMPLETA DE LA GENTE, SOLO DE CERCA |
 | `374_escena_quieta.js` | 75 | PLAN DE 30 FPS · INFORME 22 (11/12): LA ESCENA QUIETA Y MENOS LLAMADAS EN EL ÁGORA |
@@ -457,4 +457,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `447_tracios.js` | 101 | TRACIOS EN ATENAS (386 a.C.) Y EN ROMA (80 d.C.) (18/12) |
 | `448_obras_y_oficios.js` | 235 | JUGABILIDAD S (19/12), 1-4: TEMPLO BLOQUE A BLOQUE · BANCO DE TRABAJO · MECANISMOS · HUERTO |
 | `449_saber_y_viajes.js` | 243 | JUGABILIDAD S (19/12), 5-10: ORÁCULO · NAVEGAR · LEER · COCINA · ATLAS · ACUEDUCTO |
+| `450_revision_rendimiento.js` | 8 | (inicio del código) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

@@ -36,9 +36,15 @@ const K11F={roots:new Map(),i:0,list:[]};
 function k11Dyn(o){if(o.isLight||o.isCamera||o===skyMesh||(typeof STARS!=='undefined'&&o===STARS))return true;const u=o.userData||{};if(u.legs||u.bp||u.bpf||u.npb||u.npbHold||u.pj||u.gx8||u.gts||u.chunk||u.ed||u.k9piece)return true;
   if(o.isInstancedMesh||o.isPoints||o.isSprite)return true;return false;}
 function k11Hash(o){let h=0,i=1,dyn=false;o.traverse(c=>{if(dyn)return;if(c.isSkinnedMesh||c.isBone||(c.isSprite&&c.parent&&c.parent.userData&&(c.parent.userData.legs||c.parent.userData.arms||c.parent.userData.npb))){dyn=true;return;}   /* con rótulo: personajes que se giran al hablarles (antes, cualquier rótulo: los edificios con nombre no se congelaban nunca; 5/12) */const p=c.position,q=c.quaternion,s=c.scale;h+=(p.x*1.3+p.y*2.1+p.z*3.7+q.x*5+q.y*7+q.z*11+q.w*13+s.x*17+s.y*19+s.z*23)*(i%89+1);i++;});return dyn?NaN:h+i*1e-3;}
+function k11Shallow(o){const f=c=>{const p=c.position,q=c.quaternion,s=c.scale;return p.x*1.3+p.y*2.1+p.z*3.7+q.x*5+q.y*7+q.z*11+q.w*13+s.x*17+s.y*19+s.z*23;};let h=f(o);const C=o.children;for(let i=0;i<C.length;i++)h+=f(C[i])*(i%89+2)+(C[i].visible?0.5:0);return h+C.length*1e-3;}
+K11F.lite=!/[?&]k11l=0/.test(location.search);K11F.skip=0;
 function k11Set(o,on){o.traverse(c=>{c.matrixAutoUpdate=on;});if(on)o.matrixWorldNeedsUpdate=true;}
 function k11FreezeTick(){const ch=scene.children;if(!ch.length)return;let W=0;
-  for(let k=0;k<350&&ch.length;k++){K11F.i=(K11F.i+1)%ch.length;const o=ch[K11F.i];if(!o||k11Dyn(o))continue;let S=K11F.roots.get(o);const h=k11Hash(o);W++;
+  for(let k=0;k<350&&ch.length;k++){K11F.i=(K11F.i+1)%ch.length;const o=ch[K11F.i];if(!o||k11Dyn(o))continue;let S=K11F.roots.get(o);
+    // v453: lo ya congelado se mira por encima (el grupo y sus hijos directos) y entero solo una de cada 6 vueltas; lo que lleva figuras animadas, una de cada 8.
+    // Antes se recorría cada grupo entero en cada vuelta: unos 20.000 nodos por fotograma solo para ver que nada se había movido
+    if(S&&K11F.lite){S.v=(S.v||0)+1;if(S.h!==S.h&&S.v%8){K11F.skip++;continue;}if(S.fz&&S.v%6){const sh=k11Shallow(o);if(S.sh===undefined)S.sh=sh;if(Math.abs(S.sh-sh)<1e-6){K11F.skip++;continue;}}}
+    const h=k11Hash(o);W++;if(S&&S.fz)S.sh=k11Shallow(o);
     if(h!==h){if(S&&S.fz){k11Set(o,true);S.fz=0;K11.unfrz++;}K11F.roots.set(o,{h:NaN,n:-1e9,fz:0});continue;}
     if(!S){K11F.roots.set(o,{h,n:0,fz:0});continue;}
     if(Math.abs(S.h-h)>1e-6){if(S.fz){k11Set(o,true);S.fz=0;K11.unfrz++;}S.h=h;S.n=0;continue;}
@@ -73,7 +79,7 @@ try{const gl=renderer.getContext();K11G.ext=gl.getExtension('EXT_disjoint_timer_
     if(K11G.q&&gl.getQueryParameter(K11G.q,gl.QUERY_RESULT_AVAILABLE)){if(!gl.getParameter(X.GPU_DISJOINT_EXT)){const ns=gl.getQueryParameter(K11G.q,gl.QUERY_RESULT);K11G.ms=K11G.ms*0.9+ns/1e6*0.1;K11G.n++;}gl.deleteQuery(K11G.q);K11G.q=null;}
     if(K11G.q)return f(s,c);const q=gl.createQuery();gl.beginQuery(X.TIME_ELAPSED_EXT,q);try{return f(s,c);}finally{gl.endQuery(X.TIME_ELAPSED_EXT);K11G.q=q;}};}}catch(e){}
 {const f=k9Report;k9Report=function(){let t=f.apply(this,arguments);t+='\nTarjeta gráfica: '+(K11G.ok?(K11G.n?K11G.ms.toFixed(1)+' ms por imagen':'midiendo… (vuelve a copiar el informe en unos segundos)'):'el navegador no da este dato')+
-  '\nOptimización: '+K11.labBuilt+' de '+K11.lab+' rótulos creados · '+K11.geo+' geometrías repetidas compartidas ('+Math.round(K11.geoSaved/1048576)+' MB) · '+K11.frz+' grupos quietos congelados ('+K11.unfrz+' descongelados) · '+K11.tiny+' piezas diminutas sin sombra';
+  '\nOptimización: '+K11.labBuilt+' de '+K11.lab+' rótulos creados · '+K11.geo+' geometrías repetidas compartidas ('+Math.round(K11.geoSaved/1048576)+' MB) · '+K11.frz+' grupos quietos congelados ('+K11.unfrz+' descongelados; '+K11F.skip+' repasos completos ahorrados) · '+K11.tiny+' piezas diminutas sin sombra';
   if(K11.bench)t+='\nRecorrido de prueba: '+K11.bench;return t;};}
 {const f=k9ReportOpen;k9ReportOpen=function(){K11G.on=true;return f.apply(this,arguments);};}
 // ---------- recorrido de prueba: cinco vistas fijas, 6 s cada una; imágenes por segundo, llamadas de dibujo y triángulos

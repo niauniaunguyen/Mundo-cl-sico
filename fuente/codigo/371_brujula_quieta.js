@@ -11,7 +11,8 @@ function bqKey(){const head=Math.round(-player.yaw*180/Math.PI);let k=head+'|'+(
   try{const t=guideTarget();if(t){const b=Math.round(Math.atan2(t.x-player.x,-(t.z-player.z))*180/Math.PI),d=Math.hypot(t.x-player.x,t.z-player.z);
     k+='|'+b+'|'+(d>12&&typeof moDist==='function'?moDist(d):'c');}}catch(e){k+='|?';}
   try{if(typeof MTR!=='undefined'&&MTR.beacon){const p=MTR.beacon.position;k+='|m'+Math.round(Math.atan2(p.x-player.x,-(p.z-player.z))*180/Math.PI);}}catch(e){}
-  try{k+='|'+$('compass').clientWidth;}catch(e){}return k;}
+  try{const n=performance.now();if(BQ.wt===undefined||n-BQ.wt>2000||BQ.wd){BQ.wt=n;BQ.wd=0;BQ.w=$('compass').clientWidth;}k+='|'+BQ.w;}catch(e){}return k;}   // v453: el ancho se mide cada 2 s o al cambiar la ventana, no en cada fotograma (leerlo tras tocar la página obliga a recalcularla)
+try{addEventListener('resize',()=>{BQ.wd=1;});}catch(e){}
 {const f0=drawCompass;drawCompass=function(){if(!bqOn())return f0.apply(this,arguments);const k=bqKey();if(k===BQ.k){BQ.skip++;return;}
   BQ.k=k;BQ.drawn++;try{if(typeof ILG!=='undefined')ILG.ct=1;}catch(e){}return f0.apply(this,arguments);};}
 // la versión ligera de la gente antes en nivel bajo

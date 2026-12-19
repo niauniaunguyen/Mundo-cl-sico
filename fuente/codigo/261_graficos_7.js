@@ -16,6 +16,7 @@ try{GX7G.lite=typeof ACC!=='undefined'&&!!ACC.lite;}catch(e){}
 function gx7Grad(inner,outer,kind){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');let g;
   if(kind==='strip'){g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,inner);g.addColorStop(1,outer);}else{g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,inner);g.addColorStop(1,outer);}
   x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
+const GX7RNG=!/[?&]rng=0/.test(location.search);function gx7Rng(a,c){if(GX7RNG){a.updateRange.offset=0;a.updateRange.count=Math.max(1,c);}}   // v453: subir solo lo usado
 function gx7Inst(geo,mat,n){const m=new THREE.InstancedMesh(geo,mat,n);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.count=0;m.frustumCulled=false;m.userData.noSeal=1;m.userData.noCull=1;m.userData.noInst=1;m.castShadow=m.receiveShadow=false;scene.add(m);return m;}
 const _gx7M=new THREE.Matrix4(),_gx7Q=new THREE.Quaternion(),_gx7S=new THREE.Vector3(),_gx7P=new THREE.Vector3(),_gx7E=new THREE.Euler();
 function gx7Set(m,i,x,y,z,ry,sx,sy,sz,rx){_gx7E.set(rx||0,ry,0,'YXZ');_gx7Q.setFromEuler(_gx7E);_gx7P.set(x,y,z);_gx7S.set(sx,sy,sz);_gx7M.compose(_gx7P,_gx7Q,_gx7S);m.setMatrixAt(i,_gx7M);}
@@ -27,7 +28,7 @@ function gx1Tick(){if(typeof cgrid==='undefined'||player.x>1e6)return;if(Math.hy
   for(let i=i0;i<=i1&&n<890;i++)for(let j=j0;j<=j1&&n<890;j++){const a=cgrid.get(ck(i,j));if(!a)continue;for(const o of a){if(!o.s||seen.has(o))continue;seen.add(o);const dx=o.x2-o.x1,dz=o.z2-o.z1,L=Math.hypot(dx,dz);if(L<1.5||L>60)continue;
     const mx=(o.x1+o.x2)/2,mz=(o.z1+o.z2)/2,ry=Math.atan2(-dz,dx),nx=-dz/L,nz=dx/L;for(const s of[-1,1]){if(n>=890)break;const px=mx+nx*s*(o.t+0.02),pz=mz+nz*s*(o.t+0.02),fy=floorAt(px+nx*s*0.5,pz+nz*s*0.5);if(!isFinite(fy))continue;
       gx7Set(m,n++,px,fy+0.03,pz,ry+(s<0?Math.PI:0),L,1,1.1);}}}
-  m.count=n;m.instanceMatrix.needsUpdate=true;}
+  m.count=n;gx7Rng(m.instanceMatrix,n*16);m.instanceMatrix.needsUpdate=true;}
 // ---------------------------------------------------------------- GX2 sombras de mancha
 const GX2={m:null};
 function gx2Tick(){if(!GX2.m){const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);GX2.m=gx7Inst(g,new THREE.MeshBasicMaterial({color:0x000000,alphaMap:gx7Grad('#ffffff','#000000'),transparent:true,opacity:0.42,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,fog:true}),400);}
@@ -38,7 +39,7 @@ function gx2Tick(){if(!GX2.m){const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Ma
     try{if(typeof DOG!=='undefined'&&DOG.on){const p=DOG.on.A.g.position;add(p.x,p.y,p.z,0.7);}}catch(e){}
     try{if(typeof MOUNT!=='undefined'&&MOUNT.g&&MOUNT.g.visible){const p=MOUNT.g.position;add(p.x,p.y,p.z,1.8);}}catch(e){}
     if(ui==='play'&&!FLY.on&&!BOAT.on)add(player.x,player.feet,player.z,0.8);}
-  m.count=n;m.instanceMatrix.needsUpdate=true;}
+  m.count=n;gx7Rng(m.instanceMatrix,n*16);m.instanceMatrix.needsUpdate=true;}
 // ---------------------------------------------------------------- GX3 luz que lleva la gente de noche
 const GX3={pts:null,glow:null,pos:null,lamps:null};
 function gx3Night(){try{return sun.intensity<0.35&&(clock.h>18.5||clock.h<6.5);}catch(e){return false;}}
@@ -52,7 +53,7 @@ function gx3Tick(dt){const night=gx3Night();
       P[n*3]=hx;P[n*3+1]=p.y+1.75;P[n*3+2]=hz;gx7Set(G,n,hx,p.y+0.05,hz,0,7*fl,1,7*fl);n++;}}
   // lucernas en la puerta de casa
   try{if(night&&CASA&&CASA.X&&CASA.door&&n<158){const D=CASA.door;for(const s of[-1,1]){P[n*3]=D.x+s*1.4;P[n*3+1]=floorAt(D.x,D.z)+2.3;P[n*3+2]=D.z;gx7Set(G,n,D.x+s*1.4,floorAt(D.x,D.z)+0.05,D.z,0,5,1,5);n++;}}}catch(e){}
-  GX3.pts.geometry.setDrawRange(0,n);GX3.pts.geometry.attributes.position.needsUpdate=true;GX3.pts.visible=n>0;G.count=n;G.instanceMatrix.needsUpdate=true;}
+  GX3.pts.geometry.setDrawRange(0,n);GX3.pts.geometry.attributes.position.needsUpdate=true;GX3.pts.visible=n>0;G.count=n;gx7Rng(G.instanceMatrix,n*16);G.instanceMatrix.needsUpdate=true;}
 // ---------------------------------------------------------------- GX4 puerto con vida
 const GX4={foam:null,pts:[],cx:1e9,cz:1e9,t:0,rings:[]};
 function gx4Tick(dt){const w=(typeof WIND!=='undefined'&&WIND.s)?(WIND.s.value||0):0.5,t=performance.now()/1000;
@@ -62,7 +63,7 @@ function gx4Tick(dt){const w=(typeof WIND!=='undefined'&&WIND.s)?(WIND.s.value||
   if(!GX4.foam){const g=new THREE.RingGeometry(0.6,1,24);g.rotateX(-Math.PI/2);GX4.foam=gx7Inst(g,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.35,depthWrite:false,fog:true}),60);}
   GX4.t+=dt;if(GX4.t>0.5&&GX4.pts.length){GX4.t=0;const p=GX4.pts[Math.floor(Math.random()*GX4.pts.length)];GX4.rings.push({x:p[0],z:p[1],a:0});if(GX4.rings.length>58)GX4.rings.shift();}
   let n=0;for(const R of GX4.rings){R.a+=dt;if(R.a>3)continue;const s=1+R.a*2.2;gx7Set(GX4.foam,n++,R.x,0.06,R.z,0,s,1,s*0.5);}
-  GX4.rings=GX4.rings.filter(R=>R.a<=3);GX4.foam.count=n;GX4.foam.instanceMatrix.needsUpdate=true;GX4.foam.material.opacity=0.32;}
+  GX4.rings=GX4.rings.filter(R=>R.a<=3);GX4.foam.count=n;gx7Rng(GX4.foam.instanceMatrix,n*16);GX4.foam.instanceMatrix.needsUpdate=true;GX4.foam.material.opacity=0.32;}
 // ---------------------------------------------------------------- GX5 la hierba según la estación
 const GX5={mo:-1};
 function gx5Tick(){try{const mo=calNow().mo;if(mo===GX5.mo||!GR||!GR.mesh)return;GX5.mo=mo;const T={0:[0.92,0.98,0.88],1:[0.95,1.02,0.9],2:[1,1.05,0.95],3:[1,1.06,0.95],4:[1.04,1.03,0.86],5:[1.12,1.02,0.7],6:[1.18,1.0,0.62],7:[1.2,0.98,0.6],8:[1.12,0.95,0.68],9:[1.05,0.92,0.72],10:[0.98,0.95,0.8],11:[0.93,0.97,0.86]}[mo];

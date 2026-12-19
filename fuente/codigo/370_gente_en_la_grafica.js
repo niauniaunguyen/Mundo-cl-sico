@@ -73,7 +73,7 @@ function gpuCol(u,k,d){const v=u&&u[k]&&u[k].value;if(!v)return d;return v.isCol
         const A=gpuCol(u,'uA',[1,1,1]),Bc=gpuCol(u,'uB',[1,1,1]),H=gpuCol(u,'uH',[0.2,0.15,0.1]),S=gpuCol(u,'uS',[1,1,1]);
         a1[i*4]=A[0];a1[i*4+1]=A[1];a1[i*4+2]=A[2];a1[i*4+3]=Bc[0];a2[i*4]=Bc[1];a2[i*4+1]=Bc[2];a2[i*4+2]=H[0];a2[i*4+3]=H[1];a3[i*4]=H[2];a3[i*4+1]=S[0];a3[i*4+2]=S[1];a3[i*4+3]=S[2];
         g.visible=false;hid.push(g);GPU.cur.push(g);});
-      B.M.count=L.g.length;B.M.instanceMatrix.needsUpdate=true;for(const k in B.A)B.A[k].needsUpdate=true;scene.add(B.M);used.push(B.M);n+=L.g.length;calls++;}
+      B.M.count=L.g.length;(typeof gx7Rng==='function'&&gx7Rng(B.M.instanceMatrix,L.g.length*16));B.M.instanceMatrix.needsUpdate=true;for(const k in B.A){(typeof gx7Rng==='function'&&gx7Rng(B.A[k],L.g.length*4));B.A[k].needsUpdate=true;}scene.add(B.M);used.push(B.M);n+=L.g.length;calls++;}
     GPU.n=n;GPU.calls=calls;
   }catch(e){if(!GPU.err)GPU.err=String(e&&e.message||e).slice(0,140);for(const g of hid)g.visible=true;hid.length=0;for(const M of used)scene.remove(M);used.length=0;GPU.cur=[];}
   try{return R.apply(this,arguments);}

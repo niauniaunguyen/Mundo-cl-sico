@@ -28,8 +28,11 @@ const CB3_EMB=[/tB\+=texture2D\(map,pB\.zy\*tpScale\)\*tb\.x;/,/tB\+=texture2D\(
 function cb3Mat(m){if(!m||m.userData.cb3||typeof m.onBeforeCompile!=='function'||m.userData.tpScale===undefined)return;m.userData.cb3=1;const f=m.onBeforeCompile,k0=m.customProgramCacheKey;
   m.onBeforeCompile=function(sh,r){f.call(this,sh,r);let s=sh.fragmentShader;for(const re of CB3_EMB)s=s.replace(re,'');s=s.replace('(dot(tc.rgb,vec3(0.333))-dot(tB.rgb,vec3(0.333)))','0.0');sh.fragmentShader=s;};
   m.customProgramCacheKey=function(){return (k0?k0.call(this):'')+'cb3';};m.needsUpdate=true;CB3.mats++;}
-function cb3Mats(){if(!cb3Low())return;const seen=new Set();scene.traverse(o=>{if(!o.isMesh)return;const M=Array.isArray(o.material)?o.material:[o.material];for(const m of M){if(!m||seen.has(m))continue;seen.add(m);cb3Mat(m);}});}
-slowTick(()=>{try{if(typeof state!=='undefined'&&state&&ui!=='start')cb3Mats();}catch(e){}},6000,'311_chromebook_3:32');
+function cb3Mats(part){if(!cb3Low())return;const seen=new Set(),one=o=>{if(!o.isMesh)return;const M=Array.isArray(o.material)?o.material:[o.material];for(const m of M){if(!m||seen.has(m))continue;seen.add(m);cb3Mat(m);}};
+  if(!part){scene.traverse(one);return;}
+  // v453: a trozos (250 hijos de la escena por segundo); antes se recorría la escena entera de golpe cada 6 s (tirón periódico en nivel bajo)
+  const ch=scene.children;for(let k=0;k<250&&k<ch.length;k++){CB3.mi=((CB3.mi||0)+1)%ch.length;const o=ch[CB3.mi];if(o)o.traverse(one);}}
+{const part=!/[?&]cb3m=0/.test(location.search);slowTick(()=>{try{if(typeof state!=='undefined'&&state&&ui!=='start')cb3Mats(part);}catch(e){}},part?1000:6000,'311_chromebook_3:32');}
 function cb3Report(){return 'Chromebook 3: figuras sencillas lejanas sin dibujar '+CB3.hid+' de '+CB3.list.length+' · materiales sin relieve '+CB3.mats+(CB3.err?' · ERROR '+CB3.err:'');}
 // ---------- 3. piezas instanciadas muy detalladas, sencillas de lejos: los grupos de copias de 2.500 triángulos o más (sobre todo los
 // modelos de Blender de casas: 4.000-6.000 triángulos cada una; en el ágora, unas 260 a la vista, 1,25 millones de triángulos) se parten

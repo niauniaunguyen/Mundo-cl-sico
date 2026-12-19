@@ -24,7 +24,7 @@ function lzCheck(){const L=LZ.list;if(!L.length)return;let w=0;
     L[w++]=I;}L.length=w;}
 // ---------- 2. soltar de la tarjeta gráfica lo que lleva un rato lejos
 const FREE={on:true,t:0,since:new WeakMap(),freedAt:new WeakMap(),mine:new WeakMap(),shared:new WeakSet(),n:0,tex:0,bytes:0,groups:0,pieces:0,di:0,back:0,isl:0,sh:0,ms:0};
-FREE.wait=45;   // segundos fuera antes de soltar
+FREE.wait=45;FREE.idle=new WeakMap();FREE.back0=!/[?&]frb=0/.test(location.search);   // segundos fuera antes de soltar
 function frUp(g){const L=g._listeners&&g._listeners.dispose;return !!(L&&L.length);}   // three.js escucha «dispose» mientras la forma está subida
 function frBytes(g){let b=0;for(const k in g.attributes)b+=g.attributes[k].array.byteLength;if(g.index)b+=g.index.array.byteLength;return b;}
 const FR_MAPS=['map','normalMap','bumpMap','emissiveMap','alphaMap','specularMap','roughnessMap','metalnessMap','aoMap','lightMap','displacementMap'];
@@ -44,11 +44,12 @@ function frRelease(root,now){let n=0;const seen=new Set();
 function frTick(){if(!FREE.on||typeof CULL==='undefined')return;const now=performance.now()/1000,t0=performance.now();let done=0;
   // grupos que CULL tiene fuera de la escena
   for(const e of CULL.reg){if(e.gone)continue;const o=e.o;
-    if(!e.out){if(FREE.since.has(o)){FREE.since.delete(o);if(FREE.freedAt.has(o)){FREE.back++;FREE.freedAt.delete(o);}}continue;}
+    if(!e.out){if(FREE.since.has(o)){FREE.since.delete(o);FREE.idle.delete(o);if(FREE.freedAt.has(o)){FREE.back++;FREE.freedAt.delete(o);}}continue;}
     let s=FREE.since.get(o);if(s===undefined){FREE.since.set(o,now);continue;}
     if(now-s<FREE.wait)continue;
-    const fa=FREE.freedAt.get(o);if(fa!==undefined&&now-fa<FREE.wait)continue;   // ya soltado hace poco: se revisa de vez en cuando (formas compartidas)
-    if(frRelease(o,now)&&fa===undefined)FREE.groups++;else if(fa===undefined)FREE.freedAt.set(o,now);
+    const fa=FREE.freedAt.get(o);if(fa!==undefined&&now-fa<FREE.wait*(FREE.idle.get(o)||1))continue;   // ya soltado hace poco: se revisa de vez en cuando (formas compartidas)
+    const nr=frRelease(o,now);if(nr&&fa===undefined)FREE.groups++;else if(fa===undefined)FREE.freedAt.set(o,now);
+    if(FREE.back0)FREE.idle.set(o,nr?1:Math.min(8,(FREE.idle.get(o)||1)*2));   // v453: si al repasarlo no había nada que soltar, se espera el doble (hasta 6 min); antes se recorría entero cada 45 s
     if(++done>=120||performance.now()-t0>4)break;}
   // piezas y grupos instanciados que el detalle por distancia (291) tiene apartados, y lo que está oculto en la escena
   const one=(o,out)=>{if(!out){if(FREE.since.has(o)){FREE.since.delete(o);if(FREE.freedAt.has(o)){FREE.back++;FREE.freedAt.delete(o);}}return;}
