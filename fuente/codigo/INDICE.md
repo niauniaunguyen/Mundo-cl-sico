@@ -455,4 +455,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `445_decorar_a_tu_gusto.js` | 143 | DECORAR LA CASA A TU GUSTO (18/12) |
 | `446_sabidurias_de_oriente.js` | 73 | SABIDURÍAS DE ORIENTE EN LA ROMA DEL 80 (18/12) |
 | `447_tracios.js` | 101 | TRACIOS EN ATENAS (386 a.C.) Y EN ROMA (80 d.C.) (18/12) |
+| `448_obras_y_oficios.js` | 235 | JUGABILIDAD S (19/12), 1-4: TEMPLO BLOQUE A BLOQUE · BANCO DE TRABAJO · MECANISMOS · HUERTO |
+| `449_saber_y_viajes.js` | 243 | JUGABILIDAD S (19/12), 5-10: ORÁCULO · NAVEGAR · LEER · COCINA · ATLAS · ACUEDUCTO |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

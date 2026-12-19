@@ -2287,3 +2287,20 @@ Seis personajes inventados sacados del documento «Tracia: historia, cultura y c
 - Cada uno tiene 5 temas y una pregunta de prueba.
 - `trcReport()` está en la prueba de rendimiento.
 - Comprobado: 4/4 colocados en Atenas y 2/2 en Roma; los diálogos se abren y no hay errores.
+
+## v451 (19/12) · Jugabilidad S: 10 propuestas inspiradas en juegos famosos (448-449)
+Todo con el marco hj (442) y un inventario común `w10Inv()` (= `hjz('inv')`). Se apaga con ?w10=0 (o ?nuevo=0, ?hj=0). Fila nueva en la prueba: `w10Report1()` y `w10Report2()`.
+- **448 Obras y oficios.**
+  1. `tpl`: templo bloque a bloque (Minecraft creativo). Teodoro en el Hefesteion; Cayo Severo en el templo de la Paz. Órdenes dórico, jónico, corintio y toscano, con nota por basa, tambores y gradas.
+  2. `ben`/`bns`: banco de trabajo 3×3 (crafteo de Minecraft). Materiales de vendedores, uno de ellos en Náucratis o en Alejandría, y pregunta de técnica.
+  3. `mec`: mecanismos de Arquitas y de Herón (redstone). Se ordenan las piezas y una señal recorre la cadena.
+  4. `hue` (W10HUE): un año de huerto con los meses de Hesíodo o los de Catón. La cosecha va al inventario.
+- **449 Saber y viajes.**
+  5. `orc` (W10ORC): problemas al estilo de los santuarios de Zelda. La sombra con el sol real del juego, el Menón, Delos y la corona de Arquímedes.
+  6. `nav`: travesía día a día con viento según el mes y estrella nocturna (Sea of Thieves).
+  7. `lee`: leer inscripciones reales, con el alfabeto ático y las abreviaturas latinas.
+  8. `coc` (W10COC): cocina con despensa y método de cocción. La patina de «Apicio» se marca como licencia.
+  9. `atl`/`atm`: atlas de los pueblos. Mercaderes del puerto desbloquean culturas del mapamundi (ATL_DATA con los 10 hechos); los tracios de 447 abren Tracia.
+  10. `acu`: trazar un acueducto. Perfil de 13 puntos con zanja, túnel, muro o arcos, y nota frente al óptimo, calculado por programación dinámica.
+- **Choques de nombres resueltos** con el prefijo W10: HUE, ORC y COC, y las funciones hueOpen y cocOpen.
+- **QA rápida en Atenas y Roma:** los 12 manejadores y las 7 cajas abren, sin errores.
