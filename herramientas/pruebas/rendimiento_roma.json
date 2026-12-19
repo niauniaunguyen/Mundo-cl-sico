@@ -1,0 +1,74 @@
+{
+ "modo": "roma",
+ "sitios": [
+  {
+   "sitio": "castra",
+   "llamadas": 2432,
+   "triangulos": 6192383,
+   "geometrias": 4519,
+   "texturas": 647,
+   "programas": 209,
+   "memoriaMB": 1000,
+   "msFotograma": 3097
+  },
+  {
+   "sitio": "gansos_capitolio",
+   "llamadas": 4908,
+   "triangulos": 10072854,
+   "geometrias": 4990,
+   "texturas": 1073,
+   "programas": 238,
+   "memoriaMB": 1000,
+   "msFotograma": 3104
+  },
+  {
+   "sitio": "ro_argentina",
+   "llamadas": 2744,
+   "triangulos": 7114936,
+   "geometrias": 3870,
+   "texturas": 1115,
+   "programas": 239,
+   "memoriaMB": 1000,
+   "msFotograma": 2474
+  },
+  {
+   "sitio": "ro_fastos",
+   "llamadas": 4042,
+   "triangulos": 9486075,
+   "geometrias": 4678,
+   "texturas": 1544,
+   "programas": 240,
+   "memoriaMB": 1000,
+   "msFotograma": 2733
+  },
+  {
+   "sitio": "ro_marcelo",
+   "llamadas": 2916,
+   "triangulos": 8580205,
+   "geometrias": 4226,
+   "texturas": 1468,
+   "programas": 240,
+   "memoriaMB": 1000,
+   "msFotograma": 2372
+  },
+  {
+   "sitio": "ro_res_gestae",
+   "llamadas": 2292,
+   "triangulos": 6297058,
+   "geometrias": 3500,
+   "texturas": 1446,
+   "programas": 240,
+   "memoriaMB": 1000,
+   "msFotograma": 1743
+  }
+ ],
+ "total": {
+  "llamadas": 4908,
+  "triangulos": 10072854,
+  "geometrias": 4990,
+  "texturas": 1544,
+  "programas": 240,
+  "memoriaMB": 1000,
+  "msFotograma": 3104
+ }
+}
