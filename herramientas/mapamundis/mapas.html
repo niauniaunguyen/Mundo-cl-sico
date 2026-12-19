@@ -32,7 +32,7 @@ svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
 .sw{width:26px;height:26px;border-radius:7px;margin-top:3px;background:var(--mute)}
 .info h2{font:800 22px/1.15 Alegreya,Georgia,serif;margin:0 0 2px}.info p{margin:0;max-width:75ch}
 .hh{font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:12px 0 4px}.hh[hidden],#ihechos:empty{display:none}
-#ihechos{margin:0;padding-left:1.1em;max-width:75ch}#ihechos li{margin:3px 0}
+#ihechos{margin:0;padding-left:1.1em;column-width:340px;column-gap:32px}#ihechos li{margin:0 0 6px;break-inside:avoid}
 .zone h3{font:800 20px Alegreya,Georgia,serif;margin:22px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{min-height:40px;font-weight:500;font-size:15px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card);padding:0 12px 0 8px;display:flex;align-items:center;gap:8px;border-radius:9px}
@@ -53,7 +53,7 @@ svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
   <div class="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">&minus;</button></div>
   <div class="era" id="era">386 a.C.</div>
  </div>
- <div class="info" id="info"><div class="sw" id="sw"></div><div><h2 id="iname">Toca una cultura</h2><p id="idesc">Los colores distinguen pueblos, reinos e imperios. Cada nombre aparece cuando cabe en su territorio: acerca el mapa para ver los pequeños.</p><p class="hh" id="ihh" hidden>Hechos destacados</p><ul id="ihechos"></ul></div></div>
+ <div class="info" id="info"><div class="sw" id="sw"></div><div><h2 id="iname">Toca una cultura</h2><p id="idesc">Los colores distinguen pueblos, reinos e imperios. Cada nombre aparece cuando cabe en su territorio: acerca el mapa para ver los pequeños.</p><p class="hh" id="ihh" hidden>10 hechos destacados</p><ul id="ihechos"></ul></div></div>
  <div id="index"></div>
  <p class="note">Las fronteras son aproximadas: en la Antigüedad pocas eran líneas fijas, y de muchos pueblos solo conocemos la arqueología o lo que contaron sus vecinos. Los nombres de los pueblos sin escritura son los que les dieron griegos, romanos o chinos, o los que les dan hoy los arqueólogos. Costas actuales.</p>
 </div></div>

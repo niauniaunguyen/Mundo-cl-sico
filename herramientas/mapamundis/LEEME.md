@@ -18,4 +18,4 @@ Rótulos: un nombre solo se muestra si cabe dentro de su territorio recortado y 
 
 ## Hechos destacados
 
-`hechos.js` guarda, para cada cultura y época, de 2 a 4 hechos breves. `gen.js` los añade a cada región (campo `h`) y avisa si falta alguna. Al tocar una cultura, el panel los muestra bajo «Hechos destacados».
+`hechos.js` guarda, para cada cultura y época, 3 hechos de esa fecha; `hechos_mas386.js` y `hechos_mas80.js` añaden 7 más (antecedentes y consecuencias) hasta llegar a 10. Las culturas compartidas que no están en `hechos_mas80.js` reutilizan las de 386. `gen.js` los añade a cada región (campo `h`) y avisa si falta alguna. Al tocar una cultura, el panel los muestra bajo «Hechos destacados».

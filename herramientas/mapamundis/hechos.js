@@ -174,4 +174,8 @@ const H80={
 'Nazca':['Trazan las líneas de Nazca, figuras enormes en el desierto.','Construyen canales subterráneos, los puquios.','Su cerámica es de muchos colores.'],
 'Pukara y primeros Tiwanaku':['Pukara es un gran centro ceremonial.','Tiwanaku empieza a crecer junto al lago Titicaca.','Será la capital de una gran cultura andina.'],
 };
+// Une los hechos de la época con los adicionales (hechos_mas386.js y hechos_mas80.js) hasta llegar a 10.
+const M386=require('./hechos_mas386.js'),M80=require('./hechos_mas80.js');
+for(const k in H386)H386[k]=H386[k].concat(M386[k]||[]);
+for(const k in H80)H80[k]=H80[k].concat(M80[k]||M386[k]||[]);
 module.exports={H386,H80};
