@@ -466,4 +466,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `456_teatro_anforas_papiros.js` | 130 | JUGABILIDAD U (19/12), 8-10: ESCRIBIR UNA OBRA · SELLOS DE ÁNFORA · PAPIROS ROTOS |
 | `457_graficos_u.js` | 117 | GRÁFICOS U (19/12): diez retoques baratos que no estaban |
 | `458_optimizacion_u.js` | 95 | OPTIMIZACIÓN U (19/12): lo que quedaba de la revisión de la v453, medido antes de tocar |
+| `459_personajes_historicos_u.js` | 245 | PERSONAJES HISTÓRICOS U (19/12): diez más en cada modo |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
