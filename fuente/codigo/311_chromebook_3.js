@@ -70,10 +70,17 @@ function cb3Split(c){const im=c.im;im.userData.cb3s=1;const n=im.count,src=new F
   if(im.instanceColor){low.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(n*3),3);low.instanceColor.setUsage(THREE.DynamicDrawUsage);im.instanceColor.setUsage(THREE.DynamicDrawUsage);}
   const E={c,im,low,src,n,col:im.instanceColor?new Float32Array(im.instanceColor.array.subarray(0,n*3)):null,lim:cb3Tall(im.geometry)?40:80,xs:new Float32Array(n),zs:new Float32Array(n)};for(let i=0;i<n;i++){E.xs[i]=src[i*16+12];E.zs[i]=src[i*16+14];}CB3S.list.push(E);CB3S.made++;}
 function cb3SplitTick(){if(!cb3Low()||typeof CHUNKS==='undefined')return;const now=performance.now();if(now-CB3S.t<500)return;CB3S.t=now;
-  for(const c of CHUNKS){if(c.im&&!c.im.userData.cb3s&&cb3Heavy(c))cb3Split(c);}
+  const m0=CB3S.made;for(const c of CHUNKS){if(c.im&&!c.im.userData.cb3s&&cb3Heavy(c))cb3Split(c);}
   const cx=camera.position.x,cz=camera.position.z;
-  for(const E of CB3S.list){const im=E.im,low=E.low;low.visible=im.visible&&!!im.parent;if(!low.visible)continue;let a=0,b=0;const A=im.instanceMatrix.array,B=low.instanceMatrix.array,S=E.src,C=E.col,CA=C?im.instanceColor.array:null,CB=C?low.instanceColor.array:null,l2=E.lim*E.lim;
+  // (19/12, informe 29) antes se reescribían y se subían a la gráfica todas las listas (~150) cada medio segundo, aunque nada cambiara:
+  // ahora solo si la cámara se ha movido más de 3 m, si hay listas nuevas, y en cada lista solo si cambia qué copias van cerca
+  const moved=CB3S.lx===undefined||(cx-CB3S.lx)**2+(cz-CB3S.lz)**2>9||CB3S.made!==m0||/[?&]cb3u=0/.test(location.search);
+  for(const E of CB3S.list){const im=E.im,low=E.low;low.visible=im.visible&&!!im.parent;}
+  if(!moved){CB3S.skip=(CB3S.skip||0)+1;return;}CB3S.lx=cx;CB3S.lz=cz;
+  for(const E of CB3S.list){const im=E.im,low=E.low;if(!low.visible&&E.sig!==undefined)continue;
+    {let sg=0,na=0;const l2=E.lim*E.lim;for(let i=0;i<E.n;i++){const dx=E.xs[i]-cx,dz=E.zs[i]-cz;if(dx*dx+dz*dz<l2){na++;sg=(sg*31+i)|0;}}const sig=na+':'+sg;if(sig===E.sig&&im.count===na){CB3S.same=(CB3S.same||0)+1;continue;}E.sig=sig;}
+    let a=0,b=0;const A=im.instanceMatrix.array,B=low.instanceMatrix.array,S=E.src,C=E.col,CA=C?im.instanceColor.array:null,CB=C?low.instanceColor.array:null,l2=E.lim*E.lim;
     for(let i=0;i<E.n;i++){const dx=E.xs[i]-cx,dz=E.zs[i]-cz;if(dx*dx+dz*dz<l2){A.set(S.subarray(i*16,i*16+16),a*16);if(C)CA.set(C.subarray(i*3,i*3+3),a*3);a++;}else{B.set(S.subarray(i*16,i*16+16),b*16);if(C)CB.set(C.subarray(i*3,i*3+3),b*3);b++;}}
     im.count=a;im.instanceMatrix.needsUpdate=true;low.count=b;low.instanceMatrix.needsUpdate=true;if(C){im.instanceColor.needsUpdate=true;low.instanceColor.needsUpdate=true;}}}
 gfHook('311_chromebook_3:63',function(dt){try{cb3SplitTick();}catch(e){if(!CB3.err){CB3.err=String(e).slice(0,140);console.warn('cb3s',e);}}});
-{const f=cb3Report;cb3Report=function(){return f()+' · grupos detallados partidos por distancia '+CB3S.made;};}
+{const f=cb3Report;cb3Report=function(){return f()+' · grupos detallados partidos por distancia '+CB3S.made+' (repartos saltados: cámara quieta '+(CB3S.skip||0)+', sin cambios '+(CB3S.same||0)+')';};}

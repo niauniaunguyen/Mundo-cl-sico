@@ -43,7 +43,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `regionName` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `082`:49 · `084`:9 · `105`:503 · `275`:63 · `900`:311 |
 | `toast` | `014_hud.js` | 5 | `120`:132 · `128`:68 · `173`:8 · `200`:37 · `226`:113 |
 | `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:184 · `396`:34 · `400`:47 |
-| `bpTick` | `184_personajes_blender.js` | 4 | `214`:119 · `217`:32 · `370`:50 · `405`:11 |
+| `bpTick` | `184_personajes_blender.js` | 4 | `214`:119 · `217`:32 · `370`:53 · `405`:11 |
 | `buildIslandMesh` | `012_escenarios_cuadrados.js` | 4 | `161`:18 · `222`:45 · `292`:15 · `900`:446 |
 | `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:31 · `273`:55 · `274`:35 · `900`:427 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |
@@ -239,7 +239,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `bwSteps` | `011_construccion_del_mundo.js` | 1 | `313`:6 |
 | `c21Rocks` | `218_correcciones_video_21_11.js` | 1 | `406`:15 |
 | `casaTravel` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `445`:139 |
-| `cb3Report` | `311_chromebook_3.js` | 1 | `311`:79 |
+| `cb3Report` | `311_chromebook_3.js` | 1 | `311`:86 |
 | `clsEnd` | `414_modo_clase.js` | 1 | `428`:41 |
 | `clsPick` | `414_modo_clase.js` | 1 | `428`:88 |
 | `clsStart` | `414_modo_clase.js` | 1 | `428`:38 |

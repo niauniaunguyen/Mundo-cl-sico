@@ -27,7 +27,10 @@ const GPU_VH='uniform sampler2D uGT;uniform float uGW;uniform float uGI;attribut
   'mat4 gpuS(int y){return gpuB(skinIndex.x,y)*skinWeight.x+gpuB(skinIndex.y,y)*skinWeight.y+gpuB(skinIndex.z,y)*skinWeight.z+gpuB(skinIndex.w,y)*skinWeight.w;}\n';
 const GPU_VB='vgA=aG1.xyz;vgB=vec3(aG1.w,aG2.xy);vgH=vec3(aG2.zw,aG3.x);vgS=aG3.yzw;\n'+
   'int gw=int(floor(fract(aG0.x)*uGW));int gi=int(uGW)+int(floor(fract(aG0.z)*uGI));mat4 gM;if(aG0.y>0.99)gM=gpuS(gw);else if(aG0.y<0.01)gM=gpuS(gi);else gM=gpuS(gw)*aG0.y+gpuS(gi)*(1.0-aG0.y);\n';
-function gpuMat(kind,rm,K){const key=kind;let E=GPU.mats&&GPU.mats.get(key);if(!GPU.mats)GPU.mats=new Map();if(E&&E.rm===rm)return E.m;
+// (19/12, informe 29) antes se rehacía si la primera persona del tipo traía otro material (cada persona lleva el suyo): al correr, el
+// material se clonaba, el programa se soltaba y se volvía a compilar, y gpuList rehacía los búferes, varias veces por segundo. Los
+// tintes van por copia (aG*) y la textura se pone cada imagen (mat.map): basta un material por tipo. ?gpm=0 vuelve a lo de antes.
+function gpuMat(kind,rm,K){const key=kind;let E=GPU.mats&&GPU.mats.get(key);if(!GPU.mats)GPU.mats=new Map();if(E&&(E.rm===rm||(E.K===K&&!/[?&]gpm=0/.test(location.search)))){GPU.matKeep=(GPU.matKeep||0)+(E.rm===rm?0:1);return E.m;}GPU.matNew=(GPU.matNew||0)+1;
   const m=rm.clone();m.userData={};for(const k in rm.userData){const v=rm.userData[k];m.userData[k]=(v&&typeof v==='object'&&'value'in v)?{value:(v.value&&v.value.clone)?v.value.clone():v.value}:v;}
   m.skinning=false;const ob=rm.onBeforeCompile,ck=rm.customProgramCacheKey;
   m.onBeforeCompile=function(sh,r){if(ob)ob.call(this,sh,r);sh.uniforms.uGT={value:K.tex};sh.uniforms.uGW={value:GPU.FW};sh.uniforms.uGI={value:GPU.FI};
@@ -35,8 +38,8 @@ function gpuMat(kind,rm,K){const key=kind;let E=GPU.mats&&GPU.mats.get(key);if(!
     rep('#include <skinbase_vertex>',GPU_VB);rep('#include <skinnormal_vertex>','objectNormal=normalize(mat3(gM)*objectNormal);');rep('#include <skinning_vertex>','transformed=(gM*vec4(transformed,1.0)).xyz;');
     sh.vertexShader=GPU_VH+v;let f=sh.fragmentShader;const U='uniform vec3 uA;uniform vec3 uB;uniform vec3 uH;uniform vec3 uS;';
     if(f.indexOf(U)>=0)f=f.replace(U,'varying vec3 vgA;varying vec3 vgB;varying vec3 vgH;varying vec3 vgS;\n#define uA vgA\n#define uB vgB\n#define uH vgH\n#define uS vgS\n');sh.fragmentShader=f;};
-  m.customProgramCacheKey=()=>'gpu'+(ck?ck.call(rm):'');if(GPU.mats.get(key))try{GPU.mats.get(key).m.dispose();}catch(e){}GPU.mats.set(key,{rm,m});return m;}
-function gpuList(key,src,mat){let B=GPU.B.get(key);if(B&&B.src===src&&B.M.material===mat)return B;const cap=B?B.cap:32;return gpuMake(key,src,mat,cap);}
+  m.customProgramCacheKey=()=>'gpu'+(ck?ck.call(rm):'');if(GPU.mats.get(key))try{GPU.mats.get(key).m.dispose();}catch(e){}GPU.mats.set(key,{rm,m,K});return m;}
+function gpuList(key,src,mat){let B=GPU.B.get(key);if(B&&B.src===src){if(B.M.material!==mat)B.M.material=mat;return B;}GPU.listNew=(GPU.listNew||0)+1;const cap=B?B.cap:32;return gpuMake(key,src,mat,cap);}
 function gpuMake(key,src,mat,cap){const old=GPU.B.get(key);const G=new THREE.BufferGeometry();for(const k in src.attributes)G.setAttribute(k,src.attributes[k]);if(src.index)G.setIndex(src.index);
   G.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e9);const A={};for(const k of['aG0','aG1','aG2','aG3']){A[k]=new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4);A[k].setUsage(THREE.DynamicDrawUsage);G.setAttribute(k,A[k]);}
   const M=new THREE.InstancedMesh(G,mat,cap);M.frustumCulled=false;M.matrixAutoUpdate=false;M.instanceMatrix.setUsage(THREE.DynamicDrawUsage);M.userData.gpu=1;M.userData.noMerge=1;M.userData.noCull=1;M.userData.bp=1;
@@ -76,4 +79,4 @@ function gpuCol(u,k,d){const v=u&&u[k]&&u[k].value;if(!v)return d;return v.isCol
   try{return R.apply(this,arguments);}
   catch(e){if(!used.length)throw e;GPU.err=String(e&&e.message||e).slice(0,160);GPU.off=1;for(const g of hid)g.visible=true;for(const M of used)scene.remove(M);hid.length=0;used.length=0;GPU.cur=[];return R.apply(this,arguments);}   // si falla, se apaga y se dibuja como antes
   finally{for(const g of hid)g.visible=true;for(const M of used)scene.remove(M);}};}
-function gpuReport(){return 'Gente en la gráfica: '+(gpuOn()?'sí':'no')+' · '+GPU.n+' personas en '+GPU.calls+' llamadas · dentro de grupos o de escenas (L1) '+GPU.l1+' · tipos horneados '+GPU.baked+(GPU.err?' · ERROR '+GPU.err:'');}
+function gpuReport(){return 'Gente en la gráfica: '+(gpuOn()?'sí':'no')+' · '+GPU.n+' personas en '+GPU.calls+' llamadas · dentro de grupos o de escenas (L1) '+GPU.l1+' · tipos horneados '+GPU.baked+' · materiales hechos '+(GPU.matNew||0)+' (reutilizados en vez de rehacer '+(GPU.matKeep||0)+') · listas hechas '+(GPU.listNew||0)+(GPU.err?' · ERROR '+GPU.err:'');}
