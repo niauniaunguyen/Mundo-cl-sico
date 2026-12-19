@@ -2304,3 +2304,15 @@ Todo con el marco hj (442) y un inventario común `w10Inv()` (= `hjz('inv')`). S
   10. `acu`: trazar un acueducto. Perfil de 13 puntos con zanja, túnel, muro o arcos, y nota frente al óptimo, calculado por programación dinámica.
 - **Choques de nombres resueltos** con el prefijo W10: HUE, ORC y COC, y las funciones hueOpen y cocOpen.
 - **QA rápida en Atenas y Roma:** los 12 manejadores y las 7 cajas abren, sin errores.
+
+## v452 (19/12) · informe 29 (mini-PC, sin enchufar, v450, prueba completa)
+- **Frente al informe 28** (v437), con la misma máquina:
+  - Media de los 14 sitios: 19,5 → 23,1 FPS. Ágora 12,5 → 16,2; Partenón 13,4 → 16,3; Pireo 15,5 → 24,6; Dípilon 16,7 → 27.
+  - El tirón de Egina desaparece: 3,1 → 15,9 FPS y peor imagen 4.773 → 193 ms.
+  - La columna «Gráfica (ms)» ya sale: Ágora 42, Liceo 55, Partenón 52.
+  - Peor: Academo 26,9 → 19,7, Liceo 17,2 → 14,5 y Melítide 25,7 → 21,8.
+- **Causa de lo peor:** los triángulos de «casas y muros» en las afueras (Academo 46k → 328k, Hálade 223k → 530k, Liceo 199k → 372k).
+  - Vienen de P3 (v441): las copias lejanas (>40-80 m) de las piezas pesadas con textura (311, `cb3Split`) usaban `hlDec` a 1/10 de su tamaño, con 800-1.600 triángulos por copia; antes eran cajas de 12.
+  - Ahora `hlDec(G,div)` admite otra finura, y 311 usa 1/4; si sigue pasando de 400 triángulos, pone la caja con el color medio (`cb3LowMat`, sin manchas negras).
+  - Sin pantalla, en la Puerta Hálade, esas copias pasan de ~330k a 3k triángulos. `?cb3d=10` vuelve a lo de la v441.
+- **Sin tocar, pero a vigilar:** «Corriendo/A caballo/Volando» siguen a ~7 FPS (137 ms por imagen: bucle 83, fuera del bucle 53, igual que en el informe 28). En la prueba alterna, las filas «1 · casas con modelo completo» (Hálade, −13 ms) y «J7-J8» (Ágora, −6 ms) salen «empeora», pero dentro del ruido de la fila de control (±20 ms en Hálade).

@@ -239,7 +239,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `bwSteps` | `011_construccion_del_mundo.js` | 1 | `313`:6 |
 | `c21Rocks` | `218_correcciones_video_21_11.js` | 1 | `406`:15 |
 | `casaTravel` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `445`:139 |
-| `cb3Report` | `311_chromebook_3.js` | 1 | `311`:77 |
+| `cb3Report` | `311_chromebook_3.js` | 1 | `311`:79 |
 | `clsEnd` | `414_modo_clase.js` | 1 | `428`:41 |
 | `clsPick` | `414_modo_clase.js` | 1 | `428`:88 |
 | `clsStart` | `414_modo_clase.js` | 1 | `428`:38 |

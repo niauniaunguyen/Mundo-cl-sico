@@ -8,19 +8,19 @@
 const HL={D:180,dec:new Map(),i:0,t:0,on:0,tri:[0,0],err:null,xs:new WeakMap()};
 function hlOn(){let t='alto';try{t=k9Tier();}catch(e){}return t!=='alto'&&!/[?&]hl=0/.test(location.search);}
 // la versión sencilla de una pieza (compartida por todos los grupos que usan la misma geometría)
-function hlDec(G){const key=G.attributes.position;let D=HL.dec.get(key);if(D!==undefined)return D;
-  const P=G.attributes.position,N=G.attributes.normal;if(!P||!N||P.count<24){HL.dec.set(key,null);return null;}
-  if(!G.boundingSphere)G.computeBoundingSphere();const cs=Math.max(0.3,G.boundingSphere.radius/10),A=G.attributes,names=Object.keys(A).filter(k=>!A[k].isInterleavedBufferAttribute);
+function hlDec(G,div){div=div||10;const key=G.attributes.position,DC=div===10?HL.dec:(HL['dec'+div]||(HL['dec'+div]=new Map()));let D=DC.get(key);if(D!==undefined)return D;
+  const P=G.attributes.position,N=G.attributes.normal;if(!P||!N||P.count<24){DC.set(key,null);return null;}
+  if(!G.boundingSphere)G.computeBoundingSphere();const cs=Math.max(0.3,G.boundingSphere.radius/div),A=G.attributes,names=Object.keys(A).filter(k=>!A[k].isInterleavedBufferAttribute);
   const map=new Int32Array(P.count),K=new Map(),rep=[];
   for(let i=0;i<P.count;i++){const k=Math.round(P.getX(i)/cs)+','+Math.round(P.getY(i)/cs)+','+Math.round(P.getZ(i)/cs)+'|'+Math.round(N.getX(i)*1.5)+','+Math.round(N.getY(i)*1.5)+','+Math.round(N.getZ(i)*1.5);
     let j=K.get(k);if(j===undefined){j=rep.length;K.set(k,j);rep.push(i);}map[i]=j;}
   const I=G.index?G.index.array:null,nt=I?I.length:P.count,idx=[];
   for(let t=0;t<nt;t+=3){const a=map[I?I[t]:t],b=map[I?I[t+1]:t+1],c=map[I?I[t+2]:t+2];if(a!==b&&b!==c&&a!==c)idx.push(a,b,c);}
-  if(idx.length>nt*0.7){HL.dec.set(key,null);return null;}   // no merece la pena
+  if(idx.length>nt*0.7){DC.set(key,null);return null;}   // no merece la pena
   D=new THREE.BufferGeometry();for(const nm of names){const S=A[nm],w=S.itemSize,arr=new Float32Array(rep.length*w);
     for(let j=0;j<rep.length;j++)for(let e=0;e<w;e++)arr[j*w+e]=S.array[rep[j]*w+e];D.setAttribute(nm,new THREE.BufferAttribute(arr,w,S.normalized));}
   D.setIndex(rep.length>65535?new THREE.Uint32BufferAttribute(idx,1):new THREE.Uint16BufferAttribute(idx,1));
-  HL.tri[0]+=nt/3;HL.tri[1]+=idx.length/3;HL.dec.set(key,D);return D;}
+  if(div===10){HL.tri[0]+=nt/3;HL.tri[1]+=idx.length/3;}DC.set(key,D);return D;}
 // dónde están las copias de un grupo (se rehace si cambian sus matrices; las apartadas por 264 cuentan igual, por si vuelven)
 function hlXs(im){let X=HL.xs.get(im);if(X&&X.v===im.instanceMatrix.version&&X.n===im.count)return X;const a=im.instanceMatrix.array,n=im.count,xs=new Float32Array(n*2);let k=0;
   for(let i=0;i<n;i++){const e=i*16;if(a[e]===0&&a[e+1]===0&&a[e+2]===0&&a[e+5]===0)continue;xs[k++]=a[e+12];xs[k++]=a[e+14];}

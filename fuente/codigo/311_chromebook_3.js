@@ -60,7 +60,9 @@ function cb3Split(c){const im=c.im;im.userData.cb3s=1;const n=im.count,src=new F
   // la silueta, una por geometría (compartida); y una copia por grupo con la misma esfera envolvente (para el descarte por la vista)
   let base=CB3_PX.get(im.geometry.attributes.position);if(!base){const m0=im.material,tx=m0&&!Array.isArray(m0)&&(m0.normalMap||m0.bumpMap||(m0.map&&!(m0.userData&&m0.userData.tpScale!==undefined)));
     // (16/12, P3) con textura o relieve: la versión simplificada de 354 (conserva las coordenadas de textura y la forma); si no hay, caja o silueta
-    let d=null;if(tx&&typeof hlDec==='function'){try{d=hlDec(im.geometry);}catch(e){d=null;}}
+    // (19/12, informe 29) con 1/10 de su tamaño salían 800-1.600 triángulos por copia (antes, cajas de 12): +300 mil en las afueras.
+    // Estas copias están a más de 40-80 m: basta 1/4 (?cb3d=10 vuelve a lo de antes). Si no simplifica, la caja con el color medio.
+    let d=null;if(tx&&typeof hlDec==='function'){try{const dv=+((location.search.match(/[?&]cb3d=(\d+)/)||[])[1])||4;d=hlDec(im.geometry,dv);if(d&&(d.index?d.index.count:d.attributes.position.count)/3>(dv>=10?1e9:400))d=null;}catch(e){d=null;}}
     base=d||(cb3Tall(im.geometry)?cb3Proxy(im.geometry):cb3Box(im.geometry));CB3_PX.set(im.geometry.attributes.position,base);}
   const lg=new THREE.BufferGeometry();for(const k in base.attributes)lg.setAttribute(k,base.attributes[k]);if(base.index)lg.setIndex(base.index);lg.boundingSphere=im.geometry.boundingSphere;
   const low=new THREE.InstancedMesh(lg,(base.attributes.uv?im.material:cb3LowMat(im.material)),n);low.count=0;low.castShadow=false;low.receiveShadow=false;low.frustumCulled=true;low.matrixAutoUpdate=false;low.userData.noSeal=1;low.userData.noCull=1;low.userData.cb3low=1;
