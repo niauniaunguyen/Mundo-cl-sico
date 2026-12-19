@@ -155,6 +155,7 @@ const R80=[
  ['Pukara y primeros Tiwanaku','#e0ac69',3,[-69.8,-15.6],'Centros ceremoniales del lago Titicaca.',[[-71,-14.5],[-69.5,-14.5],[-68.5,-16],[-69.5,-17],[-71,-16]],'AM']
 ];
 const P80=[['Roma',12.48,41.89,2],['Alejandría',29.92,31.2,2],['Antioquía',36.16,36.2,2],['Cartago',10.32,36.85,2],['Atenas',23.73,37.98,2],['Londinium',-0.1,51.5,3],['Lugdunum',4.83,45.76,3],['Jerusalén (destruida en el 70)',35.23,31.78,3],['Petra',35.44,30.33,3],['Ctesifonte',44.58,33.09,2],['Hecatómpilo',54.6,36.2,3],['Taxila',72.83,33.74,3],['Mathura',77.67,27.49,3],['Muziris',76.2,10.15,3],['Pratishthana',75.38,19.48,3],['Luoyang',112.45,34.62,2],['Chang’an',108.94,34.34,3],['Kashgar',75.99,39.47,3],['Adulis',39.66,15.27,3],['Meroe',33.75,16.93,3],['Rapta (África oriental)',39.3,-7.5,3],['Djenné-Djenno',-4.55,13.9,3],['Teotihuacan',-98.84,19.69,2],['El Mirador',-89.92,17.75,3],['Madagascar, probablemente aún sin poblar',46.8,-19,2],['Nueva Zelanda, aún sin poblar',172,-41.5,2],['Tonga y Samoa: polinesios',-175,-16,1]];
-const fix=r=>r.map(x=>({n:x[0],c:x[1],s:x[2],l:x[3],d:x[4],g:Array.isArray(x[5][0][0])?x[5]:[x[5]],z:x[6]}));
-fs.writeFileSync(process.argv[2]+'/culturas.json',JSON.stringify({zonas:Z,'386':{r:fix(R386),p:P386},'80':{r:fix(R80),p:P80}}));
+const {H386,H80}=require('./hechos.js');
+const fix=(r,H,e)=>r.map(x=>{if(!H[x[0]])console.log('Sin hechos ('+e+'):',x[0]);return {n:x[0],c:x[1],s:x[2],l:x[3],d:x[4],h:H[x[0]]||[],g:Array.isArray(x[5][0][0])?x[5]:[x[5]],z:x[6]};});
+fs.writeFileSync(process.argv[2]+'/culturas.json',JSON.stringify({zonas:Z,'386':{r:fix(R386,H386,386),p:P386},'80':{r:fix(R80,H80,80),p:P80}}));
 console.log(R386.length,R80.length);

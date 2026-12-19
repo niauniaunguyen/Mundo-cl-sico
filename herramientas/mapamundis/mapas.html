@@ -31,6 +31,8 @@ svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
 .info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:12px;padding:14px 16px;margin-top:12px;min-height:76px}
 .sw{width:26px;height:26px;border-radius:7px;margin-top:3px;background:var(--mute)}
 .info h2{font:800 22px/1.15 Alegreya,Georgia,serif;margin:0 0 2px}.info p{margin:0;max-width:75ch}
+.hh{font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:12px 0 4px}.hh[hidden],#ihechos:empty{display:none}
+#ihechos{margin:0;padding-left:1.1em;max-width:75ch}#ihechos li{margin:3px 0}
 .zone h3{font:800 20px Alegreya,Georgia,serif;margin:22px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{min-height:40px;font-weight:500;font-size:15px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card);padding:0 12px 0 8px;display:flex;align-items:center;gap:8px;border-radius:9px}
@@ -51,7 +53,7 @@ svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
   <div class="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">&minus;</button></div>
   <div class="era" id="era">386 a.C.</div>
  </div>
- <div class="info" id="info"><div class="sw" id="sw"></div><div><h2 id="iname">Toca una cultura</h2><p id="idesc">Los colores distinguen pueblos, reinos e imperios. Cada nombre aparece cuando cabe en su territorio: acerca el mapa para ver los pequeños.</p></div></div>
+ <div class="info" id="info"><div class="sw" id="sw"></div><div><h2 id="iname">Toca una cultura</h2><p id="idesc">Los colores distinguen pueblos, reinos e imperios. Cada nombre aparece cuando cabe en su territorio: acerca el mapa para ver los pequeños.</p><p class="hh" id="ihh" hidden>Hechos destacados</p><ul id="ihechos"></ul></div></div>
  <div id="index"></div>
  <p class="note">Las fronteras son aproximadas: en la Antigüedad pocas eran líneas fijas, y de muchos pueblos solo conocemos la arqueología o lo que contaron sus vecinos. Los nombres de los pueblos sin escritura son los que les dieron griegos, romanos o chinos, o los que les dan hoy los arqueólogos. Costas actuales.</p>
 </div></div>
@@ -125,8 +127,9 @@ function doPlace(){raf=0;const deep=full;full=false;const P=[[W-64,0,W,114],[0,H
  gp.selectAll('g').each(function(d){const [x,y]=T.apply(proj([d[1],d[2]]));const w=ctx.measureText(d[0]).width,b=[x-4,y-8,x+w+8,y+6];
   const ok=d[3]<=t&&x>0&&x+w<W&&y>8&&y<H-4&&!hit(b,P);if(ok)P.push(b);d3.select(this).attr('transform','translate('+x+','+y+')').attr('display',ok?null:'none');});
 }
+function showH(h){const u=$('ihechos');u.replaceChildren();(h||[]).forEach(t=>{const li=document.createElement('li');li.textContent=t;u.appendChild(li);});$('ihh').hidden=!(h&&h.length);}
 function pick(i,fly){sel=i;gz.selectAll('.reg').classed('on',(d,j)=>j===i);place();const r=feats[i].r;
- $('sw').style.background=r.c;$('iname').textContent=r.n;$('idesc').textContent=r.d;
+ $('sw').style.background=r.c;$('iname').textContent=r.n;$('idesc').textContent=r.d;showH(r.h);
  if(fly){const [[x0,y0],[x1,y1]]=path.bounds(feats[i]);const k=Math.min(18,0.8/Math.max((x1-x0)/W,(y1-y0)/H));svg.transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(Math.max(1,k)).translate(-(x0+x1)/2,-(y0+y1)/2));
   $('map').scrollIntoView({behavior:'smooth',block:'nearest'});}}
 function view(b){if(!b){svg.transition().duration(700).call(zoom.transform,d3.zoomIdentity);return;}
@@ -137,7 +140,7 @@ function index(){const z=D.zonas,seen=new Set();let h='';
   h+='<div class="zone"><h3>'+esc(z[k])+'</h3><div class="chips">'+it.map(([r,i])=>'<button data-i="'+i+'"><i style="background:'+esc(r.c)+'"></i>'+esc(r.n)+'</button>').join('')+'</div></div>';}
  $('index').innerHTML=h;}
 function setEra(e){era=e;sel=-1;$('t386').setAttribute('aria-pressed',e==='386');$('t80').setAttribute('aria-pressed',e==='80');
- $('iname').textContent='Toca una cultura';$('idesc').textContent='Los colores distinguen pueblos, reinos e imperios. Cada nombre aparece cuando cabe en su territorio: acerca el mapa para ver los pequeños.';$('sw').style.background='';
+ $('iname').textContent='Toca una cultura';$('idesc').textContent='Los colores distinguen pueblos, reinos e imperios. Cada nombre aparece cuando cabe en su territorio: acerca el mapa para ver los pequeños.';$('sw').style.background='';showH([]);
  if(svg)draw();if(location.hash!=='#'+e)history.replaceState(null,'','#'+e);}
 $('t386').onclick=()=>setEra('386');$('t80').onclick=()=>setEra('80');
 $('views').innerHTML=VIEWS.map((v,i)=>'<button data-v="'+i+'">'+v[0]+'</button>').join('');

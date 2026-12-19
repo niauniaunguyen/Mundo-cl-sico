@@ -15,3 +15,7 @@ Para regenerar:
 Las fronteras son aproximadas. Si un polígono sale invertido, `feat()` lo corrige.
 
 Rótulos: un nombre solo se muestra si cabe dentro de su territorio recortado y no pisa otro. Prueba con tres tamaños de letra y con una, dos o tres líneas. Al terminar el zoom, busca además un sitio en la parte visible del territorio.
+
+## Hechos destacados
+
+`hechos.js` guarda, para cada cultura y época, de 2 a 4 hechos breves. `gen.js` los añade a cada región (campo `h`) y avisa si falta alguna. Al tocar una cultura, el panel los muestra bajo «Hechos destacados».
