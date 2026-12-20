@@ -2414,6 +2414,29 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v466 (20/12) · Tarento en el año 80 (469) y correcciones
+- Nuevo módulo `469_tarentum_80.js` (`?tar80=0` lo apaga). Tarento era un destino sencillo (`SIMPLE_RO.tarentum`, 109) con `MF.tarentum` (316) encima. Se rehace según Estrabón VI 3, 1:
+  - Relieve propio (`tarShape`, sobre `sqMount`). El cuadrado mide 550 de semilado: la forma propia llega a 490 y se funde con la original hasta 550.
+    - El Mar Grande al sur (`tarZS`). El Mar Piccolo al norte, con dos senos y el estrecho entre ellos (`TAR_MP`).
+    - El canal de la boca al oeste (x −400), con un puente. El río Galeso, que desemboca en el segundo seno.
+  - Ajustes al destino sencillo:
+    - Fuera los montes, el templo y las casas genéricas. El ágora y el templo pasan a sus sitios, y las estelas de 109 se rehacen aquí con los mismos ids.
+    - `MF.tarentum.build` llama a `tar80`. El extra de 109 deja solo el muelle de los barcos (`r3Sea`). El objeto `r3:murex` pasa al taller de púrpura.
+    - El purpurario se coloca después de `buildSimple` (envoltura), que lo ponía en la llegada.
+  - `SQ_PATH_FIX` (envuelto) lleva los caminos de tierra al puente del canal y a la puerta del este.
+  - La acrópolis:
+    - El templo dórico arcaico, con sus columnas gruesas, y unas pocas ofrendas.
+    - Una muralla con puerta la separa de la ciudad.
+  - La parte habitada:
+    - El ágora espaciosa con pórticos y el Zeus de bronce de Lisipo (unos 22 m con el pedestal), el gimnasio con la pista cubierta y el teatro de cara al mar.
+    - El puerto en la laguna, con muelles, almacenes, barcos, barcas y redes.
+    - El taller de púrpura, con tinas, montones de conchas y lana teñida.
+  - Al este, dentro de la gran muralla, las tumbas entre huertos: naískoi (`tarNaiskos`) y tumbas de cámara. Fuera, junto al Galeso, ovejas «con abrigo».
+  - 19 estelas y 4 personajes (`QJ.h.tar`): pescador, tejedora, maestro de música e hijo de un veterano de Nerón. Informe: `tar80Report`.
+- Correcciones:
+  - 316: Tarento no fue «la única colonia de Esparta». Fabio «la tomó», no «la saqueó».
+  - Fuera el anfiteatro de 316, de fecha dudosa, y la muralla cuadrada.
+
 ## v465 (20/12) · Brundisium en el año 80 (468) y correcciones
 - Empieza la Regio II (Apulia et Calabria). Nuevo módulo `468_brundisium_80.js` (`?bru80=0` lo apaga). El mapa «Apulia et Calabria · Brundisium» (`apulia`, destino principal de 028) se rehace:
   - Relieve propio (`bruShape`, sobre `sqMount`). El cuadrado de este mapa mide 575 de semilado, no 650: la forma propia llega hasta 515 y se funde con la original hasta 575.

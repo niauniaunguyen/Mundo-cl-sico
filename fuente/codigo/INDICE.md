@@ -476,4 +476,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `466_pompeya_80.js` | 139 | POMPEYA EN EL AÑO 80 d.C. (20/12)  ·  ?pom80=0 vuelve al mapa anterior |
 | `467_neapolis_80.js` | 202 | NEÁPOLIS EN EL AÑO 80 d.C. (20/12)  ·  ?nea80=0 vuelve al mapa anterior |
 | `468_brundisium_80.js` | 182 | BRUNDISIUM EN EL AÑO 80 d.C. (20/12)  ·  ?bru80=0 vuelve al mapa anterior |
+| `469_tarentum_80.js` | 181 | TARENTO EN EL AÑO 80 d.C. (20/12)  ·  ?tar80=0 vuelve al mapa anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
