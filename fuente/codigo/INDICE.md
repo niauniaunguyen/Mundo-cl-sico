@@ -472,4 +472,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `462_praeneste_80.js` | 172 | PRENESTE EN EL AÑO 80 d.C. (20/12)  ·  ?pra80=0 vuelve a la Preneste anterior |
 | `463_nemi_80.js` | 94 | EL SANTUARIO DE DIANA EN NEMI, AÑO 80 d.C. (20/12)  ·  ?nem80=0 vuelve al Nemi anterior |
 | `464_capua_80.js` | 118 | CAPUA EN EL AÑO 80 d.C. (20/12)  ·  ?cap80=0 vuelve a la Capua anterior |
+| `465_cumas_80.js` | 157 | CUMAS Y BAYAS EN EL AÑO 80 d.C. (20/12)  ·  ?cum80=0 vuelve al mapa anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

@@ -15,7 +15,7 @@ function colonoBuild(){if(MODE!=='atenas')return;const f=findFree(ACADEMY.x+330,
 // ---- añadidos a destinos que ya existen
 {const w=(id,fn)=>{const o=SIMPLE_RO[id];if(!o)return;const ex=o.extra;o.extra=function(I){if(ex)ex.call(this,I);try{fn(I);}catch(e){console.warn('bosque '+id,e);}};};
  // el Averno: encinar oscuro alrededor del lago y la rama de oro
- w('cumae',I=>{const L={x:I.x+60,z:I.z-60};groveIn(I,L.x,L.z,300,300,260,{holm:4,oak:1,laurel:1},41.3,(x,z)=>Math.hypot(x-L.x,z-L.z)<52);
+ w('cumae',I=>{const L={x:I.x+60,z:I.z-60};groveIn(I,L.x,L.z,300,300,260,{holm:4,oak:1,laurel:1},41.3,(x,z)=>Math.hypot(x-L.x,z-L.z)<52||(typeof cumSkip==='function'&&cumSkip(x,z)));
    const rx=L.x-30,rz=L.z-82,ry=terrainH(rx,rz);if(GLB.ok)placeModules('T_olive',[{x:rx,y:ry,z:rz,a:0.4,sx:2.0,sy:1.9,sz:2.0,cf:new THREE.Color('#33482b')}],{far:1600});addCirc(rx,rz,1.2);
    const gm=new THREE.MeshBasicMaterial({color:'#f2c84a'}),g=grp(rx+1.2,ry+3.1,rz+0.4,0.6);const st=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.05,1.3,5),gm);st.rotation.z=1.1;g.add(st);
    for(let k=0;k<7;k++){const lf=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.22,4),gm);lf.position.set(-0.5+k*0.15,0.15+((k%2)?0.08:-0.04),0);lf.rotation.z=k%2?0.6:-0.6;g.add(lf);}

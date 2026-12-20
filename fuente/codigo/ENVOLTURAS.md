@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-495 funciones ampliadas, 959 capas.
+495 funciones ampliadas, 960 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -32,6 +32,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `interact` | `042_entrada.js` | 6 | `127`:138 · `168`:44 · `175`:64 · `248`:18 · `271`:20 · `338`:40 |
 | `legStart` | `210_mas_leyendas.js` | 6 | `237`:92 · `240`:58 · `253`:32 · `254`:121 · `280`:195 · `290`:111 |
 | `placeCamera` | `040_caballo.js` | 6 | `227`:117 · `337`:153 · `338`:43 · `414`:118 · `439`:145 · `440`:98 |
+| `sqMount` | `012_escenarios_cuadrados.js` | 6 | `273`:45 · `461`:29 · `462`:38 · `463`:16 · `464`:20 · `465`:58 |
 | `answer` | `015_dialogo.js` | 5 | `091`:38 · `092`:46 · `148`:58 · `154`:11 · `180`:22 |
 | `checkZone` | `014_hud.js` | 5 | `105`:502 · `204`:192 · `275`:62 · `289`:207 · `900`:310 |
 | `chunked` | `005_modelos_de_blender.js` | 5 | `155`:21 · `182`:51 · `182`:97 · `183`:58 · `215`:13 |
@@ -41,7 +42,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `legWin` | `210_mas_leyendas.js` | 5 | `240`:71 · `253`:49 · `254`:127 · `280`:202 · `290`:93 |
 | `pdData` | `162_panel_docente.js` | 5 | `166`:46 · `169`:21 · `180`:28 · `343`:184 · `428`:105 |
 | `regionName` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `082`:49 · `084`:9 · `105`:503 · `275`:63 · `900`:311 |
-| `sqMount` | `012_escenarios_cuadrados.js` | 5 | `273`:45 · `461`:29 · `462`:38 · `463`:16 · `464`:20 |
 | `toast` | `014_hud.js` | 5 | `120`:132 · `128`:68 · `173`:8 · `200`:37 · `226`:113 |
 | `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:184 · `396`:34 · `400`:47 |
 | `bpTick` | `184_personajes_blender.js` | 4 | `214`:119 · `217`:32 · `370`:53 · `405`:11 |

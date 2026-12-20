@@ -2414,6 +2414,25 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v462 (20/12) · Cumas y Bayas en el año 80 (465) y correcciones
+- Nuevo módulo `465_cumas_80.js` (`?cum80=0` lo apaga). El mapa estaba tierra adentro; ahora tiene la geografía real comprimida (`cumShape`, sobre `sqMount`):
+  - Mar al oeste y bahía al sureste.
+  - Acrópolis de Cumas con dos terrazas y rampas: templos de Apolo y de Júpiter, y la pared de la galería de la Sibila con su `egxObj` «r3:sibila».
+  - Ciudad baja amurallada: foro, Capitolio, templo del foro, casas y el anfiteatro fuera de la muralla.
+  - Monte Grillo con las dos bocas del túnel de Cocceyo (no se recorre).
+  - Cráter del Averno abierto al sur, con el lago y casas del antiguo arsenal; el canal hasta el Lucrino tiene un puente (`addPlat`).
+  - Criaderos de ostras en el Lucrino y el dique de la Vía Herculánea.
+  - Bayas: terrazas de las termas, la gran cúpula y el palacio arriba; villas y viveros en el mar.
+  - Miseno, con la flota (`makeShip`).
+- La llegada pasa al este (`o.arr`), por donde se viene de Neápolis y Puteoli.
+- 16 estelas (la del Averno conserva el id `averno`) y 4 personajes (`QJ.h.cum`: ostrero, bañera, marinero de Miseno y guía de la gruta). Informe de la prueba: `cum80Report`.
+- El bosque del Averno (125) no planta en caminos ni orillas (`cumSkip`). Suelo de tierra y sin briznas dentro de la muralla (`GR_URB`).
+- Correcciones:
+  - 109: el viaje decía «por la Vía Apia y la Domiciana», pero la Domiciana es del 95. Ahora: Vía Apia hasta Capua y Vía Campana hasta Puteoli.
+  - Cumas fundada «hace casi ocho siglos» → «más de ocho».
+  - Se apagan el extra de 109 (lago de 40 m dentro de otro mapa, cuatro cúpulas genéricas) y el de 315.
+- Lo que no sale porque es posterior al 80: la Vía Domiciana y el Arco Felice, los «templos» de Venus, de Diana y del Averno (son termas del siglo II), las termas del foro.
+
 ## v461 (20/12) · Capua en el año 80 (464) y correcciones
 - Nuevo módulo `464_capua_80.js` (`?cap80=0` lo apaga):
   - Ciudad en cuadrícula dentro de una muralla rectangular con cuatro puertas, en la llanura allanada a 12 m. La Via Appia la cruza de oeste a este y sale hacia Caudio; al sur, la calzada a Neápolis.
