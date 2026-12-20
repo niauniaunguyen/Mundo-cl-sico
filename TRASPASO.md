@@ -2376,3 +2376,23 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 28 estelas con fuentes; unas 115 casas (PSRC) y 4 personajes inventados con diálogo (`QJ.h.ost`): barquero lenunculario, codicario, guardia de la cohorte y pontífice de Vulcano.
 - **Errores corregidos**: dos teatros (109 y 317) → uno; la estela de 317 ponía mosaicos en el 80; «suelos levantados» en `ostia_horrea`; el templo genérico «de Vulcano» (sitio desconocido) quitado; las 50 casas genéricas (`houses:-1`) quitadas. `ostia_corporaciones` y `ost_teatro` se conservan (misiones) con texto corregido.
 - Informe de la prueba: `ost80Report`.
+
+
+## v458 (20/12) · Tíbur del año 80 (461) y correcciones
+- **461** (`?tib80=0`): Tíbur rehecha con su relieve real, comprimido. La ciudad está en una meseta unos 34 m sobre la llanura de Roma (en la realidad, más de 100). El relieve se cambia con una envoltura de `sqMount`, que va antes del cauce de los ríos.
+  - Las alturas se miden desde `TIB_REF = 180`: el juego ya daba a Tíbur unos 180 m de altitud de base.
+  - El Anio llega del este al nivel de la meseta, cae en una cascada (láminas de agua y espuma) a una garganta al norte de la ciudad y sale a la llanura hacia el suroeste.
+  - **Santuario de Hércules Vencedor:** terraza sobre arcos al borde de la meseta, con pórticos de dos pisos en tres lados, teatro y templo octástilo. Tiene una rampa de la Via Tiburtina con galería cubierta (la via tecta; licencia: va junto a la terraza, no por debajo).
+  - **Acrópolis y foro:** en la acrópolis, el templo redondo y el templo rectangular jónico. En el foro, la basílica, la mensa ponderaria y el Augusteum.
+  - **Defensas:** una muralla solo en el lado este, con la puerta de la Via Valeria.
+  - **En la llanura:** el puente Lucano (con plataforma), el mausoleo de los Plaucios, las canteras de travertino con bloques y un carro, las aguas Albulas y un tramo de arcos de acueducto.
+  - Al otro lado de la garganta, la villa atribuida a Quintilio Varo sobre su terraza.
+  - **Barrio:** unas 110 casas, casi la mitad de atrio.
+  - Se reutilizan los constructores de 460 y sus contadores se separan al terminar.
+  - 15 estelas con fuentes y 4 personajes con diálogo (`QJ.h.tib`): el guardián del templo de Hércules, la guardiana de la acrópolis, un carretero de travertino y un hortelano.
+- **Correcciones:**
+  - Había dos templos redondos (109 y 315); ahora queda uno. 109 y 315 se apagan cuando 461 está activo.
+  - Se quitan el río recto de norte a sur, las montañas genéricas y las 30 casas genéricas.
+  - En `tibur_travertino`, el transporte de la piedra pasa a ser «en carros por la Vía Tiburtina y en barcas por el Anio», según Estrabón.
+  - En 112, el cantero ya no habla de «Hércules Saxano»: ese culto está atestiguado en canteras del Rin, no en Tíbur.
+- Informe de la prueba: `tib80Report`.

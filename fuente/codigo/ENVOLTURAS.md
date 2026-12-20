@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-495 funciones ampliadas, 955 capas.
+495 funciones ampliadas, 956 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -161,6 +161,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `rwDiscover` | `077_game_feel_3.js` | 2 | `226`:119 · `337`:120 |
 | `sfxCoin` | `004_sonido_sintesis_sin_archivos.js` | 2 | `077`:24 · `337`:122 |
 | `spMenu` | `088_los_espiritus.js` | 2 | `090`:112 · `091`:54 |
+| `sqMount` | `012_escenarios_cuadrados.js` | 2 | `273`:45 · `461`:29 |
 | `startGame` | `900_creta_y_arranque.js` | 2 | `219`:225 · `227`:156 |
 | `swLand` | `105_mar_abierto.js` | 2 | `106`:81 · `288`:276 |
 | `swRow` | `105_mar_abierto.js` | 2 | `106`:97 · `288`:245 |
@@ -449,7 +450,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `showArticle` | `019_biblioteca.js` | 1 | `167`:46 |
 | `spAct` | `088_los_espiritus.js` | 1 | `150`:20 |
 | `spSetup` | `088_los_espiritus.js` | 1 | `900`:396 |
-| `sqMount` | `012_escenarios_cuadrados.js` | 1 | `273`:45 |
 | `stadiumG` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `324`:70 |
 | `startQuiz` | `015_dialogo.js` | 1 | `087`:74 |
 | `startStory` | `044_modo_historia.js` | 1 | `111`:137 |

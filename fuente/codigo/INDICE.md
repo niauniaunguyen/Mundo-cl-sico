@@ -320,7 +320,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `312_mapas_fieles.js` | 163 | MAPAS FIELES: KIT Y PRIMERA TANDA (30/11)<br>PRIMERA TANDA: modo Atenas (386 a.C.) |
 | `313_mapas_fieles_2.js` | 74 | MAPAS FIELES: SEGUNDA TANDA (30/11, modo Atenas) |
 | `314_mapas_fieles_3.js` | 95 | MAPAS FIELES: TERCERA TANDA (30/11, modo Atenas) |
-| `315_mapas_fieles_roma.js` | 147 | MAPAS FIELES: MODO ROMA (80 d.C.), PRIMERA TANDA (30/11) |
+| `315_mapas_fieles_roma.js` | 148 | MAPAS FIELES: MODO ROMA (80 d.C.), PRIMERA TANDA (30/11) |
 | `316_mapas_fieles_roma_2.js` | 96 | MAPAS FIELES: MODO ROMA, SEGUNDA TANDA (30/11): prioridad media |
 | `317_mapas_fieles_roma_3.js` | 89 | MAPAS FIELES: MODO ROMA, TERCERA TANDA (30/11): resto de ciudades y paisajes |
 | `318_mapas_fieles_4.js` | 91 | MAPAS FIELES: CUARTA TANDA (30/11, modo Atenas): santuarios, paisajes y Creta |
@@ -468,4 +468,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `458_optimizacion_u.js` | 95 | OPTIMIZACIÓN U (19/12): lo que quedaba de la revisión de la v453, medido antes de tocar |
 | `459_personajes_historicos_u.js` | 245 | PERSONAJES HISTÓRICOS U (19/12): diez más en cada modo |
 | `460_ostia_80.js` | 235 | OSTIA EN EL AÑO 80 d.C. (19/12)  ·  ?ost80=0 vuelve a la Ostia anterior |
+| `461_tibur_80.js` | 146 | TÍBUR EN EL AÑO 80 d.C. (20/12)  ·  ?tib80=0 vuelve al Tíbur anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

@@ -22,7 +22,8 @@ const R_=(a,m,n)=>({a,m,n});
 
 // ---- TÍBUR: el templo redondo sobre las cascadas y Hércules Vencedor
 MF.tibur={mode:'roma',
- build(I){const p=rRound(I,-120,-160,{r:7,name:'Templo de Vesta (o de la Sibila)'});rTemple(I,p[0]+26,p[1],{W:12,L:20,nW:4,name:'Templo de Tiburno'});
+ build(I){if(typeof TIB80!=='undefined'&&TIB80.on){tib80(I);return;}   // la Tíbur del año 80: 461_tibur_80.js
+  const p=rRound(I,-120,-160,{r:7,name:'Templo de Vesta (o de la Sibila)'});rTemple(I,p[0]+26,p[1],{W:12,L:20,nW:4,name:'Templo de Tiburno'});
   {const[x,z]=mfW(I,p[0]-10,p[1]-34);const w=new THREE.Mesh(new THREE.PlaneGeometry(14,30),new THREE.MeshPhongMaterial({color:'#dfeef0',transparent:true,opacity:0.8,side:THREE.DoubleSide}));w.position.set(x,terrainH(x,z)-4,z);scene.add(w);}
   const h=mfFit(I,180,120,60);mfWall(I,[[h[0]-60,h[1]-45],[h[0]+60,h[1]-45],[h[0]+60,h[1]+45],[h[0]-60,h[1]+45]],{h:8,noTowers:true,col:'#d9cfb6',gates:[[h[0],h[1]+45]]});rTemple(I,h[0],h[1]-15,{W:24,L:40,nW:8,colH:11,name:'Templo de Hércules Vencedor'});
   mfStele('tib_sibila','Sobre las cascadas','TIBVR','Al borde del precipicio del Anio se alza un templo redondo de columnas corintias, de hacia el 80 a.C., junto a otro rectangular; la tradición lo atribuye a la Sibila de Tíbur, Albunea. Abajo, el río cae en cascadas. En la otra punta de la ciudad, el enorme santuario de Hércules Vencedor, con su templo, su teatro y su gran plaza sobre arcos. La villa de Adriano todavía no existe: se empezará hacia el 118.',p[0]+10,p[1]+30,I,R_(['Horacio, Odas I 7, 12-14','Estrabón V 3, 11','Suetonio, Augusto 72'],['F. Coarelli, Lazio (Guide archeologiche Laterza)'],['La villa Adriana es posterior.']));}};
