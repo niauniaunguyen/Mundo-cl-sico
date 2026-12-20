@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-495 funciones ampliadas, 960 capas.
+496 funciones ampliadas, 962 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -25,6 +25,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `dzReport` | `151_diez_ideas.js` | 8 | `154`:17 · `158`:43 · `162`:10 · `166`:44 · `169`:18 · `180`:27 · `192`:62 · `428`:106 |
 | `sail` | `016_viajes_en_barco.js` | 8 | `090`:99 · `091`:35 · `099`:114 · `151`:59 · `257`:35 · `260`:81 · `271`:55 · `421`:10 |
 | `renderOpts` | `015_dialogo.js` | 7 | `151`:23 · `166`:27 · `170`:37 · `175`:45 · `175`:79 · `335`:112 · `437`:86 |
+| `sqMount` | `012_escenarios_cuadrados.js` | 7 | `273`:45 · `461`:29 · `462`:38 · `463`:16 · `464`:20 · `465`:58 · `466`:36 |
 | `eduEntries` | `099_para_aprender_y_ensenar.js` | 6 | `100`:131 · `101`:71 · `102`:27 · `105`:504 · `106`:197 · `335`:156 |
 | `fareOf` | `016_viajes_en_barco.js` | 6 | `052`:509 · `090`:102 · `091`:52 · `097`:70 · `202`:60 · `235`:102 |
 | `gfTick` | `062_game_feel.js` | 6 | `000`:18 · `264`:115 · `274`:93 · `276`:137 · `280`:265 · `281`:76 |
@@ -32,7 +33,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `interact` | `042_entrada.js` | 6 | `127`:138 · `168`:44 · `175`:64 · `248`:18 · `271`:20 · `338`:40 |
 | `legStart` | `210_mas_leyendas.js` | 6 | `237`:92 · `240`:58 · `253`:32 · `254`:121 · `280`:195 · `290`:111 |
 | `placeCamera` | `040_caballo.js` | 6 | `227`:117 · `337`:153 · `338`:43 · `414`:118 · `439`:145 · `440`:98 |
-| `sqMount` | `012_escenarios_cuadrados.js` | 6 | `273`:45 · `461`:29 · `462`:38 · `463`:16 · `464`:20 · `465`:58 |
 | `answer` | `015_dialogo.js` | 5 | `091`:38 · `092`:46 · `148`:58 · `154`:11 · `180`:22 |
 | `checkZone` | `014_hud.js` | 5 | `105`:502 · `204`:192 · `275`:62 · `289`:207 · `900`:310 |
 | `chunked` | `005_modelos_de_blender.js` | 5 | `155`:21 · `182`:51 · `182`:97 · `183`:58 · `215`:13 |
@@ -193,6 +193,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `atUpdate` | `085_mirar_con_atencion.js` | 1 | `100`:154 |
 | `avnModel` | `242_aves_nuevas.js` | 1 | `351`:52 |
 | `bark` | `015_dialogo.js` | 1 | `345`:336 |
+| `bioOf` | `222_biomas.js` | 1 | `466`:137 |
 | `birdMesh` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `242`:22 |
 | `boatExit` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:500 |
 | `boatTick` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:499 |

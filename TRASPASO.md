@@ -2414,6 +2414,23 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v463 (20/12) · Pompeya en el año 80 (466) y correcciones
+- Nuevo módulo `466_pompeya_80.js` (`?pom80=0` lo apaga). En el año 80 Pompeya está enterrada, así que el mapa muestra la llanura de pómez (`pomShape`, sobre `sqMount`):
+  - El Vesubio al noroeste, con la cima rota y humo. Antes estaba al nordeste.
+  - Lo que asoma de la ciudad: cabezas de muros en manzanas, torres de la muralla, la parte alta del teatro, el borde del anfiteatro, las columnas del templo de Júpiter y las tumbas de la puerta de Herculano.
+  - El hueco excavado junto al foro baja hasta la calle (rampa al este, paredes con puertas, escaleras de mano). Su estela `pom_hueco` es la más cercana al centro, así que los grafitos de 324 quedan dentro del hueco.
+  - Campamento de los curadores de Tito: tiendas, mesa con tablillas, groma, tablón y carros.
+  - El Sarno atascado, con una charca; el mar al suroeste; la colina de Estabias con villas medio enterradas.
+  - Árboles muertos y cepas.
+  - Colores de pómez y ceniza (`o.tint`) y sin briznas verdes en todo el mapa (`GR_URB`).
+  - El mapa cuenta como `desert` (ni árboles verdes ni hierba) y queda fuera de los biomas de 222 (`bioOf` devuelve null): antes los biomas volvían a pintar hierba encima de la ceniza. Los grises tienen g < 0,93·r con margen, para que el sombreador no los tome por hierba.
+- 14 estelas y 4 personajes (`QJ.h.pom`: escribano de los curadores, recogedora de pómez, viñadora de Nuceria, barquero de Surrento). Informe de la prueba: `pom80Report`.
+- Correcciones:
+  - Se apagan el extra de 109 (tejas y columnas sueltas, el Vesubio en el lado equivocado) y el de 315.
+  - `pompeya_ceniza`: «a seis metros… y miles de personas» → «cuatro o seis metros; la mayoría huyó en las primeras horas».
+  - `plinio_viejo`: frase de la muerte suavizada.
+  - La fecha de la erupción (24 de agosto, o quizá otoño) tiene su propia estela; el hallazgo de 2018 se cuenta como nota de hoy.
+
 ## v462 (20/12) · Cumas y Bayas en el año 80 (465) y correcciones
 - Nuevo módulo `465_cumas_80.js` (`?cum80=0` lo apaga). El mapa estaba tierra adentro; ahora tiene la geografía real comprimida (`cumShape`, sobre `sqMount`):
   - Mar al oeste y bahía al sureste.
