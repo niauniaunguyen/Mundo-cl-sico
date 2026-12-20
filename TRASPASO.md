@@ -2414,6 +2414,31 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v467 (20/12) · Paestum en el año 80 (470)
+- Nuevo módulo `470_paestum_80.js` (`?pae80=0` lo apaga). Paestum era un destino principal (028, bloque `lucania`) con `MF.lucania` (317) encima. El bloque de 028 queda tras `if(PAE80.on)`, y `MF.lucania.build` queda vacío. `paePre` (envuelve `defineRomaDests`) quita las explanadas `I.sanct` e `I.town` y las rehace como objetos.
+  - El mapa está girado: el mar (de verdad al oeste) queda al sur. El norte de verdad queda al oeste del mapa.
+  - Relieve propio (`paeShape`, sobre `sqMount`). El cuadrado mide 600 de semilado: la forma propia llega a 540.
+    - El banco de travertino de la ciudad, un poco más alto. Las colinas del interior al norte. La costa en z ≈ 300.
+    - El Silaro al oeste (`PAE_SELE`) y el Salso al este (`PAE_SALSO`). La marisma junto a la boca del Salso (`paeMarsh`), con charcas y cañas.
+  - `SQ_PATH_FIX` (envuelto, `PAE_ROUTES`):
+    - El camino de Campania sale por la puerta Áurea y cruza el puente del Silaro.
+    - El del interior sale por la puerta Sirena.
+    - Los del sur salen por la puerta de la Justicia y cruzan el puente del Salso.
+  - La ciudad:
+    - La muralla irregular (`PAE_WALL`), con cuatro puertas y torres.
+    - La Vía Sacra, de puerta a puerta.
+    - El santuario de Hera, con su recinto, los dos templos (`temple` rot 0, a tamaño real), altares, exvotos y estatua.
+    - El templo de Atenea con su altar y su recinto.
+    - El foro, con pórticos, tiendas y puestos. El templo del foro («de la Paz») y el comicio con gradas.
+    - El anfiteatro, la piscina, el heroon cerrado, calles en cuadrícula y casas.
+  - Fuera:
+    - Los rosales a los dos lados del camino de la puerta Marina, con un puesto de rosas.
+    - Barcas en la playa y tumbas en los caminos.
+    - El Hereo del Silaro (templo, altar y tesoro), mucho más cerca que en la realidad.
+    - Ovejas en la llanura.
+  - 164 casas. 22 estelas: se conservan los ids `templos_paestum`, `posidonia`, `rosas_paestum` y `brucio`. `NPC_POS.hostilia` queda junto al puesto de rosas.
+  - 4 personajes (`QJ.h.pae`): coronero, alfarero de exvotos, guardián del Hereo y veterano de la flota de Miseno. Ninguno repite lo que cuenta Hostilia. Informe: `pae80Report`.
+
 ## v466 (20/12) · Tarento en el año 80 (469) y correcciones
 - Nuevo módulo `469_tarentum_80.js` (`?tar80=0` lo apaga). Tarento era un destino sencillo (`SIMPLE_RO.tarentum`, 109) con `MF.tarentum` (316) encima. Se rehace según Estrabón VI 3, 1:
   - Relieve propio (`tarShape`, sobre `sqMount`). El cuadrado mide 550 de semilado: la forma propia llega a 490 y se funde con la original hasta 550.

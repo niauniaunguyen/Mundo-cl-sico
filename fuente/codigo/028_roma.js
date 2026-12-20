@@ -205,7 +205,8 @@ function buildRomaDests(){
    romaArrive(I,'Brundisium');NPC_POS.pactumeio=[sh[0]-10,sh[1]-6,Math.PI/2];
    romaVillagers(I,t.x,t.z+10,5,['Mañana zarpa una nave a Dirraquio, si el viento lo permite.','Mis ovejas pasan el verano en los montes del Samnio y el invierno aquí.','Ennio era de por aquí: hablaba tres lenguas y decía que tenía tres corazones.','Aquí desembarcan todos los que vuelven de Grecia contando maravillas.']);}
   // ---------------------------------------- III. Lucania et Bruttii: Paestum
-  {const I=G('lucania'),s=I.sanct,t=I.town;
+  if(typeof PAE80!=='undefined'&&PAE80.on){try{pae80(G('lucania'));}catch(e){PAE80.err='mapa: '+String(e.message||e).slice(0,80);}}
+  else {const I=G('lucania'),s=I.sanct,t=I.town;
    temple({name:'Templo de Hera (el más antiguo)',x:s.x-60,z:s.z+20,rot:Math.PI/2,W:24.5,L:54.3,nW:9,nL:18,colD:1.45,colH:6.4,gy:s.h,roofMat:M.tile,cella:{w:13,l:34,door:3}});
    temple({name:'Segundo templo de Hera',x:s.x+10,z:s.z+20,rot:Math.PI/2,W:24.3,L:59.9,nW:6,nL:14,colD:2,colH:8.9,gy:s.h,roofMat:M.tile,cella:{w:13,l:36,door:3,antis:4,antisCols:true}});
    temple({name:'Templo de Atenea',x:s.x+30,z:s.z-120,rot:Math.PI/2,W:14.5,L:32.9,nW:6,nL:13,colD:1.25,colH:6.1,gy:s.h,roofMat:M.tile,cella:{w:8,l:18,door:2.6}});
