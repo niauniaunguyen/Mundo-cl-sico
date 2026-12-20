@@ -35,7 +35,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `025_roma.js` | 42 | ROMA: lugares (estelas) |
 | `026_roma.js` | 154 | ROMA: constructores |
 | `027_roma.js` | 123 | ROMA: destinos de viaje (año 80 d.C.)<br>HISPANIA URBANA: piezas para reconstruir las ciudades (acueductos, puentes largos, circos) |
-| `028_roma.js` | 472 | ROMA: la domus visitable del Celio |
+| `028_roma.js` | 473 | ROMA: la domus visitable del Celio |
 | `029_roma.js` | 438 | ROMA: construcción del mundo |
 | `030_roma.js` | 178 | ROMA: barrios, densidad y muralla |
 | `031_roma.js` | 179 | ROMA: decoración según las reconstrucciones |
@@ -321,7 +321,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `313_mapas_fieles_2.js` | 74 | MAPAS FIELES: SEGUNDA TANDA (30/11, modo Atenas) |
 | `314_mapas_fieles_3.js` | 95 | MAPAS FIELES: TERCERA TANDA (30/11, modo Atenas) |
 | `315_mapas_fieles_roma.js` | 148 | MAPAS FIELES: MODO ROMA (80 d.C.), PRIMERA TANDA (30/11) |
-| `316_mapas_fieles_roma_2.js` | 96 | MAPAS FIELES: MODO ROMA, SEGUNDA TANDA (30/11): prioridad media |
+| `316_mapas_fieles_roma_2.js` | 97 | MAPAS FIELES: MODO ROMA, SEGUNDA TANDA (30/11): prioridad media |
 | `317_mapas_fieles_roma_3.js` | 89 | MAPAS FIELES: MODO ROMA, TERCERA TANDA (30/11): resto de ciudades y paisajes |
 | `318_mapas_fieles_4.js` | 91 | MAPAS FIELES: CUARTA TANDA (30/11, modo Atenas): santuarios, paisajes y Creta |
 | `319_chromebook_4.js` | 54 | CHROMEBOOK, CUARTA RONDA (4/12): 15 imágenes/s en un Chromebook real |
@@ -473,5 +473,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `463_nemi_80.js` | 94 | EL SANTUARIO DE DIANA EN NEMI, AÑO 80 d.C. (20/12)  ·  ?nem80=0 vuelve al Nemi anterior |
 | `464_capua_80.js` | 118 | CAPUA EN EL AÑO 80 d.C. (20/12)  ·  ?cap80=0 vuelve a la Capua anterior |
 | `465_cumas_80.js` | 157 | CUMAS Y BAYAS EN EL AÑO 80 d.C. (20/12)  ·  ?cum80=0 vuelve al mapa anterior |
-| `466_pompeya_80.js` | 138 | POMPEYA EN EL AÑO 80 d.C. (20/12)  ·  ?pom80=0 vuelve al mapa anterior |
+| `466_pompeya_80.js` | 139 | POMPEYA EN EL AÑO 80 d.C. (20/12)  ·  ?pom80=0 vuelve al mapa anterior |
+| `467_neapolis_80.js` | 202 | NEÁPOLIS EN EL AÑO 80 d.C. (20/12)  ·  ?nea80=0 vuelve al mapa anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

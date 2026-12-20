@@ -7,7 +7,8 @@ function rCone(I,dx,dz,r,h,col){const[x,z]=mfW(I,dx,dz),m=new THREE.Mesh(new THR
 
 // ---- CAMPANIA: Neápolis griega y Puteoli, el gran puerto
 MF.campania={mode:'roma',
- build(I){for(let i=0;i<3;i++){const[x,z]=mfW(I,-150,-70+i*28);box(150,0.12,5,mfMat('#a89a80'),x,terrainH(x,z)+0.08,z);}
+ build(I){if(typeof NEA80!=='undefined'&&NEA80.on)return;   // 467 hace Neápolis entera (Puteoli queda al otro lado del túnel)
+  for(let i=0;i<3;i++){const[x,z]=mfW(I,-150,-70+i*28);box(150,0.12,5,mfMat('#a89a80'),x,terrainH(x,z)+0.08,z);}
   for(let i=0;i<6;i++){const[x,z]=mfW(I,-330+i*22,150);const y=0.5;box(8,6,8,mfMat('#bcae90'),x,y+1,z);if(i<5)box(14,2,8,mfMat('#bcae90'),x+11,y+4.5,z);}
   rAmphi(I,-300,40,46,36,'Anfiteatro Flavio de Puteoli');{const p=mfFit(I,-250,-40,20);mfBuilding(I,p[0],p[1],34,34,6,0,'Macellum de Puteoli','#d8ccb0');}
   mfStele('cam_puteoli','El puerto de Roma antes de Ostia','PVTEOLI','Neápolis conserva su plano griego: tres calles largas, las plateias, cortadas por muchas estrechas, y aún se habla griego en sus fiestas. Al lado, Puteoli ha sido durante dos siglos el gran puerto de Roma: aquí llegaban los barcos del trigo de Alejandría, y su muelle sobre pilares con arcos es famoso. Vespasiano le está construyendo un anfiteatro para unas cuarenta mil personas.',-260,80,I,R_(['Estrabón V 4, 6-7','Séneca, Cartas 77, 1','Hechos 28, 13'],['C. Gialanella, Pozzuoli (Guide archeologiche)']));}};

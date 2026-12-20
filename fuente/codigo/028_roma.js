@@ -174,7 +174,8 @@ function buildRomaDests(){
   for(const I of ISLANDS)if(!I.mesh)buildIslandMesh(I);
   const G=id=>ISLANDS.find(I=>I.id===id);
   // ---------------------------------------- I. Latium et Campania: Neápolis y el Vesubio
-  {const I=G('campania'),t=I.town;
+  if(typeof NEA80!=='undefined'&&NEA80.on){try{nea80(G('campania'));}catch(e){NEA80.err='nea80: '+String(e.message||e).slice(0,80);console.warn('neapolis',e);}}   // 467: Neápolis del año 80
+  else{const I=G('campania'),t=I.town;
    plume(I.x+250,232,I.z-170,14,60);
    theatre({x:t.x-30,z:t.z-50,rot:Math.PI,R0:10,R1:30,H:14,name:'Teatro de Neápolis',noPlays:true});
    romanTemple({x:t.x+30,z:t.z-10,rot:Math.PI,W:16,L:26,pod:3,colD:1,colH:9,nW:6,deep:2,name:'Templo de los Dioscuros'});

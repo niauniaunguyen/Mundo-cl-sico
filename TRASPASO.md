@@ -2414,6 +2414,27 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v464 (20/12) · Neápolis en el año 80 (467) y correcciones
+- Nuevo módulo `467_neapolis_80.js` (`?nea80=0` lo apaga). El mapa «Latium et Campania · Neápolis» (`campania`, destino principal de 028) se rehace:
+  - Relieve propio (`neaShape`, sobre `sqMount`): meseta de la ciudad (`neaHC`) que baja hacia el mar; Capodimonte al norte, con un valle para el camino de Capua y un corte en la toba; Posilipo al oeste; Pizzofalcone y el islote de Megaride; el Sebeto entre pantanos; la ensenada del puerto; el Vesubio en la esquina sureste.
+  - El Vesubio no puede ir más lejos: pasado el borde (650) empieza el cuadrado vecino, el de Pompeya.
+  - `neaPre` (envuelve `defineRomaDests`) quita los allanados viejos (`I.town`, `I.pomp`, `I.tomb`) y el monte del Vesubio cercano. `I.town` pasa a ser un objeto suelto en el ágora (18,−5), porque 071, 072, 073 y 076 colocan cosas a su lado.
+  - Ciudad en cuadrícula: tres plateias (z −170, −60, 50), 17 callejones cada 36 m y muralla con cinco puertas. Ágora con pórticos, fuente, puestos y macellum con tholos. Al norte de la plateia del medio: templo de los Dioscuros, odeón y teatro. Además, unas termas y 367 casas.
+  - Fuera: el puerto con muelles, almacenes, barcos y barcas; los Sebastá (templo y pórtico con las listas); casas en Pizzofalcone; la villa de Lúculo en Megaride; la Crypta Neapolitana con la tumba de Virgilio; las tumbas talladas de la colina y las del camino de Capua; los arcos del acueducto de Serino; puentes sobre el Sebeto.
+  - Caminos a las seis salidas (`edgeSlots('campania')`).
+  - La Crypta no se puede recorrer. Un corte estrecho para el túnel no sobrevive: la rejilla del terreno es de 8 m y 185 suaviza las pendientes, así que el camino acababa subiendo por encima. Ahora la boca del túnel es una fachada al pie de Posilipo (`NEA80.cry`), y el camino de Cumas cruza la colina por un collado (z −172), como la vieja via per colles. La estela lo cuenta como licencia.
+  - Color: tierra dentro de la muralla y ceniza en el Vesubio (`neaCol`). Se aplica en `I.tint` y otra vez después de los biomas de 222 (envoltura exterior de `buildIslandMesh`).
+  - Zonas sin árboles: `NEA80.res` se mete en `footprints` solo mientras `destTrees` planta este mapa. Una huella grande fija es peligrosa: 030 la marcaría en la rejilla de caminos, 151 haría creer que estás bajo techo, etc.
+  - 20 estelas y 4 personajes (`QJ.h.nea`: efebo, refugiada de Herculano, piloto alejandrino, citaredo). Informe: `nea80Report`.
+- Cambios en otros módulos:
+  - 028: el bloque de Neápolis llama a `nea80` cuando está encendido.
+  - 316: `MF.campania` se apaga. El anfiteatro de Puteoli estaba en este mapa; su estela `cam_puteoli` pasa a la boca del túnel, sin las «cuarenta mil personas».
+  - 438: el campamento de refugiados va fuera de la muralla, al este (`NEA_C.camp`).
+- Correcciones:
+  - El Vesubio estaba a unos cuatrocientos metros de la ciudad, y a su lado había una Pompeya de piezas sueltas. Pompeya ya tiene su propio mapa.
+  - La estela `pompeya` (la buscan la misión de 305 y la clase de 416) pasa al mapa de Pompeya (466). Antes decía que Tito «ha dado a los damnificados los bienes de los muertos sin herederos»; ahora dice que se usan para reconstruir las ciudades (Suetonio, Tito 8, 4).
+  - La tumba de Virgilio pasa al camino de Puteoli, junto al túnel, como dice Donato.
+
 ## v463 (20/12) · Pompeya en el año 80 (466) y correcciones
 - Nuevo módulo `466_pompeya_80.js` (`?pom80=0` lo apaga). En el año 80 Pompeya está enterrada, así que el mapa muestra la llanura de pómez (`pomShape`, sobre `sqMount`):
   - El Vesubio al noroeste, con la cima rota y humo. Antes estaba al nordeste.

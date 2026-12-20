@@ -88,7 +88,7 @@ function pvxRoma(){const p=qjPlace('ro_subura');if(!p)return;const f=findFree(p.
 
 // ---------------------------------------------------------------- qué se construye en cada sitio, al llegar
 function pvxBuild(id){if(PVX.built[id])return;PVX.built[id]=1;const I=ISLANDS.find(q=>q.id===id);if(!I)return;const t=I.town||I.arrive;
-  try{if(id==='campania'){pvxAsh(I,90,170,11);if(I.pomp)pvxDig(I.pomp.x,I.pomp.z,12);pvxCamp(t.x+70,t.z+55,13,7);}
+  try{if(id==='campania'){pvxAsh(I,90,170,11);if(I.pomp)pvxDig(I.pomp.x,I.pomp.z,12);if(typeof NEA80!=='undefined'&&NEA80.on)pvxCamp(I.x+NEA_C.camp[0],I.z+NEA_C.camp[1],13,7);else pvxCamp(t.x+70,t.z+55,13,7);}
     else if(id==='pompeii'){pvxAsh(I,110,200,21);pvxDig(t.x+30,t.z-20,22);pvxDig(t.x-50,t.z+40,23);}
     else if(id==='cumae'){pvxAsh(I,50,140,31);}
     else if(id==='capua'){pvxAsh(I,30,120,41);pvxCamp(t.x-60,t.z+50,42,8);pvxCarts(I,43,3);}
