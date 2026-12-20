@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-495 funciones ampliadas, 957 capas.
+495 funciones ampliadas, 958 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -55,6 +55,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `pdRender` | `162_panel_docente.js` | 4 | `169`:23 · `180`:29 · `343`:185 · `428`:109 |
 | `personWalk` | `052_las_nueve_musas_mnemosine_y.js` | 4 | `129`:80 · `146`:162 · `184`:55 · `319`:36 |
 | `phShot` | `086_el_anfiteatro_flavio_por_dentro.js` | 4 | `211`:48 · `213`:113 · `230`:51 · `433`:80 |
+| `sqMount` | `012_escenarios_cuadrados.js` | 4 | `273`:45 · `461`:29 · `462`:38 · `463`:16 |
 | `updateStats` | `014_hud.js` | 4 | `077`:78 · `199`:35 · `229`:55 · `276`:101 |
 | `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
 | `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
@@ -89,7 +90,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `readSign` | `015_dialogo.js` | 3 | `190`:53 · `192`:57 · `202`:62 |
 | `rndMeasure` | `219_prueba_de_rendimiento.js` | 3 | `350`:35 · `435`:30 · `435`:32 |
 | `romaNPCs` | `030_roma.js` | 3 | `446`:69 · `447`:97 · `459`:241 |
-| `sqMount` | `012_escenarios_cuadrados.js` | 3 | `273`:45 · `461`:29 · `462`:38 |
 | `swAction` | `105_mar_abierto.js` | 3 | `106`:93 · `288`:266 · `289`:174 |
 | `swTick` | `105_mar_abierto.js` | 3 | `106`:100 · `288`:264 · `289`:171 |
 | `temple` | `008_edificios.js` | 3 | `234`:26 · `272`:52 · `436`:43 |

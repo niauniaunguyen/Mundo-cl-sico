@@ -2413,3 +2413,19 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - Ático (109): se corrigen la frase de Cicerón y la fecha («hace casi dos siglos»).
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
+
+## v460 (20/12) · El santuario de Diana en Nemi, año 80 (463) y correcciones
+- Nuevo módulo `463_nemi_80.js` (`?nem80=0` lo apaga):
+  - Terraza en la orilla norte del lago, con el gran muro de 20 nichos al fondo y pórticos dóricos al norte y al este.
+  - Templo de Diana Nemorense orientado al lago, con su altar; un pequeño teatro, sin edificio de escena.
+  - Termas y hospederías de los peregrinos; puestos de exvotos de barro junto a la entrada.
+  - Boca del emisario en la orilla suroeste; embarcadero con barcas de pesca.
+  - Camino de Aricia (clivus Virbii) y camino al borde del cráter hacia Roma.
+  - 12 estelas y 4 personajes (`QJ.h.nem`). Informe de la prueba: `nem80Report`.
+- Nemi usa relieve real (188). Para proteger la terraza:
+  - se añaden solares con `bw:1`;
+  - `SQ_PATH_FIX` (gancho nuevo en 012) corrige la altura del camino automático a la puerta;
+  - los círculos que impiden que crezcan árboles (`nem80Foot`) quedan enteros dentro de la terraza, porque los solares también allanan el suelo a su punto más bajo.
+- Correcciones:
+  - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
+  - Se quitan las 3 casas genéricas.
