@@ -469,4 +469,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `459_personajes_historicos_u.js` | 245 | PERSONAJES HISTÓRICOS U (19/12): diez más en cada modo |
 | `460_ostia_80.js` | 235 | OSTIA EN EL AÑO 80 d.C. (19/12)  ·  ?ost80=0 vuelve a la Ostia anterior |
 | `461_tibur_80.js` | 146 | TÍBUR EN EL AÑO 80 d.C. (20/12)  ·  ?tib80=0 vuelve al Tíbur anterior |
+| `462_praeneste_80.js` | 171 | PRENESTE EN EL AÑO 80 d.C. (20/12)  ·  ?pra80=0 vuelve a la Preneste anterior |
+| `462_praeneste_80.js` | 172 | PRENESTE EN EL AÑO 80 d.C. (20/12)  ·  ?pra80=0 vuelve a la Preneste anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

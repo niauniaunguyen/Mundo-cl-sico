@@ -128,7 +128,7 @@ const ROMA_GODS=[
   ['¿Qué hay en Praeneste?','Mi santuario más famoso, en el Lacio: una montaña entera convertida en terrazas, rampas y pórticos, hasta mi templo en lo alto. Allí doy oráculos con suertes: unas tablillas de roble con palabras antiguas que saca un niño de una caja. Mucha gente sube a preguntarme por su futuro. Yo respondo, pero no siempre con claridad.'],
   ['¿Eres la misma que Tique?','Los griegos me llaman Tique. Me pintan con un timón, porque gobierno la vida de los hombres; con un cuerno lleno de frutos, porque doy riqueza; y a veces con una rueda, porque todo gira: el que hoy está arriba, mañana estará abajo. Los emperadores me tienen mucho respeto. Hacen bien.']],
  quest:{need:{t:'island',id:'campania'},reward:5,goal:'Viaja a la región del Lacio y la Campania.',
-  ask:'Viaja al sur, a la región del Lacio y la Campania, donde está mi santuario de Praeneste y donde este año la fortuna ha sido cruel con muchos. Míralo con tus ojos y vuelve.',
+  ask:'Viaja al sur, a la región del Lacio y la Campania, donde está mi santuario de Praeneste y donde hace poco la fortuna ha sido cruel con muchos. Míralo con tus ojos y vuelve.',
   wait:'El cochero de la Vía Apia te llevará a la región del Lacio y la Campania.',
   done:'¿Has visto a los que lo perdieron todo en Pompeya? Ayer eran ricos. Recuérdalo cuando te vaya bien. Toma: hoy te toca a ti.'}},
 {id:'tiberinus',name:'Tiberino',gr:'TIBERINVS',glyph:'T',title:'el dios del río Tíber',where:'a orillas del Tíber, río arriba',at:()=>[-700,-1450],native:true,

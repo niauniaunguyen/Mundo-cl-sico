@@ -2396,3 +2396,20 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - En `tibur_travertino`, el transporte de la piedra pasa a ser «en carros por la Vía Tiburtina y en barcas por el Anio», según Estrabón.
   - En 112, el cantero ya no habla de «Hércules Saxano»: ese culto está atestiguado en canteras del Rin, no en Tíbur.
 - Informe de la prueba: `tib80Report`.
+
+## v459 (20/12) · Preneste del año 80 (462) y correcciones
+- Nuevo módulo `462_praeneste_80.js` (`?pra80=0` lo apaga):
+  - El relieve se rehace con un envoltorio de `sqMount`: llanura, ciudad baja, barrios en terrazas, ladera y ciudadela en la cumbre.
+  - El santuario de la Fortuna Primigenia tiene seis niveles: terraza inferior, las dos rampas cubiertas, los hemiciclos con el pozo de las suertes, la terraza de los arcos con semicolumnas, la Cortina con pórticos dobles, y el graderío con el templo redondo encima.
+  - Foro de la ciudad baja: basílica, sala del ábside (mosaico del Nilo), gruta de las suertes, hemiciclo de los fastos de Verrio Flaco, templo y erario.
+  - Murallas poligonales, dos murallas largas y la ciudadela.
+  - Llanura: Via Praenestina con tumbas, nogales, rosales y una villa.
+  - 120 casas, 17 estelas y 4 personajes (`QJ.h.pra`). Informe de la prueba: `pra80Report`.
+- `theatre()` (026) acepta `noScene` para hacer un graderío sin edificio de escena.
+- Correcciones:
+  - Había dos santuarios superpuestos, cada uno con su templo redondo (109 y 315). Ambos se apagan cuando 462 está activo.
+  - Estela `sortes`: se nombra a Numerio Sufustio, se añade la miel del olivo y se corrige la burla de Cicerón («¿qué magistrado consulta las suertes?»).
+  - Estela `fortuna_prim`: matiz de «primogénita de Júpiter» y la imagen con Júpiter y Juno niños.
+  - Ático (109): se corrigen la frase de Cicerón y la fecha («hace casi dos siglos»).
+  - 023: «este año» pasa a «hace poco».
+  - 327: el niño de las suertes se coloca junto al pozo.

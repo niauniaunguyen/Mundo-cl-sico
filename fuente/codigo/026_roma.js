@@ -114,20 +114,20 @@ function theatre(o){
   for(let i=0;i<N;i++){const t0=Math.PI+i/N*Math.PI,t1=Math.PI+(i+1)/N*Math.PI;wsegO(o,a,Math.cos(t0)*(R1-5),Math.sin(t0)*(R1-5),Math.cos(t1)*(R1-5),Math.sin(t1)*(R1-5),0.6);}
   // escena: frente de columnas en dos pisos
   // escena: muro de ladrillo con cornisa (por detrás, la fachada que daba a la calle o al pórtico)
-  const g=grp(o.x,gy,o.z,a),sw=R1*1.7,scM=texMat(RTEX.brick,Math.max(2,sw/5),Math.max(1,(H+2)/3));box(sw,H+2,7,scM,0,(H+2)/2,R0+5,g);box(sw+0.8,0.7,7.8,M.marble,0,H+2.35,R0+5,g);box(R0*2.2,1.2,8,M.wood,0,0.6,R0+0.5,g);
+  const g=grp(o.x,gy,o.z,a),sw=R1*1.7,scM=texMat(RTEX.brick,Math.max(2,sw/5),Math.max(1,(H+2)/3));if(!o.noScene){box(sw,H+2,7,scM,0,(H+2)/2,R0+5,g);box(sw+0.8,0.7,7.8,M.marble,0,H+2.35,R0+5,g);box(R0*2.2,1.2,8,M.wood,0,0.6,R0+0.5,g);}   // noScene: graderío de santuario, sin edificio de escena (Preneste)
   // en ladera: subestructura de piedra bajo la cávea, la orquesta y la escena hasta el punto más bajo del terreno (antes flotaban)
   {let mn=gy;for(let i=0;i<=16;i++)for(const rr of[R0,(R0+R1)/2,R1]){const t=Math.PI+i/16*Math.PI,w=toW(Math.cos(t)*rr,Math.sin(t)*rr,o.x,o.z,a);mn=Math.min(mn,terrainH(w[0],w[1]));}
    for(const lx of[-sw/2,0,sw/2])for(const lz of[0,R0+8.5]){const w=toW(lx,lz,o.x,o.z,a);mn=Math.min(mn,terrainH(w[0],w[1]));}
    const dh=gy-mn+0.3;if(dh>0.8){const sm=M.stone,cy=new THREE.Mesh(new THREE.CylinderGeometry(R1,R1,dh,32,1,false,Math.PI/2,Math.PI),sm);cy.position.set(o.x,gy-dh/2,o.z);cy.rotation.y=a;scene.add(cy);
     box(sw,dh,R0+8.5,sm,0,-dh/2,(R0+8.5)/2,g);box(R1*2,dh,1,sm,0,-dh/2,0,g);}}
-  for(const[dx,w]of[[0,3.4],[-R0*0.55,2.6],[R0*0.55,2.6]]){box(w,w*1.7,0.2,M.dark,dx,1.2+w*0.85,R0+1.45,g);box(w+0.8,0.5,0.4,M.marble,dx,1.2+w*1.7+0.25,R0+1.4,g);}   // las tres puertas de la escena
-  for(let i=0;i<12;i++){const lx=-sw*0.42+i*sw*0.84/11;for(const lv of[0,1]){const wp=toW(lx,R0+1.2,o.x,o.z,a);addColumn(wp[0],gy+1.2+lv*(H*0.45),wp[1],0.4,H*0.42,a,'corinthian',true);}}
+  if(!o.noScene)for(const[dx,w]of[[0,3.4],[-R0*0.55,2.6],[R0*0.55,2.6]]){box(w,w*1.7,0.2,M.dark,dx,1.2+w*0.85,R0+1.45,g);box(w+0.8,0.5,0.4,M.marble,dx,1.2+w*1.7+0.25,R0+1.4,g);}   // las tres puertas de la escena
+  if(!o.noScene)for(let i=0;i<12;i++){const lx=-sw*0.42+i*sw*0.84/11;for(const lv of[0,1]){const wp=toW(lx,R0+1.2,o.x,o.z,a);addColumn(wp[0],gy+1.2+lv*(H*0.45),wp[1],0.4,H*0.42,a,'corinthian',true);}}
   // Los extremos de la cávea: en los teatros griegos, muros de contención (analémmata) que sujetaban la tierra de la ladera; en los romanos, el muro de los tribunalia sobre las bóvedas. Nunca se veía la sección hueca de las gradas.
   {const pr=[[R0,0],[R0,1.2]];for(let s=0;s<steps;s++){const y=1.2+(H-6)*(s+1)/steps;pr.push([R0+2+(R1-R0-6)*s/steps,y],[R0+2+(R1-R0-6)*(s+1)/steps,y]);}const Ht=Math.max(H,GLB.ok&&GLB.parts.B_bay_tus?21:22);pr.push([R1-5,H],[R1-5,Ht],[R1,Ht]);
    const pos=[];for(const sg of[-1,1])for(let i=0;i<pr.length-1;i++){const[r0,y0]=pr[i],[r1,y1]=pr[i+1];pos.push(sg*r0,0,0,sg*r1,0,0,sg*r1,y1,0,sg*r0,0,0,sg*r1,y1,0,sg*r0,y0,0);}
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(pos.filter((v,i)=>i%3!==2).map((v,i)=>i%2?v/10:Math.abs(v)/14),2));geo.computeVertexNormals();const emM=new THREE.MeshLambertMaterial({color:'#cdbfa4',side:THREE.DoubleSide});const em=new THREE.Mesh(geo,emM);em.position.set(o.x,gy,o.z);em.rotation.y=a;em.receiveShadow=true;scene.add(em);
    for(const sg of[-1,1])wsegO(o,a,sg*(R0+2.5),0.7,sg*(R1-5),0.7,0.3);}
-  wsegO(o,a,-sw/2,R0+1.5,sw/2,R0+1.5);   // los pasillos laterales (párodos) quedan abiertos: se entra a la orquesta para ver la función
+  if(!o.noScene)wsegO(o,a,-sw/2,R0+1.5,sw/2,R0+1.5);   // los pasillos laterales (párodos) quedan abiertos: se entra a la orquesta para ver la función
   ROMA.theatres.push({x:o.x,z:o.z,a,gy,R0,R1,H,name:o.name});
   CAVEAS.push({k:'t',x:o.x,z:o.z,a,gy,R0,R1,H,steps,rr:R1+1});   // las gradas se pisan y se suben   // todos tienen funciones (ROMA_PLAYS, por nombre del teatro)
   // huella circular: cubre la cávea y la escena sea cual sea el giro (la rectangular no giraba y dejaba entrar casas en el teatro)
