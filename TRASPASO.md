@@ -2414,6 +2414,24 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v465 (20/12) · Brundisium en el año 80 (468) y correcciones
+- Empieza la Regio II (Apulia et Calabria). Nuevo módulo `468_brundisium_80.js` (`?bru80=0` lo apaga). El mapa «Apulia et Calabria · Brundisium» (`apulia`, destino principal de 028) se rehace:
+  - Relieve propio (`bruShape`, sobre `sqMount`). El cuadrado de este mapa mide 575 de semilado, no 650: la forma propia llega hasta 515 y se funde con la original hasta 575.
+  - El puerto interior: dos brazos de mar (`BRU_ARMS`, polilíneas con anchura) que se abren desde el canal de la boca «como la cornamenta de un ciervo» (Estrabón VI 3, 6). El puerto exterior y tres islas (`BRU_ISL`). La ciudad, en una loma baja (9,5 m) en la lengua de tierra entre los dos brazos (`BRU_POLY`).
+  - `bruPre` (envuelve `defineRomaDests`) quita el allanado viejo de `I.town`. `I.town` pasa a ser un objeto suelto en el foro, y la llegada se pone a la altura del terreno nuevo.
+  - `SQ_PATH_FIX` (envuelto) hace que los caminos de tierra de las tres salidas sigan los caminos de verdad y entren por la puerta de la muralla, en lugar de cruzarla: la Vía Apia desde Tarento, el camino de Lucania y el de las mulas (Canusio).
+  - Ciudad: la Vía Apia llega hasta el agua. Calles en cuadrícula solo donde hay tierra seca (`bruStreet`). Muralla por el lado de tierra con la puerta de la Apia. Foro con pórticos, puestos y templo; una casa con baños; un taller de espejos de bronce; muelles con bolardos en las dos orillas; almacenes; cinco barcos y cinco barcas; 180 casas.
+  - Fuera: tumbas en los dos caminos, viveros de ostras (estacas en el brazo sur), dos rebaños.
+  - `MF.apulia` se apaga. Tenía dos espigones y una columna; las columnas del puerto son posteriores.
+  - Color de tierra dentro de la ciudad (`bruCol`), también después de los biomas de 222. Las zonas sin árboles (`BRU80.res`) solo se aplican mientras `destTrees` planta este mapa.
+  - 19 estelas. `bruSt` aparta a tierra las que caen en el agua, y el informe avisa si alguna queda mojada (`BRU80.wet`). Se conservan los ids viejos (`brundisium`, `fin_apia`, `virgilio_muerte`, `calabria`), porque 453 busca `brundisium`.
+  - 4 personajes (`QJ.h.bru`): broncista, estudiante camino de Atenas, pastor mesapio y vendedora de ostras. Informe: `bru80Report`.
+- Correcciones:
+  - Dirraquio y Apolonia están en la costa de Iliria, no «en el Epiro» (028, y en 022 el resumen y la pregunta de Pactumeio).
+  - Estela `calabria`: Ennio nació en Rudias; Pacuvio pasa a su propia estela (`bru_pacuvio`).
+  - Estela `fin_apia`: se distingue la Apia, por Tarento, del camino de mulas, por Canusio, que es el que siguió Horacio. Licencia: las columnas son posteriores.
+  - Estela `virgilio_muerte`: el encuentro con Augusto en Atenas y la fecha (21 de septiembre), según Donato.
+
 ## v464 (20/12) · Neápolis en el año 80 (467) y correcciones
 - Nuevo módulo `467_neapolis_80.js` (`?nea80=0` lo apaga). El mapa «Latium et Campania · Neápolis» (`campania`, destino principal de 028) se rehace:
   - Relieve propio (`neaShape`, sobre `sqMount`): meseta de la ciudad (`neaHC`) que baja hacia el mar; Capodimonte al norte, con un valle para el camino de Capua y un corte en la toba; Posilipo al oeste; Pizzofalcone y el islote de Megaride; el Sebeto entre pantanos; la ensenada del puerto; el Vesubio en la esquina sureste.

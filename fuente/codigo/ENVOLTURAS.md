@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-497 funciones ampliadas, 966 capas.
+497 funciones ampliadas, 970 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -21,11 +21,12 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `v2Spd` | `114_vida_2.js` | 10 | `174`:23 · `202`:59 · `254`:140 · `329`:53 · `334`:174 · `337`:37 · `338`:63 · `439`:91 · `440`:54 · `442`:108 |
 | `bpMake` | `184_personajes_blender.js` | 9 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:79 · `233`:81 · `269`:40 · `308`:50 |
 | `gmRight` | `121_menu_de_esc.js` | 9 | `134`:26 · `138`:40 · `148`:139 · `158`:40 · `166`:38 · `179`:73 · `180`:42 · `202`:74 · `276`:125 |
+| `sqMount` | `012_escenarios_cuadrados.js` | 9 | `273`:45 · `461`:29 · `462`:38 · `463`:16 · `464`:20 · `465`:58 · `466`:36 · `467`:47 · `468`:40 |
 | `bpKind` | `184_personajes_blender.js` | 8 | `196`:16 · `196`:41 · `196`:69 · `218`:11 · `233`:80 · `308`:41 · `322`:14 · `339`:84 |
 | `dzReport` | `151_diez_ideas.js` | 8 | `154`:17 · `158`:43 · `162`:10 · `166`:44 · `169`:18 · `180`:27 · `192`:62 · `428`:106 |
 | `sail` | `016_viajes_en_barco.js` | 8 | `090`:99 · `091`:35 · `099`:114 · `151`:59 · `257`:35 · `260`:81 · `271`:55 · `421`:10 |
-| `sqMount` | `012_escenarios_cuadrados.js` | 8 | `273`:45 · `461`:29 · `462`:38 · `463`:16 · `464`:20 · `465`:58 · `466`:36 · `467`:47 |
 | `renderOpts` | `015_dialogo.js` | 7 | `151`:23 · `166`:27 · `170`:37 · `175`:45 · `175`:79 · `335`:112 · `437`:86 |
+| `buildIslandMesh` | `012_escenarios_cuadrados.js` | 6 | `161`:18 · `222`:45 · `292`:15 · `467`:62 · `468`:52 · `900`:446 |
 | `eduEntries` | `099_para_aprender_y_ensenar.js` | 6 | `100`:131 · `101`:71 · `102`:27 · `105`:504 · `106`:197 · `335`:156 |
 | `fareOf` | `016_viajes_en_barco.js` | 6 | `052`:509 · `090`:102 · `091`:52 · `097`:70 · `202`:60 · `235`:102 |
 | `gfTick` | `062_game_feel.js` | 6 | `000`:18 · `264`:115 · `274`:93 · `276`:137 · `280`:265 · `281`:76 |
@@ -34,9 +35,9 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `legStart` | `210_mas_leyendas.js` | 6 | `237`:92 · `240`:58 · `253`:32 · `254`:121 · `280`:195 · `290`:111 |
 | `placeCamera` | `040_caballo.js` | 6 | `227`:117 · `337`:153 · `338`:43 · `414`:118 · `439`:145 · `440`:98 |
 | `answer` | `015_dialogo.js` | 5 | `091`:38 · `092`:46 · `148`:58 · `154`:11 · `180`:22 |
-| `buildIslandMesh` | `012_escenarios_cuadrados.js` | 5 | `161`:18 · `222`:45 · `292`:15 · `467`:62 · `900`:446 |
 | `checkZone` | `014_hud.js` | 5 | `105`:502 · `204`:192 · `275`:62 · `289`:207 · `900`:310 |
 | `chunked` | `005_modelos_de_blender.js` | 5 | `155`:21 · `182`:51 · `182`:97 · `183`:58 · `215`:13 |
+| `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 5 | `125`:39 · `222`:53 · `467`:68 · `468`:66 · `900`:451 |
 | `drawCompass` | `014_hud.js` | 5 | `218`:27 · `225`:219 · `226`:110 · `361`:18 · `371`:16 |
 | `hogarAct` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `252`:86 · `257`:120 · `271`:49 · `327`:17 · `328`:33 |
 | `int2Enter` | `204_puertas_a_interiores.js` | 5 | `210`:19 · `240`:34 · `253`:58 · `254`:136 · `336`:94 |
@@ -48,7 +49,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `bpTick` | `184_personajes_blender.js` | 4 | `214`:119 · `217`:32 · `370`:53 · `405`:11 |
 | `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:31 · `273`:55 · `274`:35 · `900`:427 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |
-| `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 4 | `125`:39 · `222`:53 · `467`:68 · `900`:451 |
 | `hbRender` | `087_la_barra_de_objetos_como.js` | 4 | `091`:57 · `097`:66 · `225`:217 · `450`:5 |
 | `islandBase` | `011_construccion_del_mundo.js` | 4 | `188`:29 · `282`:25 · `283`:13 · `460`:14 |
 | `legHurt` | `210_mas_leyendas.js` | 4 | `253`:30 · `254`:123 · `280`:209 · `290`:110 |
@@ -110,6 +110,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `colSetup` | `086_el_anfiteatro_flavio_por_dentro.js` | 2 | `120`:138 · `900`:405 |
 | `dcK` | `291_optimizacion_4.js` | 2 | `294`:37 · `309`:26 |
 | `definePlaces` | `011_construccion_del_mundo.js` | 2 | `284`:21 · `900`:432 |
+| `defineRomaDests` | `028_roma.js` | 2 | `467`:61 · `468`:51 |
 | `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:99 · `900`:450 |
 | `eduReport` | `099_para_aprender_y_ensenar.js` | 2 | `106`:216 · `111`:140 |
 | `egxSetup` | `060_egipto_2.js` | 2 | `140`:98 · `900`:375 |
@@ -261,7 +262,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `decoVisit` | `257_jugabilidad_7.js` | 1 | `445`:140 |
 | `defineMainlandLayout` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `307`:26 |
 | `defineRiversGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:433 |
-| `defineRomaDests` | `028_roma.js` | 1 | `467`:61 |
 | `delfosPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:374 |
 | `dlvPutPor` | `335_dialogos_vivos.js` | 1 | `345`:338 |
 | `dogMake` | `179_coleccionar.js` | 1 | `257`:169 |
