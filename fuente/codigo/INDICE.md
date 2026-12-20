@@ -162,7 +162,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `153_taller_templo.js` | 47 | APRENDER HACIENDO (2): el taller del templo — señalar las piezas para repararlo |
 | `154_pruebas_aula.js` | 33 | PROBAR CON ALUMNOS: dónde se atascan, encuesta breve e informe, y menos texto al empezar |
 | `155_vegetacion.js` | 28 | VEGETACIÓN MEJOR: consejos de arte de entornos aplicados |
-| `156_hierba.js` | 84 | HIERBA DE VERDAD: briznas instanciadas alrededor del jugador |
+| `156_hierba.js` | 85 | HIERBA DE VERDAD: briznas instanciadas alrededor del jugador |
 | `157_llegada.js` | 116 | LA LLEGADA: los primeros minutos con un guía, sin carteles de instrucciones |
 | `158_honra.js` | 45 | LA HONRA (timḗ / dignitas): el hilo que une todo lo que haces |
 | `159_personas.js` | 61 | PERSONAS MÁS CUIDADAS: cabeza, pelo, brazos con manos y ropa suavizada |
@@ -470,6 +470,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `460_ostia_80.js` | 235 | OSTIA EN EL AÑO 80 d.C. (19/12)  ·  ?ost80=0 vuelve a la Ostia anterior |
 | `461_tibur_80.js` | 147 | TÍBUR EN EL AÑO 80 d.C. (20/12)  ·  ?tib80=0 vuelve al Tíbur anterior |
 | `462_praeneste_80.js` | 172 | PRENESTE EN EL AÑO 80 d.C. (20/12)  ·  ?pra80=0 vuelve a la Preneste anterior |
-| `463_nemi_80.js` | 93 | EL SANTUARIO DE DIANA EN NEMI, AÑO 80 d.C. (20/12)  ·  ?nem80=0 vuelve al Nemi anterior |
 | `463_nemi_80.js` | 94 | EL SANTUARIO DE DIANA EN NEMI, AÑO 80 d.C. (20/12)  ·  ?nem80=0 vuelve al Nemi anterior |
+| `464_capua_80.js` | 118 | CAPUA EN EL AÑO 80 d.C. (20/12)  ·  ?cap80=0 vuelve a la Capua anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

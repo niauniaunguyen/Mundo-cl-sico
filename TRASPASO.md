@@ -2414,6 +2414,22 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v461 (20/12) · Capua en el año 80 (464) y correcciones
+- Nuevo módulo `464_capua_80.js` (`?cap80=0` lo apaga):
+  - Ciudad en cuadrícula dentro de una muralla rectangular con cuatro puertas, en la llanura allanada a 12 m. La Via Appia la cruza de oeste a este y sale hacia Caudio; al sur, la calzada a Neápolis.
+  - Foro con pórticos, el Capitolio (dedicado por Tiberio en el 26), la basílica y la curia.
+  - Teatro y criptopórtico; las plazas Seplasia (puestos de perfumistas) y Albana; un taller de bronce.
+  - Fuera de la muralla: el anfiteatro viejo, una escuela de gladiadores, tumbas en la Appia y el mausoleo de las Carceri Vecchie.
+  - Caminos de la centuriación y granjas; el monte Tifata con el templo de Diana Tifatina.
+  - 294 casas, 15 estelas y 4 personajes (`QJ.h.cap`: broncista, refugiada del Vesubio, colono, actor de atelanas). Informe de la prueba: `cap80Report`.
+- Suelo de tierra dentro de la muralla (`I.tint`) y sin briznas: `GR_URB` es una lista nueva en 156 de rectángulos sin hierba en los destinos.
+- Correcciones:
+  - Había dos anfiteatros, dos foros y tres templos superpuestos (109, 315 y `rtemple`). Ahora queda una ciudad.
+  - Se quita el arco «de la Vía Apia» de 315, que es de Adriano y posterior al 80.
+  - El anfiteatro grande aún no existe (se acaba con Adriano y lo dedica Antonino Pío, CIL X 3832): solo se cuenta en una estela.
+  - Estela de Espartaco: se quita la frase de los crucificados; se añade el juicio de Plutarco.
+  - «Capua fue la ciudad más rica…»: ahora dice «según Livio».
+
 ## v460 (20/12) · El santuario de Diana en Nemi, año 80 (463) y correcciones
 - Nuevo módulo `463_nemi_80.js` (`?nem80=0` lo apaga):
   - Terraza en la orilla norte del lago, con el gran muro de 20 nichos al fondo y pórticos dóricos al norte y al este.

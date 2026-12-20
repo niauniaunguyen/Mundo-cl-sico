@@ -39,9 +39,10 @@ function grInit(){const touch=typeof isTouch!=='undefined'&&isTouch,lite=typeof 
 function grPal(green){let mo=3;try{mo=calNow().mo;}catch(e){}const sum=mo>=5&&mo<=8,aut=mo>=9&&mo<=10;
   if(green)return sum?['#8a9a4a','#9aa452','#7d9044']:['#6f9a3c','#7fa846','#64903a'];
   return sum?['#c9b47a','#d6c08a','#bba468']:aut?['#a8a060','#b4a868','#98a058']:['#8ea050','#9cac58','#a8aa62'];}
+var GR_URB=[];   // rectángulos [x0,z0,x1,z1] de ciudades en destinos sin briznas (p. ej. Capua, 464)
 function grCell(i,j){const k=i+','+j;let r=GR.cache.get(k);if(r!==undefined)return r;r=0;const C=GR.C,x=(i+0.5)*C,z=(j+0.5)*C;
   do{const t=terrainH(x,z);if(t<1.4)break;const w=riverWater(x,z);if(w!==null&&w>t-0.6)break;
-    let green=false;if(x>8000){const I=islandOf(x);if(!I||I.desert)break;green=!!I.green;}else{if(MODE==='roma'?romaInUrbs(x,z):insideWalls(x,z))break;green=MODE==='roma';}
+    let green=false;if(x>8000){const I=islandOf(x);if(!I||I.desert)break;if(GR_URB.length&&GR_URB.some(q=>x>q[0]&&x<q[2]&&z>q[1]&&z<q[3]))break;green=!!I.green;}else{if(MODE==='roma'?romaInUrbs(x,z):insideWalls(x,z))break;green=MODE==='roma';}
     if(x<8000&&roadDist(x,z)<2.8)break;
     const sl=(Math.abs(terrainH(x+1,z)-terrainH(x-1,z))+Math.abs(terrainH(x,z+1)-terrainH(x,z-1)))/4;if(sl>0.45)break;
     if(!isFree(x,z,0.7))break;
