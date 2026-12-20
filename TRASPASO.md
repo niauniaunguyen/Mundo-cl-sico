@@ -2414,6 +2414,35 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v468 (20/12) · Regium en el año 80 (471)
+- Nuevo módulo `471_regium_80.js` (`?reg80=0` lo apaga). Regium era un destino sencillo (`SIMPLE_RO.regium`, 012) con `MF.regium` (316) encima.
+  - Cambios en el destino sencillo:
+    - Fuera el monte, el templo romano genérico y las casas.
+    - La llegada pasa a la plaza del puerto (`o.arr`); antes caía en la playa.
+    - `MF.regium.build` llama a `reg80`. Melanto (022) se coloca en el muelle mediante una envoltura de `buildSimple`.
+    - El id de estela `regium_estrecho` se conserva, porque lo usan 038 y 052.
+  - Relieve propio (`regShape`). El cuadrado mide 550 de semilado: la forma propia llega a 490.
+    - Las terrazas suben desde el mar: la marina, la ciudad baja, la ciudad alta y la acrópolis. Detrás, los montes.
+    - El Apsias al sur (`REG_APS`) y un torrente al norte (`REG_ANN`).
+    - Al otro lado del agua, una cresta hace de costa de Sicilia. Es una licencia: está mucho más cerca de lo real.
+  - `SQ_PATH_FIX` (envuelto) lleva el camino de la salida a la puerta norte.
+  - La ciudad:
+    - La muralla griega, que baja hasta el mar, con cuatro puertas.
+    - El puerto, con muelles, espigón, barcos, barcas y almacenes.
+    - El foro con su templo.
+    - Los baños de la orilla en obras, con andamios y piedras: el emperador Tito los reconstruye tras los terremotos (CIL X 6).
+    - El teatro en la ladera, mirando al estrecho.
+    - El gimnasio y el templo griego de la acrópolis.
+    - Calles y casas, solo donde el suelo no es muy empinado (`regFlat`).
+  - Fuera de la muralla:
+    - Los puentes, la vía de Capua y sus tumbas.
+    - La higuera y la vid del oráculo junto al Apsias (Diodoro VIII 23).
+    - La columna del estrecho.
+    - La atalaya de los pescadores de pez espada (Polibio, citado por Estrabón I 2), con su vigía y sus barcas.
+    - Cabras en los montes.
+  - 286 casas, 19 estelas y 4 personajes (`QJ.h.reg`): pescador de pez espada, maestro de obras de los baños, maestra de Homero y hortelano del Apsias. Ninguno repite lo que cuenta Melanto. Informe: `reg80Report`.
+  - Reutiliza `paeBridge`, `paeAltar`, `paeLineD` y `paeSegT` de 470.
+
 ## v467 (20/12) · Paestum en el año 80 (470)
 - Nuevo módulo `470_paestum_80.js` (`?pae80=0` lo apaga). Paestum era un destino principal (028, bloque `lucania`) con `MF.lucania` (317) encima. El bloque de 028 queda tras `if(PAE80.on)`, y `MF.lucania.build` queda vacío. `paePre` (envuelve `defineRomaDests`) quita las explanadas `I.sanct` e `I.town` y las rehace como objetos.
   - El mapa está girado: el mar (de verdad al oeste) queda al sur. El norte de verdad queda al oeste del mapa.
