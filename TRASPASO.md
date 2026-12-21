@@ -2414,6 +2414,33 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v477 (21/12) · El bosque Ciminio en el año 80 (480)
+- Nuevo módulo `480_ciminia_80.js` (`?ci80=0` lo apaga). Es un destino de naturaleza (093).
+  - Se conservan el bosque (123 y 125), la fauna (124), los oficios (132), el carbonero (098) y Fauno (`NAT_NY.ciminia`, que pasa al bosque sagrado).
+  - El «extra» de 093 se envuelve: se calla el altar, se reserva sitio (lago, bosque sagrado, barranco, caminos, piaras, aprisco y campamento) y después se construye `ci80`.
+  - `SIMPLE_RO.ciminia`: sin estelas (se rehacen aquí), una sola casa en el campamento, y el lago en su sitio nuevo. `MF.ciminia` queda vacío (su estanque y su templete sobraban).
+- Relieve (`ciShape`, envolviendo `sqMount`):
+  - la cubeta del lago (`CI_L`), con el agua a la altura del mar del juego y el borde a unos 72 m, con un collado al oeste;
+  - el monte cónico pegado a la orilla norte;
+  - el barranco de las tumbas al noroeste (`CI_GO`), con su bajada (`CI_RAMP`);
+  - un rellano para el bosque sagrado.
+- Contenido:
+  - el embarcadero con barcas, nasas, la cabaña de los pescadores con redes, y cañaverales en la orilla;
+  - el bosque sagrado: un corro de robles viejos, el altar de Silvano, un templete rústico de madera y exvotos colgados;
+  - en el barranco, 14 fachadas talladas (`ciFacade`), «casas» con su puerta falsa y «templos» con columnas y frontón, cada una con la puerta de verdad y escalones al pie;
+  - las paredes de tufo del barranco son cajas verticales, porque la malla del terreno (celdas de unos 8 m) no puede hacer un cortado tan brusco. Tienen un hueco para la bajada;
+  - el arroyo del barranco (`addRiver`);
+  - piaras de cerdos bajo los robles;
+  - el aprisco con cercado, choza y ovejas (`sheep`);
+  - dos carboneras más, con sacos;
+  - el campamento de leñadores: troncos apilados, el carro con bueyes y el banco de serrar;
+  - unos 260 robles en las laderas del cráter (las copas, en una sola malla);
+  - los caminos: la Vía Cassia hacia Sutrium y hacia Etruria, la bajada al lago y la del barranco.
+- 14 estelas. Se conservan `ciminia_livio` y `lago_vico` (con texto nuevo). Son nuevas `ci_caminos`, `ci_fabio`, `ci_cubeta`, `ci_virgilio`, `ci_pesca`, `ci_lucus`, `ci_axia`, `ci_fachadas`, `ci_cerdos`, `ci_carbon`, `ci_madera` y `ci_sutrium`. Sigue la de 123 (`bosque_ciminia`).
+- Personajes nuevos: Larth, el porquero del cuerno (Polibio XII 4); Velia, la pescadora; Gayo, el pastor; y Aruns, el guardián del bosque sagrado.
+- Informe en la prueba de rendimiento: `ci80Report` (219).
+- Prueba sin pantalla: 14 fachadas, 14 estelas, 4/4 personajes, 16 mallas, 0 errores.
+
 ## v476 (21/12) · Tarquinii en el año 80 (479)
 - Nuevo módulo `479_tarquinii_80.js` (`?tq80=0` lo apaga). El prefijo es `tq`, porque `tar` ya lo usa Tarento (469).
   - Destino principal `etruria`. Se envuelven `sqMount` (relieve nuevo, que se funde con el viejo a partir de m>490), `defineRomaDests` (quita los allanamientos `civ`, `ara` y `necro`, y fija `I.town`, `I.tint` y `GR_URB`), `buildIslandMesh` (color), `SQ_PATH_FIX` (rutas a ciminia, lunae y aemilia) y `destTrees` (reservas).
