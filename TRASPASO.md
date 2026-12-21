@@ -2414,6 +2414,36 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v473 (21/12) · Ariminum en el año 80 (476)
+- Nuevo módulo `476_ariminum_80.js` (`?ari80=0` lo apaga). El bloque Umbria de 028 queda guardado por `ARI80`. `MF.umbria.build` queda vacío: su espigón sobraba y su anfiteatro es de época de Adriano, posterior al año 80.
+- Orientación del mapa: el mar queda al norte, así que el oeste del mapa es el noroeste real y el este es el sureste real.
+- Relieve (envuelve `sqMount`, `ariShape`):
+  - una llanura de costa casi plana, con la playa (`ariCoast`) y el mar;
+  - la ciudad en un llano a 5 m;
+  - junto a los ríos, el terreno baja a unos 2,3 m;
+  - explanadas a la altura del tablero en las cabezas de los dos puentes.
+- Ríos (`riverRibbon`, que también excava): el Ariminus (Marecchia, `ARI_MA`) al oeste y el Aprusa (Ausa, `ARI_AU`) al este. Los dos llegan al mar.
+- Muralla `ARI_WALL` (8 vértices) con torres y cuatro puertas: el Arco de Augusto al este (`ariArch`), la del puente al oeste, la Montanara al sur (dos arcos) y la del mar al norte.
+- El Arco de Augusto (`ariArch`) es la puerta de la Flaminia: un vano de 17 m con columnas corintias, medallones, frontón, ático y una cuadriga con estatua (la estatua es hipotética).
+- Puentes (`ascBridge`):
+  - el de Tiberio, de piedra de Istria, con 5 arcos y pretil blanco;
+  - el del Aprusa, con un arco.
+- Ciudad:
+  - el decumano (de la Flaminia a la Emilia) y el cardo, del mar a la Montanara;
+  - el foro en el cruce, con pórticos de tiendas, estatuas, la tribuna y puestos;
+  - el templo al norte del foro (rot 0, mira al sur) y la curia;
+  - calles en cuadrícula y 94 casas.
+- Fuera de la muralla:
+  - el puerto en la boca del río: muelle, almacenes (`ostCourt`), barcazas con ánforas y tres barcos;
+  - la playa con barcas varadas, redes tendidas y cestos;
+  - tumbas en la Flaminia y en la Emilia, una posada con miliario;
+  - los campos repartidos en cuadrícula (lindes cada 70 m) con trigo, viña y granjas.
+- Caminos (`ARI_ROUTES`): rubico por el puente y la Emilia; soracte por el Arco y la Flaminia; clitumno por la Montanara.
+- 16 estelas. Se conservan los ids umb_ariminum, arco_augusto, puente_tiberio, rubicon y umbros. Son nuevas ari_foro, ari_templo, ari_flaminia, ari_puerto, ari_playa, ari_marecchia, ari_aprusa, ari_montanara, ari_tumbas, ari_campos y ari_domus.
+- Personajes (`QJ.h.ari`): Sexto, pescador; Cornelia, armadora; Quinto, agrimensor; Vibia, posadera. `NPC_POS.cesio` (el encargado de la Flaminia, de 022) está junto al Arco.
+- `ari80Report()` añadido a la prueba (219).
+- Prueba sin ventana: 94 casas, 16 estelas, 4/4 personajes, 21 mallas, 0 errores. Las capturas muestran el Arco, el foro, el puente de Tiberio, el puerto y la playa.
+
 ## v472 (21/12) · Asculum en el año 80 (475)
 - Nuevo módulo `475_asculum_80.js` (`?asc80=0` lo apaga). El bloque Picenum de 028 queda guardado por `ASC80` (como el del Samnio). `MF.picenum.build` queda vacío porque repetía lo que se hace aquí.
 - Relieve (envuelve `sqMount`, `ascShape`): la meseta de la ciudad (unos 42 m, baja un poco hacia levante); el Tronto al norte (`ASC_TR`) y el Castellano al este (`ASC_CA`), los dos en garganta, con el lecho excavado y agua (`riverRibbon`). Explanadas para el teatro y la terraza de la Annunziata; la colina de la cantera de travertino tiene el frente en escalones.

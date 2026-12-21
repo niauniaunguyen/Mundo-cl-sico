@@ -247,7 +247,8 @@ function buildRomaDests(){
    romaArrive(I,'Asculum');NPC_POS.ventidio_nieto=[t.x-30,t.z+4,0];
    romaVillagers(I,t.x+10,t.z+20,5,['Las aceitunas del Piceno son las mejores: pregunta en cualquier mesa de Roma.','El pájaro carpintero guió a nuestros antepasados hasta aquí.','Mi bisabuelo vio arder la ciudad en la guerra contra Roma. Ahora somos más romanos que nadie.','El travertino de nuestras canteras es tan bueno como el de Tíbur.']);}
   // ---------------------------------------- VI. Umbria et Ager Gallicus: Ariminum
-  {const I=G('umbria'),t=I.town;
+  if(typeof ARI80!=='undefined'&&ARI80.on){try{ari80(G('umbria'));}catch(e){ARI80.err='mapa: '+String(e.message||e).slice(0,80);}}
+  else {const I=G('umbria'),t=I.town;
    arch({x:t.x,z:t.z+110,rot:0,W:17,D:4,H:17});
    {const pts=[];for(let i=0;i<=30;i++){const tt=i/30;pts.push([I.x-I.R*1.2+tt*I.R*2.4,I.z-80+Math.sin(tt*4)*14]);}riverRibbon(pts,26);const bz=I.z-80+Math.sin(0.5*4)*14,bx=t.x+40,gy=terrainH(bx,bz-20);
     const g=grp(bx,gy,bz,0);box(9,1.4,44,lam('#ddd5c4'),0,1.3,0,g);for(let i=0;i<5;i++)box(9,1.6,1.4,lam('#d5ccba'),0,0.3,-16+i*8,g);for(const s of[-1,1])box(0.5,1,44,lam('#ddd5c4'),s*4.3,2.4,0,g);addPlat(bx,bz,9,44,0,gy+2);for(const s of[-1,1])addSeg(bx+s*4.3,bz-22,bx+s*4.3,bz+22,0.3);}
