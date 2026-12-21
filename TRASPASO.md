@@ -2414,6 +2414,33 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v474 (21/12) · Las fuentes del Clitumno en el año 80 (477)
+- Nuevo módulo `477_clitumno_80.js` (`?cli80=0` lo apaga). Es un destino de naturaleza (093).
+  - Se conservan el bosque (123, con su estela `bosque_clitumno`), la fauna, los oficios, las posadas y el miliario.
+  - El «extra» de 093 se envuelve: mientras corre se callan `natSpring`, `natAltar` y `addRiver` (su manantial, su río y sus altares). Antes se reserva sitio para que el bosque no invada, y después se construye `cli80`.
+  - En `SIMPLE_RO.clitumno` cambian el sitio y la forma del templo (mira al oeste), se quitan las estelas de la llegada (se rehacen aquí), quedan casas mínimas y la náyade (`NAT_NY`) se mueve junto al estanque.
+  - `MF.clitumno` queda vacío. La altura de la llegada se corrige envolviendo `defineSimple`.
+- Relieve (`cliShape`): el terreno era un macizo de 300 a 500 m. Ahora es un valle llano de norte a sur (`cliF`, unos 285 m, baja hacia el norte) que se funde con los montes originales a los lados. Además:
+  - la colina de los cipreses al este;
+  - el estanque excavado al pie;
+  - la colina de Spoletium al sur, con la cumbre allanada;
+  - explanadas en las cabezas del puente.
+- Contenido:
+  - el estanque con agua semitransparente, monedas y piedrecitas en el fondo y las venas que borbotean;
+  - el río navegable (`addRiver`), con barcas aguas arriba del puente y un embarcadero para bañarse aguas abajo;
+  - el puente de un arco;
+  - 5 capillas, dos de ellas con fuentecilla, y altares ante el templo;
+  - unos 190 cipreses en la colina; fresnos y álamos en las orillas;
+  - los baños y la posada de Hispellum;
+  - dos villas con pórtico;
+  - Spoletium con muralla, torres, templo y casas;
+  - siete bueyes blancos, campos y olivos.
+- Caminos (`CLI_ROUTES`): la Flaminia de norte a sur (hacia umbria) y el camino de picenum hacia el este. Hay ramales a la llegada, al templo, al puente, a las villas y a Spoletium.
+- 13 estelas. Se conservan los ids clitumno_plinio y cli_fuente. Son nuevas cli_templo, cli_capillas, cli_paredes, cli_puente, cli_barcas, cli_banos, cli_bueyes, cli_flaminia, cli_spoletium, cli_caligula y cli_villas. Plinio el Joven aparece en futuro: en el 80 tiene dieciocho años.
+- Personajes (`QJ.h.cli`): Atilio, guardián del templo; Sabina, de los baños; Opio, barquero; Lucio, viajero que escribe en la pared.
+- `cli80Report()` añadido a la prueba (219).
+- Prueba sin ventana: 21 casas, 13 estelas, 4/4 personajes, 22 mallas, 0 errores. Las capturas muestran la colina de cipreses, el estanque y el templo, los baños, la Flaminia y la colina de Spoletium. Después de la prueba se cambió la copa de los fresnos.
+
 ## v473 (21/12) · Ariminum en el año 80 (476)
 - Nuevo módulo `476_ariminum_80.js` (`?ari80=0` lo apaga). El bloque Umbria de 028 queda guardado por `ARI80`. `MF.umbria.build` queda vacío: su espigón sobraba y su anfiteatro es de época de Adriano, posterior al año 80.
 - Orientación del mapa: el mar queda al norte, así que el oeste del mapa es el noroeste real y el este es el sureste real.
