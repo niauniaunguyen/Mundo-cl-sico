@@ -2414,6 +2414,27 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v475 (21/12) · El Rubicón en el año 80 (478)
+- Nuevo módulo `478_rubicon_80.js` (`?rub80=0` lo apaga). Es un destino de naturaleza (093).
+  - Se conservan el bosque de ribera (123, con su estela `bosque_rubico`), la fauna, los oficios, la «Patria» de Lucano (`NAT_NY`), el veterano y la escena `cesar_rubicon`; su sitio (30,15) queda libre.
+  - El «extra» de 093 se envuelve: se calla `addRiver` (el río recto). Antes se reserva sitio (pueblo, caminos, ribera, campos), y después se construye `rub80`.
+  - Las estelas de la llegada se rehacen aquí. `MF.rubico` queda vacío (su río y su pasarela de tablas sobraban).
+- El terreno ya era un llano: solo se envuelve `sqMount` para las cabezas del puente, 4 m sobre el llano.
+- Contenido:
+  - el río serpenteante con agua rojiza (`addRiver` con color);
+  - la Vía Emilia recta (`rubZA`), con miliarios, y el puente de tres arcos (`ascBridge`);
+  - la posta del correo (`ostCourt`) con caballos, heno y carro; la taberna y unas casas; tumbas;
+  - las lindes de los campos en cuadrícula cada 70 m (`rubLane`), con trigo, viñas y granjas con almiares;
+  - álamos y cañas en la ribera y bueyes en un prado;
+  - el camino de Ravena hacia el norte y un ramal a la llegada.
+- Caminos (`RUB_ROUTES`): aemilia al oeste, umbria al este y ravenna al norte.
+- 12 estelas. Se conservan los ids alea y rub_rio. Son nuevas rub_nombre, rub_frontera, rub_memorias, rub_noche, rub_lucano, rub_puente, rub_emilia, rub_posta, rub_centuria y rub_vino.
+  - Suetonio y Plutarco van en futuro; Lucano ya ha muerto (65 d.C.).
+  - En el 80 el río ya no es frontera: la Galia Cisalpina se unió a Italia en el 42 a.C.
+- Personajes (`QJ.h.rub`): Hostilio, mozo de la posta; Fadia, viñadora; Orbilio, maestro con sus alumnos; Sexto, carretero.
+- `rub80Report()` añadido a la prueba (219).
+- Prueba sin ventana: 20 casas, 12 estelas, 4/4 personajes, 19 mallas, 0 errores. Las capturas muestran el río, el puente, el pueblo con viñas y el bosque. El puente se subió de 2,4 a 4 m sobre el llano para que se vieran los arcos.
+
 ## v474 (21/12) · Las fuentes del Clitumno en el año 80 (477)
 - Nuevo módulo `477_clitumno_80.js` (`?cli80=0` lo apaga). Es un destino de naturaleza (093).
   - Se conservan el bosque (123, con su estela `bosque_clitumno`), la fauna, los oficios, las posadas y el miliario.

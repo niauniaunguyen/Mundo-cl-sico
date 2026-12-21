@@ -485,4 +485,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `475_asculum_80.js` | 203 | ASCULUM EN EL AÑO 80 d.C. (21/12)  ·  ?asc80=0 vuelve al mapa anterior |
 | `476_ariminum_80.js` | 227 | ARIMINUM EN EL AÑO 80 d.C. (21/12)  ·  ?ari80=0 vuelve al mapa anterior |
 | `477_clitumno_80.js` | 180 | LAS FUENTES DEL CLITUMNO EN EL AÑO 80 d.C. (21/12)  ·  ?cli80=0 vuelve al mapa anterior |
+| `478_rubicon_80.js` | 135 | EL RUBICÓN EN EL AÑO 80 d.C. (21/12)  ·  ?rub80=0 vuelve al mapa anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
