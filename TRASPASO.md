@@ -2414,6 +2414,26 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v471 (21/12) · Las Horcas Caudinas en el año 80 (474)
+- Nuevo módulo `474_caudium_80.js` (`?cau80=0` lo apaga). Es un destino de naturaleza (093): se conservan el robledal, la fauna, los oficios, el yugo, el altar, la posada, el miliario y las tumbas de 093. `MF.caudium.build` queda vacío porque su yugo repetía el de 093; su estela `cau_yugo` se rehace aquí.
+- Relieve (envuelve `sqMount`, semilado 550) con la descripción de Livio IX 2:
+  - un llano con hierba y agua (`cauPlain`), dentro de una elipse (`cauE`), cerrado por montes;
+  - dos pasos estrechos (`CAU_GORGES`): suelo de 20 m y paredes con pendiente 1,25. El de poniente se abre hacia Capua y la Campania; el del norte va hacia el Samnio. En el borde, el suelo llega a la altura original del terreno (`CAU80.cache`).
+  - Explanadas para el pueblo, la villa, la granja y la era; una hondonada donde el arroyo muere en un cañaveral.
+- La llegada se ajusta envolviendo `defineSimple`. Los caminos de salida pasan por los pasos (`CAU_ROUTES` en `SQ_PATH_FIX`).
+- El «extra» de 093 se envuelve: reserva sitio (pueblo, villa, olivar, campos, calzada, arroyo) antes de plantar el robledal, y `cau80` construye después.
+- Contenido:
+  - la Vía Apia empedrada, con miliarios;
+  - el arroyo (`riverRibbon`) y el cañaveral;
+  - Caudium: la posta con establo, abrevadero y mulas; un templo, una fuente, casas, tabernas y tumbas;
+  - la villa de Cocceyo en la ladera;
+  - los olivos del Taburno;
+  - trigo, una era con buey y una granja;
+  - unos 700 robles y encinas en las laderas, de una sola malla;
+  - peñas en los pasos y un fortín samnita.
+- El texto de la posada de 093 (`caupona_caudi`) se corrige: las ranas y los mosquitos de Horacio eran del Foro de Apio; aquí fue la villa de Cocceyo y los bufones.
+- 14 estelas y 4 personajes (`QJ.h.cau`): un guía, un mulero de la posta, una posadera y un olivarero. Informe: `cau80Report`.
+
 ## v470 (21/12) · Saepinum en el año 80 (473)
 - Nuevo módulo `473_saepinum_80.js` (`?sae80=0` lo apaga). El bloque del Samnio de 028 queda detrás de `if(SAE80.on){sae80(...)}else{...}`. Se mantiene el Pietrabbondante de 317 (`MF.samnium`).
 - Mapa girado unos 45°: el tratturo, que de verdad va de noroeste a sureste, aquí va de oeste a este.
