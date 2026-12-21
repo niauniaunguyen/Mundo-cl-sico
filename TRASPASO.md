@@ -2414,6 +2414,26 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v470 (21/12) · Saepinum en el año 80 (473)
+- Nuevo módulo `473_saepinum_80.js` (`?sae80=0` lo apaga). El bloque del Samnio de 028 queda detrás de `if(SAE80.on){sae80(...)}else{...}`. Se mantiene el Pietrabbondante de 317 (`MF.samnium`).
+- Mapa girado unos 45°: el tratturo, que de verdad va de noroeste a sureste, aquí va de oeste a este.
+- Relieve: envuelve `sqMount`. Dentro de la muralla (`SAE_WALL`), un llano algo inclinado (`saeT`) que se funde con el valle en 36 m. Colores propios (`saeCol`): tierra pisada en la ciudad y la cañada más verde.
+- Caminos (`SAE_ROUTES` en `SQ_PATH_FIX`): Praeneste y Roma salen por la puerta de Bovianum, Picenum por la del Tammaro, Caudium por la de Terravecchia y Apulia por la de Beneventum.
+- Contenido:
+  - la muralla con torres redondas cada ~40 m (`saeWalls`) y cuatro puertas con arco; en la de Bovianum, las estatuas de los prisioneros;
+  - el decumano (el tratturo) y el cardo;
+  - el foro con bases de estatuas, pórtico y puestos; el templo, la curia, la basílica, el mercado con patio de seis lados y pila;
+  - la fuente del grifo y el teatro con la grada apoyada en la muralla;
+  - el molino de panadero con su asno, el taller de lana con telar de pesas, la casa del impluvio, casas y huertos;
+  - fuera:
+    - los mausoleos de los Numisios y de Ennio Marso, con otras tumbas;
+    - el puesto que cuenta las ovejas para el arrendatario de los pastos (la *scriptura*);
+    - la cañada con mojones, rebaños y perros blancos;
+    - el río Tammaro (`riverRibbon`) con su puente, campos con una granja;
+    - la vieja fortaleza samnita del monte.
+- 22 estelas. Se conservan los ids `saepinum`, `tratturo` y `guerras_samnitas`; `pietrabbondante` desaparece porque ya está `sam_pietra`.
+- 4 personajes (`QJ.h.sae`): el contador de ovejas, una tejedora, un panadero y un liberto de los Neracios. Gavio se mueve a la cañada. Informe: `sae80Report`.
+
 ## v469 (21/12) · La Sila en el año 80 (472)
 - Nuevo módulo `472_sila_80.js` (`?sil80=0` lo apaga). La Sila es un destino de naturaleza (093). Todo lo que ya tenía se conserva:
   - el bosque (123 y 125), la fauna (124) y los oficios (132);

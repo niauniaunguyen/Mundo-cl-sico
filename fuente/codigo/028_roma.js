@@ -219,7 +219,8 @@ function buildRomaDests(){
    romaArrive(I,'Paestum');NPC_POS.hostilia=[t.x+70,t.z-34,Math.PI/2];
    romaVillagers(I,t.x,t.z+20,5,['Las rosas de aquí florecen dos veces al año. Las vendemos en Roma.','Estos templos ya eran viejos cuando Aníbal pasó por aquí.','En verano, la llanura se llena de mosquitos. Mejor vivir en la colina.','La pez del Sila calafatea medio Imperio.']);}
   // ---------------------------------------- IV. Samnium: Saepinum
-  {const I=G('samnium'),t=I.town;
+  if(typeof SAE80!=='undefined'&&SAE80.on){try{sae80(G('samnium'));}catch(e){SAE80.err='mapa: '+String(e.message||e).slice(0,80);}}
+  else {const I=G('samnium'),t=I.town;
    rectWall(t.x,t.z,220,240,lam('#b5a98e'),6);
    {const ga=lam('#c9bc9f');for(const[x,z]of[[t.x,t.z-120],[t.x,t.z+120]]){arch({x,z,rot:0,W:8,D:3,H:9});for(const s of[-1,1])statue(x+s*2.2,terrainH(x,z)+4.5,z+(z<t.z?-1.6:1.6),z<t.z?Math.PI:0,0.9,'marble');}}
    forumR(t.x+20,t.z,46,26,'Foro de Saepinum');basilica({x:t.x+20,z:t.z-40,rot:0,L:36,D:18,name:'Basílica de Saepinum'});
