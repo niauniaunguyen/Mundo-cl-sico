@@ -2414,6 +2414,40 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v476 (21/12) · Tarquinii en el año 80 (479)
+- Nuevo módulo `479_tarquinii_80.js` (`?tq80=0` lo apaga). El prefijo es `tq`, porque `tar` ya lo usa Tarento (469).
+  - Destino principal `etruria`. Se envuelven `sqMount` (relieve nuevo, que se funde con el viejo a partir de m>490), `defineRomaDests` (quita los allanamientos `civ`, `ara` y `necro`, y fija `I.town`, `I.tint` y `GR_URB`), `buildIslandMesh` (color), `SQ_PATH_FIX` (rutas a ciminia, lunae y aemilia) y `destTrees` (reservas).
+  - El bloque «VII. Etruria» de 028 queda tras la guarda `TQ80`. `MF.etruria` queda vacío.
+- Relieve (`tqShape`):
+  - la meseta de la Civita a 36 m, con cortados de tufo (polígono `TQ_WALL`), y cuatro caminos tallados (`TQ_RAMP`) que suben a las puertas;
+  - la colina de Monterozzi (`TQ_RIDGE`), unos 18 m sobre el valle;
+  - la llanura de la costa, con el mar al sur;
+  - el valle del Marta, al oeste (`TQ_RIV`, con `addRiver`);
+  - llanos para Graviscas, para la tumba pintada y para las cabezas de los dos puentes.
+- Contenido:
+  - la muralla de tufo con torres y cuatro puertas en arco;
+  - el foro con pórticos toscanos, un templo, la basílica, calles, 46 casas y huertos;
+  - el gran templo («Ara della Regina») en su plataforma con escalinata al este, los caballos alados en el frontón y tres pedestales de los elogios de los Espurinna;
+  - 56 túmulos con anillo de tufo, puertas de cámara y cipos, en una sola malla;
+  - la tumba pintada, en la que se puede entrar (`tqTomb`, `tqPaint`): el banquete con leopardos en el frontón, danzas y músicos, el mar con la barca, los delfines y el muchacho que se tira al agua; el techo a cuadros; el banco con el sarcófago;
+  - dos puentes de tres arcos (`ascBridge`): el de la Vía Aurelia, junto a la costa, y el del camino del oeste, a la llegada;
+  - Graviscas: muralla, calles, templo, almacenes, casas, el muelle en el río con barcazas, barcos en el mar, y barcas y redes en la playa;
+  - el viejo santuario griego con el ancla de Sóstrato;
+  - la posada y el miliario de la Aurelia;
+  - las balsas y los bastidores del lino;
+  - el campo de Tages, con un arado, dos bueyes y un mojón;
+  - campos de trigo, lino, viñas y olivos.
+- 17 estelas. Se conservan los ids viejos (`tarquinios`, `haruspices`, `lengua_etrusca`, `ara_regina`, `doce_pueblos`, `mujeres_etruscas`, `tumbas_pintadas` y `etr_monterozzi`, este con texto nuevo). Son nuevas `tar_foro`, `tar_elogia`, `tar_murallas`, `tar_tages`, `tar_lino`, `tar_marta`, `tar_aurelia`, `tar_graviscas` y `tar_sostrato`.
+- Personajes nuevos:
+  - Ramta, de los Velcha, junto a la tumba pintada (palabras etruscas);
+  - Larcia, la tejedora de lino;
+  - Arnth, el labrador (Tages y la profecía de Vegoia);
+  - Tito, el marinero de Graviscas.
+  - Aulo Espurinna (022) pasa al foro.
+- Las rocas de las laderas no salen sobre los caminos tallados: se reservan con `footprints`.
+- Informe en la prueba de rendimiento: `tq80Report` (219).
+- Prueba sin pantalla: 46 casas, 56 túmulos, 17 estelas, 4/4 personajes, 24 mallas, 0 errores.
+
 ## v475 (21/12) · El Rubicón en el año 80 (478)
 - Nuevo módulo `478_rubicon_80.js` (`?rub80=0` lo apaga). Es un destino de naturaleza (093).
   - Se conservan el bosque de ribera (123, con su estela `bosque_rubico`), la fauna, los oficios, la «Patria» de Lucano (`NAT_NY`), el veterano y la escena `cesar_rubicon`; su sitio (30,15) queda libre.

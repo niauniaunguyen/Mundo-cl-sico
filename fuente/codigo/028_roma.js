@@ -260,7 +260,8 @@ function buildRomaDests(){
    romaArrive(I,'Ariminum');NPC_POS.cesio=[t.x+8,t.z+96,Math.PI];
    romaVillagers(I,t.x,t.z+30,5,['Aquí termina la Flaminia y empieza la Emilia: todo el mundo pasa por Ariminum.','Dicen que César habló a sus soldados en este mismo foro.','El pescado del Adriático es mejor que el del Tíber.','Del puerto salen barcos hacia Istria y Dalmacia.']);}
   // ---------------------------------------- VII. Etruria: Tarquinii
-  {const I=G('etruria'),c=I.civ,n=I.necro;
+  if(typeof TQ80!=='undefined'&&TQ80.on){try{tq80(G('etruria'));}catch(e){TQ80.err='mapa: '+String(e.message||e).slice(0,80);}}
+  else {const I=G('etruria'),c=I.civ,n=I.necro;
    {const a=I.ara;box(36,4,30,TUFA,a.x,a.h+1,a.z);addPlat(a.x,a.z,36,30,0,a.h+3);for(const[x1,z1,x2,z2]of[[-18,-15,18,-15],[-18,15,18,15],[-18,-15,-18,15],[18,-15,18,-5.2],[18,5.2,18,15]])addSeg(a.x+x1,a.z+z1,a.x+x2,a.z+z2,0.6);   // tres lados cerrados y, delante, una escalinata de tufo para subir a pie
     {const sg=grp(a.x,a.h,a.z,Math.PI/2);stairs(sg,{x:a.x,z:a.z},0,18,10,3,a.h,Math.PI/2,TUFA);}romanTemple({x:a.x,z:a.z,rot:Math.PI/2,W:22,L:26,pod:2,colD:1.2,colH:7,nW:4,deep:2,order:'tuscan',gy:a.h+3,roofMat:M.tile,name:'Gran templo de Tarquinii'});}
    destHouses(I,c.x,c.z,24,60,true);
