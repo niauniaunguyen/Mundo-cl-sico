@@ -2414,6 +2414,28 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v469 (21/12) · La Sila en el año 80 (472)
+- Nuevo módulo `472_sila_80.js` (`?sil80=0` lo apaga). La Sila es un destino de naturaleza (093). Todo lo que ya tenía se conserva:
+  - el bosque (123 y 125), la fauna (124) y los oficios (132);
+  - el carbonero (098), los hornos y el altar de Silvano.
+- Se añade el trabajo del bosque según Dionisio de Halicarnaso XX 15:
+  - Relieve: envuelve `sqMount` (semilado 575). Allana las explanadas de los campamentos (`SIL_C`) y abre el cauce del arroyo (`SIL_RIV`, con la altura del lecho en `SIL_RIVH`). Todo lo demás es el relieve de antes.
+  - Para que el bosque no crezca encima, el «extra» de 093 se envuelve: los campamentos y el arroyo se reservan antes de plantarlo, y `sil80` construye después. `MF.sila.build` queda vacío: sus conos de pez y sus troncos se rehacen aquí.
+  - El arroyo, que hace de alto Neto: el agua y troncos que bajan flotando. Los troncos son una suposición.
+  - La fábrica de pez de la compañía:
+    - hornos cerrados con su canal y su caldero;
+    - pilas de leña de pino, calderas al fuego y tinajas;
+    - chozas, la casa del capataz y pinos sangrados.
+  - El campamento de los leñadores:
+    - troncos apilados y el foso de aserrar, con dos aserradores;
+    - el cobertizo de los remos y las pértigas, chozas y tocones.
+  - Una yunta de bueyes (`oxGeo`) arrastra un tronco para mástil, con su boyero.
+  - El almacén de la compañía junto al camino, con tinajas y asnos cargados (`donkey`).
+  - El campamento de verano de los pastores: chozas, redil con ovejas y quesos.
+  - Un grupo de pinos enormes. Las sendas entre todo ello.
+  - Los troncos redondos se funden en una sola malla (`mergeGeos`).
+  - 12 estelas y 4 personajes (`QJ.h.sil`): el agente de la compañía, un boyero, un carpintero de remos y una pastora. Informe: `sil80Report`.
+
 ## v468 (20/12) · Regium en el año 80 (471)
 - Nuevo módulo `471_regium_80.js` (`?reg80=0` lo apaga). Regium era un destino sencillo (`SIMPLE_RO.regium`, 012) con `MF.regium` (316) encima.
   - Cambios en el destino sencillo:
