@@ -235,7 +235,8 @@ function buildRomaDests(){
    romaArrive(I,'Saepinum');NPC_POS.gavio=[t.x+8,t.z+150,Math.PI];
    romaVillagers(I,t.x+20,t.z+30,5,['Mi abuelo todavía hablaba osco en casa.','Los rebaños bajan a Apulia en otoño y pasan justo por la puerta del pueblo.','Aquí no hay mar ni grandes señores: piedras, ovejas y frío.','Los recaudadores del emperador cuentan las ovejas mejor que nosotros.']);}
   // ---------------------------------------- V. Picenum: Asculum
-  {const I=G('picenum'),t=I.town;
+  if(typeof ASC80!=='undefined'&&ASC80.on){try{asc80(G('picenum'));}catch(e){ASC80.err='mapa: '+String(e.message||e).slice(0,80);}}
+  else {const I=G('picenum'),t=I.town;
    {const pts=[];for(let i=0;i<=30;i++){const tt=i/30;pts.push([I.x-I.R*1.2+tt*I.R*2.4,I.z-140+Math.sin(tt*5)*20]);}riverRibbon(pts,16);const bz=I.z-140+Math.sin(0.5*5)*20;
     box(8,1,24,TRAV2,t.x,terrainH(t.x,bz-14)+0.6,bz);addPlat(t.x,bz,8,24,0,terrainH(t.x,bz-14)+1.1);for(const s of[-1,1])box(0.5,1,24,TRAV2,t.x+s*3.8,terrainH(t.x,bz)+1.6,bz);}
    romanTemple({x:t.x+30,z:t.z+10,rot:Math.PI,W:12,L:20,pod:2.8,colD:0.8,colH:7,nW:4,deep:2,podMat:TRAV,name:'Templo de Asculum'});forumR(t.x-20,t.z+20,36,22,'Foro de Asculum');destHouses(I,t.x,t.z,30,80,true);

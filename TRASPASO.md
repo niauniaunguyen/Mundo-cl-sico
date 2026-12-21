@@ -2414,6 +2414,18 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v472 (21/12) · Asculum en el año 80 (475)
+- Nuevo módulo `475_asculum_80.js` (`?asc80=0` lo apaga). El bloque Picenum de 028 queda guardado por `ASC80` (como el del Samnio). `MF.picenum.build` queda vacío porque repetía lo que se hace aquí.
+- Relieve (envuelve `sqMount`, `ascShape`): la meseta de la ciudad (unos 42 m, baja un poco hacia levante); el Tronto al norte (`ASC_TR`) y el Castellano al este (`ASC_CA`), los dos en garganta, con el lecho excavado y agua (`riverRibbon`). Explanadas para el teatro y la terraza de la Annunziata; la colina de la cantera de travertino tiene el frente en escalones.
+- Muralla `ASC_WALL` (12 vértices) con torres cuadradas y cuatro puertas: la Gémina (dos arcos, hacia la Salaria y Roma), la de Solestà (al norte), la de Cecco (al este) y la del sur (hacia el Samnio).
+- Puentes de travertino macizos con arcos (`ascBridge`): el de Solestà sobre el Tronto, con un arco de unos 25 m, y el de Cecco sobre el Castellano, con dos arcos.
+- Contenido: el foro con pórticos corintios y puestos; el templo (bajo San Gregorio); la curia; calles en cuadrícula y dos pasadas de casas (104); el anfiteatro; el teatro al pie de la colina; la terraza de la Annunziata con bóvedas y un templo; manzanos (las manzanas picenas de Horacio), olivares, la cantera con un buey y tumbas fuera de la Gémina.
+- Caminos (`SQ_PATH_FIX`): hacia el Clitumno por la Gémina y la Salaria; hacia Atenas y hacia el Samnio por el sur.
+- 17 estelas. Se conservan los ids asculum, ventidio, salaria, picenos y pic_solesta. Son nuevas pic_gemina, pic_cecco, pic_foro, pic_templo, pic_teatro, pic_asedio (el asedio del 89 a.C., sin escenas violentas), pic_anfi, pic_grotte, pic_travertino, pic_olivas, pic_manzanas y pic_tronto.
+- Personajes (`QJ.h.asc`): Fulvio, cantero; Asinia, frutera; Pacuvio, arriero de sal; Ofilio, actor. `NPC_POS.ventidio_nieto` se movió al foro.
+- `asc80Report()` añadido a la prueba (219).
+- Prueba sin ventana: 104 casas, 17 estelas, 4/4 personajes, 14 mallas, 0 errores. Las capturas muestran la puerta Gémina, la muralla, el teatro y los dos puentes sobre sus ríos.
+
 ## v471 (21/12) · Las Horcas Caudinas en el año 80 (474)
 - Nuevo módulo `474_caudium_80.js` (`?cau80=0` lo apaga). Es un destino de naturaleza (093): se conservan el robledal, la fauna, los oficios, el yugo, el altar, la posada, el miliario y las tumbas de 093. `MF.caudium.build` queda vacío porque su yugo repetía el de 093; su estela `cau_yugo` se rehace aquí.
 - Relieve (envuelve `sqMount`, semilado 550) con la descripción de Livio IX 2:
