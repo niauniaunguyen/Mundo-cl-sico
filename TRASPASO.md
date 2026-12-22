@@ -2414,6 +2414,31 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v485 (22/12) · Verona en el año 80 (488)
+- Nuevo módulo `488_verona_80.js` (`?vro80=0` lo apaga; prefijo `vro`). Venetia es una región principal: en 028 el bloque queda tras `if(VRO80.on) vro80(...) else {...}`.
+  - `vroPre`, enganchado a `defineRomaDests`: quita los allanamientos `thea`, `town` y `arena` y el monte del teatro viejo, pone el lago Benaco (`I.lake` −430,345) y redefine `I.town`, `I.thea`, `I.arena` y `I.tint`.
+  - `MF.venetia` (317) queda vacío.
+- El Atesis es un río de verdad (`addRiver`, 30 m) en meandro por el norte y el este. Antes era una cinta dibujada.
+- Relieve: la ciudad llana a 20 m; la colina del teatro con un rellano; montes al norte; el llano de la arena; la cantera; la península de Sirmio dentro del lago.
+- Contenido:
+  - la muralla con torres redondas de ladrillo;
+  - la Puerta Iovia y la de los Leones: fachada blanca con dos arcos y dos pisos de ventanas, y torres;
+  - el foro con el Capitolio; unas 120 casas;
+  - el arco de los Gavios;
+  - la arena (`amphi`, teñida hacia el rosa clonando su material: queda solo algo más cálida);
+  - el puente de piedra al teatro y el de la Postumia (`ascBridge`);
+  - el teatro en la ladera con terrazas, templete y cipreses;
+  - la cantera de piedra rosada con grúa y carro;
+  - viñas del vino rético;
+  - caballos vénetos en un cercado;
+  - Sirmio con su villa;
+  - árboles sueltos.
+  - `romaArrive`, `NPC_POS.valeria` y `romaVillagers` se llaman desde `vro80`.
+- 13 estelas. Se conservan `aquileia_patavium` (la esfera de Antenor la usa), `vénetos`, `arena_verona` (sin gladiadores) y `catulo`. Son nuevas `ven_atesis`, `ven_puerta`, `ven_gavi`, `ven_teatro`, `ven_foro`, `ven_sirmio`, `ven_vino`, `ven_cantera` y `ven_69` (Tácito, en futuro).
+- Se quitó la cita de Quintiliano (escribe después del 80). En `catulo`, lo de César pasa a «Suetonio contará».
+- Personajes nuevos: Nevio, el cantero; Enetia, la criadora de caballos; Firmo, el viñador; y Atesio, el almadiero. Sigue Valeria de 028. Informe: `vro80Report` (219).
+- Prueba sin pantalla (`run2.sh`, 800 s): 121 casas, 13 estelas, 4/4 personajes, 21 mallas, 0 errores.
+
 ## v484 (22/12) · Comum y el lago Lario en el año 80 (487)
 - Nuevo módulo `487_comum_80.js` (`?cmm80=0` lo apaga; prefijo `cmm`). Transpadana es una región principal (027/028), así que se sigue el patrón de Tarquinia (479).
   - En 028, el bloque de Transpadana queda tras `if(CMM80.on) cmm80(...) else {...}`.

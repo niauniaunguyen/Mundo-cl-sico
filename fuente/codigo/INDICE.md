@@ -35,7 +35,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `025_roma.js` | 42 | ROMA: lugares (estelas) |
 | `026_roma.js` | 154 | ROMA: constructores |
 | `027_roma.js` | 123 | ROMA: destinos de viaje (año 80 d.C.)<br>HISPANIA URBANA: piezas para reconstruir las ciudades (acueductos, puentes largos, circos) |
-| `028_roma.js` | 480 | ROMA: la domus visitable del Celio |
+| `028_roma.js` | 481 | ROMA: la domus visitable del Celio |
 | `029_roma.js` | 438 | ROMA: construcción del mundo |
 | `030_roma.js` | 178 | ROMA: barrios, densidad y muralla |
 | `031_roma.js` | 179 | ROMA: decoración según las reconstrucciones |
@@ -495,4 +495,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `485_mediolanum_80.js` | 157 | MEDIOLANUM EN EL AÑO 80 d.C. (22/12)  ·  ?mdn80=0 vuelve al mapa anterior |
 | `486_augusta_praetoria_80.js` | 162 | AUGUSTA PRAETORIA (AOSTA) EN EL AÑO 80 d.C. (22/12)  ·  ?apr80=0 vuelve al mapa anterior |
 | `487_comum_80.js` | 164 | COMUM Y EL LAGO LARIO EN EL AÑO 80 d.C. (22/12)  ·  ?cmm80=0 vuelve al mapa anterior |
+| `488_verona_80.js` | 175 | VERONA EN EL AÑO 80 d.C. (22/12)  ·  ?vro80=0 vuelve al mapa anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
