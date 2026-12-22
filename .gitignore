@@ -17,3 +17,6 @@ modelos/_hidra_tex/
 
 # carpeta para subir a Netlify / Cloudflare Pages (la rehace construir.py)
 /web/
+
+# partidas automáticas (herramientas/qa_visual/partida.js): capturas y registros locales
+playtests/

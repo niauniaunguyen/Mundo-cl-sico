@@ -37,3 +37,26 @@ En el juego, `sueloTick()` (módulo SUELO) se ejecuta antes de dibujar cada imag
 ## Personas que atraviesan edificios
 
 `SEG=60 ZONA=x,z node run.js '?modo=atenas#debug' atraviesan.js` observa durante SEG segundos a todo lo que se mueve (paseantes, personajes con horario, figuras de los sucesos) y lista a quien pisa dentro de una colisión, con su tipo y dónde. En el juego, `npcStep()` impide que ocurra: antes de cada paso comprueba que el sitio está libre, rodea el obstáculo si puede y, si no, cambia de destino.
+
+## Partida automática con registro (`partida.js`)
+
+Un piloto juega solo: anda (a veces corriendo), lee la estela más cercana, habla con el personaje más cercano y elige opciones, viaja a otro destino, abre el menú, prueba E con el menú abierto, salta, hace de noche y abre el mapa del saber. Antes de pulsar E espera a que el juego detecte el objetivo (el navegador sin pantalla va a 2-3 fps).
+
+```bash
+herramientas/pruebas/partida_auto.sh --modo roma --minutos 12 --semilla 4242
+herramientas/pruebas/partida_auto.sh --repetir playtests/<carpeta>/acciones.json     # repetir la misma partida
+```
+
+Deja en `playtests/<fecha>_<hora>/` (no se sube a git):
+
+| Archivo | Contenido |
+|---|---|
+| `capturas/c_NNNN.jpg` | 800×500, una cada 2 s de reloj y otra en cada evento o anomalía |
+| `registro.jsonl` / `registro.txt` | cada muestra: tiempo, captura, acción, ui, destino, posición, suelo, hora, monedas, estelas, diálogo, ventana, misión, fps, eventos (avisos, estelas, diálogos, viajes, misiones) y errores |
+| `anomalias.txt` | solo lo raro, con su captura |
+| `semilla.json`, `acciones.json` | semilla de `Math.random`, modo, commit y acciones resueltas, para repetir |
+| `resumen.txt` | recuento |
+
+Detectores: `atascado` (no avanza con W ni retrocede con S), `bajo_el_suelo`, `fuera_del_mapa` (cayendo o lejos del centro del destino), `valor_imposible` (NaN, monedas negativas, hora fuera de 0-24, cámara rota), `caida_fps` (por debajo del 40 % de la mediana de la partida; los fps absolutos no valen sin pantalla), `ventana_atascada` (más de 45 s fuera del juego, o un viaje que no devuelve el control), `destino_equivocado`, `no_interactua` (delante de una estela o persona detectada, E no abre nada), `e_con_menu` y `error` (errores de la página).
+
+Para revisar: primero `anomalias.txt` y `registro.txt`, y solo después las capturas que nombran.
