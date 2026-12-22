@@ -490,4 +490,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `480_ciminia_80.js` | 191 | EL BOSQUE CIMINIO EN EL AÑO 80 d.C. (21/12)  ·  ?ci80=0 vuelve al mapa anterior |
 | `481_lunae_80.js` | 203 | LAS CANTERAS DE LUNA EN EL AÑO 80 d.C. (22/12)  ·  ?lu80=0 vuelve al mapa anterior |
 | `482_padus_80.js` | 183 | EL DELTA DEL PO EN EL AÑO 80 d.C. (22/12)  ·  ?po80=0 vuelve al mapa anterior |
+| `483_ravenna_80.js` | 195 | RÁVENA EN EL AÑO 80 d.C. (22/12)  ·  ?rv80=0 vuelve al mapa anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

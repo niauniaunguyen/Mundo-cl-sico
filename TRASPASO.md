@@ -2414,6 +2414,30 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v480 (22/12) · Rávena en el año 80 (483)
+- Nuevo módulo `483_ravenna_80.js` (`?rv80=0` lo apaga). Rávena es una ciudad sencilla de 109 (`SIMPLE_RO.ravenna`).
+  - Se quitan las 30 casas genéricas (`houses=-1`), el lago y el «extra». El extra nuevo llama a `r3Sea` (el puerto de viaje) y después a `rv80`.
+  - `MF.ravenna` (315) queda vacío: tenía escolleras, barcos, una torre y un cuartel.
+- Relieve (`rvShape`): la isla de la ciudad, algo más alta; la laguna del norte `RV_LAG`; la dársena de Classe `RV_BAS` con el canal de salida `RV_CH`; la costa `rvCoast` con dunas y playa. Color: `rvCol` en `I.tint` y en `buildIslandMesh`. `GR_URB` dentro de la muralla.
+- Agua (`addRiver`): la Fosa Augusta `RV_FOSSA`, que va del Po al este de la ciudad y a la dársena, y dos canales en la ciudad `RV_CAN`.
+- Contenido:
+  - la muralla con 4 puertas;
+  - la Porta Aurea de Claudio (año 43): mármol, dos arcos, dos torres;
+  - 6 puentes de tablas;
+  - el foro con templo, pórticos de madera y cisterna con brocal y polea;
+  - la barca del aguador;
+  - 82 casas de madera (`rvHouse`), con tejado a dos aguas, sobre pilotes si tocan el agua. Al principio las mitades del tejado se abrían en V; el signo de `rx` estaba al revés y se corrigió también en las atarazanas;
+  - la posada;
+  - el depósito de alerce con una balsa de troncos;
+  - en Classe: 6 atarazanas (una con un casco a medio hacer), 4 barcos (`makeShip`), el muelle, la cordelería, las escolleras, el faro y el cuartel (`rCastra`);
+  - las tumbas de los marineros, con barcos grabados;
+  - los huertos de espárragos;
+  - el pinar de las dunas;
+  - cañas y barcas en la laguna.
+- 15 estelas. Se conservan `ravenna_agua`, `ravenna_flota` y `rav_classe` (con textos nuevos). Son nuevas `rav_porta`, `rav_foro`, `rav_cisterna`, `rav_atarazanas`, `rav_marineros`, `rav_tumbas`, `rav_faro`, `rav_fossa`, `rav_alerce`, `rav_esparragos`, `rav_vespasiano` y `rav_vides`. Marcial, Tácito y el acueducto de Trajano van en futuro.
+- Personajes nuevos: Dasio, el carpintero de ribera; Batón, el marinero; Félix, el aguador; y Prima, la hortelana. Sigue el `classiarius` de 109. Informe: `rv80Report` (219).
+- Prueba sin pantalla: 82 casas, 4 barcos, 15 estelas, 4/4 personajes, 25 mallas, 0 errores.
+
 ## v479 (22/12) · El delta del Po en el año 80 (482)
 - Nuevo módulo `482_padus_80.js` (`?po80=0` lo apaga). Es un destino de naturaleza (093).
   - Se conservan el bosque (123), la fauna (124), los oficios (132), el pescador de 093 y las Helíades (que pasan a los chopos).
