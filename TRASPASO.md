@@ -2414,6 +2414,31 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v483 (22/12) · Augusta Praetoria en el año 80 (486)
+- Nuevo módulo `486_augusta_praetoria_80.js` (`?apr80=0` lo apaga; prefijo `apr`). El destino es `alpes`, una ciudad sencilla de 109.
+  - Se quitan las 26 casas, las manchas de monte, el `tint` propio y el «extra» (un arco de cajas y una placa). El extra nuevo llama a `apr80`.
+  - `MF.alpes` (317) queda vacío: tenía una muralla, un teatro y la Puerta Pretoria con `rArch`.
+- Relieve (`aprShape`):
+  - montañas altas al norte (hasta +150 m), con roca y nieve por altura en `aprCol`, y más bajas al sur;
+  - la ciudad llana a 18 m;
+  - la garganta del puente-acueducto y el rellano de la quesería.
+- Ríos: el Duria `APR_DUR` (26 m) y el torrente `APR_BUT` (12 m).
+- Contenido:
+  - la muralla con torres y la Puerta Pretoria doble (dos `arch` de tres vanos con patio y torres);
+  - el foro en terraza con criptopórtico y dos templos gemelos, y la plaza con pórticos;
+  - el teatro con fachada de 22 m y cuatro pisos de ventanas;
+  - unas 240 casas;
+  - el arco de Augusto y el puente sobre el torrente;
+  - la posada con mulas;
+  - la vía cortada en la roca con arco tallado y miliario (Donnas);
+  - el puente-acueducto de un arco sobre la garganta (Pont d'Ael);
+  - los lavaderos de oro;
+  - la quesería con vacas;
+  - abetos en las laderas.
+- 12 estelas. Se conservan `salasos` (suavizada: sin la cifra de vendidos), `alp_aosta`, `alpis_graia` y `arco_augusto`. Son nuevas `apr_puerta`, `apr_foro`, `apr_teatro`, `apr_aludes`, `apr_via`, `apr_puente`, `apr_oro` y `apr_queso`.
+- Personajes nuevos: Valeria, la posadera nieta de un colono; Atrecto, el quesero ceutrón; Tasgecio, el lavador de oro; y Severo, el cantero. Sigue el `mulio` de 109. Informe: `apr80Report` (219).
+- Prueba sin pantalla: unas 240 casas, 12 estelas, 4/4 personajes, 21 mallas, 0 errores. Se vieron la Puerta Pretoria y el puente-acueducto. La prueba visual se colgó dos veces tras la segunda foto (con lluvia); sin fotos, terminó bien.
+
 ## v482 (22/12) · Mediolanum en el año 80 (485)
 - Nuevo módulo `485_mediolanum_80.js` (`?mdn80=0` lo apaga; prefijo `mdn`). Mediolanum es una ciudad sencilla de 109.
   - Se quitan las 44 casas, el templo genérico, el `site` y el «extra» (un foro con `forumR` y un teatro). El extra nuevo llama a `mdn80`.
