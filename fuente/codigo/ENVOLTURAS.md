@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-498 funciones ampliadas, 1043 capas.
+501 funciones ampliadas, 1048 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -15,7 +15,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `sqMount` | `012_escenarios_cuadrados.js` | 30 | `273`:45 · `461`:29 · `462`:38 · `463`:16 · `464`:20 · `465`:58 · `466`:36 · `467`:47 · `468`:40 · `469`:34 · `470`:48 · `471`:40 · `472`:22 · `473`:30 · `474`:37 · `475`:41 · `476`:44 · `477`:38 · `478`:23 · `479`:68 · `480`:44 · `481`:33 · `482`:37 · `483`:37 · `484`:36 · `485`:27 · `486`:34 · `487`:35 · `488`:38 · `489`:41 |
 | `egxAct0` | `060_egipto_2.js` | 28 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 · `349`:94 · `431`:28 |
 | `buildIslandMesh` | `012_escenarios_cuadrados.js` | 22 | `161`:18 · `222`:45 · `292`:15 · `467`:62 · `468`:52 · `469`:42 · `470`:61 · `471`:48 · `473`:41 · `475`:50 · `476`:54 · `479`:80 · `481`:40 · `482`:43 · `483`:43 · `484`:41 · `485`:32 · `486`:40 · `487`:46 · `488`:50 · `489`:52 · `900`:446 |
-| `gmDo` | `068_menu_del_juego.js` | 15 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:235 · `220`:110 · `223`:18 · `227`:159 · `230`:96 · `232`:63 · `235`:113 · `350`:46 · `491`:54 · `492`:35 |
+| `gmDo` | `068_menu_del_juego.js` | 16 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:235 · `220`:110 · `223`:18 · `227`:159 · `230`:96 · `232`:63 · `235`:113 · `350`:46 · `491`:54 · `492`:35 · `493`:34 |
 | `defineSimple` | `012_escenarios_cuadrados.js` | 14 | `282`:14 · `460`:18 · `469`:40 · `471`:46 · `474`:42 · `477`:54 · `480`:60 · `481`:56 · `482`:51 · `483`:49 · `484`:47 · `485`:37 · `486`:45 · `900`:449 |
 | `atCands` | `085_mirar_con_atencion.js` | 12 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 |
 | `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 12 | `125`:39 · `222`:53 · `467`:68 · `468`:66 · `469`:57 · `470`:78 · `471`:62 · `473`:54 · `475`:62 · `476`:67 · `479`:94 · `900`:451 |
@@ -45,6 +45,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `int2Enter` | `204_puertas_a_interiores.js` | 5 | `210`:19 · `240`:34 · `253`:58 · `254`:136 · `336`:94 |
 | `legWin` | `210_mas_leyendas.js` | 5 | `240`:71 · `253`:49 · `254`:127 · `280`:202 · `290`:93 |
 | `pdData` | `162_panel_docente.js` | 5 | `166`:46 · `169`:21 · `180`:28 · `343`:184 · `428`:105 |
+| `readSign` | `015_dialogo.js` | 5 | `190`:53 · `192`:57 · `202`:62 · `492`:32 · `493`:29 |
 | `regionName` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `082`:49 · `084`:9 · `105`:503 · `275`:63 · `900`:311 |
 | `toast` | `014_hud.js` | 5 | `120`:132 · `128`:68 · `173`:8 · `200`:37 · `226`:113 |
 | `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:184 · `396`:34 · `400`:47 |
@@ -59,7 +60,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `pdRender` | `162_panel_docente.js` | 4 | `169`:23 · `180`:29 · `343`:185 · `428`:109 |
 | `personWalk` | `052_las_nueve_musas_mnemosine_y.js` | 4 | `129`:80 · `146`:162 · `184`:55 · `319`:36 |
 | `phShot` | `086_el_anfiteatro_flavio_por_dentro.js` | 4 | `211`:48 · `213`:113 · `230`:51 · `433`:80 |
-| `readSign` | `015_dialogo.js` | 4 | `190`:53 · `192`:57 · `202`:62 · `492`:32 |
 | `updateStats` | `014_hud.js` | 4 | `077`:78 · `199`:35 · `229`:55 · `276`:101 |
 | `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
 | `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
@@ -385,7 +385,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `memfTick` | `320_memoria.js` | 1 | `458`:51 |
 | `metHTML` | `276_metas.js` | 1 | `281`:67 |
 | `mglWork` | `382_fusion_lejana.js` | 1 | `393`:35 |
+| `miBad` | `303_misiones_motor.js` | 1 | `493`:32 |
 | `miBoard` | `303_misiones_motor.js` | 1 | `303`:119 |
+| `miFinish` | `303_misiones_motor.js` | 1 | `493`:31 |
+| `miStart` | `303_misiones_motor.js` | 1 | `493`:30 |
 | `mktSetup` | `058_dias_de_mercado.js` | 1 | `900`:384 |
 | `msgBtn` | `200_el_mensajero.js` | 1 | `225`:218 |
 | `mtSetup` | `092_ayuda_sin_llevar_de_la.js` | 1 | `900`:385 |

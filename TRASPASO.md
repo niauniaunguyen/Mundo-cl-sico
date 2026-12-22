@@ -2414,6 +2414,14 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v490 (22/12) · Piloto del norte de Italia (493): medidas 2, 3, 4 y 10 del informe
+- `493_piloto_norte.js` (PIL, `?pil=0`). Gestos propios (misiones del motor 303, categoría «Norte de Italia: gestos»): `pil_mojones` (Genua, recorrer 3 mojones y ordenar el límite, CIL I² 584 simplificado), `pil_ambar` (Aquilea, pruebas de Plinio XXXVII y origen báltico), `pil_fuente` (Comum, fuente de Plinio II 232: contar y observar), `pil_sirmio` (Sirmio, ordenar Catulo 31, traducción libre: un nóstos), `pil_oro` (Augusta Pretoria, lavado de oro, Plinio XXXIII 74-77, Estrabón IV 6,7).
+- Pensar como historiador: `pil_pleito` (Genua): tres testimonios (valle, puerto, bronce: 400 victoriatos al año y presos liberados) y tres preguntas (qué se decidió, qué fuente es fiable, qué no dice el bronce).
+- Conversaciones con decisiones (motor `decRun`, `state.dec`): opciones 📜 solo si se ha leído la estela (`state.places`), aviso de qué leer si faltan, consecuencias y memoria al volver: Plauco (Genua, lig_genua/lgu_miel), mercader de ámbar (Aquilea, Faetón frente a Plinio), labrador y el agua del oro (Augusta Pretoria, turnos de riego).
+- 9 personajes nuevos (`QJ.h.pil`, hjPerson junto a las estelas) que empiezan misiones o conversaciones.
+- Registro para el docente: `nlog(tipo, detalle)` en `state.nlog` (máx. 600): estelas, «leer más», misiones empezadas/terminadas, fallos, decisiones. Esc → Partida → «Registro de la partida» descarga un CSV anónimo.
+- Probado: 9/9 personajes, conversación con 📜 y memoria, misión de historiador hasta las preguntas con las notas, CSV; 0 errores.
+
 ## v489 (22/12) · Textos en capas (492), medida 9 del informe
 - `492_textos_en_capas.js` (TC, `?tc=0`): al leer una estela de más de 220 caracteres sin formato dentro, primero sale la frase de entrada; «Leer más ▾» (o la tecla +) abre el resto y, al final, la fuente (PSRC: autores antiguos · obras modernas). Corte de frase con abreviaturas, iniciales y «a.C./d.C.» cuidados: de 915 estelas largas, 892 quedan en capas.
 - La voz lee lo que está a la vista (innerText); con lectura automática, al abrir «Leer más» lee el resto. Cuenta en `state.tc` {shown, more}. Ajustes → «Estelas: primero lo esencial / texto completo» (localStorage `nostos-tc`).
