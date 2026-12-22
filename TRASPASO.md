@@ -2414,6 +2414,28 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v481 (22/12) · Aquilea en el año 80 (484)
+- Nuevo módulo `484_aquileia_80.js` (`?aqu80=0` lo apaga). El prefijo es `aqu`, porque `AQ` ya lo usa 189. Aquilea es una ciudad sencilla de 109.
+  - Se quitan las 46 casas, el templo genérico, el `site`, las manchas de monte y el «extra» (el río, cinco muelles sueltos y un foro con `forumR`). El extra nuevo llama a `aqu80`.
+  - `MF.aquileia` (315) queda vacío: tenía otro río, doce muelles, una muralla, otro foro y una basílica.
+- Relieve (`aquShape`): la ciudad llana a 6,5 m, la orilla del puerto llana, las rocas calizas del Timavo con un rellano para las fuentes, y el monte de Pucino. Color: `aquCol` en `I.tint` y en `buildIslandMesh`. `GR_URB` en la ciudad y en el puerto.
+- Ríos: el Natisón `AQU_NAT` (18 m) y el Timavo `AQU_TIMRIV` (12 m).
+- Contenido:
+  - la muralla con 4 puertas y la cuadrícula de calles;
+  - el foro enlosado con pórticos, templo y estatua; la basílica (`rBasil`); la curia; el teatro (`rTheatre`);
+  - unas 290 casas: domus o insulae por manzanas;
+  - el taller de ámbar, el taller de vidrio con su horno, el mercado del hierro de Nórico con una balanza;
+  - el puerto: un muelle de piedra de 290 m con bolardos, argollas y escaleras, 7 almacenes (`ostCourt`), una grúa, 5 barcazas y ánforas;
+  - 3 carros con toneles y bueyes;
+  - el puente (`ascBridge`) camino de Emona;
+  - las tumbas de la vía de poniente y el mausoleo en torre;
+  - los campos en centurias;
+  - las 5 bocas del Timavo con sus pozas, el santuario de Diomedes y su bosque;
+  - las terrazas de viña de Pucino.
+- 14 estelas. Se conservan `aquilea_colonia`, `ambar` y `aqu_puerto` (con textos nuevos). Son nuevas `aqu_toneles`, `aqu_vidrio`, `aqu_hierro`, `aqu_foro`, `aqu_mosaicos`, `aqu_teatro`, `aqu_tumbas`, `aqu_centurias`, `aqu_timavo`, `aqu_pucino` y `aqu_augusto` (Suetonio, en futuro).
+- Personajes nuevos: Ennión, el vidriero; Vibia, la patrona de barcaza; Voccio, el mercader nórico; y Ostila, la guardiana del Timavo. Sigue la `sucinarius` de 109. Informe: `aqu80Report` (219).
+- Prueba sin pantalla: unas 290 casas, 14 estelas, 4/4 personajes, 28 mallas, 0 errores. Después de la última foto, el muelle se pegó a la orilla y se levantó un poco.
+
 ## v480 (22/12) · Rávena en el año 80 (483)
 - Nuevo módulo `483_ravenna_80.js` (`?rv80=0` lo apaga). Rávena es una ciudad sencilla de 109 (`SIMPLE_RO.ravenna`).
   - Se quitan las 30 casas genéricas (`houses=-1`), el lago y el «extra». El extra nuevo llama a `r3Sea` (el puerto de viaje) y después a `rv80`.
