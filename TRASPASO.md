@@ -2414,6 +2414,34 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v479 (22/12) · El delta del Po en el año 80 (482)
+- Nuevo módulo `482_padus_80.js` (`?po80=0` lo apaga). Es un destino de naturaleza (093).
+  - Se conservan el bosque (123), la fauna (124), los oficios (132), el pescador de 093 y las Helíades (que pasan a los chopos).
+  - El «extra» de 093, que hacía un río de lado a lado, un brazo, chopos y cañas, se sustituye entero por `po80`.
+  - `MF.padus` (316) queda vacío: sus tres ríos, estanques y ruinas se pisaban con los de 093.
+  - `SIMPLE_RO.padus`: sin estelas, 9 casas en Spina, sin manchas de monte.
+- Relieve (`poShape`): llanura a unos 2,4 m, un cordón de arena (Spina y su necrópolis), dos lagunas `PO_LAG` y la costa `poCoast` al este, con dunas, playa y mar. En el borde este no se mezcla con el monte del borde.
+- Ríos con `addRiver`:
+  - `PO_MAIN` (40 m), el brazo principal;
+  - `PO_SPI` (22 m), el brazo de Spina;
+  - `PO_FOSSA` (10 m), la Fosa Augusta hacia Rávena.
+- Color: `poCol` en `I.tint` y en `buildIslandMesh`. Arena en la costa, barro en la orilla de las lagunas.
+- Contenido:
+  - el canal con estacas y tablones en las orillas;
+  - la cabecera del canal: embarcadero, dos barcazas, ánforas y fardos; la posada (`natInn`) con 5 cubas grandes y un carro con un tonel;
+  - la barcaza a la sirga, con dos mulas y la cuerda;
+  - la barca de paso del río grande, con la cuerda tendida y los embarcaderos;
+  - el pez enorme sacado con bueyes;
+  - 6 chozas sobre pilotes con pasarelas, barcas, redes, cercados de cañas en V con nasas, y cañas en las orillas;
+  - el embarcadero de Spina y 12 túmulos;
+  - 22 chopos;
+  - unos 230 pinos en las dunas;
+  - viñas subidas a olmos, con zanjas;
+  - cerdos bajo los robles.
+- 14 estelas. Se conservan `faeton` y `pad_spina` (con textos nuevos). Son nuevas `po_rey`, `po_bocas`, `po_fossa`, `po_sirga`, `po_cubas`, `po_pez`, `po_lagunas`, `po_ambar`, `po_barca`, `po_cerdos`, `po_vides` y `po_pinar`.
+- Personajes nuevos: Marco, el sirguero; Tercia, la pescadora de anguilas; Nicón, el campesino de Spina con el trozo de vaso; y Secunda, la buhonera de ámbar. Informe: `po80Report` (219).
+- Prueba sin pantalla: 6 chozas, 14 estelas, 4/4 personajes, 21 mallas, 0 errores.
+
 ## v478 (22/12) · Las canteras de Luna en el año 80 (481)
 - Nuevo módulo `481_lunae_80.js` (`?lu80=0` lo apaga). Es un destino de naturaleza (093).
   - Se conservan el bosque (123), la fauna (124), los oficios (132), el cantero de 093 y la oréade (que pasa junto a la cantera grande).
