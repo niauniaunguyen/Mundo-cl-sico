@@ -502,4 +502,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `492_textos_en_capas.js` | 39 | INFORME «DE BIEN A EXCELENTE», MEDIDA 9 (22/12): TEXTOS EN CAPAS |
 | `493_piloto_norte.js` | 160 | INFORME «DE BIEN A EXCELENTE»: EL PILOTO DEL NORTE DE ITALIA (22/12)  ·  ?pil=0 lo apaga |
 | `494_hilo_del_nostos.js` | 88 | INFORME «DE BIEN A EXCELENTE», MEDIDA 1: EL NÓSTOS COMO HILO (22/12)  ·  ?hn=0 lo apaga |
+| `495_mapa_del_saber.js` | 89 | INFORME «DE BIEN A EXCELENTE», MEDIDA 6: EL MAPA DEL SABER (22/12)  ·  ?msb=0 lo apaga |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

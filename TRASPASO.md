@@ -2414,6 +2414,13 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v492 (22/12) · El mapa del saber (495): medida 6 del informe
+- `495_mapa_del_saber.js` (MSB, `?msb=0`). 8 temas (`MSB_T`: gob, dio, tra, vid, gue, art, obr, mue) con expresiones regulares sobre nombre (×2) y texto; cada estela recibe 1 o 2 temas (`msbTags`, en caché). Sin tema: 25 de 951 estelas con texto.
+- Ventana SVG (`msbOpen(tema)`): temas en círculo, estelas como puntos coloreados por destino (`islandOf`), las de dos temas quedan entre ambos (puentes). Tema con estelas de ≥2 destinos = conexión (borde dorado).
+- Al pulsar un tema (`msbSide`): estelas agrupadas por destino (frase inicial vía `tcSplit`), pregunta para comparar y cuadro de texto (`state.msb.notes`, +1 kl la primera vez). Temas vacíos: pista de dónde buscar.
+- Conexiones nuevas al leer (`msbCheck` en readSign): aviso, `nlog('conexion')`, +1 kl con 2, 4 y 8 ciudades. Acceso: Esc → Partida → «Mapa del saber» (`gmDo('saber')`), botón en el códice, línea en «Tu viaje».
+- Probado: 88 estelas, 8/8 temas, comparación guardada y en el registro; 0 errores.
+
 ## v491 (22/12) · El nóstos como hilo (494): medida 1 del informe
 - `494_hilo_del_nostos.js` (HN, `?hn=0`; no actúa en el modo historia). Se apoya en lo que ya había (053 `fxNostos`/`fxEpi` con el paisano, 134 «Tu viaje»), sin duplicarlo.
 - Los encargos de casa (`HN_ASK`): madre (cómo se vive), vecino artesano (oficios), anciano (quién manda), sacerdotisa (dioses), hermano (historias). En cada estela, botón «🎒 Llevar a casa» (`hnButton`, envoltura de readSign): el jugador elige a qué encargo responde; 2 por encargo, 10 en total (`state.hn.bag`), se puede cambiar o sacar.

@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-503 funciones ampliadas, 1052 capas.
+504 funciones ampliadas, 1056 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -15,7 +15,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `sqMount` | `012_escenarios_cuadrados.js` | 30 | `273`:45 · `461`:29 · `462`:38 · `463`:16 · `464`:20 · `465`:58 · `466`:36 · `467`:47 · `468`:40 · `469`:34 · `470`:48 · `471`:40 · `472`:22 · `473`:30 · `474`:37 · `475`:41 · `476`:44 · `477`:38 · `478`:23 · `479`:68 · `480`:44 · `481`:33 · `482`:37 · `483`:37 · `484`:36 · `485`:27 · `486`:34 · `487`:35 · `488`:38 · `489`:41 |
 | `egxAct0` | `060_egipto_2.js` | 28 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 · `349`:94 · `431`:28 |
 | `buildIslandMesh` | `012_escenarios_cuadrados.js` | 22 | `161`:18 · `222`:45 · `292`:15 · `467`:62 · `468`:52 · `469`:42 · `470`:61 · `471`:48 · `473`:41 · `475`:50 · `476`:54 · `479`:80 · `481`:40 · `482`:43 · `483`:43 · `484`:41 · `485`:32 · `486`:40 · `487`:46 · `488`:50 · `489`:52 · `900`:446 |
-| `gmDo` | `068_menu_del_juego.js` | 16 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:235 · `220`:110 · `223`:18 · `227`:159 · `230`:96 · `232`:63 · `235`:113 · `350`:46 · `491`:54 · `492`:35 · `493`:34 |
+| `gmDo` | `068_menu_del_juego.js` | 17 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:235 · `220`:110 · `223`:18 · `227`:159 · `230`:96 · `232`:63 · `235`:113 · `350`:46 · `491`:54 · `492`:35 · `493`:34 · `495`:83 |
 | `defineSimple` | `012_escenarios_cuadrados.js` | 14 | `282`:14 · `460`:18 · `469`:40 · `471`:46 · `474`:42 · `477`:54 · `480`:60 · `481`:56 · `482`:51 · `483`:49 · `484`:47 · `485`:37 · `486`:45 · `900`:449 |
 | `atCands` | `085_mirar_con_atencion.js` | 12 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 |
 | `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 12 | `125`:39 · `222`:53 · `467`:68 · `468`:66 · `469`:57 · `470`:78 · `471`:62 · `473`:54 · `475`:62 · `476`:67 · `479`:94 · `900`:451 |
@@ -29,6 +29,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `bpKind` | `184_personajes_blender.js` | 8 | `196`:16 · `196`:41 · `196`:69 · `218`:11 · `233`:80 · `308`:41 · `322`:14 · `339`:84 |
 | `dzReport` | `151_diez_ideas.js` | 8 | `154`:17 · `158`:43 · `162`:10 · `166`:44 · `169`:18 · `180`:27 · `192`:62 · `428`:106 |
 | `sail` | `016_viajes_en_barco.js` | 8 | `090`:99 · `091`:35 · `099`:114 · `151`:59 · `257`:35 · `260`:81 · `271`:55 · `421`:10 |
+| `readSign` | `015_dialogo.js` | 7 | `190`:53 · `192`:57 · `202`:62 · `492`:32 · `493`:29 · `494`:80 · `495`:82 |
 | `renderOpts` | `015_dialogo.js` | 7 | `151`:23 · `166`:27 · `170`:37 · `175`:45 · `175`:79 · `335`:112 · `437`:86 |
 | `eduEntries` | `099_para_aprender_y_ensenar.js` | 6 | `100`:131 · `101`:71 · `102`:27 · `105`:504 · `106`:197 · `335`:156 |
 | `fareOf` | `016_viajes_en_barco.js` | 6 | `052`:509 · `090`:102 · `091`:52 · `097`:70 · `202`:60 · `235`:102 |
@@ -37,7 +38,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `interact` | `042_entrada.js` | 6 | `127`:138 · `168`:44 · `175`:64 · `248`:18 · `271`:20 · `338`:40 |
 | `legStart` | `210_mas_leyendas.js` | 6 | `237`:92 · `240`:58 · `253`:32 · `254`:121 · `280`:195 · `290`:111 |
 | `placeCamera` | `040_caballo.js` | 6 | `227`:117 · `337`:153 · `338`:43 · `414`:118 · `439`:145 · `440`:98 |
-| `readSign` | `015_dialogo.js` | 6 | `190`:53 · `192`:57 · `202`:62 · `492`:32 · `493`:29 · `494`:80 |
 | `answer` | `015_dialogo.js` | 5 | `091`:38 · `092`:46 · `148`:58 · `154`:11 · `180`:22 |
 | `checkZone` | `014_hud.js` | 5 | `105`:502 · `204`:192 · `275`:62 · `289`:207 · `900`:310 |
 | `chunked` | `005_modelos_de_blender.js` | 5 | `155`:21 · `182`:51 · `182`:97 · `183`:58 · `215`:13 |
@@ -100,6 +100,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `treesGLB` | `005_modelos_de_blender.js` | 3 | `126`:11 · `155`:23 · `440`:101 |
 | `trPrice` | `099_para_aprender_y_ensenar.js` | 3 | `211`:52 · `257`:20 · `271`:16 |
 | `updateTorch` | `040_caballo.js` | 3 | `090`:88 · `201`:57 · `202`:63 |
+| `viajeHTML` | `134_tu_viaje_poco_a_poco.js` | 3 | `238`:35 · `494`:83 · `495`:85 |
 | `wxSpeed` | `090_el_tiempo.js` | 3 | `091`:31 · `097`:69 · `298`:66 |
 | `animal` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `093`:23 · `198`:26 |
 | `atDescOf` | `103_mirar_con_atencion.js` | 2 | `103`:33 · `103`:48 |
@@ -173,7 +174,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `terrainH` | `001_terreno.js` | 2 | `233`:88 · `900`:309 |
 | `terrainMat` | `036_acabado.js` | 2 | `273`:77 · `457`:69 |
 | `tutStart` | `049_discipulos.js` | 2 | `157`:87 · `227`:152 |
-| `viajeHTML` | `134_tu_viaje_poco_a_poco.js` | 2 | `238`:35 · `494`:83 |
 | `wxTick` | `090_el_tiempo.js` | 2 | `097`:68 · `204`:187 |
 | `x4Btn` | `229_jugabilidad_4.js` | 2 | `276`:106 · `276`:127 |
 | `abTBTick` | `203_arbustos_de_detalle.js` | 1 | `406`:13 |
@@ -274,6 +274,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `dsgStop` | `359_desglose_del_fotograma.js` | 1 | `490`:10 |
 | `dvAirMax` | `289_buceo_2.js` | 1 | `289`:154 |
 | `dvHud` | `288_buceo.js` | 1 | `289`:177 |
+| `eduCodex` | `099_para_aprender_y_ensenar.js` | 1 | `495`:84 |
 | `eduTeacher` | `099_para_aprender_y_ensenar.js` | 1 | `111`:144 |
 | `eduTrade` | `099_para_aprender_y_ensenar.js` | 1 | `257`:33 |
 | `egFields` | `060_egipto_2.js` | 1 | `282`:33 |
