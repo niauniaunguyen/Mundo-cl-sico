@@ -2414,6 +2414,12 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v488 (22/12) · Interfaz que se descubre (491), medida 5 del informe «de bien a excelente»
+- `491_interfaz_que_se_descubre.js` (IFD, `?ifd=0`): en partida nueva solo se ven el menú, el plano, el sonido, los controles, la brújula, el minimapa y la tarjeta del primer cuarto de hora. El resto aparece la primera vez que hace falta, con brillo y un aviso «Nuevo en la pantalla» (uno cada 5 s): diario y biblioteca (primera lección o lugar), misiones, encargos y metas (primera conversación), vista y hora (4 min), barra de objetos (2 min o tecla 1-9), antorcha (noche o F), moneda (primer cambio), época (fin del cuarto de hora).
+- Se oculta con la clase `.ifdHide` (display:none!important), sin tocar la lógica de cada panel. Encargos y metas se atenúan tras 45 s sin cambios.
+- Partidas ya jugadas (cuarto de hora terminado y sin marca `state.ifd.fresh`), Modo Clase y modo historia: todo a la vista. Ajustes → «Interfaz: se descubre al jugar / completa» (`state.ifd.all`).
+- Probado: partida nueva 0/11 → tras hablar y una lección 9/11; el ajuste lo muestra todo; 0 errores.
+
 ## v487 (22/12) · Mejora 1 del plan: capas medidas y vuelta de memoria (490)
 - `fuente/codigo_capas_pre.js` (lo pone construir.py delante de todo) + una llamada `__capa('NNN', __capaG)` tras cada módulo; `__capaG` es una puerta que 000_inicio abre dentro de la función que envuelve todo el juego (desde fuera no se ve nada). Si un módulo amplió una de las 18 funciones de `CAPA.keys` (uxTick, sqMount, terrainH, buildIslandMesh…), su capa se envuelve con un medidor: cuenta llamadas y mide el tiempo propio en 1 de cada 16 llamadas (elegida en la de fuera). `?capas=0` lo apaga.
 - `490_capas_medidas.js`: durante la prueba (dsgStart…dsgStop) las capas apuntan aparte; informe «Capas medidas» (ms por imagen y ms en carga por función y las 25 capas más caras de cada fase) y «Memoria al visitar destinos» (5 destinos seguidos y vuelta: formas, texturas, sombreadores, memoria del código, objetos de la escena). También va en los datos JSON.
