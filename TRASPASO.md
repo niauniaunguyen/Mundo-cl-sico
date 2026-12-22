@@ -2414,6 +2414,29 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v478 (22/12) · Las canteras de Luna en el año 80 (481)
+- Nuevo módulo `481_lunae_80.js` (`?lu80=0` lo apaga). Es un destino de naturaleza (093).
+  - Se conservan el bosque (123), la fauna (124), los oficios (132), el cantero de 093 y la oréade (que pasa junto a la cantera grande).
+  - El «extra» de 093 se envuelve: se callan los bloques sueltos (`natBlocks`), se reserva sitio y se construye `lu80`.
+  - `MF.lunae` (317) queda vacío. Su estela `lun_marmol` hablaba de la columna de Trajano en presente: se rehace en futuro («dentro de unos treinta años»).
+- Relieve (`luShape`, envolviendo `sqMount`):
+  - `luRidge`: una sierra empinada al norte (hasta unos 190 m, con crestas);
+  - el suelo de las tres canteras `LU_Q`, cortado en la ladera;
+  - el patio llano del taller.
+- Color: `I.tint` (el suelo cercano) y `buildIslandMesh` (el lejano). Las escombreras (`luDebris`) son blancas y lo alto del monte, gris claro. `GR_URB` en las canteras y el patio.
+- `isFree` se envuelve con `luBusy`, para que no salgan rocas ni árboles en la rampa, en las canteras ni en el patio. Las colisiones no lo cubrían: `isFree` mira las colisiones, no las huellas.
+- Contenido:
+  - las canteras: frentes en bancadas con las rayas del pico, bloques a medio sacar con su canal y su fila de cuñas, bloques sueltos, lascas, herramientas y la escombrera ladera abajo;
+  - la rampa de traviesas, con postes y un trineo cargado frenado con cuerdas;
+  - el taller: unos 18 bloques con marcas, 4 fustes de una pieza sobre calzos, un capitel a medio tallar, la sierra de arena y agua, carros de bueyes, el cobertizo con la fragua y una grúa de mástil y pluma con su torno. Al principio era de travesaño con el bloque colgado y parecía una horca; se cambió;
+  - el altar de Hércules;
+  - la majada con choza, prensa, quesos grandes, cercado y ovejas;
+  - viñas y castaños;
+  - los caminos hacia el puerto de Luna (sur) y hacia Liguria (oeste).
+- 13 estelas. Se conservan `marmor_lunense` y `lun_marmol` (con textos nuevos). Son nuevas `lun_cantera`, `lun_escombreras`, `lun_rampa`, `lun_taller`, `lun_sierra`, `lun_hercules`, `lun_emperador`, `lun_apuanos`, `lun_queso`, `lun_vino` y `lun_puerto`.
+- Personajes nuevos: Lucio, maestro cantero; Tercio, aserrador; Aulina, quesera; y Primo, boyero. Informe: `lu80Report` (219).
+- Prueba sin pantalla: 39 bloques, 13 estelas, 4/4 personajes, 16 mallas, 0 errores.
+
 ## v477 (21/12) · El bosque Ciminio en el año 80 (480)
 - Nuevo módulo `480_ciminia_80.js` (`?ci80=0` lo apaga). Es un destino de naturaleza (093).
   - Se conservan el bosque (123 y 125), la fauna (124), los oficios (132), el carbonero (098) y Fauno (`NAT_NY.ciminia`, que pasa al bosque sagrado).
