@@ -2414,6 +2414,33 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v484 (22/12) · Comum y el lago Lario en el año 80 (487)
+- Nuevo módulo `487_comum_80.js` (`?cmm80=0` lo apaga; prefijo `cmm`). Transpadana es una región principal (027/028), así que se sigue el patrón de Tarquinia (479).
+  - En 028, el bloque de Transpadana queda tras `if(CMM80.on) cmm80(...) else {...}`.
+  - `cmmPre`, enganchado a `defineRomaDests`: quita los allanamientos `I.villa` y `I.town`, rehace `I.lake` (40,−200, radios 150×330), define `I.town` (60,280) y `I.tint`, y añade `GR_URB`.
+  - `MF.transpadana` (317) queda vacío.
+- Relieve (`cmmShape`, sin tocar el lago):
+  - montañas a pico a los dos lados del lago;
+  - la ciudad llana a 14 m;
+  - la roca de «Tragedia» a 46 m, y rellanos a ras del agua para «Comedia» y la fuente.
+- Contenido:
+  - la muralla con torres y 4 puertas;
+  - el foro con templo, y unas 55 casas;
+  - la herrería con horno, yunque y pila de temple;
+  - el puerto: muelle, espigón, 4 barcas, 2 almacenes y ánforas;
+  - redes a secar y una barca varada;
+  - las villas «Tragedia» y «Comedia» (`cmmVilla`), con terraza y embarcadero en la segunda;
+  - la fuente intermitente en una gruta;
+  - 3 barcas en el lago;
+  - las tumbas de la vía de Mediolanum;
+  - unos 90 castaños.
+  - `romaArrive`, `NPC_POS.hermes_liberto` y `romaVillagers` se llaman desde `cmm80`.
+- 12 estelas. Se conservan `comum`, `plinio_viejo`, `plinio_joven`, `transpadanos` y `tra_villas` (en futuro). Son nuevas `cmm_fuente`, `cmm_hierro`, `cmm_lago`, `cmm_puerto`, `cmm_catulo`, `cmm_escuela` y `cmm_tumbas`.
+- Personajes nuevos: Novelio, el herrero; Tertula, la barquera; Ático, el pescador; y Cálidas, el administrador de la villa. Informe: `cmm80Report` (219).
+- Prueba sin pantalla: 55 casas, 12 estelas, 4/4 personajes, 23 mallas, 0 errores.
+  - Las pruebas con fotos se cortaban a los 300 s: el arranque ya tarda más. Se usó una copia de `run.sh` con 800 s (`run2.sh` en el borrador).
+  - El lago se ve como una ensenada ovalada: la parte norte queda fuera del mapa.
+
 ## v483 (22/12) · Augusta Praetoria en el año 80 (486)
 - Nuevo módulo `486_augusta_praetoria_80.js` (`?apr80=0` lo apaga; prefijo `apr`). El destino es `alpes`, una ciudad sencilla de 109.
   - Se quitan las 26 casas, las manchas de monte, el `tint` propio y el «extra» (un arco de cajas y una placa). El extra nuevo llama a `apr80`.

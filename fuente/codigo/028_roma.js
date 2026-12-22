@@ -321,7 +321,8 @@ function buildRomaDests(){
    romaArrive(I,'Verona');NPC_POS.valeria=[t.x+20,t.z+30,0];
    romaVillagers(I,t.x,t.z+10,5,['En la arena caben más veroneses de los que viven en Verona.','Los caballos vénetos ganaban carreras hasta en Olimpia.','El ámbar del norte llega a Aquileya y de allí a toda Italia.','Catulo era de aquí. Mi abuela se sabía de memoria sus versos más indecentes.']);}
   // ---------------------------------------- XI. Transpadana: Comum
-  {const I=G('transpadana'),t=I.town;
+  if(typeof CMM80!=='undefined'&&CMM80.on){try{cmm80(G('transpadana'));}catch(e){CMM80.err='mapa: '+String(e.message||e).slice(0,80);}}
+  else {const I=G('transpadana'),t=I.town;
    rectWall(t.x,t.z,150,150,lam('#b9ad92'),6);forumR(t.x,t.z,36,24,'Foro de Comum');romanTemple({x:t.x,z:t.z-44,rot:0,W:12,L:20,pod:2.8,colD:0.8,colH:7,nW:4,deep:2,name:'Templo de Comum'});destHouses(I,t.x,t.z,24,65,true,{inside:(x,z)=>Math.abs(x-t.x)<68&&Math.abs(z-t.z)<68});
    {const v=I.villa;blockBuilding({name:'Villa junto al lago',x:v.x,z:v.z,rot:Math.PI/2,w:30,d:14,h:7,mat:PLAST});porticus(v.x+10,v.z-16,v.x+10,v.z+16,5,4.6,'tuscan',1);}
    const sh=shoreAlong(t.x,t.z,1,-0.4,500);{const b=grp(sh[0]+12,-2,sh[1],0);box(2.4,1,9,M.wood,0,0.5,0,b);}
