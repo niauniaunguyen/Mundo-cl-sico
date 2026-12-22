@@ -2414,6 +2414,13 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v491 (22/12) · El nóstos como hilo (494): medida 1 del informe
+- `494_hilo_del_nostos.js` (HN, `?hn=0`; no actúa en el modo historia). Se apoya en lo que ya había (053 `fxNostos`/`fxEpi` con el paisano, 134 «Tu viaje»), sin duplicarlo.
+- Los encargos de casa (`HN_ASK`): madre (cómo se vive), vecino artesano (oficios), anciano (quién manda), sacerdotisa (dioses), hermano (historias). En cada estela, botón «🎒 Llevar a casa» (`hnButton`, envoltura de readSign): el jugador elige a qué encargo responde; 2 por encargo, 10 en total (`state.hn.bag`), se puede cambiar o sacar.
+- Presentación al leer 2 estelas; cartas de casa (`hnLetter`): 3 lecciones (madre), 4 recuerdos (anciano), 8 lecciones (hermano) y la de encargos cumplidos. Se muestran solo cuando no hay otra ventana abierta (cola `z.pend`), con reloj real.
+- El epílogo de «volver» (`fxEpi`) cuenta qué le contaste a cada uno; con los 10 recuerdos también se abre el regreso (`fxNostosOk`). «Tu viaje» (Tab) muestra los encargos. Registro: `nlog('recuerdo')`, `nlog('carta')`.
+- Probado: botón y selección, presentación, 4 cartas, epílogo y «Tu viaje»; 0 errores.
+
 ## v490 (22/12) · Piloto del norte de Italia (493): medidas 2, 3, 4 y 10 del informe
 - `493_piloto_norte.js` (PIL, `?pil=0`). Gestos propios (misiones del motor 303, categoría «Norte de Italia: gestos»): `pil_mojones` (Genua, recorrer 3 mojones y ordenar el límite, CIL I² 584 simplificado), `pil_ambar` (Aquilea, pruebas de Plinio XXXVII y origen báltico), `pil_fuente` (Comum, fuente de Plinio II 232: contar y observar), `pil_sirmio` (Sirmio, ordenar Catulo 31, traducción libre: un nóstos), `pil_oro` (Augusta Pretoria, lavado de oro, Plinio XXXIII 74-77, Estrabón IV 6,7).
 - Pensar como historiador: `pil_pleito` (Genua): tres testimonios (valle, puerto, bronce: 400 victoriatos al año y presos liberados) y tres preguntas (qué se decidió, qué fuente es fiable, qué no dice el bronce).

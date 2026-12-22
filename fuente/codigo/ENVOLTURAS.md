@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-501 funciones ampliadas, 1048 capas.
+503 funciones ampliadas, 1052 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -37,6 +37,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `interact` | `042_entrada.js` | 6 | `127`:138 · `168`:44 · `175`:64 · `248`:18 · `271`:20 · `338`:40 |
 | `legStart` | `210_mas_leyendas.js` | 6 | `237`:92 · `240`:58 · `253`:32 · `254`:121 · `280`:195 · `290`:111 |
 | `placeCamera` | `040_caballo.js` | 6 | `227`:117 · `337`:153 · `338`:43 · `414`:118 · `439`:145 · `440`:98 |
+| `readSign` | `015_dialogo.js` | 6 | `190`:53 · `192`:57 · `202`:62 · `492`:32 · `493`:29 · `494`:80 |
 | `answer` | `015_dialogo.js` | 5 | `091`:38 · `092`:46 · `148`:58 · `154`:11 · `180`:22 |
 | `checkZone` | `014_hud.js` | 5 | `105`:502 · `204`:192 · `275`:62 · `289`:207 · `900`:310 |
 | `chunked` | `005_modelos_de_blender.js` | 5 | `155`:21 · `182`:51 · `182`:97 · `183`:58 · `215`:13 |
@@ -45,7 +46,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `int2Enter` | `204_puertas_a_interiores.js` | 5 | `210`:19 · `240`:34 · `253`:58 · `254`:136 · `336`:94 |
 | `legWin` | `210_mas_leyendas.js` | 5 | `240`:71 · `253`:49 · `254`:127 · `280`:202 · `290`:93 |
 | `pdData` | `162_panel_docente.js` | 5 | `166`:46 · `169`:21 · `180`:28 · `343`:184 · `428`:105 |
-| `readSign` | `015_dialogo.js` | 5 | `190`:53 · `192`:57 · `202`:62 · `492`:32 · `493`:29 |
 | `regionName` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `082`:49 · `084`:9 · `105`:503 · `275`:63 · `900`:311 |
 | `toast` | `014_hud.js` | 5 | `120`:132 · `128`:68 · `173`:8 · `200`:37 · `226`:113 |
 | `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:184 · `396`:34 · `400`:47 |
@@ -173,6 +173,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `terrainH` | `001_terreno.js` | 2 | `233`:88 · `900`:309 |
 | `terrainMat` | `036_acabado.js` | 2 | `273`:77 · `457`:69 |
 | `tutStart` | `049_discipulos.js` | 2 | `157`:87 · `227`:152 |
+| `viajeHTML` | `134_tu_viaje_poco_a_poco.js` | 2 | `238`:35 · `494`:83 |
 | `wxTick` | `090_el_tiempo.js` | 2 | `097`:68 · `204`:187 |
 | `x4Btn` | `229_jugabilidad_4.js` | 2 | `276`:106 · `276`:127 |
 | `abTBTick` | `203_arbustos_de_detalle.js` | 1 | `406`:13 |
@@ -305,7 +306,9 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `fljVis` | `404_fondo_lejano.js` | 1 | `424`:14 |
 | `fpcDecide` | `396_ritmo_estable.js` | 1 | `408`:22 |
 | `fxCuadTxt` | `053_forastero_a.js` | 1 | `192`:63 |
+| `fxEpi` | `053_forastero_a.js` | 1 | `494`:81 |
 | `fxJournal` | `053_forastero_a.js` | 1 | `083`:37 |
+| `fxNostosOk` | `053_forastero_a.js` | 1 | `494`:82 |
 | `fxRostral` | `173_arreglos_video.js` | 1 | `173`:38 |
 | `g4Grade` | `231_graficos_4.js` | 1 | `232`:66 |
 | `g4Pigeons` | `231_graficos_4.js` | 1 | `365`:26 |
@@ -485,7 +488,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `vcHerald` | `267_vida_en_las_ciudades.js` | 1 | `271`:60 |
 | `vcP` | `267_vida_en_las_ciudades.js` | 1 | `268`:21 |
 | `vcPedagogo` | `267_vida_en_las_ciudades.js` | 1 | `268`:34 |
-| `viajeHTML` | `134_tu_viaje_poco_a_poco.js` | 1 | `238`:35 |
 | `visSetup` | `089_mejoras_visuales_2.js` | 1 | `900`:400 |
 | `visSwitch` | `384_visibilidad_recordada.js` | 1 | `391`:30 |
 | `vmFrum` | `081_vida_y_muerte.js` | 1 | `083`:80 |
