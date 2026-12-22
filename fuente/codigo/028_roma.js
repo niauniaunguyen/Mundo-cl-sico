@@ -297,7 +297,8 @@ function buildRomaDests(){
    romaArrive(I,'Mutina');NPC_POS.agrimensor=[I.x+150,I.z+132,Math.PI];
    romaVillagers(I,t.x,t.z+20,5,['Desde que trazaron los campos en cuadros, cada uno sabe dónde termina lo suyo.','La lana de Mutina es blanquísima.','Por la Emilia pasan legiones hacia el Rin y el Danubio.','Mi abuelo recibió su lote de tierra al licenciarse de la legión.']);}
   // ---------------------------------------- IX. Liguria: Genua
-  {const I=G('liguria'),t=I.town;
+  if(typeof LGU80!=='undefined'&&LGU80.on){try{lgu80(G('liguria'));}catch(e){LGU80.err='mapa: '+String(e.message||e).slice(0,80);}}
+  else {const I=G('liguria'),t=I.town;
    const sh=shoreAlong(t.x,t.z,0,1,400);makeShip(sh[0]+20,sh[1]+30,0);box(8,4,30,lam('#9a8e7a'),sh[0]-20,-0.5,sh[1]+12);addPlat(sh[0]-20,sh[1]+12,8,30,0,1.5);
    for(let k=0;k<7;k++){const z=t.z-90-k*22,y=terrainH(t.x+60,z);box(90,2,4,lam('#8f8576'),t.x+60,y-0.6,z+2);for(let i=0;i<18;i++){const x=t.x+20+i*5;box(1,1.2,1,lam('#5e7a3a'),x,y+0.6,z-2);}}
    romanTemple({x:t.x-40,z:t.z-30,rot:0,W:10,L:18,pod:2.4,colD:0.7,colH:6,nW:4,deep:2,name:'Templo de Genua'});destHouses(I,t.x,t.z,26,70,true);

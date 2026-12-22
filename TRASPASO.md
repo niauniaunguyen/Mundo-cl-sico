@@ -2414,6 +2414,11 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v486 (22/12) · Genua en el año 80 (489)
+- `489_genua_80.js` (LGU80, `?lgu80=0`): región principal; guarda en 028. Bahía honda con muelle de piedra, espigón, dos barcos y gabarras; barrio bajo junto al puerto con foro y copia en bronce de la sentencia del Polcevera; poblado de la colina (Castello) con muralla de piedra seca y templo; mercado: troncos, pieles, miel, ánforas, corral de ganado; astillero con casco en grada; ríos Polcevera y Bisagno con puentes; aldea ligur de cabañas redondas entre bancales; colmenas; leñadores con tobogán de troncos; mojones simbólicos; primer miliario de la Vía Postumia; robles por los montes. MF.liguria vaciado.
+- 11 estelas (se conservan genua, ligures, via_aurelia, tabla_polcevera, lig_genua); personajes Cauno (leñador), Licinia (aceite), Vibenia (miel), Fausto (carpintero de ribera); Veturia junto al muelle.
+- Prueba: 30 casas · 11 estelas · 4/4 · 24 mallas · 0 errores.
+
 ## v485 (22/12) · Verona en el año 80 (488)
 - Nuevo módulo `488_verona_80.js` (`?vro80=0` lo apaga; prefijo `vro`). Venetia es una región principal: en 028 el bloque queda tras `if(VRO80.on) vro80(...) else {...}`.
   - `vroPre`, enganchado a `defineRomaDests`: quita los allanamientos `thea`, `town` y `arena` y el monte del teatro viejo, pone el lago Benaco (`I.lake` −430,345) y redefine `I.town`, `I.thea`, `I.arena` y `I.tint`.
