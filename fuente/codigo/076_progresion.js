@@ -25,6 +25,10 @@ function lvlUpNext(){const it=LVQ[0];if(!it)return;if(ui!=='play'&&ui!=='dialog'
    '<div class="u"><b>Desbloqueas:</b> '+qUnlock(it.k,it.lv)+'</div>'+nx+'<button>Seguir</button></div>';d.hidden=false;const prev=ui;releasePointer();
   const close=()=>{d.hidden=true;LVQ.shift();if(LVQ.length)setTimeout(lvlUpNext,300);};d.querySelector('button').onclick=close;setTimeout(()=>{const b=d.querySelector('button');b&&b.focus({preventScroll:true});},50);
   try{gfGlow();rwFanfare(it.lv>=10);}catch(e){}qProgApply(it.k,it.lv);}
+// 22/12: la tarjeta de nivel es una ventana modal: mientras se ve, se queda el teclado. Enter, Espacio, E o Esc la cierran;
+// el resto de teclas (los números, sobre todo) ya no llegan a la ventana de debajo, que la tarjeta tapa.
+window.addEventListener('keydown',e=>{const d=$('lvup');if(!d||d.hidden)return;e.preventDefault();e.stopImmediatePropagation();
+  if(!e.repeat&&/^(Enter|Space|KeyE|Escape|NumpadEnter)$/.test(e.code)){const b=d.querySelector('button');if(b)b.click();}},true);
 // ---- efectos que hay que aplicar al llegar a un nivel
 function qProgApply(k,lv){
   if(k==='ar'&&lv>=7&&!state.prog7h){const h=hz();if(h.own){state.prog7h=1;h.lvl=Math.min(10,h.lvl+1);save();}}

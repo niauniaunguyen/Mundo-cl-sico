@@ -2414,6 +2414,12 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v493 (22/12) · Dos fallos hallados por la partida automática
+- Tarjeta de nivel (076): ahora es modal para el teclado (escucha en captura en `window`): Enter, Espacio, E o Esc la cierran; las demás teclas no pasan. Antes, con la tarjeta encima de una ventana (p. ej. un incidente al llegar de viaje), los números elegían opciones de la ventana tapada.
+- E con el menú de Esc abierto (042): la E solo interactúa con `ui==='play'` (o en barca). Antes abría lo último que estuvo en el foco detrás del menú.
+- Probado con las mismas reproducciones: el 2 no elige con la tarjeta y sí sin ella; E no hace nada con el menú y abre la estela al cerrarlo; 0 errores.
+- Herramienta nueva: `herramientas/qa_visual/partida.js` (ver LEEME): partidas automáticas con capturas, registro, semilla, acciones repetibles y anomalías en `playtests/` (fuera de git).
+
 ## v492 (22/12) · El mapa del saber (495): medida 6 del informe
 - `495_mapa_del_saber.js` (MSB, `?msb=0`). 8 temas (`MSB_T`: gob, dio, tra, vid, gue, art, obr, mue) con expresiones regulares sobre nombre (×2) y texto; cada estela recibe 1 o 2 temas (`msbTags`, en caché). Sin tema: 25 de 951 estelas con texto.
 - Ventana SVG (`msbOpen(tema)`): temas en círculo, estelas como puntos coloreados por destino (`islandOf`), las de dos temas quedan entre ambos (puentes). Tema con estelas de ≥2 destinos = conexión (borde dorado).

@@ -159,7 +159,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `npcStep` | `120_el_oscuro.js` | 2 | `319`:37 · `366`:15 |
 | `pjGreet` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `129`:79 · `277`:25 |
 | `placeModules` | `005_modelos_de_blender.js` | 2 | `264`:88 · `342`:112 |
-| `playerLook` | `040_caballo.js` | 2 | `076`:135 · `101`:50 |
+| `playerLook` | `040_caballo.js` | 2 | `076`:139 · `101`:50 |
 | `premHTML` | `252_premios_leyendas.js` | 2 | `253`:63 · `280`:258 |
 | `profeOpen` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `162`:32 · `180`:41 |
 | `progAct` | `076_progresion.js` | 2 | `083`:82 · `090`:104 |

@@ -83,7 +83,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `073_artistas_del_386_a_c.js` | 147 | ARTISTAS DEL 386 a.C. Y DEL 80 d.C., CON MISIONES DE LAS CUALIDADES |
 | `074_urbanismo.js` | 92 | URBANISMO: el Pireo de Hipódamo, puertas y colinas de Atenas; la Roma del incendio del 80 |
 | `075_las_metamorfosis_de_ovidio_libros.js` | 160 | LAS METAMORFOSIS DE OVIDIO (libros I-X): un catálogo, un ensayo y «huellas» repartidas por el mapa |
-| `076_progresion.js` | 137 | PROGRESIÓN: un título y un desbloqueo en cada nivel de cada cualidad, con pantalla de subida de nivel |
+| `076_progresion.js` | 141 | PROGRESIÓN: un título y un desbloqueo en cada nivel de cada cualidad, con pantalla de subida de nivel |
 | `077_game_feel_3.js` | 108 | GAME FEEL 3: RECOMPENSAS |
 | `078_vocabulario.js` | 388 | VOCABULARIO: maestros que enseñan palabras en griego (Atenas) y en latín (Roma) |
 | `079_la_jornada_romana_a_partir.js` | 122 | LA JORNADA ROMANA (a partir de J. Carcopino, «La vida cotidiana en Roma») |
