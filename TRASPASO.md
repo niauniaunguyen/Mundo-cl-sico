@@ -2414,6 +2414,12 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v487 (22/12) · Mejora 1 del plan: capas medidas y vuelta de memoria (490)
+- `fuente/codigo_capas_pre.js` (lo pone construir.py delante de todo) + una llamada `__capa('NNN', __capaG)` tras cada módulo; `__capaG` es una puerta que 000_inicio abre dentro de la función que envuelve todo el juego (desde fuera no se ve nada). Si un módulo amplió una de las 18 funciones de `CAPA.keys` (uxTick, sqMount, terrainH, buildIslandMesh…), su capa se envuelve con un medidor: cuenta llamadas y mide el tiempo propio en 1 de cada 16 llamadas (elegida en la de fuera). `?capas=0` lo apaga.
+- `490_capas_medidas.js`: durante la prueba (dsgStart…dsgStop) las capas apuntan aparte; informe «Capas medidas» (ms por imagen y ms en carga por función y las 25 capas más caras de cada fase) y «Memoria al visitar destinos» (5 destinos seguidos y vuelta: formas, texturas, sombreadores, memoria del código, objetos de la escena). También va en los datos JSON.
+- Probado: 18 funciones, 276 capas, 0 errores. Primer hallazgo: terrainH/sqMount se llaman también en cada fotograma de juego, atravesando ~30 capas por consulta.
+- El medidor añade un coste pequeño (una llamada más por capa); cuando tengamos los datos se puede dejar apagado por defecto.
+
 ## v486 (22/12) · Genua en el año 80 (489)
 - `489_genua_80.js` (LGU80, `?lgu80=0`): región principal; guarda en 028. Bahía honda con muelle de piedra, espigón, dos barcos y gabarras; barrio bajo junto al puerto con foro y copia en bronce de la sentencia del Polcevera; poblado de la colina (Castello) con muralla de piedra seca y templo; mercado: troncos, pieles, miel, ánforas, corral de ganado; astillero con casco en grada; ríos Polcevera y Bisagno con puentes; aldea ligur de cabañas redondas entre bancales; colmenas; leñadores con tobogán de troncos; mojones simbólicos; primer miliario de la Vía Postumia; robles por los montes. MF.liguria vaciado.
 - 11 estelas (se conservan genua, ligures, via_aurelia, tabla_polcevera, lig_genua); personajes Cauno (leñador), Licinia (aceite), Vibenia (miel), Fausto (carpintero de ribera); Veturia junto al muelle.

@@ -13,7 +13,21 @@ mods = sorted((raiz / 'fuente' / 'codigo').glob('*.js'))
 assert mods, 'no hay módulos en fuente/codigo'
 assert src.count('@@CODIGO@@') == 1, 'falta el marcador @@CODIGO@@'
 # cada módulo empieza apuntando su nombre en __MOD (376 lo usa para medir por separado cada envoltura del dibujo)
-src = src.replace('@@CODIGO@@', ''.join(("var __MOD='%s';\n" % m.stem) + m.read_text(encoding='utf-8') for m in mods))
+# mejora 1 del plan (22/12): tras cada módulo, __capa() mira si ha ampliado alguna de las funciones con muchas capas (uxTick, sqMount…)
+# y, si es así, mide esa capa por separado (490_capas_medidas.js hace el informe). ?capas=0 lo apaga.
+CAPA_PRE = (open(raiz / 'fuente' / 'codigo_capas_pre.js', encoding='utf-8').read() if (raiz / 'fuente' / 'codigo_capas_pre.js').exists() else '')
+def _capa_mod(m):
+    t = m.read_text(encoding='utf-8')
+    if CAPA_PRE and m.stem == '000_inicio':   # la puerta: lee y cambia, por su nombre, una función de dentro de la función que envuelve todo el juego
+        assert '"use strict";\n' in t
+        t = t.replace('"use strict";\n', '"use strict";\nconst __capaG=function(k,v){return arguments.length>1?eval(k+"=v"):eval(k);};\n', 1)
+    return t
+_capa_in = [False]
+def _capa_call(m):
+    if not CAPA_PRE: return ''
+    if m.stem == '000_inicio': _capa_in[0] = True
+    return ("\n;__capa('%s',typeof __capaG==='function'?__capaG:null);\n" % m.stem) if _capa_in[0] else ''
+src = src.replace('@@CODIGO@@', CAPA_PRE + ''.join(("var __MOD='%s';\n" % m.stem) + _capa_mod(m) + _capa_call(m) for m in mods))
 glb = (raiz / 'modelos' / 'atenas_modelos.glb').read_bytes()
 glb2 = (raiz / 'modelos' / 'animales.glb').read_bytes()   # animales (modelos/animales.blend)
 img = (raiz / 'modelos' / 'escuela_de_atenas.jpg').read_bytes()
