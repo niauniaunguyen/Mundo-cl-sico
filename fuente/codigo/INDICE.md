@@ -492,4 +492,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `482_padus_80.js` | 183 | EL DELTA DEL PO EN EL AÑO 80 d.C. (22/12)  ·  ?po80=0 vuelve al mapa anterior |
 | `483_ravenna_80.js` | 195 | RÁVENA EN EL AÑO 80 d.C. (22/12)  ·  ?rv80=0 vuelve al mapa anterior |
 | `484_aquileia_80.js` | 169 | AQUILEA EN EL AÑO 80 d.C. (22/12)  ·  ?aqu80=0 vuelve al mapa anterior |
+| `485_mediolanum_80.js` | 157 | MEDIOLANUM EN EL AÑO 80 d.C. (22/12)  ·  ?mdn80=0 vuelve al mapa anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

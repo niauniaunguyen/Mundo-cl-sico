@@ -2414,6 +2414,26 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v482 (22/12) · Mediolanum en el año 80 (485)
+- Nuevo módulo `485_mediolanum_80.js` (`?mdn80=0` lo apaga; prefijo `mdn`). Mediolanum es una ciudad sencilla de 109.
+  - Se quitan las 44 casas, el templo genérico, el `site` y el «extra» (un foro con `forumR` y un teatro). El extra nuevo llama a `mdn80`.
+  - `MF.mediolanum` (315) queda vacío: tenía una muralla, otro foro y otro teatro.
+- Relieve (`mdnShape`): la ciudad llana a 12 m y los montículos de dentro rebajados a llanura. Color: `mdnCol` (tierra en la ciudad, campos). Un arroyo `MDN_SEV` al este.
+- Contenido:
+  - la muralla con 4 puertas, torres de ladrillo y un foso con agua;
+  - la cuadrícula de calles y unas 240 casas;
+  - el foro con pórticos, templo y estatua; la basílica; el teatro;
+  - la escuela del gramático bajo un pórtico;
+  - el taller de lana con tinas de tinte, telares y mantas a secar;
+  - el puente camino de Placentia y la posada de la vía (`natInn`);
+  - las tumbas de la vía del norte;
+  - el santuario de las Matronas, con tres diosas sentadas y un bosquecillo;
+  - campos de trigo y mijo con zanjas;
+  - un robledal con cerdos.
+- 13 estelas. Se conservan `mediolanum_celtas`, `med_ciudad` y `virgilio_milan` (con textos nuevos). Son nuevas `mdn_escuela`, `mdn_lana`, `mdn_posada`, `mdn_foro`, `mdn_teatro`, `mdn_matronas`, `mdn_tumbas`, `mdn_campos`, `mdn_robles` y `mdn_oton` (Tácito, en futuro).
+- Personajes nuevos: Brigantia, la tintorera; Sextio, el posadero; Lucio, el alumno; y Matrona, la campesina devota. Sigue el `grammaticus` de 109. Informe: `mdn80Report` (219).
+- Prueba sin pantalla: unas 240 casas, 13 estelas, 4/4 personajes, 26 mallas, 0 errores. Después de las fotos, el foso se subió a ras del suelo porque quedaba tapado.
+
 ## v481 (22/12) · Aquilea en el año 80 (484)
 - Nuevo módulo `484_aquileia_80.js` (`?aqu80=0` lo apaga). El prefijo es `aqu`, porque `AQ` ya lo usa 189. Aquilea es una ciudad sencilla de 109.
   - Se quitan las 46 casas, el templo genérico, el `site`, las manchas de monte y el «extra» (el río, cinco muelles sueltos y un foro con `forumR`). El extra nuevo llama a `aqu80`.
