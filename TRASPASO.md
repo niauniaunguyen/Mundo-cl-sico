@@ -2414,6 +2414,12 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v489 (22/12) · Textos en capas (492), medida 9 del informe
+- `492_textos_en_capas.js` (TC, `?tc=0`): al leer una estela de más de 220 caracteres sin formato dentro, primero sale la frase de entrada; «Leer más ▾» (o la tecla +) abre el resto y, al final, la fuente (PSRC: autores antiguos · obras modernas). Corte de frase con abreviaturas, iniciales y «a.C./d.C.» cuidados: de 915 estelas largas, 892 quedan en capas.
+- La voz lee lo que está a la vista (innerText); con lectura automática, al abrir «Leer más» lee el resto. Cuenta en `state.tc` {shown, more}. Ajustes → «Estelas: primero lo esencial / texto completo» (localStorage `nostos-tc`).
+- Corregida la estela `ro_saepta` (142): «combates de gladiadores» → «espectáculos», y Marcial en futuro («se burlará»).
+- Probado: estela en capas, «leer más», fuente, 0 errores.
+
 ## v488 (22/12) · Interfaz que se descubre (491), medida 5 del informe «de bien a excelente»
 - `491_interfaz_que_se_descubre.js` (IFD, `?ifd=0`): en partida nueva solo se ven el menú, el plano, el sonido, los controles, la brújula, el minimapa y la tarjeta del primer cuarto de hora. El resto aparece la primera vez que hace falta, con brillo y un aviso «Nuevo en la pantalla» (uno cada 5 s): diario y biblioteca (primera lección o lugar), misiones, encargos y metas (primera conversación), vista y hora (4 min), barra de objetos (2 min o tecla 1-9), antorcha (noche o F), moneda (primer cambio), época (fin del cuarto de hora).
 - Se oculta con la clase `.ifdHide` (display:none!important), sin tocar la lógica de cada panel. Encargos y metas se atenúan tras 45 s sin cambios.
