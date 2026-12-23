@@ -49,17 +49,24 @@ const SNAP=`(()=>{const I=islandOf(player.x);let g=null,fl=null;try{g=terrainH(p
   mis:typeof miAct==='function'&&miAct()?miAct().id:null,frames:window.__pt.frames,ev,cam:[camera.position.x,camera.position.y,camera.position.z]};})()`;
 // ---------------------------------------------------------------- las acciones
 let CUR=null;const DONE=[];
-function plan(){if(REPD)return null;const r=R();
-  if(r<0.34)return {k:'andar',yaw:+(R()*6.283-3.14).toFixed(2),s:3+Math.floor(R()*6),correr:R()<0.3};
-  if(r<0.52)return {k:'estela'};if(r<0.68)return {k:'hablar',opc:[1+Math.floor(R()*3),1+Math.floor(R()*3)]};
-  if(r<0.76)return {k:'viaje'};if(r<0.81)return {k:'menu'};if(r<0.84)return {k:'menu_e'};if(r<0.90)return {k:'saltar'};if(r<0.95)return {k:'noche'};return {k:'mapa_saber'};}
+function plan(){if(REPD)return null;const r=R(),o3=()=>1+Math.floor(R()*3);
+  if(r<0.22)return {k:'andar',yaw:+(R()*6.283-3.14).toFixed(2),s:3+Math.floor(R()*6),correr:R()<0.3};
+  if(r<0.36)return {k:'estela',casa:R()<0.6?1+Math.floor(R()*5):0};if(r<0.44)return {k:'hablar',opc:[o3(),o3()]};
+  if(r<0.52)return {k:'viaje',norte:R()<0.6,plan:[o3()%2+1,1+Math.floor(R()*4),1+Math.floor(R()*2)]};
+  if(r<0.62)return {k:'piloto',opc:[o3(),o3(),o3()]};if(r<0.71)return {k:'companero',opc:[1,o3()]};
+  if(r<0.74)return {k:'menu'};if(r<0.77)return {k:'menu_e'};if(r<0.80)return {k:'saltar'};if(r<0.84)return {k:'noche'};if(r<0.90)return {k:'mapa_saber'};return {k:'registro'};}
 async function resolve(a){if(a.k==='estela'&&!a.id){a.id=await EV(`(()=>{let b=null,bd=1e9;for(const s of signObjs){if(!s.data||s.data.go)continue;const d=Math.hypot(s.x-player.x,s.z-player.z);if(d<bd&&d<400){bd=d;b=s;}}return b?b.data.id:null})()`);}
   if(a.k==='hablar'&&!a.id){a.id=await EV(`(()=>{let b=null,bd=1e9;for(const o of npcObjs){if(!o.g||!o.g.visible&&o.g.parent==null)continue;const x=o.g.position.x,z=o.g.position.z,d=Math.hypot(x-player.x,z-player.z);if(d<bd&&d<400){bd=d;b=o;}}return b?npcObjs.indexOf(b):null})()`);}
-  if(a.k==='viaje'&&!a.to){const L=await EV(`ISLANDS.filter(I=>I.x>8000&&!I.hidden).map(I=>I.id)`);a.from=await EV(`(islandOf(player.x)||{id:MODE}).id`);a.to=Array.isArray(L)&&L.length?pick(L):null;}
+  if(a.k==='piloto'&&!a.npc){a.npc=await EV(`(()=>{if(typeof PIL_P==='undefined')return null;let b=null,bd=1e9;for(const k in PIL_P){const P=PIL_P[k];if(!P||!P.o)continue;const d=Math.hypot(P.o.x-player.x,P.o.z-player.z);if(d<bd&&d<600){bd=d;b=k;}}return b})()`);}
+  if(a.k==='viaje'&&!a.to&&a.norte){const L=await EV(`(()=>{if(typeof PIL_NPC==='undefined')return [];const S=new Set();for(const k in PIL_NPC){const p=PLACES.find(q=>q.id===PIL_NPC[k].at[0]);const I=p&&islandOf(p.x);if(I)S.add(I.id);}return [...S]})()`);a.from=await EV(`(islandOf(player.x)||{id:'atenas'}).id`);if(Array.isArray(L)&&L.length)a.to=pick(L.filter(x=>x!==a.from).concat(L).slice(0,6));}
+  if(a.k==='viaje'&&!a.to){const L=await EV(`ISLANDS.filter(I=>I.x>8000&&!I.hidden).map(I=>I.id)`);a.from=await EV(`(islandOf(player.x)||{id:'atenas'}).id`);a.to=Array.isArray(L)&&L.length?pick(L):null;}
   return a;}
 async function waitFocus(want,ms){const t0=Date.now();let f=null;while(Date.now()-t0<ms){f=await EV(`focus?focus.kind+':'+(focus.data&&(focus.data.id||focus.data.name)):null`);if(f&&(!want||f.indexOf(want)>=0))return f;await W(700);}return f;}
 async function key(k,ms){await page.keyboard.down(k);await W(ms);await page.keyboard.up(k);}
-async function run(a){CUR=a;const st=()=>EV(SNAP);
+async function clearUI(tag){for(let i=0;i<4;i++){const s=await EV(SNAP);if(s.lvup){DONE.push({k:'ventana',t:ts(),cual:'tarjeta de nivel',en:tag});await shot('ventana');await key('Enter',150);await W(900);continue;}
+    if(s.ui==='dialog'&&s.dlg){DONE.push({k:'ventana',t:ts(),cual:s.dlg,en:tag});await shot('ventana');await key('Escape',150);await W(1200);continue;}
+    if(s.ui!=='play'&&s.ui!=='voyage'){await EV(`(()=>{try{gmClose()}catch(e){};try{closeDialog()}catch(e){};document.querySelectorAll('#msbBox,#miBox,#codex').forEach(o=>o.remove());ui='play'})()`);await W(500);}break;}}
+async function run(a){CUR=a;const st=()=>EV(SNAP);if(a.k!=='viaje')await clearUI(a.k);
   if(a.k==='andar'){await EV(`(()=>{if(ui!=='play'){try{closeDialog()}catch(e){}ui='play';}player.yaw=${a.yaw};})()`);const s0=await st();if(a.correr)await page.keyboard.down('Shift');await key('w',a.s*1000);if(a.correr)await page.keyboard.up('Shift');const s1=await st();
     const mv=Math.hypot(s1.x-s0.x,s1.z-s0.z);a.movido=+mv.toFixed(1);
     if(s1.ui==='play'&&s0.ui==='play'&&mv<1){await key('s',2500);const s2=await st();const back=Math.hypot(s2.x-s1.x,s2.z-s1.z);a.atras=+back.toFixed(1);
@@ -68,13 +75,18 @@ async function run(a){CUR=a;const st=()=>EV(SNAP);
   else if(a.k==='estela'){if(!a.id){a.nada=1;return;}const r=await EV(`(()=>{const s=signObjs.find(q=>q.data.id==='${a.id}');if(!s)return 'no';const ang=Math.random()*6.28;player.x=s.x+Math.sin(ang)*3;player.z=s.z+Math.cos(ang)*3;player.yaw=Math.atan2(player.x-s.x,player.z-s.z);try{player.feet=Math.max(terrainH(player.x,player.z),floorAt(player.x,player.z)||-1e9);}catch(e){}return 'ok'})()`);
     const f0=await waitFocus(':'+a.id,15000);a.foco=f0;await key('e',150);await W(2500);const s=await st();
     if(!s.dlg&&s.ui==='play'){const f=await shot('estela');anomaly('no_interactua','delante de la estela «'+a.id+'» (a 3 m, mirándola) E no abre nada; foco='+f0+' (esperé 15 s a que el juego la detectara)',f,s);}
-    else{await shot('estela');await key('1',150);await W(800);}}
+    else{await shot('estela');if(a.casa){const hb=await EV(`(()=>{const b=$('dOpts').querySelector('.hnB');if(!b)return 0;b.click();return 1})()`);a.boton_casa=hb;
+        if(hb){await W(800);await key(String(a.casa),150);await W(900);const r=await EV(`(typeof hnReport==='function'?hnReport():'')`);a.casa_estado=r;if(!/recuerdos/.test(r)){const f=await shot('casa');anomaly('llevar_a_casa','tras elegir el encargo '+a.casa+' el estado es «'+r+'»',f,await st());}}
+        else{const f=await shot('casa');anomaly('llevar_a_casa','la estela «'+a.id+'» no muestra el botón 🎒 Llevar a casa',f,await st());}}
+      await key('1',150);await W(800);}}
   else if(a.k==='hablar'){if(a.id==null){a.nada=1;return;}await EV(`(()=>{const o=npcObjs[${a.id}];const x=o.g.position.x,z=o.g.position.z;player.x=x+2.2;player.z=z+0.4;player.yaw=Math.atan2(player.x-x,player.z-z);try{player.feet=Math.max(terrainH(player.x,player.z),floorAt(player.x,player.z)||-1e9);}catch(e){}})()`);
     a.foco=await waitFocus('npc:',15000);await key('e',150);await W(2500);let s=await st();a.nombre=s.dlg;
     if(!s.dlg&&s.ui==='play'){const f=await shot('hablar');anomaly('no_interactua','junto al personaje n.º '+a.id+' (a 2 m, mirándolo) E no abre nada; foco='+a.foco+' (esperé 15 s)',f,s);return;}
     await shot('hablar');for(const n of a.opc){await key(String(n),150);await W(1500);}await key('Escape',150);await W(800);}
-  else if(a.k==='viaje'){if(!a.to){a.nada=1;return;}await EV(`(()=>{try{closeDialog()}catch(e){};sail('${a.from}','${a.to}',true);})()`);await shot('viaje');
-    let s,t=0;a.ventanas=[];do{await W(3000);t+=3;s=await st();if(s.lvup){a.ventanas.push('tarjeta de nivel');await shot('ventana');await key('Enter',150);await W(1200);s=await st();}if(s.ui==='dialog'&&s.dlg){a.ventanas.push(s.dlg);await shot('ventana');await key('1',150);await W(1200);s=await st();}}while(s.ui!=='play'&&t<120);
+  else if(a.k==='viaje'){if(!a.to){a.nada=1;return;}await clearUI('viaje');await EV(`(()=>{try{closeDialog()}catch(e){};ui='dialog';sail('${a.from}','${a.to}',!!((destOf('${a.to}')||{}).lfare||(destOf('${a.from}')||{}).lfare));})()`);await W(900);
+    let s0=await st();a.preparar=s0.dlg;if(s0.dlg&&/Preparar/.test(s0.dlg)){await shot('preparar');for(const n of(a.plan||[1,4,1])){await key(String(n),150);await W(900);}}
+    await shot('viaje');
+    let s,t=0;a.ventanas=[];do{await W(3000);t+=3;s=await st();if(s.lvup){a.ventanas.push('tarjeta de nivel');await shot('ventana');await key('Enter',150);await W(1200);s=await st();}if(s.ui==='dialog'&&s.dlg){a.ventanas.push(s.dlg+': '+String(await EV(`$('dBody').innerText.slice(0,90)`)).replace(/\s+/g,' '));await shot('ventana');await key('1',150);await W(1200);s=await st();}}while(s.ui!=='play'&&t<120);
     a.llega=s.isl;a.seg=t;if(s.ui!=='play'){const f=await shot('viaje');anomaly('ventana_atascada','el viaje a «'+a.to+'» no devuelve el control en '+t+' s (ui='+s.ui+')',f,s);await key('Escape',150);await EV(`(()=>{try{closeDialog()}catch(e){};ui='play'})()`);}
     else if(s.isl!==a.to){const f=await shot('viaje');anomaly('destino_equivocado','viajé a «'+a.to+'» y estoy en «'+s.isl+'»',f,s);}
     else await shot('llegada');}
@@ -82,9 +94,26 @@ async function run(a){CUR=a;const st=()=>EV(SNAP);
   else if(a.k==='menu_e'){await key('Escape',150);await W(1500);const s0=await st();if(s0.ui!=='gmenu'){a.nada=1;await EV(`(()=>{try{gmClose();closeDialog()}catch(e){};ui='play'})()`);return;}await key('e',150);await W(2000);const s1=await st();
     if(s1.dlg){const f=await shot('menu_e');anomaly('e_con_menu','con el menú de Esc abierto (ui=gmenu), E abre el diálogo «'+s1.dlg+'» (ui pasa a '+s1.ui+')',f,s1);}
     await EV(`(()=>{try{gmClose();closeDialog()}catch(e){};ui='play'})()`);await W(800);}
+  else if(a.k==='piloto'){if(!a.npc){a.nada=1;return;}await EV(`(()=>{const P=PIL_P['${a.npc}'];const x=P.o.x,z=P.o.z;player.x=x+2;player.z=z+0.5;player.yaw=Math.atan2(player.x-x,player.z-z);try{player.feet=Math.max(terrainH(player.x,player.z),floorAt(player.x,player.z)||-1e9);}catch(e){}})()`);
+    a.foco=await waitFocus(null,15000);await key('e',150);await W(2500);let s=await st();a.dialogo=s.dlg;
+    if(!s.dlg){const f=await shot('piloto');anomaly('no_interactua','junto al personaje del piloto «'+a.npc+'» E no abre nada; foco='+a.foco,f,s);return;}
+    await shot('piloto');for(const n of a.opc){await key(String(n),150);await W(1600);s=await st();if(s.ui==='edu'||s.overlay){a.mision=s.mis||s.overlay;await shot('mision');break;}if(!s.dlg)break;}
+    a.estado=await EV(`(typeof pilReport==='function'?pilReport():'')`);await key('Escape',150);await W(600);}
+  else if(a.k==='companero'){let s=await st();const who=await EV(`(typeof cpnz==='function'&&state.cpn)?state.cpn.who:null`);a.quien=who;
+    if(!who){await EV(`(()=>{try{cpnOffer(true)}catch(e){}})()`);await W(1200);await shot('companero');await key(String(1+Math.floor(R()*2)),150);await W(1200);await key('1',150);await W(800);a.elegido=await EV(`state.cpn&&state.cpn.who`);
+      if(!a.elegido){const f=await shot('companero');anomaly('companero','tras la oferta no hay compañero elegido',f,await st());}return;}
+    const ok=await EV(`(()=>{const g=CPN.g;if(!g)return 'sin cuerpo';CPN.stay=false;const ay=aimYaw();g.position.set(player.x-Math.sin(ay)*1.8,floorAt(player.x,player.z),player.z-Math.cos(ay)*1.8);CPN.stay=true;return 'ok'})()`);
+    if(ok!=='ok'){const f=await shot('companero');anomaly('companero','compañero «'+who+'» elegido pero '+ok,f,await st());return;}
+    for(let i=0;i<20;i++){a.foco=await EV('focus&&focus.cpn?1:0');if(a.foco)break;await W(700);}await key('e',150);await W(2000);s=await st();a.dialogo=s.dlg;
+    if(!s.dlg){const f=await shot('companero');anomaly('no_interactua','delante del compañero E no abre nada; foco='+a.foco,f,s);await EV('CPN.stay=false');return;}
+    await shot('companero');const opts=await EV(`[...$('dOpts').querySelectorAll('button')].map(b=>b.textContent).join(' | ')`);a.opciones=String(opts).slice(0,200);
+    if(/pregunta/.test(opts)){await key('1',150);await W(1500);await shot('repaso');await key(String(a.opc[1]),150);await W(1500);a.repaso=await EV(`$('dBody').innerText.slice(0,80)`);}
+    else{await key('1',150);await W(1500);}
+    await key('Escape',150);await W(600);await EV('CPN.stay=false');}
+  else if(a.k==='registro'){a.csv=await EV(`(()=>{const c=nlogCSV().split('\\n');return c.length+' líneas; tipos: '+[...new Set(c.slice(1).map(l=>l.split(',')[1]))].join(' ')})()`);}
   else if(a.k==='saltar'){await key(' ',200);await W(1500);}
   else if(a.k==='noche'){await EV(`clock.h=21.5`);await W(3000);await shot('noche');}
-  else if(a.k==='mapa_saber'){await EV(`(()=>{try{msbOpen('dio')}catch(e){}})()`);await W(2000);await shot('mapa');await EV(`(()=>{const o=document.getElementById('msbBox');if(o)o.remove();ui='play'})()`);}}
+  else if(a.k==='mapa_saber'){await EV(`(()=>{try{msbOpen('dio')}catch(e){}})()`);await W(2000);await shot('mapa');a.comparar=await EV(`(()=>{const t=$('msbN');if(!t)return 'sin cuadro';t.value='Prueba del piloto: en cada ciudad rezan a dioses parecidos.';t.dispatchEvent(new Event('input'));return 'escrito'})()`);await W(1200);await EV(`(()=>{const o=document.getElementById('msbBox');if(o)o.remove();ui='play'})()`);}}
 // ---------------------------------------------------------------- la muestra cada 2 s y los detectores
 const FPS=[];let last=null,uiSince={ui:'play',t:Date.now()};
 async function sample(why){const s=await EV(SNAP);if(s.__err){const f=await shot('error');anomaly('sin_estado','no se pudo leer el estado: '+s.__err,f,null);return;}

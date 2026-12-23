@@ -104,7 +104,9 @@ function cpnTick(dt){if(!cpnOn())return;const z=cpnz();
   if(!z.quiet&&!z.ask&&z.pt-(z.lastQpt||0)>360&&cpnDue()){z.ask=1;try{save();}catch(e){}toast('<span class="label">💬 '+cpnWho().n+'</span><br>«Oye, ¿te acuerdas de lo que leímos? Háblame (E) y te pregunto.»');}}
 if(CPN.on){
   {const f=findFocus;findFocus=function(){const r=f.apply(this,arguments);try{const g=CPN.g,P=cpnWho();if(g&&g.visible&&P){const dx=g.position.x-player.x,dz=g.position.z-player.z,d=Math.hypot(dx,dz);
-    if(d<3.2){const ay=aimYaw(),dot=(dx*-Math.sin(ay)+dz*-Math.cos(ay))/(d||1);if((dot>=0.35||d<1.3)&&(!r||Math.hypot(r.x-player.x,r.z-player.z)>d+0.4))return {kind:'npc',cpn:1,data:{name:P.n,id:'cpn'},x:g.position.x,z:g.position.z};}}}catch(e){}return r;};}
+    if(d<3.2){const ay=aimYaw(),dot=(dx*-Math.sin(ay)+dz*-Math.cos(ay))/(d||1);const rd=r?Math.hypot(r.x-player.x,r.z-player.z):0,rdot=r?((r.x-player.x)*-Math.sin(ay)+(r.z-player.z)*-Math.cos(ay))/(rd||1):-1;
+      // lo que el jugador mira tiene prioridad: el compañero solo gana si no hay otra cosa, o si está más cerca Y más centrado
+      if((dot>=0.35||d<1.3)&&(!r||(rd>d+0.4&&dot>rdot+0.05)))return {kind:'npc',cpn:1,data:{name:P.n,id:'cpn'},x:g.position.x,z:g.position.z};}}}catch(e){}return r;};}
   {const f=interact;interact=function(){if(focus&&focus.cpn){try{gfPulse();}catch(e){}cpnTalk();return;}return f.apply(this,arguments);};}
   {const f=readSign;readSign=function(s){const n0=(state&&state.places||[]).length;const r=f.apply(this,arguments);try{if(cpnOn()&&state.places.length>n0&&s&&s.data){const z=cpnz();if(!z.box[s.data.id])z.box[s.data.id]=[0,z.pt+180];}}catch(e){}return r;};}
   if(typeof miFinish==='function'){const f=miFinish;miFinish=function(m){const r=f.apply(this,arguments);try{const P=cpnOn()&&cpnWho();if(P)setTimeout(()=>toast('<span class="label">'+P.n+'</span><br>«'+P.miss[Math.floor(Math.random()*P.miss.length)]+'»'),1500);}catch(e){}return r;};}
