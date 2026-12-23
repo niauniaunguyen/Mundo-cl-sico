@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-510 funciones ampliadas, 1074 capas.
+513 funciones ampliadas, 1078 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -22,11 +22,11 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `openDialog` | `015_dialogo.js` | 12 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:104 · `322`:33 · `335`:131 · `430`:73 |
 | `defineRomaDests` | `028_roma.js` | 11 | `467`:61 · `468`:51 · `470`:60 · `473`:40 · `475`:49 · `476`:53 · `479`:79 · `487`:45 · `488`:50 · `489`:51 · `499`:43 |
 | `accMenu` | `099_para_aprender_y_ensenar.js` | 10 | `148`:150 · `151`:78 · `180`:60 · `189`:34 · `191`:14 · `200`:58 · `274`:83 · `279`:98 · `386`:21 · `430`:33 |
+| `sail` | `016_viajes_en_barco.js` | 10 | `090`:99 · `091`:35 · `099`:114 · `151`:59 · `257`:35 · `260`:81 · `271`:55 · `421`:10 · `498`:81 · `501`:166 |
 | `updateSky` | `003_escena.js` | 10 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 · `333`:34 |
 | `v2Spd` | `114_vida_2.js` | 10 | `174`:23 · `202`:59 · `254`:140 · `329`:53 · `334`:174 · `337`:37 · `338`:63 · `439`:91 · `440`:54 · `442`:108 |
 | `bpMake` | `184_personajes_blender.js` | 9 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:79 · `233`:81 · `269`:40 · `308`:50 |
 | `gmRight` | `121_menu_de_esc.js` | 9 | `134`:26 · `138`:40 · `148`:139 · `158`:40 · `166`:38 · `179`:73 · `180`:42 · `202`:74 · `276`:125 |
-| `sail` | `016_viajes_en_barco.js` | 9 | `090`:99 · `091`:35 · `099`:114 · `151`:59 · `257`:35 · `260`:81 · `271`:55 · `421`:10 · `498`:81 |
 | `bpKind` | `184_personajes_blender.js` | 8 | `196`:16 · `196`:41 · `196`:69 · `218`:11 · `233`:80 · `308`:41 · `322`:14 · `339`:84 |
 | `dzReport` | `151_diez_ideas.js` | 8 | `154`:17 · `158`:43 · `162`:10 · `166`:44 · `169`:18 · `180`:27 · `192`:62 · `428`:106 |
 | `readSign` | `015_dialogo.js` | 8 | `190`:53 · `192`:57 · `202`:62 · `492`:32 · `493`:29 · `494`:80 · `495`:82 · `497`:111 |
@@ -262,6 +262,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `cyAct` | `096_la_ciudad_mas_viva.js` | 1 | `097`:102 |
 | `cySetup` | `096_la_ciudad_mas_viva.js` | 1 | `900`:373 |
 | `daedalusTalk` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `240`:36 |
+| `daysOf` | `016_viajes_en_barco.js` | 1 | `501`:165 |
 | `dcPre` | `291_optimizacion_4.js` | 1 | `385`:12 |
 | `decoOpen` | `257_jugabilidad_7.js` | 1 | `445`:138 |
 | `decoVisit` | `257_jugabilidad_7.js` | 1 | `445`:140 |
@@ -289,6 +290,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `evTick` | `?` | 1 | `194`:104 |
 | `f0Table` | `350_medir_bien.js` | 1 | `359`:243 |
 | `faceTick` | `128_gestos.js` | 1 | `129`:55 |
+| `fareOf0` | `016_viajes_en_barco.js` | 1 | `501`:164 |
 | `farmAct` | `066_la_granja.js` | 1 | `099`:146 |
 | `farmDay` | `066_la_granja.js` | 1 | `099`:138 |
 | `farmOfferSetup` | `066_la_granja.js` | 1 | `900`:376 |
@@ -497,6 +499,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `vcPedagogo` | `267_vida_en_las_ciudades.js` | 1 | `268`:34 |
 | `visSetup` | `089_mejoras_visuales_2.js` | 1 | `900`:400 |
 | `visSwitch` | `384_visibilidad_recordada.js` | 1 | `391`:30 |
+| `vjdEvent` | `498_viajes_con_decisiones.js` | 1 | `501`:174 |
 | `vmFrum` | `081_vida_y_muerte.js` | 1 | `083`:80 |
 | `vmSetup` | `081_vida_y_muerte.js` | 1 | `900`:401 |
 | `vocSetup` | `078_vocabulario.js` | 1 | `900`:402 |

@@ -2414,6 +2414,14 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v503 (24/12) — Viajes calculados (propuesta 5)
+- **501_viajes_calculados.js** (`VIA`, `?via=0` lo apaga). El texto de los días iba ligado al destino («de Menfis a Verona, unos cinco días por el Nilo»). Ahora hay una red de calzadas, puertos, puntos de mar y ríos (318 puntos en Roma, 257 en Atenas) y Dijkstra saca días, precio y riesgo de cualquier par: `viaPath`, `viaRoutes`, `viaPick`, `viaText`, `viaShort`.
+- **Costes** (`viaCost`): por calzada 41 km al día (el carruaje, unas 27 millas); en Atenas 27–30 (Heródoto V 53, 150 estadios); mar según el rumbo frente a los vientos etesios (contra el viento, casi el doble); en invierno, más lento y más peligroso. El pasaje casi no crece con la distancia (Platón, Gorgias 511d). Los precios son del juego, calibrados con los anteriores.
+- **Elegir ruta** (`viaPlan`, paso previo a 498): mapa con las costas de 021 y botones «la más rápida / barata / segura». Si solo hay una ruta y es corta, no pregunta. En el modo historia, en el modo Clase y con el viaje sin preparar tampoco.
+- `fareOf0`, `daysOf`, los botones de 016 y el rollo de rutas de 091 usan la red desde donde está el jugador. La pantalla de viaje dibuja la ruta (`viaShow`). El reloj avanza días × 24 × SEASON_DAYS/30 horas (2–48) y se llega entre las 7 y las 20.
+- La ruta segura tiene un 60 % de llegar sin incidentes. Informe en 219 (`viaReport`).
+- Límites: las costas son esquemáticas y Britania solo está en silueta; los tramos son rectos entre puntos, así que algunas líneas rozan tierra. Los textos nuevos no están traducidos. `I.days` queda como reserva.
+
 ## v502 (23/12) — Una sola voz en pantalla (propuesta 2)
 
 Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Partida → «Pantalla: una sola voz / todo a la vez», guardado en `state.uv.off`). Es la capa más externa de `toast`, `momento`, `moNext`, `gfSeal`, `showZone`, `msgPush` y `lvlUpNext`: no cambia textos, decide cuándo y dónde salen.

@@ -19,7 +19,7 @@ function openLand(c){
   $('dGlyph').textContent='Λ';setName('Lisicles',true);$('dTitle').textContent='Arriero · caminos de Grecia · personaje inventado';
   $('dBody').innerHTML='<p>Salud, forastero. Llevo cerámica de Atenas por los caminos de Grecia y vuelvo con lo que encuentro: anguilas del Copais, lana de Arcadia, hierro de Laconia. Si quieres, te subes al carro. Hasta Tebas son dos días; hasta Micenas, tres; hasta Esparta, una semana.</p>';
   const o=$('dOpts');o.innerHTML='';let k=1;const add=(txt,fn,cls)=>{const b=document.createElement('button');if(cls)b.className=cls;b.innerHTML='<span class="n">'+(k++)+'</span><span>'+txt+'</span>';b.onclick=fn;o.appendChild(b);};
-  for(const d of dests){const f=fareOf(here,d),can=state.obols>=f;add('Viajar a '+(d==='atenas'?'Atenas':ISLANDS.find(I=>I.id===d).name)+' · '+f+' óbolos'+(can?'':' (pagarás cargando ánforas)'),()=>sail(here,d,true),'quiz');}
+  for(const d of dests){const f=fareOf(here,d,true),can=state.obols>=f;add('Viajar a '+(d==='atenas'?'Atenas':ISLANDS.find(I=>I.id===d).name)+' · '+(viaOn()?viaShort(here,d,true)+' · ':'')+f+' óbolos'+(can?'':' (pagarás cargando ánforas)'),()=>sail(here,d,true),'quiz');}
   add('¿Cómo están las cosas por Grecia?',()=>{$('dBody').innerHTML='<p>Con la paz del Rey, los espartanos mandan en toda Grecia. Han obligado a disolver la liga de las ciudades beocias y quieren reconstruir Platea; en Tebas hay dos bandos, los amigos de Esparta y los que no la soportan. En Esparta, el rey Agesilao está contento. En Micenas no queda nadie a quien le importe: solo piedras y cabras.</p>';});
   add('¿Es seguro el camino?',()=>{$('dBody').innerHTML='<p>Hacia Tebas, en el Citerón hay fortines atenienses y alguna vez bandidos; dormimos en Eleuteras, donde nació el culto de Dioniso. Hacia el Peloponeso hay que cruzar las Rocas Escironias, donde según el mito Teseo mató al bandido Escirón, y luego el Istmo. En Arcadia, cuidado con los lobos.</p>';});
   add('Despedirse',closeDialog);$('dialog').hidden=false;setTimeout(()=>{const b=o.querySelector('button');b&&b.focus({preventScroll:true});},30);
@@ -30,7 +30,7 @@ function openRomaLand(c,here,dests){
   $('dGlyph').textContent='V';setName(c.data.name,true);$('dTitle').textContent=hisp?'Cochero · caminos de Hispania · personaje inventado':'Cochero · carruajes de alquiler por las calzadas de Italia · personaje inventado';
   $('dBody').innerHTML=hisp?'<p>Salud, viajero. Llevo gente y equipaje por las calzadas de Hispania en mi raeda, un carro de cuatro ruedas con toldo. Tierra adentro todo está más lejos de lo que parece: a Ilerda son tres días; a Emerita, casi un mes.</p>':'<p>Salud, ciudadano. Tengo una raeda, un carro de cuatro ruedas con toldo, y dos mulas que conocen todas las calzadas de Italia. Si tienes prisa, alquilo también un cisium, más ligero. Cambiamos de mulas en las posadas del camino. ¿Adónde vamos?</p>';
   const o=$('dOpts');o.innerHTML='';let k=1;const add=(txt,fn,cls)=>{const b=document.createElement('button');if(cls)b.className=cls;b.innerHTML='<span class="n">'+(k++)+'</span><span>'+txt+'</span>';b.onclick=fn;o.appendChild(b);};
-  for(const d of dests){const f=fareOf(here,d,true),can=state.obols>=f;add('Viajar a '+landName(d)+' · '+f+' sestercios'+(can?'':' (pagarás ayudando con las mulas)'),()=>sail(here,d,true),'quiz');}
+  for(const d of dests){const f=fareOf(here,d,true),can=state.obols>=f;add('Viajar a '+landName(d)+' · '+(viaOn()?viaShort(here,d,true)+' · ':'')+f+' sestercios'+(can?'':' (pagarás ayudando con las mulas)'),()=>sail(here,d,true),'quiz');}
   add('¿Cómo se viaja por Italia?',()=>{$('dBody').innerHTML='<p>Por las calzadas: la Apia hacia el sur, la Flaminia hacia el norte, la Aurelia por la costa de Etruria, la Salaria hacia el Adriático. Cada mil pasos hay un miliario que dice cuánto falta. Hacemos unas veinticinco o treinta millas al día. Los correos del emperador cambian de caballos en las mansiones y van mucho más deprisa, pero ese servicio no es para nosotros: solo para quien lleva un permiso oficial.</p>';});
   add('¿Es seguro el camino?',()=>{$('dBody').innerHTML='<p>Más que antes. Desde Augusto hay puestos de soldados en los caminos y pocos bandidos se atreven cerca de Roma. Lo peor son las posadas: Horacio se quejaba del agua, de los mosquitos y de los posaderos tacaños. Y en invierno, la nieve en los pasos de los Apeninos. Llévate tu propia manta.</p>';});
   add('Despedirse',closeDialog);$('dialog').hidden=false;setTimeout(()=>{const b=o.querySelector('button');b&&b.focus({preventScroll:true});},30);
@@ -52,7 +52,7 @@ function openRomaVoyage(c){
 function renderVoyOpts(c){
   const o=$('dOpts');o.innerHTML='';let k=1;const add=(txt,fn,cls)=>{const b=document.createElement('button');if(cls)b.className=cls;b.innerHTML='<span class="n">'+(k++)+'</span><span>'+txt+'</span>';b.onclick=fn;o.appendChild(b);};
   const dests=['atenas',...ISLANDS.filter(bySea).map(I=>I.id)].filter(d=>d!==c.port);
-  for(const d of dests){const f=fareOf(c.port,d),can=state.obols>=f;add('Viajar a '+destName(d)+' · '+f+cur()+(can?'':' (pagarás trabajando a bordo)'),()=>sail(c.port,d),'quiz');}
+  for(const d of dests){const f=fareOf(c.port,d),can=state.obols>=f;add('Viajar a '+destName(d)+' · '+(viaOn()?viaShort(c.port,d)+' · ':'')+f+cur()+(can?'':' (pagarás trabajando a bordo)'),()=>sail(c.port,d),'quiz');}
   if(MODE==='roma'){add('¿Cuánto se tarda?',()=>{$('dBody').innerHTML='<p>Con buen viento, de Ostia a la Hispania Citerior se llega en cuatro días: lo dice Plinio el Viejo, que en paz descanse. Si el viento no ayuda, una semana o dos. A Gades, en el otro extremo, siete días. Solo se navega de primavera a otoño: en invierno el mar está cerrado.</p>';renderVoyOpts(c);});
     add('¿Qué lleváis en la bodega?',()=>{$('dBody').innerHTML='<p>De Hispania traemos aceite de la Bética, vino de la Tarraconense, garum y salazones, metales de las minas. Llevamos de Italia vajilla roja de Arretium, lámparas, vidrio, tejidos. Las ánforas vacías de aceite acaban en Roma en un monte que crece junto al Emporio: hay tantas que ya es una colina.</p>';renderVoyOpts(c);});
     add('Despedirse',closeDialog);setTimeout(()=>{const b=$('dOpts').querySelector('button');b&&b.focus({preventScroll:true});},30);return;}
@@ -61,6 +61,7 @@ function renderVoyOpts(c){
   add('Despedirse',closeDialog);
   setTimeout(()=>{const b=o.querySelector('button');b&&b.focus({preventScroll:true});},30);
 }
+function viaOn(){return typeof VIA!=='undefined'&&VIA.on;}   // 501: días, precios y rutas calculados
 function sail(from,to,land){
   const f=fareOf(from,to,land),paid=state.obols>=f;if(paid){state.obols-=f;save();updateStats();}
   $('dialog').hidden=true;dlg=null;ui='voyage';
@@ -69,7 +70,7 @@ function sail(from,to,land){
   const dd=daysOf(from,to,land);v.querySelector('.vs').textContent=dd.charAt(0).toUpperCase()+dd.slice(1)+'. '+(paid?(f===0&&!land&&barcoOwn()?'Viajas en tu propio barco, el «'+barcoName()+'».':MODE==='roma'?'Pagas '+f+' sestercios.':'Pagas '+f+' óbolos.'):(land?(MODE==='roma'?'Pagas el viaje ayudando con las mulas y los fardos.':'Pagas el viaje cargando ánforas en el carro.'):'Pagas el pasaje ayudando a la tripulación con las velas.'));
   v.querySelector('.vf').textContent=land?pick(MODE==='roma'?ROMA_LAND_FACTS:LAND_FACTS):pick(MODE==='roma'?ROMA_VOY_FACTS:VOY_FACTS);v.hidden=false;requestAnimationFrame(()=>v.classList.add('show'));
   const arrive=()=>{const P=PORTS[land&&to==='atenas'?'atenas_n':(land&&PORTS[to+'_n']?to+'_n':to)];player.x=P.x;player.z=P.z;player.feet=floorAt(P.x,P.z);player.camY=player.feet+player.eye;player.vy=0;player.yaw=P.yaw;player.pitch=0;curZone=null;
-    addHours(to==='egina'||from==='egina'?5:10);updateSky();fxArrive(to);
+    addHours(viaOn()?viaHours(from,to,land):to==='egina'||from==='egina'?5:10);updateSky();fxArrive(to);
     v.classList.remove('show');setTimeout(()=>{v.hidden=true;ui='play';},700);};
   if(!land&&seaEligible(from,to))setTimeout(()=>seaIntro(arrive),2400);   // en alta mar, el sueño de Ulises
   else setTimeout(arrive,3400);

@@ -23,7 +23,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `013_destinos_nuevos_grecia_italia_hispania.js` | 457 | destinos nuevos (Grecia, Italia, Hispania): piezas comunes<br>estado y guardado<br>jugador |
 | `014_hud.js` | 152 | HUD |
 | `015_dialogo.js` | 224 | diálogo |
-| `016_viajes_en_barco.js` | 77 | viajes en barco |
+| `016_viajes_en_barco.js` | 78 | viajes en barco |
 | `017_minijuego_de_navegacion.js` | 197 | minijuego de navegación: el sueño de Ulises (Odisea XII)<br>mitos en piedra |
 | `018_juicio_en_la_heliea.js` | 45 | juicio en la Heliea |
 | `019_biblioteca.js` | 91 | biblioteca<br>diario |
@@ -507,4 +507,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `498_viajes_con_decisiones.js` | 88 | INFORME «DE BIEN A EXCELENTE», MEDIDA 8: VIAJES CON DECISIONES (23/12)  ·  ?vjd=0 lo apaga |
 | `499_mutina_80.js` | 177 | MUTINA (AEMILIA) EN EL AÑO 80 d.C. (23/12)  ·  ?mut80=0 vuelve al mapa anterior |
 | `500_una_sola_voz.js` | 127 | UNA SOLA VOZ EN PANTALLA (23/12)  ·  ?uv=0 lo apaga  ·  prefijo uv |
+| `501_viajes_calculados.js` | 183 | VIAJES CALCULADOS (24/12)  ·  ?via=0 lo apaga  ·  prefijo via |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
