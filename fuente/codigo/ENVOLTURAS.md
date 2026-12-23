@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-506 funciones ampliadas, 1069 capas.
+510 funciones ampliadas, 1074 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -15,7 +15,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `sqMount` | `012_escenarios_cuadrados.js` | 31 | `273`:45 · `461`:29 · `462`:38 · `463`:16 · `464`:20 · `465`:58 · `466`:36 · `467`:47 · `468`:40 · `469`:34 · `470`:48 · `471`:40 · `472`:22 · `473`:30 · `474`:37 · `475`:41 · `476`:44 · `477`:38 · `478`:23 · `479`:68 · `480`:44 · `481`:33 · `482`:37 · `483`:37 · `484`:36 · `485`:27 · `486`:34 · `487`:35 · `488`:39 · `489`:41 · `499`:30 |
 | `egxAct0` | `060_egipto_2.js` | 28 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:112 · `306`:113 · `349`:94 · `431`:28 |
 | `buildIslandMesh` | `012_escenarios_cuadrados.js` | 23 | `161`:18 · `222`:45 · `292`:15 · `467`:62 · `468`:52 · `469`:42 · `470`:61 · `471`:48 · `473`:41 · `475`:50 · `476`:54 · `479`:80 · `481`:40 · `482`:43 · `483`:43 · `484`:41 · `485`:32 · `486`:40 · `487`:46 · `488`:51 · `489`:52 · `499`:44 · `900`:446 |
-| `gmDo` | `068_menu_del_juego.js` | 19 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:235 · `220`:110 · `223`:18 · `227`:159 · `230`:96 · `232`:63 · `235`:113 · `350`:46 · `491`:54 · `492`:35 · `493`:34 · `495`:83 · `497`:115 · `498`:85 |
+| `gmDo` | `068_menu_del_juego.js` | 20 | `099`:150 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:235 · `220`:110 · `223`:18 · `227`:159 · `230`:96 · `232`:63 · `235`:113 · `350`:46 · `491`:54 · `492`:35 · `493`:34 · `495`:83 · `497`:115 · `498`:85 · `500`:123 |
 | `defineSimple` | `012_escenarios_cuadrados.js` | 14 | `282`:14 · `460`:18 · `469`:40 · `471`:46 · `474`:42 · `477`:54 · `480`:60 · `481`:56 · `482`:51 · `483`:49 · `484`:47 · `485`:37 · `486`:45 · `900`:449 |
 | `atCands` | `085_mirar_con_atencion.js` | 12 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 |
 | `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 12 | `125`:39 · `222`:53 · `467`:68 · `468`:66 · `469`:57 · `470`:78 · `471`:62 · `473`:54 · `475`:62 · `476`:67 · `479`:94 · `900`:451 |
@@ -324,6 +324,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `gf6Wave` | `337_game_feel_6.js` | 1 | `441`:215 |
 | `gf7WetLook` | `338_game_feel_7.js` | 1 | `440`:156 |
 | `gfHooksRun` | `000_planificador.js` | 1 | `392`:17 |
+| `gfSeal` | `128_gestos.js` | 1 | `500`:75 |
 | `gfxRender` | `086_el_anfiteatro_flavio_por_dentro.js` | 1 | `435`:46 |
 | `glossScan` | `039_tu_casa_atenas.js` | 1 | `335`:139 |
 | `grTick` | `156_hierba.js` | 1 | `156`:84 |
@@ -396,7 +397,9 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `miBoard` | `303_misiones_motor.js` | 1 | `303`:119 |
 | `miStart` | `303_misiones_motor.js` | 1 | `493`:30 |
 | `mktSetup` | `058_dias_de_mercado.js` | 1 | `900`:384 |
+| `moNext` | `226_momentos.js` | 1 | `500`:74 |
 | `msgBtn` | `200_el_mensajero.js` | 1 | `225`:218 |
+| `msgPush` | `200_el_mensajero.js` | 1 | `500`:41 |
 | `mtSetup` | `092_ayuda_sin_llevar_de_la.js` | 1 | `900`:385 |
 | `natSpring` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `102`:84 |
 | `nbD` | `364_niebla_ajustable.js` | 1 | `386`:16 |
@@ -460,6 +463,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `sfxOficio` | `057_oficios.js` | 1 | `128`:79 |
 | `sfxStep` | `004_sonido_sintesis_sin_archivos.js` | 1 | `338`:64 |
 | `showArticle` | `019_biblioteca.js` | 1 | `167`:46 |
+| `showZone` | `014_hud.js` | 1 | `500`:81 |
 | `spAct` | `088_los_espiritus.js` | 1 | `150`:20 |
 | `spSetup` | `088_los_espiritus.js` | 1 | `900`:396 |
 | `stadiumG` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `324`:70 |

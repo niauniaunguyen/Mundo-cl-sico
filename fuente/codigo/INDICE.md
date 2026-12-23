@@ -506,4 +506,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `497_companero_de_viaje.js` | 119 | INFORME «DE BIEN A EXCELENTE», MEDIDA 7: EL COMPAÑERO DE VIAJE (22/12)  ·  ?cpn=0 lo apaga |
 | `498_viajes_con_decisiones.js` | 88 | INFORME «DE BIEN A EXCELENTE», MEDIDA 8: VIAJES CON DECISIONES (23/12)  ·  ?vjd=0 lo apaga |
 | `499_mutina_80.js` | 177 | MUTINA (AEMILIA) EN EL AÑO 80 d.C. (23/12)  ·  ?mut80=0 vuelve al mapa anterior |
+| `500_una_sola_voz.js` | 127 | UNA SOLA VOZ EN PANTALLA (23/12)  ·  ?uv=0 lo apaga  ·  prefijo uv |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

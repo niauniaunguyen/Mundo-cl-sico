@@ -2414,6 +2414,20 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v502 (23/12) — Una sola voz en pantalla (propuesta 2)
+
+Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Partida → «Pantalla: una sola voz / todo a la vez», guardado en `state.uv.off`). Es la capa más externa de `toast`, `momento`, `moNext`, `gfSeal`, `showZone`, `msgPush` y `lvlUpNext`: no cambia textos, decide cuándo y dónde salen.
+
+- **Diálogos, menús y viajes** (`ui` fuera de `UV_FREE`): clase `uvTalk`; se ocultan tarjeta, encargos, metas, «Buen día», caduceo, ceremonias, rótulos y el subtítulo del guía (su tiempo se para). Con diálogo o viaje (`uvDlg`), también la barra de objetos. Los avisos que responden a una acción salen arriba a la izquierda.
+- **La tarjeta de nivel** salía encima del diálogo: ahora espera a que se cierre.
+- **Jugando**, turnos: ciudad, guía, ceremonia y avisos se esperan (`uvBusy`, cola `UV.q`; lo que espera más de 30 s va al caduceo).
+- **Clases de aviso** (`uvKind`): `amb` (curiosidad, noticias, amanecer, encargos, tiempo, dignitas…) va al caduceo sin número rojo; `ver` (empieza por «¡», «Nuevo…», «Llegas…») sale en cola; `voz` (compañero) sale como mucho cada 9 s; el resto sigue como antes. Repetidos en 2 min: fuera.
+- **Logros** se anunciaban tres veces (aviso, sello y ceremonia): ahora solo ceremonia, y el texto queda en el caduceo. «Mañana: …» ya no sale como «Nueva misión».
+- **Inicio**: con el guía no sale la tarjeta del primer cuarto de hora; encargos y metas esperan a que termine, y termina también al llegar el día 3. Luego metas y «Buen día» se ven 8 s cuando cambian (metas, también con los encargos abiertos).
+- **Ventanas estrechas** (≤980 px): el glosario se explica al señalar o tocar la palabra; con diálogo se ocultan barra y minimapa. ≤1100 px: menos botones arriba (siguen en el menú).
+- Un aviso nuevo que quiera salir solo: etiqueta que empiece por «¡», o añadirla a `UV_VER`; si es ambiental, a `UV_AMB`.
+- Pendiente: teclado (mejora 5), sin tocar. Traducciones del rótulo del menú, sin hacer.
+
 ## v501 (23/12) · Mejoras 4 y 2 del plan: errores silenciosos apuntados; la memoria no se acumula
 - **Mejora 4.** `construir.py` cambia cada `catch(e){}` vacío (2.301) por `catch(e){__nE('NNN',e)}`; `__nE` y `nErrReport` están en `codigo_capas_pre.js`. Apunta módulo, mensaje, veces y dos líneas de pila (tope de 300 fallos distintos); el juego sigue igual. Fuera: 219, 220, 359 y 490 (medición) y 000*, 409 y 410 (código que va a un worker). `?nerr=0` lo apaga. Informe en la prueba de rendimiento y en `errores_silenciosos.txt` de la partida automática (`partida.js`).
   - Probado: Roma, 8 viajes, 1 fallo (407: `stop` de un sonido que no había empezado); Atenas, Egina-Creta-Esparta ida y vuelta, ninguno. 0 errores de página.
