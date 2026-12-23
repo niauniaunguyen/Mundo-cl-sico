@@ -7,6 +7,7 @@
 //   semilla.json           semilla de Math.random, modo, duración y commit
 //   acciones.json          las acciones ya resueltas (destino, estela, personaje), para repetir la partida
 //   resumen.txt            recuento final
+//   errores_silenciosos.txt los fallos que el juego atrapa y sigue (mejora 4: catch vacíos que ahora se apuntan)
 // Uso (con el servidor en el puerto 8386; herramientas/pruebas/partida_auto.sh lo arranca):
 //   node partida.js [--modo roma|atenas] [--minutos 6] [--semilla 1234] [--repetir playtests/X/acciones.json]
 // Limitación: el Chromium sin pantalla usa un rasterizador por software (~1-3 fps). Los fps absolutos no valen;
@@ -150,5 +151,6 @@ async function sample(why){const s=await EV(SNAP);if(s.__err){const f=await shot
   clearInterval(tick);while(busy)await W(200);await sample('fin');
   const by={};for(const a of ANO)by[a.tipo]=(by[a.tipo]||0)+1;const ac={};for(const a of DONE)ac[a.k]=(ac[a.k]||0)+1;
   const med=FPS.length?FPS.slice().sort((a,b)=>a-b)[FPS.length>>1]:0;
+  try{fs.writeFileSync(path.join(OUT,'errores_silenciosos.txt'),String(await EV(`(typeof nErrReport==='function'?nErrReport():'sin nErrReport')`)));}catch(e){}   // mejora 4: lo que antes tragaban los catch vacíos
   fs.writeFileSync(path.join(OUT,'resumen.txt'),'Partida automática · modo '+MODO+' · semilla '+SEED+' · commit '+commit+'\nDuración '+ts()+' s · '+nShot+' capturas · '+DONE.length+' acciones '+JSON.stringify(ac)+'\nFPS (sin pantalla, solo relativo): mediana '+med.toFixed(2)+'\nAnomalías: '+ANO.length+' '+JSON.stringify(by)+'\nRepetir: node herramientas/qa_visual/partida.js --repetir '+path.relative(ROOT,path.join(OUT,'acciones.json'))+'\n');
   LOG.end();TXT.end();console.log('FIN '+OUT);await page.browser_.close();})().catch(e=>{console.log('FALLO',e);process.exit(1);});

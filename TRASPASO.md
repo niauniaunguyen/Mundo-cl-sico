@@ -2414,6 +2414,11 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v501 (23/12) · Mejoras 4 y 2 del plan: errores silenciosos apuntados; la memoria no se acumula
+- **Mejora 4.** `construir.py` cambia cada `catch(e){}` vacío (2.301) por `catch(e){__nE('NNN',e)}`; `__nE` y `nErrReport` están en `codigo_capas_pre.js`. Apunta módulo, mensaje, veces y dos líneas de pila (tope de 300 fallos distintos); el juego sigue igual. Fuera: 219, 220, 359 y 490 (medición) y 000*, 409 y 410 (código que va a un worker). `?nerr=0` lo apaga. Informe en la prueba de rendimiento y en `errores_silenciosos.txt` de la partida automática (`partida.js`).
+  - Probado: Roma, 8 viajes, 1 fallo (407: `stop` de un sonido que no había empezado); Atenas, Egina-Creta-Esparta ida y vuelta, ninguno. 0 errores de página.
+- **Mejora 2 (liberar memoria al salir): medida y descartada.** Los destinos no se construyen al llegar sino en la carga, y la memoria no crece al viajar: tras 8 destinos y vuelta a Roma, las formas bajan (3.476 → 1.427; segunda pasada 3.477 → 2.049), los objetos de la escena de unos 137.000 a 16.000 (la fusión lejana los sustituye) y el montón sigue en 69 MB. Los sombreadores suben de 71 a 134 (caché, no fuga).
+
 ## v500 (23/12) · La cámara ya no gira sola al cerrar una estela
 - Causa: el giro de borde (043: con el cursor a menos del 5 % del borde, la cámara gira). Si el ratón se había quedado junto al borde mientras se leía una ventana, al cerrarla la cámara empezaba a girar (unos 20° por segundo).
 - Arreglo (042 y 043): `EDGE.ok` se desarma siempre que `ui!=='play'` y solo se rearma cuando el ratón pasa por la zona central (12-88 % del ancho) jugando.

@@ -18,3 +18,16 @@ function __capa(mod,g){if(!CAPA.on||typeof g!=='function')return;for(const k of 
   if(typeof f!=='function'||f.__capa||CAPA.seen[k]===f)continue;
   const name=CAPA.seen[k]===undefined&&!CAPA.K[k]?'base':mod;
   try{const w=__capaW(k,name,f);g(k,w);CAPA.seen[k]=w;}catch(x){CAPA.seen[k]=f;if(!CAPA.err)CAPA.err=k+': '+String(x&&x.message||x).slice(0,80);}}}
+
+// ============================================================ MEJORA 4 DEL PLAN (23/12): LOS ERRORES YA NO SE PIERDEN EN SILENCIO
+// construir.py cambia cada catch vacío de los módulos de juego por catch(e){__nE('NNN',e)}: el fallo se apunta (módulo, mensaje,
+// cuántas veces, primera y última vez, dos líneas de la pila) y el juego sigue igual que antes. Tope de 300 fallos distintos.
+// Fuera quedan los módulos de medición (219, 220, 359, 490) y los que llevan código a un worker (000*, 409, 410). ?nerr=0 lo apaga.
+// Informe: nErrReport() (va en la prueba de rendimiento y en la partida automática). En consola: NERR.list().
+var NERR={on:!/[?&]nerr=0/.test(location.search),n:0,M:new Map(),
+  list:function(){return Array.from(NERR.M.values()).sort(function(a,b){return b.c-a.c;});}};
+function __nE(m,e){if(!NERR.on)return;NERR.n++;try{var msg=String(e&&e.message||e).slice(0,100),k=m+'|'+msg,o=NERR.M.get(k);
+  if(!o){if(NERR.M.size>=300)return;var st='';try{st=String(e&&e.stack||'').split('\n').slice(1,3).map(function(l){return l.trim();}).join(' · ').slice(0,180);}catch(_){}
+    o={m:m,msg:msg,c:0,t0:Math.round(performance.now()),st:st};NERR.M.set(k,o);}o.c++;o.t1=Math.round(performance.now());}catch(_){}}
+function nErrReport(){if(!NERR.on)return 'Errores silenciosos: apagado (?nerr=0)';var L=NERR.list();if(!L.length)return 'Errores silenciosos: ninguno';
+  return 'Errores silenciosos: '+NERR.n+' veces, '+L.length+' distintos'+(L.length>=300?' (tope)':'')+'\n'+L.slice(0,40).map(function(o){return '  '+o.m+' ×'+o.c+' · '+o.msg+(o.st?' · '+o.st:'');}).join('\n');}

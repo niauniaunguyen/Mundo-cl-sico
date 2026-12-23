@@ -1,6 +1,6 @@
 # Construye atenas.html: une la plantilla fuente/atenas.src.html con los módulos de fuente/codigo/, incrusta en fuente/atenas.src.html, en base64, modelos/atenas_modelos.glb (marcador @@GLB@@)
 # y la imagen de «La escuela de Atenas» de Rafael (marcador @@RAFAEL@@); i18n.py añade las traducciones al catalán y al inglés
-import base64, pathlib, sys, hashlib, json
+import base64, pathlib, sys, hashlib, json, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import i18n
 raiz = pathlib.Path(__file__).resolve().parent.parent
@@ -16,8 +16,20 @@ assert src.count('@@CODIGO@@') == 1, 'falta el marcador @@CODIGO@@'
 # mejora 1 del plan (22/12): tras cada módulo, __capa() mira si ha ampliado alguna de las funciones con muchas capas (uxTick, sqMount…)
 # y, si es así, mide esa capa por separado (490_capas_medidas.js hace el informe). ?capas=0 lo apaga.
 CAPA_PRE = (open(raiz / 'fuente' / 'codigo_capas_pre.js', encoding='utf-8').read() if (raiz / 'fuente' / 'codigo_capas_pre.js').exists() else '')
+# mejora 4 del plan (23/12): cada catch vacío apunta el fallo con __nE (codigo_capas_pre.js) en vez de tragárselo
+NERR_FUERA = ('219', '220', '359', '490', '409', '410')
+_nerr_re = re.compile(r'catch\s*(?:\(\s*(\w+)\s*\))?\s*\{\s*\}')
+NERR_N = [0]
+def _nerr(m, t):
+    if '__nE' not in CAPA_PRE or m.stem.startswith('000') or m.stem[:3] in NERR_FUERA: return t
+    def f(x):
+        NERR_N[0] += 1
+        v = x.group(1) or '__e'
+        return "catch(%s){__nE('%s',%s)}" % (v, m.stem[:3], v)
+    return _nerr_re.sub(f, t)
 def _capa_mod(m):
     t = m.read_text(encoding='utf-8')
+    t = _nerr(m, t)
     if CAPA_PRE and m.stem == '000_inicio':   # la puerta: lee y cambia, por su nombre, una función de dentro de la función que envuelve todo el juego
         assert '"use strict";\n' in t
         t = t.replace('"use strict";\n', '"use strict";\nconst __capaG=function(k,v){return arguments.length>1?eval(k+"=v"):eval(k);};\n', 1)
@@ -28,6 +40,7 @@ def _capa_call(m):
     if m.stem == '000_inicio': _capa_in[0] = True
     return ("\n;__capa('%s',typeof __capaG==='function'?__capaG:null);\n" % m.stem) if _capa_in[0] else ''
 src = src.replace('@@CODIGO@@', CAPA_PRE + ''.join(("var __MOD='%s';\n" % m.stem) + _capa_mod(m) + _capa_call(m) for m in mods))
+print('catch vacíos que ahora apuntan el fallo:', NERR_N[0])
 glb = (raiz / 'modelos' / 'atenas_modelos.glb').read_bytes()
 glb2 = (raiz / 'modelos' / 'animales.glb').read_bytes()   # animales (modelos/animales.blend)
 img = (raiz / 'modelos' / 'escuela_de_atenas.jpg').read_bytes()
