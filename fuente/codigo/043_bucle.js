@@ -42,7 +42,7 @@ function frame(now){
   else player.grounded=false;
   updateMount(dt);
   const targetY=player.feet+player.eye+(MOUNT.riding?Math.abs(Math.sin(MOUNT.ph))*Math.min(0.07,MOUNT.v*0.004):0);player.camY=player.camY&&Math.abs(player.camY-targetY)<3?lerp(player.camY,targetY,1-Math.exp(-dt*18)):targetY;{const gC=floorAt(player.x,player.z)+0.3;if(player.camY<gC)player.camY=gC;}   /* tras un salto grande la cámara va directa a su sitio y nunca queda bajo tierra */
-  if(freeAim()&&mouseIn){const ex=lastMX/innerWidth;if(ex<0.05)player.yaw+=dt*1.8*(1-ex/0.05);else if(ex>0.95)player.yaw-=dt*1.8*((ex-0.95)/0.05);}
+  if(ui!=='play')EDGE.ok=false;if(freeAim()&&mouseIn&&EDGE.ok){const ex=lastMX/innerWidth;if(ex<0.05)player.yaw+=dt*1.8*(1-ex/0.05);else if(ex>0.95)player.yaw-=dt*1.8*((ex-0.95)/0.05);}
   updateAvatar(dt,t);placeCamera();
   updateTorch(dt,t);
   sun.position.set(player.x+LIGHTDIR.x*250,player.camY+LIGHTDIR.y*250,player.z+LIGHTDIR.z*250);skyMesh.position.copy(camera.position);STARS.position.copy(camera.position);sun.target.position.set(player.x,player.camY,player.z);

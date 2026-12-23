@@ -2414,6 +2414,11 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v500 (23/12) · La cámara ya no gira sola al cerrar una estela
+- Causa: el giro de borde (043: con el cursor a menos del 5 % del borde, la cámara gira). Si el ratón se había quedado junto al borde mientras se leía una ventana, al cerrarla la cámara empezaba a girar (unos 20° por segundo).
+- Arreglo (042 y 043): `EDGE.ok` se desarma siempre que `ui!=='play'` y solo se rearma cuando el ratón pasa por la zona central (12-88 % del ancho) jugando.
+- Prueba sin pantalla (ratón en x=0): antes, tras cerrar dos estelas, la cámara giraba 1,9 rad en 6 s; ahora no se mueve. El giro de borde sigue funcionando después de pasar por el centro (0,33 rad en 1,5 s).
+
 ## v499 (23/12) · Mutina: lindes de las centurias y ovejas comprobadas
 - 499: las centurias se ven ahora como caminos de tierra (`mlim`, 2,6 m) cada 71 m, los cardines y decumanos, fuera de la ciudad, los ríos (18 m) y la Vía Emilia: 295 tramos. El tinte del suelo (`mutCol`) no se notaba bajo la hierba y se queda.
 - Ovejas: las 12 se ven en los pastos del norte (comprobado en captura). Los grupos no aparecen sueltos en `scene.children` después de construir (los fusiona la carga), pero se dibujan.

@@ -6,6 +6,9 @@ function releasePointer(){if(document.pointerLockElement)try{document.exitPointe
 let dragging=false,lastMX=-1,lastMY=-1,mouseIn=false,crossT=0;
 document.addEventListener('mouseleave',()=>{mouseIn=false;});
 window.addEventListener('mouseout',e=>{if(!e.relatedTarget&&!e.toElement){mouseIn=false;lastMX=-1;}});window.addEventListener('blur',()=>{mouseIn=false;lastMX=-1;});   // el cursor sale de la ventana: que la cámara no siga girando sola
+// giro de borde (043): solo si el cursor ha llegado al borde jugando. Al cerrar una ventana se desarma hasta que el ratón vuelve a la
+// zona central: antes, si el cursor se había quedado junto al borde mientras se leía, la cámara empezaba a girar sola al cerrar.
+const EDGE={ok:false};document.addEventListener('mousemove',e=>{if(ui==='play'){const ex=e.clientX/innerWidth;if(ex>0.12&&ex<0.88)EDGE.ok=true;}});
 function freeAim(){return ui==='play'&&!isTouch&&!document.pointerLockElement&&lastMX>=0;}
 function placeCross(){const c=$('cross');if(!c)return;const f=freeAim();c.style.left=f?lastMX+'px':'50%';c.style.top=f?lastMY+'px':'50%';canvas.classList.toggle('free',f);}
 document.addEventListener('pointerlockchange',placeCross);

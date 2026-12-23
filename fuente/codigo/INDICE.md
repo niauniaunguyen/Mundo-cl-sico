@@ -49,7 +49,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `039_tu_casa_atenas.js` | 356 | tu casa (Atenas): casa con patio y andrón, donde se puede contratar a un sofista |
 | `040_caballo.js` | 356 | caballo |
 | `041_dioses.js` | 193 | dioses |
-| `042_entrada.js` | 86 | entrada<br>interacción |
+| `042_entrada.js` | 89 | entrada<br>interacción |
 | `043_bucle.js` | 120 | bucle<br>arranque |
 | `044_modo_historia.js` | 417 | MODO HISTORIA |
 | `045_modo_libre_en_linea_hasta.js` | 52 | MODO LIBRE EN LÍNEA (hasta 15 jugadores, capacidad room) |
