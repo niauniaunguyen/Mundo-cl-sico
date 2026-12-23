@@ -2414,6 +2414,11 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v495 (23/12) · Viajes con decisiones (498): medida 8 del informe (la última)
+- `498_viajes_con_decisiones.js` (VJD, prefijo `vjd`, `?vjd=0`). Envoltura de `sail`: si se llama desde un diálogo (`ui==='dialog'`, es decir, el jugador elige destino en el puerto o con el arriero) y no es modo historia, antes de salir pregunta (`vjdPlan`): cuándo salir (ya / esperar medio día), qué llevar (provisiones 1, regalo 2, carta de recomendación si hay anfitrión en `state.fx.tes`), con quién (solo / nave mercante o caravana, +2 h). «Viajar sin preparar» siempre disponible; Esc → Partida → «Preparar los viajes: sí/no» (`gmDo('vjd')`, `state.vjd.off`).
+- Al llegar, un incidente (`VJD_EV`: mar = temporal, nave sospechosa, calma chicha; tierra = río crecido, hombres en el paso, posada). Si la preparación lo resuelve (`pre`), se cuenta así (+1 lo) y sale con el 60 % de probabilidad; si no, dos opciones con su coste y una nota de qué lo habría evitado (`vjdWhy`). El regalo da +1 so al llegar. `j6Fire` (332) se calla 60 s tras un viaje preparado.
+- Registro: `viaje_plan`, `viaje_incidente`. Probado: plan completo Roma → Segesta (espera, provisiones, caravana; 20 → 13 sestercios), incidente «El río ha crecido» resuelto por la espera; viaje sin preparar a Umbría; 0 errores.
+
 ## v494 (23/12) · El compañero de viaje (497): medida 7 del informe
 - `497_companero_de_viaje.js` (CPN, prefijo `cpn`, `?cpn=0`; no actúa en el modo historia). Dos candidatos por modo (`CPN_P`): Roma, Eutiques (liberto copista; arte, gobierno, muerte) y Prisca (hija de comerciante de Ostia; trabajo, vida, obras); Atenas, Dión (meteco, alumno de sofista) y Nicarete (hija de alfarero del Cerámico). Inventados.
 - Oferta al leer 3 estelas o 1 lección (`cpnOffer`); Esc → Partida → «Compañero de viaje» para cambiar o despedirlo (`gmDo('cpn')`). `state.cpn`.
