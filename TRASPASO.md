@@ -2414,6 +2414,15 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v494 (23/12) · El compañero de viaje (497): medida 7 del informe
+- `497_companero_de_viaje.js` (CPN, prefijo `cpn`, `?cpn=0`; no actúa en el modo historia). Dos candidatos por modo (`CPN_P`): Roma, Eutiques (liberto copista; arte, gobierno, muerte) y Prisca (hija de comerciante de Ostia; trabajo, vida, obras); Atenas, Dión (meteco, alumno de sofista) y Nicarete (hija de alfarero del Cerámico). Inventados.
+- Oferta al leer 3 estelas o 1 lección (`cpnOffer`); Esc → Partida → «Compañero de viaje» para cambiar o despedirlo (`gmDo('cpn')`). `state.cpn`.
+- Cuerpo con `makePerson`, sigue al jugador también en los destinos (`cpnMove`, se teletransporta si se aleja más de 40 m; «Espérame aquí»). Para hablar con E: envolturas de `findFocus` (mismo criterio que el juego: 3,2 m, dot ≥ 0,35) e `interact`.
+- Avisos de estelas sin leer de sus temas a menos de 28 m (`cpnHint`, cada 90 s como mínimo, con dirección y distancia).
+- Repaso espaciado (`cpnAsk`): cada estela leída entra en `z.box` (Leitner: acierto → 3·3ⁿ min de juego; fallo → 2,5 min); cada 6 min de juego avisa de que quiere preguntar; opciones = frase inicial de la estela y dos de otras de la misma ciudad. «No me hagas preguntas» lo apaga.
+- Reacciones a misiones terminadas y a la primera conversación con decisiones; reflexión propia al leer 8 estelas de sus temas; línea en el epílogo del regreso (`fxEpi`). Registro: `companero`, `repaso`, `habla_companero`.
+- Probado: oferta, elección, seguimiento (1,8 m tras andar), aviso, E para hablar, repaso con respuesta y epílogo; 0 errores.
+
 ## v493 (22/12) · Dos fallos hallados por la partida automática
 - Tarjeta de nivel (076): ahora es modal para el teclado (escucha en captura en `window`): Enter, Espacio, E o Esc la cierran; las demás teclas no pasan. Antes, con la tarjeta encima de una ventana (p. ej. un incidente al llegar de viaje), los números elegían opciones de la ventana tapada.
 - E con el menú de Esc abierto (042): la E solo interactúa con `ui==='play'` (o en barca). Antes abría lo último que estuvo en el foco detrás del menú.
