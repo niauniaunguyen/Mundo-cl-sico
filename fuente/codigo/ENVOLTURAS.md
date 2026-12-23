@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-513 funciones ampliadas, 1078 capas.
+513 funciones ampliadas, 1079 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -31,13 +31,13 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `dzReport` | `151_diez_ideas.js` | 8 | `154`:17 · `158`:43 · `162`:10 · `166`:44 · `169`:18 · `180`:27 · `192`:62 · `428`:106 |
 | `readSign` | `015_dialogo.js` | 8 | `190`:53 · `192`:57 · `202`:62 · `492`:32 · `493`:29 · `494`:80 · `495`:82 · `497`:111 |
 | `interact` | `042_entrada.js` | 7 | `127`:138 · `168`:44 · `175`:64 · `248`:18 · `271`:20 · `338`:40 · `497`:110 |
+| `placeCamera` | `040_caballo.js` | 7 | `227`:117 · `337`:153 · `338`:43 · `414`:118 · `439`:145 · `440`:98 · `502`:67 |
 | `renderOpts` | `015_dialogo.js` | 7 | `151`:23 · `166`:27 · `170`:37 · `175`:45 · `175`:79 · `335`:112 · `437`:86 |
 | `eduEntries` | `099_para_aprender_y_ensenar.js` | 6 | `100`:131 · `101`:71 · `102`:27 · `105`:504 · `106`:197 · `335`:156 |
 | `fareOf` | `016_viajes_en_barco.js` | 6 | `052`:509 · `090`:102 · `091`:52 · `097`:70 · `202`:60 · `235`:102 |
 | `gfTick` | `062_game_feel.js` | 6 | `000`:18 · `264`:115 · `274`:93 · `276`:137 · `280`:265 · `281`:76 |
 | `int2Room` | `204_puertas_a_interiores.js` | 6 | `206`:52 · `208`:27 · `210`:39 · `214`:29 · `217`:85 · `436`:40 |
 | `legStart` | `210_mas_leyendas.js` | 6 | `237`:92 · `240`:58 · `253`:32 · `254`:121 · `280`:195 · `290`:111 |
-| `placeCamera` | `040_caballo.js` | 6 | `227`:117 · `337`:153 · `338`:43 · `414`:118 · `439`:145 · `440`:98 |
 | `answer` | `015_dialogo.js` | 5 | `091`:38 · `092`:46 · `148`:58 · `154`:11 · `180`:22 |
 | `checkZone` | `014_hud.js` | 5 | `105`:502 · `204`:192 · `275`:62 · `289`:207 · `900`:310 |
 | `chunked` | `005_modelos_de_blender.js` | 5 | `155`:21 · `182`:51 · `182`:97 · `183`:58 · `215`:13 |

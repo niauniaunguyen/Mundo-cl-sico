@@ -2414,6 +2414,15 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v504 (24/12) — Manos a la obra: tres trabajos (propuesta 1)
+- **502_manos_a_la_obra.js** (`MNO`, `?mno=0` lo apaga). Tres trabajos que se hacen en el propio mundo, no en un panel. Cada uno tiene personaje (`QJ.h.mno`), aviso con baliza la primera vez que se pasa cerca (`mnoHint`), misión en «Con tus manos» (`mno_groma`, `mno_horno`, `mno_carga`; paso `{k:'mno',act}`) y de una a tres estrellas (`state.mno[k].best`). Se pueden repetir. Con otra misión en curso se hacen igual, sin tocarla.
+  - **La groma** (Roma, campos al este de Mutina). Cámara detrás de los hilos (`mnoCam`), A/D gira la cruz o hace señas al ayudante (tarda 0,35 s), E confirma, y el viento mueve los hilos a rachas. El último lado, sin medir, dice cuánto se ha fallado (`groEnd`).
+  - **La hornada** (Atenas, oeste de Corinto). Leña seca o verde, tiro, mirilla con el color real y tiestos de prueba. Seis vasos con su propia historia (`kilStep`, `kilVase`): bueno, rojizo, gris, pasado o roto. Al final, curva de temperatura.
+  - **La carga** (Roma, muelle de Genua). Doce bultos, tres sitios y dos bandas; el barco escora y cabecea de verdad (`crgPhys`). Puntúan escora, asiento, peso abajo y miel entera (`crgScore`).
+- El cálculo va aparte de lo que se ve, al principio del archivo, y se puede probar en Node.
+- **Robot** (propuesta 10): `mnoBot('groma'|'horno'|'carga')` hace el trabajo con las mismas funciones que quien juega. Informe en 219 (`mnoReport`).
+- Límites: pesos, inclinaciones y temperaturas son aproximados; los tres personajes son inventados. Textos sin traducir.
+
 ## v503 (24/12) — Viajes calculados (propuesta 5)
 - **501_viajes_calculados.js** (`VIA`, `?via=0` lo apaga). El texto de los días iba ligado al destino («de Menfis a Verona, unos cinco días por el Nilo»). Ahora hay una red de calzadas, puertos, puntos de mar y ríos (318 puntos en Roma, 257 en Atenas) y Dijkstra saca días, precio y riesgo de cualquier par: `viaPath`, `viaRoutes`, `viaPick`, `viaText`, `viaShort`.
 - **Costes** (`viaCost`): por calzada 41 km al día (el carruaje, unas 27 millas); en Atenas 27–30 (Heródoto V 53, 150 estadios); mar según el rumbo frente a los vientos etesios (contra el viento, casi el doble); en invierno, más lento y más peligroso. El pasaje casi no crece con la distancia (Platón, Gorgias 511d). Los precios son del juego, calibrados con los anteriores.
