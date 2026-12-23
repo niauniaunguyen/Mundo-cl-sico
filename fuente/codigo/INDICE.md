@@ -495,7 +495,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `485_mediolanum_80.js` | 157 | MEDIOLANUM EN EL AÑO 80 d.C. (22/12)  ·  ?mdn80=0 vuelve al mapa anterior |
 | `486_augusta_praetoria_80.js` | 162 | AUGUSTA PRAETORIA (AOSTA) EN EL AÑO 80 d.C. (22/12)  ·  ?apr80=0 vuelve al mapa anterior |
 | `487_comum_80.js` | 164 | COMUM Y EL LAGO LARIO EN EL AÑO 80 d.C. (22/12)  ·  ?cmm80=0 vuelve al mapa anterior |
-| `488_verona_80.js` | 175 | VERONA EN EL AÑO 80 d.C. (22/12)  ·  ?vro80=0 vuelve al mapa anterior |
+| `488_verona_80.js` | 176 | VERONA EN EL AÑO 80 d.C. (22/12)  ·  ?vro80=0 vuelve al mapa anterior |
 | `489_genua_80.js` | 167 | GENUA (GÉNOVA) EN EL AÑO 80 d.C. (22/12)  ·  ?lgu80=0 vuelve al mapa anterior |
 | `490_capas_medidas.js` | 49 | MEJORA 1 DEL PLAN (22/12): INFORME DE LAS CAPAS Y VUELTA DE MEMORIA |
 | `491_interfaz_que_se_descubre.js` | 59 | INFORME «DE BIEN A EXCELENTE», MEDIDA 5 (22/12): UNA INTERFAZ QUE SE DESCUBRE |

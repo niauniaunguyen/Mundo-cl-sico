@@ -2414,10 +2414,13 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v497 (23/12) · Sirmio unido a la orilla
+- 488: la espina de la península de Sirmio (`vroShape`) empieza ahora en la orilla sur del lago Benaco (`VRO_LAKE[1]-VRO_LAKE[3]*1.3`) y no en la villa, que quedaba aislada en el agua. La estela `ven_sirmio` pasa de `sirmio+22,-26` (en el lago, a −7 m) a `sirmio+8,-18`, junto a la villa. Comprobado: estela a 3,8 m, esclavo de `pil_sirmio` a 3,6 m, espina en tierra hasta la orilla (14 → 4 m), la estela se enfoca y se puede caminar; 0 errores.
+
 ## v496 (23/12) · Partida automática larga sobre lo nuevo y foco del compañero
 - Partida automática de 23 min (modo Roma, semilla 4950, `playtests/2026-12-23_075453/`, no se sube): 199 acciones, 16 viajes preparados, 18 conversaciones con el compañero, 0 errores de JS. `partida.js` aprende acciones nuevas: `piloto` (habla con los personajes de `PIL_P`), `companero` (oferta, hablar, repaso), `registro` (CSV), «🎒 Llevar a casa» en `estela`, viajes con la ventana de preparar, comparación escrita en `mapa_saber`; `clearUI` cierra ventanas pendientes (Esc) antes de cada acción.
 - Corregido (497): el compañero robaba el foco a estelas y personajes al ir pegado al jugador (E abría su conversación delante de la estela; 5 anomalías). Ahora lo que se mira gana; el compañero solo si no hay otra cosa o está más cerca y más centrado.
-- Pendiente de revisión: la estela de Sirmio (488, `C.sirmio+22,-26`) y el esclavo de `pil_sirmio` están dentro del lago Benaco, a −7 m; la península no llega a la orilla y el jugador queda atascado.
+- Corregido en v497: la estela de Sirmio (488, `C.sirmio+22,-26`) y el esclavo de `pil_sirmio` están dentro del lago Benaco, a −7 m; la península no llega a la orilla y el jugador queda atascado.
 
 ## v495 (23/12) · Viajes con decisiones (498): medida 8 del informe (la última)
 - `498_viajes_con_decisiones.js` (VJD, prefijo `vjd`, `?vjd=0`). Envoltura de `sail`: si se llama desde un diálogo (`ui==='dialog'`, es decir, el jugador elige destino en el puerto o con el arriero) y no es modo historia, antes de salir pregunta (`vjdPlan`): cuándo salir (ya / esperar medio día), qué llevar (provisiones 1, regalo 2, carta de recomendación si hay anfitrión en `state.fx.tes`), con quién (solo / nave mercante o caravana, +2 h). «Viajar sin preparar» siempre disponible; Esc → Partida → «Preparar los viajes: sí/no» (`gmDo('vjd')`, `state.vjd.off`).
