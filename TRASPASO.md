@@ -2414,6 +2414,16 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v506 (24/12): noches legibles (propuesta 7, primera mitad)
+
+- Módulo nuevo `503_noches_legibles.js` (`NOC`, `?noc=0`, prefijo `noc`). Antes, más del 90 % del suelo salía casi negro a las 23 h, también con luna llena.
+- **Luna de verdad**: `nocLuna(fase)` sigue el camino del sol, retrasada según `visMoonPhase()`. Sale, se pone y alumbra según su fase y su altura.
+- **Luz**: envoltura exterior de `updateSky` con los valores de `NOC.c` = [mínimo, mínimo con luna, luz alta sin luna, luz de luna, exposición]. `NOC.den` (0-1) añade claridad entre muchas casas. Las nubes la bajan. No toca interiores, cuevas, sueños ni inframundo (`nocFuera`).
+- **Ventanas** (una malla, 900 como mucho; 300 en gama baja): en las casas de Blender van sobre sus ventanas reales (`nocVent` copia las medidas de `herramientas/blender/edificios.py`: si cambian allí, hay que cambiarlas aquí); en las ínsulas de 460, también en su sitio; en las demás casas, a ojo. `nocCasa` apunta las casas de 460 y 483, que no llevan `house` en `footprints`. `VIS.win` (089) queda oculta. `nocHora` dice qué parte sigue encendida.
+- **Lucernas** en algunas puertas de los destinos (entran en `TORCHES`) y **charcos de luz** pintados en el suelo (64 como mucho; 20 en gama baja).
+- Medido a las 23 h (suelo, mediana 0-255): Partenón de 4 a ~60 con luna y 34 sin ella; Corinto de 1 a ~50 y ~33. Subura: de 93 % casi negro a 10-20 %. Mediodía e interiores, iguales. Hasta unas 22 llamadas de dibujo más. Sin medir en un Chromebook ni en un móvil.
+- Falta la segunda mitad de la propuesta 7: vegetación, luz, color y cultivos propios de cada región.
+
 ## v505 (24/12) — Cuatro arreglos pequeños
 - **Recargo de invierno**: 090 y 235 multiplicaban los dos por 1,5 el pasaje de mar. Ahora solo lo hace 090 y 235 avisa. `x6Winter` deja de contar marzo: noviembre a febrero, como 090, 216 y 501.
 - **Sonido (407)**: una voz descartada por exceso se marca (`_voz0`) y su `stop()` no hace nada; antes daba un error silencioso cada vez.

@@ -509,4 +509,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `500_una_sola_voz.js` | 127 | UNA SOLA VOZ EN PANTALLA (23/12)  ·  ?uv=0 lo apaga  ·  prefijo uv |
 | `501_viajes_calculados.js` | 183 | VIAJES CALCULADOS (24/12)  ·  ?via=0 lo apaga  ·  prefijo via |
 | `502_manos_a_la_obra.js` | 294 | MANOS A LA OBRA (24/12): TRABAJOS QUE SE HACEN CON LAS MANOS  ·  ?mno=0 lo apaga |
+| `503_noches_legibles.js` | 84 | PROPUESTA 7 (24/12): NOCHES LEGIBLES |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
