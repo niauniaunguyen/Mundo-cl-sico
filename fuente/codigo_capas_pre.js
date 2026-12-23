@@ -2,9 +2,11 @@
 // construir.py pone esto delante de todos los módulos y una llamada __capa('NNN_nombre') detrás de cada uno. Si el módulo ha ampliado una
 // de las funciones de CAPA_K (const f=X; X=function(){…f()…}), su capa se envuelve con un medidor: cuenta las llamadas y, una de cada 16
 // (elegida en la llamada de fuera, para que dentro se midan todas), apunta su tiempo propio, sin el de las capas de debajo.
-// Por separado: lo que pasa durante la prueba de rendimiento (CAPA.bench) y lo demás (carga y llegadas a destinos). ?capas=0 lo apaga.
+// Por separado: lo que pasa durante la prueba de rendimiento (CAPA.bench) y lo demás (carga y llegadas a destinos).
+// Apagado de serie (v505), porque añade una llamada por capa: se enciende solo al recargar para la prueba de rendimiento
+// (marca nostos-rend, como el medidor de 128) o con ?capas=1. ?capas=0 lo apaga siempre.
 // No cambia lo que hace ninguna capa: el medidor solo llama a la función envuelta y mide. Informe en 490_capas_medidas.js.
-var CAPA={on:!/[?&]capas=0/.test(location.search),bench:false,K:{},seen:{},err:null,
+var CAPA={on:!/[?&]capas=0/.test(location.search)&&(/[?&]capas=1/.test(location.search)||(function(){try{return !!localStorage.getItem('nostos-rend');}catch(e){return false;}})()),bench:false,K:{},seen:{},err:null,
   keys:['uxTick','sqMount','egxAct0','buildIslandMesh','defineSimple','atCands','destTrees','openDialog','defineRomaDests','updateSky','v2Spd','bpMake','bpKind','SQ_PATH_FIX','gmDo','islandBase','terrainH','floorAt']};
 function __capaW(k,name,f){let K=CAPA.K[k];if(!K)K=CAPA.K[k]={d:0,s:false,n:0,stk:[],L:[]};const e={name:name,t:0,c:0,tB:0,cB:0};K.L.push(e);
   const w=function(){const outer=K.d===0;if(outer)K.s=((++K.n)&15)===0;

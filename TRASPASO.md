@@ -2414,6 +2414,12 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v505 (24/12) — Cuatro arreglos pequeños
+- **Recargo de invierno**: 090 y 235 multiplicaban los dos por 1,5 el pasaje de mar. Ahora solo lo hace 090 y 235 avisa. `x6Winter` deja de contar marzo: noviembre a febrero, como 090, 216 y 501.
+- **Sonido (407)**: una voz descartada por exceso se marca (`_voz0`) y su `stop()` no hace nada; antes daba un error silencioso cada vez.
+- **Medidor de capas** (`codigo_capas_pre.js`, 490): apagado de serie. Se enciende solo en la prueba de rendimiento (marca `nostos-rend`) o con `?capas=1`.
+- **Estela `ro_saepta`** (142): vuelven los «combates de gladiadores» y los «esclavos en venta» (Marcial IX 59), con las fuentes de Suetonio. El texto cambiado está sin traducir.
+
 ## v504 (24/12) — Manos a la obra: tres trabajos (propuesta 1)
 - **502_manos_a_la_obra.js** (`MNO`, `?mno=0` lo apaga). Tres trabajos que se hacen en el propio mundo, no en un panel. Cada uno tiene personaje (`QJ.h.mno`), aviso con baliza la primera vez que se pasa cerca (`mnoHint`), misión en «Con tus manos» (`mno_groma`, `mno_horno`, `mno_carga`; paso `{k:'mno',act}`) y de una a tres estrellas (`state.mno[k].best`). Se pueden repetir. Con otra misión en curso se hacen igual, sin tocarla.
   - **La groma** (Roma, campos al este de Mutina). Cámara detrás de los hilos (`mnoCam`), A/D gira la cruz o hace señas al ayudante (tarda 0,35 s), E confirma, y el viento mueve los hilos a rachas. El último lado, sin medir, dice cuánto se ha fallado (`groEnd`).

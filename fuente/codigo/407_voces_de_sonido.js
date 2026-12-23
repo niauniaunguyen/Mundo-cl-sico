@@ -15,12 +15,12 @@ function vozLow(){try{return typeof cb3Low==='function'&&cb3Low();}catch(e){retu
   let userT=0;try{addEventListener('pointerdown',()=>{userT=performance.now();},true);addEventListener('keydown',()=>{userT=performance.now();},true);}catch(e){}
   const user=()=>performance.now()-userT<120;   // lo que suena justo al pulsar o tocar
   BS.start=function(){if(!vozOn()||this.loop||user())return bs.apply(this,arguments);
-    const mx=vozLow()?16:VOZ.maxB;if(VOZ.b>=mx){VOZ.dropB++;return;}
+    const mx=vozLow()?16:VOZ.maxB;if(VOZ.b>=mx){VOZ.dropB++;this._voz0=true;return;}
     VOZ.b++;VOZ.ok++;let done=false;const fin=()=>{if(!done){done=true;VOZ.b--;}};try{this.addEventListener('ended',fin);}catch(e){}
     // por si nunca llega el final (contexto parado): se libera la plaza a los 6 s
     setTimeout(fin,6000);return bs.apply(this,arguments);};
   OS.start=function(){if(!vozOn()||user())return os.apply(this,arguments);const now=performance.now(),L=VOZ.o;while(L.length&&now-L[0]>250)L.shift();
-    const mx=vozLow()?32:VOZ.maxO;if(L.length>=mx){VOZ.dropO++;return;}L.push(now);VOZ.ok++;return os.apply(this,arguments);};
-  // un oscilador que no llegó a arrancar no se puede parar: que stop() no falle
-  for(const P of[BS,OS]){const st=P.stop;P.stop=function(){try{return st.apply(this,arguments);}catch(e){}};}})();
+    const mx=vozLow()?32:VOZ.maxO;if(L.length>=mx){VOZ.dropO++;this._voz0=true;return;}L.push(now);VOZ.ok++;return os.apply(this,arguments);};
+  // una voz descartada (_voz0) no llegó a arrancar y no se puede parar: stop() no hace nada
+  for(const P of[BS,OS]){const st=P.stop;P.stop=function(){if(this._voz0)return;try{return st.apply(this,arguments);}catch(e){}};}})();
 function vozReport(){return 'L7 · voces: '+VOZ.ok+' sonaron · '+(VOZ.dropB+VOZ.dropO)+' descartadas por exceso ('+VOZ.dropB+' de ruido, '+VOZ.dropO+' de osciladores)'+(vozOn()?'':' · (quitado con ?vz=0)');}

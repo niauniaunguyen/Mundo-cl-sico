@@ -14,7 +14,7 @@ assert mods, 'no hay módulos en fuente/codigo'
 assert src.count('@@CODIGO@@') == 1, 'falta el marcador @@CODIGO@@'
 # cada módulo empieza apuntando su nombre en __MOD (376 lo usa para medir por separado cada envoltura del dibujo)
 # mejora 1 del plan (22/12): tras cada módulo, __capa() mira si ha ampliado alguna de las funciones con muchas capas (uxTick, sqMount…)
-# y, si es así, mide esa capa por separado (490_capas_medidas.js hace el informe). ?capas=0 lo apaga.
+# y, si es así, mide esa capa por separado (490_capas_medidas.js hace el informe). Apagado de serie; se enciende en la prueba o con ?capas=1.
 CAPA_PRE = (open(raiz / 'fuente' / 'codigo_capas_pre.js', encoding='utf-8').read() if (raiz / 'fuente' / 'codigo_capas_pre.js').exists() else '')
 # mejora 4 del plan (23/12): cada catch vacío apunta el fallo con __nE (codigo_capas_pre.js) en vez de tragárselo
 NERR_FUERA = ('219', '220', '359', '490', '409', '410')
