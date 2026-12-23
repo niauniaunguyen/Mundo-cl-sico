@@ -2414,6 +2414,10 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v499 (23/12) · Mutina: lindes de las centurias y ovejas comprobadas
+- 499: las centurias se ven ahora como caminos de tierra (`mlim`, 2,6 m) cada 71 m, los cardines y decumanos, fuera de la ciudad, los ríos (18 m) y la Vía Emilia: 295 tramos. El tinte del suelo (`mutCol`) no se notaba bajo la hierba y se queda.
+- Ovejas: las 12 se ven en los pastos del norte (comprobado en captura). Los grupos no aparecen sueltos en `scene.children` después de construir (los fusiona la carga), pero se dibujan.
+
 ## v498 (23/12) · Mutina (Aemilia) en el año 80 (499)
 - Nuevo módulo `499_mutina_80.js` (`?mut80=0` lo apaga; prefijo `mut`). Aemilia es región principal: en 028 el bloque queda tras `if(MUT80.on) mut80(...) else {...}`; `MF.aemilia` (317) queda vacío (se pierde `emi_centuria`, repetida con `centuriacion`).
   - `mutPre` (en `defineRomaDests`) quita el allanamiento viejo de `I.town`, pone el nuevo y el tinte `mutCol` (centurias de 71 m con lindes claras; barro gris de las salsas). El tinte casi no se nota bajo la hierba.

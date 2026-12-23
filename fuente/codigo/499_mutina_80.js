@@ -54,7 +54,7 @@ function mutSlots(I){const S=Object.assign({},MUT_S);try{const E=edgeSlots('aemi
   P.push([e[0],e[1]]);path.length=0;hs.length=0;for(const p of P){path.push(p);hs.push(terrainH(p[0],p[1]));}};}
 if(MUT80.on&&typeof MF!=='undefined'&&MF.aemilia)MF.aemilia.build=function(){};
 Object.assign(OSTC,{wood:OSTC.wood||'#6a4a30',bark:OSTC.bark||'#5a4632',terr:OSTC.terr||'#b8643a',coal:OSTC.coal||'#2a2622',istr:OSTC.istr||'#e6e0d0',trav:OSTC.trav||'#e3dccb',
-  mbrick:'#a85a3a',mclay:'#b8703f',mpot:'#c0663a',mmud:'#7d7a72',mpig:'#c9a08c',mstone:'#cfc6b4',mthatch:'#a8925a',mwhite:'#ece6d6'});
+  mbrick:'#a85a3a',mclay:'#b8703f',mpot:'#c0663a',mmud:'#7d7a72',mpig:'#c9a08c',mstone:'#cfc6b4',mlim:'#8c7650',mthatch:'#a8925a',mwhite:'#ece6d6'});
 function mutSt(I,id,name,gr,text,lx,lz,src){try{mfStele(id,name,gr,text,lx,lz,I,src);MUT80.steles++;}catch(e){MUT80.err='estela '+id+': '+String(e.message||e).slice(0,80);}}
 
 function mut80(I){if(!MUT80.on||MUT80.built||!I||I.id!=='aemilia'||MODE!=='roma')return;MUT80.built=true;MUT80.I=I;OST80.occ.length=0;OST80.roads.length=0;
@@ -116,6 +116,14 @@ function mut80(I){if(!MUT80.on||MUT80.built||!I||I.id!=='aemilia'||MODE!=='roma'
      B.bx('mpig',X(lx),g+0.45,Z(lz),0.5,0.45,0.95,a);B.bx('mpig',X(lx+sa*0.6),g+0.5,Z(lz+ca*0.6),0.32,0.3,0.35,a);for(const q of[-1,1])for(const f of[-1,1])B.bx('mpig',X(lx+ca*q*0.17+sa*f*0.3),g+0.12,Z(lz-sa*q*0.17+ca*f*0.3),0.1,0.24,0.1,a);}}
   // --- las salsas: conos de barro gris en las colinas del sur
   {const[sx,sz]=C.salse;for(let k=0;k<9;k++){const lx=sx-40+rnd()*80,lz=sz-22+rnd()*44,g=G(lx,lz),h=1.2+rnd()*2.4,r=1.5+rnd()*2.5;cones.push([CONE,ostM(X(lx),g+h/2-0.2,Z(lz),r,h,r)]);addCirc(X(lx),Z(lz),r*0.6);}}
+  // --- los lindes de las centurias: caminos de tierra cada 71 m (los cardines y decumanos), sin entrar en la ciudad, los ríos ni la vía
+  {const g=71,riv=(lx,lz)=>{for(const R of[MUT_SEC,MUT_SCU])for(let i=0;i<R.length-1;i++)if(ostSegD(lx,lz,R[i],R[i+1])<18)return true;return false;};
+   const seg=(ax,az,bx,bz)=>{const mx=(ax+bx)/2,mz=(az+bz)/2;if(Math.abs(mx)<150&&mz>-150&&mz<140)return;if(riv(mx,mz)||riv(ax,az)||riv(bx,bz))return;
+     const L=Math.hypot(bx-ax,bz-az),n=Math.ceil(L/12),ry=Math.atan2(bx-ax,bz-az);
+     for(let k=0;k<n;k++){const x0=X(ax+(bx-ax)*k/n),z0=Z(az+(bz-az)*k/n),x1=X(ax+(bx-ax)*(k+1)/n),z1=Z(az+(bz-az)*(k+1)/n),y0=terrainH(x0,z0),y1=terrainH(x1,z1);
+       B.bx('mlim',(x0+x1)/2,(y0+y1)/2-0.04,(z0+z1)/2,2.6,0.3,L/n+0.3,ry,-Math.atan2(y1-y0,L/n));}MUT80.lim++;};
+   MUT80.lim=0;for(let i=-7;i<=7;i++){const x=i*g;if(Math.abs(x)>540)continue;for(let j=-8;j<4;j++)seg(x,j*g,x,(j+1)*g);}
+   for(let j=-7;j<=4;j++){const z=j*g;if(j===0||z>300)continue;for(let i=-8;i<8;i++)seg(i*g,z,(i+1)*g,z);}}
   // --- árboles sueltos en las lindes de los campos
   for(let k=0;k<60;k++){const gx=Math.round((rnd()-0.5)*14),gz=Math.round((rnd()-0.5)*12),lx=gx*71+(rnd()-0.5)*40,lz=gz*71+1;if(Math.abs(lx)>540||lz>320||lz<-540)continue;
     if(lx>-150&&lx<150&&lz>-140&&lz<130)continue;if(ostRoadD(lx,lz)<6||!ostFree(lx,lz,4,4,1))continue;const g=G(lx,lz);if(g<0.5)continue;const s=0.8+rnd()*0.5;
@@ -165,4 +173,4 @@ QJ.h.mut=function(arg){const D=MUT_NPC[arg];if(!D)return;const main=()=>hjSay(D.
 QJ_SETUP.push(['mut80',()=>{if(!MUT80.on||!qjRO()||HJ_OFF)return;for(const k in MUT_NPC){const D=MUT_NPC[k];if(MUT_P[k])continue;MUT_P[k]=hjPerson(D.at,D.dx,D.dz,D.look,'qj:mut:'+k,D.name,D.sub);if(MUT_P[k])MUT80.npc++;}}]);
 
 function mut80Report(){if(!MUT80.on)return 'Mutina del 80: apagada (?mut80=0)';if(MODE!=='roma')return 'Mutina del 80: solo en el modo Roma';
-  return 'Mutina del 80: '+(MUT80.built?'construida':'sin construir')+' · '+MUT80.lots+' casas · '+MUT80.steles+' estelas · '+MUT80.npc+'/4 personajes · '+(MUT80.sheep||0)+' ovejas · '+(CARVE.rivers.filter(r=>/Gabelo|Escultena/.test(r.name)).map(r=>r.name+' '+r.pts.length+' puntos').join(', ')||'sin ríos')+' · '+MUT80.mesh+' mallas'+(MUT80.err?' · error: '+MUT80.err:'');}
+  return 'Mutina del 80: '+(MUT80.built?'construida':'sin construir')+' · '+MUT80.lots+' casas · '+MUT80.steles+' estelas · '+MUT80.npc+'/4 personajes · '+(MUT80.sheep||0)+' ovejas · '+(MUT80.lim||0)+' tramos de linde · '+(CARVE.rivers.filter(r=>/Gabelo|Escultena/.test(r.name)).map(r=>r.name+' '+r.pts.length+' puntos').join(', ')||'sin ríos')+' · '+MUT80.mesh+' mallas'+(MUT80.err?' · error: '+MUT80.err:'');}
