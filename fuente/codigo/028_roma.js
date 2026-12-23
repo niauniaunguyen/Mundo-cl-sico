@@ -285,7 +285,8 @@ function buildRomaDests(){
    romaArrive(I,'Tarquinii');NPC_POS.spurinna=[c.x+10,c.z+30,0];
    romaVillagers(I,c.x,c.z+10,5,['Mi familia es etrusca desde antes de Roma. Todavía leemos los libros del rayo.','En las tumbas de los antepasados hay banquetes pintados que nunca se acaban.','Pocos hablan ya etrusco. Los viejos, y los harúspices.','El vino de Graviscae, el puerto, es flojo; el aceite, bueno.']);}
   // ---------------------------------------- VIII. Aemilia: Mutina
-  {const I=G('aemilia'),t=I.town;
+  if(typeof MUT80!=='undefined'&&MUT80.on){try{mut80(G('aemilia'));}catch(e){MUT80.err='mapa: '+String(e.message||e).slice(0,80);}}
+  else {const I=G('aemilia'),t=I.town;
    drapeStrip(I.x-I.R*1.2,I.z+60,I.x+I.R*1.2,I.z+60,7,new THREE.MeshLambertMaterial({color:'#8f8778'}),0.1);for(let i=-6;i<=6;i++){const x=I.x+i*90,z=I.z+66;const m=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.4,1.8,10),TRAV);m.position.set(x,terrainH(x,z)+0.9,z);scene.add(m);addCirc(x,z,0.5);}
    {const mt=new THREE.MeshLambertMaterial({color:'#a59a72'});for(let i=-7;i<=7;i++){{drapeStrip(I.x+i*71,I.z-I.R*1.2,I.x+i*71,I.z+I.R*1.2,1.4,mt,0.05);drapeStrip(I.x-I.R*1.2,I.z+i*71,I.x+I.R*1.2,I.z+i*71,1.4,mt,0.05);}}}
    for(let i=-6;i<6;i++)for(let j=-6;j<6;j++){if(R()<0.4)continue;const x=I.x+(i+0.5)*71,z=I.z+(j+0.5)*71;if(Math.hypot(x-t.x,z-t.z)<130||Math.abs(z-I.z-60)<40)continue;const m=new THREE.Mesh(new THREE.PlaneGeometry(64,64),lam(pick(['#b8a865','#8f9a52','#a8a070','#c2b27a'])));m.rotation.x=-Math.PI/2;m.position.set(x,terrainH(x,z)+0.04,z);scene.add(m);}

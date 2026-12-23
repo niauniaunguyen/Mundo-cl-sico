@@ -35,7 +35,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `025_roma.js` | 42 | ROMA: lugares (estelas) |
 | `026_roma.js` | 154 | ROMA: constructores |
 | `027_roma.js` | 123 | ROMA: destinos de viaje (año 80 d.C.)<br>HISPANIA URBANA: piezas para reconstruir las ciudades (acueductos, puentes largos, circos) |
-| `028_roma.js` | 482 | ROMA: la domus visitable del Celio |
+| `028_roma.js` | 483 | ROMA: la domus visitable del Celio |
 | `029_roma.js` | 438 | ROMA: construcción del mundo |
 | `030_roma.js` | 178 | ROMA: barrios, densidad y muralla |
 | `031_roma.js` | 179 | ROMA: decoración según las reconstrucciones |
@@ -505,4 +505,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `495_mapa_del_saber.js` | 89 | INFORME «DE BIEN A EXCELENTE», MEDIDA 6: EL MAPA DEL SABER (22/12)  ·  ?msb=0 lo apaga |
 | `497_companero_de_viaje.js` | 119 | INFORME «DE BIEN A EXCELENTE», MEDIDA 7: EL COMPAÑERO DE VIAJE (22/12)  ·  ?cpn=0 lo apaga |
 | `498_viajes_con_decisiones.js` | 88 | INFORME «DE BIEN A EXCELENTE», MEDIDA 8: VIAJES CON DECISIONES (23/12)  ·  ?vjd=0 lo apaga |
+| `499_mutina_80.js` | 169 | MUTINA (AEMILIA) EN EL AÑO 80 d.C. (23/12)  ·  ?mut80=0 vuelve al mapa anterior |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

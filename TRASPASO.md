@@ -2414,6 +2414,17 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v498 (23/12) · Mutina (Aemilia) en el año 80 (499)
+- Nuevo módulo `499_mutina_80.js` (`?mut80=0` lo apaga; prefijo `mut`). Aemilia es región principal: en 028 el bloque queda tras `if(MUT80.on) mut80(...) else {...}`; `MF.aemilia` (317) queda vacío (se pierde `emi_centuria`, repetida con `centuriacion`).
+  - `mutPre` (en `defineRomaDests`) quita el allanamiento viejo de `I.town`, pone el nuevo y el tinte `mutCol` (centurias de 71 m con lindes claras; barro gris de las salsas). El tinte casi no se nota bajo la hierba.
+  - Relieve: llanura; la ciudad en un rellano a 5 m; colinas de los Apeninos al sur (+55 m).
+  - Salidas por `edgeSlots('aemilia')` con caminos `mutRoute` (por la Vía Emilia y sus puentes hasta pasar el río del lado que toca); `SQ_PATH_FIX` los usa para el arriero.
+  - La llegada pasa a la puerta de poniente (`I.arrive` −124,−12): la genérica caía junto al río.
+- Contenido: el Gabelo (Secchia) y el Escultena (Panaro) con `addRiver` (los puntos van de norte a sur y se invierten: el río corre al Po); la Vía Emilia de punta a punta con dos puentes (`ascBridge`); muralla de ladrillo con torres y cuatro puertas; foro con templo y basílica; 100 casas; miliario; 14 tumbas en la vía (recintos con altar, estelas, sarcófagos); alfar con tres hornos, cobertizo y pilas de vasijas; granja con palomar; pastos con 12 ovejas (`sheep`) y choza; encinar con cerdos (cajas); 9 conos de barro (salsas); árboles en las lindes.
+- 13 estelas: se conservan `via_emilia` (la usa la esfera de Faetón), `centuriacion`, `guerra_mutina` y `lana_mutina` (ahora con Columela VII 2, 3). Nuevas: `mut_fundacion` (Livio XXXIX 55), `mut_rios` (Plinio III 118), `mut_palomas` (Plinio X 110; Frontino, en futuro), `mut_alfar` (Plinio XXXV 161), `mut_cerdos` (Polibio II 15, Estrabón V 1, 12), `mut_salsas` (Plinio II 240), `mut_montes` (Plinio II 199), `mut_tumbas` (XII Tablas X 1), `mut_ciudades` (Plinio III 115-116).
+- Personajes: Primigenia, alfarera; Ursulo, pastor; Gavio, porquero; Antistia, la del palomar. El agrimensor Lucio Nonio (022) sigue en `NPC_POS.agrimensor`. Informe: `mut80Report` (219).
+- Prueba sin pantalla: 100 casas, 13 estelas, 4/4 personajes, 12 ovejas, los dos ríos completos (7 puntos), 23 mallas, 0 errores.
+
 ## v497 (23/12) · Sirmio unido a la orilla
 - 488: la espina de la península de Sirmio (`vroShape`) empieza ahora en la orilla sur del lago Benaco (`VRO_LAKE[1]-VRO_LAKE[3]*1.3`) y no en la villa, que quedaba aislada en el agua. La estela `ven_sirmio` pasa de `sirmio+22,-26` (en el lago, a −7 m) a `sirmio+8,-18`, junto a la villa. Comprobado: estela a 3,8 m, esclavo de `pil_sirmio` a 3,6 m, espina en tierra hasta la orilla (14 → 4 m), la estela se enfoca y se puede caminar; 0 errores.
 
