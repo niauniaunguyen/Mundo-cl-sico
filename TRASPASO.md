@@ -2414,6 +2414,18 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v507 (24/12): paisajes propios (propuesta 7, segunda mitad)
+
+- Módulo nuevo `504_paisajes_propios.js` (`PAI`, `?pai=0`, prefijo `pai`). Usa las regiones de 222 (`BIO.M`); `PAI_R` describe las 16 y `PAI_X` lo propio de un destino concreto (silfio en Cirene, esparto en Cartago Nova, rosas de Paestum…). `paiOf(I)` da la mezcla.
+- **Árboles**: durante `destTrees`, `placeModules` reparte los árboles ya plantados entre las especies de la región (`t`), según su posición. No gasta `R()` y no mueve nada. Corrige también `TRG`, para que «Mirar con atención» diga la especie. Especies nuevas en `BQSP` y `TREE_DEF`. Los destinos con bosque propio (`FORESTS`) no cambian.
+- **Matorral** (`PAI_B`, 15 plantas): en parte de las casillas de `gdCell` (115), que pasan a `k=3`. Se rehace en `gdTick`. Papiro y juncos, solo junto al agua.
+- **Hierba**: color por estación (`h`), cantidad (`hd`), color de las matas (`mt`) y del suelo cercano.
+- **Cultivos** (`PAI_C`, 24): hasta 5 parcelas por destino (3 en gama baja), buscadas por `paiSites` en suelo libre y poco inclinado. Cambian con el mes. Se construyen al llegar y se quitan al salir. A más de 75 m de la gente donde están los tres trabajos de 502.
+- **Luz** (`l`): color y fuerza del sol y del cielo, solo de día y al aire libre.
+- Plantas con `paiGeo`: piezas sencillas con color en los vértices y un solo material. Las hojas llevan las dos caras en la geometría (con `DoubleSide`, la de atrás sale negra).
+- Comprobado en los 188 destinos: ningún edificio dentro de una parcela. Sin parcelas: Delfos, Melos, Samaria (muy inclinados o sin sitio) y el Etna (222 lo marca como cumbre sin plantas) y Caledonia (a propósito). Coste con una parcela delante: unas 11 llamadas de dibujo y 15-35 mil triángulos más (la viña baja, 122 mil antes de aligerarla; sin volver a medir). Construir las parcelas: mediana de unos 10 ms, 150 en el peor caso. Sin medir en un Chromebook ni en un móvil.
+- Los textos nuevos están sin traducir. Citas de Plinio cotejadas con la traducción de Bostock (Gutenberg): corcho, abedul, acacia, almáciga, ládano, adelfa, tomillo, retama, esparto, silfio, Bizacena, farro, almendro, higos, dátiles, azafrán y viñas altas. Sin cotejar: nabos, helecho, brezo, lino, granado y las de otros autores (Heródoto, Teofrasto, Estrabón, Columela, Catón, Cicerón, Virgilio, Ovidio, Dioscórides, Plutarco).
+
 ## v506 (24/12): noches legibles (propuesta 7, primera mitad)
 
 - Módulo nuevo `503_noches_legibles.js` (`NOC`, `?noc=0`, prefijo `noc`). Antes, más del 90 % del suelo salía casi negro a las 23 h, también con luna llena.
