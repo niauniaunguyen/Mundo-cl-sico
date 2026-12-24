@@ -2414,6 +2414,13 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v509 (24/12) · Voces como en Animal Crossing (propuesta 8, segunda mitad)
+
+- El usuario descartó las voces artificiales (Piper) y pidió el balbuceo de Animal Crossing. Se rehace D1 en `335_dialogos_vivos.js`: `dlvSil(c,v)` fabrica cada sílaba (consonante + vocal) con suma de armónicos y la guarda; `dlvCorta` saca la sílaba que se está escribiendo; `dlvVoz` da tono y prisa fijos por persona a partir de `vzProfile` (160); `dlvDi` pone la melodía (baja en la frase, sube al final de las preguntas; acento de tono en Atenas, de fuerza en Roma).
+- Con voz, el texto se escribe a unas 60 letras por segundo (antes 110). Si el texto lleva «comillas», solo suena dentro de ellas; los carteles y objetos ya no murmuran. Calla si se está leyendo en voz alta.
+- Se quita en el ⚙ del diálogo («Voces por sílabas al hablar»). Sin archivos.
+- **Sin probar en el juego, por petición del usuario**: solo construcción, revisión automática y cálculo de las sílabas fuera del juego.
+
 ## v508 (24/12) · Que se oiga cada lugar (propuesta 8, primera mitad: el ambiente)
 
 - **Módulo 505 (`fuente/codigo/505_sonidos_de_verdad.js`, `SON`, `?son=0`).** Primeras grabaciones de verdad del juego; antes todo era sintetizado y los sonidos por zona (115, 138) solo existían en el mapa principal.

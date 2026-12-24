@@ -1,6 +1,6 @@
 // ============================================================ DIÁLOGOS VIVOS (5/12) · diez mejoras de las conversaciones
-// D1 · Voz sin palabras: mientras el texto se escribe (064 TW), quien habla «murmulla» sílabas sintetizadas. El timbre sale de la
-//      letra que se escribe (a, e, i, o, u suenan distinto); el tono, de la persona (mujer, hombre, anciano) con una pizca propia.
+// D1 · Voz sin palabras: mientras el texto se escribe (064 TW), quien habla balbucea las sílabas sintetizadas, como en Animal Crossing. El
+//      timbre sale de la sílaba que se escribe; el tono, de la persona (mujer, hombre, anciano) con una pizca propia.
 //      En Atenas la entonación sube y baja más (el griego antiguo tenía acento musical, de tono); en Roma marca más el golpe (acento de
 //      intensidad). Es una evocación, no una reconstrucción de la pronunciación.
 // D2 · Plano de conversación: la cámara ya se acercaba y encuadraba a quien habla (040 talkCamera); ahora además se oscurecen los bordes.
@@ -40,23 +40,50 @@ function dlvNpc(){return typeof dlg!=='undefined'&&dlg&&dlg.n?dlg.n:null;}
    mk('📖','Cuaderno de conversaciones',()=>{closeDialog();setTimeout(dlvBook,60);});mk('⚙','Opciones de los diálogos',dlvPop);}
  const N=$('dName');if(N&&!$('dlvMood')){const m=document.createElement('span');m.id='dlvMood';N.insertAdjacentElement('afterend',m);}})();
 function dlvPop(){let p=$('dlvPop');if(p){p.remove();return;}const S=dlvSet();p=document.createElement('div');p.id='dlvPop';
-  const L=[['voz','Voces que murmullan al hablar'],['partes','Textos largos por partes'],['efectos','Efectos en el texto'],['prisa','Cuenta atrás en juicios, regateos y certámenes']];
+  const L=[['voz','Voces por sílabas al hablar'],['partes','Textos largos por partes'],['efectos','Efectos en el texto'],['prisa','Cuenta atrás en juicios, regateos y certámenes']];
   p.innerHTML='<b>Diálogos</b>'+L.map(l=>'<label><input type="checkbox" data-k="'+l[0]+'"'+(S[l[0]]?' checked':'')+'> '+l[1]+'</label>').join('');$('dialog').appendChild(p);
   p.querySelectorAll('input').forEach(i=>i.onchange=()=>{S[i.dataset.k]=i.checked?1:0;dlvSave();});p.addEventListener('keydown',e=>e.stopPropagation());}
 // ---------- D1: voz sin palabras
-const DLV_F={a:800,e:520,i:320,o:460,u:360,'á':800,'é':520,'í':320,'ó':460,'ú':360};
-function dlvVoiceBase(){const n=dlvNpc(),L=(n&&n.look)||{},key=n?n.id:($('dName').textContent||'x');
-  const old=!!(L.beardC||(L.hair&&/^#[c-f]/i.test(L.hair))),fem=!!L.female||/sacerdotisa|vestal|mujer|madre|niña|hija|esposa|nodriza|vendedora|hetera|matrona/i.test((n&&n.title)||'');
-  return (fem?225:old?100:122)*(0.9+dlvHash(key)*0.2);}
-function dlvBlip(ch){if(!dlvSet().voz||typeof aOK!=='function'||!aOK())return;const c=AUD.ctx,t=c.currentTime+0.005;const v=DLV_F[ch.toLowerCase()];const gr=MODE!=='roma';
-  const f0=DLV.f0*(v?1:1.06)*(gr&&v?(1+0.14*Math.sin(DLV.ph+=1.7)):1)*(0.97+Math.random()*0.06);
-  const o=c.createOscillator();o.type='triangle';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*(gr?1.04:0.94),t+0.06);
-  const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=v||1500;bp.Q.value=v?4:2;const g=c.createGain();const pk=(v?0.09:0.05)*(!gr&&v&&Math.random()<0.3?1.5:1);
-  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+0.075);o.connect(bp);bp.connect(g);g.connect(AUD.master);o.start(t);o.stop(t+0.09);}
-{const f=twTick;twTick=function(dt){const r=f.apply(this,arguments);try{if(TW.nodes!==DLV.nodes){DLV.nodes=TW.nodes;DLV.last=0;DLV.f0=dlvVoiceBase();}
-  if(TW.on||DLV.last){let s=0,cur=null;for(const o of TW.nodes){s+=o.n.nodeValue.length;if(o.n.nodeValue.length&&o.n.nodeValue.length<o.full.length&&!cur)cur=o.n;}
-    const now=performance.now();if(s>DLV.last&&now-DLV.lb>62&&(dlvNpc()||$('dName').textContent)){const nd=cur||(TW.nodes[Math.min(TW.i,TW.nodes.length-1)]||{}).n;const ch=nd?nd.nodeValue.slice(-1):'';if(/[a-záéíóúñü]/i.test(ch)){DLV.lb=now;dlvBlip(ch);}}
-    DLV.last=TW.on?s:0;}}catch(e){}return r;};}
+// (v509) Balbuceo por sílabas, como en Animal Crossing: mientras se escribe el texto suenan de verdad sus sílabas (una de cada dos o tres, con su consonante y su vocal), aguda, corta y
+// deprisa, de modo que casi parece que se entiende. Cada sílaba se fabrica una vez (suma de armónicos con las resonancias de la vocal) y se
+// guarda; cada persona la toca a su velocidad, que es lo que le da la voz: grave, aguda, de niño o de dios.
+const DLV_V={a:[850,1350,2700],e:[480,2050,2750],i:[320,2500,3200],o:[500,950,2600],u:[350,780,2500]};
+// consonante: [tipo, dónde suena el ruido (Hz), de dónde parte la segunda resonancia]
+const DLV_C={p:['t',900,800],t:['t',3800,1800],k:['t',1900,2100],b:['d',250,800],d:['d',300,1800],g:['d',280,2100],m:['n',250,900],n:['n',280,1700],'ñ':['n',280,2300],l:['l',0,1300],r:['r',0,1500],s:['s',5600,1700],z:['s',4800,1500],f:['s',3200,900],j:['s',1900,1700],x:['s',2600,2300],y:['l',0,2400]};
+const DLV_S=new Map();
+function dlvSil(c,v){const k=c+v,h=DLV_S.get(k);if(h)return h;const A=AUD.ctx,sr=24000,C=DLV_C[c]||null,ty=C?C[0]:'',pre=ty==='s'?0.045:ty==='t'?0.014:ty==='n'?0.032:ty==='d'?0.02:ty==='r'?0.022:ty==='l'?0.018:0,D=pre+0.098,N=Math.floor(D*sr),b=A.createBuffer(1,N,sr),d=b.getChannelData(0),V=DLV_V[v],F0=215;
+  // la parte con voz: armónicos con el peso de las tres resonancias, que se deslizan desde la consonante hasta la vocal
+  const H=Math.floor(5200/F0),S=24,amp=(f,t)=>{const u=C?Math.min(1,Math.max(0,(t-pre)/0.03)):1,f1=C?260+(V[0]-260)*(0.35+0.65*u):V[0],f2=C?C[2]+(V[1]-C[2])*(0.3+0.7*u):V[1],r=(c0,w,g)=>g/(1+Math.pow((f-c0)/w,2));return r(f1,110,1)+r(f2,150,0.6)+r(V[2],220,0.28);};
+  for(let n=1;n<=H;n++){let a0=0;for(let i=0;i<N;i+=S){const t=i/sr,a1=amp(n*F0,t)*Math.pow(n,-0.45);for(let j=0;j<S&&i+j<N;j++)d[i+j]+=Math.sin(TAU*n*F0*(i+j)/sr+n*n*0.7)*(a0+(a1-a0)*j/S);a0=a1;}}
+  let lp=0,bp=0;const q=C&&C[1]?2*Math.sin(Math.PI*Math.min(C[1],5800)/sr):0;
+  for(let i=0;i<N;i++){const t=i/sr;let e;   // envolvente de la voz según la consonante
+    if(ty==='s'||ty==='t')e=t<pre?0:Math.min(1,(t-pre)/0.008);else if(ty==='n'||ty==='l')e=t<pre?0.42*Math.min(1,t/0.006):0.42+0.58*Math.min(1,(t-pre)/0.012);else if(ty==='d')e=t<pre?0.22*Math.min(1,t/0.005):0.22+0.78*Math.min(1,(t-pre)/0.006);
+    else if(ty==='r')e=t<pre?0.55*Math.min(1,t/0.004)*(t>0.009&&t<0.018?0.15:1):Math.min(1,0.4+(t-pre)/0.012);else e=Math.min(1,t/0.007);
+    e*=Math.min(1,(D-t)/0.03);d[i]*=e;
+    if(q&&(ty==='s'||ty==='t')){const w=Math.random()*2-1;const hp=w-lp-0.45*bp;bp+=q*hp;lp+=q*bp;const g=ty==='s'?Math.min(1,t/0.008)*Math.max(0,Math.min(1,(pre+0.012-t)/0.014))*0.9:Math.exp(-t/0.006)*1.6;d[i]+=bp*g;}}
+  let m=0;for(let i=0;i<N;i++)m=Math.max(m,Math.abs(d[i]));if(m>0)for(let i=0;i<N;i++)d[i]*=0.9/m;DLV_S.set(k,b);return b;}
+// la sílaba que se está escribiendo en la posición p
+function dlvCorta(T,p){let i=Math.min(p,T.length)-1;const v0=Math.max(0,i-6);while(i>=v0&&!DLV_A[T[i]])i--;if(i<v0)return null;const v=DLV_A[T[i]];let c=T[i-1]||'',c2=T[i-2]||'';
+  if(DLV_A[c]||!/[a-zñ]/.test(c))c='';else if((c==='r'||c==='l')&&/[pbtdcgf]/.test(c2))c=c2;
+  const q=c==='h'?(c2==='c'?'t':''):c==='c'?(v==='e'||v==='i'?'z':'k'):c==='q'?'k':c==='v'||c==='w'?'b':c==='g'?(v==='e'||v==='i'?'j':'g'):c==='l'&&c2==='l'?'y':c;return{c:q,v,i,ac:/[áéíóú]/.test(T[i])};}
+const DLV_A={a:'a',e:'e',i:'i',o:'o',u:'u','á':'a','é':'e','í':'i','ó':'o','ú':'u','ü':'u'};
+// la voz de cada persona: tono (mujer, hombre, niño, mayor, divinidad) con una pizca propia, siempre la misma, y su prisa al hablar
+function dlvVoz(){const n=dlvNpc(),k=n?n.id:($('dName').textContent||'x'),P=vzProfile(),h=dlvHash(k);return{r:clamp(P.pitch*1.13*(0.91+h*0.18),0.72,1.8),paso:(0.086+0.022*dlvHash(k+'p'))/(P.rate||0.95),k};}
+// ¿habla alguien en ese punto? Si el texto lleva comillas «», solo dentro; si no, solo cuando es una persona
+function dlvHabla(T,p){if(!DLV.com)return!!dlvNpc();return T.lastIndexOf('«',p-1)>T.lastIndexOf('»',p-1);}
+function dlvDi(T,p,t){const S=dlvCorta(T,p);if(!S||S.i===DLV.si)return false;DLV.si=S.i;const c=AUD.ctx,V=DLV.vz,gr=MODE!=='roma';
+  // la melodía: baja poco a poco en la frase, sube al final de las preguntas; en griego el acento es de tono y en latín, de fuerza
+  let i0=S.i;while(i0>0&&!/[.!?…«\n]/.test(T[i0-1]))i0--;let i1=S.i;while(i1<T.length&&!/[.!?…»\n]/.test(T[i1]))i1++;const u=(S.i-i0)/Math.max(8,i1-i0),fin=T[i1];
+  let m=1.07-0.13*u;if(fin==='?')m+=0.3*Math.max(0,1-(i1-S.i)/12);else if(fin==='!')m*=1.09;m*=1+0.055*Math.sin(DLV.ph+=1.9)+(Math.random()-0.5)*0.05;if(S.ac)m*=gr?1.14:1.04;
+  const s=c.createBufferSource(),g=c.createGain();s.buffer=dlvSil(S.c,S.v);s.playbackRate.value=V.r*m;g.gain.value=0.15*(fin==='!'?1.2:1)*(S.ac&&!gr?1.3:1);s.connect(g).connect(AUD.master);s.onended=()=>g.disconnect();s.start(t);return true;}
+{const f=twTick;twTick=function(dt){const voz=dlvSet().voz&&aOK();
+  // con voz, el texto se escribe algo más despacio, para que vaya con ella (sigue más deprisa que la lectura; un clic lo completa)
+  if(voz&&TW.on&&TW.lt){const n=performance.now();TW.lt=n-(n-TW.lt)*0.55;}
+  const r=f.apply(this,arguments);try{if(!TW.on||!voz){DLV.nodes=null;return r;}
+    if(TW.nodes!==DLV.nodes){DLV.nodes=TW.nodes;DLV.txt=TW.nodes.map(o=>o.full).join('\n').toLowerCase();DLV.com=DLV.txt.includes('«');DLV.vz=dlvVoz();DLV.si=-1;DLV.nt=0;}
+    if(window.speechSynthesis&&speechSynthesis.speaking)return r;   // si ya se está leyendo en voz alta, calla
+    const now=AUD.ctx.currentTime;if(DLV.nt>now+0.03)return r;let p=0;for(let i=0;i<TW.nodes.length;i++){const l=TW.nodes[i].n.nodeValue.length;p+=l;if(l<TW.nodes[i].full.length)break;p++;}
+    if(p>0&&dlvHabla(DLV.txt,p)&&dlvDi(DLV.txt,p,Math.max(now+0.005,DLV.nt||0)))DLV.nt=Math.max(now,DLV.nt||0)+DLV.vz.paso*(/[.!?…]/.test(DLV.txt.slice(Math.max(0,p-3),p))?1.9:1);}catch(e){}return r;};}
 // ---------- D2: viñeta durante el plano de conversación · D3 retrato que se mueve · D9 barra de tiempo
 let DLV_VIG=null;
 gfHook('335-dialogos',function(dt){try{if(!DLV_VIG&&renderer&&renderer.domElement){DLV_VIG=document.createElement('div');DLV_VIG.id='dlvVig';renderer.domElement.insertAdjacentElement('afterend',DLV_VIG);}
