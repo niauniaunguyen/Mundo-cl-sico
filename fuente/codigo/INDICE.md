@@ -511,4 +511,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `502_manos_a_la_obra.js` | 294 | MANOS A LA OBRA (24/12): TRABAJOS QUE SE HACEN CON LAS MANOS  ·  ?mno=0 lo apaga |
 | `503_noches_legibles.js` | 84 | PROPUESTA 7 (24/12): NOCHES LEGIBLES |
 | `504_paisajes_propios.js` | 234 | PROPUESTA 7 (24/12), SEGUNDA MITAD: CADA REGIÓN, SU PAISAJE |
+| `505_sonidos_de_verdad.js` | 144 | 505 · QUE SE OIGA CADA LUGAR (v508) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

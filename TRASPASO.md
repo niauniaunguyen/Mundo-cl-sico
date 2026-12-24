@@ -2414,6 +2414,21 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v508 (24/12) · Que se oiga cada lugar (propuesta 8, primera mitad: el ambiente)
+
+- **Módulo 505 (`fuente/codigo/505_sonidos_de_verdad.js`, `SON`, `?son=0`).** Primeras grabaciones de verdad del juego; antes todo era sintetizado y los sonidos por zona (115, 138) solo existían en el mapa principal.
+  - **Fondos en bucle** (`sonCama`; hasta 4 a la vez, 2 en nivel bajo): olas, muelle, río, arroyo, cascada, fuente, gentío, fuego, abejas, ranas, cencerros y viento en las hojas. Al empezar a sonar olas, fuente y ranas, se desconecta el ruido filtrado que las imitaba (`sonSuple`; `sonVuelve` lo devuelve al apagar la opción).
+  - **Voces sueltas** con dirección y distancia (`sonAt`): animales de `FAUNA`, yunque, cincel, sierra, hacha, puerto, y pájaros por región (`paiOf`), mes y hora (`SON_AVES`). En Roma, de noche, carros.
+  - **Dónde** (`sonSitios`): nombres de `PLACES`, objetos de `EGX_OBJS`, `I.port` si hay mar delante y, en pueblos sin taller señalado, dos casas fijas como herrería y carpintería (invención verosímil).
+  - Los sintetizados (gaviota, perro, gallina, gallo, yunque, autillo) usan la grabación si ya está en memoria; si no, suenan como antes.
+  - Avisos «Escucha» una sola vez (`SON_OYE`, `psSeen('son:…')`). Textos nuevos sin traducir.
+  - Opción en Ajustes → Sensaciones: «Sonidos grabados». Respeta `ACC.noAmb` y el sonido apagado. Informe: `sonReport()`.
+- **Paquete `modelos/sonidos.bin` → `datos/sonoz.txt`** (1,5 MB, 76 MP3), hecho con `herramientas/sonido/hacer_sonidos.py CARPETA`. Todo CC0 de Freesound vía FSD50K; el script se niega si una licencia no es CC0. Créditos en `modelos/sonidos_creditos.json` y en el ensayo «Licencias históricas». **Al actualizar el artefacto hay que subir también `datos/sonoz.txt`**; sin él suena lo de antes.
+- **Sin escuchar:** los sonidos se eligieron por ficha, etiquetas, medidas y espectrograma. Falta que alguien los oiga: volumen, repetición y si alguno desentona.
+- **Licencias de juego:** la corneja puede ser de una especie americana; el murmullo es de gente de hoy, filtrado; en Atenas los rebaños no llevan esquila por falta de fuente segura.
+- **Citas** cotejadas en Plinio (Bostock): X 46, X 53, X 114, X 121-123, XI 68 y XI 121. De memoria, sin cotejar: Aristófanes (Aves 471-475 y 488-492; Acarnienses 552-554; Ranas 209), Odisea V 66, Aristóteles HA IX 40, Fedro II 7, Horacio Sát. I 5, Marcial XII 57 y la Tabla de Heraclea.
+- **Pendiente (segunda mitad): voces grabadas.** En huggingface.co (Piper) hay una voz masculina en español de España con datos CC0 (`es_ES-davefx-medium`), una mexicana de dominio público (`es_MX-ald-medium`) y dos con CC BY (`es_ES-sharvard-medium`). Son artificiales. Decide el usuario.
+
 ## v507 (24/12): paisajes propios (propuesta 7, segunda mitad)
 
 - Módulo nuevo `504_paisajes_propios.js` (`PAI`, `?pai=0`, prefijo `pai`). Usa las regiones de 222 (`BIO.M`); `PAI_R` describe las 16 y `PAI_X` lo propio de un destino concreto (silfio en Cirene, esparto en Cartago Nova, rosas de Paestum…). `paiOf(I)` da la mezcla.
