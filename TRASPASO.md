@@ -2414,6 +2414,19 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v510 (24/12) · Las tablas quemadas: el gran misterio (propuesta 3, modo Roma)
+
+- **Módulo 506 (`506_las_tablas_quemadas.js`, `GMI`, `?gmi=0`, `state.gmi`).** Una red de documentos falsos aprovecha que las tablas del Capitolio ardieron en el 69 y que Tito confirmó de golpe los beneficios antiguos. Doce documentos en doce ciudades; empieza con Elvio Cándido, en el Tabularium, y acaba en la Curia.
+- **Cómo se juega.** En la mesa (`gmiDesk`) se une una línea del documento (`L`) con un saber (`GMI_F`), y se decide si lo desmiente o lo explica (`gmiTry`; soluciones en `ok`). Los saberes se aprenden hablando (`S`) y valen en cualquier ciudad: Aquilea se resuelve con lo de Pompeya, Éfeso con lo de Alejandría, la Sila con lo de Roma, Antioquía con lo de Ostia o lo suyo. Tarraco es auténtico y parece falso. Pista al segundo fallo y otra al cuarto.
+- **Final (destripado).** El falsificador es Cándido, quien hace el encargo: las cartas de quien juega le enseñan los fallos. Todos los falsos, y sus cartas, llevan una hoja de hiedra tras la fecha (`GMI_IVY`, visible desde el principio). Hay que compararla (`gmiCompare`), acusar (`gmiAccuse`), dar tres pruebas con `1` en `GMI_C` y explicar el motivo.
+- **La Sila**: el documento es falso, pero el derecho es verdadero. Se decide qué contar; la mejor salida pide haber leído el mojón.
+- Tres lotes (`GMI_LOT`): el siguiente se abre por carta al acabar el anterior. Una sola baliza verde. Expediente: Esc → Expediente. Informe `gmiReport` en 219. No sale en el modo historia.
+- **Fuentes.** Cotejado en traducciones de Gutenberg: Suetonio (Vespasiano 8, Tito 3 y 8, Nerón 17, Claudio 41, Augusto 31) y Plinio XIII 74-80, XXXVI 14 y 48. De memoria: Tácito, Dion Casio, Estrabón, Macrobio, Dion Crisóstomo, 2 Macabeos, Dionisio, Paulo, CIL X 8038 y las parejas de cónsules.
+- **Licencias.** Personas, documentos y trama inventados. El latín y el griego de los documentos están escritos para el juego. Las hojas de hiedra eran un adorno corriente; aquí son la firma.
+- Textos sin traducir. En modo Atenas no hay misterio equivalente.
+- Antes de cerrar: los premios (fama, etc.) esperan a que se vuelva a caminar (`gmiPrize`/`gmiPrizes`), porque la tarjeta de nivel tapaba el diálogo siguiente. Tres personajes (Hermias en Ostia, Titio Modesto y Sentia Secunda en Aquilea) estaban en recintos cerrados y se movieron; una inundación por `isFree` confirma que de los 36 puestos se sale andando al menos 60 m.
+- Probado con el robot, saltando de puesto en puesto: toda la historia, por tramos. No se ha jugado entera a pie.
+
 ## v509 (24/12) · Voces como en Animal Crossing (propuesta 8, segunda mitad)
 
 - El usuario descartó las voces artificiales (Piper) y pidió el balbuceo de Animal Crossing. Se rehace D1 en `335_dialogos_vivos.js`: `dlvSil(c,v)` fabrica cada sílaba (consonante + vocal) con suma de armónicos y la guarda; `dlvCorta` saca la sílaba que se está escribiendo; `dlvVoz` da tono y prisa fijos por persona a partir de `vzProfile` (160); `dlvDi` pone la melodía (baja en la frase, sube al final de las preguntas; acento de tono en Atenas, de fuerza en Roma).
