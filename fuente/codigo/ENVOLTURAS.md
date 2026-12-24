@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-520 funciones ampliadas, 1097 capas.
+520 funciones ampliadas, 1099 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -48,9 +48,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `pdData` | `162_panel_docente.js` | 5 | `166`:46 · `169`:21 · `180`:28 · `343`:184 · `428`:105 |
 | `regionName` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `082`:49 · `084`:9 · `105`:503 · `275`:63 · `900`:311 |
 | `toast` | `014_hud.js` | 5 | `120`:132 · `128`:68 · `173`:8 · `200`:37 · `226`:113 |
+| `applyFlats` | `001_terreno.js` | 4 | `146`:60 · `185`:64 · `508`:13 · `900`:406 |
 | `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:184 · `396`:34 · `400`:47 |
 | `bpTick` | `184_personajes_blender.js` | 4 | `214`:119 · `217`:32 · `370`:53 · `405`:11 |
-| `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:31 · `273`:55 · `274`:35 · `900`:427 |
+| `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:33 · `273`:55 · `274`:35 · `900`:427 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |
 | `findFocus` | `042_entrada.js` | 4 | `218`:25 · `248`:16 · `338`:30 · `497`:106 |
 | `hbRender` | `087_la_barra_de_objetos_como.js` | 4 | `091`:57 · `097`:66 · `225`:217 · `450`:5 |
@@ -64,11 +65,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `updateStats` | `014_hud.js` | 4 | `077`:78 · `199`:35 · `229`:55 · `276`:101 |
 | `viajeHTML` | `134_tu_viaje_poco_a_poco.js` | 4 | `238`:35 · `494`:83 · `495`:85 · `506`:231 |
 | `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
-| `applyFlats` | `001_terreno.js` | 3 | `146`:60 · `185`:64 · `900`:406 |
 | `atGround` | `127_mirar_con_atencion_3.js` | 3 | `146`:30 · `281`:103 · `504`:229 |
 | `atTick` | `085_mirar_con_atencion.js` | 3 | `100`:156 · `134`:24 · `281`:63 |
 | `bp1Mat` | `269_figuras_optimizadas.js` | 3 | `322`:21 · `339`:38 · `345`:156 |
-| `bpConv` | `196_multitudes_con_modelos.js` | 3 | `196`:78 · `218`:20 · `320`:93 |
+| `bpConv` | `196_multitudes_con_modelos.js` | 3 | `196`:78 · `218`:20 · `320`:115 |
 | `bpSwap` | `184_personajes_blender.js` | 3 | `196`:28 · `308`:20 · `339`:85 |
 | `buildSimple` | `012_escenarios_cuadrados.js` | 3 | `469`:45 · `471`:51 · `900`:448 |
 | `closeDialog` | `015_dialogo.js` | 3 | `080`:145 · `322`:34 · `335`:186 |
@@ -142,6 +142,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `infAct` | `072_misiones_finales_de_las_cualidades.js` | 2 | `085`:52 · `097`:98 |
 | `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `341`:178 · `481`:65 |
 | `labelSprite` | `009_personas.js` | 2 | `279`:19 · `309`:67 |
+| `ldRun` | `900_creta_y_arranque.js` | 2 | `161`:28 · `508`:17 |
 | `legChoose` | `210_mas_leyendas.js` | 2 | `237`:20 · `240`:22 |
 | `legLose` | `210_mas_leyendas.js` | 2 | `253`:52 · `254`:132 |
 | `leyHud` | `208_portal_de_las_leyendas.js` | 2 | `254`:133 · `280`:210 |
@@ -377,7 +378,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `k9ReportOpen` | `274_optimizacion_chromebook.js` | 1 | `279`:84 |
 | `k9Tier` | `274_optimizacion_chromebook.js` | 1 | `386`:13 |
 | `l10Px` | `404_fondo_lejano.js` | 1 | `411`:24 |
-| `ldRun` | `900_creta_y_arranque.js` | 1 | `161`:27 |
 | `legBlock` | `210_mas_leyendas.js` | 1 | `280`:214 |
 | `legShieldTick` | `210_mas_leyendas.js` | 1 | `280`:213 |
 | `legTick` | `210_mas_leyendas.js` | 1 | `280`:206 |
@@ -486,7 +486,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `swLeaveBoat` | `105_mar_abierto.js` | 1 | `106`:85 |
 | `swOwnerTalk` | `105_mar_abierto.js` | 1 | `111`:103 |
 | `termoPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:397 |
-| `terrainH0` | `001_terreno.js` | 1 | `001`:94 |
+| `terrainH0` | `001_terreno.js` | 1 | `001`:116 |
 | `thfSpawn` | `174_movimiento_dinamico.js` | 1 | `180`:66 |
 | `thfTick` | `174_movimiento_dinamico.js` | 1 | `179`:68 |
 | `toggleWings` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `240`:65 |

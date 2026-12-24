@@ -8,7 +8,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `000_inicio.js` | 61 | idioma (es / ca / en)<br>utilidades |
 | `000_planificador.js` | 22 | PLANIFICADOR Y GANCHOS (O1, O2 · 5/12) |
 | `000b_decodificador_meshopt.js` | 200 | DECODIFICADOR MESHOPT (27/11) |
-| `001_terreno.js` | 128 | terreno |
+| `001_terreno.js` | 150 | terreno |
 | `002_colisiones.js` | 66 | colisiones |
 | `003_escena.js` | 86 | escena |
 | `004_sonido_sintesis_sin_archivos.js` | 65 | sonido (síntesis, sin archivos) |
@@ -167,7 +167,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `158_honra.js` | 45 | LA HONRA (timḗ / dignitas): el hilo que une todo lo que haces |
 | `159_personas.js` | 61 | PERSONAS MÁS CUIDADAS: cabeza, pelo, brazos con manos y ropa suavizada |
 | `160_voces_musica.js` | 35 | VOCES Y MÚSICA POR MOMENTOS |
-| `161_rendimiento.js` | 38 | RENDIMIENTO: el relieve de los destinos se guarda tras la primera carga |
+| `161_rendimiento.js` | 40 | RENDIMIENTO: el relieve de los destinos se guarda tras la primera carga |
 | `162_panel_docente.js` | 33 | PANEL DE CLASE PARA EL DOCENTE (sin servidor: los datos no salen del ordenador) |
 | `163_atencion_calles_roma.js` | 11 | MIRAR CON ATENCIÓN: altares de las encrucijadas, fuentes y miliarios de las calles de Roma |
 | `164_girarse_al_hablar.js` | 19 | GIRARSE AL HABLAR: quien te habla se vuelve hacia ti |
@@ -325,7 +325,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `317_mapas_fieles_roma_3.js` | 89 | MAPAS FIELES: MODO ROMA, TERCERA TANDA (30/11): resto de ciudades y paisajes |
 | `318_mapas_fieles_4.js` | 91 | MAPAS FIELES: CUARTA TANDA (30/11, modo Atenas): santuarios, paisajes y Creta |
 | `319_chromebook_4.js` | 54 | CHROMEBOOK, CUARTA RONDA (4/12): 15 imágenes/s en un Chromebook real |
-| `320_memoria.js` | 119 | MEMORIA (4/12): los destinos, fundidos en pocas mallas<br>PERSONAS: directamente con la figura de una malla (nivel bajo)<br>RELIEVES DE LOS DESTINOS: lo que sobra, fuera (nivel bajo) |
+| `320_memoria.js` | 142 | MEMORIA (4/12): los destinos, fundidos en pocas mallas<br>PERSONAS: directamente con la figura de una malla (nivel bajo)<br>RELIEVES DE LOS DESTINOS: lo que sobra, fuera (nivel bajo) |
 | `321_personas_de_blender.js` | 22 | MÁS PERSONAS CON LA FIGURA DE BLENDER (4/12) |
 | `322_personas_vivas.js` | 38 | PERSONAS MÁS VIVAS Y MÁS VARIADAS (4/12, ronda 12 de los modelos) |
 | `323_juego_por_los_mapas.js` | 169 | MÁS JUEGO EN CADA MAPA (4/12): carreras a caballo, juegos de mesa y de calle, recados<br>1. CARRERAS A CABALLO<br>2. JUEGOS DE MESA Y DE CALLE<br>3. RECADOS CONTRARRELOJ ENCADENADOS |
@@ -514,4 +514,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `505_sonidos_de_verdad.js` | 144 | 505 · QUE SE OIGA CADA LUGAR (v508) |
 | `506_las_tablas_quemadas.js` | 243 | LAS TABLAS QUEMADAS (24/12): EL GRAN MISTERIO (propuesta 3, modo Roma)  ·  ?gmi=0 lo apaga |
 | `507_treinta_con_memoria.js` | 324 | PROPUESTA 4: TREINTA PERSONAJES CON MEMORIA (24/12)  ·  ?prm=0 lo apaga |
+| `508_fluidez.js` | 26 | FLUIDEZ EN ORDENADORES MODESTOS (24/12, propuesta 6)  ·  ?flu=0 apaga lo de este módulo |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

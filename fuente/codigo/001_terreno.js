@@ -49,6 +49,26 @@ function flatAt(x,z,h){const a=FLAT_GRID.get(Math.floor(x/FLAT_C)+','+Math.floor
   return h;}
 function addFlat(f){FLATS.push(f);const R=Math.max(f.hw,f.hd)*1.42+f.ring+f.blend;
   for(let i=Math.floor((f.cx-R)/FLAT_C);i<=Math.floor((f.cx+R)/FLAT_C);i++)for(let j=Math.floor((f.cz-R)/FLAT_C);j<=Math.floor((f.cz+R)/FLAT_C);j++){const k=i+','+j;let a=FLAT_GRID.get(k);if(!a)FLAT_GRID.set(k,a=[]);a.push(f);}}
+// (24/12) Las ciudades nuevas son una sola malla fundida (mergeG), y cada uno de los 169 rayos por edificio recorría todos los triángulos de la
+// ciudad: en Roma, 137 s de los 172 s de carga. Ahora los triángulos de cada malla grande se reparten una vez en casillas de 3 m y cada rayo
+// (siempre vertical) prueba solo los de su casilla, con la misma cuenta que three.js. ?fx=0 vuelve a lo de antes.
+const FLATX={on:!/[?&]fx=0/.test(location.search),min:300,S:3,m:new Map(),n:0,rays:0};
+const _fxA=new THREE.Vector3(),_fxB=new THREE.Vector3(),_fxC=new THREE.Vector3(),_fxP=new THREE.Vector3(),_fxI=new THREE.Matrix4(),_fxR=new THREE.Ray();
+function flatGrid(o){const g=o.geometry,p=g.attributes.position,ix=g.index,n=ix?ix.count:p.count,S=FLATX.S,G=new Map(),W=o.matrixWorld.elements,X=new Float32Array(p.count),Z=new Float32Array(p.count);
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);X[i]=W[0]*x+W[4]*y+W[8]*z+W[12];Z[i]=W[2]*x+W[6]*y+W[10]*z+W[14];}
+  for(let t=0;t+2<n;t+=3){const a=ix?ix.getX(t):t,b=ix?ix.getX(t+1):t+1,c=ix?ix.getX(t+2):t+2;
+    const x0=Math.floor((Math.min(X[a],X[b],X[c])-0.02)/S),x1=Math.floor((Math.max(X[a],X[b],X[c])+0.02)/S),z0=Math.floor((Math.min(Z[a],Z[b],Z[c])-0.02)/S),z1=Math.floor((Math.max(Z[a],Z[b],Z[c])+0.02)/S);
+    for(let i=x0;i<=x1;i++)for(let j=z0;j<=z1;j++){const k=i*65536+j;let L=G.get(k);if(!L)G.set(k,L=[]);L.push(a,b,c);}}
+  FLATX.n++;return G;}
+// true: la malla ya está resuelta aquí (con o sin corte); false: que la resuelva three.js
+function flatRay(o,rc,out){const g=o.geometry,m=o.material;if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!m||Array.isArray(m)||!g.isBufferGeometry||!g.attributes.position)return false;
+  if(g.morphAttributes.position||g.drawRange.start!==0||g.drawRange.count!==Infinity||(g.index?g.index.count:g.attributes.position.count)<FLATX.min*3)return false;
+  let G=FLATX.m.get(o);if(!G)FLATX.m.set(o,G=flatGrid(o));const L=G.get(Math.floor(rc.ray.origin.x/FLATX.S)*65536+Math.floor(rc.ray.origin.z/FLATX.S));FLATX.rays++;if(!L)return true;
+  _fxI.copy(o.matrixWorld).invert();_fxR.copy(rc.ray).applyMatrix4(_fxI);const p=g.attributes.position;let best=null,bd=Infinity;
+  for(let i=0;i<L.length;i+=3){_fxA.fromBufferAttribute(p,L[i]);_fxB.fromBufferAttribute(p,L[i+1]);_fxC.fromBufferAttribute(p,L[i+2]);
+    const r=m.side===THREE.BackSide?_fxR.intersectTriangle(_fxC,_fxB,_fxA,true,_fxP):_fxR.intersectTriangle(_fxA,_fxB,_fxC,m.side!==THREE.DoubleSide,_fxP);
+    if(!r)continue;_fxP.applyMatrix4(o.matrixWorld);const d=rc.ray.origin.distanceTo(_fxP);if(d<rc.near||d>rc.far)continue;if(d<bd){bd=d;best=_fxP.clone();}}
+  if(best)out.push({distance:bd,point:best,object:o});return true;}
 function applyFlats(){
   // alturas de la malla tal como se ve (interpolada entre vértices): la de Atenas o Roma y la de cada isla
   const grids=[];const addGrid=(m,cx,cz,S)=>{if(!m)return;const pos=m.geometry.attributes.position,seg=Math.round(Math.sqrt(pos.count))-1;grids.push({m,pos,x0:cx-S/2,z0:cz-S/2,S,st:S/seg,G:seg+1});};
@@ -64,7 +84,8 @@ function applyFlats(){
   // primera superficie construida que queda bajo el terreno en (x,z), o null
   const covered=(x,z)=>{const mh=meshH(x,z);if(mh==null)return null;const a=cells.get(Math.floor(x/CC)+','+Math.floor(z/CC));if(!a)return null;const cand=[];
     for(const e of a){const bb=e.bb;if(x>=bb.min.x&&x<=bb.max.x&&z>=bb.min.z&&z<=bb.max.z&&bb.min.y<mh&&bb.max.y>mh-1.3)cand.push(e.o);}if(!cand.length)return null;
-    org.set(x,mh-0.02,z);rc.set(org,dn);const h=rc.intersectObjects(cand,false);return h.length&&mh-h[0].point.y>0.04?h[0].point.y:null;};
+    org.set(x,mh-0.02,z);rc.set(org,dn);let h;if(FLATX.on){h=[];for(const o of cand)if(!flatRay(o,rc,h))o.raycast(rc,h);h.sort((p,q)=>p.distance-q.distance);}else h=rc.intersectObjects(cand,false);
+    return h.length&&mh-h[0].point.y>0.04?h[0].point.y:null;};
   const added=[];
   for(const fp of footprints){if(fp.reserve||fp.noFlat||(!fp.name&&MODE==='atenas'&&fp.x<8000))continue;
     const round=!!fp.r,w=round?fp.r*2:fp.w,d=round?fp.r*2:fp.d,a=fp.a||0;if(!w||!d||w*d>5000)continue;
@@ -72,6 +93,7 @@ function applyFlats(){
     let low=Infinity;for(let i=-1;i<=1;i+=1/6)for(let j=-1;j<=1;j+=1/6){const p=toW(i*(w/2+1.2),j*(d/2+1.2),fp.x,fp.z,a),y=covered(p[0],p[1]);if(y!=null&&y<low)low=y;}
     if(low===Infinity)continue;
     const f={cx:fp.x,cz:fp.z,c:Math.cos(a),s:Math.sin(a),hw:w/2+1.5,hd:d/2+1.5,round,base:low-0.04,ring:5,blend:7};addFlat(f);added.push(f);}
+  FLATX.m.clear();
   if(!added.length)return;
   // vuelve a calcular las alturas de las mallas de terreno afectadas
   for(const g of grids){const pos=g.pos,hf=g.m===terrainInner?displayH:terrainH;let ch=false;

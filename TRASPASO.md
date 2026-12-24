@@ -2414,6 +2414,15 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v512 (24/12) · Fluidez en ordenadores modestos: carga de Roma, parones y relieves (propuesta 6)
+- **Medido sin pantalla, nivel bajo, en el contenedor de pruebas (no en el mini-PC).** Aquí no se pueden medir imágenes por segundo: la gráfica es simulada. Falta un informe de la prueba de rendimiento en el mini-PC.
+- **Carga de Roma, de 172 a 37-39 s la primera vez y a 26-28 s las siguientes** (Atenas, 35 → 33 y 24). `applyFlats` (001) gastaba 137 s: lanzaba 169 rayos por edificio contra ciudades enteras fundidas, triángulo a triángulo. Ahora `FLATX` reparte los triángulos en casillas de 3 m. Los 233 rellanos de Roma salen idénticos con los dos métodos. `?fx=0`, lo de antes.
+- **Relieves con sombreado plano desde la segunda visita (161, fallo antiguo).** La caché guardaba las normales antes de que 292 las calculara: 12 de 60 destinos en Atenas y 17 de 60 en Roma. Ya no se guardan ni se leen: se calculan al ver el destino. Tras el arreglo, 0 de 60 en los dos modos, en la primera y en la segunda carga.
+- **Memoria al acabar la carga:** Atenas 931 → 780 MB; Roma 1.166-1.193 → 1.040-1.062 MB. La caché del relieve se suelta una vez guardada; los relieves pierden `uv` e índices repetidos al acabar la carga (508, `trmSlim` de 320); las normales de rellanos se aplazan (508).
+- **Parones al fundir destinos lejanos (320).** `memMergeG` es un generador: 5 ms por imagen jugando, 30 en menús; si te acercas antes del cambio, se abandona. El peor parón pasa de 328 a 52 ms (Atenas) y de 146 a 39 ms (Roma), con el mismo trabajo total y el mismo resultado (piezas, mallas y vértices). La limpieza de las listas grandes (`memSweep`) va aparte, cada 8 destinos. `?mt=0`, de golpe. La fila «destinos fundidos» de 425 solo mide el modo de golpe; lo nuevo sale en `memReport`.
+- **508** añade una fila a la prueba de rendimiento: segundos de carga y en qué se van, caché, memoria. `?flu=0` apaga lo de ese módulo.
+- **No hecho: construir los destinos al viajar.** Obligaría a rehacer paredes, suelos, estelas, personajes y misiones de cada destino, y la carga ya no se va sobre todo ahí. En Atenas `buildIslands` sigue siendo lo mayor (12-20 s aquí), pero la mitad es calcular el relieve, que desde la segunda visita sale de la caché.
+
 ## v511 (24/12) · Gente que te recuerda: treinta personajes con memoria (propuesta 4, los dos modos)
 
 - **Módulo 507 (`507_treinta_con_memoria.js`, `PRM`, `?prm=0`, `state.prm`).** Quince personas por época, todas ya existentes, en cinco hilos de tres (`PRM_H`). Cada una tiene un problema propio (`PRM_P[id]`): `t` lo cuenta, `si` añade un párrafo según lo decidido con otra, `o` son tres consejos `[clave, lo que dices, respuesta, lo que dirá otro día, opinión, {a quién llega: [cuánto, frase]}, requisito]`, `src` lo que se sabe.
