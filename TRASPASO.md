@@ -2414,6 +2414,19 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v511 (24/12) · Gente que te recuerda: treinta personajes con memoria (propuesta 4, los dos modos)
+
+- **Módulo 507 (`507_treinta_con_memoria.js`, `PRM`, `?prm=0`, `state.prm`).** Quince personas por época, todas ya existentes, en cinco hilos de tres (`PRM_H`). Cada una tiene un problema propio (`PRM_P[id]`): `t` lo cuenta, `si` añade un párrafo según lo decidido con otra, `o` son tres consejos `[clave, lo que dices, respuesta, lo que dirá otro día, opinión, {a quién llega: [cuánto, frase]}, requisito]`, `src` lo que se sabe.
+- **Memoria.** En el diálogo, `¿Te preocupa algo?` es la primera opción. Quien ya te conoce no vuelve a presentarse: el saludo cuenta qué pasó con tu consejo o lo que ha oído de otra persona (`prmNews`, `prmHello`). 99 ecos entre personajes.
+- **Opinión** (`prmOp`, de -3 a 3): se calcula siempre desde las decisiones, no se guarda. Cuentan también los votos de la Asamblea y del Senado (`vo`) y haber resuelto las tablas quemadas (Atrecto, Quintiliano). Con -2 no te cuentan lo suyo hasta que te explicas. Si el consejo salió regular o mal, se puede cambiar una vez («He pensado mejor lo que te dije»).
+- **Requisitos (📜)**: haber hablado con alguien, haber aprendido su lección o haber decidido algo con otra persona. Se dice qué falta.
+- Al cerrar un hilo sale su desenlace (`prmEnd`; `ok` si las tres opiniones propias suman 4 o más). Los finales no nombran decisiones concretas, para valer con cualquier combinación. Los premios esperan a que se vuelva a caminar.
+- **Esc → «Gente que te recuerda»** (`prmBook`): hilos, qué piensan de ti y botón «Señalar» (luz verde). Informe `prmReport` en 219. Registro docente: `memoria`, `memoria_hilo`, `memoria_explica`.
+- `prmBody` marca los párrafos con `data-lbr` para que el nivel de lectura breve (148) no esconda medio problema.
+- **Fuentes.** Cotejado en traducciones de Gutenberg: Suetonio (Claudio 25, Tiberio 7, Tito 8), Lisias 10, Fedón 59b, Teeteto 143-148, Josefo VII 6, Epicteto I 18, Plinio el Joven sobre Arria y Fania. De memoria: Isócrates 13 y 17, Lisias 24 (detalle del caballo), Demóstenes 36, resumen antiguo del Pluto, Aristóteles (Constitución 41, Retórica I 7), Plutarco 187B, Pausanias I 27, la lápida de la nodriza de Hipóstrata, Cicerón A Ático XIV 9, Paulo, Marcial, Quintiliano, Musonio 3-4, Tácito XVI.
+- **Licencias.** Las escenas son inventadas, también con personajes históricos. La lámpara de Epicteto le pasa aquí de joven.
+- Probado con el robot abriendo los diálogos directamente: las treinta conversaciones, el rechazo, el cambio de consejo, los finales y la lista. No se ha jugado a pie. Textos sin traducir.
+
 ## v510 (24/12) · Las tablas quemadas: el gran misterio (propuesta 3, modo Roma)
 
 - **Módulo 506 (`506_las_tablas_quemadas.js`, `GMI`, `?gmi=0`, `state.gmi`).** Una red de documentos falsos aprovecha que las tablas del Capitolio ardieron en el 69 y que Tito confirmó de golpe los beneficios antiguos. Doce documentos en doce ciudades; empieza con Elvio Cándido, en el Tabularium, y acaba en la Curia.
