@@ -22,6 +22,8 @@ const TB_SAND=new THREE.Color('#d8c4a0'),TB_GREEN=new THREE.Color('#7a9a4a');
 function tbTint(x,z,h,c){const I=destOf('tebas_eg');if(!I)return;const d=x-nileX(I,z),w=d<0?380:230,dd=Math.abs(d);if(dd<w)c.lerp(TB_GREEN,0.55*(1-dd/w));else c.lerp(TB_SAND,Math.min(0.85,(dd-w)/160));}
 const TB_CFG={arr:[90,-150],blobs:TB_BLOBS,tx:200,tz:-150,tr:40,houses:-1,tint:(x,z,h,c)=>tbTint(x,z,h,c)};
 // ---------------- en el modo Atenas
+// la avenida de los carneros (de Karnak al templo de Mut) caía en un hoyo del relieve, 1,7 m bajo el agua: suelo de 0,9 m como mínimo, con 25 m de borde
+{const f=sqMount;let I=null;sqMount=function(k,x,z,h){if(k==='tebas_eg'){I=I||ISLANDS.find(i=>i.id===k);if(I){const d=Math.hypot(Math.max(0,Math.abs(x-I.x-398)-30),Math.max(0,Math.abs(z-I.z+415)-90)),t=1-d/25;if(t>0&&h<0.9)h+=(0.9-h)*t*t*(3-2*t);}}return f(k,x,z,h);};}
 if(typeof crDest==='function')crDest({id:'tebas_eg',pos:[32.65,25.7],links:[],label:'Tebas',
  isl:Object.assign({},TB_ISL,{name:'Tebas de Egipto',gr:'ΘΗΒΑΙ · ΑΙΓΥΠΤΟΣ',sub:'La ciudad santa de Amón: Karnak, Luxor y las tumbas de los reyes al otro lado del río.',
    days:'en barco hasta Náucratis y unas dos semanas remontando el Nilo',ldays:'unas dos semanas remontando el Nilo en barca',fare:26,lfare:8}),

@@ -2414,13 +2414,15 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
-## v515 (25/12) · Estelas a las que no se llegaba (en curso)
+## v515 (25/12) · Estelas a las que no se llegaba (los dos modos)
 - Movidas a tierra firme: `est_lago`, `gal_tariquea` (y el saladero) y el bosque de Massilia, que estaban bajo el agua. Puertas en las murallas sin ninguna: Cefalenia, Samotracia y la Dóride (312).
 - Preneste (462): los pretiles tapaban las escaleras y las dos rampas cubiertas; ahora se sube hasta el templo redondo (`PRA_OPEN`, `addBox`).
 - Paestum estaba cerrada: `ostWalls` (460) descartaba las puertas que caían en una esquina. Corregido en la función, que usan 18 ciudades.
 - `ilerda_municipio`, `eme_anfiteatro` y `pom_estabias` ya eran alcanzables: el robot se quedaba corto.
 - `misiones.js --destinos` recorre ahora casillas de 1,5 m y pide llegar a 6 m; ya no hay `--limite`.
-- Comprobado: los nueve destinos de las estelas y sus vecinos. **Falta** el barrido completo tras el arreglo de `ostWalls` (Paestum incluida) y mirar Creta (29 estelas sin acceso a pie desde su puerto).
+- También: `nem_cesar` (fondo del lago de Nemi) a la orilla; el espigón de Olisipo arrancaba en el punto de desembarco; la avenida de los carneros de Karnak estaba 1,7 m bajo el agua (285, `sqMount`).
+- Barrido completo de los dos modos (robot, a menos de 6 m de cada estela). Solo quedan las que no van a pie a propósito: Antírrodos y el faro de Ostia (islas), y 29 de Creta (el interior, por el poste «El camino del Ida», y el palacio soñado, por la esfera).
+- El barrido no cabe entero en memoria: `--parte i/12`, como mucho dos navegadores; `--segundos N` para los destinos grandes (Tebas) y `--sin id,id`.
 
 ## v514 (25/12) · Un robot que termina las misiones (propuesta 10, los dos modos)
 - **`herramientas/qa_visual/misiones.js`** (y `herramientas/pruebas/misiones_auto.sh`): acepta cada una de las 67 misiones, viaja, comprueba que hay camino a pie hasta cada sitio, falla una respuesta a propósito, cierra ventanas a destiempo y mira que acabe. No camina a tiempo real: busca el camino con las colisiones del juego y salta al final. Con `--destinos` comprueba si se llega andando desde cada puerto a todas las estelas. Detalle en `herramientas/qa_visual/LEEME.md`.

@@ -38,7 +38,7 @@ const DENTRO=`window.__mr=(()=>{
  // ¿se llega andando desde un puerto a todas las estelas de su destino?
  // casillas de 1,5 m; se para al alcanzar todas (a menos de 6 m) o al recorrer todo lo que se puede pisar
  const inunda=(P,W,I)=>{const st=1.5,K=(i,j)=>(i+2000)*4096+j+2000,y0=floorAt(P.x,P.z),V=new Set([K(0,0)]),Q=[[0,0,P.x,P.z,y0]],T=performance.now(),R=Math.max(560,I.R*1.35,...W.concat(P).map(w=>150+Math.max(Math.abs(w.x-I.x),Math.abs(w.z-I.z))));let q=0,falta=W.slice();
-  for(;q<Q.length&&falta.length&&performance.now()-T<60000;q++){const[i,j,x,z,y]=Q[q];Q[q]=0;for(let k=falta.length;k--;)if(Math.hypot(falta[k].x-x,falta[k].z-z)<6)falta.splice(k,1);
+  for(;q<Q.length&&falta.length&&performance.now()-T<(window.__seg||60)*1000;q++){const[i,j,x,z,y]=Q[q];Q[q]=0;for(let k=falta.length;k--;)if(Math.hypot(falta[k].x-x,falta[k].z-z)<6)falta.splice(k,1);
    for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const kk=K(i+a,j+b);if(V.has(kk))continue;const X=P.x+(i+a)*st,Z=P.z+(j+b)*st;if(Math.abs(X-I.x)>R||Math.abs(Z-I.z)>R)continue;player.x=x;player.z=z;player.feet=y;
     for(let n=0;n<3;n++){tryMove(player.x+(X-player.x)/(3-n),player.z+(Z-player.z)/(3-n));player.feet=floorAt(player.x,player.z);}if(Math.hypot(X-player.x,Z-player.z)>.5)continue;V.add(kk);Q.push([i+a,j+b,player.x,player.z,player.feet]);}}
   return [falta,q,Q.length-q];};
@@ -80,7 +80,7 @@ const DENTRO=`window.__mr=(()=>{
  // lo que se cruce por delante (tarjetas de nivel, avisos con diálogo) se cierra y se anota
  const limpia=async R=>{for(let i=0;i<6;i++){const s=await est();if(s.lv){await p.evaluate(()=>document.querySelector('#lvup button').click());R.cruces.push('tarjeta de nivel');await W(400);continue;}if(s.dlg&&s.ui==='dialog'){R.cruces.push(s.nom+' · '+s.tit);await ev('closeDialog()');await W(300);continue;}if(s.ov)return s;if(s.ui!=='play'){R.cruces.push('ui '+s.ui);await ev("document.querySelectorAll('.eduX').forEach(b=>b.click());if(ui!=='voyage')ui='play'");await W(400);continue;}return s;}return est();};
  const espera=async(f,ms)=>{const t=Date.now();let s;while(Date.now()-t<ms){s=await est();if(f(s))return s;await W(200);}return null;};
- if(A.includes('--destinos')){const D=JSON.parse(await ev('window.__mr.destinos()'));let n=0;await ev("ui='edu'");for(const k of D){if(SOLO&&!SOLO.split(',').includes(k)||D.indexOf(k)%PN!==PI-1)continue;n++;const r=await ev("window.__mr.destino('"+k+"')");if(r)log('✘ '+r);else if(n%15===0)log('… '+n+'/'+D.length);await W(30);}log('FIN '+n+' destinos · '+Math.round((Date.now()-t0)/1000)+' s');await p.browser_.close();return;}
+ if(A.includes('--destinos')){const D=JSON.parse(await ev('window.__mr.destinos()'));let n=0;await ev("ui='edu'");await ev('window.__seg='+(+arg('segundos','60')));for(const k of D){if(SOLO&&!SOLO.split(',').includes(k)||arg('sin','').split(',').includes(k)||D.indexOf(k)%PN!==PI-1)continue;n++;const r=await ev("window.__mr.destino('"+k+"')");if(r)log('✘ '+r);else if(n%15===0)log('… '+n+'/'+D.length);await W(30);}log('FIN '+n+' destinos · '+Math.round((Date.now()-t0)/1000)+' s');await p.browser_.close();return;}
  let L=JSON.parse(await ev('window.__mr.lista()'));const total=L.length;if(SOLO)L=L.filter(m=>SOLO.split(',').includes(m[0]));else L=L.filter((m,i)=>i%PN===PI-1);
  log('misiones en este modo: '+total+' · en esta parte: '+L.length);const RES=[];
  for(const[id,t,n]of L){const R={id,t,pasos:n,ok:false,problemas:[],cruces:[],a_pie:[]},t1=Date.now(),mal=s=>{if(!R.problemas.includes(s))R.problemas.push(s);};
