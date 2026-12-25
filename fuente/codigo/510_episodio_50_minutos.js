@@ -120,7 +120,8 @@ function epxHud(){let d=$('epxHud');const on=epxRun()&&epxZ().fase==='busca'&&ui
   const h='<div class="tm">'+(s>0?'Quedan '+Math.ceil(s/60)+(Math.ceil(s/60)===1?' minuto':' minutos')+' para investigar':'El tiempo se ha acabado')+' · '+Object.keys(z.k).length+' pistas</div>'+t;if(d._h!==h){d._h=h;d.innerHTML=h;}
   const id=w?Math.round(w.x)+','+Math.round(w.z):'';if(id!==EPX.bk){EPX.bk=id;qjBeaconOff("epx");if(w)qjBeacon("epx",w.x,w.z,'#c8e0a0');}}
 function epxTick(){document.body.classList.toggle('epxOn',epxRun());const n=performance.now(),d=EPX.l?Math.min(3,(n-EPX.l)/1000):0;EPX.l=n;const b=$('clsBtn');if(b){const t=epxRun()?'📓 Cuaderno (L)':'📜 Lecciones (L)';if(b.textContent!==t)b.textContent=t;}
-  if(!epxRun()){epxHud();return;}const z=epxZ();if(z.fase!=='busca'){epxHud();return;}if(!document.hidden)z.t+=d;if(n-EPX.saveT>20000){EPX.saveT=n;save();}
+  if(!epxRun()){epxHud();return;}try{wxz().seen.rayo=1;}catch(e){}   // la explicación del primer rayo (090) abría sola un diálogo en mitad de la investigación
+  const z=epxZ();if(z.fase!=='busca'){epxHud();return;}if(!document.hidden)z.t+=d;if(n-EPX.saveT>20000){EPX.saveT=n;save();}
   if(!EPX.W[epxC().juez]){if(ui==='play')epxHud();return;}
   if(ui==='play'){const C=epxC(),L=C.lio;for(const id in EPX.W){const w=EPX.W[id];if(Math.hypot(w.x-player.x,w.z-player.z)>24||w.off)epxMoveTo(id);}
     if(L&&!z.f.ido&&L.need.every(k=>z.k[k])&&Object.values(EPX.W).every(w=>w.off||(w.id!==C.secreto.quien&&!C.P[w.id].S.some(s=>s[0]==='ido'))||Math.hypot(w.x-player.x,w.z-player.z)>24)){z.f.ido=1;save();epxPeople();toast('<span class="label">El episodio</span><br>'+(MODE==='roma'?'Alguien pasa corriendo: «¡Calavia y la chica están discutiendo en la fuente!».':'Se oyen gritos en el Ágora, cerca del recinto grande.'));}
