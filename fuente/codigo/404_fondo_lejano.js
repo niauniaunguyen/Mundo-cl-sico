@@ -32,9 +32,14 @@ function fljInit(){if(FLJ.mat)return;
       ' gl_FragDepthEXT=clamp(cc.z/cc.w*0.5+0.5,0.0,1.0);gl_FragColor=vec4(texture2D(tC,uv).rgb,1.0);}'].join('\n')});
   FLJ.q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),FLJ.mat);FLJ.q.frustumCulled=false;FLJ.q.renderOrder=-1e6;FLJ.q.matrixAutoUpdate=false;
   FLJ.q.userData.noMerge=1;FLJ.q.userData.noInst=1;FLJ.q.userData.noSeal=1;FLJ.q.userData.noCull=1;FLJ.q.userData.flj=1;}
+// (25/12) la esfera de UNA copia, sacada de sus vértices. Los grupos de chunked() y las versiones sencillas de 311 llevan en la forma la esfera
+// de todas las copias ya colocadas en el mundo: al volver a moverla, unas columnas a 60 m parecían a kilómetros, se mandaban al fondo y allí
+// las recortaba el plano cercano (el Artemision de Éfeso, con el tejado en el aire).
+const FLJ_CS=new WeakMap();
+function fljCopy(g){const p=g.attributes.position;let s=FLJ_CS.get(p);if(!s){s=new THREE.Box3().setFromBufferAttribute(p).getBoundingSphere(new THREE.Sphere());FLJ_CS.set(p,s);}return s;}
 // esfera de una pieza en el mundo (las copias: la que envuelve todas, guardada mientras no cambien)
 function fljSphere(o){const S=FLJ.s;
-  if(o.isInstancedMesh){const im=o.instanceMatrix;if(o.__fljV!==im.version||o.__fljN!==o.count){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();const gs=g.boundingSphere,b=FLJ.b3.makeEmpty();
+  if(o.isInstancedMesh){const im=o.instanceMatrix;if(o.__fljV!==im.version||o.__fljN!==o.count){const gs=fljCopy(o.geometry),b=FLJ.b3.makeEmpty();
       for(let i=0;i<o.count;i++){o.getMatrixAt(i,FLJ.m4);FLJ.v.copy(gs.center).applyMatrix4(FLJ.m4);const r=gs.radius*FLJ.m4.getMaxScaleOnAxis();
         b.min.min(FLJ.v.clone().subScalar(r));b.max.max(FLJ.v.clone().addScalar(r));}
       o.__fljS=b.isEmpty()?null:b.getBoundingSphere(new THREE.Sphere());o.__fljV=im.version;o.__fljN=o.count;}

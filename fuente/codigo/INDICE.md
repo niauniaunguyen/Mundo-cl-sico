@@ -410,7 +410,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `401_gente_lejana_aparte.js` | 29 | IDEAS DE JUEGOS (14/12) · K1: LO LEJANO Y ESCONDIDO, FUERA DE LA ESCENA |
 | `402_fotos_de_lejos.js` | 87 | IDEAS DE JUEGOS (14/12) · K3 + K4: LO LEJANO EN «FOTOS DESDE 8 LADOS», EN UNA SOLA LLAMADA |
 | `403_tiempo_de_la_grafica.js` | 24 | IDEAS DE JUEGOS (14/12) · K10: MEDIR EL TIEMPO DE LA GRÁFICA DE VERDAD |
-| `404_fondo_lejano.js` | 130 | IDEAS DE JUEGOS (15/12) · L3: EL FONDO LEJANO, A MENOS RITMO |
+| `404_fondo_lejano.js` | 135 | IDEAS DE JUEGOS (15/12) · L3: EL FONDO LEJANO, A MENOS RITMO |
 | `405_presupuesto_de_animacion.js` | 28 | IDEAS DE JUEGOS (15/12) · L2: PRESUPUESTO DE ANIMACIÓN |
 | `406_vida_lejana_de_los_animales.js` | 25 | (inicio del código) |
 | `407_voces_de_sonido.js` | 27 | (inicio del código) |
