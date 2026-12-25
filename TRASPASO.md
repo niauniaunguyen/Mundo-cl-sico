@@ -2414,6 +2414,18 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v513 (25/12) · Un episodio de 50 minutos para clase (propuesta 9, los dos modos)
+- **Módulos 509 (`EPX_CASO`, los dos casos) y 510 (`EPX`, el motor; prefijo `epx`; `?epi=0` lo apaga).** Dentro del modo Clase: tarjeta en el selector de lecciones, o `?episodio=1` en la dirección, que entra en él al pulsar «Clase». Partida en `state.clase.ep`.
+- **Fases:** cuatro preguntas sin corregir → encargo con cinemática (motor de 414) → investigación → un secreto que se cuenta o se calla → juicio (dos respuestas, cada una con dos pruebas, y lo más fuerte que hay en contra) → final → lo real y lo inventado → las mismas preguntas → debate → encuesta de 154 e informe.
+- **Tiempo:** se elige 30, 40 o 50 minutos (`EPX_MIN`). Al agotarse el de investigar, el juez llama; se pueden pedir dos minutos más, una vez.
+- **Cuaderno (L):** quién queda por escuchar, con «Ir allí»; pistas que se ponen frente a frente (`epxFace`, `epxPiensa`). Una sola luz verde.
+- **Sin solución:** cada pista lleva un peso para cada pregunta (`K[id][2..3]`); una respuesta está bien apoyada si las dos pruebas suman 3. En Atenas, «es ciudadano» no llega nunca a 3, a propósito.
+- **Docente:** guion imprimible en el propio episodio, línea en el informe del alumno y tabla en el panel de clase (162). `docs/guia_docente.md` lo explica.
+- **Atenas, «¿Quién es Pancleón?»:** Lisias XXIII, leído entero en Gutenberg (6969). **Roma, «La hija de Vital»:** caso inventado sobre el de Petronia Justa. Del caso real solo se han cotejado en un buscador los nombres, los años 74-76, la discusión y el cambio de Telesforo; que no se conoce la sentencia es de memoria. Suetonio, Nerón 20, cotejado; Tácito, Séneca, Gayo y Tucídides, de memoria.
+- Se descartó Lisias XXII (los vendedores de trigo): ya sale en el juicio de 010 y en una misión de 304.
+- De paso: la bienvenida de «Metas» (276) saltaba en mitad de las lecciones del modo Clase; ya no.
+- Probado con el robot en los dos modos: todas las pistas, las cuatro deducciones de cada caso, el suceso, el secreto, el juicio, el final, el informe, el panel, el aviso de tiempo y continuar una partida. A todas las personas se llega andando. **No lo ha jugado nadie de principio a fin: las duraciones son previstas.** Sin traducir.
+
 ## v512 (24/12) · Fluidez en ordenadores modestos: carga de Roma, parones y relieves (propuesta 6)
 - **Medido sin pantalla, nivel bajo, en el contenedor de pruebas (no en el mini-PC).** Aquí no se pueden medir imágenes por segundo: la gráfica es simulada. Falta un informe de la prueba de rendimiento en el mini-PC.
 - **Carga de Roma, de 172 a 37-39 s la primera vez y a 26-28 s las siguientes** (Atenas, 35 → 33 y 24). `applyFlats` (001) gastaba 137 s: lanzaba 169 rayos por edificio contra ciudades enteras fundidas, triángulo a triángulo. Ahora `FLATX` reparte los triángulos en casillas de 3 m. Los 233 rellanos de Roma salen idénticos con los dos métodos. `?fx=0`, lo de antes.

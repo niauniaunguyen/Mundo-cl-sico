@@ -515,4 +515,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `506_las_tablas_quemadas.js` | 243 | LAS TABLAS QUEMADAS (24/12): EL GRAN MISTERIO (propuesta 3, modo Roma)  ·  ?gmi=0 lo apaga |
 | `507_treinta_con_memoria.js` | 324 | PROPUESTA 4: TREINTA PERSONAJES CON MEMORIA (24/12)  ·  ?prm=0 lo apaga |
 | `508_fluidez.js` | 26 | FLUIDEZ EN ORDENADORES MODESTOS (24/12, propuesta 6)  ·  ?flu=0 apaga lo de este módulo |
+| `509_episodio_casos.js` | 184 | EPISODIO DE 50 MINUTOS (25/12, propuesta 9): LOS DOS CASOS  ·  el motor está en 510 |
+| `510_episodio_50_minutos.js` | 158 | EPISODIO DE 50 MINUTOS (25/12, propuesta 9): EL MOTOR  ·  ?epi=0 lo apaga |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

@@ -38,6 +38,8 @@ El guion completo, con todos los diálogos y preguntas, está en `docs/guion_his
 
 ## 4. Propuestas de secuencia
 
+**Un episodio completo (30, 40 o 50 min).** Modo Clase → «Episodio completo». Encargo, investigación, juicio y final, con preguntas antes y después, debate e informe por alumno. En Atenas, «¿Quién es Pancleón?» (Lisias XXIII); en Roma, «La hija de Vital» (inspirado en las tablillas de Petronia Justa). El juego termina siempre dentro del tiempo elegido. El guion minuto a minuto, con las deducciones y lo que es real, está en el propio episodio («Guion para el docente») y se puede imprimir. Con `?episodio=1` al final de la dirección, el modo Clase entra directamente en él. Los tiempos son previstos: ningún grupo lo ha probado todavía.
+
 **A. Una sesión (50 min), 1.º ESO.** Modo Historia, capítulo 1 de Roma o de Atenas. Al terminar, cada alumno copia el recuadro «Lo que has aprendido» y responde: ¿qué personajes eran reales y cuáles inventados?
 
 **B. Cuatro sesiones, Cultura Clásica.** Modo Libre. Cada sesión, un tema: (1) religión: templos, Vesta, Eleusis; (2) mitos: cinco esferas de sueño a elegir; (3) espectáculos: teatro, anfiteatro, circo; (4) vida cotidiana: casa, boda, granja. Producto final: una guía turística de la ciudad «escrita por un viajero antiguo».
