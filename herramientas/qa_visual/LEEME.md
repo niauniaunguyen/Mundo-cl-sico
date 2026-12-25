@@ -60,3 +60,13 @@ Deja en `playtests/<fecha>_<hora>/` (no se sube a git):
 Detectores: `atascado` (no avanza con W ni retrocede con S), `bajo_el_suelo`, `fuera_del_mapa` (cayendo o lejos del centro del destino), `valor_imposible` (NaN, monedas negativas, hora fuera de 0-24, cámara rota), `caida_fps` (por debajo del 40 % de la mediana de la partida; los fps absolutos no valen sin pantalla), `ventana_atascada` (más de 45 s fuera del juego, o un viaje que no devuelve el control), `destino_equivocado`, `no_interactua` (delante de una estela o persona detectada, E no abre nada), `e_con_menu` y `error` (errores de la página).
 
 Para revisar: primero `anomalias.txt` y `registro.txt`, y solo después las capturas que nombran.
+
+## El robot de las misiones (`misiones.js`)
+```
+bash herramientas/pruebas/misiones_auto.sh             # las 67 misiones, los dos modos (unos 10 min)
+bash herramientas/pruebas/misiones_auto.sh destinos    # ¿se llega andando desde cada puerto a todas las estelas?
+node herramientas/qa_visual/misiones.js --modo roma --solo faro,arato --traza     # solo unas, con la traza
+```
+Acepta cada misión en el tablón, viaja, llega a cada sitio, falla una respuesta a propósito, cierra ventanas a destiempo (Esc, «Más tarde») y comprueba que la misión acaba y queda en «Repetir». Escribe `playtests/misiones_<modo>.txt/.json` y una captura de cada atasco.
+**Qué no hace:** no camina a tiempo real. Busca un camino con las colisiones del juego y salta al final. Los tres oficios (groma, horno, barco) los juega su propio robot, a velocidad triple. No opina sobre si algo se entiende o divierte.
+En `--destinos`, «cerrado» = no hay paso; «sin acabar» = se agotó el límite de casillas y hay que mirarlo a mano. Hay sitios que solo se alcanzan en barca (Antírrodos, el faro de Ostia, la orilla oeste de Tebas, el interior de Creta) y salen en la lista sin ser un fallo.

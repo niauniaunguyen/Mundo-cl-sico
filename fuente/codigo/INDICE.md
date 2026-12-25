@@ -116,7 +116,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `106_vida_en_el_mar_sw2.js` | 218 | VIDA EN EL MAR (SW2): periplo, barcos, viento y vela, tormentas, piratas, encuentros míticos, pecios y rumbos  |
 | `107_guia_de_navegacion.js` | 65 | GUÍA DE NAVEGACIÓN: flechas 3D alrededor de la barca hacia cada destino (Y para ocultarlas)<br>AGUA: oleaje animado, reflejo del cielo según el ángulo (Fresnel) y destellos del sol |
 | `108_roma.js` | 113 | ROMA: Sicilia (Siracusa y el Etna), Cerdeña (Caralis) y Córcega (Aleria) |
-| `109_roma.js` | 368 | ROMA: el resto de Italia, Sicilia y las provincias (año 80 d.C.) |
+| `109_roma.js` | 369 | ROMA: el resto de Italia, Sicilia y las provincias (año 80 d.C.) |
 | `110_roma.js` | 86 | ROMA: mapas de transición que unen a pie los destinos nuevos |
 | `111_roma.js` | 163 | ROMA: lo que les faltaba a los mapas nuevos — esferas de sueño, segunda misión del barquero, casas de Oriente<br>ROMA: capítulo extra del modo Historia — «Las historias de Tácito» (se ofrece al terminar la historia)<br>PROFESORADO Y PUBLICACIÓN: mapas visitados, informe ampliado, hoja de la clase y aviso de versión nueva |
 | `112_roma.js` | 45 | ROMA: casas propias de cada provincia y un tercer tema para los personajes nuevos |
@@ -141,7 +141,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `131_personas_no_carteles.js` | 89 | PERSONAS, NO CARTELES: memoria y fama, familias y acompañantes, pleitos, comer, la fuente, el calor |
 | `132_oficios_del_campo.js` | 209 | OFICIOS DEL CAMPO: quién vive y trabaja en el monte, el río, la costa y los caminos |
 | `133_modo_atencion.js` | 62 | MODO ATENCIÓN: QUÉ ESTÁ HACIENDO CADA PERSONA (campo, caminos y calle)<br>LLEGAR MIRANDO A ALGO: tras un viaje o un salto, si la cámara da contra una ladera, girar hacia lo despejado |
-| `134_tu_viaje_poco_a_poco.js` | 45 | TU VIAJE, POCO A POCO: las herramientas se abren por etapas, y una meta clara (el regreso) |
+| `134_tu_viaje_poco_a_poco.js` | 47 | TU VIAJE, POCO A POCO: las herramientas se abren por etapas, y una meta clara (el regreso) |
 | `136_camino_de_ilion.js` | 24 | EL CAMINO DE ILIÓN: de la playa del desembarco a la ciudad, por la llanura del Escamandro |
 | `137_sentarse_y_sombra.js` | 48 | SENTARSE: rodillas, posturas (banco, suelo, de rodillas), bancos de piedra y la sombra en verano |
 | `138_paisaje_sonoro.js` | 42 | PAISAJE SONORO Y MÚSICA DE AMBIENTE (todo sintetizado, sin archivos) |
@@ -308,7 +308,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `300_ariadna.js` | 57 | ARIADNA: HABLAR CON ELLA EN EL SUEÑO DE CNOSOS Y «EL DESTINO DE ARIADNA» (29/11) |
 | `301_orficos.js` | 101 | LOS ÓRFICOS: INFILTRARSE EN SUS MISTERIOS Y LAS ESFERAS DE SUS MITOS (29/11, modo Atenas) |
 | `302_dia_a_dia_libros.js` | 80 | EL DÍA A DÍA, CON LOS DOS LIBROS (29/11) |
-| `303_misiones_motor.js` | 121 | LAS 50 MISIONES: EL MOTOR (29/11) |
+| `303_misiones_motor.js` | 122 | LAS 50 MISIONES: EL MOTOR (29/11) |
 | `304_misiones_atenas.js` | 180 | LAS 50 MISIONES: MODO ATENAS (386 a.C.) (29/11) |
 | `305_misiones_roma.js` | 190 | LAS 50 MISIONES: MODO ROMA (80 d.C.) (29/11) |
 | `306_iberos_y_etruscos.js` | 136 | ÍBEROS Y ETRUSCOS (29/11) |
@@ -317,7 +317,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `309_chromebook_2.js` | 90 | CHROMEBOOKS, SEGUNDA RONDA (29/11) |
 | `310_esparta_pausanias.js` | 60 | ESPARTA: LO QUE FALTABA, CON PAUSANIAS (29/11) |
 | `311_chromebook_3.js` | 90 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
-| `312_mapas_fieles.js` | 163 | MAPAS FIELES: KIT Y PRIMERA TANDA (30/11)<br>PRIMERA TANDA: modo Atenas (386 a.C.) |
+| `312_mapas_fieles.js` | 166 | MAPAS FIELES: KIT Y PRIMERA TANDA (30/11)<br>PRIMERA TANDA: modo Atenas (386 a.C.) |
 | `313_mapas_fieles_2.js` | 74 | MAPAS FIELES: SEGUNDA TANDA (30/11, modo Atenas) |
 | `314_mapas_fieles_3.js` | 95 | MAPAS FIELES: TERCERA TANDA (30/11, modo Atenas) |
 | `315_mapas_fieles_roma.js` | 148 | MAPAS FIELES: MODO ROMA (80 d.C.), PRIMERA TANDA (30/11) |

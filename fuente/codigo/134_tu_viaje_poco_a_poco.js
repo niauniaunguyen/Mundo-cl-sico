@@ -12,7 +12,9 @@ const CAP_TX={atencion:['Mirar con atención','Mantén pulsado el clic derecho (
  foto:['Modo foto','Haz fotos del mundo antiguo y guárdalas.'],musica:['Música antigua','Escucha el epitafio de Seikilos, un himno délfico y los modos griegos.']};
 function capLvl(){if(!state)return 4;if(state.unlockAll)return 4;const L=(state.lessons||[]).length,S=typeof stepsDone==='function'?stepsDone():0,ST=STEPS().length,d=state.day||1,ch=(state.story&&state.story.done)||0;
   let l=1;if(S>=3||L>=1||ch>=1)l=2;if(S>=ST||L>=3||ch>=3)l=3;if(L>=6||d>=4||ch>=5)l=4;l=Math.max(l,state.capMax||1);state.capMax=l;return l;}
-function capOk(k){const n=CAP_FEAT[k];if(!n)return true;if(k==='horse'){try{const h=hz();if(h.own||h.q)return true;}catch(e){}}return capLvl()>=n;}
+function capOk(k){const n=CAP_FEAT[k];if(!n)return true;if(k==='horse'){try{const h=hz();if(h.own||h.q)return true;}catch(e){}}if(k==='time'&&capTime())return true;return capLvl()>=n;}
+// «Pasar unas horas» se abre también en cuanto hace falta (una misión que pide noche o día, o un temporal que cierra el puerto) y ya no se cierra
+function capTime(){if(!state)return false;if(state.capT)return true;let v=false;try{const s=miStep();v=!!s&&!!(s.night||s.day||s.k==='noturn');}catch(e){}try{v=v||wxK()==='tormenta';}catch(e){}if(v){state.capT=1;save();}return v;}
 function capWhy(n){const ro=MODE==='roma';if(state&&state.story)return{2:'al terminar el primer capítulo',3:'al terminar el tercer capítulo',4:'al terminar el quinto capítulo'}[n];
   return{2:'al completar 3 primeros pasos o aprender tu primera lección',3:'al aprender 3 lecciones o completar los primeros pasos',4:'al aprender 6 lecciones o pasar 4 días en '+(ro?'Roma':'Atenas')}[n];}
 function capNo(k){const T=CAP_TX[k];toast('<span class="label">Aún no · '+(T?T[0]:'')+'</span><br>Se abrirá '+capWhy(CAP_FEAT[k])+'.');}

@@ -2414,6 +2414,16 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v514 (25/12) · Un robot que termina las misiones (propuesta 10, los dos modos)
+- **`herramientas/qa_visual/misiones.js`** (y `herramientas/pruebas/misiones_auto.sh`): acepta cada una de las 67 misiones, viaja, comprueba que hay camino a pie hasta cada sitio, falla una respuesta a propósito, cierra ventanas a destiempo y mira que acabe. No camina a tiempo real: busca el camino con las colisiones del juego y salta al final. Con `--destinos` comprueba si se llega andando desde cada puerto a todas las estelas. Detalle en `herramientas/qa_visual/LEEME.md`.
+- **Lo que encontró y se arregló:**
+  1. **303 · unas 25 misiones no se podían terminar desde el 29 de noviembre.** En las de varias preguntas seguidas, al acertar la primera, los botones de la segunda salían desactivados (se apagaban después de pintarla). Ahora se apagan antes.
+  2. **303 · misión parada para siempre** si el aviso del último sitio visitado se cerraba con Esc, o si se guardaba ahí la partida. `miTick` avanza si ya están todos los sitios.
+  3. **109 y 145 · Corinto, Éfeso, Antioquía y Falasarna:** la llegada por tierra caía en el mar (costa al oeste y llegada a −0,72·R), sobre un islote del que no se salía, y desde el puerto no se alcanzaban sus estelas. Llevan `arr` en tierra firme. **Si se añade un destino con `coast:[-1,0]`, hay que ponerle `arr`.**
+  4. **312 `mfWall` · murallas sin hueco:** solo se abría la puerta si caía cerca del centro de un tramo. Ahora el muro se corta 7 m a cada lado de la puerta, entre sus dos torres. Se arreglan Lesbos, Milo, Rodas, Náucratis, Sición, Cime, Panticapeo e Itanos.
+  5. **134 `capTime` · misiones de noche al empezar la partida:** la tecla T («pasar unas horas») sigue cerrada hasta la etapa 2, y la misión (o el temporal) pedía usarla. Ahora se abre sola cuando un paso pide noche o día, o hay temporal, y no se vuelve a cerrar (`state.capT`). El aviso de «Todavía no» la recuerda.
+- **Sin tocar, por revisar** (estelas a las que el robot no llega a pie): `cef_tetrapolis` (en una cima cerrada por la pendiente) y `est_lago` (tapada) en Atenas; `ilerda_municipio`, `eme_anfiteatro`, `massilia_lucus`, cuatro de Praeneste (`pra_pozo`, `pra_fornici`, `pra_cortina`, `pra_tholos`), `pom_estabias` y `gal_tariquea` en Roma. Ninguna la pide una misión. Antírrodos, el faro de Ostia, la orilla oeste de Tebas y el interior de Creta salen también, pero quizá se llega en barca: no se ha comprobado.
+
 ## v513 (25/12) · Un episodio de 50 minutos para clase (propuesta 9, los dos modos)
 - **Módulos 509 (`EPX_CASO`, los dos casos) y 510 (`EPX`, el motor; prefijo `epx`; `?epi=0` lo apaga).** Dentro del modo Clase: tarjeta en el selector de lecciones, o `?episodio=1` en la dirección, que entra en él al pulsar «Clase». Partida en `state.clase.ep`.
 - **Fases:** cuatro preguntas sin corregir → encargo con cinemática (motor de 414) → investigación → un secreto que se cuenta o se calla → juicio (dos respuestas, cada una con dos pruebas, y lo más fuerte que hay en contra) → final → lo real y lo inventado → las mismas preguntas → debate → encuesta de 154 e informe.

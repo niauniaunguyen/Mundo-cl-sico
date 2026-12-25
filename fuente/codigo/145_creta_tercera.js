@@ -82,7 +82,7 @@ crDest({id:'itanos',pos:[26.26,35.26],links:[['zacro','itanos'],['praiso','itano
 // ================================================================ FALASARNA
 crDest({id:'falasarna',pos:[23.57,35.50],links:[['cidonia','falasarna']],label:'Falasarna',
  isl:{name:'Falasarna',gr:'ΦΑΛΑΣΑΡΝΑ',sub:'La ciudad del extremo oeste de Creta, con un puerto cerrado entre murallas.',R:420,H:22,seed:77.3,days:'dos días de camino hacia el oeste de Cidonia',fare:2,dir:[-1,0],coast:[-1,0],coastAt:0.3},
- cfg:{blobs:[[-40,-170,90,40],[200,-40,200,90],[200,240,200,80]],houses:16,spread:60,tx:40,tz:-60,tr:45,pads:[[-30,40,40]]},
+ cfg:{arr:[-20,150],blobs:[[-40,-170,90,40],[200,-40,200,90],[200,240,200,80]],houses:16,spread:60,tx:40,tz:-60,tr:45,pads:[[-30,40,40]]},
  steles:[['falasarna_puerto','El puerto entre murallas','ΛΙΜΗΝ','Los de Falasarna están excavando un puerto dentro de la ciudad: un estanque cerrado por murallas y torres, unido al mar por un canal. Las naves quedarán a salvo de las tormentas del oeste y de los enemigos.',CR3_SRC.falasarna],
   ['falasarna_trono','El trono de piedra','ΘΡΟΝΟΣ','En las rocas, frente al mar, hay un enorme sillón tallado. Nadie sabe para quién es.',CR3_SRC.falasarna],
   ['falasarna_piratas','¿Puerto o guarida?','ΛΗΙΣΤΑΙ','Los marinos de toda la costa dicen que en Falasarna se refugian barcos de piratas, y que los de aquí compran lo que roban. Los cretenses tienen fama de corsarios. Cuando los romanos conquisten Creta, cegarán el puerto con piedras.',{a:['Estrabón X 4, 9 y 13'],m:['P. de Souza, Piracy in the Graeco-Roman World (1999)'],n:['La conquista romana de Creta es del 69-67 a.C.']}],
