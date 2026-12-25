@@ -40,6 +40,8 @@ if(PRA80.on&&typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.praeneste){const o=SIMPLE
 Object.assign(OSTC,{pol:'#b7b0a0',lim:'#dcd4c2',leaf:'#56763c',rose:'#c4688a',mos:'#3e8686'});
 
 function praSt(I,id,name,gr,text,lx,lz,src){try{mfStele(id,name,gr,text,lx,lz,I,src);PRA80.steles++;}catch(e){PRA80.err='estela '+id+': '+String(e.message||e).slice(0,80);}}
+// huecos en los pretiles por donde se pasa a pie llano: el pie de las dos rampas cubiertas y su final, en el centro
+const PRA_OPEN=[[-58,24,6],[58,24,6],[0,10,6]];
 function praOnRamp(lx,lz,m){for(const[a,b,,,w]of PRA_RAMPS)if(ostSegD(lx,lz,a,b)<w/2+m)return true;return false;}
 // calzada que sigue el relieve, en trozos inclinados
 function praRoad(B,I,pts,w){OST80.roads.push({p:pts,w});for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/6)),ry=Math.atan2(b[0]-a[0],b[1]-a[1]);
@@ -47,12 +49,12 @@ function praRoad(B,I,pts,w){OST80.roads.push({p:pts,w});for(let i=0;i<pts.length
       B.bx('bas',(x0+x1)/2,(y0+y1)/2-0.02,(z0+z1)/2,w,0.3,l+0.3,ry,-Math.atan2(y1-y0,L/n));}}}
 // muro de contención: arriba, el nivel más alto de los dos lados más un pretil; abajo, el más bajo; con huecos donde pasa una rampa
 function praFace(B,I,ax,az,bx,bz,par,col,th,deco){const L=Math.hypot(bx-ax,bz-az),n=Math.ceil(L/6),ry=Math.atan2(bx-ax,bz-az),nx=(bz-az)/L,nz=-(bx-ax)/L;
-  for(let k=0;k<n;k++){const t0=k/n,t1=(k+1)/n,tm=(t0+t1)/2,px=ax+(bx-ax)*tm,pz=az+(bz-az)*tm;if(praOnRamp(px,pz,1.5))continue;
+  for(let k=0;k<n;k++){const t0=k/n,t1=(k+1)/n,tm=(t0+t1)/2,px=ax+(bx-ax)*tm,pz=az+(bz-az)*tm;if(praOnRamp(px,pz,1.5)||PRA_OPEN.some(o=>Math.hypot(px-o[0],pz-o[1])<o[2]))continue;
     const h1=terrainH(I.x+px+nx*7,I.z+pz+nz*7),h2=terrainH(I.x+px-nx*7,I.z+pz-nz*7),top=Math.max(h1,h2)+par,bot=Math.min(h1,h2)-1;if(top-bot<2)continue;
     B.bx(col,I.x+px,(top+bot)/2,I.z+pz,th,top-bot,L/n+0.1,ry);
     if(deco&&top-bot>5){const s=h1<h2?1:-1,fx=I.x+px+nx*s*(th/2+0.06),fz=I.z+pz+nz*s*(th/2+0.06),lo=Math.min(h1,h2);B.bx('dark',fx,lo+2.4,fz,0.12,3.4,L/n*0.5,ry);
       if(deco===2){for(const e of[-0.5,0.5])B.bx('lim',fx+nx*s*0.25+(bx-ax)/L*e*L/n,lo+(top-par-lo)/2,fz+nz*s*0.25+(bz-az)/L*e*L/n,0.6,top-par-lo,0.6,ry);}}
-    addSeg(I.x+ax+(bx-ax)*t0,I.z+az+(bz-az)*t0,I.x+ax+(bx-ax)*t1,I.z+az+(bz-az)*t1,th/2);}}
+    addBox(I.x+px,I.z+pz,th,L/n,ry);}}   /* antes, un segmento de extremos redondos (th/2 = 2-3 m) que tapaba los huecos de las escaleras */
 function praStairs(B,I,a,b,w){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),ry=Math.atan2(b[0]-a[0],b[1]-a[1]),n=Math.max(2,Math.round(L/1.6));
   for(let k=0;k<n;k++){const t=(k+0.5)/n,x=I.x+a[0]+(b[0]-a[0])*t,z=I.z+a[1]+(b[1]-a[1])*t,y=terrainH(x,z);B.bx('lim',x,y-0.25,z,w,0.7,L/n+0.05,ry);}
   for(const s of[-1,1]){const ox=Math.cos(ry)*s*(w/2+0.4),oz=-Math.sin(ry)*s*(w/2+0.4);for(let k=0;k<n;k++){const t=(k+0.5)/n,x=I.x+a[0]+(b[0]-a[0])*t+ox,z=I.z+a[1]+(b[1]-a[1])*t+oz,y=terrainH(x-ox,z-oz);B.bx('lim',x,y+0.5,z,0.8,1.2,L/n+0.05,ry);}}}

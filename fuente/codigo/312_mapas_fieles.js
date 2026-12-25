@@ -116,7 +116,7 @@ MF.cnido={mode:'atenas',site:[180,40,22],
 // ---- SAMOTRACIA (isla): el santuario de los Grandes Dioses, todavía sencillo
 MF.samotracia={mode:'atenas',temple:null,site:[90,-120,26],
  build(I){const s=mfW(I,90,-120);{const g=grp(s[0],terrainH(s[0],s[1]),s[1],0);const r=new THREE.Mesh(new THREE.DodecahedronGeometry(3.5,0),mfMat('#6a5a6a'));r.scale.set(1.4,0.6,1);r.position.y=1;g.add(r);addCirc(s[0],s[1],4);}
-  mfBuilding(I,110,-150,14,10,5,0,'Sala de iniciación','#cfc4ae');mfWall(I,[[-160,-60],[-80,-160],[20,-170],[-40,-30]],{h:5});
+  mfBuilding(I,110,-150,14,10,5,0,'Sala de iniciación','#cfc4ae');mfWall(I,[[-160,-60],[-80,-160],[20,-170],[-40,-30]],{h:5,gates:[[-100,-45]]});
   mfStele('sam_grandes','Los Grandes Dioses','ΜΕΓΑΛΟΙ ΘΕΟΙ','En este valle, junto a una roca sagrada, se celebran los misterios de los Grandes Dioses, a los que los griegos llaman Cabiros. Los iniciados prometen protección en el mar. Heródoto dice que el que ha sido iniciado aquí sabe por qué los atenienses hacen las estatuas de Hermes con el falo erecto. Por ahora el santuario es sencillo: los grandes edificios de mármol (el Hieron, el Arsinoeion, la Victoria alada) se harán en los siglos siguientes.',70,-100,I,A_(['Heródoto II 51','Aristófanes, La paz 277-278'],['K. Lehmann, Samothrace. A Guide (6.ª ed. 1998)'],['Lo monumental del santuario es posterior al 340.']));}};
 // ---- TASOS (isla): murallas con puertas esculpidas, ágora, Heracleo y teatro
 MF.tasos={mode:'atenas',site:[90,-110,24],tx:-20,tz:60,pads:[[-20,-30,28],[-110,-110,20]],
@@ -140,7 +140,7 @@ MF.itaca={mode:'atenas',site:[-80,-120,20],
   mfStele('ita_trpodes','La cueva de los trípodes','ΣΠΗΛΑΙΟΝ','En una cueva junto a la bahía de Polis se dejan desde hace siglos trípodes de bronce como ofrenda; los itacenses veneran aquí a las ninfas y a Ulises. En la Odisea (XIII 13-22 y 363-371) los feacios regalan trípodes a Ulises y él los esconde en una cueva de las ninfas al volver a casa. En 1930 se encontraron allí doce trípodes de los siglos IX-VIII a.C.',-100,-20,I,A_(['Odisea XIII 13-22 y 363-371'],['S. Benton, «Excavations in Ithaca III», BSA 35 (1934-35)']));}};
 // ---- CEFALENIA (isla): las cuatro ciudades
 MF.cefalonia={mode:'atenas',site:[90,-110,22],
- build(I){mfWall(I,[[-180,-60],[-120,-140],[-60,-60],[-120,10]],{h:5});
+ build(I){mfWall(I,[[-180,-60],[-120,-140],[-60,-60],[-120,10]],{h:5,gates:[[-90,-25],[-150,-25]]});
   mfStele('cef_tetrapolis','Las cuatro ciudades','ΤΕΤΡΑΠΟΛΙΣ','Cefalenia no es una ciudad sino cuatro: Same, Pale, Cranios y Pronos. Tucídides las cuenta como aliadas de Atenas en la guerra. En lo alto del monte Eno, cubierto de abetos, está el santuario de Zeus Eneso. En la Ilíada, los cefalenios son súbditos de Ulises.',-120,-50,I,A_(['Tucídides II 30','Ilíada II 631-637','Estrabón X 2, 13-15']));}};
 // ---- LÉUCADE: el canal de los corintios y el salto de la roca blanca
 MF.leucade={mode:'atenas',site:[100,-120,24],
@@ -161,5 +161,5 @@ MF.opunte={mode:'atenas',site:[60,-130,20],
   mfStele('opu_doncellas','Las doncellas locrias','ΛΟΚΡΙΔΕΣ','Por el sacrilegio de Áyax el menor, que arrancó a Casandra del altar de Atenea en Troya, los locrios envían desde hace siglos dos doncellas a Ilión cada año, como castigo. Allí viven barriendo el templo de Atenea; los troyanos intentan matarlas si las cogen al entrar.',-40,-40,I,A_(['Eneas el Táctico 31, 24','Polibio XII 5','Estrabón XIII 1, 40']));}};
 // ---- ANFISA y DÓRIDE: un poco más
 MF.anfisa={mode:'atenas',site:[100,-90,22],build(I){mfWall(I,[[-100,-160],[40,-170],[60,-40],[-110,-40]],{h:6,gates:[[-110,-100]]});}};
-MF.doride={mode:'atenas',site:[80,-120,22],build(I){mfWall(I,[[-60,-60],[30,-70],[40,10],[-60,20]],{h:4,noTowers:true});}};
+MF.doride={mode:'atenas',site:[80,-120,22],build(I){mfWall(I,[[-60,-60],[30,-70],[40,10],[-60,20]],{h:4,noTowers:true,gates:[[-10,15]]});}};
 mfHook();

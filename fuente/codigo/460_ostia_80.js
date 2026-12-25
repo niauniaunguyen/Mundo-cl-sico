@@ -83,15 +83,16 @@ function ostPorticus(B,I,lx,lz,w,d,h,gs){const x=I.x+lx,z=I.z+lz,gy=ostGY(x,z,w,
     const nc=Math.floor(len/4);for(let i=0;i<=nc;i++){const u=-len/2+dep+i*(len-2*dep)/nc;try{if(ax)addColumn(x+s*(off-dep),gy,z+u,0.34,h-0.2,0,'doric');else addColumn(x+u,gy,z+s*(off-dep),0.34,h-0.2,0,'doric');}catch(e){}}}
   ostOcc(lx,lz,w,d);return gy;}
 // las murallas republicanas: sillares de toba, torres cuadradas, tres puertas con arco
-function ostWalls(B,I,P,gates){const h=7,th=2.4,gap=5;
+// una puerta puede caer justo en una esquina: entonces se cortan los dos tramos y no se pone la torre de esquina (antes la puerta se perdía: Paestum quedó cerrada)
+function ostWalls(B,I,P,gates){const h=7,th=2.4,gap=5,arc=new Set();
   for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L,cuts=[];
-    for(const g of gates){const t=((g.x-a[0])*ux+(g.z-a[1])*uz);if(t>0&&t<L&&ostSegD(g.x,g.z,a,b)<3)cuts.push([t-gap,t+gap,g]);}cuts.sort((p,q)=>p[0]-q[0]);
+    for(const g of gates){const t=((g.x-a[0])*ux+(g.z-a[1])*uz);if(ostSegD(g.x,g.z,a,b)<3)cuts.push([Math.max(0,t-gap),Math.min(L,t+gap),g,t]);}cuts.sort((p,q)=>p[0]-q[0]);
     const spans=[];let t0=0;for(const c of cuts){spans.push([t0,c[0]]);t0=c[1];}spans.push([t0,L]);
-    for(const[s0,s1]of spans){const n=Math.max(1,Math.ceil((s1-s0)/18));for(let k=0;k<n;k++){const p0=s0+(s1-s0)*k/n,p1=s0+(s1-s0)*(k+1)/n,ax=I.x+a[0]+ux*p0,az=I.z+a[1]+uz*p0,bx=I.x+a[0]+ux*p1,bz=I.z+a[1]+uz*p1,mx=(ax+bx)/2,mz=(az+bz)/2;
+    for(const[s0,s1]of spans){if(s1-s0<0.2)continue;const n=Math.max(1,Math.ceil((s1-s0)/18));for(let k=0;k<n;k++){const p0=s0+(s1-s0)*k/n,p1=s0+(s1-s0)*(k+1)/n,ax=I.x+a[0]+ux*p0,az=I.z+a[1]+uz*p0,bx=I.x+a[0]+ux*p1,bz=I.z+a[1]+uz*p1,mx=(ax+bx)/2,mz=(az+bz)/2;
         const gy=Math.min(terrainH(ax,az),terrainH(bx,bz),terrainH(mx,mz)),ry=Math.atan2(ux,uz);B.bx('tuf',mx,gy+h/2-1,mz,th,h+2,p1-p0+0.2,ry);B.bx('tuf',mx,gy+h+0.2,mz,th+0.5,0.4,p1-p0+0.2,ry);addSeg(ax,az,bx,bz,th/2);}}
-    for(const c of cuts){const g=c[2],gx=I.x+g.x,gz=I.z+g.z,gy=terrainH(gx,gz),ry=Math.atan2(ux,uz);for(const s of[-1,1]){const tx=gx+ux*s*(gap+3),tz=gz+uz*s*(gap+3);B.bx('tuf',tx,gy+(h+3)/2-1,tz,7,h+5,6,ry);addCirc(tx,tz,3.6);}
-      B.bx('tuf',gx,gy+h-0.2,gz,th+0.6,2.6,gap*2+0.4,ry);}   // el arco de la puerta (se pasa por debajo)
-    if(i>0){const tx=I.x+a[0],tz=I.z+a[1],gy=terrainH(tx,tz);B.bx('tuf',tx,gy+(h+2)/2-1,tz,6,h+4,6,Math.atan2(ux,uz));addCirc(tx,tz,3.4);}}}
+    for(const c of cuts){const g=c[2],gx=I.x+g.x,gz=I.z+g.z,gy=terrainH(gx,gz),ry=Math.atan2(ux,uz);for(const s of[-1,1]){if(s<0?c[3]<3:c[3]>L-3)continue;const tx=gx+ux*s*(gap+3),tz=gz+uz*s*(gap+3);B.bx('tuf',tx,gy+(h+3)/2-1,tz,7,h+5,6,ry);addCirc(tx,tz,3.6);}
+      if(!arc.has(g)){arc.add(g);B.bx('tuf',gx,gy+h-0.2,gz,th+0.6,2.6,gap*2+0.4,ry);}}   // el arco de la puerta (se pasa por debajo)
+    if(i>0&&!gates.some(g=>Math.hypot(g.x-a[0],g.z-a[1])<6)){const tx=I.x+a[0],tz=I.z+a[1],gy=terrainH(tx,tz);B.bx('tuf',tx,gy+(h+2)/2-1,tz,6,h+4,6,Math.atan2(ux,uz));addCirc(tx,tz,3.4);}}}
 // tumbas de la necrópolis: columbarios de ladrillo, altares y tambores
 function ostTomb(B,I,lx,lz,kind,face){const x=I.x+lx,z=I.z+lz,gy=terrainH(x,z);
   if(kind===0){B.bx('brk',x,gy+2.0,z,5,5,4.6);ostRoof(B,x,gy+4.5,z,5,4.6,'brk');B.bx('mar',x,gy+3.3,z+face*2.34,1.6,0.8,0.1);B.bx('dark',x,gy+1.1,z+face*2.34,1,2,0.1);addBox(x,z,5,4.6,0);ostOcc(lx,lz,5,4.6);}

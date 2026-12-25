@@ -467,9 +467,9 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `457_graficos_u.js` | 117 | GRÁFICOS U (19/12): diez retoques baratos que no estaban |
 | `458_optimizacion_u.js` | 95 | OPTIMIZACIÓN U (19/12): lo que quedaba de la revisión de la v453, medido antes de tocar |
 | `459_personajes_historicos_u.js` | 245 | PERSONAJES HISTÓRICOS U (19/12): diez más en cada modo |
-| `460_ostia_80.js` | 235 | OSTIA EN EL AÑO 80 d.C. (19/12)  ·  ?ost80=0 vuelve a la Ostia anterior |
+| `460_ostia_80.js` | 236 | OSTIA EN EL AÑO 80 d.C. (19/12)  ·  ?ost80=0 vuelve a la Ostia anterior |
 | `461_tibur_80.js` | 147 | TÍBUR EN EL AÑO 80 d.C. (20/12)  ·  ?tib80=0 vuelve al Tíbur anterior |
-| `462_praeneste_80.js` | 172 | PRENESTE EN EL AÑO 80 d.C. (20/12)  ·  ?pra80=0 vuelve a la Preneste anterior |
+| `462_praeneste_80.js` | 174 | PRENESTE EN EL AÑO 80 d.C. (20/12)  ·  ?pra80=0 vuelve a la Preneste anterior |
 | `463_nemi_80.js` | 94 | EL SANTUARIO DE DIANA EN NEMI, AÑO 80 d.C. (20/12)  ·  ?nem80=0 vuelve al Nemi anterior |
 | `464_capua_80.js` | 118 | CAPUA EN EL AÑO 80 d.C. (20/12)  ·  ?cap80=0 vuelve a la Capua anterior |
 | `465_cumas_80.js` | 157 | CUMAS Y BAYAS EN EL AÑO 80 d.C. (20/12)  ·  ?cum80=0 vuelve al mapa anterior |

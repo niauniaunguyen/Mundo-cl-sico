@@ -2414,6 +2414,14 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v515 (25/12) · Estelas a las que no se llegaba (en curso)
+- Movidas a tierra firme: `est_lago`, `gal_tariquea` (y el saladero) y el bosque de Massilia, que estaban bajo el agua. Puertas en las murallas sin ninguna: Cefalenia, Samotracia y la Dóride (312).
+- Preneste (462): los pretiles tapaban las escaleras y las dos rampas cubiertas; ahora se sube hasta el templo redondo (`PRA_OPEN`, `addBox`).
+- Paestum estaba cerrada: `ostWalls` (460) descartaba las puertas que caían en una esquina. Corregido en la función, que usan 18 ciudades.
+- `ilerda_municipio`, `eme_anfiteatro` y `pom_estabias` ya eran alcanzables: el robot se quedaba corto.
+- `misiones.js --destinos` recorre ahora casillas de 1,5 m y pide llegar a 6 m; ya no hay `--limite`.
+- Comprobado: los nueve destinos de las estelas y sus vecinos. **Falta** el barrido completo tras el arreglo de `ostWalls` (Paestum incluida) y mirar Creta (29 estelas sin acceso a pie desde su puerto).
+
 ## v514 (25/12) · Un robot que termina las misiones (propuesta 10, los dos modos)
 - **`herramientas/qa_visual/misiones.js`** (y `herramientas/pruebas/misiones_auto.sh`): acepta cada una de las 67 misiones, viaja, comprueba que hay camino a pie hasta cada sitio, falla una respuesta a propósito, cierra ventanas a destiempo y mira que acabe. No camina a tiempo real: busca el camino con las colisiones del juego y salta al final. Con `--destinos` comprueba si se llega andando desde cada puerto a todas las estelas. Detalle en `herramientas/qa_visual/LEEME.md`.
 - **Lo que encontró y se arregló:**
@@ -2423,7 +2431,7 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   4. **312 `mfWall` · murallas sin hueco:** solo se abría la puerta si caía cerca del centro de un tramo. Ahora el muro se corta 7 m a cada lado de la puerta, entre sus dos torres. Se arreglan Lesbos, Milo, Rodas, Náucratis, Sición, Cime, Panticapeo e Itanos.
   5. **134 `capTime` · misiones de noche al empezar la partida:** la tecla T («pasar unas horas») sigue cerrada hasta la etapa 2, y la misión (o el temporal) pedía usarla. Ahora se abre sola cuando un paso pide noche o día, o hay temporal, y no se vuelve a cerrar (`state.capT`). El aviso de «Todavía no» la recuerda.
   6. **404 `fljCopy` · columnas que desaparecían en los niveles bajo y medio (desde el 15/12):** el fondo lejano calculaba mal la distancia de las piezas repetidas cuya esfera ya está en coordenadas del mundo (`chunked()` y las sencillas de 311), las mandaba al fondo estando cerca y allí se recortaban: el Artemision de Éfeso tenía el tejado en el aire. Ahora la esfera sale de los vértices de una copia. Comprobado solo en Éfeso, nivel bajo; no se ha vuelto a medir el rendimiento.
-- **Sin tocar, por revisar** (estelas a las que el robot no llega a pie): `cef_tetrapolis` (en una cima cerrada por la pendiente) y `est_lago` (tapada) en Atenas; `ilerda_municipio`, `eme_anfiteatro`, `massilia_lucus`, cuatro de Praeneste (`pra_pozo`, `pra_fornici`, `pra_cortina`, `pra_tholos`), `pom_estabias` y `gal_tariquea` en Roma. Ninguna la pide una misión. Antírrodos, el faro de Ostia, la orilla oeste de Tebas y el interior de Creta salen también, pero quizá se llega en barca: no se ha comprobado.
+- Las 11 estelas a las que el robot no llegaba: ver v515.
 
 ## v513 (25/12) · Un episodio de 50 minutos para clase (propuesta 9, los dos modos)
 - **Módulos 509 (`EPX_CASO`, los dos casos) y 510 (`EPX`, el motor; prefijo `epx`; `?epi=0` lo apaga).** Dentro del modo Clase: tarjeta en el selector de lecciones, o `?episodio=1` en la dirección, que entra en él al pulsar «Clase». Partida en `state.clase.ep`.

@@ -1,6 +1,6 @@
 // EL ROBOT DE LAS MISIONES (propuesta 10): acaba todas las misiones del tablón (motor 303) por la misma interfaz que quien juega.
 // uso: node misiones.js --modo roma|atenas [--parte 1/2] [--solo id,id] [--sin-andar] [--traza]     (con el servidor en el puerto 8386)
-//      node misiones.js --modo roma --destinos [--solo id] [--limite 300000]     ¿se llega andando desde cada puerto a todas las estelas de su destino?
+//      node misiones.js --modo roma --destinos [--solo id]     ¿se llega andando desde cada puerto a todas las estelas de su destino?
 // Por cada misión: abre el tablón, pulsa «Aceptar» y «Empezar» y va paso a paso:
 //   go / visit / noturn  si está en otro destino comprueba que un barquero o un cochero lo ofrece y viaja (sail); después busca un camino
 //                        a pie desde donde llega, casilla a casilla y con tryMove (choques y cuestas de verdad), hasta el radio del objetivo.
@@ -35,14 +35,16 @@ const DENTRO=`window.__mr=(()=>{
   if(!res)res={ok:false,por:'cerrado'};res.n=n;res.recto=Math.round(D0);if(!res.ok){res.cerca=Math.round(best.d);res.bx=Math.round(best.x);res.bz=Math.round(best.z);}return res;}
  function poner(x,z){player.x=x;player.z=z;player.feet=floorAt(x,z);player.camY=player.feet+player.eye;player.vy=0;}
  const isl=x=>{const I=islandOf(x);return I?I.id:'atenas';};
- // ¿se llega andando desde un puerto a todas las estelas de su destino? casillas de 3 m, hacia la que falta más cerca
- const inunda=(S,W)=>{const st=3,V=new Set([0]),k=(i,j)=>i*20011+j;let H=[[0,0,S.x,S.z,floorAt(S.x,S.z)]],falta=W.slice(),n=0;while(H.length&&falta.length&&n<(window.__lim||90000)){
-  // por capas hacia la que falta más cerca
-  const T=falta[0];H.sort((a,b)=>Math.hypot(b[2]-T.x,b[3]-T.z)-Math.hypot(a[2]-T.x,a[3]-T.z));const lote=H.splice(-60);for(const[i,j,x,z,y]of lote){n++;falta=falta.filter(q=>Math.hypot(q.x-x,q.z-z)>14);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){if(V.has(k(i+a,j+b)))continue;player.x=x;player.z=z;player.feet=y;const X=S.x+(i+a)*st,Z=S.z+(j+b)*st;let ant=99;for(let m=0;m<14;m++){const e=Math.hypot(X-player.x,Z-player.z);if(e<.5||e>ant-.02&&m>3)break;ant=e;const u=Math.min(1,.75/e);tryMove(player.x+(X-player.x)*u,player.z+(Z-player.z)*u);player.feet=floorAt(player.x,player.z);}if(Math.hypot(X-player.x,Z-player.z)>1)continue;V.add(k(i+a,j+b));H.push([i+a,j+b,player.x,player.z,player.feet]);}}
-  if(n>6000&&!falta.r){const f=falta.slice();f.r=1;if(performance.now()-S.t>(window.__lim?40000:9000))break;}}return [falta,n,H.length];};
+ // ¿se llega andando desde un puerto a todas las estelas de su destino?
+ // casillas de 1,5 m; se para al alcanzar todas (a menos de 6 m) o al recorrer todo lo que se puede pisar
+ const inunda=(P,W,I)=>{const st=1.5,K=(i,j)=>(i+2000)*4096+j+2000,y0=floorAt(P.x,P.z),V=new Set([K(0,0)]),Q=[[0,0,P.x,P.z,y0]],T=performance.now(),R=Math.max(560,I.R*1.35,...W.concat(P).map(w=>150+Math.max(Math.abs(w.x-I.x),Math.abs(w.z-I.z))));let q=0,falta=W.slice();
+  for(;q<Q.length&&falta.length&&performance.now()-T<60000;q++){const[i,j,x,z,y]=Q[q];Q[q]=0;for(let k=falta.length;k--;)if(Math.hypot(falta[k].x-x,falta[k].z-z)<6)falta.splice(k,1);
+   for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const kk=K(i+a,j+b);if(V.has(kk))continue;const X=P.x+(i+a)*st,Z=P.z+(j+b)*st;if(Math.abs(X-I.x)>R||Math.abs(Z-I.z)>R)continue;player.x=x;player.z=z;player.feet=y;
+    for(let n=0;n<3;n++){tryMove(player.x+(X-player.x)/(3-n),player.z+(Z-player.z)/(3-n));player.feet=floorAt(player.x,player.z);}if(Math.hypot(X-player.x,Z-player.z)>.5)continue;V.add(kk);Q.push([i+a,j+b,player.x,player.z,player.feet]);}}
+  return [falta,q,Q.length-q];};
  const porIsla=()=>{const G={};for(const p of PLACES){const I=islandOf(p.x),k=I?I.id:'atenas';(G[k]=G[k]||[]).push(p);}return G;};
  return {vis,camino,poner,isl,destinos:()=>JSON.stringify(Object.keys(porIsla()).filter(k=>k!=='atenas')),
-  destino:k=>{const W=porIsla()[k],o=[];for(const pk of [k,k+'_n']){const P=PORTS[pk];if(!P)continue;const[f,n,h]=inunda({x:P.x,z:P.z,t:performance.now()},W);if(f.length)o.push(pk+' ('+n+' casillas'+(h?', sin acabar':', cerrado')+') faltan '+f.length+' de '+W.length+': '+f.map(q=>q.id).join(', '));}return o.join(' // ');},
+  destino:k=>{const W=porIsla()[k],o=[];for(const pk of [k,k+'_n']){const P=PORTS[pk];if(!P)continue;const[f,n,h]=inunda(P,W,ISLANDS.find(i=>i.id===k));if(f.length)o.push(pk+' ('+n+' casillas'+(h?', sin acabar':', cerrado')+') faltan '+f.length+' de '+W.length+': '+f.map(q=>q.id).join(', '));}return o.join(' // ');},
   lista:()=>JSON.stringify(MI.L.filter(miOk).map(m=>[m.id,m.t,m.steps.length])),
   est:()=>{const s=miStep(),z=miz();let at=null,r=0;if(s){let q=s;if(s.k==='visit')q=s.list.find((v,i)=>!z.got[i])||{};const p=miAt(q.at);at=p?[p.x,p.z]:null;r=s.k==='visit'?(q.r||s.r||14):s.k==='noturn'?(s.r||8):(s.r||12);}
    return JSON.stringify({ui,act:z.act,st:z.st,k:s&&s.k,at,r,lugar:s&&(typeof s.at==='string'?s.at:s.k==='visit'?String((s.list.find((v,i)=>!z.got[i])||{}).at).slice(0,40):''),night:!!(s&&s.night),day:!!(s&&s.day),esNoche:miNight(),
@@ -78,7 +80,7 @@ const DENTRO=`window.__mr=(()=>{
  // lo que se cruce por delante (tarjetas de nivel, avisos con diálogo) se cierra y se anota
  const limpia=async R=>{for(let i=0;i<6;i++){const s=await est();if(s.lv){await p.evaluate(()=>document.querySelector('#lvup button').click());R.cruces.push('tarjeta de nivel');await W(400);continue;}if(s.dlg&&s.ui==='dialog'){R.cruces.push(s.nom+' · '+s.tit);await ev('closeDialog()');await W(300);continue;}if(s.ov)return s;if(s.ui!=='play'){R.cruces.push('ui '+s.ui);await ev("document.querySelectorAll('.eduX').forEach(b=>b.click());if(ui!=='voyage')ui='play'");await W(400);continue;}return s;}return est();};
  const espera=async(f,ms)=>{const t=Date.now();let s;while(Date.now()-t<ms){s=await est();if(f(s))return s;await W(200);}return null;};
- if(A.includes('--destinos')){const D=JSON.parse(await ev('window.__mr.destinos()'));let n=0;await ev("ui='edu'");if(A.includes('--limite'))await ev('window.__lim='+(+A[A.indexOf('--limite')+1]));for(const k of D){if(SOLO&&!SOLO.split(',').includes(k))continue;n++;const r=await ev("window.__mr.destino('"+k+"')");if(r)log('✘ '+r);else if(n%15===0)log('… '+n+'/'+D.length);await W(30);}log('FIN '+n+' destinos · '+Math.round((Date.now()-t0)/1000)+' s');await p.browser_.close();return;}
+ if(A.includes('--destinos')){const D=JSON.parse(await ev('window.__mr.destinos()'));let n=0;await ev("ui='edu'");for(const k of D){if(SOLO&&!SOLO.split(',').includes(k)||D.indexOf(k)%PN!==PI-1)continue;n++;const r=await ev("window.__mr.destino('"+k+"')");if(r)log('✘ '+r);else if(n%15===0)log('… '+n+'/'+D.length);await W(30);}log('FIN '+n+' destinos · '+Math.round((Date.now()-t0)/1000)+' s');await p.browser_.close();return;}
  let L=JSON.parse(await ev('window.__mr.lista()'));const total=L.length;if(SOLO)L=L.filter(m=>SOLO.split(',').includes(m[0]));else L=L.filter((m,i)=>i%PN===PI-1);
  log('misiones en este modo: '+total+' · en esta parte: '+L.length);const RES=[];
  for(const[id,t,n]of L){const R={id,t,pasos:n,ok:false,problemas:[],cruces:[],a_pie:[]},t1=Date.now(),mal=s=>{if(!R.problemas.includes(s))R.problemas.push(s);};
