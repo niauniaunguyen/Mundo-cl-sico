@@ -74,7 +74,7 @@ function raceEnd(res){if(!RACE.on)return;RACE.on=false;const ov=$('race3d');if(o
   const txt=res==='skip'?'<p>Abandonas la carrera.</p>':D.after(G,res);const back=()=>{closeDialog();fzGo('Vuelves…','',()=>{const R0=RACE.ret;if(R0)fzPut(R0.x,R0.z,R0.yaw);RACE.apples.forEach(a=>scene.remove(a));RACE.apples=[];});};
   const one=casaOpen(MODE==='roma'?'C':'Α',res==='win'?D.winT:res==='fail'?D.failT:'Carrera abandonada',D.title),B=$('dBody');B.innerHTML=txt;
   if(res!=='win')one('Repetir la carrera',()=>{closeDialog();race3d(D);},'quiz');one('Volver',back,res==='win'?'quiz':'');$('dialog').hidden=false;}
-addEventListener('keydown',e=>{if(!RACE.on||ui!=='play')return;if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)RACE.thr=true;}},true);
+tecla('carrera',60,'keydown',e=>{if(!RACE.on||ui!=='play')return;if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)RACE.thr=true;}},true);
 // ======================================================== 2. LÓGOS: GORGIAS (Atenas) Y LOS CENTÚNVIROS (Roma)
 function gorgiasAct(){const f=finz(),ro=false;void ro;
   const one=casaOpen('Γ','Gorgias de Leontinos','Sofista y maestro de retórica · casi cien años'),B=$('dBody');

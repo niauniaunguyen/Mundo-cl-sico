@@ -38,7 +38,7 @@ function czShot(w){return new Promise(res=>{requestAnimationFrame(()=>{requestAn
 async function czReport(){const img=await czShot(560),prev=ui;const o=eduOverlay('czBox','Avisar de un fallo','<p>Escribe qué ves mal (por ejemplo: «este hombre atraviesa la pared»). Se guarda con una foto y el sitio exacto.</p><textarea id="czTx" rows="4" style="width:100%;font:inherit"></textarea><div id="czO" style="margin-top:8px"></div>'+(img?'<img src="'+img+'" style="max-width:100%;margin-top:8px;border-radius:6px">':''));
   setTimeout(()=>{try{$('czTx').focus();}catch(e){}},50);
   $('czO').appendChild(mgBtn('Guardar el aviso',()=>{const e=czAdd('aviso_manual',$('czTx').value.trim()||'(sin nota)','m|'+Date.now());if(img){CZ.imgs.push({t:e.t,img});e.img=1;}czSave();o.remove();ui='play';toast('Fallo anotado ('+CZ.log.length+' en el registro). Descárgalo en Esc → Partida → Cazar fallos.');}));}
-addEventListener('keydown',e=>{if(e.code==='F8'){e.preventDefault();if(typeof ui!=='undefined'&&ui==='play')czReport();}});
+tecla('fallos',20,'keydown',e=>{if(e.code==='F8'){e.preventDefault();if(typeof ui!=='undefined'&&ui==='play')czReport();}});
 // ---------------------------------------------------------------- 2. revisión de destinos, por tandas
 function czDests(){const L=[{id:'ciudad',name:MODE==='roma'?'Roma':'Atenas'}];try{for(const I of ISLANDS)L.push({id:I.id,name:I.name||I.id});}catch(e){}return L;}
 function czGoDest(id){const P=player;if(id==='ciudad'){const A=PLACES.find(q=>/^(agora|foro|forum)/i.test(q.id))||PLACES[0];P.x=A.x+15;P.z=A.z+15;P.yaw=Math.atan2(P.x-A.x,P.z-A.z);P.pitch=0.05;return true;}
@@ -85,7 +85,7 @@ async function czBot(min,quiet){if(CZ.bot||CZ.audit)return;const B=CZ.bot={quiet
       else if(now-B.lastMv>2500){B.acts.atascos++;czAdd('atasco','El jugador automático no puede avanzar hacia '+(B.tgt.npc&&B.tgt.npc.data?B.tgt.npc.data.name:'un punto'),'bot|'+Math.round(P.x/8)+','+Math.round(P.z/8));keys.jump=true;await rndWait(300);keys.jump=false;B.tgt=null;B.lastMv=now;}}}
   catch(e){czAdd('error','jugador automático: '+(e&&e.message||e));}
   stop();const acts=B.acts;CZ.bot=null;rndBanner('');if(B.quiet){try{autoEnd(acts);}catch(e){}}else czPanel('<p><b>Jugador automático terminado</b>: '+acts.andar+' paseos, '+acts.hablar+' conversaciones, '+acts.menus+' menús, '+acts.viajes+' viajes, '+acts.atascos+' atascos.</p>');}
-addEventListener('keydown',e=>{if(e.code==='F9'&&CZ.bot){CZ.bot=null;window.__spd=1;}});
+tecla('robot',20,'keydown',e=>{if(e.code==='F9'&&CZ.bot){CZ.bot=null;window.__spd=1;}});
 // ---------------------------------------------------------------- informe y panel
 function czHTML(){const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),A=czAudLoad(),im={};for(const q of CZ.imgs)im[q.t]=q.img;
   const K={error:'Error interno',consola:'Error en la consola',aviso:'Aviso',fps:'FPS bajos',atasco:'Atasco',suelo:'Bajo el suelo',gente:'Gente hundida/flotando',interfaz:'Interfaz bloqueada',aviso_manual:'Aviso tuyo (F8)'};

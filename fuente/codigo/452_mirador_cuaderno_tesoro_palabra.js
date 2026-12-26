@@ -42,7 +42,7 @@ QJ.h.mir=function(a){if(MIRS.on)return;const D=mirD(),sp=D.spots[+a];if(!sp)retu
     if(best){const nk=mirKey()+':'+best.id;if(!got.has(best.id)){got.add(best.id);if(!z.seen[nk]){z.seen[nk]=1;W11.n.mir=(W11.n.mir||0)+1;}try{sfxTap();}catch(_){}}
       lab.innerHTML='<b>'+best.name+'</b> · '+Math.round(Math.hypot(best.x-player.x,best.z-player.z))+' m<br><span style="opacity:.85;font-size:13px">'+mirTxt(best)+'</span>';}
     MIRS.raf=requestAnimationFrame(step);};
-  addEventListener('keydown',function k(ev){if(ev.code==='Escape'&&MIRS.on){removeEventListener('keydown',k,true);stop();}},true);MIRS.raf=requestAnimationFrame(step);
+  tecla('mirador',62,'keydown',function k(ev){if(ev.code==='Escape'&&MIRS.on){ev.preventDefault();ev.stopPropagation();teclaFuera('keydown',k,true);stop();}},true);MIRS.raf=requestAnimationFrame(step);
   if(Object.keys(z.spots).length===0)hjQ('so',1,'contemplar la ciudad');};
 function mirKey(){return hjRO()?'R':'A';}
 {const f=drawMap;drawMap=function(){const r=f.apply(this,arguments);try{if(!W11_OFF&&state&&state.qj&&state.qj.hj_mir&&typeof mapV==='function')mirDraw();}catch(e){}return r;};}
@@ -75,7 +75,7 @@ function dbnPrompt(t){let p=DBNS.pr;if(!p){p=document.createElement('div');p.id=
 slowTick(()=>{try{if(W11_OFF||HJ_OFF||!state||!state.qj||!state.qj.hj_dbn||!dbnZ().on||ui!=='play'||HJ.box){if(DBNS.pr)dbnPrompt('');return;}
   if(DBNS.sk)return;const f=dbnFind();DBNS.cur=f;if(!f){dbnPrompt('');return;}const I=faunaInfo(f.F.info)||faunaInfo(f.F.sp);if(!I){dbnPrompt('');return;}
   const has=dbnZ().got[mirKey()+':'+(FAUNA_INFO[f.F.info]?f.F.info:f.F.sp)];dbnPrompt('✎ Pulsa <b>N</b> para dibujar: '+I[0]+(has?' <span style="opacity:.7">('+'★'.repeat(has)+')</span>':' <span style="color:#ffd070">· nuevo</span>'));}catch(e){w11E(e);}},250,'452-dbn');
-addEventListener('keydown',e=>{if(e.code!=='KeyN'||W11_OFF||HJ.box||!state||!state.qj||!state.qj.hj_dbn)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
+tecla('dibujar',45,'keydown',e=>{if(e.code!=='KeyN'||W11_OFF||HJ.box||!state||!state.qj||!state.qj.hj_dbn)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
   if(!dbnZ().on||DBNS.sk||ui!=='play')return;const cur=dbnFind();if(!cur)return;e.preventDefault();e.stopImmediatePropagation();const F=cur.F;   /* N también silencia el sonido (042): aquí solo si hay un animal para dibujar */DBNS.sk={F,t:0,t0:performance.now(),k:FAUNA_INFO[F.info]?F.info:F.sp,best:9e9};dbnPrompt('✎ Dibujando… <span id="dbnB">0 %</span> (mantenlo a la vista)');},true);
 gfHook('452-dbn',function(dt){const S=DBNS.sk;if(!S)return;try{const f=dbnFind();if(!f||f.F!==S.F){DBNS.sk=null;dbnPrompt('✎ Se te ha ido de la vista: vuelve a intentarlo.');setTimeout(()=>{if(!DBNS.sk)dbnPrompt('');},1600);return;}
   S.t=(performance.now()-S.t0)/1000;S.best=Math.min(S.best,f.d+f.a*0.25);const b=document.getElementById('dbnB');if(b)b.textContent=Math.round(Math.min(1,S.t/2.6)*100)+' %';

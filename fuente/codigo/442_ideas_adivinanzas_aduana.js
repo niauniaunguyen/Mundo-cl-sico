@@ -27,7 +27,7 @@ function hjSet(html,btns){const d=HJ.box;if(!d)return null;const b=d.querySelect
   if(btns&&btns.length){const w=document.createElement('div');w.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-top:10px';
     for(const[t,f,st]of btns){const x=document.createElement('button');x.type='button';x.innerHTML=t;if(st)x.style.cssText=st;x.onclick=()=>{try{f();}catch(e){HJ.err=String(e&&e.message||e).slice(0,140);console.warn('hj',e);}};w.appendChild(x);}b.appendChild(w);}return b;}
 const HJ_MOVE=/^(Key[WASDQE]|Arrow|Space|ShiftLeft|ShiftRight|Key[RFCVTGB]|Tab)/;
-addEventListener('keydown',e=>{if(!HJ.box)return;if(HJ.keys&&HJ.keys(e)===true){e.preventDefault();e.stopPropagation();return;}
+tecla('cuadro',82,'keydown',e=>{if(!HJ.box)return;if(HJ.keys&&HJ.keys(e)===true){e.preventDefault();e.stopPropagation();return;}
   if(e.code==='Escape'){e.preventDefault();e.stopPropagation();hjClose();return;}
   const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;if(HJ_MOVE.test(e.code)){e.stopPropagation();}},true);
 function hjQ(k,n,why){try{qAdd(k,n,why);}catch(e){}}

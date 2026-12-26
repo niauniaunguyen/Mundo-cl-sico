@@ -27,8 +27,8 @@ ACC3.M=acc3Map();
 function acc3KeyName(c){if(!c)return '—';return c.replace(/^Key/,'').replace(/^Digit/,'').replace('ShiftLeft','Shift izq.').replace('ShiftRight','Shift der.').replace('Space','Espacio').replace('ControlLeft','Ctrl').replace('ArrowUp','↑').replace('ArrowDown','↓').replace('ArrowLeft','←').replace('ArrowRight','→');}
 function acc3KeysHTML(){const K=ACC.keys||{};return ACC3.act.map(([id,n,o])=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #3a2a1e"><span>'+n+'</span><span><b>'+acc3KeyName(K[id]||o)+'</b> <button class="quiz" data-key="'+id+'" style="margin-left:6px">Cambiar</button></span></div>').join('');}
 // ---------------------------------------------------------------- (3) correr sin mantener
-window.addEventListener('keydown',e=>{if(!ACC.runTog||ACC3.wait)return;const c=e.code;if((c==='ShiftLeft'||c==='ShiftRight')&&ui==='play'){if(!e.repeat){keys.run=!keys.run;try{toast(keys.run?'Corres (Shift para andar)':'Andas');}catch(x){}}e.stopImmediatePropagation();}},true);
-window.addEventListener('keyup',e=>{if(!ACC.runTog)return;const c=e.code;if(c==='ShiftLeft'||c==='ShiftRight')e.stopImmediatePropagation();},true);
+tecla('correr',45,'keydown',e=>{if(!ACC.runTog||ACC3.wait)return;const c=e.code;if((c==='ShiftLeft'||c==='ShiftRight')&&ui==='play'){if(!e.repeat){keys.run=!keys.run;try{toast(keys.run?'Corres (Shift para andar)':'Andas');}catch(x){}}e.stopImmediatePropagation();}},true);
+tecla('correr',45,'keyup',e=>{if(!ACC.runTog)return;const c=e.code;if(c==='ShiftLeft'||c==='ShiftRight')e.stopImmediatePropagation();},true);
 // ---------------------------------------------------------------- en el panel de Accesibilidad
 {const f=accMenu;accMenu=function(){f.apply(this,arguments);try{const o=$('accBox');if(!o||o.querySelector('.acc3'))return;const d=document.createElement('div');d.className='acc3';
   const it=(k,n,on)=>'<label style="display:flex;gap:10px;align-items:center;padding:8px;border:1px solid #6a4a30;border-radius:8px;margin:6px 0;cursor:pointer"><input type="checkbox" data-a3="'+k+'" '+(on?'checked':'')+'> '+n+'</label>';
@@ -37,10 +37,10 @@ window.addEventListener('keyup',e=>{if(!ACC.runTog)return;const c=e.code;if(c===
   (o.querySelector('div')||o).appendChild(d);
   d.querySelectorAll('input[data-a3]').forEach(i=>i.onchange=()=>{const k=i.dataset.a3;if(k==='calm'){if(GF.reduced!==i.checked)gfToggleMotion();return;}ACC[k]=i.checked;accSave();if(k==='runTog'&&!i.checked)keys.run=false;});
   const bind=()=>d.querySelectorAll('button[data-key]').forEach(b=>b.onclick=()=>{const id=b.dataset.key;b.textContent='Pulsa una tecla…';ACC3.wait=id;
-    const h=e=>{e.preventDefault();e.stopImmediatePropagation();window.removeEventListener('keydown',h,true);const c=e.code;ACC3.wait=null;
+    const h=e=>{e.preventDefault();e.stopImmediatePropagation();teclaFuera('keydown',h,true);const c=e.code;ACC3.wait=null;
       if(c!=='Escape'){ACC.keys=ACC.keys||{};for(const k in ACC.keys)if(ACC.keys[k]===c&&k!==id)delete ACC.keys[k];ACC.keys[id]=c;accSave();ACC3.M=acc3Map();}
       $('acc3K').innerHTML=acc3KeysHTML();bind();};
-    window.addEventListener('keydown',h,true);});
+    tecla('elegir-tecla',100,'keydown',h,true);});
   bind();$('acc3R').onclick=()=>{ACC.keys={};accSave();ACC3.M=acc3Map();$('acc3K').innerHTML=acc3KeysHTML();bind();};}catch(e){ACC3.err=String(e&&e.message||e).slice(0,120);}};}
 // ---------------------------------------------------------------- (1) lector de pantalla
 function acc3Say(t){if(!ACC3.live){const z=document.createElement('div');z.id='acc3Live';z.setAttribute('aria-live','polite');z.setAttribute('role','status');

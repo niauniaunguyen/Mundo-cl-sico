@@ -35,6 +35,9 @@ if(gf){const names=[...new Set([...gf[1].matchAll(/([A-Za-z_$][\w$]*)\((?:dt)?\)
   if(sinF.length)ojo('envolturas que no llaman a la función original: '+sinF.join(', '));}
 // 8. traducciones pegadas: el constructor envuelve los textos en _t(n,'…'); si queda pegado a una palabra («return_t(») el juego falla al llegar ahí
 {const g=[...new Set((code.match(/[\w$]_tt?\(\d+,/g)||[]))];if(g.length)mal('traducciones pegadas a la palabra anterior: '+g.slice(0,5).join(' '));else bien('traducciones bien separadas');}
+// 9. teclado: solo 002_teclado.js escucha la página entera; los demás apuntan su acción con tecla(id,nivel,…)
+{const m=mods.filter(f=>f!=='002_teclado.js'&&/(?<![.\w)\]])(?:window\.|document\.(?:body\.)?)?(?:addEventListener\(\s*['"]key|onkey(?:down|up)\s*=)/.test(fs.readFileSync(path.join(dir,f),'utf8')));
+  if(m.length)mal('escuchan el teclado de toda la página sin pasar por tecla(): '+m.join(', '));else bien('teclado: un solo oyente ('+(all.match(/(?<![.\w])tecla\('/g)||[]).length+' acciones)');}
 // 5. marcadores sin sustituir
 const left=html.match(/@@(GLB2?|RAFAEL|VER|TSIG|CODIGO)@@/g);   // marcadores de construcción (@@RF@@ es un marcador interno de la biblioteca)
 if(left)mal('marcadores sin sustituir: '+[...new Set(left)].join(', '));else bien('sin marcadores pendientes');

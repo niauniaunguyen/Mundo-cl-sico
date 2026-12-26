@@ -99,7 +99,6 @@ function cdcPrint(L){const w=window.open('','_blank');if(!w){toast('El navegador
     else{const Z=cdcZ();d.querySelectorAll('.card').forEach(b=>{const l=CLS.L[+b.dataset.i],p=l&&Z.pre[l.id],q=l&&Z.post[l.id];if(p&&q){const s=b.querySelector('.ok');if(s)s.title='Antes '+p.ok+'/'+p.n+' · después '+q.ok+'/'+q.n;}});}
   }catch(e){CDC.err=String(e&&e.message||e).slice(0,120);}return r;};}
 // Esc cierra las cajas nuevas (y vuelve al selector)
-window.addEventListener('keydown',e=>{if(e.code!=='Escape')return;for(const id of ['cdcFi','cdcRv','cdcPre']){const o=$(id);if(o){e.preventDefault();e.stopImmediatePropagation();o.querySelector('.cdcX').click();return;}}},true);
 // ---------------------------------------------------------------- 5. INFORME del alumno y PANEL de clase
 function cdcData(){if(!state||!state.clase)return {};const Z=cdcZ(),o={};for(const l of CLS.L){const p=Z.pre[l.id],q=Z.post[l.id],v=Z.rv[l.id];if(!p&&!q)continue;o[l.id]={t:l.t,c:l.cat,pre:p?[p.ok,p.n]:null,post:q?[q.ok,q.n]:null,rep:v?[v.k||0,v.n||0,v.s]:null};}return o;}
 {const f=pdData;pdData=function(){const d=f();try{if(CLS.on||Object.keys(cdcData()).length)d.clase=cdcData();}catch(e){}return d;};}

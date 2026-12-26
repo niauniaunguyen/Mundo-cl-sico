@@ -2414,6 +2414,13 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v516 (26/12) · Un solo teclado (mejora 5, los dos modos)
+- **`002_teclado.js`** es el único que escucha el teclado de la página. Los demás archivos (~45) apuntan su acción con `tecla(id,nivel,'keydown',fn[,true])` y la quitan con `teclaFuera('keydown',fn)`. Los niveles están explicados en la cabecera. `comprobar.js` falla si otro archivo vuelve a escuchar por su cuenta (los campos de texto sí pueden, en el propio campo).
+- Quien llama a `e.stopPropagation()` se queda la tecla de verdad; antes no frenaba a los demás oyentes de `window` y una pulsación podía hacer dos cosas.
+- Arreglado de paso: con una ventana delante, T pasaba tres horas y J o M abrían otra encima; Esc abría el menú en vez de guardar la siringa o salir del mirador; Esc cierra ya cualquier ventana con botón «Cerrar» (`cerrar-ventana`; se han quitado las cuatro copias de 428, 506, 507 y 510); volando, C baja y ya no abre el códice; en el mar, Y abre primero el aviso pendiente; escribir en un campo no dispara atajos; Espacio pulsa el botón con foco en las ventanas.
+- Las teclas y su significado son los de siempre, también las cambiadas en Accesibilidad.
+- Prueba: `node herramientas/pruebas/teclado.js atenas|roma` (46 comprobaciones). No se han probado con teclas el mar, el buceo ni el modo Clase.
+
 ## v515 (25/12) · Estelas a las que no se llegaba (los dos modos)
 - Movidas a tierra firme: `est_lago`, `gal_tariquea` (y el saladero) y el bosque de Massilia, que estaban bajo el agua. Puertas en las murallas sin ninguna: Cefalenia, Samotracia y la Dóride (312).
 - Preneste (462): los pretiles tapaban las escaleras y las dos rampas cubiertas; ahora se sube hasta el templo redondo (`PRA_OPEN`, `addBox`).

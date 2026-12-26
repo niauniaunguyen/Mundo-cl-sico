@@ -143,7 +143,7 @@ function vueloTick(dt){const b=VUELO.bird;if(!b)return;const owl=VUELO.owl,k=owl
       else{camera.position.copy(pCam);camera.quaternion.copy(qCam);vueloEnd(false);}}
   }catch(e){vueloEnd(true);}return r;};}
 // ---- teclas: durante el vuelo, Espacio / Intro / Esc lo saltan y no llega nada más al juego
-addEventListener('keydown',e=>{if(!VUELO.on)return;e.stopPropagation();e.preventDefault();if(VUELO.game){if(e.code==='Escape')vueloEnd(true);return;}if(e.code==='Space'||e.code==='Enter'||e.code==='Escape'||e.code==='NumpadEnter')vueloEnd(true);},true);
+tecla('vuelo-entrada',90,'keydown',e=>{if(!VUELO.on)return;e.stopPropagation();e.preventDefault();if(VUELO.game){if(e.code==='Escape')vueloEnd(true);return;}if(e.code==='Space'||e.code==='Enter'||e.code==='Escape'||e.code==='NumpadEnter')vueloEnd(true);},true);
 // lo que normalmente aparece al empezar (elegir nombre, tutorial…) espera a que acabe el vuelo
 {const f=pjDlg;pjDlg=function(){if(VUELO.on){const a=arguments;VUELO.after.push(()=>pjDlg.apply(this,a));return;}return f.apply(this,arguments);};}
 // y el guía de la llegada (157: Lisias / Gaya) no empieza a hablar hasta aterrizar: sus palabras salían encima del vuelo

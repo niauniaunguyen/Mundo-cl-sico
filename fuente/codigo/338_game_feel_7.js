@@ -25,7 +25,7 @@ function gf7PickDrop(){const D=GF7.drop;if(!D)return false;if(Math.hypot(D.x-pla
   try{g.rotation.y=Math.atan2(player.x-g.position.x,player.z-g.position.z);armUp(g,null,-2.2);setTimeout(()=>armUp(g,null,0),1200);if(D.w.wait!==undefined)D.w.wait=Math.max(D.w.wait,2);}catch(e){}
   const z=gf6z(),d=state.day||1,first=z.thx!==d;z.thx=d;if(first)qAdd('eu',1,'Devolver lo que se le cayó a alguien');save();
   toast('<i>«'+(MODE==='roma'?'¡Gracias! Que los dioses te lo paguen.':'¡Gracias, forastero! Que los dioses te lo paguen.')+'»</i> Le devuelves '+D.it[0]+'.');try{sfxChime();}catch(e){}gf6Buzz(12,0.2);return true;}
-addEventListener('keydown',e=>{if(e.code==='KeyE'&&ui==='play'&&GF7.drop&&!e.repeat){if(gf7PickDrop()){e.preventDefault();e.stopPropagation();}}},true);
+tecla('recoger',40,'keydown',e=>{if(e.code==='KeyE'&&ui==='play'&&GF7.drop&&!e.repeat){if(gf7PickDrop()){e.preventDefault();e.stopPropagation();}}},true);
 // ---------- G4 imán del punto de mira
 {const f=findFocus;findFocus=function(){const b=f.apply(this,arguments),now=performance.now(),K=GF7.focusKeep;
   if(b){GF7.focusKeep={o:b,t:now};return b;}
@@ -93,7 +93,7 @@ function gf7Pet(){const T=gf7PetTargets()[0];if(!T){toast('No hay ningún animal
   gf6Buzz([10,30,10],0.2);try{const z=gf6z(),d=state.day||1;if(z.pet!==d){z.pet=d;gf6DayAdd('caricia');save();}}catch(e){}}
 {const f=gf6Menu;gf6Menu=function(){const r=f.apply(this,arguments);try{const m=$('gf6Menu');if(m&&gf7PetTargets().length){const b=document.createElement('button');b.type='button';const n=m.querySelectorAll('button').length+1;
   b.innerHTML='<span class="n">'+n+'</span>🐾 Acariciar';b.onclick=e=>{e.stopPropagation();m.remove();GF6.menu=null;gf7Pet();};m.insertBefore(b,m.querySelector('small'));}}catch(e){}return r;};}
-addEventListener('keydown',e=>{if(e.code==='Digit5'&&$('gf6Menu')){const B=$('gf6Menu').querySelectorAll('button')[4];if(B){e.preventDefault();e.stopPropagation();B.click();}}},true);
+tecla('gestos-5',70,'keydown',e=>{if(e.code==='Digit5'&&$('gf6Menu')){const B=$('gf6Menu').querySelectorAll('button')[4];if(B){e.preventDefault();e.stopPropagation();B.click();}}},true);
 // ---------- G10 paneles con peso
 (function(){const st=document.createElement('style');st.textContent='.gf7Pop{animation:gf7Pop .26s cubic-bezier(.3,1.5,.6,1)}@keyframes gf7Pop{from{transform:scale(.94);opacity:.4}to{transform:scale(1);opacity:1}}';document.head.appendChild(st);
   const seen=new WeakSet();

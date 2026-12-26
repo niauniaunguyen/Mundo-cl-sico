@@ -10,6 +10,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `000b_decodificador_meshopt.js` | 200 | DECODIFICADOR MESHOPT (27/11) |
 | `001_terreno.js` | 150 | terreno |
 | `002_colisiones.js` | 66 | colisiones |
+| `002_teclado.js` | 23 | EL TECLADO (v516): un solo oyente y una lista de acciones por niveles |
 | `003_escena.js` | 86 | escena |
 | `004_sonido_sintesis_sin_archivos.js` | 65 | sonido (síntesis, sin archivos) |
 | `005_modelos_de_blender.js` | 153 | modelos de Blender<br>caminos |
@@ -49,7 +50,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `039_tu_casa_atenas.js` | 356 | tu casa (Atenas): casa con patio y andrón, donde se puede contratar a un sofista |
 | `040_caballo.js` | 356 | caballo |
 | `041_dioses.js` | 193 | dioses |
-| `042_entrada.js` | 89 | entrada<br>interacción |
+| `042_entrada.js` | 90 | entrada<br>interacción |
 | `043_bucle.js` | 120 | bucle<br>arranque |
 | `044_modo_historia.js` | 417 | MODO HISTORIA |
 | `045_modo_libre_en_linea_hasta.js` | 52 | MODO LIBRE EN LÍNEA (hasta 15 jugadores, capacidad room) |
@@ -435,7 +436,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `425_medir_la_fusion.js` | 16 | IDEAS DE JUEGOS (15/12) · N8: ¿MERECE LA PENA GUARDAR LO FUNDIDO EN EL NAVEGADOR? |
 | `426_vuelo_jugable.js` | 140 | EL VUELO DE ENTRADA, A VECES JUGABLE (15/12) |
 | `427_carga_rapida.js` | 25 | CARGA MÁS RÁPIDA SIN CAMBIAR EL MUNDO (16/12) |
-| `428_clase_docente.js` | 122 | MODO CLASE PARA EL DOCENTE (16/12): ANTES Y DESPUÉS, REPASO, FICHAS E INFORME |
+| `428_clase_docente.js` | 121 | MODO CLASE PARA EL DOCENTE (16/12): ANTES Y DESPUÉS, REPASO, FICHAS E INFORME |
 | `429_licencias_ampliadas.js` | 18 | LICENCIAS HISTÓRICAS AMPLIADAS (16/12) |
 | `430_accesibilidad_y_comienzo.js` | 83 | ACCESIBILIDAD 3 Y EL PRIMER CUARTO DE HORA (16/12) |
 | `431_rumores_y_vecinos.js` | 160 | JUGABILIDAD Q (17/12), 1 y 2: RUMORES Y FUENTES · VECINOS CON HORARIO |
@@ -512,9 +513,9 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `503_noches_legibles.js` | 84 | PROPUESTA 7 (24/12): NOCHES LEGIBLES |
 | `504_paisajes_propios.js` | 234 | PROPUESTA 7 (24/12), SEGUNDA MITAD: CADA REGIÓN, SU PAISAJE |
 | `505_sonidos_de_verdad.js` | 144 | 505 · QUE SE OIGA CADA LUGAR (v508) |
-| `506_las_tablas_quemadas.js` | 243 | LAS TABLAS QUEMADAS (24/12): EL GRAN MISTERIO (propuesta 3, modo Roma)  ·  ?gmi=0 lo apaga |
-| `507_treinta_con_memoria.js` | 324 | PROPUESTA 4: TREINTA PERSONAJES CON MEMORIA (24/12)  ·  ?prm=0 lo apaga |
+| `506_las_tablas_quemadas.js` | 242 | LAS TABLAS QUEMADAS (24/12): EL GRAN MISTERIO (propuesta 3, modo Roma)  ·  ?gmi=0 lo apaga |
+| `507_treinta_con_memoria.js` | 323 | PROPUESTA 4: TREINTA PERSONAJES CON MEMORIA (24/12)  ·  ?prm=0 lo apaga |
 | `508_fluidez.js` | 26 | FLUIDEZ EN ORDENADORES MODESTOS (24/12, propuesta 6)  ·  ?flu=0 apaga lo de este módulo |
 | `509_episodio_casos.js` | 184 | EPISODIO DE 50 MINUTOS (25/12, propuesta 9): LOS DOS CASOS  ·  el motor está en 510 |
-| `510_episodio_50_minutos.js` | 159 | EPISODIO DE 50 MINUTOS (25/12, propuesta 9): EL MOTOR  ·  ?epi=0 lo apaga |
+| `510_episodio_50_minutos.js` | 158 | EPISODIO DE 50 MINUTOS (25/12, propuesta 9): EL MOTOR  ·  ?epi=0 lo apaga |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

@@ -89,7 +89,7 @@ function obTick(dt){if(!state||ui==='start')return;const z=obz();
 {const f=uxTick;uxTick=function(dt){f(dt);try{if(state&&ui==='play'&&!OB.g&&obActive()&&!OB.route){OB.route=obRoute();obSpawn();obStage(Math.max(0,obz().st-1));}obTick(dt);}catch(e){}};}
 
 // saltar la presentación con una tecla (Retroceso): con el ratón no se puede, porque el ratón mueve la cámara
-addEventListener('keydown',e=>{if(e.code!=='Backspace'||!OB.sub||OB.sub.hidden||obz().done)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();obFinish(true);});
+tecla('llegada',20,'keydown',e=>{if(e.code!=='Backspace'||!OB.sub||OB.sub.hidden||obz().done)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();obFinish(true);});
 
 // ¿se ve este punto? (delante de la cámara y a menos de 45 m)
 function obSeen(x,z){const v=new THREE.Vector3(x,floorAt(x,z)+1,z);if(v.distanceTo(camera.position)>45)return false;v.project(camera);return v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;}

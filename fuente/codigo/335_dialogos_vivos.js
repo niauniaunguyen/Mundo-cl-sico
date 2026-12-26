@@ -115,8 +115,8 @@ function dlvNext(){if(!DLV.q)return false;if(TW.on){twFinish();return true;}DLV.
 (function(){const B=$('dBody');if(!B)return;new MutationObserver(()=>{try{if(DLV.mine&&B.firstChild===DLV.mine)return;DLV.mine=null;DLV.q=null;$('dOpts').classList.remove('dlvWait');
     if(!dlvSet().partes||GF.reduced||$('dialog').hidden)return;if(TW.on){let L=0;for(const o of TW.nodes)L+=o.full.length;if(L<380)return;twFinish();}const C=dlvChunks(B);if(!C)return;DLV.q=C;DLV.qi=0;dlvShow();}catch(e){}}).observe(B,{childList:true});
   B.addEventListener('click',e=>{if(DLV.q&&!TW.on){dlvNext();e.stopPropagation();}},true);
-  addEventListener('keydown',e=>{if(e.code==='Space'&&ui==='dialog'&&DLV.q&&!$('dialog').hidden){e.preventDefault();e.stopPropagation();dlvNext();}},true);
-  addEventListener('keyup',e=>{if(e.code==='Space'&&ui==='dialog'&&(DLV.q||DLV.qi))e.preventDefault();},true);})();
+  tecla('dialogo',75,'keydown',e=>{if(e.code==='Space'&&ui==='dialog'&&DLV.q&&!$('dialog').hidden){e.preventDefault();e.stopPropagation();dlvNext();}},true);
+  tecla('dialogo',75,'keyup',e=>{if(e.code==='Space'&&ui==='dialog'&&(DLV.q||DLV.qi))e.preventDefault();},true);})();
 // ---------- D5 tono · D6 memoria · D7 a tres (al elegir un tema)
 const DLV_TONES=[['cur','Con curiosidad'],['res','Con respeto'],['atr','Con atrevimiento'],['gra','Con humor']];
 function dlvKind(n){const t=(n.title||'')+' '+(n.name||'');if(/arcont|prítano|sacerdot|magistr|senador|cónsul|pretor|edil|emperador|vestal|pontíf|estratego|general|augur|flamen|jurado|juez|censor|tribuno|rey|reina|emperatriz/i.test(t))return 'aut';

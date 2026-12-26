@@ -279,7 +279,7 @@ function dvWhistle(){const c=AUD.ctx,t=c.currentTime,o=c.createOscillator();o.ty
     if(z.urin&&z.urin.got){pay+=z.urin.pay;msg.push(z.urin.what+' para los urinatores');z.urin=null;}
     z.oil=3;if(pay){state.obols+=pay;save();updateStats();if(typeof sfxCoin==='function')sfxCoin();toast('<span class="label">Lo del fondo</span><br>Vendes '+msg.join(', ')+': +'+pay+' '+coin+'. Rellenas el frasco de aceite.');}else save();},1600);};}
 // teclas: G (piedra sí o no), O (aceite), B (campana); solo en el mar
-addEventListener('keydown',e=>{if(!BOAT.sea||ui!=='play'||!SW.seg)return;const z=dvz();
+tecla('buceo',45,'keydown',e=>{if(!BOAT.sea||ui!=='play'||!SW.seg)return;const z=dvz();
   if(e.code==='KeyG'){DV.useStone=!DV.useStone;toast(DV.useStone?'Te tirarás al agua con una piedra de lastre: bajarás el doble de rápido y ahorrarás aire. Opiano cuenta que así bajaban los esponjeros.':'Te tirarás al agua sin piedra.');e.stopImmediatePropagation();}
   else if(e.code==='KeyO'&&SW.swim&&SW.uw){if(z.oil>0&&DV.oilT<=0){z.oil--;DV.oilT=20;save();dvBubble(5,player.x,player.camY,player.z);toast('Escupes el aceite que llevabas en la boca: el agua se aclara y ves mejor el fondo (Plinio II 234). Te quedan '+z.oil+'.');}else if(z.oil<=0)toast('No te queda aceite: rellénalo en un puerto.');e.stopImmediatePropagation();}
   else if(e.code==='KeyB'&&!SW.swim&&z.bell){if(DV.bellOn){scene.remove(DV.bellOn.g);DV.bellOn=null;toast('Subes la campana.');}else{const x=SW.bg.position.x,zz=SW.bg.position.z,y=dvBed(x,zz),g=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.8,2.8,16,1,true),new THREE.MeshLambertMaterial({color:'#9a6a3a',side:THREE.DoubleSide}));c.position.y=1.4;g.add(c);

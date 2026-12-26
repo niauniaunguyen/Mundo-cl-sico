@@ -148,7 +148,7 @@ const farmActEdu=farmAct;farmAct=function(o){const r=farmActEdu(o);try{const f=f
 GM_IC.codex='<path d="M5 4h10l4 4v12H5z"/><path d="M8 10h8M8 13h8M8 16h5"/>';GM_IC.acc='<circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v11M9 20l3-6 3 6"/>';GM_IC.prof='<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>';GM_IC.musica='<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>';GM_IC.comercio='<path d="M4 7h16l-2 9H6z"/><circle cx="9" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/>';
 
 GM_IC.prof=GM_IC.prof;const gmDoEdu=gmDo;gmDo=function(k){const m={codex:eduCodex,acc:accMenu,prof:eduTeacher,musica:eduMusic,comercio:eduTrade}[k];if(m){gmClose();setTimeout(m,80);return;}return gmDoEdu(k);};
-window.addEventListener('keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(e.code==='KeyC'&&!e.repeat&&state&&ui==='play'){e.preventDefault();eduCodex();}else if(e.code==='Escape'&&ui==='edu'){const o=document.querySelector('#codex,#accBox,#teacher,#trade');if(o){o.remove();ui='play';}}});
+tecla('codice',20,'keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(e.code==='KeyC'&&!e.repeat&&state&&ui==='play'&&!FLY.on){e.preventDefault();eduCodex();}   /* volando, C es bajar */ else if(e.code==='Escape'&&ui==='edu'){const o=document.querySelector('#codex,#accBox,#teacher,#trade');if(o){o.remove();ui='play';}}});
 
 // tamaño del texto desde el inicio: A− / A+ junto a los idiomas (y se aplica nada más cargar, sin esperar)
 try{document.documentElement.style.fontSize=(accSize()*100)+'%';}catch(e){}

@@ -14,5 +14,5 @@ function autoStart(){if(typeof CZ==='undefined'||CZ.bot||CZ.audit)return;autoUI(
   czBot(1e6,true);}
 function autoStop(){if(typeof CZ!=='undefined'&&CZ.bot)CZ.bot=null;window.__spd=1;if(AUTO.el)AUTO.el.hidden=true;}
 function autoEnd(a){window.__spd=1;if(AUTO.el)AUTO.el.hidden=true;try{toast('Has vuelto a jugar tú. Mientras jugaba solo: '+a.andar+' paseos, '+a.hablar+' conversaciones, '+a.viajes+' viajes.');}catch(e){}}
-addEventListener('keydown',e=>{if(e.code!=='F7')return;e.preventDefault();if(typeof CZ!=='undefined'&&CZ.bot)autoStop();else if(typeof ui!=='undefined'&&ui==='play')autoStart();});
+tecla('auto',20,'keydown',e=>{if(e.code!=='F7')return;e.preventDefault();if(typeof CZ!=='undefined'&&CZ.bot)autoStop();else if(typeof ui!=='undefined'&&ui==='play')autoStart();});
 {const f=gmDo;gmDo=function(k){if(k==='auto'){try{gmClose&&gmClose();}catch(e){}setTimeout(autoStart,400);return;}return f.apply(this,arguments);};}

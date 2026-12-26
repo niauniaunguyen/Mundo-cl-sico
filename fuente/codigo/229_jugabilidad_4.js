@@ -31,7 +31,7 @@ function x4CSS(){if($('x4CSS'))return;const s=document.createElement('style');s.
  '#x4P .tro{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}#x4P .tro div{padding:8px;border:1px solid rgba(240,200,144,.3);border-radius:8px;background:rgba(0,0,0,.2);font-size:.85rem}#x4P .tro b{display:block;color:#ffe0b4;font-size:1.4rem}'+
  '#bMis svg{width:20px;height:20px}';document.head.appendChild(s);}
 function x4Panel(title,tabs,cur){x4CSS();let d=$('x4P');if(!d){d=document.createElement('div');d.id='x4P';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)x4Close();});
-    addEventListener('keydown',e=>{if(!d.hidden&&e.code==='Escape'){e.stopPropagation();x4Close();}},true);}
+    tecla('panel',80,'keydown',e=>{if(!d.hidden&&e.code==='Escape'){e.stopPropagation();x4Close();}},true);}
   const T=tabs[cur]||tabs[Object.keys(tabs)[0]];
   d.innerHTML='<div class="c"><button class="x" aria-label="Cerrar">✕</button><h3>'+title+'</h3><div class="tabs">'+Object.keys(tabs).map(k=>'<button data-k="'+k+'" class="'+(k===cur?'on':'')+'">'+tabs[k].n+'</button>').join('')+'</div><div class="bd">'+T.h()+'</div></div>';
   d.hidden=false;X4.ui={title,tabs,cur};try{releasePointer();}catch(e){}if(ui==='play')ui='x4';

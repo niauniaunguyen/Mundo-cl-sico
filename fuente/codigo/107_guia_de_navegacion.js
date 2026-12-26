@@ -38,7 +38,7 @@ function navTick(dt){const show=SWNAV.on&&BOAT.sea&&!SW.swim&&!SW.uw&&ui==='play
   SWNAV.pool.forEach((A,i)=>{const T=SWNAV.list[i];if(!T){A.g.visible=false;return;}const dx=T.x-player.x,dz=T.z-player.z,l=Math.hypot(dx,dz)||1,r=4.6;
     A.g.visible=true;A.g.scale.setScalar(1.1);A.g.position.set(player.x+dx/l*r,sy+0.45+Math.sin(t*2+i)*0.05,player.z+dz/l*r);A.g.rotation.y=Math.atan2(dx,dz);A.mat.color.set(T.gold?'#ffc84a':'#8fe0ea');
     A.L.s.position.set(0,1.3+(i%3)*0.6,0.9);navText(A.L,T.a,T.b,T.gold);});}
-window.addEventListener('keydown',e=>{if(e.code!=='KeyY'||e.repeat||ui!=='play'||!BOAT.sea||(e.target&&e.target.tagName==='INPUT'))return;SWNAV.on=!SWNAV.on;try{localStorage.setItem('nostos-guia',SWNAV.on?'on':'off');}catch(_){}toast(SWNAV.on?'Guía de navegación activada: las flechas señalan cada destino. Las doradas, tu objetivo.':'Guía de navegación oculta (Y para volver a verla).');SW2.hudK='';});
+tecla('guia-mar',25,'keydown',e=>{if(e.code!=='KeyY'||e.repeat||ui!=='play'||!BOAT.sea||(TLK.last&&TLK.last.d.isConnected)||(e.target&&e.target.tagName==='INPUT'))return;SWNAV.on=!SWNAV.on;try{localStorage.setItem('nostos-guia',SWNAV.on?'on':'off');}catch(_){}toast(SWNAV.on?'Guía de navegación activada: las flechas señalan cada destino. Las doradas, tu objetivo.':'Guía de navegación oculta (Y para volver a verla).');SW2.hudK='';});
 
 // ============================================================ AGUA: oleaje animado, reflejo del cielo según el ángulo (Fresnel) y destellos del sol
 // Mar y ríos usan un mapa de normales generado aquí (sin imágenes externas), muestreado dos veces en coordenadas del mundo con escalas y

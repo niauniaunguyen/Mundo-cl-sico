@@ -60,5 +60,5 @@ function cineTick(dt){if(!CINE.on)return;CINE.t+=dt;const t=CINE.t,R0=CINE.R,g=R
   const k=1-Math.exp(-dt*(t<0.6?3:2));CINE.cam.x+=(tgt.x-CINE.cam.x)*k;CINE.cam.y+=(tgt.y-CINE.cam.y)*k;CINE.cam.z+=(tgt.z-CINE.cam.z)*k;
   camera.position.set(CINE.cam.x,CINE.cam.y,CINE.cam.z);camera.lookAt(g.position.x,floorAt(g.position.x,g.position.z)+1.3+rear*1.2,g.position.z);
   if(t>7.2)cineEnd();}
-addEventListener('keydown',e=>{if(!CINE.on)return;e.stopImmediatePropagation();e.preventDefault();if(e.code==='Escape'||e.code==='Enter'||e.code==='Space')cineEnd();},true);
+tecla('cinematica',90,'keydown',e=>{if(!CINE.on)return;e.stopImmediatePropagation();e.preventDefault();if(e.code==='Escape'||e.code==='Enter'||e.code==='Space')cineEnd();},true);
 

@@ -74,8 +74,8 @@ function avjUI(){const host=VUELO.el||document.body,d=document.createElement('di
   // el botón de saltar de 227 queda por encima
   const sk=host.querySelector&&host.querySelector('.sk');if(sk)host.insertBefore(d,sk);else host.appendChild(d);
   setTimeout(()=>{const m=d.querySelector('.msg');if(m)m.classList.add('off');},3800);return d;}
-addEventListener('keydown',e=>{if(!AVJ.on)return;AVJ.keys[e.code]=true;},true);
-addEventListener('keyup',e=>{if(!AVJ.on)return;AVJ.keys[e.code]=false;},true);
+tecla('vuelo-jugable',110,'keydown',e=>{if(!AVJ.on)return;AVJ.keys[e.code]=true;},true);
+tecla('vuelo-jugable',110,'keyup',e=>{if(!AVJ.on)return;AVJ.keys[e.code]=false;},true);
 function avjFact(kind){if(AVJ.seen[kind])return;AVJ.seen[kind]=1;const F={arpia:'Arpías, «las raptoras»: hijas de Taumante y Electra (Hesíodo, Teogonía 265-269). En la Eneida ensucian la comida de Eneas en las islas Estrófades.',
     estinfalo:'Aves del Estínfalo, en Arcadia: Heracles las espantó con unos crótalos de bronce que le dio Atenea (Apolodoro II 5, 6; Pausanias VIII 22, 4).',
     sirena:'Sirenas: en el arte griego, aves con cabeza de mujer que cantan para atraer a los marinos (Odisea XII).',

@@ -75,6 +75,6 @@ const startQuiz0=startQuiz;startQuiz=function(){if(!hbz().got.tablilla)hbGive('t
   startQuiz0();try{if(qLv('so')>=4)return;const n=dlg.n,q=n.quiz,o=$('dOpts'),bs=[...o.querySelectorAll('button')].slice(0,q.a.length);const w=bs.find(b=>b.textContent.replace(/^\d+/,'').trim()!==q.a[0].replace(/<[^>]+>/g,'').trim());
     if(w){const sp=w.querySelector('span:last-child');if(sp){sp.style.textDecoration='line-through';sp.style.opacity='.45';}w.disabled=true;$('dBody').innerHTML+='<p class="sub">Miras tus apuntes en la tablilla y tachas una respuesta que sabes falsa. Es la ayuda de llevar apuntes; cuando tu '+(MODE==='roma'?'Sapientia':'Sophía')+' llegue al nivel 4, ya no la necesitarás.</p>';}}catch(e){}};
 window.addEventListener('wheel',e=>{if(ui!=='play'||(typeof PH!=='undefined'&&PH.on)||!state)return;if(Math.abs(e.deltaY)<4)return;hbSelect(HBAR.sel+(e.deltaY>0?1:-1));},{passive:true});
-window.addEventListener('keydown',e=>{if(ui!=='play'||!state||(e.target&&e.target.tagName==='INPUT'))return;const m=/^Digit([1-9])$/.exec(e.code);if(m){hbSelect(+m[1]-1);return;}if(e.code==='KeyR'&&!e.repeat)hbUse();});
+tecla('barra-objetos',20,'keydown',e=>{if(ui!=='play'||!state||(e.target&&e.target.tagName==='INPUT'))return;const m=/^Digit([1-9])$/.exec(e.code);if(m){hbSelect(+m[1]-1);return;}if(e.code==='KeyR'&&!e.repeat)hbUse();});
 /* el clic derecho es ahora para mirar con atención; los objetos se usan con R */
 

@@ -8,8 +8,8 @@ function cyMini(title,steps,done){ui='board';releasePointer();let o=$('cyMini');
   document.body.appendChild(o);let i=0,pos=0,dir=1,score=0,raf=0,last=performance.now(),Z=null;
   const setStep=()=>{const S=steps[i];$('cyStep').innerHTML='<b>'+(i+1)+'/'+steps.length+'.</b> '+S.t;const w=S.w||0.18,c=0.15+Math.random()*(0.7-w);Z=[c,c+w];$('cyZone').style.left=(c*100)+'%';$('cyZone').style.width=(w*100)+'%';};
   const loop=n=>{const dt=(n-last)/1000;last=n;pos+=dir*dt*(steps[i]?steps[i].sp||0.9:0.9);if(pos>1){pos=1;dir=-1;}if(pos<0){pos=0;dir=1;}const nd=$('cyNeedle');if(nd)nd.style.left='calc('+(pos*100)+'% - 2px)';raf=requestAnimationFrame(loop);};
-  const hit=()=>{if(i>=steps.length)return;const ok=pos>=Z[0]&&pos<=Z[1];if(ok)score++;$('cyRes').innerHTML=(ok?'✔ ':'✘ ')+(ok?steps[i].ok:steps[i].ko);i++;if(i<steps.length)setStep();else{cancelAnimationFrame(raf);document.removeEventListener('keydown',kd,true);setTimeout(()=>{o.remove();ui='play';done(score,steps.length);},1400);}};
-  const kd=e=>{if(e.code==='Space'){e.preventDefault();e.stopPropagation();hit();}};document.addEventListener('keydown',kd,true);$('cyGo').onclick=hit;setStep();raf=requestAnimationFrame(loop);}
+  const hit=()=>{if(i>=steps.length)return;const ok=pos>=Z[0]&&pos<=Z[1];if(ok)score++;$('cyRes').innerHTML=(ok?'✔ ':'✘ ')+(ok?steps[i].ok:steps[i].ko);i++;if(i<steps.length)setStep();else{cancelAnimationFrame(raf);teclaFuera('keydown',kd,true);setTimeout(()=>{o.remove();ui='play';done(score,steps.length);},1400);}};
+  const kd=e=>{if(e.code==='Space'){e.preventDefault();e.stopPropagation();hit();}};tecla('taller',80,'keydown',kd,true);$('cyGo').onclick=hit;setStep();raf=requestAnimationFrame(loop);}
 function cyPay(n,why){state.obols+=n;save();updateStats();try{sfxCoin();}catch(e){}toast('<span class="label">'+why+'</span><br>+'+n+' '+(MODE==='roma'?'sestercios':'óbolos'));}
 // ---- definición de los puntos de la ciudad (se crean en el arranque)
 function cyAnchor(id,dx,dz){if(id==='AG')return typeof AG!=='undefined'?findFree(AG.x+dx,AG.z+dz,1):null;return artAnchor(id,dx,dz);}

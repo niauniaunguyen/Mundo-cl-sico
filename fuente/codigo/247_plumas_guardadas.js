@@ -41,6 +41,6 @@ function plgTick(dt){const w=wz();
 {const f=wingsTick;wingsTick=function(dt){try{plgTick(dt);}catch(e){if(!PLG.err){PLG.err=String(e).slice(0,200);console.warn('plumas',e);}}return f.apply(this,arguments);};}
 {const f=buildDaedalus;buildDaedalus=function(){const r=f.apply(this,arguments);try{PLG.g.length=0;PLG.spread=0;}catch(e){}return r;};}
 // E junto a una gaviota: echarle el pescado (antes que cualquier otra acción de E)
-addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||typeof ui==='undefined'||ui!=='play'||!PLG.g.length)return;try{if(wz().q!=='on')return;if(plgFeed()){e.stopImmediatePropagation();e.preventDefault();}}catch(er){}},true);
+tecla('gaviotas',40,'keydown',e=>{if(e.code!=='KeyE'||e.repeat||typeof ui==='undefined'||ui!=='play'||!PLG.g.length)return;try{if(wz().q!=='on')return;if(plgFeed()){e.stopImmediatePropagation();e.preventDefault();}}catch(er){}},true);
 // en el móvil, el botón de hablar (tTalk) hace lo mismo junto a una gaviota
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#tTalk');if(!b||typeof ui==='undefined'||ui!=='play'||!PLG.g.length)return;try{if(wz().q==='on'&&plgFeed()){e.stopImmediatePropagation();e.preventDefault();}}catch(er){}},true);

@@ -54,9 +54,9 @@ function legShieldTick(dt){const S=LEY_SH,want=(S.key||S.mouse||S.btn)&&!S.tired
   S.el.style.opacity=S.up?0.92:0;S.el.style.transform=S.up?'translateY(0)':'translateY(120px)';}
 function legShieldHud(){const S=LEY_SH,w=Math.round(S.st*100);return '<span title="aguante del escudo (Q)">Escudo <span style="display:inline-block;width:52px;height:8px;border:1px solid #c9a64a;border-radius:4px;vertical-align:middle;background:linear-gradient(90deg,'+(S.tired?'#a05030':'#e6c886')+' '+w+'%,transparent '+w+'%)"></span></span>'+
   (LEY.kind==='aves'?'<span>Crótalos '+(S.crT>0?Math.ceil(S.crT)+' s':'listos (R)')+'</span>':'');}
-window.addEventListener('keydown',e=>{if(!legIn()||ui!=='play')return;if(e.code==='KeyQ'){LEY_SH.key=true;e.stopImmediatePropagation();e.preventDefault();}
+tecla('escudo',65,'keydown',e=>{if(!legIn()||ui!=='play')return;if(e.code==='KeyQ'){LEY_SH.key=true;e.stopImmediatePropagation();e.preventDefault();}
   else if(e.code==='KeyR'&&!e.repeat&&LEY.kind==='aves'){legCrotalos();e.stopImmediatePropagation();e.preventDefault();}},true);
-window.addEventListener('keyup',e=>{if(e.code==='KeyQ'&&LEY_SH.key){LEY_SH.key=false;if(legIn())e.stopImmediatePropagation();}},true);
+tecla('escudo',65,'keyup',e=>{if(e.code==='KeyQ'&&LEY_SH.key){LEY_SH.key=false;if(legIn())e.stopImmediatePropagation();}},true);
 window.addEventListener('mousedown',e=>{if(e.button===2&&legIn()){LEY_SH.mouse=true;e.preventDefault();}},true);
 window.addEventListener('mouseup',e=>{if(e.button===2)LEY_SH.mouse=false;},true);
 window.addEventListener('contextmenu',e=>{if(legIn())e.preventDefault();},true);

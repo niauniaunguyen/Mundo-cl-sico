@@ -50,7 +50,7 @@ if(IFD.on){
   // una partida nueva lo apunta, para no confundirla con una ya jugada
   {const f=startGame;startGame=function(){const r=f.apply(this,arguments);try{const z=ifdZ(),c=typeof cuzZ==='function'?cuzZ():null;if(z&&c&&!c.fin&&!Object.keys(z.seen).length)z.fresh=1;}catch(e){}return r;};}
   {const f=toggleTorch;toggleTorch=function(){IFD.torch=true;return f.apply(this,arguments);};}
-  window.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='9')IFD.num=true;});}
+  tecla('observa-num',5,'keydown',e=>{if(e.key>='1'&&e.key<='9')IFD.num=true;});}
 {const f=gmDo;gmDo=function(k){if(k==='ifd'){ifdToggle();try{gmRender();}catch(e){}return;}return f.apply(this,arguments);};}
 function ifdLabel(){const z=state&&ifdZ();return 'Interfaz: '+(!IFD.on?'completa (?ifd=0)':z&&z.all?'completa':'se descubre al jugar');}
 function ifdToggle(){const z=ifdZ();if(!z)return;z.all=z.all?0:1;try{save();}catch(e){}ifdApply();}

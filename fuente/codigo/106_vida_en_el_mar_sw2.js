@@ -131,7 +131,7 @@ function sw2Tick(dt){const sy=swSeaY(),inS=BOAT.sea&&SW.seg;sw2OrbTick(dt);if(ty
   H.innerHTML='Barca nivel '+(z.blvl||0)+((z.blvl||0)<10?' ('+(z.bxp||0)+'/'+sw2Need(z.blvl||0)+' esferas de espuma)':' (máximo)')+'<br>'+'Sopla '+wn[0]+' ('+wn[1]+')'+(w.st>5?', fuerte':'')+' · vela '+(SW2.sail?'izada':'arriada')+(isTouch?'':' (<b>Z</b>)')+(night?'<br>De noche: la Osa Mayor señala el norte, como a Ulises (Odisea V 270-277)':'')+(SW2.storm?'<br><b>Tormenta:</b> busca el abrigo de una costa':'')+(SW2.pir?'<br><b>¡Piratas!</b> Rema con fuerza para escapar':'')+(z.task?'<br>Encargo: '+z.task.what+' → '+z.task.name:'')+(z.amph?' · ánforas: '+z.amph:'')+
     (isTouch?'<br><button id="s2v">Vela</button><button id="s2p">Periplo</button><button id="s2u">Rumbo</button><button id="s2g">Guía</button>':'<br><b>L</b>: periplo · <b>U</b>: rumbo conocido · <b>Y</b>: '+(SWNAV.on?'ocultar':'mostrar')+' flechas');
   const b1=$('s2v');if(b1){b1.onclick=()=>{SW2.sail=!SW2.sail;SW2.hudK='';};$('s2p').onclick=swPeriplo;$('s2u').onclick=swShortcut;$('s2g').onclick=()=>{SWNAV.on=!SWNAV.on;try{localStorage.setItem('nostos-guia',SWNAV.on?'on':'off');}catch(_){}};}}
-window.addEventListener('keydown',e=>{if(ui!=='play'||!BOAT.sea||(e.target&&e.target.tagName==='INPUT')||e.repeat)return;
+tecla('barca',20,'keydown',e=>{if(ui!=='play'||!BOAT.sea||(e.target&&e.target.tagName==='INPUT')||e.repeat)return;
   if(e.code==='KeyZ'&&SW.seg&&!SW.swim){SW2.sail=!SW2.sail;SW2.hudK='';toast(SW2.sail?'Izas la vela: el viento empuja la barca hacia donde sopla.':'Arrías la vela: solo los remos.');}
   else if(e.code==='KeyL'){e.preventDefault();swPeriplo();}
   else if(e.code==='KeyU'){e.preventDefault();swShortcut();}});

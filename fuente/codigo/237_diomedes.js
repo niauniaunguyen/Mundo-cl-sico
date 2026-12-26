@@ -27,7 +27,7 @@ function dioLine(R,x0,z0,x1,z1,t){const L=Math.hypot(x1-x0,z1-z0)+6,m=new THREE.
 function dioGaze(){const A=LEG.diomedes;if(LEY.kind!=='diomedes'||!LEY.on||DMD.cd>0)return;DMD.see=5;DMD.cd=14;legSfx('crot');
   if(!DMD.ov){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:27;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,220,140,0) 45%,rgba(230,190,90,.4));opacity:0;transition:opacity .4s';document.body.appendChild(d);DMD.ov=d;}
   toast('<span class="label">La mirada de Atenea</span><br>La niebla se aparta de tus ojos: ves lo que estaba velado.');A.hud();}
-window.addEventListener('keydown',e=>{if(!legIn()||ui!=='play'||LEY.kind!=='diomedes')return;if(e.code==='KeyR'&&!e.repeat){dioGaze();e.stopImmediatePropagation();e.preventDefault();}},true);
+tecla('diomedes',65,'keydown',e=>{if(!legIn()||ui!=='play'||LEY.kind!=='diomedes')return;if(e.code==='KeyR'&&!e.repeat){dioGaze();e.stopImmediatePropagation();e.preventDefault();}},true);
 LEG.diomedes={title:()=>'La hazaña de Diomedes',
   rule:'Diomedes lanza <b>piedras</b> que caen en arco (la sombra roja avisa) y <b>lanzas</b> en línea recta (una raya roja marca por dónde). Cuando el fuego de su casco se aviva, va a lanzar. Algunos orbes están <b>velados por la niebla</b>: pulsa <b>R</b> para la mirada de Atenea y verlos.',
   lose:'Las piedras y las lanzas de Diomedes te han alcanzado tres veces.',

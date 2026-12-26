@@ -12,7 +12,7 @@ function vozOn(){return !(typeof location!=='undefined'&&/[?&]vz=0/.test(locatio
 function vozLow(){try{return typeof cb3Low==='function'&&cb3Low();}catch(e){return false;}}
 (function(){if(typeof window==='undefined'||!window.AudioBufferSourceNode||!window.OscillatorNode)return;
   const BS=AudioBufferSourceNode.prototype,OS=OscillatorNode.prototype,bs=BS.start,os=OS.start;
-  let userT=0;try{addEventListener('pointerdown',()=>{userT=performance.now();},true);addEventListener('keydown',()=>{userT=performance.now();},true);}catch(e){}
+  let userT=0;try{addEventListener('pointerdown',()=>{userT=performance.now();},true);tecla('observa',200,'keydown',()=>{userT=performance.now();},true);}catch(e){}
   const user=()=>performance.now()-userT<120;   // lo que suena justo al pulsar o tocar
   BS.start=function(){if(!vozOn()||this.loop||user())return bs.apply(this,arguments);
     const mx=vozLow()?16:VOZ.maxB;if(VOZ.b>=mx){VOZ.dropB++;this._voz0=true;return;}

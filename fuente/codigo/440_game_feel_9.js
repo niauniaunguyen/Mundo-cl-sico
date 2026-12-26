@@ -138,7 +138,7 @@ function gf9MirRun(dt){const M=GF9.mir,P=player;M.t+=dt;const k=M.dur?Math.min(1
   if(!M.stop&&M.dur&&M.t<M.dur){if(gf8Speed()>1.2||ui!=='play')M.stop=true;else{const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;P.yaw=M.yaw0+e*TAU;}}
   const fade=Math.min(1,M.t/1.5)*Math.min(1,Math.max(0,(M.dur+8-M.t)/2));for(const lb of M.labels)lb.material.opacity=fade;
   if(M.t>M.dur+8){for(const lb of M.labels){scene.remove(lb);try{lb.material.map.dispose();lb.material.dispose();}catch(e){}}const c=$('gf9Mir');if(c)c.style.opacity='0';GF9.mir=null;}}
-addEventListener('keydown',e=>{if(GF9.mir&&e.code==='Escape'){GF9.mir.stop=true;GF9.mir.t=Math.max(GF9.mir.t,GF9.mir.dur);}},true);
+tecla('mirador-9',62,'keydown',e=>{if(GF9.mir&&e.code==='Escape'){e.preventDefault();e.stopPropagation();GF9.mir.stop=true;GF9.mir.t=Math.max(GF9.mir.t,GF9.mir.dur);}},true);
 
 // ---------------------------------------------------------------- 10 polvo del camino (y lavarse)
 const GF9_WASH={atenas:{full:['palestra','academia','liceo','cinosarges'],half:['krene','fuente'],how:'En los gimnasios había pilas de agua fría y baños: después del ejercicio, el aceite y el polvo se rascaban con el estrígilo.'},

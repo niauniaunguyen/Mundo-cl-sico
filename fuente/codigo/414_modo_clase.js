@@ -139,7 +139,7 @@ function clsEnd(l){const Z=clsZ(),sc=CLS.ok+'/'+CLS.n;Z.done[l.id]=sc;save();
   const b=mk('Elegir otra lección',()=>{closeDialog();clsPick();},1);mk('Quedarme a explorar el escenario',()=>{closeDialog();toast('Cuando quieras otra lección, pulsa <b>Lecciones</b>.');},2);
   try{sfxCoin();}catch(e){}setTimeout(()=>b.focus({preventScroll:true}),30);}
 // ---- teclas: en el selector y en la cinemática no se mueve nadie
-window.addEventListener('keydown',e=>{if(!CLS.on)return;
+tecla('clase',90,'keydown',e=>{if(!CLS.on)return;
   if(ui==='clase'){if(e.code==='Escape'&&$('clsPick'))clsPickClose();e.stopImmediatePropagation();return;}
   if(ui==='cine'&&CLS.cine){if(e.code==='Escape'||e.code==='Space'||e.code==='Enter'){e.preventDefault();clsCineEnd();}e.stopImmediatePropagation();return;}
   if(ui==='play'&&e.code==='KeyL'&&!e.repeat&&!(typeof BOAT!=='undefined'&&BOAT.sea)&&!(e.target&&e.target.tagName==='INPUT')){e.preventDefault();e.stopImmediatePropagation();clsPick();}},true);

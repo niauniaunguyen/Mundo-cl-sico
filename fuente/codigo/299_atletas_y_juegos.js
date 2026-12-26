@@ -89,12 +89,12 @@ function atRun(k,opt){const D=AT_D[k],K=atK(k),str=opt.G?opt.G.str:0.8,R=atRival
   const half=D.turn?D.dist/2:Infinity;let d=0,v=0,st=1,lastK='',t=0,turned=!D.turn,turnOk=false,on=true,last=performance.now();const rv=R.map(s=>({d:0,s}));
   const press=c=>{if(c===lastK||!on)return;lastK=c;const gain=(D.heavy?0.75:0.95)*K;v=Math.min(D.v*K*(0.55+0.45*st),v+gain);if(D.drain)st=Math.max(0,st-0.012*D.drain/K);};
   const turn=()=>{if(turned||!on)return;if(Math.abs(d-half)<12){turned=true;turnOk=true;toast('¡Buen giro en el poste!');}else if(d>half-30){turned=true;v*=0.35;toast('Giro torpe: pierdes velocidad.');}};
-  const kb=e=>{if(e.code==='KeyA'||e.code==='KeyD'||e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();press(e.code==='KeyA'||e.code==='ArrowLeft'?'A':'D');}if(e.code==='Space'){e.preventDefault();turn();}};addEventListener('keydown',kb);
+  const kb=e=>{if(e.code==='KeyA'||e.code==='KeyD'||e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();press(e.code==='KeyA'||e.code==='ArrowLeft'?'A':'D');}if(e.code==='Space'){e.preventDefault();turn();}};tecla('atletas',70,'keydown',kb);
   B.appendChild(mgBtn('◀ A',()=>press('A')));B.appendChild(mgBtn('D ▶',()=>press('D')));if(D.turn)B.appendChild(mgBtn('Girar en el poste (espacio)',turn));
-  const fin=()=>{on=false;removeEventListener('keydown',kb);const place=1+rv.filter(r=>r.t!==undefined&&r.t<t).length;o.remove();ui='play';
+  const fin=()=>{on=false;teclaFuera('keydown',kb);const place=1+rv.filter(r=>r.t!==undefined&&r.t<t).length;o.remove();ui='play';
     const z=at2z();if(!z.rec[k]||t<z.rec[k]){z.rec[k]=Math.round(t*10)/10;save();}
     atDone(k,opt,place,(place===1?'<b>¡Llegas el primero!</b>':'Llegas en '+place+'.º lugar.')+' Tiempo: '+t.toFixed(1)+' s'+(D.drain?' · aliento al final: '+Math.round(st*100)+' %':'')+'.');};
-  const step=now=>{if(!on||!$('atRun')){removeEventListener('keydown',kb);return;}const dt=Math.min(0.05,(now-last)/1000);last=now;t+=dt;v=Math.max(0,v-dt*(D.heavy?2.8:2.3));if(D.drain&&v<D.v*0.5)st=Math.min(1,st+dt*0.05);
+  const step=now=>{if(!on||!$('atRun')){teclaFuera('keydown',kb);return;}const dt=Math.min(0.05,(now-last)/1000);last=now;t+=dt;v=Math.max(0,v-dt*(D.heavy?2.8:2.3));if(D.drain&&v<D.v*0.5)st=Math.min(1,st+dt*0.05);
     if(!turned&&d>=half){d=half;v=Math.min(v,1.5);if(d>=half+0.01)turned=true;}d+=v*dt;if(!turned&&d>half+12){turned=true;v*=0.3;toast('Te pasas del poste: das la vuelta tarde.');}
     for(const r of rv){if(r.t!==undefined)continue;const sp=D.v*r.s*(D.drain?(0.92+0.08*Math.sin(t*0.3+r.s*9)):1)*(D.heavy?0.9:1);r.d+=sp*dt*(r.d<6?r.d/6+0.2:1);if(r.d>=D.dist)r.t=t;}
     const W=T.clientWidth-26;lanes[0].style.left=(Math.min(1,d/D.dist)*W)+'px';rv.forEach((r,i)=>lanes[i+1].style.left=(Math.min(1,r.d/D.dist)*W)+'px');
@@ -141,8 +141,8 @@ function atFight(k,opt){const D=AT_D[k],K=atK(k),str=opt.G?opt.G.str:0.8,ro=MODE
       const txt=win?(pu&&ri>0?'<b>¡El rival levanta el índice y se rinde!</b>':lu?'<b>¡Tres derribos: ganas!</b>':'<b>¡Ganas el combate!</b>'):(lu?'Te ha derribado tres veces.':pu?'Levantas el índice: te rindes.':'Golpeas el suelo con la mano: te rindes.');
       atDone(k,opt,win?1:2,txt);},1800);return;}
     setTimeout(next,650);};
-  for(const[l,a]of acts)B.appendChild(mgBtn(l,()=>resolve(a)));const kb=e=>{const i=['Digit1','Digit2','Digit3'].indexOf(e.code);if(i>=0){e.preventDefault();resolve(acts[i][1]);}};addEventListener('keydown',kb);
-  const obs=setInterval(()=>{if(!$('atFig')){removeEventListener('keydown',kb);clearInterval(obs);clearTimeout(timer);on=false;}},300);
+  for(const[l,a]of acts)B.appendChild(mgBtn(l,()=>resolve(a)));const kb=e=>{const i=['Digit1','Digit2','Digit3'].indexOf(e.code);if(i>=0){e.preventDefault();resolve(acts[i][1]);}};tecla('atletas',70,'keydown',kb);
+  const obs=setInterval(()=>{if(!$('atFig')){teclaFuera('keydown',kb);clearInterval(obs);clearTimeout(timer);on=false;}},300);
   draw();atVase(C,'idle','idle',k);I.textContent='Os saludáis… (teclas 1, 2, 3)';setTimeout(next,1200);}
 // --- carreras de caballos: arrear con ritmo sin agotar al caballo; en cada poste, girar a tiempo
 function atHorse(k,opt){const D=AT_D[k],K=atK(k),str=opt.G?opt.G.str:0.8,ro=MODE==='roma',laps=ro&&k==='cuadriga'?7:D.laps;const R=atRivals(D.quad?3:4,str);
@@ -150,11 +150,11 @@ function atHorse(k,opt){const D=AT_D[k],K=atK(k),str=opt.G?opt.G.str:0.8,ro=MODE
   const S=$('atS'),B=$('atB'),V=$('atV');const segs=laps*2;let seg=0,pos=0,v=0,en=1,on=true,t=0,last=performance.now(),lastK='',turnW=false;const rv=R.map(s=>({s,p:0,t:undefined}));const L=100;
   const press=c=>{if(c===lastK||!on)return;lastK=c;v=Math.min(16*K,v+1.1*K);en=Math.max(0,en-0.01*(1.25-0.02*atLv(k)));};
   const turn=()=>{if(!on)return;if(pos>L-14&&pos<=L){turnW=true;toast('¡Ceñido al poste!');}else if(pos>L-30){v*=0.6;toast('Curva demasiado abierta.');}};
-  const kb=e=>{if(e.code==='KeyA'||e.code==='KeyD'){e.preventDefault();press(e.code);}if(e.code==='Space'){e.preventDefault();turn();}};addEventListener('keydown',kb);
+  const kb=e=>{if(e.code==='KeyA'||e.code==='KeyD'){e.preventDefault();press(e.code);}if(e.code==='Space'){e.preventDefault();turn();}};tecla('atletas',70,'keydown',kb);
   B.appendChild(mgBtn('Arrear (A / D)',()=>press(lastK==='A'?'D':'A')));B.appendChild(mgBtn('Ceñirse al poste (espacio)',turn));
-  const fin=(crash)=>{on=false;removeEventListener('keydown',kb);o.remove();ui='play';const place=crash?5:1+rv.filter(r=>r.t!==undefined&&r.t<t).length;
+  const fin=(crash)=>{on=false;teclaFuera('keydown',kb);o.remove();ui='play';const place=crash?5:1+rv.filter(r=>r.t!==undefined&&r.t<t).length;
     atDone(k,opt,place,crash?'<b>¡Vuelcas en la curva!</b> El carro se hace astillas; sales arrastrándote. En la Electra de Sófocles, Orestes muere así, en una carrera de carros (698-756).':(place===1?'<b>¡Ganas la carrera!</b>':'Llegas en '+place+'.º lugar.')+' Caballos al final: '+Math.round(en*100)+' % de fuerza.');};
-  const step=now=>{if(!on||!$('atHor')){removeEventListener('keydown',kb);return;}const dt=Math.min(0.05,(now-last)/1000);last=now;t+=dt;v=Math.max(2,v-dt*(3-en*1.4));en=Math.min(1,en+dt*0.03);pos+=v*dt;
+  const step=now=>{if(!on||!$('atHor')){teclaFuera('keydown',kb);return;}const dt=Math.min(0.05,(now-last)/1000);last=now;t+=dt;v=Math.max(2,v-dt*(3-en*1.4));en=Math.min(1,en+dt*0.03);pos+=v*dt;
     if(pos>=L){pos-=L;seg++;if(!turnW){if(D.quad&&v>11*K&&Math.random()<0.25){fin(true);return;}v*=0.7;}turnW=false;if(seg>=segs){fin(false);return;}}
     for(const r of rv){if(r.t!==undefined)continue;r.p+=dt*(10.5*r.s+Math.sin(t*0.7+r.s*13)*1.2);if(r.p>=segs*L)r.t=t;}
     const me=(seg*L+pos)/(segs*L),ahead=rv.filter(r=>r.p/(segs*L)>me).length;
@@ -164,8 +164,8 @@ function atHorse(k,opt){const D=AT_D[k],K=atK(k),str=opt.G?opt.G.str:0.8,ro=MODE
 // --- pentatlón: estadio, salto, disco, jabalina y lucha; tres victorias ganan
 function atThrow(name,ideal,max,K,cb){const o=eduOverlay('atThr',name,'<p class="sub">Primero la fuerza (pulsa en lo alto de la barra) y luego el momento justo (en la franja). Barra espaciadora o el botón.</p>'+mgBar('atw')+'<div id="atO"></div>');
   const Kb=$('atwK'),Z=$('atwZ');Z.style.left='78%';Z.style.width='18%';let x=0,dir=1,ph=0,pow=0,on=true,last=performance.now();
-  const act=()=>{if(!on)return;if(ph===0){pow=x;ph=1;Z.style.left=(ideal*100-8)+'%';Z.style.width='16%';x=0;dir=1;}else{on=false;const acc=Math.max(0,1-Math.abs(x-ideal)*3.2);o.remove();ui='play';removeEventListener('keydown',kb);cb(Math.round(max*K*(0.35+0.65*pow)*(0.45+0.55*acc)*10)/10);}};
-  $('atO').appendChild(mgBtn('¡Ahora!',act));const kb=e=>{if(e.code==='Space'){e.preventDefault();act();}};addEventListener('keydown',kb);
+  const act=()=>{if(!on)return;if(ph===0){pow=x;ph=1;Z.style.left=(ideal*100-8)+'%';Z.style.width='16%';x=0;dir=1;}else{on=false;const acc=Math.max(0,1-Math.abs(x-ideal)*3.2);o.remove();ui='play';teclaFuera('keydown',kb);cb(Math.round(max*K*(0.35+0.65*pow)*(0.45+0.55*acc)*10)/10);}};
+  $('atO').appendChild(mgBtn('¡Ahora!',act));const kb=e=>{if(e.code==='Space'){e.preventDefault();act();}};tecla('atletas',70,'keydown',kb);
   const step=now=>{if(!on||!$('atThr'))return;const dt=Math.min(0.05,(now-last)/1000);last=now;x+=dir*dt*(ph?0.8:1.3);if(x>1){x=1;dir=-1;}if(x<0){x=0;dir=1;}Kb.style.left=(x*100)+'%';requestAnimationFrame(step);};requestAnimationFrame(step);}
 function atPent(opt){const K=atK('pentatlon'),str=opt.G?opt.G.str:0.8,res=[];let wins=0;
   const evs=[['estadio','Estadio'],['salto','Salto con pesas',0.48,7.5],['disco','Disco',0.38,32],['jabalina','Jabalina',0.38,65],['lucha','Lucha']];let i=0;

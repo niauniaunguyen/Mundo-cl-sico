@@ -514,7 +514,7 @@ function ldShipSet(p){
   const t=LD.p<1?(MODE==='roma'?'Levantando Roma… ':'Levantando la ciudad… ')+Math.round(LD.p*100)+' %':(MODE==='roma'?'Roma está lista. ¡Bienvenido a puerto!':'La ciudad está lista. ¡Bienvenido a puerto!');
   $('ldPct').textContent=t;if(LD.p<1)$('loadmsg').textContent=t;
 }
-function ldShipDone(){if(!LD.el)return;LD.el.classList.add('done');const bx=LD.box,hide=()=>bx.classList.add('gone');document.addEventListener('pointerdown',hide,{once:true});document.addEventListener('keydown',hide,{once:true});setTimeout(hide,2600);setTimeout(()=>bx.remove(),3600);}
+function ldShipDone(){if(!LD.el)return;LD.el.classList.add('done');const bx=LD.box,hide=()=>bx.classList.add('gone');document.addEventListener('pointerdown',hide,{once:true});tecla('carga',5,'keydown',hide,{once:true});setTimeout(hide,2600);setTimeout(()=>bx.remove(),3600);}
 function ldShipFail(){if(LD.el){LD.el.classList.add('done');$('ldPct').textContent='Algo falló al construir la ciudad.';}}
 function ldRun(steps,onErr,onDone){
   const key='nostos-carga-'+MODE;let prev={};try{prev=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}

@@ -74,7 +74,7 @@ function gf6Menu(){if(ui!=='play')return;try{releasePointer();}catch(e){}let m=$
  '.gf6Bones{font-size:30px;letter-spacing:10px;margin:8px 0}.gf6Bones span{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:10px;background:#e8dcc4;color:#3a2a18;font-weight:bold;font-size:22px;letter-spacing:0;margin:0 3px}.gf6Bones span.roll{animation:gf6Roll .12s linear infinite}@keyframes gf6Roll{to{transform:rotate(360deg)}}'+
  '.gf6Meter{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,#6a4a30,#e8a66a 40%,#fff2c0 50%,#e8a66a 60%,#6a4a30);margin:12px 0}.gf6Meter i{position:absolute;top:-4px;width:4px;height:24px;background:#fff;border-radius:2px;box-shadow:0 0 6px #fff}';document.head.appendChild(st);
  const b=document.createElement('button');b.id='gf6Btn';b.type='button';b.textContent='🙋';b.title='Gestos (tecla ,)';b.setAttribute('aria-label','Gestos');b.onclick=e=>{e.stopPropagation();gf6Menu();};if(typeof isTouch!=='undefined'&&isTouch)b.classList.add('on');document.body.appendChild(b);})();
-addEventListener('keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+tecla('gestos',70,'keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
   if(GF6.menu&&$('gf6Menu')){const m=/^Digit([1-4])$/.exec(e.code);if(m){e.preventDefault();e.stopPropagation();const b=$('gf6Menu').querySelectorAll('button')[+m[1]-1];if(b&&!b.disabled)b.click();return;}if(e.code==='Escape'||e.code==='Comma'){e.preventDefault();e.stopPropagation();$('gf6Menu').remove();GF6.menu=null;return;}}
   if(e.code==='Comma'&&!e.repeat&&ui==='play'){e.preventDefault();gf6Menu();}},true);
 function gf6Wave(){const w=AVATAR.walk;try{if(w&&AVATAR.view3){armUp(w,null,-2.6);setTimeout(()=>armUp(w,null,0),1300);}}catch(e){}gf6Buzz(10);
@@ -102,14 +102,14 @@ function gf6Skim(){try{releasePointer();}catch(e){}const W=gf6WaterAhead();if(!W
   c.innerHTML='<b>'+(ro?'Una testa que salta':'Epostrakismós')+'</b><p style="margin:6px 0;opacity:.85">Pulsa Espacio o haz clic cuando la marca esté en el centro.</p><div class="gf6Meter"><i></i></div><p class="r" style="min-height:2.4em;margin:4px 0"></p>';
   document.body.appendChild(c);const ui0=ui;ui='edu';const I=c.querySelector('i');let x=0,v=1.35,live=true,raf;const t0=performance.now();
   const loop=()=>{if(!live)return;const t=(performance.now()-t0)/1000;x=(Math.sin(t*v*Math.PI)+1)/2;I.style.left='calc('+(x*100).toFixed(1)+'% - 2px)';raf=requestAnimationFrame(loop);};loop();
-  const end=()=>{c.remove();removeEventListener('keydown',key,true);if(ui==='edu')ui=ui0==='play'?'play':ui0;};
+  const end=()=>{c.remove();teclaFuera('keydown',key,true);if(ui==='edu')ui=ui0==='play'?'play':ui0;};
   const shoot=()=>{if(!live)return;live=false;cancelAnimationFrame(raf);const acc=1-Math.abs(x-0.5)*2,n=Math.max(0,Math.round(acc*acc*9-0.5));const P=player,fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);
     for(let i=0;i<=n;i++){const d=W.d+i*(1.6-i*0.07);setTimeout(()=>{const px=P.x+fx*d,pz=P.z+fz*d;try{pfx(px,W.y+0.08,pz,{col:'#f4fafa',life:0.9,s:0.25,grow:2.4,a:0.6});mark(px,pz,0,'ripple',W.y+0.03);}catch(e){}
       if(aOK())gfNoise(AUD.ctx.currentTime,'bandpass',2400-i*120,3,0.07,0.002,0.05);gf6Buzz(6,0.1);},250+i*(260-i*12));}
     const z=gf6z(),d=state.day||1;if(z.skD!==d){z.skD=d;z.skB=0;}const rec=n>z.skB;z.skB=Math.max(z.skB,n);z.skBest=Math.max(z.skBest||0,n);save();if(n>=5)gf6DayAdd('óstrakon');
     c.querySelector('.r').innerHTML=(n?'¡'+n+(n===1?' salto':' saltos')+'!':'Se hunde a la primera. ¡Plof!')+(rec&&n?' Tu mejor marca de hoy.':'')+'<br><span style="opacity:.7;font-size:.85em">'+(ro?'Los niños de Ostia jugaban a ver quién hacía saltar más lejos una testa por el agua (Minucio Félix, Octavio 3).':'Los niños griegos lo llamaban epostrakismós (Pólux, Onomástico IX 119).')+' Récord: '+z.skBest+'.</span>';
     setTimeout(end,3200);};
-  const key=e=>{if(e.code==='Space'||e.code==='Enter'||e.code==='KeyE'){e.preventDefault();e.stopPropagation();shoot();}else if(e.code==='Escape'){e.preventDefault();e.stopPropagation();live=false;end();}};addEventListener('keydown',key,true);c.onclick=shoot;}
+  const key=e=>{if(e.code==='Space'||e.code==='Enter'||e.code==='KeyE'){e.preventDefault();e.stopPropagation();shoot();}else if(e.code==='Escape'){e.preventDefault();e.stopPropagation();live=false;end();}};tecla('punteria',80,'keydown',key,true);c.onclick=shoot;}
 function gf6z(){if(!state.gf6||typeof state.gf6!=='object')state.gf6={d:0,n:0,best:0,skB:0,skD:0,skBest:0};return state.gf6;}
 // ---- F13 «Buen día»
 function gf6DayAdd(why){if(!state)return;const z=gf6z(),d=state.day||1,now=performance.now();if(z.d!==d){z.d=d;z.n=0;}if(now-GF6.lastAdd<1500)return;GF6.lastAdd=now;z.n++;z.best=Math.max(z.best||0,z.n);

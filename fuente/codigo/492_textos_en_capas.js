@@ -31,7 +31,7 @@ function tcLayer(pl){const B=$('dBody');if(!B||!pl||!pl.text)return;const p=B.qu
   p.replaceWith(lead);lead.after(more);more.after(btn);}
 if(TC.on){const f=readSign;readSign=function(s){const r=f.apply(this,arguments);try{tcLayer(s&&s.data);}catch(e){TC.err=String(e&&e.message||e).slice(0,100);}return r;};
   // «+» abre o cierra el resto con el teclado
-  window.addEventListener('keydown',e=>{if(e.key!=='+'||ui!=='dialog')return;const b=document.querySelector('#dBody .tcBtn');if(b){e.preventDefault();b.click();}});
+  tecla('mas-texto',20,'keydown',e=>{if(e.key!=='+'||ui!=='dialog')return;const b=document.querySelector('#dBody .tcBtn');if(b){e.preventDefault();b.click();}});
   {const f=gmDo;gmDo=function(k){if(k==='tc'){try{localStorage.setItem('nostos-tc',tcFull()?'esencial':'completo');}catch(e){}try{gmRender();}catch(e){}return;}return f.apply(this,arguments);};}}
 function tcLabel(){return 'Estelas: '+(!TC.on?'texto completo (?tc=0)':tcFull()?'texto completo':'primero lo esencial');}
 function tcReport(){if(!TC.on)return 'Textos en capas: apagado (?tc=0)';const z=state&&state.tc;

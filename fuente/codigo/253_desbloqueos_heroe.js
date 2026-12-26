@@ -24,7 +24,7 @@ function pegrTick(dt,t){if(!PEGR.g)return;if(PEGR.on&&!FLY.on){PEGR.on=false;}PE
   const Q=PEGR.Q;if(Q&&Q.wings&&Q.wings.length===2){const fl=Math.sin(t*6)*0.6;Q.wings[0].rotation.z=fl;Q.wings[1].rotation.z=-fl;}if(Q&&Q.legs)Q.legs.forEach((l,j)=>{l.rotation.x=0.6+(j>1?-1.0:0);});}
 function pegrAlt(alt){if(alt>900){player.feet=terrainH(player.x,player.z)+900;player.vy=Math.min(0,player.vy);}
   if(alt>600&&typeof DAYF!=='undefined'&&DAYF<0.3&&premz().star&&!premz().near){premz().near=1;save();toast('<span class="label">'+premz().star+'</span><br>Desde aquí arriba, tu estrella brilla más que ninguna. Pegaso relincha: nadie ha subido tan alto sin quemarse las alas.');try{qAdd('kl',2,'Has subido al cielo a lomos de Pegaso.');}catch(e){}}}
-addEventListener('keydown',e=>{if(e.code!=='KeyZ'||e.repeat||typeof ui==='undefined'||ui!=='play')return;if(typeof SW!=='undefined'&&SW.seg)return;
+tecla('heroe-z',45,'keydown',e=>{if(e.code!=='KeyZ'||e.repeat||typeof ui==='undefined'||ui!=='play')return;if(typeof SW!=='undefined'&&SW.seg)return;
   if(typeof legIn==='function'&&legIn()){heroHelmet();e.stopImmediatePropagation();e.preventDefault();return;}pegrToggle();e.stopImmediatePropagation();e.preventDefault();},true);
 // ---- 2. objetos de héroe
 {const f=legHurt;legHurt=function(){if(heroHas('leon')&&!LEY.skinUsed&&LEY.on){LEY.skinUsed=true;LEY.inv=1.2;try{legSfx('clang');}catch(e){}toast('<span class="label">La piel del león</span><br>La piel del león de Nemea para el golpe: ninguna arma la atravesaba.');return;}
@@ -39,7 +39,7 @@ function heroHelmet(){if(!heroHas('cerbero')){toast('El casco de Hades se gana v
 function heroVeil(on){if(!HEROI.veil){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:27;background:radial-gradient(ellipse at center,rgba(40,60,110,0) 40%,rgba(30,40,90,.55) 100%);transition:opacity .4s;opacity:0';document.body.appendChild(d);HEROI.veil=d;}HEROI.veil.style.opacity=on?1:0;}
 function heroCrotalos(){if(!heroHas('aves')){return false;}if(HEROI.cro>0){toast('Los crótalos aún no están listos ('+Math.ceil(HEROI.cro)+' s).');return true;}HEROI.cro=15;LEY.grace=Math.max(LEY.grace,4);try{legSfx('crot');}catch(e){}
   toast('<span class="label">Crótalos de Atenea</span><br>¡Clac, clac! Las criaturas se quedan quietas un momento.');return true;}
-addEventListener('keydown',e=>{if(e.code!=='KeyR'||e.repeat||typeof legIn!=='function'||!legIn()||ui!=='play'||LEY.kind==='aves'||LEY.kind==='argos')return;if(heroCrotalos()){e.stopImmediatePropagation();e.preventDefault();}},true);
+tecla('heroe-r',64,'keydown',e=>{if(e.code!=='KeyR'||e.repeat||typeof legIn!=='function'||!legIn()||ui!=='play'||LEY.kind==='aves'||LEY.kind==='argos')return;if(heroCrotalos()){e.stopImmediatePropagation();e.preventDefault();}},true);
 {const f=jump;jump=function(){const P=player;if(ui==='play'&&!FLY.on&&!P.grounded&&heroHas('medusa')&&!HEROI.dj&&!(MOUNT&&MOUNT.riding)&&performance.now()-(P.lastG||0)>160){HEROI.dj=1;P.vy=Math.max(P.vy,7.5);try{legSfx('screech');}catch(e){}return;}return f.apply(this,arguments);};}
 // ---- 3. el agón
 function agonStart(){const all=premAll().filter(k=>premWon(k)&&k!=='hidra');if(all.length<5){toast('Para el agón hacen falta al menos cinco leyendas vencidas.');return;}

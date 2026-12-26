@@ -93,5 +93,5 @@ slowTick(()=>{if(!UM.hib)return;const R=UM.hib.R;if(!INT2.in||INT2.in.R!==R||Mat
   setTimeout(()=>{doSwap();opened=true;if(red){setTimeout(finish,250);return;}d.classList.add('open');setTimeout(()=>{d.classList.add('go');setTimeout(finish,850);},1050);},320);};}
 {const f=int2Enter;int2Enter=function(o){if(!(INT2.busy||INT2.in)){UM.o=o;UM.dir='in';}return f.apply(this,arguments);};}
 {const f=int2Leave;int2Leave=function(){if(!INT2.busy&&INT2.in){UM.o=INT2.in.o;UM.dir='out';}return f.apply(this,arguments);};}
-addEventListener('keydown',e=>{if(UM.skip&&$('umbral')&&/^(KeyE|Space|Escape|Enter)$/.test(e.code)){e.preventDefault();e.stopPropagation();UM.skip();}},true);
+tecla('umbral',95,'keydown',e=>{if(UM.skip&&$('umbral')&&/^(KeyE|Space|Escape|Enter)$/.test(e.code)){e.preventDefault();e.stopPropagation();UM.skip();}},true);
 function umReport(){return 'Umbrales: '+(UM.hib?'ciudad dormida':'ciudad despierta')+' · '+JSON.stringify(UM.stats||{});}

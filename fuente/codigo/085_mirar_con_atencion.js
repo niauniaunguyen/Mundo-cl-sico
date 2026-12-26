@@ -38,9 +38,9 @@ function atCardShow(){const c=AT.cur;if(!c)return;atCardHide();const e=document.
 function atCardHide(){const e=$('atCard');if(e)e.remove();AT.card=false;}
 function atTick(dt){{const b=$('atBtn');if(b){const v=ui==='play'?'':'none';if(b.style.display!==v)b.style.display=v;}}if(!AT.on)return;if(ui!=='play'){atShow(false);return;}AT.t-=dt;if(AT.t<=0){AT.t=0.12;atUpdate();}
   if(document.body.classList.contains('tm')&&AT.cur&&!AT.card){AT.stable+=dt;if(AT.stable>0.8)atCardShow();}}
-window.addEventListener('keydown',e=>{if(e.code==='KeyQ'&&!e.repeat&&ui==='play'&&!(e.target&&e.target.tagName==='INPUT')){atShow(true);e.preventDefault();return;}
+tecla('mirar',60,'keydown',e=>{if(e.code==='KeyQ'&&!e.repeat&&ui==='play'&&!(e.target&&e.target.tagName==='INPUT')){atShow(true);e.preventDefault();return;}
   if(AT.on&&e.code==='KeyE'){e.stopImmediatePropagation();e.preventDefault();if(AT.cur)atCardShow();}},true);
-window.addEventListener('keyup',e=>{if(e.code==='KeyQ'&&AT.on)atShow(false);},true);
+tecla('mirar',60,'keyup',e=>{if(e.code==='KeyQ'&&AT.on)atShow(false);},true);
 window.addEventListener('blur',()=>{if(AT.on)atShow(false);});
 (function(){atCSS();const b=document.createElement('button');b.id='atBtn';b.type='button';b.setAttribute('aria-label','Mirar con atención');b.title='Mantén pulsado para mirar con atención';b.textContent='👁';
   const on=e=>{e.preventDefault();e.stopPropagation();if(ui==='play')atShow(true);},off=e=>{e.preventDefault();e.stopPropagation();if(AT.on)atShow(false);};

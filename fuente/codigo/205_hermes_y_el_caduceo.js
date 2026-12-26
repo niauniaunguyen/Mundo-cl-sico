@@ -123,8 +123,8 @@ function hmRhythm(done){let d=$('hmRh');if(d)d.remove();d=document.createElement
   const loop=()=>{if(end)return;const k=((performance.now()-t0)%P)/P,s=200-k*170,r=$('hmRhR');if(r){r.style.width=r.style.height=s+'px';r.style.left=r.style.top=(110-s/2)+'px';}requestAnimationFrame(loop);};loop();
   const press=e=>{if(e&&e.type==='keydown'&&!(e.code==='Space'||e.code==='KeyE'))return;if(e){e.preventDefault();e.stopPropagation();}const k=((performance.now()-t0)%P)/P,s=200-k*170;
     if(Math.abs(s-60)<16){hit++;try{sfxAulos(520+hit*60,[0,4,7],0.08,0.2);}catch(x){}}else{miss++;}const n=$('hmRhN');if(n)n.textContent=hit;const E=$('hmRhE');if(E)E.textContent='ojos abiertos: '+Math.max(0,100-hit*20);
-    if(hit>=5||miss>=6){end=true;removeEventListener('keydown',press,true);d.remove();ui='play';done(hit>=5);}};
-  d.addEventListener('pointerdown',press);addEventListener('keydown',press,true);}
+    if(hit>=5||miss>=6){end=true;teclaFuera('keydown',press,true);d.remove();ui='play';done(hit>=5);}};
+  d.addEventListener('pointerdown',press);tecla('siringa-argos',80,'keydown',press,true);}
 // ---------------------------------------------------------------- el desarrollo
 function hmStart(){const z=hmz(),M=HM_M[z.m];if(!M)return;closeDialog();hmClear();z.on=true;save();HM.run={M};const R=HM.run;
   if(M.id==='pesos')return hmPesos(ok=>hmEnd(ok));if(M.id==='interprete')return hmPalabras((ok,n)=>{if(!ok)hmMsg('Has acertado '+n+' de 5. Necesitas al menos 4: vuelve a hablar conmigo.');hmEnd(ok);});

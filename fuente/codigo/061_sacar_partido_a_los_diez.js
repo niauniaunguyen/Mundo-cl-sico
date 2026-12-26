@@ -71,11 +71,11 @@ function mgEnd(res){MG.on=false;const D=MG.D,first=!D.own&&res==='win'&&!(m386z(
   const b=MG.d.querySelector('.box');b.hidden=false;b.innerHTML='<h2>'+(res==='win'?D.winT:res==='fail'?D.failT:'Te despiertas')+'</h2>'+(res==='skip'?'<p>El sueño se desvanece.</p>':D.after(MG,res))+(first?'<p class="src">+3 '+mon386()+' · Sophía y Areté</p>':'')+'<button class="go">'+(D.own?'Volver':'Despertar')+'</button>'+(res!=='win'?'<button class="gh re">'+(D.own?'Repetir la carrera':'Volver a soñarlo')+'</button>':'');
   b.querySelector('.go').onclick=()=>mgClose();const re=b.querySelector('.re');if(re)re.onclick=()=>{b.hidden=true;mgStart();};}
 function mgClose(){MG.on=false;const d=$('mg');if(d)d.remove();ui='play';}
-addEventListener('keydown',e=>{if(!$('mg'))return;e.stopImmediatePropagation();e.preventDefault();
+tecla('minijuego',90,'keydown',e=>{if(!$('mg'))return;e.stopImmediatePropagation();e.preventDefault();
   if(MG.intro){if(e.code==='Enter'||e.code==='Space')mgStart();else if(e.code==='Escape')mgClose();return;}
   if(!MG.on){if(e.code==='Enter'||e.code==='Escape')mgClose();return;}
   if(e.code==='Escape'){mgEnd('skip');return;}MG.keys[e.code]=true;},true);
-addEventListener('keyup',e=>{if(!$('mg'))return;e.stopImmediatePropagation();MG.keys[e.code]=false;},true);
+tecla('minijuego',90,'keyup',e=>{if(!$('mg'))return;e.stopImmediatePropagation();MG.keys[e.code]=false;},true);
 const mgk=(...c)=>c.some(k=>MG.keys[k]);
 function mgObb(px,py,s){const dx=px-s.x,dy=py-s.y,c=Math.cos(s.a),n=Math.sin(s.a);const lx=dx*c+dy*n,ly=-dx*n+dy*c;return Math.abs(lx)<s.L/2&&Math.abs(ly)<s.w/2;}
 function mgShip(x,s,hull,t){x.save();x.translate(s.x,s.y);x.rotate(s.a);x.globalAlpha=s.sink?Math.max(0,1-s.sink):1;

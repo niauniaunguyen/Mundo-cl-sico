@@ -23,9 +23,9 @@ window.addEventListener('mousemove',e=>{if(ui!=='play')return;let dx=0,dy=0;
 const KMAP={KeyW:'w',ArrowUp:'w',KeyS:'s',ArrowDown:'s',KeyA:'a',ArrowLeft:'a',KeyD:'d',ArrowRight:'d',ShiftLeft:'run',ShiftRight:'run',Space:'jump',KeyC:'down'};
 // salto y doble salto: en el aire se puede dar un segundo impulso (sirve para salir de huecos y subir a bordes altos)
 function jump(){if(ui!=='play'||FLY.on)return;const k=MOUNT.riding?horseJump():1;const ka=k*(qLv('ar')>=2?1.15:1);const nw=performance.now();if(player.grounded||(nw-(player.lastG||0)<120&&!(player.jumps>0))){player.vy=5.2*ka;player.grounded=false;player.jumps=1;player.jbuf=0;}else if((player.jumps||0)<2){player.vy=5.6*ka;player.jumps=2;player.jbuf=0;}else player.jbuf=nw;}   // margen de 0,12 s al dejar el suelo; si se pulsa en el aire sin saltos, se recuerda 0,15 s
-window.addEventListener('keydown',e=>{
+tecla('juego',10,'keydown',e=>{
   if(AUD.ctx&&AUD.ctx.state==='suspended')AUD.ctx.resume();
-  if(e.target&&e.target.tagName==='INPUT'){if(e.code==='Escape')closeModals();return;}
+  if(tecEscribe(e)){if(e.code==='Escape'&&/^(journal|map|library)$/.test(ui))closeModals();return;}
   if(ui==='library'){if(e.code==='KeyB'||e.code==='Escape')closeModals();return;}
   if(ui==='start'){return;}
   if(ui==='profe'){if(e.code==='Escape')profeClose();return;}
@@ -36,6 +36,7 @@ window.addEventListener('keydown',e=>{
   if(ui==='journal'){if(e.code==='KeyJ'||e.code==='Escape')closeModals();return;}
   if(ui==='map'){if(e.code==='KeyM'||e.code==='Escape')closeModals();return;}
   if(e.code==='Backspace'&&TUT.on){e.preventDefault();tutEnd(true);return;}   // saltar el tutorial sin soltar el ratón
+  if(ui!=='play'&&!BOAT.on)return;   // con una ventana delante, las teclas del juego no hacen nada (antes, T pasaba tres horas o J abría el diario encima de ella)
   if(e.code==='KeyY'&&TLK.last&&TLK.last.d.isConnected){const L=TLK.last;TLK.last=null;L.d.remove();toastOpen(L.T);return;}   // abrir el último aviso
   if(KMAP[e.code]){keys[KMAP[e.code]]=true;e.preventDefault();}
   if(e.code==='Space'&&!e.repeat)jump();
@@ -56,7 +57,7 @@ window.addEventListener('keydown',e=>{
   if(e.code==='KeyF')toggleTorch();
 });
 window.addEventListener('pointerdown',()=>{if(AUD.ctx&&AUD.ctx.state==='suspended')AUD.ctx.resume();});
-window.addEventListener('keyup',e=>{if(ui==='sea')seaKey(e,false);if(KMAP[e.code])keys[KMAP[e.code]]=false;});
+tecla('juego',10,'keyup',e=>{if(ui==='sea')seaKey(e,false);if(KMAP[e.code])keys[KMAP[e.code]]=false;});
 window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false;SEAG.kL=SEAG.kR=SEAG.ear=false;});
 
 // táctil

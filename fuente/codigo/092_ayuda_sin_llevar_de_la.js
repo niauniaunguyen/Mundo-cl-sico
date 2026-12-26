@@ -59,7 +59,7 @@ function mtLabel(){return 'Ayuda: '+(state?{mucha:'mucha',poca:'poca',ninguna:'s
 function mtCycle(){const m=mtz();m.help={mucha:'poca',poca:'ninguna',ninguna:'mucha'}[m.help]||'poca';save();toast('<span class="label">'+mtLabel()+'</span><br>'+{mucha:'Te ofrecerán ayuda en cuanto parezcas perdido, y el pedagogo te dará pistas con la G.',poca:'Solo te ofrecerán ayuda si llevas un buen rato perdido. La G sigue disponible.',ninguna:'Nadie te ofrecerá ayuda: solo la tendrás si pulsas la G.'}[m.help]);}
 GM_IC.mt='<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7"/><circle cx="12" cy="17" r=".6"/>';
 // teclas y botón táctil
-window.addEventListener('keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(e.code==='KeyG'&&!e.repeat&&state&&!storyOn()){if(MTR.offer&&MTR.offerClose){MTR.offerClose(true);return;}if(ui==='play')mtAsk();}});
+tecla('pista',20,'keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(e.code==='KeyG'&&!e.repeat&&state&&!storyOn()){if(MTR.offer&&MTR.offerClose){MTR.offerClose(true);return;}if(ui==='play')mtAsk();}});
 function mtSetup(){mtBoardSetup();if(!$('mtBtn')){const b=document.createElement('button');b.id='mtBtn';b.textContent='?';b.title='Pedir una pista (G)';b.style.cssText='position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(214px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1px solid #d9874a;background:rgba(22,16,12,.7);color:#f1e8d8;font:700 22px Alegreya,Georgia,serif;z-index:31;display:none';b.onclick=e=>{e.stopPropagation();mtAsk();};document.body.appendChild(b);}}
 function mtBtnTick(){const b=$('mtBtn');if(b)b.style.display=document.body.classList.contains('tm')&&ui==='play'&&state&&!storyOn()?'':'none';}
 
@@ -82,6 +82,6 @@ function clbTick(dt){if(!state||ui!=='play')return;const w=AVATAR.walk;CLB.t-=dt
 
 
 // cuadros flotantes con botones (data-keys): se responden con las teclas 1, 2, 3… aunque el ratón esté capturado por la cámara
-addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;const n=+e.key;if(!(n>=1&&n<=9))return;
+tecla('cuadro-numerado',75,'keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;const n=+e.key;if(!(n>=1&&n<=9))return;
   const box=[...document.querySelectorAll('[data-keys]')].find(b=>b.isConnected&&!b.hidden&&b.offsetParent!==null);if(!box)return;
   const bs=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent!==null);const b=bs[n-1];if(!b)return;e.preventDefault();e.stopImmediatePropagation();b.click();},true);

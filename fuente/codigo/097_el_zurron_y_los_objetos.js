@@ -41,7 +41,7 @@ function objZurron(){if(ui!=='play'&&ui!=='zurron')return;let o=$('zurron');if(o
    o.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{HBAR.sel=+b.dataset.s;hbz().sel=HBAR.sel;draw();});
    o.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const bar=hbBar(),k=b.dataset.k,j=bar.indexOf(k);if(j>=0)bar[j]=bar[HBAR.sel];bar[HBAR.sel]=k;save();hbRender(true);draw();});$('zClose').onclick=()=>{o.remove();ui='play';};};
   document.body.appendChild(o);draw();}
-window.addEventListener('keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(e.code==='KeyI'&&!e.repeat&&state&&(ui==='play'||ui==='zurron')){e.preventDefault();objZurron();}});
+tecla('zurron',20,'keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(e.code==='KeyI'&&!e.repeat&&state&&(ui==='play'||ui==='zurron')){e.preventDefault();objZurron();}});
 GM_IC.zurron='<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>';
 // ---- uso según el contexto: la casilla útil brilla; si el objeto está en el zurrón, una pista
 const OBJ={ctx:null,t:0,hinted:{}};

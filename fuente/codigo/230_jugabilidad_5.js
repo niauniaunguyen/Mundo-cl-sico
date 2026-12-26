@@ -20,8 +20,8 @@ function x4Musica(title,done){const ro=MODE==='roma',N=16,beat=0.62,notes=[];let
   const press=()=>{const now=(performance.now()-t0)/1000;let best=null,bd=1;for(const n of notes){if(n.done)continue;const dd=Math.abs(n.t-now);if(dd<bd){bd=dd;best=n;}}
     if(best&&bd<0.16){best.done=true;best.ok=true;hit++;play(notes.indexOf(best));}else{miss++;try{gfNoise(AUD.ctx.currentTime,'lowpass',300,1,0.05,0.005,0.08);}catch(e){}}};
   const kd=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();e.stopPropagation();press();}if(e.code==='Escape'){e.stopPropagation();end();}};
-  addEventListener('keydown',kd,true);cv.addEventListener('pointerdown',press);
-  const end=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',kd,true);d.remove();ui=prev==='x4'?'play':prev;if(ui==='play')try{requestPointer();}catch(e){}
+  tecla('ritmo',80,'keydown',kd,true);cv.addEventListener('pointerdown',press);
+  const end=()=>{cancelAnimationFrame(raf);teclaFuera('keydown',kd,true);d.remove();ui=prev==='x4'?'play':prev;if(ui==='play')try{requestPointer();}catch(e){}
     const pct=Math.max(0,Math.round(100*(hit-miss*0.3)/N));try{if(pct>=70)momento('step',title,'¡Muy bien! '+pct+' %');else gfFloat(pct+' %','#e8c07a');}catch(e){}if(done)done(pct);};
   const draw=()=>{const now=(performance.now()-t0)/1000;x.clearRect(0,0,520,120);x.fillStyle='rgba(240,200,140,.25)';x.fillRect(70,10,3,100);
     for(const n of notes){const px=70+(n.t-now)*180;if(px<-20||px>540)continue;if(!n.done&&now-n.t>0.2){n.done=true;miss+=0.5;}

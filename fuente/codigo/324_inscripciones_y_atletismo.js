@@ -111,11 +111,11 @@ function jpEvent(e,V,key){if(e==='biga')return jpBiga(V,key);
     W.innerHTML='<p class="sub">Pulsa <b>← y →</b> alternando (o los dos botones) para correr. '+(e==='diaulos'?'Al llegar al poste, pulsa «Girar» (o la barra espaciadora).':'')+'</p><div id="jpTr"></div>';
     const tr=W.querySelector('#jpTr');const draw=()=>{tr.innerHTML=[['Tú',me]].concat(R.map(r=>[r.n,r.x])).map(([n,x],i)=>'<div style="margin:3px 0"><span style="display:inline-block;width:150px">'+n+'</span><span style="display:inline-block;width:calc(100% - 160px);height:12px;background:#2a1f16;border-radius:6px;position:relative;vertical-align:middle">'+(e==='diaulos'?'<span style="position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#d9874a"></span>':'')+'<span style="position:absolute;left:calc('+Math.min(100,x/D*100)+'% - 6px);top:0;width:12px;height:12px;border-radius:6px;background:'+(i?'#a89070':'#f0c890')+'"></span></span></div>').join('');};
     const step=k=>{if(!on||k===last)return;last=k;v=Math.min(10.5,v+0.9);};const turn=()=>{if(!on||turned)return;if(Math.abs(me-D/2)<8){turned=true;Rz.innerHTML='<p>¡Buen giro!</p>';}else if(me<D/2)Rz.innerHTML='<p>Aún no has llegado al poste.</p>';};
-    const kd=ev=>{if(!document.body.contains(o)){document.removeEventListener('keydown',kd);return;}if(ev.code==='ArrowLeft'||ev.code==='KeyA'){ev.preventDefault();step('L');}if(ev.code==='ArrowRight'||ev.code==='KeyD'){ev.preventDefault();step('R');}if(ev.code==='Space'){ev.preventDefault();turn();}};document.addEventListener('keydown',kd);
+    const kd=ev=>{if(!document.body.contains(o)){teclaFuera('keydown',kd);return;}if(ev.code==='ArrowLeft'||ev.code==='KeyA'){ev.preventDefault();step('L');}if(ev.code==='ArrowRight'||ev.code==='KeyD'){ev.preventDefault();step('R');}if(ev.code==='Space'){ev.preventDefault();turn();}};tecla('atletismo',70,'keydown',kd);
     B.appendChild(mgBtn('← Izquierda',()=>step('L')));B.appendChild(mgBtn('Derecha →',()=>step('R')));if(e==='diaulos')B.appendChild(mgBtn('Girar',turn));
-    const loop=ts=>{if(!on||!document.body.contains(o)){document.removeEventListener('keydown',kd);return;}if(t0==null)t0=ts;const dt=Math.min(0.05,(ts-(loop.l||ts))/1000);loop.l=ts;t+=dt;
+    const loop=ts=>{if(!on||!document.body.contains(o)){teclaFuera('keydown',kd);return;}if(t0==null)t0=ts;const dt=Math.min(0.05,(ts-(loop.l||ts))/1000);loop.l=ts;t+=dt;
       v=Math.max(0,v-v*0.6*dt);if(!turned&&me>=D/2+6){me=D/2-2;v=0;slow++;Rz.innerHTML='<p>¡Te has pasado el poste! Vuelve y gira.</p>';}me+=v*dt;for(const r of R){const tt=e==='diaulos'&&Math.abs(r.x-D/2)<4?0.4:1;r.x+=r.v*tt*dt*(1+0.04*Math.sin(t*2+r.v));}draw();
-      const done=[['me',me]].concat(R.map(r=>[r.n,r.x])).filter(q=>q[1]>=D);if(done.length){on=false;document.removeEventListener('keydown',kd);const win=me>=D&&R.every(r=>r.x<=me);B.innerHTML='';
+      const done=[['me',me]].concat(R.map(r=>[r.n,r.x])).filter(q=>q[1]>=D);if(done.length){on=false;teclaFuera('keydown',kd);const win=me>=D&&R.every(r=>r.x<=me);B.innerHTML='';
         Rz.innerHTML='<p><b>'+(win?'¡Has ganado!':'Gana '+(done.find(q=>q[0]!=='me')||['alguien'])[0]+'.')+'</b> '+jpCrowdLine(win)+'</p>';if(win)jpEvWin(e,V,key);B.appendChild(mgBtn('Cerrar',close));return;}
       requestAnimationFrame(loop);};requestAnimationFrame(loop);return;}
   // saltar y lanzar: dos barras (impulso y momento de soltar); los rivales tienen su marca
@@ -127,8 +127,8 @@ function jpEvent(e,V,key){if(e==='biga')return jpBiga(V,key);
 // una barra de tiempo: q = 1 en el centro de la franja, 0 fuera
 function jpBar(o,id,zw,sp,cb,B){const K=o.querySelector('#'+id+'K'),Z=o.querySelector('#'+id+'Z');const z0=0.1+Math.random()*(0.8-zw);Z.style.left=(z0*100)+'%';Z.style.width=(zw*100)+'%';let x=0,dir=1,on=true,last=performance.now();
   const loop=()=>{if(!on||!document.body.contains(o))return;const t=performance.now(),dt=Math.min(0.1,(t-last)/1000);last=t;x+=dir*dt*sp;if(x>1){x=1;dir=-1;}if(x<0){x=0;dir=1;}K.style.left='calc('+(x*100)+'% - 3px)';requestAnimationFrame(loop);};requestAnimationFrame(loop);
-  const hit=()=>{if(!on)return;on=false;document.removeEventListener('keydown',kd);const c=z0+zw/2,q=Math.max(0,1-Math.abs(x-c)/(zw/2));const qq=x>=z0&&x<=z0+zw?0.35+0.65*q:Math.max(0,0.3-Math.abs(x-c));if(b&&b.parentNode)b.remove();cb(qq);};
-  const kd=ev=>{if(ev.code==='Space'){ev.preventDefault();hit();}};document.addEventListener('keydown',kd);const b=mgBtn('¡Ahora! (espacio)',hit);B.appendChild(b);}
+  const hit=()=>{if(!on)return;on=false;teclaFuera('keydown',kd);const c=z0+zw/2,q=Math.max(0,1-Math.abs(x-c)/(zw/2));const qq=x>=z0&&x<=z0+zw?0.35+0.65*q:Math.max(0,0.3-Math.abs(x-c));if(b&&b.parentNode)b.remove();cb(qq);};
+  const kd=ev=>{if(ev.code==='Space'){ev.preventDefault();hit();}};tecla('atletismo',70,'keydown',kd);const b=mgBtn('¡Ahora! (espacio)',hit);B.appendChild(b);}
 // la carrera de bigas: vista desde arriba del Circo; mantén pulsado para acelerar, suelta en las curvas
 function jpBiga(V,key){const o=eduOverlay('jpBox','Carrera de bigas · '+V.name,'<p>'+JPEV.biga.d+'</p><p class="sub">Mantén pulsada la barra espaciadora (o el botón) para azuzar a los caballos; suelta antes de las curvas.</p><canvas id="jpC" width="640" height="260" style="display:block;margin:6px auto;max-width:100%;background:#c8b48a;border-radius:10px"></canvas><div id="jpRes"></div><div id="jpB"></div>');
   const cv=o.querySelector('#jpC'),g=cv.getContext('2d'),Rz=o.querySelector('#jpRes'),B=o.querySelector('#jpB');const LAPS=3,SL=360,RR=70,PER=2*SL+2*Math.PI*RR;
@@ -136,13 +136,13 @@ function jpBiga(V,key){const o=eduOverlay('jpBox','Carrera de bigas · '+V.name,
   const R=F.slice(1).map((f,i)=>({s:-6-i*6,v:0,lane:i+1,c:f[1],n:f[0],top:30+Math.random()*4,skill:0.85+Math.random()*0.12}));let hold=false,on=true,t=0,msg='';
   const pos=(s,lane)=>{s=((s%PER)+PER)%PER;const r=RR+12+lane*9;const cx=320,cy=130;if(s<SL)return[cx-SL/2+s,cy+r];s-=SL;if(s<Math.PI*RR){const a=s/(Math.PI*RR)*Math.PI;return[cx+SL/2+Math.sin(a)*r,cy+Math.cos(a)*r];}s-=Math.PI*RR;if(s<SL)return[cx+SL/2-s,cy-r];s-=SL;const a=s/(Math.PI*RR)*Math.PI;return[cx-SL/2-Math.sin(a)*r,cy-Math.cos(a)*r];};
   const inTurn=s=>{s=((s%PER)+PER)%PER;return(s>SL&&s<SL+Math.PI*RR)||s>2*SL+Math.PI*RR;};
-  const kd=ev=>{if(ev.code==='Space'){ev.preventDefault();hold=ev.type==='keydown';}};document.addEventListener('keydown',kd);document.addEventListener('keyup',kd);
+  const kd=ev=>{if(ev.code==='Space'){ev.preventDefault();hold=ev.type==='keydown';}};tecla('atletismo',70,'keydown',kd);tecla('atletismo',70,'keyup',kd);
   const b=mgBtn('Azuzar',()=>{});b.onpointerdown=()=>hold=true;b.onpointerup=b.onpointerleave=()=>hold=false;B.appendChild(b);
   const draw=()=>{g.clearRect(0,0,640,260);g.fillStyle='#8a7a5a';g.fillRect(320-SL/2,122,SL,16);g.fillStyle='#e8dcc0';for(const x of[320-SL/2,320+SL/2]){g.beginPath();g.arc(x,130,7,0,7);g.fill();}
     g.strokeStyle='rgba(255,255,255,.6)';g.beginPath();g.moveTo(320,130+RR+5);g.lineTo(320,130+RR+48);g.stroke();
     for(const c of R.concat([me])){const[x,y]=pos(c.s,c.lane+c.wide);g.fillStyle=c.c;g.beginPath();g.arc(x,y,6,0,7);g.fill();g.strokeStyle='#1a120c';g.stroke();}
     g.fillStyle='#1a120c';g.font='14px Georgia';g.fillText('Vuelta '+Math.min(LAPS,Math.floor(Math.max(0,me.s)/PER)+1)+'/'+LAPS+'  ·  '+Math.round(me.v*3.6)+' km/h  '+msg,12,20);};
-  const loop=ts=>{if(!on||!document.body.contains(o)){document.removeEventListener('keydown',kd);document.removeEventListener('keyup',kd);return;}const dt=Math.min(0.05,(ts-(loop.l||ts))/1000);loop.l=ts;t+=dt;
+  const loop=ts=>{if(!on||!document.body.contains(o)){teclaFuera('keydown',kd);teclaFuera('keyup',kd);return;}const dt=Math.min(0.05,(ts-(loop.l||ts))/1000);loop.l=ts;t+=dt;
     const tn=inTurn(me.s);me.v+=((hold?1:0)*9-(hold?0:3))*dt;me.v=Math.max(4,Math.min(34,me.v));
     if(tn&&me.v>22){me.wide=Math.min(4,me.wide+dt*3);me.v-=dt*6;msg='¡Te abres en la curva!';}else{me.wide=Math.max(0,me.wide-dt*1.5);if(!tn)msg='';}me.s+=me.v*dt*4*(1-me.wide*0.04);
     for(const r of R){const want=inTurn(r.s)?19*r.skill+2:r.top*r.skill;r.v+=(want-r.v)*Math.min(1,dt*1.5);r.s+=r.v*dt*4;}draw();

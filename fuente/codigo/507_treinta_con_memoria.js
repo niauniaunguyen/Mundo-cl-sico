@@ -301,7 +301,6 @@ function prmBook(){const z=prmZ(),H=PRM_H[MODE],N=prmIds().length,D=prmIds().fil
   o.querySelectorAll('[data-prm]').forEach(b=>b.onclick=()=>{const id=b.dataset.prm,q=npcObjs.find(q=>q.data.id===id);if(!q)return;PRM.bk={id,x:q.x,z:q.z};qjBeacon('prm',q.x,q.z,0x6fae5a);o.querySelector('.eduX').click();const m=Math.round(Math.hypot(q.x-player.x,q.z-player.z));toast('<span class="label">'+prmN(id)+'</span><br>'+NPCS.find(n=>n.id===id).where+'. Una luz verde te indica dónde, a unos '+m+' pasos.');});}
 function prmHas(){if(!prmOn())return false;const z=prmZ();return Object.keys(z.d).length>0||prmIds().some(k=>state.seen['m:'+k]);}
 if(PRM.on){
- addEventListener('keydown',e=>{const o=e.code==='Escape'&&$('prmBox');if(!o)return;e.preventDefault();e.stopImmediatePropagation();o.querySelector('.eduX').click();},true);
  {const f=gmDo;gmDo=function(k){if(k==='gente15'){try{gmClose();}catch(e){}setTimeout(prmBook,80);return;}return f.apply(this,arguments);};}
  // al abrir: quien te conoce te lo recuerda en vez de presentarse otra vez
  {const f=openDialog;openDialog=function(n){const first=!!(state&&n&&n.id&&!state.seen['m:'+n.id]),r=f.apply(this,arguments);

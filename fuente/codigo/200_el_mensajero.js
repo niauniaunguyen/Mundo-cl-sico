@@ -51,7 +51,7 @@ function msgOpen(){let d=$('msgBox');msgCSS();if(!d){d=document.createElement('d
   fresh.forEach(m=>m.read=true);MSG.unread=0;msgRefresh();d.hidden=false;MSG.open=true;try{if(typeof releasePointer==='function')releasePointer();}catch(e){}
   setTimeout(()=>{const b=d.querySelector('.ok');b&&b.focus();},30);}
 function msgClose(){const d=$('msgBox');if(d)d.hidden=true;MSG.open=false;}
-addEventListener('keydown',e=>{if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+tecla('heraldo',70,'keydown',e=>{if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(MSG.open&&(e.key==='Escape'||e.code==='Period'||e.key==='Enter')){e.preventDefault();e.stopPropagation();msgClose();return;}
   if(e.code==='Period'&&!MSG.old&&typeof ui!=='undefined'&&ui==='play'){e.preventDefault();msgOpen();}},true);
 // en Accesibilidad: volver al heraldo (o a los avisos en pantalla)

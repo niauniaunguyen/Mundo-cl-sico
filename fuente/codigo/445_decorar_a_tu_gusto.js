@@ -131,7 +131,7 @@ gfHook('445_decorar',dt=>{if(!DCF.on)return;if(!dcfInside()||typeof ui!=='undefi
   const lx=Math.round((player.x+fx*dist-CASA.X)*4)/4,lz=Math.round((player.z+fz*dist-CASA.Z)*4)/4;DCF.pt=[lx,lz];DCF.ok=!!def&&dcfFree(lx,lz,r);
   if(DCF.ring){DCF.ring.position.set(CASA.X+lx,CASA.Y+0.03,CASA.Z+lz);DCF.ring.scale.setScalar(Math.max(0.6,r*1.6));DCF.ring.material.color.set(DCF.ok?0x8ad08a:(def?0xd06a5a:0xd8c8a0));}
   if(DCF.ghost){DCF.ghost.position.set(CASA.X+lx,CASA.Y,CASA.Z+lz);DCF.ghost.rotation.y=DCF.rot;DCF.ghost.visible=true;}});
-addEventListener('keydown',e=>{if(!DCF.on)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
+tecla('decorar',60,'keydown',e=>{if(!DCF.on)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
   const f={Enter:dcfPut,NumpadEnter:dcfPut,KeyR:dcfRot,KeyX:dcfDel,Delete:dcfDel,Escape:dcfStop}[e.code];if(f){e.preventDefault();e.stopPropagation();if(!e.repeat)f();}},true);
 // ---------- acceso: menú de gestos, el rincón «Decorar la casa» y un aviso al entrar
 gf8MenuAdd('🏺',()=>DCF.on?'Terminar de decorar':'Decorar la casa a tu gusto',dcfToggle,()=>DCF_OFF?null:(dcfOwn()&&dcfInside()?true:null));
