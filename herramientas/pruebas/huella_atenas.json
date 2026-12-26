@@ -1,0 +1,28 @@
+{
+ "huella": "e8871de4",
+ "partes": {
+  "edificios": "995406cf",
+  "estelas": "d61f6141",
+  "mapas": "d4be075c"
+ },
+ "edificios": 2827,
+ "estelas": 717,
+ "mapas": 96,
+ "muestra": [
+  [
+   32,
+   13,
+   0
+  ],
+  [
+   -12,
+   -14,
+   0
+  ],
+  [
+   -18,
+   -34,
+   0
+  ]
+ ]
+}
