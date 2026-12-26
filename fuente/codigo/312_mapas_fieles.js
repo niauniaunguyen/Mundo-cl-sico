@@ -107,7 +107,7 @@ MF.sinope={mode:'atenas',site:[60,100,22],pads:[[-60,60,24]],
 // ---- COS (isla): en el 386 la ciudad principal es Astipalea, al oeste
 MF.cos={mode:'atenas',temple:{name:'Santuario de Apolo en Astipalea',W:10,L:18,nW:6,nL:11},site:[-150,-60,22],tx:-130,tz:20,
  build(I){mfStele('cos_astipalea','Astipalea, la ciudad de entonces','ΑΣΤΥΠΑΛΑΙΑ','En el 386 la ciudad principal de Cos está al oeste, en Astipalea. Dentro de veinte años, en el 366, los coos se juntarán en una ciudad nueva en el nordeste, junto al puerto que mira a Halicarnaso: la ciudad de Cos. El gran santuario de Asclepio, con sus terrazas, se construirá después.',-110,-40,I,A_(['Diodoro XV 76','Estrabón XIV 2, 19'],['S. Sherwin-White, Ancient Cos (1978)']));
-  mfStele('cos_hipocrates','Hipócrates','ΙΠΠΟΚΡΑΤΗΣ','Aquí nació, hacia el 460, Hipócrates, de la familia de los Asclepíadas, médicos que dicen descender de Asclepio. Ya es muy viejo; sus discípulos escriben libros que observan al enfermo y buscan causas naturales. Platón lo cita como modelo de médico.',-90,60,I,A_(['Platón, Protágoras 311b y Fedro 270c'],['J. Jouanna, Hippocrate (1992)']));}};
+  mfStele('cos_asclepiadas','Hipócrates','ΙΠΠΟΚΡΑΤΗΣ','Aquí nació, hacia el 460, Hipócrates, de la familia de los Asclepíadas, médicos que dicen descender de Asclepio. Ya es muy viejo; sus discípulos escriben libros que observan al enfermo y buscan causas naturales. Platón lo cita como modelo de médico.',-90,60,I,A_(['Platón, Protágoras 311b y Fedro 270c'],['J. Jouanna, Hippocrate (1992)']));}};
 // ---- CNIDO (mar al sur, +z): la ciudad vieja y el Triopio
 MF.cnido={mode:'atenas',site:[180,40,22],
  build(I){mfStoa(I,-40,-40,{name:'Pórtico',len:34,rot:0});mfWall(I,[[-150,-130],[60,-130],[80,60],[-150,80]],{h:5,gates:[[-150,-20]]});

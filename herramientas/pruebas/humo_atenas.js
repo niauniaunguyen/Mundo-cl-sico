@@ -4,7 +4,7 @@
 module.exports=async(p,P,shot)=>{const W=ms=>new Promise(r=>setTimeout(r,ms));
  await p.evaluate(()=>{const s=__d.state;s.pj={name:'Nía',g:'f',o:'quios'};s.tut=1;});await p.evaluate(()=>__d.startGame());await W(2500);
  const sections=['npc','sign','god','egx','muse','lib','isl','sphere','story','misc'];
- const GRAVE=/ERROR|texto raro|NaN|no avanza|sin llegada|superpuestas|bajo el agua|historia sin acabar/,mal=[];
+ const GRAVE=/ERROR|estela duplicada|texto raro|NaN|no avanza|sin llegada|superpuestas|bajo el agua|historia sin acabar/,mal=[];
  for(const sec of sections){
   const r=await p.evaluate(async sec=>{const Q=window.__d.QA(),I=[],BAD=/undefined|NaN|\[object |\bnull\b|function\s*\(|<\/?[a-z]+[^>]*$/;
    const D=()=>document.getElementById('dialog'),body=()=>document.getElementById('dBody').innerText,btns=()=>[...document.querySelectorAll('#dOpts button')];
