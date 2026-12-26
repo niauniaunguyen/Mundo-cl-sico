@@ -1,7 +1,10 @@
+// (sirve en los dos modos) Falla si hay un error, un texto roto, un sitio mal puesto o la historia no llega al final; el resto son avisos: «el diálogo no
+// se ve» es normal en lo que abre su propia ventana (tabas, miradores…).
 // QA automático: recorre personajes, estelas, dioses, objetos, Musas, biblioteca, destinos, esferas e historia
 module.exports=async(p,P,shot)=>{const W=ms=>new Promise(r=>setTimeout(r,ms));
  await p.evaluate(()=>{const s=__d.state;s.pj={name:'Nía',g:'f',o:'quios'};s.tut=1;});await p.evaluate(()=>__d.startGame());await W(2500);
  const sections=['npc','sign','god','egx','muse','lib','isl','sphere','story','misc'];
+ const GRAVE=/ERROR|texto raro|NaN|no avanza|sin llegada|superpuestas|bajo el agua|historia sin acabar/,mal=[];
  for(const sec of sections){
   const r=await p.evaluate(async sec=>{const Q=window.__d.QA(),I=[],BAD=/undefined|NaN|\[object |\bnull\b|function\s*\(|<\/?[a-z]+[^>]*$/;
    const D=()=>document.getElementById('dialog'),body=()=>document.getElementById('dBody').innerText,btns=()=>[...document.querySelectorAll('#dOpts button')];
@@ -22,13 +25,16 @@ module.exports=async(p,P,shot)=>{const W=ms=>new Promise(r=>setTimeout(r,ms));
    if(sec==='isl'){for(const isl of Q.ISLANDS){const PT=window.__d.PORTS||{},a=isl.arrive||isl.town||PT[isl.id+'_n']||PT[isl.id];if(!a){I.push('destino sin llegada: '+isl.id);continue;}   // los destinos marítimos antiguos (Delos, Creta, Lesbos, Troya) llegan por su puertoconst h=Q.floorAt(a.x,a.z);if(!isFinite(h))I.push('destino '+isl.id+': suelo NaN');else if(h<-0.5)I.push('destino '+isl.id+': la llegada está bajo el agua ('+h.toFixed(1)+')');
      if(isl.town){const h2=Q.floorAt(isl.town.x,isl.town.z);if(h2<-0.5)I.push('destino '+isl.id+': el pueblo está bajo el agua');}}}
    if(sec==='sphere'){for(const s of Q.EPI.spheres){T('esfera '+s.data.id,()=>{Q.epiStart(s.data);Q.epiEnd&&Q.epiEnd();});reset();}}
-   if(sec==='story'){T('historia',()=>{Q.startStory();});let guard=0,lastCh=-1;const st=()=>Q.state.story;
-     while(guard++<900&&Q.state.story&&!Q.state.story.fin){const b=btns();if(!D().hidden&&b.length){chk('historia cap '+(st().ch+1)+' paso '+st().st);const c=b.find(x=>!/Volver|Repetir/.test(x.innerText))||b[0];try{c.click();}catch(e){I.push('historia: ERROR '+e.message);break;}continue;}
-       const s=Q.curStoryStep();if(!s){break;}try{Q.storyFire();}catch(e){I.push('historia cap '+(st().ch+1)+': ERROR '+e.message);break;}
-       if(D().hidden&&!btns().length){I.push('historia cap '+(st().ch+1)+' paso '+st().st+': no avanza');break;}}
-     I.push('INFO historia: capítulo '+(Q.state.story?Q.state.story.ch+1:'?')+', paso '+(Q.state.story?Q.state.story.st:'?')+', vueltas '+guard);reset();}
+   if(sec==='story'){T('historia',()=>{Q.startStory();});let guard=0,lastCh=-1;const st=()=>window.__d.state.story;
+     while(guard++<4000&&window.__d.state.story&&!window.__d.state.story.fin){const b=btns();if(!D().hidden&&b.length){chk('historia cap '+(st().ch+1)+' paso '+st().st);const v=b.filter(x=>!/Volver|Repetir/.test(x.innerText)),c=v[guard%v.length]||b[0];try{c.click();}catch(e){I.push('historia: ERROR '+e.message);break;}continue;}
+       const s=Q.curStoryStep();if(!s){break;}const ant=st().ch+'/'+st().st;try{Q.storyFire();}catch(e){I.push('historia cap '+(st().ch+1)+': ERROR '+e.message);break;}
+       if(D().hidden&&!btns().length&&ant===st().ch+'/'+st().st){I.push('historia cap '+(st().ch+1)+' paso '+st().st+': no avanza');break;}}
+     if(!window.__d.state.story||Q.curStoryStep()||(window.__d.state.story.done||0)<10)I.push('historia sin acabar');
+     I.push('INFO historia: capítulo '+(window.__d.state.story?window.__d.state.story.ch+1:'?')+', paso '+(window.__d.state.story?window.__d.state.story.st:'?')+', vueltas '+guard);reset();}
    if(sec==='misc'){T('menú',()=>{Q.gmOpen();Q.gmClose();});T('mapa',()=>{Q.openMap();});reset();
      const near={};for(const s of Q.signObjs){const k=Math.round(s.x/3)+','+Math.round(s.z/3);if(near[k])I.push('estelas superpuestas: '+near[k]+' y '+s.data.id);near[k]=s.data.id;}}
    return I;},sec);
+  mal.push(...r.filter(l=>GRAVE.test(l)));
   console.log('## '+sec+' ('+r.length+')');for(const l of r.slice(0,80))console.log(' - '+l);if(r.length>80)console.log(' … y '+(r.length-80)+' más');}
+ if(mal.length)throw new Error(mal.length+' hallazgo(s) graves:\n'+mal.slice(0,20).join('\n'));
 };

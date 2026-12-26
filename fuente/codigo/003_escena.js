@@ -4,7 +4,11 @@ const canvas=document.getElementById('c');
 // (modo ligero, modo aula, nivel medido por 274) o, la primera vez, por el equipo (4 núcleos o menos, o 4 GB de memoria o menos: sin él)
 const AA_ON=(()=>{try{const a=JSON.parse(localStorage.getItem('nostos-acc')||'{}');if(a.lite||a.aula||a.tier==='bajo'||a.tier==='medio')return false;if(a.tier==='alto')return true;}catch(e){}
   const nc=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||8;return !(nc<=4||mem<=4);})();
-const renderer=new THREE.WebGLRenderer({canvas,antialias:AA_ON,powerPreference:'high-performance'});
+// sin gráfica 3D (WebGL apagado, controladores bloqueados) el juego no puede arrancar: se dice, en vez de dejar la portada muerta
+const renderer=(()=>{try{return new THREE.WebGLRenderer({canvas,antialias:AA_ON,powerPreference:'high-performance'});}catch(e){
+  const d=document.createElement('div');d.id='sinGrafica';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#17110c;color:#f1e8d8;font:18px/1.5 Alegreya,Georgia,serif;padding:24px';
+  d.innerHTML='<div style="max-width:560px"><h2 style="color:#f0c890;margin:0 0 10px">No se puede mostrar el mundo en 3D</h2><p>El navegador no ha podido usar la gráfica de este ordenador. Tus partidas guardadas no se han tocado.</p><p>Prueba esto: cierra otras pestañas y recarga la página; reinicia el navegador; activa la «aceleración por hardware» en sus ajustes; o abre el juego en otro navegador.</p><button style="font:inherit;padding:8px 18px;border-radius:8px;border:0;background:#d9874a;color:#1a120c">Volver a intentarlo</button></div>';
+  d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d);throw e;}})();
 // 380 (informe 23): todas las luces de punto quedan apuntadas al crearse, para encender solo las más cercanas
 // Su visibilidad pasa a ser «la que pide el juego» (__want) y, con 380 encendido, además «elegida» (__sel): así three.js cuenta siempre
 // el mismo número de luces (cambiarlo obliga a recompilar todos los sombreadores). ?lm=0 (o ?nuevo=0) lo deja como antes.

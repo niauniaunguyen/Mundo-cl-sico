@@ -1,6 +1,6 @@
-# Publica Nóstos en GitHub Pages cada vez que se sube un cambio a la rama principal o a la de desarrollo.
-# Antes hay que activar Pages una vez: Settings → Pages → Source: «GitHub Actions».
-name: Publicar Nóstos
+# En cada subida: pasa las pruebas (pruebas.yml) y, si van bien, publica Nóstos en GitHub Pages.
+# Para publicar hay que activar Pages una vez: Settings → Pages → Source: «GitHub Actions». Mientras no se active, solo se pasan las pruebas.
+name: Probar y publicar Nóstos
 on:
   push:
     branches: [main, main-djww2r]
@@ -13,15 +13,34 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  pruebas:
+    uses: ./.github/workflows/pruebas.yml
+  activada:
+    name: ¿Está activada la web?
+    runs-on: ubuntu-latest
+    outputs:
+      si: ${{ steps.p.outputs.si }}
+    steps:
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then echo "si=1" >> "$GITHUB_OUTPUT"
+          else echo "::notice::GitHub Pages no está activado (Settings → Pages → Source: GitHub Actions). No se publica."; fi
   publicar:
+    needs: [pruebas, activada]
+    if: needs.activada.outputs.si == '1'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
       - name: Preparar la web
         run: |
+          npm ci --prefix herramientas/minificar --no-audit --no-fund
           python3 fuente/construir.py
           mkdir -p _site
           cp atenas.html _site/index.html

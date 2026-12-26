@@ -407,15 +407,41 @@ function updateSocial(dt,t){
 // ============================================================ estado y guardado
 let SAVE_KEY='atenas-386-v1';   // cada época guarda su progreso aparte (Roma: roma-80-v1)
 let state;
-function loadState(){state={lessons:[],places:[],obols:0,seen:{},done:false,myths:[],steps:{},day:1};
-  try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s&&Array.isArray(s.lessons))state=Object.assign(state,s);}catch(e){}
+// Partida segura (v517). Al lado de cada partida (SAVE_KEY) se guardan copias automáticas, cada una como «fecha|partida»:
+//   ~min  de hace unos minutos    ~ses  de la última vez que se abrió    ~dia  de un día anterior    ~imp  la que había antes de cargar otra
+// y en ~rota, lo que no se pudo leer. Si la partida está dañada, se abre con la copia más reciente que se lea. Los avisos están en 511.
+//   SAV.fail: por qué no se puede guardar ('lleno' | 'cerrado' | 'datos')   SAV.rec: {t} fecha de la copia usada (0: no había)   SAV.stop: no guardar más (se va a recargar)
+const SAV={stop:false,fail:'',t:0,k:'',rec:null,C:['~min','~ses','~dia','~imp']};
+function savGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function savLee(raw){if(!raw)return null;try{const s=JSON.parse(raw);return s&&typeof s==='object'&&Array.isArray(s.lessons)?s:null;}catch(e){return null;}}
+// las copias que se leen bien, de la más nueva a la más vieja
+function savCopias(key){const L=[];for(const c of SAV.C){const v=savGet(key+c),i=v?v.indexOf('|'):-1;if(i<1)continue;const raw=v.slice(i+1),s=savLee(raw),t=+v.slice(0,i);if(s&&t)L.push({c,t,raw,s});}return L.sort((a,b)=>b.t-a.t);}
+// escribir; si no cabe, se hace sitio: primero registros de pruebas y después copias, de la menos a la más útil (la de hace poco, nunca).
+// Si ni así cabe, se devuelve todo a su sitio y se lanza el error
+function savPon(k,v){try{localStorage.setItem(k,v);return;}catch(e){if(!e||!/quota/i.test(e.name||''))throw e;}
+  const L=[];for(let i=0;i<localStorage.length;i++)L.push(localStorage.key(i));
+  const sobra=['nostos-fallos-img','nostos-revision-','nostos-fallos','~rota','~dia','~imp','~ses'],Q=[];
+  for(const t of sobra)for(const x of L)if(x!==k&&(t[0]==='~'?x.endsWith(t):x.startsWith(t))){Q.push([x,localStorage.getItem(x)]);localStorage.removeItem(x);try{localStorage.setItem(k,v);return;}catch(e){}}
+  for(const[x,y]of Q.reverse())try{localStorage.setItem(x,y);}catch(e){}
+  localStorage.setItem(k,v);}
+function savCopia(key,c,raw,t){try{localStorage.setItem(key+c,(t||Date.now())+'|'+raw);}catch(e){}}   // una copia no echa a nadie: si no cabe, no se hace
+function loadState(){state={lessons:[],places:[],obols:0,seen:{},done:false,myths:[],steps:{},day:1};SAV.rec=null;
+  const raw=savGet(SAVE_KEY);let s=savLee(raw);
+  if(s){const v=savGet(SAVE_KEY+'~ses'),t=v?+v.split('|',1)[0]:0;   // la copia de la sesión anterior pasa a «día anterior» si es de otro día
+    if(t&&new Date(t).toDateString()!==new Date().toDateString()&&savLee(v.slice(v.indexOf('|')+1)))savCopia(SAVE_KEY,'~dia',v.slice(v.indexOf('|')+1),t);
+    savCopia(SAVE_KEY,'~ses',raw);}
+  else{const c=savCopias(SAVE_KEY)[0];if(raw)savCopia(SAVE_KEY,'~rota',raw);if(c){s=c.s;SAV.rec={t:c.t};}else if(raw)SAV.rec={t:0};}
+  if(s){for(const k in state)if(s[k]===null||s[k]!==undefined&&Array.isArray(s[k])!==Array.isArray(state[k]))delete s[k];Object.assign(state,s);}
   if(!Array.isArray(state.myths))state.myths=[];if(!state.gods||!Array.isArray(state.gods.met))state.gods={met:[],q:{}};}
 loadState();
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.data&&hot.data.state)state=hot.data.state;
-function save(){if(typeof ui!=='undefined'&&ui==='play'&&player.x<1e6)state.pos={x:+player.x.toFixed(1),z:+player.z.toFixed(1),yaw:+player.yaw.toFixed(2),h:+clock.h.toFixed(2)};try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}}
+function save(aqui){if(SAV.stop)return;if(typeof ui!=='undefined'&&(ui==='play'||aqui===true)&&player.x<1e6&&isFinite(player.x+player.z))state.pos={x:+player.x.toFixed(1),z:+player.z.toFixed(1),yaw:+player.yaw.toFixed(2),h:+clock.h.toFixed(2)};
+  let raw;try{raw=JSON.stringify(state);}catch(e){SAV.fail='datos';console.warn('partida',e);return;}
+  try{savPon(SAVE_KEY,raw);SAV.fail='';}catch(e){SAV.fail=e&&/quota/i.test(e.name||'')?'lleno':'cerrado';return;}
+  if(SAV.k!==SAVE_KEY||Date.now()-SAV.t>3e5){SAV.k=SAVE_KEY;SAV.t=Date.now();savCopia(SAVE_KEY,'~min',raw);}}
 // partidas guardadas: el progreso se guarda solo en el navegador; además se puede sacar a un archivo (o copiar como texto) y volver a cargar
-function saveData(){save();return JSON.stringify({juego:'mundo-clasico',modo:MODE,fecha:new Date().toISOString(),state});}
+function saveData(){save();return JSON.stringify({juego:'mundo-clasico',modo:MODE,fecha:new Date().toISOString(),clave:SAVE_KEY,state});}
 function saveDlg(title,html,opts){const prev=ui;dlg={n:null};ui='dialog';releasePointer();$('dGlyph').textContent='✎';setName(title);$('dTitle').textContent='Partidas guardadas';$('dBody').innerHTML=html;
   const o=$('dOpts');o.innerHTML='';let k=1;for(const[t,fn]of opts.concat([['Cerrar',null]])){const b=document.createElement('button');b.innerHTML='<span class="n">'+(k++)+'</span><span>'+t+'</span>';b.onclick=()=>{if(fn)fn();else{$('dialog').hidden=true;dlg=null;ui=prev==='dialog'?'play':prev;}};o.appendChild(b);}
   $('dialog').hidden=false;}
@@ -429,13 +455,15 @@ async function offerDownload(name,txt){
     if(dl){await dl.save({filename:name,data:txt});toast('<span class="label">'+(/^cuaderno/.test(name)?'Archivo descargado':'Partida guardada')+'</span><br>'+name);return;}}
   catch(e){if(e&&e.code==='declined')return;toast('No se ha podido descargar el archivo aquí: copia el texto y guárdalo en un documento.');return;}
   try{const b=new Blob([txt],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}catch(e){}}
-function loadSaveText(txt){try{const d=JSON.parse(txt);if(d.juego!=='mundo-clasico'||!d.state||!Array.isArray(d.state.lessons))throw 0;
-    localStorage.setItem(d.modo==='roma'?'roma-80-v1':'atenas-386-v1',JSON.stringify(d.state));const u=new URL(location.href);u.searchParams.set('modo',d.modo==='roma'?'roma':'atenas');location.href=u.toString();}
-  catch(e){alert('Eso no es una partida guardada de este juego.');}}
+// «clave» dice de qué modo es la partida (Libre, Historia o Clase); las descargadas antes de la v517 no la llevan y van a Libre, como siempre
+function loadSaveText(txt){let d=null;try{d=JSON.parse(txt);}catch(e){}
+  if(!d||d.juego!=='mundo-clasico'||!savLee(JSON.stringify(d.state||null))){alert('Eso no es una partida guardada de este juego.');return;}
+  const base=d.modo==='roma'?'roma-80-v1':'atenas-386-v1';savCambia([base,base+'-historia',base+'-clase'].includes(d.clave)?d.clave:base,JSON.stringify(d.state));}
 function importSave(){
-  saveDlg('Cargar partida','<p>Elige un archivo de partida o pega aquí el texto que copiaste. La partida que tengas ahora en esa época se sustituirá.</p><textarea id="loadTxt" style="width:100%;height:90px;font-size:.75rem" placeholder="Pega aquí el texto de la partida"></textarea>',
+  saveDlg('Cargar partida','<p>Elige un archivo de partida o pega aquí el texto que copiaste. La partida que tengas ahora en esa época se sustituirá, pero quedará una copia.</p><textarea id="loadTxt" style="width:100%;height:90px;font-size:.75rem" placeholder="Pega aquí el texto de la partida"></textarea>',
    [['Elegir un archivo…',()=>{const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json,text/plain';inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>loadSaveText(rd.result);rd.readAsText(f);};inp.click();}],
-    ['Cargar el texto pegado',()=>loadSaveText($('loadTxt').value)]]);}
+    ['Cargar el texto pegado',()=>loadSaveText($('loadTxt').value)],
+    ['Volver a una copia automática',savElige]]);}
 
 // ============================================================ jugador
 const player={x:-490,z:-410,feet:0,vy:0,yaw:-2.27,pitch:0.02,grounded:true,eye:1.62,camY:0};

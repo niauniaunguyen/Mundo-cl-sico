@@ -122,5 +122,5 @@ const DENTRO=`window.__mr=(()=>{
   R.s=Math.round((Date.now()-t1)/1000);RES.push(R);const u={};for(const c of R.cruces)u[c]=(u[c]||0)+1;
   log((R.ok?'✔ ':'✘ ')+id+' · '+t+' · '+n+' pasos · '+R.s+' s'+(R.viajes?' · '+R.viajes+' viajes':'')+(R.a_pie.length?' · a pie: '+R.a_pie.join('; '):'')+(R.recupera?' · ventana recuperada del tablón ×'+R.recupera:'')+(R.nota?' · '+R.nota:'')+(R.problemas.length?'\n    ! '+R.problemas.join('\n    ! '):'')+(Object.keys(u).length?'\n    se cruza: '+Object.entries(u).map(([k,v])=>k+(v>1?' ×'+v:'')).join(' | '):''));}
  log('motor: '+await ev('miReport()'));log(await ev('nErrReport()'));if(p.errs.length)log('errores de página: '+[...new Set(p.errs)].slice(0,8).join(' | '));
- fs.writeFileSync(NOM+'.json',JSON.stringify(RES,null,1));log('FIN '+RES.filter(r=>r.ok).length+'/'+RES.length+' terminadas · '+RES.filter(r=>r.problemas.length).length+' con algo que mirar · '+Math.round((Date.now()-t0)/1000)+' s');await p.browser_.close();
+ fs.writeFileSync(NOM+'.json',JSON.stringify(RES,null,1));log('FIN '+RES.filter(r=>r.ok).length+'/'+RES.length+' terminadas · '+RES.filter(r=>r.problemas.length).length+' con algo que mirar · '+Math.round((Date.now()-t0)/1000)+' s');await p.browser_.close();process.exit(RES.some(r=>!r.ok)?1:0);   // para las pruebas de GitHub
 })().catch(e=>{log('FALLO '+(e&&e.stack||e));process.exit(1);});

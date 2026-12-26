@@ -4,9 +4,16 @@ import base64, pathlib, sys, hashlib, json, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import i18n
 raiz = pathlib.Path(__file__).resolve().parent.parent
-def MOD(n):   # la copia comprimida con gltfpack (herramientas/comprimir_modelos.sh) si existe y no es más vieja que el original
-    o, c = raiz / 'modelos' / n, raiz / 'modelos' / 'cc' / n
-    return c if c.exists() and (not o.exists() or c.stat().st_mtime >= o.stat().st_mtime) else o
+# la copia comprimida con gltfpack (herramientas/comprimir_modelos.sh), si se hizo con el original de ahora: modelos/cc/origenes.json guarda la
+# huella de cada original. Antes se miraba la fecha del archivo, que cambia al clonar el repositorio: salían los modelos sin comprimir (+18 MB)
+_cc = raiz / 'modelos' / 'cc'
+CC_H = json.loads((_cc / 'origenes.json').read_text()) if (_cc / 'origenes.json').exists() else {}
+CC_VIEJAS = []
+def MOD(n):
+    o, c = raiz / 'modelos' / n, _cc / n
+    if c.exists() and (not o.exists() or CC_H.get(n) == hashlib.sha1(o.read_bytes()).hexdigest()): return c
+    if c.exists(): CC_VIEJAS.append(n)   # hecha con un original anterior: se usa el original, sin comprimir
+    return o
 src = (raiz / 'fuente' / 'atenas.src.html').read_text(encoding='utf-8')
 # el código está repartido en módulos (fuente/codigo/NNN_nombre.js); se unen en orden en el marcador @@CODIGO@@
 mods = sorted((raiz / 'fuente' / 'codigo').glob('*.js'))
@@ -186,6 +193,7 @@ if (_mn / 'node_modules' / 'terser').exists() and _sh.which('node'):
             _code = _b.read_text(encoding='utf-8'); print(_r.stdout.strip())
         else:
             print('minificar falló, juego.js sin minificar:', (_r.stderr or '').strip()[:300])
+else: print('AVISO: juego.js sin minificar: falta (cd herramientas/minificar && npm ci)')
 (datos / 'juego.js').write_text(_code, encoding='utf-8')
 vj = hashlib.sha1(_code.encode('utf-8')).hexdigest()[:10]
 # O7 (5/12): el mismo código comprimido con gzip y en base64 (datos/juegoz.txt, la mitad de tamaño). El cargador lo descomprime
@@ -248,4 +256,5 @@ try:
     import runpy; runpy.run_path(str(raiz / 'herramientas' / 'indice_modulos.py'))   # índice de módulos al día
 except Exception as e:
     print('aviso: no se pudo escribir el índice de módulos:', e)
+if CC_VIEJAS: print('%d modelos van sin comprimir porque su copia de modelos/cc es de una versión anterior' % len(CC_VIEJAS))
 print(f'atenas.html: {len(light.encode("utf-8"))/1e3:.0f} KB + datos/ {sum(f.stat().st_size for f in datos.glob("*"))/1e6:.2f} MB (juego.js {(datos/"juego.js").stat().st_size/1e6:.2f} MB) · Nóstos.html: {len(out.encode("utf-8"))/1e6:.2f} MB (GLB {len(glb)/1e3:.0f} KB + animales {len(glb2)/1e3:.0f} KB, imagen {len(img)/1e3:.0f} KB, {n_tr} textos traducibles)')

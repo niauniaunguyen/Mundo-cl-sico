@@ -30,6 +30,10 @@ propósito a la función, escríbelo sin la variable (`X=function…`) y con un 
 estelas, dioses, objetos…) y la **huella del mundo** (ver «El generador aleatorio»). Para las del navegador hace falta
 Chromium con Playwright y `cd herramientas/qa_visual && npm install` (three.js r128 servido en local).
 
+En cada subida, GitHub pasa solas las pruebas (`.github/workflows/pruebas.yml`: construir, huella, humo con la Historia entera,
+teclado, partidas, gráfica y las misiones) y solo publica la web si todas van bien. En un contenedor nuevo, instala antes el
+minificador (`cd herramientas/minificar && npm ci`): sin él, `juego.js` pesa 1,2 MB más y GitHub avisa de que no coincide.
+
 ## Reglas que no hay que romper
 
 1. **Un solo ámbito.** Todos los módulos viven dentro de la misma función (`(function(){ "use strict"; … })()`, que abre

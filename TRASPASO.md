@@ -2414,6 +2414,17 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v517 (26/12) · Fase 1 de solidez: partidas, gráfica y pruebas en cada subida (los dos modos)
+- **Partidas (013, `SAV`).** Antes, una partida dañada se sustituía por otra vacía sin decir nada, y si no se podía guardar tampoco se decía. Ahora hay cuatro copias por partida (`~min`, `~ses`, `~dia`, `~imp`, con formato `fecha|partida`); `loadState` abre la más nueva que se lea y deja lo dañado en `~rota`. `savPon` hace sitio si no cabe y, si ni así, lo devuelve todo. `save(true)` apunta también el sitio con una ventana abierta.
+- **511 · avisos y copias.** Tira `#savAviso` (no se guarda / recuperada). «Cargar partida» › «Volver a una copia automática» (`savElige`). Al cargar otra partida, la anterior queda en `~imp`. Se guarda también al cambiar de pestaña (en el móvil no siempre llega `beforeunload`).
+- **Arreglado de paso:** una partida descargada en Historia o en Clase se cargaba en el hueco de Libre. El archivo lleva ahora `clave`.
+- **Gráfica (511, `GRF`).** Si se pierde el contexto WebGL: guarda, avisa y recarga en el mismo punto y modo (`SEG`, `nostos-seguir` en sessionStorage). A la tercera en 15 minutos no recarga solo y ofrece gráficos ligeros. No se repara en marcha a propósito: varios módulos guardan búferes y consultas propios (293, 279, 403…). 003 explica qué hacer si no hay WebGL (`#sinGrafica`).
+- **Construcción.** `MOD` elegía los modelos comprimidos por la fecha del archivo, que cambia al clonar: una web hecha en GitHub habría pesado 18 MB más. Ahora mira la huella del original (`modelos/cc/origenes.json`). Las copias de 16 mallas de personajes son de antes de las caras nuevas y no se usan (se podrían rehacer con `comprimir_modelos.sh`).
+- **GitHub.** `pruebas.yml` en cada subida; `pages.yml` publica solo si pasan y si Pages está activado.
+- **Pruebas puestas al día.** `solidez.js` (nueva). La de humo no fallaba nunca y no recorría la Historia (miraba la partida vieja): ahora la termina, 11 capítulos en Atenas y 12 en Roma. La huella compara las estelas con 6 m de margen; referencias renovadas (eran de hace muchas versiones).
+- **Encontrado y sin tocar:** siete identificadores de estela repetidos; leer una da la otra por leída. Atenas: `cos_hipocrates` (116 y 312), `dromos` (285, Tebas, y 310, Esparta). Roma: `plinio_viejo`, `arco_augusto`, `odeon_agripa`, `torre_vientos`, `memnon`. La prueba `humo_roma.js` señala además `tir_dique` dentro de una casa y tres estelas de Cumas en el agua (son del lago; por comprobar).
+- Textos nuevos sin traducir.
+
 ## v516 (26/12) · Un solo teclado (mejora 5, los dos modos)
 - **`002_teclado.js`** es el único que escucha el teclado de la página. Los demás archivos (~45) apuntan su acción con `tecla(id,nivel,'keydown',fn[,true])` y la quitan con `teclaFuera('keydown',fn)`. Los niveles están explicados en la cabecera. `comprobar.js` falla si otro archivo vuelve a escuchar por su cuenta (los campos de texto sí pueden, en el propio campo).
 - Quien llama a `e.stopPropagation()` se queda la tecla de verdad; antes no frenaba a los demás oyentes de `window` y una pulsación podía hacer dos cosas.

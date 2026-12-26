@@ -11,7 +11,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `001_terreno.js` | 150 | terreno |
 | `002_colisiones.js` | 66 | colisiones |
 | `002_teclado.js` | 23 | EL TECLADO (v516): un solo oyente y una lista de acciones por niveles |
-| `003_escena.js` | 86 | escena |
+| `003_escena.js` | 90 | escena |
 | `004_sonido_sintesis_sin_archivos.js` | 65 | sonido (síntesis, sin archivos) |
 | `005_modelos_de_blender.js` | 153 | modelos de Blender<br>caminos |
 | `006_murallas_circuito_de_temistocles_reconstruido.js` | 96 | murallas (circuito de Temístocles, reconstruido por Conón)<br>malla del terreno<br>columnas instanciadas (dóricas y jónicas) |
@@ -21,7 +21,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `010_contenido.js` | 929 | CONTENIDO |
 | `011_construccion_del_mundo.js` | 840 | construcción del mundo<br>caminos: Grecia e Italia recorribles a pie |
 | `012_escenarios_cuadrados.js` | 221 | ESCENARIOS CUADRADOS |
-| `013_destinos_nuevos_grecia_italia_hispania.js` | 457 | destinos nuevos (Grecia, Italia, Hispania): piezas comunes<br>estado y guardado<br>jugador |
+| `013_destinos_nuevos_grecia_italia_hispania.js` | 485 | destinos nuevos (Grecia, Italia, Hispania): piezas comunes<br>estado y guardado<br>jugador |
 | `014_hud.js` | 152 | HUD |
 | `015_dialogo.js` | 224 | diálogo |
 | `016_viajes_en_barco.js` | 78 | viajes en barco |
@@ -518,4 +518,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `508_fluidez.js` | 26 | FLUIDEZ EN ORDENADORES MODESTOS (24/12, propuesta 6)  ·  ?flu=0 apaga lo de este módulo |
 | `509_episodio_casos.js` | 184 | EPISODIO DE 50 MINUTOS (25/12, propuesta 9): LOS DOS CASOS  ·  el motor está en 510 |
 | `510_episodio_50_minutos.js` | 158 | EPISODIO DE 50 MINUTOS (25/12, propuesta 9): EL MOTOR  ·  ?epi=0 lo apaga |
+| `511_partida_segura.js` | 55 | PARTIDA SEGURA Y REINICIO DE LA GRÁFICA (v517) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

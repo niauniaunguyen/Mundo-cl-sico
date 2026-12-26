@@ -1,0 +1,71 @@
+# Pruebas de Nóstos. Las llama pages.yml en cada subida (si algo falla, no se publica); también a mano, desde la pestaña Actions.
+# Cada grupo va en su propia máquina: así dos navegadores no se quedan sin memoria y el conjunto tarda lo que el más lento.
+name: Pruebas
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  rapidas:
+    name: Construir y revisar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm ci --prefix herramientas/minificar --no-audit --no-fund
+      - run: node herramientas/pruebas/comprobar.js
+      - name: ¿Lo subido es lo que sale de la fuente?
+        run: |
+          git diff --exit-code --stat -- datos/juego.js version.json || { echo "::error::datos/juego.js no corresponde a fuente/: ejecuta python3 fuente/construir.py y sube el resultado"; exit 1; }
+  navegador:
+    name: ${{ matrix.modo }} · ${{ matrix.grupo }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        modo: [atenas, roma]
+        grupo: [mundo, controles, misiones-1, misiones-2, misiones-3]
+    env:
+      M: ${{ matrix.modo }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Navegador
+        run: |
+          npm ci --prefix herramientas/qa_visual --no-audit --no-fund
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Servidor
+        run: |
+          (setsid nohup python3 -m http.server 8386 >/dev/null 2>&1 </dev/null &)
+          for i in $(seq 20); do curl -sf -o /dev/null http://localhost:8386/atenas.html && break; sleep 1; done
+      # el mundo: nada se ha movido, y se abren todos los diálogos, estelas, dioses, objetos, esferas y la Historia entera
+      - if: matrix.grupo == 'mundo'
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/huella.js
+      - if: matrix.grupo == 'mundo' && !cancelled()
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/humo_atenas.js
+      # teclado, partidas que no se pierden y reinicio de la gráfica
+      - if: matrix.grupo == 'controles'
+        run: node herramientas/pruebas/teclado.js "$M"
+      - if: matrix.grupo == 'controles' && !cancelled()
+        run: node herramientas/pruebas/solidez.js partidas "$M"
+      - if: matrix.grupo == 'controles' && !cancelled()
+        run: node herramientas/pruebas/solidez.js grafica "$M"
+      # el robot que termina las misiones
+      - if: startsWith(matrix.grupo, 'misiones')
+        run: |
+          G='${{ matrix.grupo }}'; r=0
+          node herramientas/qa_visual/misiones.js --modo "$M" --parte "${G#misiones-}/3" || r=1
+          cat playtests/misiones_*.txt; exit $r
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fallo-${{ matrix.modo }}-${{ matrix.grupo }}
+          path: playtests
+          if-no-files-found: ignore

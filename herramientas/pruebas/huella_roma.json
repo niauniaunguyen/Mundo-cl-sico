@@ -1,12 +1,3909 @@
 {
- "huella": "81f9813",
+ "huella": "88b1b1e",
  "partes": {
-  "edificios": "809ae086",
-  "estelas": "a8dc9657",
-  "mapas": "38d275e0"
+  "edificios": "4d7c3177",
+  "mapas": "7ffa2350"
  },
- "edificios": 2802,
- "estelas": 594,
+ "sitios": {
+  "ro_clivus": [
+   -150,
+   24
+  ],
+  "ro_magna_mater": [
+   -103,
+   226
+  ],
+  "ro_res_gestae": [
+   -693,
+   -1080
+  ],
+  "ro_mausoleo_camara": [
+   -696,
+   -1121
+  ],
+  "ro_iseo": [
+   -512,
+   -362
+  ],
+  "ro_serapeo": [
+   -514,
+   -321
+  ],
+  "ro_termas_neron": [
+   -770,
+   -519
+  ],
+  "ro_saepta": [
+   -472,
+   -425
+  ],
+  "ro_balbo": [
+   -470,
+   -160
+  ],
+  "ro_argentina": [
+   -510,
+   -226
+  ],
+  "ro_quirino": [
+   -191,
+   -620
+  ],
+  "ro_livia": [
+   330,
+   -254
+  ],
+  "ro_salustio": [
+   -110,
+   -854
+  ],
+  "ro_luculo": [
+   -330,
+   -969
+  ],
+  "ro_mecenas": [
+   700,
+   -284
+  ],
+  "ro_macellum": [
+   494,
+   330
+  ],
+  "ro_vaticano": [
+   -1220,
+   -686
+  ],
+  "ro_prog0": [
+   -822,
+   -326
+  ],
+  "ro_prog1": [
+   -368,
+   82
+  ],
+  "domus_fauces": [
+   602,
+   387
+  ],
+  "domus_atrio": [
+   604,
+   369
+  ],
+  "domus_lararium": [
+   605,
+   381
+  ],
+  "domus_alas": [
+   590,
+   368
+  ],
+  "domus_cubiculo": [
+   589,
+   377
+  ],
+  "domus_tablino": [
+   604,
+   363
+  ],
+  "domus_pinturas": [
+   596,
+   358
+  ],
+  "domus_mosaicos": [
+   597,
+   333
+  ],
+  "domus_peristilo": [
+   607,
+   349
+  ],
+  "domus_triclinio": [
+   595,
+   334
+  ],
+  "domus_cocina": [
+   609,
+   333
+  ],
+  "domus_cenacula": [
+   603,
+   382
+  ],
+  "domus_penates": [
+   612,
+   333
+  ],
+  "domus_genio": [
+   589,
+   333
+  ],
+  "domus_lemures": [
+   597,
+   381
+  ],
+  "ro_curia": [
+   -70,
+   -44
+  ],
+  "ro_rostra": [
+   -58,
+   -8
+  ],
+  "ro_saturno": [
+   -80,
+   30
+  ],
+  "ro_castor": [
+   45,
+   10
+  ],
+  "ro_vesta": [
+   64,
+   40
+  ],
+  "ro_julio": [
+   60,
+   -2
+  ],
+  "ro_basilica_julia": [
+   -25,
+   34
+  ],
+  "ro_basilica_emilia": [
+   20,
+   -44
+  ],
+  "ro_tabularium": [
+   -128,
+   -62
+  ],
+  "ro_jupiter": [
+   -214,
+   58
+  ],
+  "ro_tarpeya": [
+   -205,
+   66
+  ],
+  "ro_palatino": [
+   60,
+   120
+  ],
+  "ro_romulo": [
+   -72,
+   262
+  ],
+  "ro_apolo": [
+   0,
+   270
+  ],
+  "ro_coliseo": [
+   292,
+   58
+  ],
+  "ro_coloso": [
+   282,
+   -6
+  ],
+  "ro_termas": [
+   452,
+   -74
+  ],
+  "ro_circo": [
+   -165,
+   350
+  ],
+  "ro_paz": [
+   118,
+   -160
+  ],
+  "ro_augusto": [
+   40,
+   -150
+  ],
+  "ro_cesar": [
+   -60,
+   -140
+  ],
+  "ro_panteon": [
+   -640,
+   -597
+  ],
+  "ro_incendio80": [
+   -655,
+   -575
+  ],
+  "ro_pompeyo": [
+   -722,
+   -300
+  ],
+  "ro_marcelo": [
+   -430,
+   60
+  ],
+  "ro_mausoleo": [
+   -700,
+   -1072
+  ],
+  "ro_arapacis": [
+   -526,
+   -900
+  ],
+  "ro_obelisco": [
+   -640,
+   -868
+  ],
+  "ro_isla": [
+   -506,
+   200
+  ],
+  "ro_emporio": [
+   -470,
+   628
+  ],
+  "ro_piramide": [
+   -60,
+   868
+  ],
+  "ro_appia": [
+   760,
+   640
+  ],
+  "ro_acueducto": [
+   700,
+   240
+  ],
+  "ro_lupercal": [
+   -104,
+   272
+  ],
+  "ro_hercules": [
+   -412,
+   300
+  ],
+  "ro_portuno": [
+   -437,
+   258
+  ],
+  "ro_subura": [
+   230,
+   -380
+  ],
+  "ro_fastos": [
+   100,
+   30
+  ],
+  "ro_viajes": [
+   476,
+   477
+  ],
+  "neapolis": [
+   11990,
+   -24
+  ],
+  "nea_plateias": [
+   11718,
+   -52
+  ],
+  "nea_dioscuros": [
+   12002,
+   -50
+  ],
+  "nea_teatro": [
+   12080,
+   -50
+  ],
+  "nea_agora": [
+   12040,
+   8
+  ],
+  "nea_tito": [
+   11978,
+   30
+  ],
+  "nea_puerto": [
+   11770,
+   114
+  ],
+  "nea_muralla": [
+   12018,
+   -286
+  ],
+  "nea_partenope": [
+   11580,
+   124
+  ],
+  "nea_megaride": [
+   11602,
+   226
+  ],
+  "nea_cripta": [
+   11538,
+   -140
+  ],
+  "tumba_virgilio": [
+   11548,
+   -106
+  ],
+  "cam_puteoli": [
+   11542,
+   -160
+  ],
+  "nea_acueducto": [
+   12330,
+   -246
+  ],
+  "nea_necropolis": [
+   11900,
+   -316
+  ],
+  "nea_sebasta": [
+   12222,
+   122
+  ],
+  "nea_sebeto": [
+   12404,
+   -54
+  ],
+  "vesubio": [
+   12516,
+   196
+  ],
+  "nea_ocio": [
+   12124,
+   136
+  ],
+  "nea_termas": [
+   12140,
+   58
+  ],
+  "brundisium": [
+   15130,
+   -50
+  ],
+  "fin_apia": [
+   15161,
+   6
+  ],
+  "virgilio_muerte": [
+   15052,
+   -118
+  ],
+  "calabria": [
+   14660,
+   120
+  ],
+  "bru_pacuvio": [
+   14899,
+   -34
+  ],
+  "bru_colonia": [
+   14896,
+   -6
+  ],
+  "bru_pompeyo": [
+   15222,
+   -40
+  ],
+  "bru_paz": [
+   14973,
+   -30
+  ],
+  "bru_ciceron": [
+   15057,
+   99
+  ],
+  "bru_agripina": [
+   15136,
+   33
+  ],
+  "bru_espejos": [
+   14996,
+   34
+  ],
+  "bru_ostras": [
+   14904,
+   168
+  ],
+  "bru_dirraquio": [
+   15290,
+   -178
+  ],
+  "bru_mesapios": [
+   14700,
+   -40
+  ],
+  "bru_lana": [
+   14600,
+   200
+  ],
+  "bru_casa": [
+   15050,
+   42
+  ],
+  "bru_islas": [
+   15330,
+   -158
+  ],
+  "bru_tumbas": [
+   14700,
+   24
+  ],
+  "bru_foro": [
+   14940,
+   4
+  ],
+  "templos_paestum": [
+   18134,
+   -36
+  ],
+  "pae_hera1": [
+   18165,
+   -38
+  ],
+  "pae_hera2": [
+   18112,
+   -34
+  ],
+  "pae_altares": [
+   18100,
+   -22
+  ],
+  "pae_atenea": [
+   17835,
+   -62
+  ],
+  "posidonia": [
+   17984,
+   -64
+  ],
+  "pae_foro": [
+   18046,
+   -70
+  ],
+  "pae_templo_foro": [
+   18014,
+   -118
+  ],
+  "pae_comicio": [
+   18014,
+   -138
+  ],
+  "pae_heroon": [
+   17938,
+   -88
+  ],
+  "pae_anfi": [
+   18062,
+   -140
+  ],
+  "pae_piscina": [
+   18086,
+   -107
+  ],
+  "pae_murallas": [
+   17944,
+   -214
+  ],
+  "pae_moneda": [
+   18050,
+   -60
+  ],
+  "pae_pateras": [
+   18004,
+   -60
+  ],
+  "pae_vespasiano": [
+   17900,
+   30
+  ],
+  "rosas_paestum": [
+   17970,
+   150
+  ],
+  "pae_pantano": [
+   18196,
+   190
+  ],
+  "pae_tumbas": [
+   18322,
+   -76
+  ],
+  "pae_hereo": [
+   17605,
+   175
+  ],
+  "pae_silaro": [
+   17545,
+   120
+  ],
+  "brucio": [
+   17670,
+   -34
+  ],
+  "saepinum": [
+   20850,
+   -14
+  ],
+  "sae_muralla": [
+   20850,
+   -60
+  ],
+  "sae_bojano": [
+   20812,
+   16
+  ],
+  "tratturo": [
+   20748,
+   22
+  ],
+  "sae_scriptura": [
+   20764,
+   -40
+  ],
+  "sae_perros": [
+   20700,
+   24
+  ],
+  "sae_foro": [
+   21018,
+   20
+  ],
+  "sae_templo": [
+   21070,
+   10
+  ],
+  "sae_basilica": [
+   20968,
+   -2
+  ],
+  "sae_mercado": [
+   21036,
+   -6
+  ],
+  "sae_grifo": [
+   20930,
+   -10
+  ],
+  "sae_teatro": [
+   20972,
+   -118
+  ],
+  "sae_molino": [
+   20938,
+   40
+  ],
+  "sae_lana": [
+   21107,
+   22
+  ],
+  "sae_impluvio": [
+   21126,
+   -18
+  ],
+  "sae_neracios": [
+   20994,
+   -40
+  ],
+  "sae_numisios": [
+   20798,
+   -36
+  ],
+  "sae_ennio": [
+   21190,
+   36
+  ],
+  "sae_tammaro": [
+   21300,
+   60
+  ],
+  "sae_terravecchia": [
+   20700,
+   350
+  ],
+  "guerras_samnitas": [
+   20669,
+   -40
+  ],
+  "sae_osco": [
+   20880,
+   22
+  ],
+  "asculum": [
+   24070,
+   -36
+  ],
+  "ventidio": [
+   24008,
+   -30
+  ],
+  "salaria": [
+   23768,
+   -36
+  ],
+  "picenos": [
+   23718,
+   -34
+  ],
+  "pic_solesta": [
+   23986,
+   -132
+  ],
+  "pic_gemina": [
+   23778,
+   8
+  ],
+  "pic_cecco": [
+   24226,
+   14
+  ],
+  "pic_foro": [
+   24040,
+   36
+  ],
+  "pic_templo": [
+   23996,
+   36
+  ],
+  "pic_teatro": [
+   23940,
+   158
+  ],
+  "pic_asedio": [
+   23818,
+   -66
+  ],
+  "pic_anfi": [
+   23899,
+   72
+  ],
+  "pic_grotte": [
+   24070,
+   216
+  ],
+  "pic_travertino": [
+   23890,
+   -246
+  ],
+  "pic_olivas": [
+   23820,
+   140
+  ],
+  "pic_manzanas": [
+   24028,
+   122
+  ],
+  "pic_tronto": [
+   23880,
+   -128
+  ],
+  "umb_ariminum": [
+   26963,
+   -20
+  ],
+  "arco_augusto": [
+   165226,
+   48
+  ],
+  "puente_tiberio": [
+   26850,
+   -56
+  ],
+  "rubicon": [
+   27042,
+   -20
+  ],
+  "umbros": [
+   26699,
+   0
+  ],
+  "ari_foro": [
+   26988,
+   -50
+  ],
+  "ari_templo": [
+   27012,
+   -66
+  ],
+  "ari_flaminia": [
+   27271,
+   -28
+  ],
+  "ari_puerto": [
+   26828,
+   -200
+  ],
+  "ari_playa": [
+   27080,
+   -182
+  ],
+  "ari_marecchia": [
+   26812,
+   30
+  ],
+  "ari_aprusa": [
+   27236,
+   -56
+  ],
+  "ari_montanara": [
+   27036,
+   70
+  ],
+  "ari_tumbas": [
+   27285,
+   -56
+  ],
+  "ari_campos": [
+   26998,
+   98
+  ],
+  "ari_domus": [
+   26927,
+   -60
+  ],
+  "tarquinios": [
+   30062,
+   -160
+  ],
+  "tar_foro": [
+   30112,
+   -168
+  ],
+  "haruspices": [
+   30150,
+   -152
+  ],
+  "lengua_etrusca": [
+   30084,
+   -188
+  ],
+  "ara_regina": [
+   30274,
+   -186
+  ],
+  "tar_elogia": [
+   30210,
+   -180
+  ],
+  "tar_murallas": [
+   29975,
+   -158
+  ],
+  "doce_pueblos": [
+   30112,
+   -244
+  ],
+  "etr_monterozzi": [
+   29960,
+   52
+  ],
+  "tumbas_pintadas": [
+   30046,
+   73
+  ],
+  "mujeres_etruscas": [
+   30110,
+   40
+  ],
+  "tar_tages": [
+   30212,
+   182
+  ],
+  "tar_lino": [
+   29820,
+   166
+  ],
+  "tar_marta": [
+   29758,
+   46
+  ],
+  "tar_aurelia": [
+   30060,
+   250
+  ],
+  "tar_graviscas": [
+   29882,
+   269
+  ],
+  "tar_sostrato": [
+   29972,
+   312
+  ],
+  "via_emilia": [
+   32853,
+   12
+  ],
+  "mut_fundacion": [
+   33034,
+   -12
+  ],
+  "centuriacion": [
+   33150,
+   108
+  ],
+  "mut_rios": [
+   32700,
+   24
+  ],
+  "guerra_mutina": [
+   32966,
+   -12
+  ],
+  "mut_palomas": [
+   33180,
+   158
+  ],
+  "lana_mutina": [
+   32864,
+   -290
+  ],
+  "mut_alfar": [
+   33166,
+   -64
+  ],
+  "mut_cerdos": [
+   33130,
+   -300
+  ],
+  "mut_salsas": [
+   32856,
+   420
+  ],
+  "mut_montes": [
+   32910,
+   380
+  ],
+  "mut_tumbas": [
+   32780,
+   20
+  ],
+  "mut_ciudades": [
+   33260,
+   14
+  ],
+  "via_aurelia": [
+   35713,
+   0
+  ],
+  "genua": [
+   35955,
+   60
+  ],
+  "lig_genua": [
+   35910,
+   60
+  ],
+  "lgu_madera": [
+   35884,
+   70
+  ],
+  "lgu_astillero": [
+   35853,
+   76
+  ],
+  "tabla_polcevera": [
+   35933,
+   8
+  ],
+  "lgu_mojones": [
+   35731,
+   -114
+  ],
+  "ligures": [
+   35880,
+   -236
+  ],
+  "lgu_miel": [
+   35934,
+   -217
+  ],
+  "lgu_postumia": [
+   36076,
+   -104
+  ],
+  "lgu_poblado": [
+   36040,
+   78
+  ],
+  "aquileia_patavium": [
+   38684,
+   0
+  ],
+  "vénetos": [
+   39240,
+   240
+  ],
+  "ven_atesis": [
+   39110,
+   -10
+  ],
+  "ven_puerta": [
+   38850,
+   48
+  ],
+  "ven_gavi": [
+   38832,
+   46
+  ],
+  "arena_verona": [
+   38920,
+   175
+  ],
+  "ven_teatro": [
+   39032,
+   -149
+  ],
+  "ven_foro": [
+   39010,
+   32
+  ],
+  "catulo": [
+   38950,
+   32
+  ],
+  "ven_sirmio": [
+   38578,
+   262
+  ],
+  "ven_vino": [
+   39180,
+   -230
+  ],
+  "ven_cantera": [
+   38740,
+   -306
+  ],
+  "ven_69": [
+   39170,
+   44
+  ],
+  "transpadanos": [
+   41685,
+   0
+  ],
+  "comum": [
+   42084,
+   300
+  ],
+  "plinio_viejo": [
+   149692,
+   34
+  ],
+  "plinio_joven": [
+   41884,
+   -27
+  ],
+  "tra_villas": [
+   42188,
+   -98
+  ],
+  "cmm_fuente": [
+   42186,
+   -268
+  ],
+  "cmm_hierro": [
+   42102,
+   342
+  ],
+  "cmm_lago": [
+   41931,
+   138
+  ],
+  "cmm_puerto": [
+   42100,
+   157
+  ],
+  "cmm_catulo": [
+   42023,
+   254
+  ],
+  "cmm_escuela": [
+   42100,
+   254
+  ],
+  "cmm_tumbas": [
+   42076,
+   405
+  ],
+  "circo_tarraco": [
+   48110,
+   53
+  ],
+  "anfiteatro_tarraco": [
+   48114,
+   156
+  ],
+  "tarraco_capital": [
+   47960,
+   70
+  ],
+  "templo_augusto_tarraco": [
+   48054,
+   -124
+  ],
+  "foro_provincial": [
+   48100,
+   -70
+  ],
+  "murallas_tarraco": [
+   47950,
+   -100
+  ],
+  "galba_tarraco": [
+   48000,
+   -130
+  ],
+  "foro_provincial_tarraco": [
+   48060,
+   -66
+  ],
+  "tarraco_futuro": [
+   48020,
+   -50
+  ],
+  "acueducto_tarraco": [
+   47730,
+   -190
+  ],
+  "vino_tarraco": [
+   47990,
+   150
+  ],
+  "byrsa": [
+   62970,
+   24
+  ],
+  "puertos_cartago": [
+   63070,
+   120
+  ],
+  "delenda": [
+   62900,
+   30
+  ],
+  "tofet": [
+   63116,
+   250
+  ],
+  "colonia_carthago": [
+   62990,
+   170
+  ],
+  "punicos_hoy": [
+   62930,
+   110
+  ],
+  "barcino_colonia": [
+   51030,
+   30
+  ],
+  "templo_barcino": [
+   51054,
+   -34
+  ],
+  "vino_layetano": [
+   50870,
+   -60
+  ],
+  "mons_iovis": [
+   51226,
+   52
+  ],
+  "emporiae_mosaicos": [
+   53940,
+   -70
+  ],
+  "emporiae_anfiteatro": [
+   53830,
+   -130
+  ],
+  "paleapolis": [
+   54168,
+   90
+  ],
+  "emporion_griega": [
+   53954,
+   100
+  ],
+  "escipion_218": [
+   53900,
+   90
+  ],
+  "asclepio_emporion": [
+   53936,
+   78
+  ],
+  "ciudad_romana": [
+   54050,
+   -50
+  ],
+  "ilergetes": [
+   57040,
+   40
+  ],
+  "cesar_ilerda": [
+   57140,
+   30
+  ],
+  "ilerda_municipio": [
+   57000,
+   -80
+  ],
+  "emerita_fundacion": [
+   60030,
+   -160
+  ],
+  "puente_anas": [
+   60010,
+   50
+  ],
+  "teatro_emerita": [
+   60180,
+   -114
+  ],
+  "circo_emerita": [
+   59940,
+   -250
+  ],
+  "milagros_emerita": [
+   59750,
+   -180
+  ],
+  "foro_emerita": [
+   59980,
+   -86
+  ],
+  "lusitania": [
+   59684,
+   0
+  ],
+  "regium_estrecho": [
+   44754,
+   -20
+  ],
+  "reg_fundacion": [
+   44752,
+   234
+  ],
+  "reg_nombre": [
+   44850,
+   -14
+  ],
+  "reg_anaxilas": [
+   44810,
+   -14
+  ],
+  "reg_dionisio": [
+   45030,
+   -232
+  ],
+  "reg_iulium": [
+   44850,
+   -60
+  ],
+  "reg_termas": [
+   44794,
+   118
+  ],
+  "reg_pablo": [
+   44754,
+   -87
+  ],
+  "reg_teatro": [
+   44883,
+   98
+  ],
+  "reg_gimnasio": [
+   45004,
+   -52
+  ],
+  "reg_poetas": [
+   45040,
+   -110
+  ],
+  "reg_templo": [
+   45094,
+   -60
+  ],
+  "reg_pitagoras": [
+   45150,
+   -12
+  ],
+  "reg_cigarras": [
+   44860,
+   400
+  ],
+  "reg_pez_espada": [
+   44748,
+   -322
+  ],
+  "reg_columna": [
+   44754,
+   -428
+  ],
+  "reg_popilia": [
+   45044,
+   -300
+  ],
+  "reg_mesana": [
+   44736,
+   -206
+  ],
+  "reg_murallas": [
+   44750,
+   140
+  ],
+  "herculeion": [
+   66269,
+   32
+  ],
+  "columnas_hercules": [
+   66269,
+   44
+  ],
+  "garum": [
+   66269,
+   56
+  ],
+  "balbos": [
+   66269,
+   68
+  ],
+  "herakleion_gades": [
+   65956,
+   -196
+  ],
+  "neapolis_gades": [
+   66080,
+   -2
+  ],
+  "gad_balbo": [
+   66030,
+   -40
+  ],
+  "fundacion_cn": [
+   68663,
+   22
+  ],
+  "escipion_cn": [
+   68663,
+   34
+  ],
+  "plata_cn": [
+   68663,
+   46
+  ],
+  "esparto": [
+   68663,
+   58
+  ],
+  "cinco_colinas_cn": [
+   69060,
+   -40
+  ],
+  "foro_cn": [
+   68920,
+   -60
+  ],
+  "cn_puerto": [
+   69000,
+   60
+  ],
+  "seneca_corduba": [
+   71663,
+   22
+  ],
+  "marcelo_corduba": [
+   71663,
+   34
+  ],
+  "aceite_betica": [
+   71663,
+   46
+  ],
+  "baetis": [
+   71663,
+   58
+  ],
+  "puente_corduba": [
+   72034,
+   106
+  ],
+  "teatro_corduba": [
+   72200,
+   90
+  ],
+  "templo_corduba": [
+   72060,
+   -46
+  ],
+  "cor_patricia": [
+   71942,
+   -38
+  ],
+  "ruina_montium": [
+   74678,
+   22
+  ],
+  "plinio_procurador": [
+   74678,
+   34
+  ],
+  "med_ruina": [
+   74850,
+   -170
+  ],
+  "focenses": [
+   78269,
+   32
+  ],
+  "piteas": [
+   78269,
+   44
+  ],
+  "massilia_cesar": [
+   78269,
+   56
+  ],
+  "timucos": [
+   78269,
+   68
+  ],
+  "massilia_lucus": [
+   78090,
+   -190
+  ],
+  "mas_lacidon": [
+   77860,
+   0
+  ],
+  "maison_carree": [
+   80663,
+   22
+  ],
+  "pont_gard": [
+   80663,
+   34
+  ],
+  "nemausus_fuente": [
+   80663,
+   46
+  ],
+  "puerta_augusto": [
+   80663,
+   58
+  ],
+  "pont_gard_cerca": [
+   80980,
+   260
+  ],
+  "nem_fuente": [
+   80880,
+   -110
+  ],
+  "ara_tres_galias": [
+   83663,
+   22
+  ],
+  "tabla_claudiana": [
+   83663,
+   34
+  ],
+  "confluencia": [
+   83663,
+   46
+  ],
+  "anfiteatro_galias": [
+   83663,
+   58
+  ],
+  "lug_altar": [
+   84130,
+   153
+  ],
+  "alesia_asedio": [
+   86663,
+   22
+  ],
+  "vercingetorix": [
+   86663,
+   34
+  ],
+  "alesia_galorromana": [
+   86663,
+   46
+  ],
+  "ale_lineas": [
+   87040,
+   -60
+  ],
+  "alex_ciudad": [
+   90013,
+   -176
+  ],
+  "trigo_egipto": [
+   90013,
+   -164
+  ],
+  "via_canopica": [
+   89970,
+   35
+  ],
+  "cruce_soma": [
+   89982,
+   14
+  ],
+  "faro": [
+   90242,
+   -330
+  ],
+  "faro_cerca": [
+   90282,
+   -328
+  ],
+  "isis_faria": [
+   90140,
+   -330
+  ],
+  "isla_faros": [
+   89830,
+   -336
+  ],
+  "heptastadio": [
+   89942,
+   -262
+  ],
+  "gran_puerto": [
+   90120,
+   -206
+  ],
+  "eunostos": [
+   89810,
+   -205
+  ],
+  "kibotos": [
+   89860,
+   -198
+  ],
+  "neoria": [
+   89964,
+   -178
+  ],
+  "apostaseis": [
+   90052,
+   -176
+  ],
+  "emporio": [
+   90104,
+   -176
+  ],
+  "cesareo": [
+   90160,
+   -190
+  ],
+  "timonio": [
+   90205,
+   -252
+  ],
+  "poseidion": [
+   90236,
+   -178
+  ],
+  "teatro_alex": [
+   90260,
+   -116
+  ],
+  "palacios": [
+   90372,
+   -112
+  ],
+  "loquias": [
+   90405,
+   -250
+  ],
+  "antirrodos": [
+   90305,
+   -262
+  ],
+  "museo": [
+   90176,
+   -48
+  ],
+  "biblioteca": [
+   90246,
+   -48
+  ],
+  "soma": [
+   90036,
+   26
+  ],
+  "gimnasio": [
+   90240,
+   44
+  ],
+  "paneion": [
+   90105,
+   94
+  ],
+  "serapeo": [
+   89700,
+   98
+  ],
+  "rhakotis": [
+   89785,
+   52
+  ],
+  "judios_alex": [
+   90392,
+   90
+  ],
+  "puerta_canopica": [
+   90441,
+   48
+  ],
+  "puerta_necropolis": [
+   89559,
+   48
+  ],
+  "necropolis": [
+   89510,
+   4
+  ],
+  "hipodromo_alex": [
+   90528,
+   44
+  ],
+  "mareotis": [
+   90026,
+   266
+  ],
+  "piramides_rom": [
+   93159,
+   212
+  ],
+  "esfinge_rom": [
+   93159,
+   224
+  ],
+  "apis_tito": [
+   93159,
+   236
+  ],
+  "nilometro": [
+   93159,
+   248
+  ],
+  "memnon": [
+   266588,
+   176
+  ],
+  "gz_templos": [
+   92840,
+   -250
+  ],
+  "gz_mastabas": [
+   92944,
+   -420
+  ],
+  "gz_cima": [
+   92797,
+   -320
+  ],
+  "men_ptah": [
+   92840,
+   80
+  ],
+  "rex_nemorensis": [
+   95749,
+   172
+  ],
+  "speculum": [
+   95749,
+   184
+  ],
+  "bosque_nemi": [
+   96387,
+   -355
+  ],
+  "egeria": [
+   96162,
+   -138
+  ],
+  "aricia": [
+   95866,
+   214
+  ],
+  "miliario": [
+   95772,
+   200
+  ],
+  "nem_santuario": [
+   95870,
+   -196
+  ],
+  "nem_templo": [
+   95938,
+   -204
+  ],
+  "nem_nichos": [
+   96012,
+   -250
+  ],
+  "nem_teatro": [
+   96044,
+   -212
+  ],
+  "nem_termas": [
+   95916,
+   -240
+  ],
+  "nem_exvotos": [
+   95940,
+   -188
+  ],
+  "nem_caballos": [
+   95848,
+   -178
+  ],
+  "nem_nemoralia": [
+   95990,
+   -178
+  ],
+  "nem_emisario": [
+   95862,
+   96
+  ],
+  "nem_naves": [
+   96062,
+   -178
+  ],
+  "nem_cesar": [
+   96192,
+   46
+  ],
+  "nem_pesca": [
+   96084,
+   -188
+  ],
+  "hirpi": [
+   98709,
+   192
+  ],
+  "soracte_nieve": [
+   98709,
+   204
+  ],
+  "bosque_soracte": [
+   98574,
+   34
+  ],
+  "flaminia": [
+   98732,
+   220
+  ],
+  "sor_hirpi": [
+   99030,
+   -100
+  ],
+  "bosque_clitumno": [
+   102429,
+   -269
+  ],
+  "clitumno_plinio": [
+   102040,
+   -40
+  ],
+  "cli_fuente": [
+   102066,
+   -34
+  ],
+  "cli_templo": [
+   102082,
+   -2
+  ],
+  "cli_capillas": [
+   102110,
+   -112
+  ],
+  "cli_paredes": [
+   102096,
+   -28
+  ],
+  "cli_puente": [
+   102012,
+   -148
+  ],
+  "cli_barcas": [
+   102026,
+   -120
+  ],
+  "cli_banos": [
+   101970,
+   -206
+  ],
+  "cli_bueyes": [
+   101860,
+   22
+  ],
+  "cli_flaminia": [
+   101936,
+   60
+  ],
+  "cli_spoletium": [
+   102022,
+   388
+  ],
+  "cli_caligula": [
+   102076,
+   -146
+  ],
+  "cli_villas": [
+   102100,
+   -232
+  ],
+  "pix_bruttia": [
+   104678,
+   22
+  ],
+  "bosque_sila": [
+   105117,
+   -103
+  ],
+  "silvano": [
+   105092,
+   -48
+  ],
+  "sil_pez": [
+   104742,
+   60
+  ],
+  "sil_hornos": [
+   104874,
+   -196
+  ],
+  "sil_resina": [
+   104928,
+   -188
+  ],
+  "sil_dionisio": [
+   105162,
+   -164
+  ],
+  "sil_remos": [
+   105138,
+   -102
+  ],
+  "sil_mastiles": [
+   105188,
+   -262
+  ],
+  "sil_rio": [
+   105204,
+   -40
+  ],
+  "sil_crati": [
+   105200,
+   150
+  ],
+  "sil_brucios": [
+   104740,
+   -352
+  ],
+  "sil_anibal": [
+   105040,
+   34
+  ],
+  "sil_gigantes": [
+   104960,
+   -400
+  ],
+  "sil_meseta": [
+   104850,
+   150
+  ],
+  "bosque_ciminia": [
+   108024,
+   379
+  ],
+  "ciminia_livio": [
+   107724,
+   4
+  ],
+  "ci_caminos": [
+   107666,
+   58
+  ],
+  "ci_fabio": [
+   107736,
+   224
+  ],
+  "lago_vico": [
+   107974,
+   66
+  ],
+  "ci_cubeta": [
+   107966,
+   42
+  ],
+  "ci_virgilio": [
+   108226,
+   206
+  ],
+  "ci_pesca": [
+   107982,
+   110
+  ],
+  "ci_lucus": [
+   108017,
+   206
+  ],
+  "ci_axia": [
+   107700,
+   -220
+  ],
+  "ci_fachadas": [
+   107804,
+   -214
+  ],
+  "ci_cerdos": [
+   107822,
+   -22
+  ],
+  "ci_carbon": [
+   107786,
+   116
+  ],
+  "ci_madera": [
+   107810,
+   330
+  ],
+  "ci_sutrium": [
+   107850,
+   418
+  ],
+  "furculae": [
+   110692,
+   22
+  ],
+  "bosque_caudium": [
+   110967,
+   -438
+  ],
+  "caupona_caudi": [
+   110896,
+   164
+  ],
+  "cau_appia": [
+   110738,
+   46
+  ],
+  "cau_llano": [
+   110840,
+   30
+  ],
+  "cau_trampa": [
+   110795,
+   -6
+  ],
+  "cau_paso": [
+   111002,
+   -262
+  ],
+  "cau_herennio": [
+   110960,
+   12
+  ],
+  "cau_yugo": [
+   111016,
+   50
+  ],
+  "cau_pacto": [
+   110930,
+   44
+  ],
+  "cau_donde": [
+   111060,
+   36
+  ],
+  "cau_caudium": [
+   111040,
+   -140
+  ],
+  "cau_mansio": [
+   110986,
+   -190
+  ],
+  "cau_horacio": [
+   111110,
+   -204
+  ],
+  "cau_taburno": [
+   111172,
+   -30
+  ],
+  "cau_fortin": [
+   110847,
+   -282
+  ],
+  "cau_era": [
+   110998,
+   124
+  ],
+  "bosque_lunae": [
+   113785,
+   -479
+  ],
+  "marmor_lunense": [
+   113692,
+   22
+  ],
+  "lun_marmol": [
+   114006,
+   -55
+  ],
+  "lun_cantera": [
+   113967,
+   -231
+  ],
+  "lun_escombreras": [
+   114111,
+   -259
+  ],
+  "lun_rampa": [
+   113966,
+   -180
+  ],
+  "lun_taller": [
+   113947,
+   -88
+  ],
+  "lun_sierra": [
+   114053,
+   -79
+  ],
+  "lun_hercules": [
+   114064,
+   -57
+  ],
+  "lun_emperador": [
+   113763,
+   -278
+  ],
+  "lun_apuanos": [
+   113800,
+   -30
+  ],
+  "lun_queso": [
+   114261,
+   -56
+  ],
+  "lun_vino": [
+   113990,
+   120
+  ],
+  "lun_puerto": [
+   113940,
+   150
+  ],
+  "faeton": [
+   116825,
+   -80
+  ],
+  "po_rey": [
+   116700,
+   0
+  ],
+  "po_bocas": [
+   117120,
+   -54
+  ],
+  "po_fossa": [
+   116950,
+   17
+  ],
+  "po_sirga": [
+   116952,
+   206
+  ],
+  "po_cubas": [
+   116947,
+   58
+  ],
+  "po_pez": [
+   117070,
+   -58
+  ],
+  "po_lagunas": [
+   117050,
+   327
+  ],
+  "pad_spina": [
+   117082,
+   95
+  ],
+  "po_ambar": [
+   116700,
+   60
+  ],
+  "po_barca": [
+   116760,
+   -112
+  ],
+  "po_cerdos": [
+   116600,
+   300
+  ],
+  "po_vides": [
+   116590,
+   100
+  ],
+  "po_pinar": [
+   117256,
+   60
+  ],
+  "bosque_rubico": [
+   119805,
+   -162
+  ],
+  "alea": [
+   119960,
+   92
+  ],
+  "rub_rio": [
+   120040,
+   40
+  ],
+  "rub_nombre": [
+   119965,
+   -60
+  ],
+  "rub_frontera": [
+   119970,
+   124
+  ],
+  "rub_memorias": [
+   119940,
+   60
+  ],
+  "rub_noche": [
+   119950,
+   140
+  ],
+  "rub_lucano": [
+   120050,
+   0
+  ],
+  "rub_puente": [
+   120024,
+   122
+  ],
+  "rub_emilia": [
+   119800,
+   92
+  ],
+  "rub_posta": [
+   120055,
+   96
+  ],
+  "rub_centuria": [
+   119800,
+   150
+  ],
+  "rub_vino": [
+   119740,
+   40
+  ],
+  "ara_hieron": [
+   122854,
+   44
+  ],
+  "latomias": [
+   122780,
+   -2
+  ],
+  "oreja_dionisio": [
+   122776,
+   -26
+  ],
+  "tumba_arquimedes": [
+   122703,
+   204
+  ],
+  "sir_ortigia": [
+   123100,
+   -40
+  ],
+  "aretusa": [
+   122663,
+   22
+  ],
+  "siracusa_cicero": [
+   122663,
+   34
+  ],
+  "verres": [
+   122663,
+   46
+  ],
+  "arquimedes": [
+   122663,
+   58
+  ],
+  "aet_volcan": [
+   126080,
+   0
+  ],
+  "etna_monte": [
+   125663,
+   22
+  ],
+  "etna_gigante": [
+   125663,
+   34
+  ],
+  "etna_empedocles": [
+   125663,
+   46
+  ],
+  "etna_lucilio": [
+   125663,
+   58
+  ],
+  "nuraga": [
+   128750,
+   -138
+  ],
+  "car_anfiteatro": [
+   129000,
+   -20
+  ],
+  "granero": [
+   128678,
+   22
+  ],
+  "caralis_punica": [
+   128678,
+   34
+  ],
+  "sardonico": [
+   128678,
+   46
+  ],
+  "necropolis_alalia": [
+   131830,
+   90
+  ],
+  "ale_colonia": [
+   131980,
+   -60
+  ],
+  "alalia": [
+   131692,
+   22
+  ],
+  "seneca_corsica": [
+   131692,
+   34
+  ],
+  "bosques_corsica": [
+   131692,
+   46
+  ],
+  "tiber_ostia": [
+   135090,
+   -150
+  ],
+  "canal_claudio": [
+   134945,
+   -140
+  ],
+  "barca_tiber": [
+   135040,
+   -138
+  ],
+  "faro_portus": [
+   134542,
+   -363
+  ],
+  "coloso_portus": [
+   134604,
+   -278
+  ],
+  "portus_claudio": [
+   134850,
+   -420
+  ],
+  "horrea_portus": [
+   134900,
+   -332
+  ],
+  "ost_escala": [
+   134896,
+   40
+  ],
+  "ost_foro": [
+   135096,
+   -108
+  ],
+  "ost_roma_augusto": [
+   135096,
+   -56
+  ],
+  "ost_templo_norte": [
+   135064,
+   -150
+  ],
+  "ost_vulcano": [
+   135064,
+   -80
+  ],
+  "ost_castrum": [
+   135030,
+   -128
+  ],
+  "ost_teatro": [
+   135184,
+   -92
+  ],
+  "ostia_corporaciones": [
+   135208,
+   -154
+  ],
+  "ost_grandi_horrea": [
+   135122,
+   -125
+  ],
+  "ost_hortensio": [
+   135238,
+   -80
+  ],
+  "ost_annona": [
+   135160,
+   -128
+  ],
+  "ost_area_sacra": [
+   134972,
+   -128
+  ],
+  "ost_relieve": [
+   135004,
+   -124
+  ],
+  "ost_tempietti": [
+   135154,
+   -96
+  ],
+  "ost_murallas": [
+   135333,
+   -100
+  ],
+  "ost_porta_marina": [
+   134898,
+   -98
+  ],
+  "ost_cartilio": [
+   134874,
+   -116
+  ],
+  "ost_bona_dea": [
+   134876,
+   -30
+  ],
+  "ost_sinagoga": [
+   134874,
+   14
+  ],
+  "ost_termas": [
+   134978,
+   -70
+  ],
+  "ost_panaderia": [
+   135018,
+   -64
+  ],
+  "ost_vigiles": [
+   135186,
+   -70
+  ],
+  "ost_acueducto": [
+   135314,
+   -60
+  ],
+  "ost_necropolis": [
+   135372,
+   -74
+  ],
+  "ost_laurentina": [
+   135150,
+   70
+  ],
+  "ost_salinas": [
+   135384,
+   40
+  ],
+  "ost_muelle": [
+   135070,
+   -176
+  ],
+  "ost_casas": [
+   134994,
+   -40
+  ],
+  "ostia_puerto": [
+   134889,
+   52
+  ],
+  "ostia_horrea": [
+   134889,
+   64
+  ],
+  "tib_escala": [
+   137670,
+   30
+  ],
+  "tib_hercules": [
+   137960,
+   40
+  ],
+  "tib_via_tecta": [
+   137888,
+   153
+  ],
+  "tib_acropolis": [
+   138196,
+   -114
+  ],
+  "tib_cascada": [
+   138234,
+   -152
+  ],
+  "tib_foro": [
+   138113,
+   -30
+  ],
+  "tib_mensa": [
+   138126,
+   20
+  ],
+  "tib_valeria": [
+   138240,
+   -42
+  ],
+  "tib_ponte": [
+   137738,
+   0
+  ],
+  "tib_plaucios": [
+   137795,
+   55
+  ],
+  "tib_canteras": [
+   137708,
+   -150
+  ],
+  "tib_albulas": [
+   137688,
+   -56
+  ],
+  "tib_acueductos": [
+   138040,
+   214
+  ],
+  "tib_varo": [
+   138060,
+   -246
+  ],
+  "tib_casas": [
+   138060,
+   60
+  ],
+  "tibur_sibila": [
+   137649,
+   2
+  ],
+  "tibur_travertino": [
+   137649,
+   14
+  ],
+  "pra_escala": [
+   140670,
+   178
+  ],
+  "pra_santuario": [
+   140956,
+   33
+  ],
+  "pra_rampas": [
+   141040,
+   33
+  ],
+  "pra_pozo": [
+   141028,
+   4
+  ],
+  "pra_fornici": [
+   140960,
+   -16
+  ],
+  "pra_cortina": [
+   140960,
+   -50
+  ],
+  "pra_tholos": [
+   141022,
+   -112
+  ],
+  "pra_foro": [
+   141030,
+   66
+  ],
+  "pra_fastos": [
+   140988,
+   68
+  ],
+  "pra_nilo": [
+   140959,
+   60
+  ],
+  "pra_antro": [
+   141041,
+   56
+  ],
+  "pra_templo": [
+   141008,
+   98
+  ],
+  "pra_murallas": [
+   140795,
+   104
+  ],
+  "pra_arx": [
+   141040,
+   -342
+  ],
+  "pra_villas": [
+   141380,
+   -12
+  ],
+  "pra_nueces": [
+   141118,
+   150
+  ],
+  "pra_tumbas": [
+   140530,
+   166
+  ],
+  "fortuna_prim": [
+   140629,
+   152
+  ],
+  "sortes": [
+   140629,
+   164
+  ],
+  "cap_escala": [
+   143670,
+   52
+  ],
+  "cap_appia": [
+   143785,
+   47
+  ],
+  "cap_foro": [
+   144024,
+   -6
+  ],
+  "cap_capitolio": [
+   144022,
+   -48
+  ],
+  "cap_teatro": [
+   143902,
+   -58
+  ],
+  "cap_cripto": [
+   143860,
+   -12
+  ],
+  "cap_seplasia": [
+   144085,
+   82
+  ],
+  "cap_albana": [
+   143921,
+   82
+  ],
+  "cap_bronce": [
+   144150,
+   100
+  ],
+  "cap_anfiteatro": [
+   143718,
+   -130
+  ],
+  "cap_ludus": [
+   143718,
+   -36
+  ],
+  "cap_carceri": [
+   143602,
+   40
+  ],
+  "cap_tifata": [
+   144390,
+   -380
+  ],
+  "cap_campo": [
+   143700,
+   250
+  ],
+  "cap_tito": [
+   143943,
+   150
+  ],
+  "capua_lujo": [
+   143692,
+   22
+  ],
+  "espartaco": [
+   143692,
+   34
+  ],
+  "averno_bosque": [
+   147110,
+   -120
+  ],
+  "cum_escala": [
+   147380,
+   22
+  ],
+  "cum_acropolis": [
+   146704,
+   -62
+  ],
+  "cum_apolo": [
+   146672,
+   -120
+  ],
+  "cum_jupiter": [
+   146642,
+   -150
+  ],
+  "cum_antro": [
+   146664,
+   -86
+  ],
+  "cum_libros": [
+   146680,
+   -98
+  ],
+  "cum_foro": [
+   146818,
+   -109
+  ],
+  "cum_anfiteatro": [
+   146762,
+   58
+  ],
+  "cum_cocceio": [
+   146910,
+   -160
+  ],
+  "averno": [
+   147008,
+   -50
+  ],
+  "cum_lucrino": [
+   146990,
+   148
+  ],
+  "cum_herculanea": [
+   147100,
+   226
+  ],
+  "cum_bayas": [
+   146792,
+   298
+  ],
+  "cum_mercurio": [
+   146790,
+   340
+  ],
+  "cum_viveros": [
+   146804,
+   418
+  ],
+  "cum_miseno": [
+   146748,
+   470
+  ],
+  "sibila_cumas": [
+   147409,
+   -8
+  ],
+  "bayas": [
+   147409,
+   4
+  ],
+  "pom_escala": [
+   149710,
+   62
+  ],
+  "pom_vesubio": [
+   149700,
+   -150
+  ],
+  "pom_hueco": [
+   149950,
+   10
+  ],
+  "pom_jupiter": [
+   149970,
+   -50
+  ],
+  "pom_terremoto": [
+   150008,
+   -64
+  ],
+  "pom_teatro": [
+   150040,
+   88
+  ],
+  "pom_anfiteatro": [
+   150125,
+   -2
+  ],
+  "pom_muralla": [
+   149835,
+   -10
+  ],
+  "pom_tumbas": [
+   149800,
+   -100
+  ],
+  "pom_sarno": [
+   150060,
+   232
+  ],
+  "pom_estabias": [
+   149820,
+   385
+  ],
+  "pom_herculano": [
+   149580,
+   -40
+  ],
+  "pom_curatores": [
+   149778,
+   82
+  ],
+  "pompeya": [
+   149750,
+   40
+  ],
+  "pom_fecha": [
+   149822,
+   82
+  ],
+  "pompeya_ceniza": [
+   149692,
+   22
+  ],
+  "tito_pompeya": [
+   149692,
+   46
+  ],
+  "tar_mares": [
+   152700,
+   -40
+  ],
+  "tarento_esparta": [
+   152670,
+   10
+  ],
+  "tar_delfin": [
+   152630,
+   -60
+  ],
+  "tar_templo": [
+   152774,
+   -67
+  ],
+  "tarento_zeus": [
+   152970,
+   8
+  ],
+  "tar_gimnasio": [
+   153070,
+   -59
+  ],
+  "tar_teatro": [
+   153100,
+   92
+  ],
+  "tar_tumbas": [
+   153200,
+   -20
+  ],
+  "tar_barcos": [
+   152880,
+   -28
+  ],
+  "tar_arquitas": [
+   152942,
+   -42
+  ],
+  "tar_livio": [
+   152910,
+   14
+  ],
+  "tar_aristoxeno": [
+   153030,
+   -60
+  ],
+  "tar_puerto": [
+   152840,
+   -140
+  ],
+  "tar_purpura": [
+   153140,
+   -171
+  ],
+  "tar_galeso": [
+   153300,
+   -420
+  ],
+  "tar_horacio": [
+   153140,
+   40
+  ],
+  "tar_pacto": [
+   152942,
+   62
+  ],
+  "tar_colonia": [
+   153300,
+   -40
+  ],
+  "tar_muralla": [
+   153366,
+   -24
+  ],
+  "aquilea_colonia": [
+   155706,
+   22
+  ],
+  "aqu_puerto": [
+   156116,
+   -70
+  ],
+  "aqu_toneles": [
+   156053,
+   -50
+  ],
+  "ambar": [
+   155885,
+   78
+  ],
+  "aqu_vidrio": [
+   156003,
+   121
+  ],
+  "aqu_hierro": [
+   156086,
+   76
+  ],
+  "aqu_foro": [
+   155978,
+   22
+  ],
+  "aqu_mosaicos": [
+   155850,
+   0
+  ],
+  "aqu_teatro": [
+   155853,
+   -103
+  ],
+  "aqu_tumbas": [
+   155700,
+   76
+  ],
+  "aqu_centurias": [
+   155800,
+   250
+  ],
+  "aqu_timavo": [
+   156320,
+   272
+  ],
+  "aqu_pucino": [
+   156320,
+   -240
+  ],
+  "aqu_augusto": [
+   156002,
+   -34
+  ],
+  "ravenna_agua": [
+   158700,
+   22
+  ],
+  "rav_porta": [
+   158716,
+   46
+  ],
+  "rav_foro": [
+   158802,
+   -44
+  ],
+  "rav_cisterna": [
+   158800,
+   14
+  ],
+  "ravenna_flota": [
+   158982,
+   194
+  ],
+  "rav_classe": [
+   159049,
+   317
+  ],
+  "rav_atarazanas": [
+   158988,
+   306
+  ],
+  "rav_marineros": [
+   158974,
+   280
+  ],
+  "rav_tumbas": [
+   158904,
+   360
+  ],
+  "rav_faro": [
+   159248,
+   214
+  ],
+  "rav_fossa": [
+   158948,
+   -210
+  ],
+  "rav_alerce": [
+   159006,
+   -162
+  ],
+  "rav_esparragos": [
+   158630,
+   202
+  ],
+  "rav_vespasiano": [
+   158886,
+   320
+  ],
+  "rav_vides": [
+   158580,
+   94
+  ],
+  "mediolanum_celtas": [
+   161700,
+   22
+  ],
+  "med_ciudad": [
+   161768,
+   -40
+  ],
+  "virgilio_milan": [
+   162014,
+   -54
+  ],
+  "mdn_escuela": [
+   161986,
+   -54
+  ],
+  "mdn_lana": [
+   162046,
+   115
+  ],
+  "mdn_posada": [
+   162235,
+   88
+  ],
+  "mdn_foro": [
+   161978,
+   20
+  ],
+  "mdn_teatro": [
+   161881,
+   -91
+  ],
+  "mdn_matronas": [
+   161714,
+   -126
+  ],
+  "mdn_tumbas": [
+   161970,
+   -190
+  ],
+  "mdn_campos": [
+   161760,
+   194
+  ],
+  "mdn_robles": [
+   162220,
+   -210
+  ],
+  "mdn_oton": [
+   161925,
+   20
+  ],
+  "salasos": [
+   164700,
+   22
+  ],
+  "alp_aosta": [
+   164850,
+   52
+  ],
+  "apr_puerta": [
+   165150,
+   51
+  ],
+  "apr_foro": [
+   164990,
+   4
+  ],
+  "apr_teatro": [
+   165060,
+   -38
+  ],
+  "alpis_graia": [
+   164628,
+   -70
+  ],
+  "apr_aludes": [
+   165326,
+   94
+  ],
+  "apr_via": [
+   165420,
+   46
+  ],
+  "apr_puente": [
+   164714,
+   -290
+  ],
+  "apr_oro": [
+   164600,
+   164
+  ],
+  "apr_queso": [
+   165044,
+   -260
+  ],
+  "agr_templos": [
+   168040,
+   -80
+  ],
+  "agrigento_templos": [
+   167692,
+   22
+  ],
+  "olimpieion": [
+   167692,
+   34
+  ],
+  "falaris": [
+   167692,
+   46
+  ],
+  "seg_inacabado": [
+   170960,
+   -60
+  ],
+  "segesta_templo": [
+   170692,
+   22
+  ],
+  "segesta_troya": [
+   170692,
+   34
+  ],
+  "segesta_engano": [
+   170692,
+   46
+  ],
+  "pirene": [
+   174060,
+   -15
+  ],
+  "cor_bema": [
+   174040,
+   93
+  ],
+  "corinto_mummio": [
+   174326,
+   22
+  ],
+  "istmo": [
+   174326,
+   34
+  ],
+  "pablo_corinto": [
+   174326,
+   46
+  ],
+  "neron_partenon": [
+   177039,
+   -156
+  ],
+  "puerta_arquegetis": [
+   177004,
+   -311
+  ],
+  "torre_vientos": [
+   176991,
+   39
+  ],
+  "odeon_agripa": [
+   176800,
+   50
+  ],
+  "ares_agora": [
+   176890,
+   -366
+  ],
+  "olimpieion_atenas": [
+   177215,
+   -112
+  ],
+  "roma_augusto": [
+   177050,
+   -148
+  ],
+  "erecteion_r": [
+   177008,
+   -172
+  ],
+  "templo_ares": [
+   176809,
+   70
+  ],
+  "stoa_atalo": [
+   176866,
+   10
+  ],
+  "hefestion_r": [
+   176734,
+   10
+  ],
+  "agora_romana": [
+   176940,
+   30
+  ],
+  "puerta_atenea": [
+   176899,
+   35
+  ],
+  "atenas_universidad": [
+   176692,
+   22
+  ],
+  "atenas_romanos": [
+   176692,
+   34
+  ],
+  "pablo_atenas": [
+   176692,
+   46
+  ],
+  "del_italicos": [
+   179970,
+   10
+  ],
+  "delos_desierta": [
+   179750,
+   22
+  ],
+  "delos_leones": [
+   179750,
+   34
+  ],
+  "efe_teatro": [
+   183020,
+   -120
+  ],
+  "artemisio": [
+   183326,
+   -38
+  ],
+  "efeso_teatro": [
+   183326,
+   -26
+  ],
+  "per_altar": [
+   186040,
+   -170
+  ],
+  "pergamo_altar": [
+   185692,
+   22
+  ],
+  "pergamino": [
+   185692,
+   34
+  ],
+  "asclepieion_perg": [
+   185692,
+   46
+  ],
+  "rod_coloso": [
+   189030,
+   -120
+  ],
+  "coloso": [
+   188692,
+   22
+  ],
+  "rodas_escuela": [
+   188692,
+   34
+  ],
+  "dafne_bosque": [
+   192250,
+   160
+  ],
+  "ant_calle": [
+   192080,
+   -40
+  ],
+  "antioquia_calle": [
+   192326,
+   22
+  ],
+  "dafne": [
+   192326,
+   34
+  ],
+  "cristianos": [
+   192326,
+   46
+  ],
+  "jer_torres": [
+   194900,
+   -60
+  ],
+  "jerusalen_70": [
+   194692,
+   22
+  ],
+  "torres_herodes": [
+   194692,
+   34
+  ],
+  "arco_tito": [
+   194692,
+   46
+  ],
+  "casas_judea": [
+   194692,
+   58
+  ],
+  "paf_piedra": [
+   198170,
+   -120
+  ],
+  "venus_pafos": [
+   197692,
+   22
+  ],
+  "cobre": [
+   197692,
+   34
+  ],
+  "megalitos": [
+   201071,
+   -120
+  ],
+  "mel_ciudad": [
+   200960,
+   -20
+  ],
+  "melita_pablo": [
+   200735,
+   22
+  ],
+  "melita_tejidos": [
+   200735,
+   34
+  ],
+  "fuente_apolo": [
+   203840,
+   -80
+  ],
+  "cir_zeus": [
+   204140,
+   -110
+  ],
+  "cirene_bato": [
+   203692,
+   22
+  ],
+  "silfio": [
+   203692,
+   34
+  ],
+  "teatro_nero": [
+   206900,
+   -117
+  ],
+  "oli_teatro": [
+   206940,
+   -110
+  ],
+  "olisipo_tajo": [
+   206692,
+   22
+  ],
+  "yeguas_viento": [
+   206692,
+   34
+  ],
+  "lon_puente": [
+   210002,
+   122
+  ],
+  "londinium_boudica": [
+   209692,
+   22
+  ],
+  "britania_clima": [
+   209692,
+   34
+  ],
+  "cal_marcha": [
+   213040,
+   40
+  ],
+  "agricola_80": [
+   212692,
+   22
+  ],
+  "calgaco": [
+   212692,
+   34
+  ],
+  "col_pretorio": [
+   216170,
+   10
+  ],
+  "ccaa": [
+   215692,
+   22
+  ],
+  "batavos": [
+   215692,
+   34
+  ],
+  "mog_druso": [
+   218910,
+   -30
+  ],
+  "druso": [
+   218692,
+   22
+  ],
+  "columna_jupiter": [
+   218692,
+   34
+  ],
+  "car_legion": [
+   222060,
+   -40
+  ],
+  "carnuntum_campo": [
+   221692,
+   22
+  ],
+  "danubio": [
+   221692,
+   34
+  ],
+  "sal_capital": [
+   225006,
+   20
+  ],
+  "salona_capital": [
+   224692,
+   22
+  ],
+  "diocleciano": [
+   224692,
+   34
+  ],
+  "ces_juba": [
+   228000,
+   -40
+  ],
+  "juba_selene": [
+   227692,
+   22
+  ],
+  "citrus": [
+   227692,
+   34
+  ],
+  "cir_garganta": [
+   231000,
+   120
+  ],
+  "masinisa": [
+   230692,
+   22
+  ],
+  "salustio": [
+   230692,
+   34
+  ],
+  "casas_numidas": [
+   230692,
+   46
+  ],
+  "bosque_emona": [
+   233722,
+   -449
+  ],
+  "emo_colonia": [
+   234020,
+   -60
+  ],
+  "ocra": [
+   233692,
+   22
+  ],
+  "argo_emona": [
+   233692,
+   34
+  ],
+  "bosque_henna": [
+   237235,
+   294
+  ],
+  "hen_ceres": [
+   237000,
+   -60
+  ],
+  "proserpina": [
+   236692,
+   22
+  ],
+  "henna_ombligo": [
+   236692,
+   34
+  ],
+  "sel_ruinas": [
+   240000,
+   -40
+  ],
+  "selinunte": [
+   239692,
+   22
+  ],
+  "cusa": [
+   239692,
+   34
+  ],
+  "telesterion_r": [
+   243030,
+   -46
+  ],
+  "ele_propileos": [
+   242920,
+   -60
+  ],
+  "eleusis_r": [
+   242692,
+   22
+  ],
+  "via_sacra_el": [
+   242692,
+   34
+  ],
+  "esm_pagos": [
+   246020,
+   -100
+  ],
+  "homero_esmirna": [
+   245692,
+   22
+  ],
+  "nemesis": [
+   245692,
+   34
+  ],
+  "bosque_tyrus": [
+   249187,
+   -222
+  ],
+  "tir_dique": [
+   249098,
+   -18
+  ],
+  "tiro_alejandro": [
+   248692,
+   22
+  ],
+  "purpura_tiro": [
+   248692,
+   34
+  ],
+  "gal_tariquea": [
+   251851,
+   -46
+  ],
+  "genesaret": [
+   251692,
+   22
+  ],
+  "tariquea": [
+   251692,
+   34
+  ],
+  "jesus_galilea": [
+   251692,
+   46
+  ],
+  "bosque_eboracum": [
+   255458,
+   26
+  ],
+  "ebo_novena": [
+   255060,
+   40
+  ],
+  "eburacum": [
+   254692,
+   22
+  ],
+  "cartimandua": [
+   254692,
+   34
+  ],
+  "casas_redondas": [
+   254692,
+   46
+  ],
+  "bosque_treveri": [
+   258204,
+   186
+  ],
+  "tre_puente": [
+   257800,
+   -20
+  ],
+  "puente_mosela": [
+   257692,
+   22
+  ],
+  "treveros": [
+   257692,
+   34
+  ],
+  "zam_llanura": [
+   261030,
+   0
+  ],
+  "zama_batalla": [
+   260692,
+   22
+  ],
+  "zama_dudas": [
+   260692,
+   34
+  ],
+  "clades_variana": [
+   263692,
+   22
+  ],
+  "germanico_teuto": [
+   263692,
+   34
+  ],
+  "kalkriese": [
+   263692,
+   46
+  ],
+  "lucos_germanos": [
+   263692,
+   58
+  ],
+  "bosque_teutoburgum": [
+   263878,
+   -493
+  ],
+  "teu_muro": [
+   263958,
+   -32
+  ],
+  "thebae_ruinas": [
+   267099,
+   -158
+  ],
+  "thebae_viajeros": [
+   267099,
+   -146
+  ],
+  "pilono1_karnak": [
+   267202,
+   -696
+  ],
+  "patio_karnak": [
+   267250,
+   -790
+  ],
+  "hipostila": [
+   267312,
+   -740
+  ],
+  "obeliscos_karnak": [
+   267380,
+   -738
+  ],
+  "santuario_karnak": [
+   267450,
+   -730
+  ],
+  "lago_sagrado": [
+   267445,
+   -632
+  ],
+  "jonsu": [
+   267270,
+   -528
+  ],
+  "recinto_karnak": [
+   267180,
+   -840
+  ],
+  "karnak": [
+   267170,
+   -794
+  ],
+  "mut": [
+   267425,
+   -290
+  ],
+  "avenida_carneros": [
+   267412,
+   -430
+  ],
+  "dromos": [
+   267266,
+   -200
+  ],
+  "alejandro_luxor": [
+   267150,
+   695
+  ],
+  "luxor": [
+   267080,
+   460
+  ],
+  "columnata_luxor": [
+   267140,
+   566
+  ],
+  "rameseo": [
+   266408,
+   -290
+  ],
+  "medinet_habu": [
+   266332,
+   650
+  ],
+  "deir_bahari": [
+   266170,
+   -740
+  ],
+  "deir_medina": [
+   266050,
+   370
+  ],
+  "valle_reyes": [
+   266078,
+   -440
+  ],
+  "montana_occidental": [
+   266140,
+   -430
+  ],
+  "prog_teatro_de_ne_polis": [
+   12119,
+   -82
+  ],
+  "prog_teatro_de_saepinum": [
+   20942,
+   -128
+  ],
+  "prog_teatro_de_verona": [
+   39004,
+   -167
+  ],
+  "prog_teatro_de_tarraco": [
+   47996,
+   132
+  ],
+  "prog_teatro_de_emerita": [
+   60165,
+   -162
+  ],
+  "prog_teatro_de_carthago_nova": [
+   69174,
+   -46
+  ],
+  "prog_teatro_de_lugdunum": [
+   83802,
+   -26
+  ],
+  "ro_ludus": [
+   31,
+   -97
+  ],
+  "ro_grammaticus": [
+   82,
+   -96
+  ],
+  "ro_muralla": [
+   575,
+   -300
+  ],
+  "ro_insulae": [
+   156,
+   -294
+  ],
+  "ro_regiones": [
+   -191,
+   -132
+  ],
+  "ro_capena": [
+   426,
+   426
+  ],
+  "ro_sinagoga": [
+   -750,
+   340
+  ],
+  "ro_horrea": [
+   -398,
+   771
+  ],
+  "ro_naumaquia": [
+   -830,
+   606
+  ],
+  "ro_domus_aurea": [
+   470,
+   -206
+  ],
+  "ro_lacus": [
+   161,
+   5
+  ],
+  "ro_compitum": [
+   -44,
+   103
+  ],
+  "ro_calzada": [
+   -50,
+   -16
+  ],
+  "ro_miliario": [
+   -80,
+   -28
+  ],
+  "ro_curtius": [
+   12,
+   -10
+  ],
+  "ro_lapis": [
+   -48,
+   -43
+  ],
+  "ro_rostrales": [
+   -62,
+   -26
+  ],
+  "ro_arco_augusto": [
+   71,
+   30
+  ],
+  "ro_arco_tiberio": [
+   -78,
+   2
+  ],
+  "eme_anfiteatro": [
+   60203,
+   -20
+  ],
+  "car_cothon": [
+   63150,
+   120
+  ],
+  "sam_pietra": [
+   21210,
+   -200
+  ],
+  "bar_colonia": [
+   51026,
+   -60
+  ],
+  "emp_romana": [
+   54040,
+   -20
+  ],
+  "ile_sicoris": [
+   57030,
+   100
+  ],
+  "gansos_capitolio": [
+   -188,
+   64
+  ],
+  "pollos_sagrados": [
+   -53,
+   -30
+  ],
+  "granja": [
+   783,
+   660
+  ],
+  "incendio80": [
+   -620,
+   -577
+  ],
+  "templo_vespasiano": [
+   -91,
+   58
+  ],
+  "palatino_obras": [
+   96,
+   140
+  ],
+  "pons_fabricio": [
+   -431,
+   260
+  ],
+  "pons_cestio": [
+   -607,
+   260
+  ],
+  "pons_emilio": [
+   -443,
+   390
+  ],
+  "pons_sublicio": [
+   -426,
+   570
+  ],
+  "pons_agripa": [
+   -877,
+   -240
+  ],
+  "pons_neron": [
+   -1040,
+   -640
+  ],
+  "porta_maggiore": [
+   710,
+   -146
+  ],
+  "castra": [
+   560,
+   -892
+  ],
+  "fuente_nemi": [
+   95726,
+   202
+  ],
+  "fuente_soracte": [
+   98686,
+   222
+  ],
+  "fuente_clitumno": [
+   101669,
+   52
+  ],
+  "fuente_sila": [
+   104655,
+   52
+  ],
+  "fuente_ciminia": [
+   107669,
+   52
+  ],
+  "fuente_caudium": [
+   110669,
+   52
+  ],
+  "fuente_lunae": [
+   113669,
+   52
+  ],
+  "fuente_padus": [
+   116655,
+   52
+  ],
+  "fuente_rubico": [
+   119669,
+   52
+  ],
+  "fuente_emona": [
+   233669,
+   52
+  ],
+  "fuente_henna": [
+   236669,
+   52
+  ],
+  "fuente_selinus": [
+   239669,
+   52
+  ],
+  "fuente_eleusis": [
+   242669,
+   52
+  ],
+  "fuente_smyrna": [
+   245669,
+   52
+  ],
+  "fuente_tyrus": [
+   248669,
+   52
+  ],
+  "fuente_galilaea": [
+   251669,
+   52
+  ],
+  "fuente_eboracum": [
+   254669,
+   52
+  ],
+  "fuente_treveri": [
+   257669,
+   52
+  ],
+  "fuente_zama": [
+   260669,
+   52
+  ],
+  "fuente_ciudad_724": [
+   724,
+   258
+  ]
+ },
+ "edificios": 2828,
+ "estelas": 979,
  "mapas": 86,
  "muestra": [
   [
