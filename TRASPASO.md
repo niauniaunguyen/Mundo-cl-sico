@@ -3354,3 +3354,13 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
 - Correcciones:
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
+
+## v529 (27/12) · Tebas, fase 5: la Historia, los encargos y el regreso
+- **La Historia** (`fuente/tebas/304t_historia.js`): «El gato y los gansos», diez capítulos con el motor de 044 (copiado con `copiar:` en `modulos.txt`). Quien juega busca a su padre, Pashed, dibujante de Deir el-Medina que se quedó ciego. El arranque está inspirado en una carta real, la del dibujante Pay a su hijo (óstracon Berlín P 11247). Pashed, Iset y Penamón son inventados y así se dice en las notas. Tres finales (`f.volver`, `f.ida`, `f.quedar` → `state.story.fin`). Guarda en `tebas-1250-v1-historia`.
+  - Los textos admiten `{N}` (nombre), `{T}` (tierra), `{E}` (nombre egipcio), `{a/b}` (hombre/mujer) y `[[gato|nuevo|orejas|arpa|fin]]` (lascas dibujadas en un lienzo, `TS_DIB`). Se traducen en `tsT`, al pasar por `playScene`: las tarjetas (`intro`, `obj`, `end`) van sin marcas.
+  - `prep` de un capítulo monta la escena: la noche del Valle (`tsNoche`) y el arpista (`tsArpista`); `clearActors` lo quita.
+- **Los encargos** (`305t_encargos.js`): dieciséis, con el motor común 303. Los guarda Qenna, escriba de cartas, en el mercado. Se cobran en grano; la brújula y el cartel siguen al que está en marcha.
+- **El regreso** (`306t_regreso.js`): con doce lecciones o casa propia, Abdi pregunta. `state.fx.nostos` = `volver` | `quedarse`, y un muro pintado con lo vivido (`trMuro`). «¿Y en tu tierra cómo es?»: ocho personas, con la respuesta guardada en el diario.
+- **Arreglo en el motor común 303** (Atenas, Roma y Tebas): al cerrar un aviso de una misión, si el siguiente repaso llegaba antes que el botón, el aviso volvía a salir y podía saltarse un paso (`miAviso`, `MI.wait`).
+- Pruebas: `node herramientas/pruebas/tebas.js historia` y `… encargos`.
+- **Falta (fase 6):** los viajes (Menfis, Guiza, Abidos, Asuán, Nubia, Biblos) y las lecciones de Clase. El modo sigue «en construcción».

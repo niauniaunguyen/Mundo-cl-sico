@@ -34,7 +34,7 @@ function miBoardHTML(){const z=miz(),L=MI.L.filter(miOk),cats=[...new Set(L.map(
 function miBoard(){const o=eduOverlay('miBox',MODE==='roma'?'El álbum de los encargos':'El tablón de los Epónimos',miBoardHTML());MI.ov=o;
   o.querySelectorAll('.miGo').forEach(b=>b.onclick=()=>{o.remove();ui='play';miStart(b.dataset.id);});const q=o.querySelector('.miQuit');if(q)q.onclick=()=>{miQuit();o.remove();ui='play';};}
 function miStart(id){const m=miGet(id),z=miz();if(!m)return;z.act=id;z.st=0;z.got={};z.notes=[];z.c0=0;try{x4z().track='mi50';}catch(e){}save();
-  jmDlg(m.glyph||'✦',m.who||'',m.t,'<p>'+m.intro+'</p>',[['Empezar',()=>miRun()]]);}
+  miAviso(m.glyph||'✦',m.who||'',m.t,'<p>'+m.intro+'</p>',[['Empezar',()=>miRun()]]);}
 function miQuit(){const z=miz();z.act=null;z.st=0;miBeacon(null);save();toast('<span class="label">Misión abandonada</span>');}
 function miNote(t){const z=miz();if(t&&!z.notes.includes(t))z.notes.push(t);save();}
 function miNotes(){const z=miz();return z.notes.length?'<div style="margin:8px 0;padding:8px;border-left:3px solid #d9874a;background:rgba(255,255,255,.04)"><b>Tus notas</b><br>'+z.notes.map(n=>'· '+n).join('<br>')+'</div>':'';}
@@ -52,15 +52,16 @@ function miRun(){const s=miStep();if(!s)return;MI.t=0;const p=miAt(s.at);miBeaco
   if(s.k==='noturn')miNoturnStart(s);
   if(s.k==='count'){const z=miz();z.c0=s.base?s.base():0;save();toast('<span class="label">'+miAct().t+'</span><br>'+s.txt);}
   if(MI_OV[s.k])MI_OV[s.k](s);}
-function miTick(){if(typeof state==='undefined'||!state||ui==='start')return;const now=performance.now()/1000;if(now-MI.t<0.4)return;MI.t=now;const s=miStep();if(!s||ui!=='play')return;
+function miAviso(...a){MI.wait=1;MI.w0=0;jmDlg(...a);}
+function miTick(){if(typeof state==='undefined'||!state||ui==='start')return;const now=performance.now()/1000;if(MI.wait&&ui==='play'){if(!MI.w0)MI.w0=now;if(now-MI.w0<0.6)return;MI.wait=0;}   /* al cerrar un aviso se espera a su botón: si no, volvía a salir antes de avanzar */if(now-MI.t<0.4)return;MI.t=now;const s=miStep();if(!s||ui!=='play')return;
   if(s.k==='go'){const p=miAt(s.at);if(!p)return;if(MI.bAt!==p&&(!MI.bAt||Math.hypot(MI.bAt.x-p.x,MI.bAt.z-p.z)>2))miBeacon(p);
     if(Math.hypot(p.x-player.x,p.z-player.z)<(s.r||12)){if(s.night&&!miNight()){if(!MI.nw||now-MI.nw>20){MI.nw=now;toast('<span class="label">Todavía no</span><br>'+(s.nightTxt||'Esto hay que verlo de noche: vuelve después de la puesta del sol (o duerme hasta entonces).')+'<br>Con «Pasar unas horas» (T) llega antes.');}return;}
       if(s.day&&miNight()){if(!MI.nw||now-MI.nw>20){MI.nw=now;toast('<span class="label">Ahora no</span><br>Vuelve de día. Con «Pasar unas horas» (T) llega antes.');}return;}
-      if(s.note)miNote(s.note);if(s.say){jmDlg(s.glyph||'·',s.who||'',s.title||miAct().t,'<p>'+(typeof s.say==='function'?s.say():s.say)+'</p>'+(s.notes?miNotes():''),[[s.btn||'Seguir',()=>miNext()]]);}else miNext();}}
+      if(s.note)miNote(s.note);if(s.say){miAviso(s.glyph||'·',s.who||'',s.title||miAct().t,'<p>'+(typeof s.say==='function'?s.say():s.say)+'</p>'+(s.notes?miNotes():''),[[s.btn||'Seguir',()=>miNext()]]);}else miNext();}}
   else if(s.k==='visit'){const z=miz();if(s.list.every((v,i)=>z.got[i]))return miNext();   /* el último aviso cerrado con Esc (o la partida cargada ahí): se avanza igual */
     s.list.forEach((v,i)=>{if(z.got[i])return;const p=miAt(v.at);if(p&&Math.hypot(p.x-player.x,p.z-player.z)<(v.r||s.r||14)){z.got[i]=1;if(v.note)miNote(v.note);save();
       const left=s.list.filter((w,j)=>!z.got[j]).length;const nx=s.list.find((w,j)=>!z.got[j]);miBeacon(nx?miAt(nx.at):null);
-      jmDlg(v.glyph||'·',v.who||'',v.title||'',(v.say?'<p>'+v.say+'</p>':'')+(v.note?'<p class="sub">Anotado: '+v.note+'</p>':'')+'<p class="sub">'+(left?'Te '+(left>1?'quedan '+left+' sitios':'queda un sitio')+'.':'Ya los tienes todos.')+'</p>',[['Seguir',()=>{if(!left)miNext();}]]);}});}
+      miAviso(v.glyph||'·',v.who||'',v.title||'',(v.say?'<p>'+v.say+'</p>':'')+(v.note?'<p class="sub">Anotado: '+v.note+'</p>':'')+'<p class="sub">'+(left?'Te '+(left>1?'quedan '+left+' sitios':'queda un sitio')+'.':'Ya los tienes todos.')+'</p>',[['Seguir',()=>{if(!left)miNext();}]]);}});}
   else if(s.k==='noturn')miNoturnTick(s);
   else if(s.k==='count'){const z=miz(),v=s.val()-z.c0;if(v>=s.n)miNext();else if(!MI.cn||now-MI.cn>60){MI.cn=now;}}}
 gfHook('303_misiones_motor:65',function(dt){try{miTick();}catch(e){if(!MI.err){MI.err=String(e).slice(0,160);console.warn('misiones',e);}}});

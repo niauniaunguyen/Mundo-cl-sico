@@ -1,7 +1,8 @@
 // Tebas (tercera época):  node herramientas/pruebas/tebas.js      (con el servidor en 8386)
 // 1. la tarjeta de la portada: cerrada con una partida nueva; se gana con la Historia terminada o con el regreso decidido
 // 2. entrar por la dirección sin haberla abierto devuelve a la portada   3. el mundo arranca, se anda, se abren el plano y el diario
-// 6. el saber: lecciones, escenas de los muros, escuela, dioses, esferas, cuentos y Biblioteca      (partes sueltas: candado | mundo | saber | esferas)
+// 6. el saber: lecciones, escenas de los muros, escuela, dioses, esferas, cuentos y Biblioteca      (partes sueltas: candado | mundo | saber | esferas | historia | encargos)
+// 7. la Historia entera; los encargos y el regreso
 // 4. guarda en su clave y no toca las otras partidas; nada griego ni romano a la vista   5. el archivo único (Nóstos.html), si está construido
 const P=require('../qa_visual/page.js'),fs=require('fs'),path=require('path');let mal=0;
 const ve=(ok,t)=>{console.log((ok?'✓ ':'✗ ')+t);if(!ok)mal++;};
@@ -70,5 +71,50 @@ async function esferas(){delete process.env.HTMLF;const p=await P.open('?modo=te
     for(let i=0;i<n;i++){await p.waitForTimeout(100);if(id===N[0][0])await p.keyboard.press('e');else await p.evaluate(()=>document.getElementById('epiNext').click());}
     await p.waitForFunction(i=>__d.ui()!=='episode'&&__d.state().seen['ep:'+i],id,{timeout:15000}).catch(()=>mal2.push(id+' no acaba'));}
   ve(N.length===9&&!mal2.length,'las nueve esferas se sueñan hasta el final '+mal2.join(' · '));ve(!p.errs.length,'esferas: sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
-(async()=>{const s=process.argv[2];if(!s||s==='candado')await candado();if(!s||s==='mundo'){await mundo();if(fs.existsSync(path.join(__dirname,'../../Nóstos.html')))await mundo('N%C3%B3stos.html');}if(!s||s==='saber')await saber();if(!s||s==='esferas')await esferas();
+// la Historia entera (diez capítulos, los tres finales), los dieciséis encargos y el regreso
+async function historia(){delete process.env.HTMLF;const p=await P.open('?modo=tebas#debug');try{await listo(p);}catch(e){ve(false,'historia: no arranca. '+p.errs.join(' · '));await p.browser_.close();return;}
+  await p.evaluate(()=>{__d.renderer.render=()=>{};});await p.click('#goStory');await p.waitForSelector('#pjName');
+  const ini=await p.evaluate(()=>{document.getElementById('pjOrig').value='chipre';const b=i=>document.querySelectorAll('#dOpts button')[i].click();document.getElementById('pjName').value='Ana';b(1);b(document.querySelectorAll('#dOpts button').length-1);return[document.getElementById('dName').textContent,localStorage.getItem('tebas-1250-v1')];});
+  await p.waitForFunction(()=>/Capítulo 1 de 10/.test(document.getElementById('dName').textContent),null,{timeout:8000}).catch(()=>{});
+  const r=await p.evaluate(()=>__d.ev(`(()=>{const E=[],T=[],si=(b,m)=>{if(!b)E.push(m);},bt=()=>[...$('dOpts').children];storyBusy=0;
+    const S=2,I=TEB_I,v=new Set(),run=(sx,sz)=>{const q=[[Math.round(sx/S),Math.round(sz/S)]];while(q.length){const[a,b]=q.pop(),k=a+','+b;if(v.has(k)||Math.abs(a*S)>1000||Math.abs(b*S)>1000)continue;const x=I.x+a*S,z=I.z+b*S;if(Math.abs(x-nileX(I,z))<113||!isFree(x,z,0.4))continue;v.add(k);q.push([a+1,b],[a-1,b],[a,b+1],[a,b-1]);}};run(-11,-150);run(nileX(I,I.z+40)-I.x-145,40);
+    const al=(x,z)=>{for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(v.has((Math.round((x-I.x)/S)+i)+','+(Math.round((z-I.z)/S)+j)))return true;return false;};
+    const lee=()=>T.push($('dialog').innerText),ops=[];const pasa=(K,c)=>{for(let i=0;i<60&&ui==='dialog';i++){storyBusy=0;lee();const L=playL(c),b=bt();if(!b.length){E.push('diálogo sin salida en '+c.title);closeDialog();return;}let k=0;for(const l of L)if(l.ask){const j=b.findIndex(x=>x.textContent.slice(1)===tsT(l.a[0]));if(j>=0&&b.length>1)k=j;}else if(l.choose&&b[0].textContent.slice(1)===tsT(l.choose[0][0]))k=Math.min(K,l.choose.length-1);b[k].click();if(/completado/.test($('dName').textContent)&&ui==='dialog')return;}};
+    const playL=c=>{const o=[],r=L=>{for(const l of L||[]){if(l.ask||l.choose)o.push(l);if(l.then){r(l.then);r(l.else);}if(l.choose)for(const q of l.choose)r(q[1]);}};c.steps.forEach(s=>r(s.scene));return o;};
+    si(STORY&&STORY.length===10,'capítulos');
+    for(let K=0;K<3;K++){state.story={ch:0,st:0,f:{},done:0};storyBusy=0;storyResume(true);
+      for(let n=0;n<10;n++){const c=curChapter();si(c===STORY[n]&&$('dTitle').textContent===c.title,'cap '+(n+1)+' no empieza');lee();closeDialog();storyBusy=0;
+        for(let i=0;i<c.steps.length;i++){const s=curStoryStep(),t=storyTarget();if(!t){E.push('cap '+(n+1)+' paso '+(i+1)+' sin sitio');break;}if(!K)si(al(t.x,t.z),'cap '+(n+1)+' paso '+(i+1)+' no se alcanza');updateStats();T.push($('objective').innerText);storyGo();si(Math.hypot(player.x-t.x,player.z-t.z)<130,'G no lleva en '+(n+1)+'.'+(i+1));storyBusy=0;
+          const st0=state.story.st;if(s.npc)openDialog(NPCS.find(q=>q.id===s.npc));else if(s.actor){const a=storyActors.find(q=>q.id===s.actor);si(a,'falta '+s.actor+' en '+(n+1));storyHook('actor',s.actor);}else if(s.sign){readSign(signObjs.find(q=>q.data.id===s.sign));const b=bt().find(x=>/Seguir la historia/.test(x.textContent));si(b,'estela '+s.sign);b&&b.click();}else storyFire();
+          pasa(K,c);si(state.story.st===st0+1,'cap '+(n+1)+' paso '+(i+1)+' no avanza');}
+        si(state.story.done===n+1,'cap '+(n+1)+' no acaba');lee();const b=bt()[0];storyBusy=0;b&&b.click();}
+      si(state.story.fin===['volver','ida','quedar'][K],'final '+K+': '+state.story.fin);lee();closeDialog();si(tsDone(),'no consta terminada');updateStats();T.push($('objective').innerText);}
+    openJournal('steps');T.push($('jBody').innerText);closeModals();
+    const f=[...new Set(T.join(' ').match(/undefined|NaN|óbolos?|sestercios?|\\[object|\\[\\[|\\{|\\}|Atenas|Zeus/g)||[])];if(f.length)E.push('textos: '+f.map(w=>T.join(' ').match(new RegExp('.{0,60}'+w.replace(/[[{}]/g,'\\\\$&')+'.{0,30}'))).join(', '));
+    save();return[E,SAVE_KEY,T.join('').length];})()`));
+  ve(!r[0].length,'historia: diez capítulos y tres finales ('+r[2]+' letras leídas) '+[...new Set(r[0])].join(' · '));
+  const cd=await p.evaluate(()=>[localStorage.getItem('tebas-1250-v1'),!!localStorage.getItem('tebas-1250-v1-historia')]);ve(!/"story":\{|"pj":\{/.test(cd[0]||'')&&cd[1],'historia: guarda aparte de la partida libre');
+  ve(!p.errs.length,'historia: sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
+async function encargos(){delete process.env.HTMLF;const p=await P.open('?modo=tebas#debug');try{await listo(p);}catch(e){ve(false,'encargos: no arranca. '+p.errs.join(' · '));await p.browser_.close();return;}
+  await p.evaluate(()=>{__d.renderer.render=()=>{};});await p.click('#go');await p.waitForSelector('#pjName');await p.evaluate(()=>{document.getElementById('pjOrig').value='chipre';document.querySelectorAll('#dOpts button')[1].click();[...document.querySelectorAll('#dOpts button')].pop().click();});
+  const N=await p.evaluate(()=>__d.ev(`(()=>{state.day=5;clock.h=10;ui='play';return MI.L.filter(miOk).map(m=>m.id)})()`)),mal3=[],T=[];
+  for(const id of N){const m0=await p.evaluate(id=>__d.ev(`(()=>{const g=tvHay('grano');miBoard();const b=document.querySelector('.miGo[data-id="${id}"]');if(!b)return 'no está en el cesto';b.click();return g})()`.replace('${id}',id)),id);if(typeof m0==='string'){mal3.push(id+' '+m0);continue;}
+    for(let i=0;i<70;i++){const k=await p.evaluate(()=>__d.ev(`(()=>{const o=document.getElementById('miBox'),m=miAct();if(!m)return 'fin';const s=miStep(),z=miz();if(o){const t=o.innerText,b=[...o.querySelectorAll('button')],pul=q=>{const x=b.find(q);if(x)x.click();return x;};
+      if(pul(x=>/^(Seguir|Vale|Entendido|Continuar|Siguiente|Empezar|De acuerdo)/.test(x.textContent.trim())))return t;
+      return t+'§'+s.k;}
+      if(ui==='dialog'){const t=$('dialog').innerText;[...$('dOpts').children].pop().click();return t;}if(ui!=='play')return 'ui '+ui;const T=s.k==='visit'?miAt((s.list.find((v,i)=>!z.got[i])||s.list[0]).at):s.at?miAt(s.at):null;if(s.at||s.k==='visit'){if(!T)return '✗ sin sitio '+s.k;const f=[[2,2],[-2,2],[2,-2],[-2,-2],[0,4],[0,-4],[4,0],[-4,0]].map(d=>findFree(T.x+d[0],T.z+d[1],0.6)).sort((a,b)=>Math.hypot(a[0]-T.x,a[1]-T.z)-Math.hypot(b[0]-T.x,b[1]-T.z))[0];player.x=f[0];player.z=f[1];clock.h=s.night?22:10;MI.t=0;const q=guideTarget();if(!q||Math.hypot(q.x-T.x,q.z-T.z)>3)return '✗ la brújula no apunta';miTick();}return '';})()`));
+      if(k==='fin')break;if(/^✗/.test(k)){mal3.push(id+' '+k);break;}T.push(k);
+      if(/§/.test(k))await p.evaluate(()=>__d.ev(`(()=>{const s=miStep(),o=MI.ov,B=()=>[...o.querySelectorAll('button')],pul=t=>{const b=B().find(x=>x.textContent===t);if(!b)throw new Error('sin botón '+t);b.click();};
+        if(s.k==='quiz'){const Q=(s.qs||[s]);for(const q of Q)pul(q.opts[q.ok]);}else if(s.k==='num'){o.querySelector('#miN').value=s.ok;pul('Comprobar');}else if(s.k==='pick'){s.opts.filter(x=>x[1]>0).forEach(x=>pul(x[0]));pul('Decidir');}
+        else if(s.k==='order'){for(let j=0;j<s.items.length;j++){const L=()=>[...o.querySelectorAll('#miO button')],i=L().findIndex(b=>b.textContent.replace(/^\\d+\\. /,'')===s.items[j]);if(i!==j){L()[i].click();L()[j].click();}}pul('Comprobar');}
+        else if(s.k==='time'||s.k==='maze')miDone(o,s.why);else throw new Error('paso '+s.k);if(!B().some(b=>b.textContent==='Seguir'))throw new Error('la respuesta buena no vale: '+s.k+' '+o.querySelector('#miRes').innerText);})()`)).catch(e=>mal3.push(id+' '+e.message.slice(0,160)));
+      await p.waitForTimeout(190);if(i===69)mal3.push(id+' no acaba');}
+    await p.waitForTimeout(150);T.push(await p.evaluate(()=>document.getElementById('dialog').innerText));const f=await p.evaluate(id=>__d.ev(`[miz().done['${id}'],tvHay('grano')]`.replace('${id}',id)),id);if(!f[0]||f[1]<=m0)mal3.push(id+' sin cobrar');await p.evaluate(()=>__d.ev(`document.querySelectorAll('#miBox').forEach(o=>o.remove());closeDialog();ui='play'`));}
+  const g=[...new Set(T.join(' ').match(/undefined|NaN|óbolos?|sestercios?|\[object|dracmas?|Epónimos/g)||[])];ve(N.length===16&&!mal3.length&&!g.length,'encargos: los dieciséis se hacen y se cobran '+mal3.concat(g).join(' · '));
+  const q=await p.evaluate(()=>__d.ev(`(()=>{const E=[],si=(b,m)=>{if(!b)E.push(m);},bt=()=>[...$('dOpts').children],pul=q=>{const b=bt().find(x=>x.textContent.includes(q));if(!b){E.push('falta «'+q+'»');return;}b.click();};const A=NPCS.find(n=>n.id==='abdi');
+    openDialog(A);si(!bt().some(b=>/volver a casa/.test(b.textContent)),'el regreso sale antes de tiempo');closeDialog();state.lessons=NPCS.slice(0,12).map(n=>n.id);
+    for(const id in TR_CUAD){state.seen[id]=[0];openDialog(NPCS.find(n=>n.id===id));pul('en tu tierra');$('trA').value='Pues <b>así</b>';pul('Contárselo');closeDialog();}
+    for(const[k,b]of[['volver','Volver a'],['quedarse','Quedarme']]){delete fxz().nostos;tvz().casa=1;tvz().jor=9;tvz().trq=3;tvz().fe={opet:1,valle:1};openDialog(A);pul('volver a casa');pul(b);si(fxz().nostos===k,k);const o=document.getElementById('trBox');si(o&&o.querySelector('img').src.length>9000&&!/undefined|NaN/.test(o.innerText),'muro '+k);o&&o.querySelector('.eduX').click();openJournal('fx');si($('trVer')||1,'diario');si(!/undefined|NaN/.test($('jBody').innerText)&&/16 de 16/i.test($('jBody').innerText)&&/8 de 8/i.test($('jBody').innerText),'diario del regreso');closeModals();}return E;})()`));
+  ve(!q.length,'regreso: se decide, se pinta el muro y queda en el diario '+q.join(' · '));ve(!p.errs.length,'encargos y regreso: sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
+(async()=>{const s=process.argv[2];if(!s||s==='candado')await candado();if(!s||s==='mundo'){await mundo();if(fs.existsSync(path.join(__dirname,'../../Nóstos.html')))await mundo('N%C3%B3stos.html');}if(!s||s==='saber')await saber();if(!s||s==='esferas')await esferas();if(!s||s==='historia')await historia();if(!s||s==='encargos')await encargos();
   console.log(mal?mal+' fallo(s)':'Todo bien');process.exit(mal?1:0);})();
