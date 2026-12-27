@@ -2419,6 +2419,8 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
 - **Pasado a la buena:** la Stoa de Átalo al este de la plaza, abierta al Odeón; el Hefestion al oeste, en la ladera, con escalinata (`atrHefesto`); el reloj que da la hora, en la Torre de los Vientos, con los nombres de los ocho vientos; y las estelas `roma_augusto`, `erecteion_r`, `stoa_atalo`, `hefestion_r` y `agora_romana`.
 - **Templo de Roma y Augusto:** había dos, y el de 195 estaba al sur del Partenón. Queda uno, delante de la fachada este. El Erecteion también estaba dos veces, uno encima de otro.
 - **Partidas anteriores:** quien leyó `templo_ares`, `puerta_atenea`, `ath_odeon_agora` o `ath_reloj_vientos` tiene leída la equivalente (`atrViejas`).
+- **Reloj de la Torre de los Vientos:** no funcionaba en ninguna de las dos Ágoras. `egxSetup` vacía `EGX_OBJS` al empezar, después de construir los destinos. Lleva ahora `fijo` y el gancho de 140 lo conserva.
+- **Encontrado y sin tocar:** por lo mismo faltan otros 27 objetos en el modo Roma (las barcas del Tíber en Ostia y del Nilo en Tebas, la cueva de la Sibila y la rama dorada en Cumas, el pozo de Pompeya, el Coloso de Rodas, el garum de Olisipo, la púrpura de Tarento, las termas y el Panteón por dentro…) y 3 en el modo Atenas (el cambista de Cnosos y las dos barcas de Tebas).
 
 ## v518 (26/12) · Estelas con nombre propio (los dos modos)
 - **Siete identificadores repetidos, separados.** Leer una daba la otra por leída. Nuevos: `cos_asclepiadas` (312), `teb_procesion` y `teb_memnon` (285), `pom_plinio` (109), `apr_arco` (109 y 486), `ath_odeon_agora` y `ath_reloj_vientos` (234). El nombre antiguo se queda en la otra; en una partida ya empezada, la renombrada sale como no leída.

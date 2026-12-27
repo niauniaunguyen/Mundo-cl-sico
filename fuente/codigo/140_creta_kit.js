@@ -95,4 +95,4 @@ function crPerson(x,z,look,a,pose){const f=findFree(x,z,0.5)||[x,z],g=makePerson
 function crCave(I,dx,dz,a,key){try{caveMouth(I.x+dx,I.z+dz,a||0);}catch(e){}if(key)crObj(I.x+dx,I.z+dz,key,5);}
 // egxSetup vacía la lista de objetos al arrancar, después de construir los mapas de destino: sin esto se perdían todos los objetos de Creta
 // (y del Laurión), incluido «Imaginarlo». Se conservan los que ya existían con esos prefijos.
-{const e0=egxSetup;egxSetup=function(){const keep=EGX_OBJS.filter(o=>/^(crx|lau):/.test(String(o.act)));const r=e0.apply(this,arguments);for(const o of keep)if(!EGX_OBJS.includes(o))EGX_OBJS.push(o);return r;};}
+{const e0=egxSetup;egxSetup=function(){const keep=EGX_OBJS.filter(o=>o.fijo||/^(crx|lau):/.test(String(o.act)));const r=e0.apply(this,arguments);for(const o of keep)if(!EGX_OBJS.includes(o))EGX_OBJS.push(o);return r;};}
