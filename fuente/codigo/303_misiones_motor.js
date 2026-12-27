@@ -53,7 +53,7 @@ function miRun(){const s=miStep();if(!s)return;MI.t=0;const p=miAt(s.at);miBeaco
   if(s.k==='count'){const z=miz();z.c0=s.base?s.base():0;save();toast('<span class="label">'+miAct().t+'</span><br>'+s.txt);}
   if(MI_OV[s.k])MI_OV[s.k](s);}
 function miAviso(...a){MI.wait=1;MI.w0=0;jmDlg(...a);}
-function miTick(){if(typeof state==='undefined'||!state||ui==='start')return;const now=performance.now()/1000;if(MI.wait&&ui==='play'){if(!MI.w0)MI.w0=now;if(now-MI.w0<0.6)return;MI.wait=0;}   /* al cerrar un aviso se espera a su botón: si no, volvía a salir antes de avanzar */if(now-MI.t<0.4)return;MI.t=now;const s=miStep();if(!s||ui!=='play')return;
+function miTick(){if(typeof state==='undefined'||!state||ui==='start')return;const now=performance.now()/1000;if(MI.wait&&ui==='play'){if(!MI.w0){MI.w0=now;MI.wn=0;}if(++MI.wn<2||now-MI.w0<0.15)return;MI.wait=0;}   /* al cerrar un aviso se espera a su botón: si no, volvía a salir antes de avanzar */if(now-MI.t<0.4)return;MI.t=now;const s=miStep();if(!s||ui!=='play')return;
   if(s.k==='go'){const p=miAt(s.at);if(!p)return;if(MI.bAt!==p&&(!MI.bAt||Math.hypot(MI.bAt.x-p.x,MI.bAt.z-p.z)>2))miBeacon(p);
     if(Math.hypot(p.x-player.x,p.z-player.z)<(s.r||12)){if(s.night&&!miNight()){if(!MI.nw||now-MI.nw>20){MI.nw=now;toast('<span class="label">Todavía no</span><br>'+(s.nightTxt||'Esto hay que verlo de noche: vuelve después de la puesta del sol (o duerme hasta entonces).')+'<br>Con «Pasar unas horas» (T) llega antes.');}return;}
       if(s.day&&miNight()){if(!MI.nw||now-MI.nw>20){MI.nw=now;toast('<span class="label">Ahora no</span><br>Vuelve de día. Con «Pasar unas horas» (T) llega antes.');}return;}
