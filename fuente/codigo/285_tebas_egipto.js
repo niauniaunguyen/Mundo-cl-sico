@@ -82,7 +82,7 @@ function tbBuild(I){const ro=MODE==='roma',X=x=>I.x+x,Z=z=>I.z+z,N=z=>nileX(I,Z(
   egNile(I,220);
   // ---------------- el embarcadero y la barca a la otra orilla
   {const z=-150;buildPort(I.id,'Tebas',X(N(z)+122),Z(z),-1,0);}
-  {const z=40,e=[X(N(z)+140),Z(z)],w=[X(N(z)-140),Z(z)];
+  {const z=40,e=[X(N(z)+140),Z(z)],w=[X(N(z)-140),Z(z)];traBarca(e[0],e[1],-1,0);traBarca(w[0],w[1],1,0);
    egxObj(e[0],e[1],undefined,()=>egxTeleport(w[0],w[1],undefined,-Math.PI/2,ro?'El barquero te cruza entre barcas de trigo y de turistas. Enfrente, la llanura verde y, al fondo, la montaña de las tumbas.':'El barquero te cruza a la orilla de los muertos. Enfrente, los campos y, al fondo, la montaña.'),'La barca','cruzar a la orilla oeste',3);
    egxObj(w[0],w[1],undefined,()=>egxTeleport(e[0],e[1],undefined,Math.PI/2,'Vuelves en barca a la orilla de Karnak y Luxor.'),'La barca','volver a la orilla este',3);}
   // ================= KARNAK: el eje este-oeste, con la entrada hacia el río

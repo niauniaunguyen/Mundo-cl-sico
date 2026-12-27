@@ -202,7 +202,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `atUpdate` | `085_mirar_con_atencion.js` | 1 | `100`:154 |
 | `avnModel` | `242_aves_nuevas.js` | 1 | `351`:52 |
 | `bark` | `015_dialogo.js` | 1 | `345`:336 |
-| `bioOf` | `222_biomas.js` | 1 | `466`:138 |
+| `bioOf` | `222_biomas.js` | 1 | `466`:140 |
 | `birdMesh` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `242`:22 |
 | `boatExit` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:500 |
 | `boatTick` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:499 |

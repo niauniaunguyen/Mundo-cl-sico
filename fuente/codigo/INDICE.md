@@ -117,8 +117,8 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `106_vida_en_el_mar_sw2.js` | 218 | VIDA EN EL MAR (SW2): periplo, barcos, viento y vela, tormentas, piratas, encuentros míticos, pecios y rumbos  |
 | `107_guia_de_navegacion.js` | 65 | GUÍA DE NAVEGACIÓN: flechas 3D alrededor de la barca hacia cada destino (Y para ocultarlas)<br>AGUA: oleaje animado, reflejo del cielo según el ángulo (Fresnel) y destellos del sol |
 | `108_roma.js` | 113 | ROMA: Sicilia (Siracusa y el Etna), Cerdeña (Caralis) y Córcega (Aleria) |
-| `109_roma.js` | 369 | ROMA: el resto de Italia, Sicilia y las provincias (año 80 d.C.) |
-| `110_roma.js` | 86 | ROMA: mapas de transición que unen a pie los destinos nuevos |
+| `109_roma.js` | 370 | ROMA: el resto de Italia, Sicilia y las provincias (año 80 d.C.) |
+| `110_roma.js` | 89 | ROMA: mapas de transición que unen a pie los destinos nuevos |
 | `111_roma.js` | 163 | ROMA: lo que les faltaba a los mapas nuevos — esferas de sueño, segunda misión del barquero, casas de Oriente<br>ROMA: capítulo extra del modo Historia — «Las historias de Tácito» (se ofrece al terminar la historia)<br>PROFESORADO Y PUBLICACIÓN: mapas visitados, informe ampliado, hoja de la clase y aviso de versión nueva |
 | `112_roma.js` | 45 | ROMA: casas propias de cada provincia y un tercer tema para los personajes nuevos |
 | `113_templos_por_dentro.js` | 186 | TEMPLOS POR DENTRO: estatuas de culto, tesoros, ofrendas y sacerdotes<br>COLUMNAS QUE SE CONSTRUYEN TARDE<br>CARGA POR TROZOS (como los chunks de Minecraft)<br>FUSIÓN DE PIEZAS ESTÁTICAS |
@@ -289,7 +289,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `280_leyendas_2.js` | 266 | LOS PORTALES DE LEYENDA, MEJORADOS (28/11) |
 | `281_atencion_2000.js` | 109 | MIRAR CON ATENCIÓN: 2000 COSAS QUE OBSERVAR EN CADA ÉPOCA (28/11) |
 | `282_alejandria.js` | 180 | ALEJANDRÍA, REHECHA CON ESTRABÓN Y GOLVIN (modo Roma, 80 d.C.) (28/11) |
-| `283_ostia_portus.js` | 48 | OSTIA: EL TÍBER Y EL PUERTO DE CLAUDIO (modo Roma, 80 d.C.) (28/11) |
+| `283_ostia_portus.js` | 55 | OSTIA: EL TÍBER Y EL PUERTO DE CLAUDIO (modo Roma, 80 d.C.) (28/11) |
 | `284_acropolis_golvin.js` | 22 | LA ACRÓPOLIS, COMPLETADA CON GOLVIN (modo Atenas, 386 a.C.) (28/11) |
 | `285_tebas_egipto.js` | 244 | TEBAS DE EGIPTO: destino nuevo en las dos épocas (28/11) |
 | `286_tebas_modelos.js` | 112 | TEBAS: MODELOS MEJORADOS CASI SIN COSTE (28/11) |
@@ -474,7 +474,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `463_nemi_80.js` | 94 | EL SANTUARIO DE DIANA EN NEMI, AÑO 80 d.C. (20/12)  ·  ?nem80=0 vuelve al Nemi anterior |
 | `464_capua_80.js` | 118 | CAPUA EN EL AÑO 80 d.C. (20/12)  ·  ?cap80=0 vuelve a la Capua anterior |
 | `465_cumas_80.js` | 157 | CUMAS Y BAYAS EN EL AÑO 80 d.C. (20/12)  ·  ?cum80=0 vuelve al mapa anterior |
-| `466_pompeya_80.js` | 139 | POMPEYA EN EL AÑO 80 d.C. (20/12)  ·  ?pom80=0 vuelve al mapa anterior |
+| `466_pompeya_80.js` | 141 | POMPEYA EN EL AÑO 80 d.C. (20/12)  ·  ?pom80=0 vuelve al mapa anterior |
 | `467_neapolis_80.js` | 202 | NEÁPOLIS EN EL AÑO 80 d.C. (20/12)  ·  ?nea80=0 vuelve al mapa anterior |
 | `468_brundisium_80.js` | 182 | BRUNDISIUM EN EL AÑO 80 d.C. (20/12)  ·  ?bru80=0 vuelve al mapa anterior |
 | `469_tarentum_80.js` | 181 | TARENTO EN EL AÑO 80 d.C. (20/12)  ·  ?tar80=0 vuelve al mapa anterior |

@@ -57,6 +57,8 @@ function pom80(I){if(!POM80.on||POM80.built||!I||I.id!=='pompeii'||MODE!=='roma'
    B.bx('tuf',x0-phx+2.5,pfl+(Y-pfl)/2,z0,1.2,Y-pfl+0.4,phz*2-4);addSeg(x0-phx+2.5,z0-phz+2,x0-phx+2.5,z0+phz-2,0.6);addSeg(x0-phx+2,z0-phz+2.5,x0+phx-2,z0-phz+2.5,0.6);addSeg(x0-phx+2,z0+phz-2.5,x0+phx-2,z0+phz-2.5,0.6);
    for(const[dx,dz]of[[-14,-10],[10,22],[-22,24]]){B.bx('wood',X(px+dx),pfl+2.6,Z(pz+dz),0.12,5.2,0.12);B.bx('wood',X(px+dx+0.8),pfl+2.6,Z(pz+dz),0.12,5.2,0.12);for(let k=0;k<9;k++)B.bx('wood',X(px+dx+0.4),pfl+0.5+k*0.55,Z(pz+dz),0.9,0.07,0.07);}
    for(let i=0;i<5;i++){const a=i*1.3,x=X(px+(i%2?1:-1)*(phx+9)),z=Z(pz-phz+8+i*13);B.co('ash',x,G(px+(i%2?1:-1)*(phx+9),pz-phz+8+i*13)+1,z,3.5+rnd()*2,2.2);}
+   {const hx=px+phx+12,hz=pz+6,hy=G(hx,hz);B.bx('char',X(hx),hy+0.04,Z(hz),1.7,0.12,1.7);for(const s of[-1,1]){B.bx('wood',X(hx+s*0.95),hy+0.12,Z(hz),0.2,0.3,2.1);B.bx('wood',X(hx),hy+0.12,Z(hz+s*0.95),2.1,0.3,0.2);B.bx('wood',X(hx+s*0.3),hy+0.7,Z(hz-0.6),0.1,1.4,0.1);}
+    for(let k=0;k<3;k++)B.bx('wood',X(hx),hy+0.45+k*0.38,Z(hz-0.6),0.6,0.07,0.07);B.co('ash',X(hx+3),hy+0.5,Z(hz-1.5),1.6,1.1);}   // la boca del pozo, con su escalera y la ceniza sacada
    try{egxObj(X(px+phx+12),Z(pz+6),undefined,'r3:tunel','Un pozo en la ceniza','alguien ha cavado hasta un tejado',3);}catch(e){}}
   // --- el templo de Júpiter: el frente del podio en el borde del hueco y las columnas que asoman
   {const tz=pz-phz-8;B.bx('tuf',X(px),pfl+(Y-pfl)/2,Z(pz-phz+1),18,Y-pfl,1.6);for(let i=0;i<6;i++)try{addColumn(X(px-7.5+i*3),Y-1,Z(tz),0.55,3.4+(i%3)*0.8,0,'corinthian',false);}catch(e){}

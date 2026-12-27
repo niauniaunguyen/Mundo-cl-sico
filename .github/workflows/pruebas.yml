@@ -49,6 +49,8 @@ jobs:
         run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/huella.js
       - if: matrix.grupo == 'mundo' && !cancelled()
         run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/humo_atenas.js
+      - if: matrix.grupo == 'mundo' && !cancelled()
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/objetos.js
       # teclado, partidas que no se pierden y reinicio de la gráfica
       - if: matrix.grupo == 'controles'
         run: node herramientas/pruebas/teclado.js "$M"

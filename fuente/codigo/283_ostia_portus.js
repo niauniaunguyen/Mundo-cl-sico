@@ -23,8 +23,8 @@ function ostPortus(I){const X=x=>I.x+x,Z=z=>I.z+z,P=(id,name,gr,txt,x,z,rot)=>pl
   P('tiber_ostia','La boca del Tíber','TIBERIS','El río de Roma llega al mar entre bancos de arena que cambian cada invierno: por eso los barcos grandes no pueden entrar. Las mercancías se pasan a barcazas, que suben los treinta kilómetros hasta Roma remolcadas desde la orilla por bueyes y hombres. Ostia está en la orilla izquierda, como el camino de Roma, la Vía Ostiense.',90,-150,0);
   P('canal_claudio','Los canales de Claudio','FOSSAE','Claudio mandó excavar canales desde el Tíber hasta el puerto nuevo. Una inscripción del año 46 dice que con ellos libró a Roma del peligro de las inundaciones, porque el río crecido podía desahogarse hacia el mar.\n(CIL XIV 85; Golvin, p. 123, n.º 10)',-55,-140,0);
   // la barca para cruzar el río: no hay puente en la boca del Tíber
-  {const s=[X(40),Z(-152)],n=[X(40),Z(-236)];
-   const b=new THREE.Group(),hull=new THREE.Mesh(new THREE.BoxGeometry(3,0.9,8),lam('#6b4a2e'));hull.position.y=0.45;b.add(hull);b.position.set(X(46),0.1,Z(-195));scene.add(b);
+  {const s=[X(40),Z(-152)],n=[X(40),Z(-236)];traBarca(s[0],s[1],0,-1);traBarca(n[0],n[1],0,1);
+   const b=new THREE.Group(),hull=new THREE.Mesh(new THREE.BoxGeometry(3,0.9,8),lam('#6b4a2e'));hull.position.y=0.45;b.add(hull);b.position.set(X(46),traAgua(X(46),Z(-195))-0.15,Z(-195));scene.add(b);
    egxObj(s[0],s[1],undefined,()=>egxTeleport(n[0],n[1],undefined,Math.PI,'El barquero empuja con la pértiga y la barca cruza el río entre las barcazas. En la otra orilla empieza el camino del puerto de Claudio.'),'La barca del Tíber','cruzar a la otra orilla',3);
    egxObj(n[0],n[1],undefined,()=>egxTeleport(s[0],s[1],undefined,0,'Vuelves en la barca a la orilla de Ostia.'),'La barca del Tíber','volver a Ostia',3);
    P('barca_tiber','La barca','TRAIECTVS','No hay puente en la boca del Tíber: para ir de Ostia al puerto nuevo se cruza el río en barca, pagando unas monedas al barquero.',40,-138,0);}
@@ -45,3 +45,10 @@ function ostPortus(I){const X=x=>I.x+x,Z=z=>I.z+z,P=(id,name,gr,txt,x,z,rot)=>pl
   P('horrea_portus','Los almacenes del puerto','HORREA','Hileras de almacenes de ladrillo para el trigo de Egipto y de África, el aceite de Hispania y el vino de la Galia. Cuando un barco llega, lo remolca una barca de remos hasta su muelle, marcado con un número en una columna; si no hay sitio, espera fondeado y lo descargan con barcas pequeñas. Hay grúas, estibadores y hasta buceadores que rescatan lo que cae al agua. Alrededor está naciendo un barrio nuevo, Porto.\n(Golvin, p. 123, n.º 8)',-100,-332,0);
   for(const[x,z,a]of[[-260,-420,0.3],[-330,-360,1.6],[-240,-300,-0.4],[-380,-430,2.2],[-300,-470,0.1],[-560,-340,1.4]])makeShip(X(x),Z(z),a);
   OST.built=true;}
+// el embarcadero de una barca de paso (el Tíber en Ostia, el Nilo en Tebas): el barquero junto al sitio y su barca en la primera agua hacia (dx,dz)
+function traBarca(x,z,dx,dz){try{const g=makePerson({noVary:true,exomis:true,chiton:'#a8906a',beard:true,hair:'#3a2a1e',staff:true}),px=x+dz*1.7-dx*0.4,pz=z-dx*1.7-dz*0.4;
+    g.position.set(px,floorAt(px,pz),pz);g.rotation.y=Math.atan2(-dx,-dz);scene.add(g);
+    for(let d=2;d<70;d+=1.5){const bx=x+dx*d,bz=z+dz*d;const w=traAgua(bx,bz);if(terrainH(bx,bz)>w-0.35)continue;const b=boatMesh();b.position.set(bx+dx*2.4,w+0.05,bz+dz*2.4);b.rotation.y=Math.atan2(dx,dz);scene.add(b);break;}}catch(e){console.warn('barca de paso',e);}}
+// altura del agua: la del río más cercano (los ríos de addRiver van por encima del mar) o la del mar
+function traAgua(x,z){let y=0,m=60;for(const r of CARVE.rivers){if(r.dry)continue;for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/((dx*dx+dz*dz)||1))),d=Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t);
+  if(d<m){m=d;y=r.L[i-1]+(r.L[i]-r.L[i-1])*t-0.25;}}}return y;}

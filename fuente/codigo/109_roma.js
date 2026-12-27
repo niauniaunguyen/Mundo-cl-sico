@@ -204,7 +204,8 @@ Object.assign(SIMPLE_RO,{
   tint:(x,z,h,c)=>{c.lerp(_c2.set('#c8a870'),0.3);},
   steles:[['masinisa','La ciudad de Masinisa','CIRTA','Cirta, sobre una roca rodeada por un barranco, fue la capital de los reyes de Numidia. Masinisa, aliado de Escipión contra Aníbal, la hizo rica: a los noventa años todavía montaba a caballo sin silla. Su nieto Yugurta sobornó a medio senado de Roma, hasta que lo venció Mario.'],
    ['salustio','Salustio en África','SALLVSTIVS','El historiador Salustio, que escribió la Guerra de Yugurta, fue gobernador de esta tierra para César, y volvió a Roma tan rico que compró los famosos jardines de Salustio. Su libro empieza diciendo que todos deben ganarse la gloria con su talento.']],
-  extra(I){for(let k=0;k<12;k++){const x=I.x+100+rr(-60,60),z=I.z+80+rr(-60,60);box(14,0.3,10,lam('#d8bf6a'),x,terrainH(x,z)+0.1,z);}egxObj(I.x+100,I.z+80,undefined,'r3:trigo','Campos de trigo','el trigo de Numidia',8);}}
+  extra(I){for(let k=0;k<12;k++){const x=I.x+100+rr(-60,60),z=I.z+80+rr(-60,60);const G2=new THREE.PlaneGeometry(14,10,14,10);G2.rotateX(-Math.PI/2);   // cada bancal sigue la ladera
+    const q=G2.attributes.position;for(let i=0;i<q.count;i++)q.setY(i,terrainH(x+q.getX(i),z+q.getZ(i))+0.9+0.14*Math.sin(i*2.7)*Math.cos(i*1.3));G2.computeVertexNormals();const t=new THREE.Mesh(G2,lam('#a8822e',{side:THREE.DoubleSide}));t.position.set(x,0,z);t.receiveShadow=true;scene.add(t);}egxObj(I.x+100,I.z+80,undefined,'r3:trigo','Campos de trigo','el trigo de Numidia',8);}}
 });
 const R3_DESTS=[
  ['ostia','Ostia','ITALIA · OSTIA','El puerto de Roma, en la boca del Tíber: almacenes, barcos y el gran faro de Claudio.','medio día por la Vía Ostiense',1,{coast:[-1,0],coastAt:0.35,net:'it'}],

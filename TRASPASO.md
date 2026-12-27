@@ -2414,6 +2414,11 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v520 (27/12) · Los treinta objetos que se borraban al empezar (los dos modos)
+- **140:** `egxSetup` conserva todo lo que se colocó al construir las ciudades (antes, solo Creta y el Laurión). Vuelven 27 en Roma y 3 en Atenas.
+- **Se ve lo que se anuncia:** barquero y barca en las dos orillas del Tíber (283, `traBarca`) y del Nilo (285); el pescador de Galilea tiene figura y red, y está en la orilla (estaba bajo el agua); el trigo de Cirta sigue la ladera; el pozo de Pompeya tiene boca y escalera. `traAgua(x,z)` da la altura del río más cercano; la barca que ya había en Ostia estaba hundida.
+- **Prueba nueva:** `objetos.js` va a cada uno, pulsa E y pide un texto o un viaje. Se pasa también en GitHub.
+
 ## v519 (27/12) · Una sola Ágora en la Atenas romana (modo Roma)
 - **Quitada la segunda Ágora** (234, `p10Athenae`), repetida unos 350 m al sur. La ciudad está entera en `195_atenas_romana.js`.
 - **Pasado a la buena:** la Stoa de Átalo al este de la plaza, abierta al Odeón; el Hefestion al oeste, en la ladera, con escalinata (`atrHefesto`); el reloj que da la hora, en la Torre de los Vientos, con los nombres de los ocho vientos; y las estelas `roma_augusto`, `erecteion_r`, `stoa_atalo`, `hefestion_r` y `agora_romana`.
