@@ -116,7 +116,9 @@ const DENTRO=`window.__mr=(()=>{
       if(s.night&&!s.esNoche){await W(1500);const q=await est();if(q.st!==s.st||q.ui!=='play')mal('paso '+(s.st+1)+': es de noche y se puede hacer de día');}
       }
     for(let i=0;i<9;i++){const q=await est();if(q.ui==='play'&&((s.night&&!q.esNoche)||(s.day&&q.esNoche))){await ev('advanceTime()');await W(700);}else break;}   // en cada vuelta: la noche puede haberse pasado
-    const q=await espera(q=>q.act!==id||q.st!==s.st||q.ui!=='play'||q.lugar!==s.lugar,6000);if(!q&&++rep>3)throw 'paso '+(s.st+1)+': he llegado a «'+s.lugar+'» y no pasa nada';}
+    const q=await espera(q=>q.act!==id||q.st!==s.st||q.ui!=='play'||q.lugar!==s.lugar,6000);if(!q){const h=await est(),d=h.at?Math.round(Math.hypot(h.at[0]-h.px,h.at[1]-h.pz)):-1;
+      if(d>h.r&&!R.apart){R.apart=1;R.nota='algo me ha apartado '+d+' m de «'+s.lugar+'»: vuelvo';ult='';continue;}   // otro aviso o la llegada del viaje movieron a la persona después de colocarla
+      if(++rep>3)throw 'paso '+(s.st+1)+': he llegado a «'+s.lugar+'» y no pasa nada (a '+d+' m, radio '+h.r+', espera '+(await ev('typeof MI==="undefined"?-1:MI.wait'))+')';}}
    const f=await espera(q=>q.act!==id,1500),fin=JSON.parse(await ev("JSON.stringify([!!miz().done['"+id+"'],state.obols,$('dTitle').textContent])"));
    if(!fin[0])throw 'no termina (se queda en el paso '+((await est()).st+1)+' de '+n+')';if(!/hecha/.test(fin[2]))mal('no sale la ficha final');
    await dlg('Seguir');await W(200);await limpia(R);await ev('miBoard()');await W(120);if(!await p.evaluate(i=>{const b=document.querySelector('#miBox .miGo[data-id="'+i+'"]');return !!b&&b.textContent==='Repetir';},id))mal('el tablón no la marca como hecha');await ev("document.querySelector('#miBox .eduX').click()");R.ok=true;

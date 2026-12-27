@@ -3355,6 +3355,10 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## Investigación de Tebas (27/12, sin versión nueva)
+- `docs/investigacion_tebas.md`: hallazgos, 20 propuestas y bibliografía (dice qué se leyó y qué no). Pendiente de que se elijan; no se ha implementado nada.
+- Robot de misiones: `pil_oro` falló una vez en el servidor (no en local). Si algo aparta a la persona del sitio, ahora lo anota y vuelve; si sigue parada, el fallo dice a qué distancia está y si la misión esperaba.
+
 ## v529 (27/12) · Tebas, fase 5: la Historia, los encargos y el regreso
 - **La Historia** (`fuente/tebas/304t_historia.js`): «El gato y los gansos», diez capítulos con el motor de 044 (copiado con `copiar:` en `modulos.txt`). Quien juega busca a su padre, Pashed, dibujante de Deir el-Medina que se quedó ciego. El arranque está inspirado en una carta real, la del dibujante Pay a su hijo (óstracon Berlín P 11247). Pashed, Iset y Penamón son inventados y así se dice en las notas. Tres finales (`f.volver`, `f.ida`, `f.quedar` → `state.story.fin`). Guarda en `tebas-1250-v1-historia`.
   - Los textos admiten `{N}` (nombre), `{T}` (tierra), `{E}` (nombre egipcio), `{a/b}` (hombre/mujer) y `[[gato|nuevo|orejas|arpa|fin]]` (lascas dibujadas en un lienzo, `TS_DIB`). Se traducen en `tsT`, al pasar por `playScene`: las tarjetas (`intro`, `obj`, `end`) van sin marcas.
