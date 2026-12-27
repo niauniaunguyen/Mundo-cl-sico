@@ -34,8 +34,16 @@ def _nerr(m, t):
         v = x.group(1) or '__e'
         return "catch(%s){__nE('%s',%s)}" % (v, m.stem[:3], v)
     return _nerr_re.sub(f, t)
+# créditos: una sola lista (fuente/creditos.json) para el juego (512_creditos.js) y para CREDITOS.md
+CRED = json.loads((raiz / 'fuente' / 'creditos.json').read_text(encoding='utf-8'))
+def _md(t): return re.sub(r'</?code>', '`', re.sub(r'<a href="([^"]+)"[^>]*>(.*?)</a>', r'[\2](\1)', t))
+(raiz / 'CREDITOS.md').write_text('# Créditos y licencias de Nóstos\n\n<!-- Lo escribe fuente/construir.py a partir de fuente/creditos.json: los cambios se hacen allí. -->\n\n'
+    + ''.join('- **%s.** %s\n' % (a, _md(b)) for a, b in CRED['licencia']) + '\nTextos de las licencias: [código](LICENSE) y [contenido](LICENCIA_CONTENIDO.md).\n'
+    + ''.join('\n## %s\n\n%s' % (x['t'], ''.join('- %s\n' % _md(p) for p in x['p'])) for x in CRED['secciones']), encoding='utf-8')
+LEGAL = ('LICENSE', 'LICENCIA_CONTENIDO.md', 'CREDITOS.md')   # van también en la web
 def _capa_mod(m):
     t = m.read_text(encoding='utf-8')
+    if '@@CREDITOS@@' in t: t = t.replace("'@@CREDITOS@@'", json.dumps(CRED, ensure_ascii=False))
     t = _nerr(m, t)
     if CAPA_PRE and m.stem == '000_inicio':   # la puerta: lee y cambia, por su nombre, una función de dentro de la función que envuelve todo el juego
         assert '"use strict";\n' in t
@@ -250,6 +258,7 @@ _idx = _idx.replace(CDN3[0], '<script src="vendor/three.min.js"></script>').repl
 </manifest>
 ''', encoding='utf-8')
 for _f in datos.glob('*'): shutil.copy(_f, _web / 'datos' / _f.name)
+for _n in LEGAL: shutil.copy(raiz / _n, _web / _n)
 for _n in ('version.json', 'sw.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'):
     if (raiz / _n).exists(): shutil.copy(raiz / _n, _web / _n)
 try:

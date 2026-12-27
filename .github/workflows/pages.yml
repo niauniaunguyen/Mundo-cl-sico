@@ -47,6 +47,7 @@ jobs:
           cp -r datos _site/datos
           cp Nóstos.html _site/Nóstos.html
           cp version.json _site/version.json
+          cp LICENSE LICENCIA_CONTENIDO.md CREDITOS.md _site/
           cp fuente/pwa/* _site/   # instalable y sin conexión
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

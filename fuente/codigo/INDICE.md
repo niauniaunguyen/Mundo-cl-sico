@@ -142,7 +142,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `131_personas_no_carteles.js` | 89 | PERSONAS, NO CARTELES: memoria y fama, familias y acompañantes, pleitos, comer, la fuente, el calor |
 | `132_oficios_del_campo.js` | 209 | OFICIOS DEL CAMPO: quién vive y trabaja en el monte, el río, la costa y los caminos |
 | `133_modo_atencion.js` | 62 | MODO ATENCIÓN: QUÉ ESTÁ HACIENDO CADA PERSONA (campo, caminos y calle)<br>LLEGAR MIRANDO A ALGO: tras un viaje o un salto, si la cámara da contra una ladera, girar hacia lo despejado |
-| `134_tu_viaje_poco_a_poco.js` | 47 | TU VIAJE, POCO A POCO: las herramientas se abren por etapas, y una meta clara (el regreso) |
+| `134_tu_viaje_poco_a_poco.js` | 48 | TU VIAJE, POCO A POCO: las herramientas se abren por etapas, y una meta clara (el regreso) |
 | `136_camino_de_ilion.js` | 24 | EL CAMINO DE ILIÓN: de la playa del desembarco a la ciudad, por la llanura del Escamandro |
 | `137_sentarse_y_sombra.js` | 48 | SENTARSE: rodillas, posturas (banco, suelo, de rodillas), bancos de piedra y la sombra en verano |
 | `138_paisaje_sonoro.js` | 42 | PAISAJE SONORO Y MÚSICA DE AMBIENTE (todo sintetizado, sin archivos) |
@@ -519,4 +519,5 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `509_episodio_casos.js` | 184 | EPISODIO DE 50 MINUTOS (25/12, propuesta 9): LOS DOS CASOS  ·  el motor está en 510 |
 | `510_episodio_50_minutos.js` | 158 | EPISODIO DE 50 MINUTOS (25/12, propuesta 9): EL MOTOR  ·  ?epi=0 lo apaga |
 | `511_partida_segura.js` | 55 | PARTIDA SEGURA Y REINICIO DE LA GRÁFICA (v517) |
+| `512_creditos.js` | 9 | CRÉDITOS Y LICENCIAS (27/12) |
 | `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

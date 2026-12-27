@@ -10,6 +10,7 @@
 | `fuente/codigo/ENVOLTURAS.md` | Qué funciones amplían otros módulos y en qué orden (también se regenera al construir). Míralo antes de tocar una función: puede que otros cinco módulos la amplíen. |
 | `fuente/construir.py` | Une plantilla y módulos, aplica las traducciones (`i18n.py`), incrusta modelos e imagen y escribe `atenas.html` y `version.json`. |
 | `fuente/i18n/`, `fuente/i18n.py` | Traducciones al catalán y al inglés. |
+| `fuente/creditos.json` | Créditos y licencias: de aquí salen el artículo del juego y `CREDITOS.md`. Todo lo que hagan otras personas se apunta aquí. |
 | `modelos/` | Modelos de Blender (`.glb`) e imagen de Rafael. **No sobrescribir `atenas_modelos.blend`.** |
 | `herramientas/pruebas/` | Pruebas: rápidas (`comprobar.js`) y en el navegador (`todo.sh --navegador`). |
 | `herramientas/qa_visual/` | Barridos visuales (objetos que flotan, caminos cortados…). Ver su `LEEME.md`. |

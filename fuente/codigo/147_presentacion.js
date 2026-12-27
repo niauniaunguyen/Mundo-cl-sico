@@ -56,7 +56,7 @@ function introStep2(){const d=INTRO.el,B=d.querySelector('.ibtns');B.innerHTML='
   B.append(introBtn('Historia','diez capítulos guiados',()=>introGo('goStory')),introBtn('Libre','explora a tu ritmo',()=>introGo('go')),introBtn('Clase','lecciones para el aula',()=>{introEnd();if(typeof startClase==='function')startClase();}));
   const L=d.querySelector('.ilinks');L.innerHTML='';const lk=(t,id)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{const o=$(id);if(o)o.click();if(id!=='bBack')introEnd();};L.appendChild(b);};
   lk('Volver','');L.lastChild.onclick=()=>{d.classList.remove('step2');introStep1();};
-  if($('loadStart'))lk('Cargar partida','loadStart');if($('libStart'))lk('Leer la biblioteca','libStart');lk('Cambiar de época','bBack');
+  if($('loadStart'))lk('Cargar partida','loadStart');if($('libStart'))lk('Leer la biblioteca','libStart');if($('credStart'))lk('Créditos','credStart');lk('Cambiar de época','bBack');
   setTimeout(()=>{const b=B.querySelector('button');b&&b.focus();},300);}
 function introGo(id){const b=$(id);introEnd();if(b&&!b.disabled)b.click();}
 function introEnd(){if(INTRO.el){INTRO.el.remove();INTRO.el=null;}clearInterval(INTRO.poll);document.body.classList.remove('intro');}
