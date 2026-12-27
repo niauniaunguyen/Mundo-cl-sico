@@ -38,8 +38,11 @@ if(gf){const names=[...new Set([...gf[1].matchAll(/([A-Za-z_$][\w$]*)\((?:dt)?\)
 // 9. teclado: solo 002_teclado.js escucha la página entera; los demás apuntan su acción con tecla(id,nivel,…)
 {const m=mods.filter(f=>f!=='002_teclado.js'&&/(?<![.\w)\]])(?:window\.|document\.(?:body\.)?)?(?:addEventListener\(\s*['"]key|onkey(?:down|up)\s*=)/.test(fs.readFileSync(path.join(dir,f),'utf8')));
   if(m.length)mal('escuchan el teclado de toda la página sin pasar por tecla(): '+m.join(', '));else bien('teclado: un solo oyente ('+(all.match(/(?<![.\w])tecla\('/g)||[]).length+' acciones)');}
+// 10. nada se pide a otras webs al jugar: tipos de letra dentro del juego, y todos los jeroglíficos usados están en la letra recortada
+{const w=(all+html).match(/fonts\.(googleapis|gstatic)\.com/g),css=fs.readFileSync(path.join(raiz,'fuente','vendor','letras','letras.css'),'utf8').split('jeroglíficos incluidos:')[1]||'',falta=[...new Set([...all].filter(c=>{const k=c.codePointAt(0);return k>=0x13000&&k<=0x143FF&&!css.includes(c);}))];
+  if(w)mal('se piden tipos de letra a Google');else if(falta.length)mal('jeroglíficos sin su letra: '+falta.join(' ')+' (python3 -I herramientas/letras.py)');else bien('tipos de letra dentro del juego');}
 // 5. marcadores sin sustituir
-const left=html.match(/@@(GLB2?|RAFAEL|VER|TSIG|CODIGO)@@/g);   // marcadores de construcción (@@RF@@ es un marcador interno de la biblioteca)
+const left=html.match(/@@(LETRAS2?|GLB2?|RAFAEL|VER|TSIG|CODIGO)@@/g);   // marcadores de construcción (@@RF@@ es un marcador interno de la biblioteca)
 if(left)mal('marcadores sin sustituir: '+[...new Set(left)].join(', '));else bien('sin marcadores pendientes');
 // 6. tamaño
 {const pg=fs.statSync(path.join(raiz,'atenas.html')).size/1e6,dd=path.join(raiz,'datos'),F=fs.readdirSync(dd).map(f=>[f,fs.statSync(path.join(dd,f)).size/1e6]),big=F.reduce((a,b)=>b[1]>a[1]?b:a,['',0]),tot=F.reduce((a,b)=>a+b[1],0);

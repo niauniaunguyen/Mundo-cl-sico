@@ -12,8 +12,7 @@ function jeroSigns(name){const t=(name||'').toLowerCase().normalize('NFC');const
     out.push({l:t.substr(i,J[0].length),g:J[1],d:J[2],v:J[3]});i+=J[0].length;}return out;}
 function jeroCartouche(signs,fem){return '<span class="cartucho">'+signs.map(s=>s.g).join('')+(fem?'𓁐':'𓀀')+'</span>';}
 function jeroCSS(){if($('jeroCSS'))return;const st=document.createElement('style');st.id='jeroCSS';st.textContent=`.cartucho{display:inline-flex;align-items:center;gap:2px;font-family:'Noto Sans Egyptian Hieroglyphs',serif;font-size:42px;line-height:1.1;padding:6px 18px 6px 14px;border:3px solid #c9a24a;border-radius:40px;position:relative;background:rgba(201,162,74,.08);color:inherit}
-.cartucho::after{content:'';position:absolute;right:-9px;top:8%;height:84%;border-right:3px solid #c9a24a}.jtab{border-collapse:collapse;margin:8px 0;font-size:15px}.jtab td{padding:2px 8px;border-bottom:1px solid rgba(201,162,74,.25)}.jtab .g{font-family:'Noto Sans Egyptian Hieroglyphs',serif;font-size:26px}`;document.head.appendChild(st);
-  if(!$('jeroFont')){const l=document.createElement('link');l.id='jeroFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap';document.head.appendChild(l);}}
+.cartucho::after{content:'';position:absolute;right:-9px;top:8%;height:84%;border-right:3px solid #c9a24a}.jtab{border-collapse:collapse;margin:8px 0;font-size:15px}.jtab td{padding:2px 8px;border-bottom:1px solid rgba(201,162,74,.25)}.jtab .g{font-family:'Noto Sans Egyptian Hieroglyphs',serif;font-size:26px}`;document.head.appendChild(st);}
 function jeroDlg(n){jeroCSS();const p=pjz(),nm=(p&&p.name)||'',ro=MODE==='roma',sg=jeroSigns(nm),B=$('dBody');
   if(!sg.length){B.innerHTML='<p>«Dime cómo te llamas y lo escribo».</p>';renderOpts();return;}
   B.innerHTML='<p>'+n.name+' moja el junco en tinta negra y dibuja con cuidado:</p><p style="text-align:center;margin:14px 0">'+jeroCartouche(sg,pjFem())+'</p>'+

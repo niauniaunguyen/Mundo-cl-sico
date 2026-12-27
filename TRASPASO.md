@@ -2414,6 +2414,11 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v523 (27/12) · Los tipos de letra, dentro del juego
+- `herramientas/letras.py` baja los .woff2 y sus licencias OFL a `fuente/vendor/letras/` (256 KB: latino, latino ampliado, griego y griego politónico; de los jeroglíficos, solo los signos que usa el código). `construir.py` pone las básicas en la página (`@@LETRAS@@`) y el resto en `001_letras.js` (`@@LETRAS2@@`). Ya no se pide nada a Google.
+- Al usar un jeroglífico nuevo hay que volver a ejecutar `letras.py`: `comprobar.js` avisa si falta alguno.
+- Probado en `web/` y en `Nóstos.html`: todas las familias cargan y no sale ninguna petición fuera.
+
 ## v522 (27/12) · El cuadro del Vesubio, identificado
 - `modelos/vesubio_noche.jpg` es «El Vesubio en erupción», de Antonio de Dominici, Museo del Prado. Corregidos el pie de la portada (037, 147) y los créditos.
 - Datos de la ficha del museo: segunda mitad del siglo XVIII, óleo sobre lienzo, 76 × 102,5 cm, en depósito en otra institución; Dominici (Palermo, 1730 - Nápoles, 1794).

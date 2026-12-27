@@ -131,6 +131,14 @@ _dl = '<script type="application/json" id="demdata">@@DEM@@</script>'
 assert src.count(_dl) == 1, 'el marcador @@DEM@@ debe ir en <script id="demdata">'
 MODOS = ['atenas', 'roma']
 src = src.replace(_dl, '\n'.join('<script type="application/json" id="demdata_%s">%s</script>' % (m, json.dumps({m: _demj.get(m, {})}, separators=(',', ':'))) for m in MODOS))
+# tipos de letra dentro del juego (herramientas/letras.py): las básicas en la página; el resto, en 001_letras.js
+_ld = raiz / 'fuente' / 'vendor' / 'letras'; _lc = (_ld / 'letras.css').read_text(encoding='utf-8'); LETRAS = [[_lc.split('*/')[0] + '*/'], []]
+for _l in _lc.splitlines():
+    if not _l.startswith('@font-face'): continue
+    _n = re.search(r'url\(([^)]+)\)', _l)[1]
+    LETRAS[0 if _n.startswith(('marcellus', 'alegreya')) and _n.endswith('_latin.woff2') else 1].append(_l.replace(_n, 'data:font/woff2;base64,' + base64.b64encode((_ld / _n).read_bytes()).decode('ascii')))
+assert src.count('/*@@LETRAS@@*/') == 1 and src.count("'@@LETRAS2@@'") == 1, 'faltan los marcadores de los tipos de letra'
+src = src.replace('/*@@LETRAS@@*/', '\n'.join(LETRAS[0])).replace("'@@LETRAS2@@'", json.dumps(''.join(LETRAS[1])))
 out = src.replace('@@LOBA@@', base64.b64encode(lupa).decode('ascii')).replace('@@GLB@@', base64.b64encode(glb).decode('ascii')).replace('@@GLB2@@', base64.b64encode(glb2).decode('ascii')).replace('@@RAFAEL@@', base64.b64encode(img).decode('ascii')).replace('@@GLBPJ@@', pj_tags)
 # firma del relieve: solo el código de los módulos que definen o modifican las funciones de altura y color del terreno.
 # La caché del relieve en el navegador (161_rendimiento.js) usa esta firma: sobrevive a las versiones que no tocan el terreno.

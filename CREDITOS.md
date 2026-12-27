@@ -46,7 +46,7 @@ Textos de las licencias: [código](LICENSE) y [contenido](LICENCIA_CONTENIDO.md)
 
 ## Tipos de letra
 
-- Se cargan de Google Fonts, con licencia SIL Open Font 1.1: Alegreya (Juan Pablo del Peral, Huerta Tipográfica), Marcellus (Brian J. Bonislawsky, Astigmatic), Atkinson Hyperlegible (Braille Institute) y Noto Sans Egyptian Hieroglyphs (Google).
+- Van dentro del juego, con licencia SIL Open Font 1.1: Alegreya (Juan Pablo del Peral, Huerta Tipográfica), Marcellus (Brian J. Bonislawsky, Astigmatic), Atkinson Hyperlegible (Braille Institute) y Noto Sans Egyptian Hieroglyphs (Google).
 
 ## Libros y reconstrucciones
 

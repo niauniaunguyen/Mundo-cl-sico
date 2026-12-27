@@ -8,6 +8,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `000_inicio.js` | 61 | idioma (es / ca / en)<br>utilidades |
 | `000_planificador.js` | 22 | PLANIFICADOR Y GANCHOS (O1, O2 · 5/12) |
 | `000b_decodificador_meshopt.js` | 200 | DECODIFICADOR MESHOPT (27/11) |
+| `001_letras.js` | 4 | (inicio del código) |
 | `001_terreno.js` | 150 | terreno |
 | `002_colisiones.js` | 66 | colisiones |
 | `002_teclado.js` | 23 | EL TECLADO (v516): un solo oyente y una lista de acciones por niveles |
@@ -68,7 +69,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `057_oficios.js` | 99 | oficios: talleres y vendedores con su trabajo, su explicación y sus pregones |
 | `058_dias_de_mercado.js` | 55 | días de mercado: puestos con vendedor y pregón, campesinos que llegan e inspectores |
 | `059_egipto.js` | 138 | Egipto: Náucratis y Menfis (modo Atenas, 386 a.C.); Alejandría y Menfis (modo Roma, 80 d.C.) |
-| `060_egipto_2.js` | 78 | Egipto (2): jeroglíficos, la Gran Pirámide por dentro, el Faro y la crecida del Nilo |
+| `060_egipto_2.js` | 77 | Egipto (2): jeroglíficos, la Gran Pirámide por dentro, el Faro y la crecida del Nilo |
 | `061_sacar_partido_a_los_diez.js` | 273 | sacar partido a los diez destinos del 386: |
 | `062_game_feel.js` | 163 | GAME FEEL: inercia, cámara viva, aterrizajes, pasos según el suelo, ambiente,<br>modo táctil: acción contextual, joystick flotante, menú en hoja |
 | `063_polvo_bajo_los_cascos_y.js` | 65 | polvo bajo los cascos y la cinemática de la yegua recuperada |
@@ -107,7 +108,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `096_la_ciudad_mas_viva.js` | 79 | LA CIUDAD, MÁS VIVA: oficios con minijuego, instituciones, grafitis, la noche de Roma, agua e higiene, cambist |
 | `097_el_zurron_y_los_objetos.js` | 104 | EL ZURRÓN Y LOS OBJETOS DEL VIAJE: casillas configurables, uso según el contexto y quince objetos nuevos |
 | `098_el_campo.js` | 83 | EL CAMPO: caza, pesca, recolección y herbario, fiestas rurales en su fecha, árboles sagrados y mojones, |
-| `099_para_aprender_y_ensenar.js` | 157 | PARA APRENDER Y ENSEÑAR: códice y logros, accesibilidad, panel del profesor, música antigua, |
+| `099_para_aprender_y_ensenar.js` | 156 | PARA APRENDER Y ENSEÑAR: códice y logros, accesibilidad, panel del profesor, música antigua, |
 | `100_paredes_solidas_en_todos_los.js` | 158 | PAREDES SÓLIDAS EN TODOS LOS EDIFICIOS<br>CUÁNTOS ÉRAMOS: población de Atenas (386 a.C.) y de Roma (80 d.C.)<br>MIRAR CON ATENCIÓN: lo que el juego ha elegido brilla en azul claro |
 | `101_vestuario.js` | 75 | VESTUARIO: ropa, colores, pelo, coronas, calzado y anillos con sus reglas |
 | `102_ambientacion.js` | 125 | AMBIENTACIÓN: detalles pequeños y documentados que se ven o se oyen al pasar |
