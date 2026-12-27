@@ -102,6 +102,8 @@ const DENTRO=`window.__mr=(()=>{
     if(s.k==='mno'){await ev("mnoBot(miStep().act)");lim+=90000;await W(1500);continue;}
     if(s.k==='count'){const nE=await ev("(()=>{let n=0;const s=miStep();for(const q of signObjs){if(s.val()-miz().c0>=s.n)break;if(!q.data||q.data.go||!q.data.greek||state.places.includes(q.data.id))continue;readSign(q);closeDialog();n++;}return n;})()");if(nE!=='0')R.nota='el robot abre '+nE+' estelas';await W(1500);if(++rep>4)throw 'el contador no llega';continue;}
     if(['quiz','num','order','pick','time','maze'].includes(s.k)){await W(400);s=await est();if(!s.ov&&!s.dlg&&!s.lv&&s.act===id&&['quiz','num','order','pick','time','maze'].includes(s.k)){R.recupera=(R.recupera||0)+1;if(++rep>6)throw 'la ventana del paso '+(s.st+1)+' no se abre';await ev('miBoard()');await W(200);await dlg('Seguir con la misión');await W(200);}continue;}
+    // todas las visitas hechas y ningún aviso abierto (otro aviso tapó el último): el juego avanza solo en la vuelta siguiente; se le dan 6 s
+    if(!s.at&&s.k==='visit'&&s.lugar==='undefined'){R.hechas=(R.hechas||0)+1;if(R.hechas>12)throw 'paso '+(s.st+1)+': visitas hechas y la misión no avanza';await W(500);continue;}
     if(!s.at)throw 'paso '+(s.st+1)+': el lugar «'+s.lugar+'» no existe en este modo';
     if(s.k==='noturn'){const f=JSON.parse(await ev("(()=>{const q=miAt(miStep().from);return JSON.stringify(q)})()"));if(f&&!R.nt){R.nt=1;const c=await ev("(()=>{const q=findFree("+f.x+","+f.z+",0.6);window.__mr.poner(q[0],q[1]);return 1})()");}}
     if(s.aqui!==s.alli){const v=JSON.parse(await ev("window.__mr.siguiente('"+s.alli+"')"));if(!v)throw 'ni barqueros ni cocheros llevan a «'+s.alli+'» desde «'+s.aqui+'»';R.viajes=(R.viajes||0)+1;lim+=30000;
