@@ -19,4 +19,5 @@ Los textos, modelos, mapas, imágenes y traducciones propios de Nóstos se ofrec
 | Los modelos, mapas e imágenes propios (`modelos/`, `datos/`) y la documentación (`docs/`) | CC BY-NC-SA 4.0 |
 | Lo que es de otras personas | La suya, indicada en `CREDITOS.md` |
 
-El cuadro de la erupción del Vesubio (`modelos/vesubio_noche.jpg`) queda fuera de estas licencias: su autor está sin identificar.
+La fotografía de «El Vesubio en erupción», de Antonio de Dominici (`modelos/vesubio_noche.jpg`), es del Museo Nacional del Prado: queda
+fuera de estas licencias y sigue las condiciones de uso del museo.

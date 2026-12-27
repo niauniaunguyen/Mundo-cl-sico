@@ -42,7 +42,7 @@ Textos de las licencias: [código](LICENSE) y [contenido](LICENCIA_CONTENIDO.md)
 ## Cuadros
 
 - «La escuela de Atenas», de Rafael (1509-1511), Museos Vaticanos: dominio público.
-- La erupción nocturna del Vesubio de la presentación de Roma: pintura antigua, de los siglos XVIII-XIX por su estilo. No hemos podido identificar a su autor ni la colección; si lo sabes, avísanos. Este cuadro queda fuera de la licencia de Nóstos.
+- «El Vesubio en erupción», de Antonio de Dominici (Palermo, 1730 - Nápoles, 1794). Óleo sobre lienzo, segunda mitad del siglo XVIII, 76 × 102,5 cm. Museo Nacional del Prado, en depósito en otra institución. La pintura es de dominio público; la fotografía es de la web del museo y sigue sus condiciones de uso: queda fuera de la licencia de Nóstos.
 
 ## Tipos de letra
 

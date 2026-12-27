@@ -2414,12 +2414,17 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v522 (27/12) · El cuadro del Vesubio, identificado
+- `modelos/vesubio_noche.jpg` es «El Vesubio en erupción», de Antonio de Dominici, Museo del Prado. Corregidos el pie de la portada (037, 147) y los créditos.
+- Datos de la ficha del museo: segunda mitad del siglo XVIII, óleo sobre lienzo, 76 × 102,5 cm, en depósito en otra institución; Dominici (Palermo, 1730 - Nápoles, 1794).
+- **Por comprobar:** las condiciones del Prado para usar la fotografía (su web no es accesible desde el entorno).
+
 ## v521 (27/12) · Fase 2: créditos y licencia (los dos modos)
 - **Licencia, elegida por quien dirige el proyecto:** código con MIT (`LICENSE`) y contenido propio con CC BY-NC-SA 4.0 (`LICENCIA_CONTENIDO.md`). Firma: «Proyecto Nóstos».
 - **Créditos:** `fuente/creditos.json` es la única lista. De ella salen el artículo «Créditos y licencias» de la biblioteca (512, con botón «Créditos» en las dos portadas) y `CREDITOS.md`. Van también en `web/` y en GitHub Pages.
 - **Relieve:** se añade el aviso que Copernicus exige; antes no estaba.
 - **Arreglado de paso (134):** «Leer la biblioteca», en la portada, no hacía nada: la biblioteca sigue cerrada hasta la etapa 2 y eso la bloqueaba también antes de empezar. Dentro de la partida se abre por etapas, como antes.
-- **Sin resolver:** no se sabe de quién es `modelos/vesubio_noche.jpg` ni de dónde salió la foto. Queda fuera de la licencia.
+- `modelos/vesubio_noche.jpg` quedó sin identificar (resuelto en la v522).
 - `docs/publicar.md` › Privacidad: ahora dice que los tipos de letra se piden a Google.
 
 ## v520 (27/12) · Los treinta objetos que se borraban al empezar (los dos modos)

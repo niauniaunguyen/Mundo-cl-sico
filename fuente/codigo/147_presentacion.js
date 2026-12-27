@@ -39,7 +39,7 @@ function introStart(){if(INTRO.el||!$('start')||$('start').hidden)return;introCS
    '<div class="ititle">'+(ro?'Roma':'Atenas')+'<span>'+(ro?'AÑO 80 d.C.':'PRIMAVERA DEL 386 a.C.')+'</span></div>'+
    '<div class="icrawlw"><div class="icrawlp"><div class="icrawl">'+txt+'</div></div></div>'+
    '<div class="ifoot"><div class="ibtns"></div><div class="ilinks"></div></div>'+
-   '<div class="icap">'+(ro?'El Vesubio en erupción, de noche (pintura de época moderna). En el 79 sepultó Pompeya.':'La escuela de Atenas, de Rafael (1509-1511): una Atenas imaginada dos mil años después.')+'</div>';
+   '<div class="icap">'+(ro?'El Vesubio en erupción, de Antonio de Dominici (segunda mitad del siglo XVIII, Museo del Prado). En el 79 sepultó Pompeya.':'La escuela de Atenas, de Rafael (1509-1511): una Atenas imaginada dos mil años después.')+'</div>';
   document.body.appendChild(d);document.body.classList.add('intro');INTRO.el=d;INTRO.step=0;
   // el texto sube con una animación solo de transform (Web Animations): la ejecuta el compositor, fuera del hilo principal,
   // así que sigue fluida aunque el juego esté construyendo el mundo (antes se animaba «top» y subía a trompicones)
