@@ -21,11 +21,13 @@ function tebTextos(){
   const im=$('stImg');if(im)im.hidden=true;
   // la cenefa de los marcos: bloques de color, como los que separan las escenas en los muros de los templos (la greca es griega)
   document.documentElement.style.setProperty('--meander','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="12"><path fill="#17100c" d="M0 0h48v12H0z"/><path fill="#c8502f" d="M1 2h7v8H1z"/><path fill="#e8dcc0" d="M9 2h2v8H9zM21 2h2v8h-2zM33 2h2v8h-2zM45 2h2v8h-2z"/><path fill="#3d77b0" d="M13 2h7v8h-7z"/><path fill="#d8a838" d="M25 2h7v8h-7z"/><path fill="#4a8a5c" d="M37 2h7v8h-7z"/></svg>')+'")');
+  // los jeroglíficos, en todas las letras: sin esto el círculo del retrato y los rótulos salían vacíos en un equipo sin ellos
+  for(const k of['--f-display','--f-body']){const r=document.documentElement;r.style.setProperty(k,getComputedStyle(r).getPropertyValue(k).trim().replace(/,\s*serif$/,'')+',"Noto Sans Egyptian Hieroglyphs",serif');}
   {const q=$('libQ');if(q)q.placeholder='Buscar: Amón, trigo, Karnak…';}}
 // la presentación (147, que aquí no va) en versión propia: fondo dibujado, título y botones
 function tebPortada(){if(MODE!=='tebas'||$('tebPort'))return;const st=document.createElement('style');st.textContent='#start.teb{align-items:flex-start;overflow:auto;background:#120d12 url("'+TEB_FONDO+'") center/cover fixed}#start.teb .inner{background:rgba(20,14,16,.72);padding:26px 30px;border-radius:14px}#zone .zg{font-family:var(--f-display),"Noto Sans Egyptian Hieroglyphs"}#tebPort{display:inline-block;margin:0 0 10px;padding:6px 12px;border:1px solid #c9a24a;border-radius:8px;color:#e8c98a}';
   document.head.appendChild(st);$('start').classList.add('teb');
-  if(TEBAS.obra){const d=document.createElement('p');d.id='tebPort';d.textContent='En construcción: ya puedes recorrer la ciudad y hablar con su gente. Faltan la casa, el oficio, los mitos y la historia.';$('stIntro').before(d);const h=$('goStory');if(h)h.hidden=true;}
+  if(TEBAS.obra){const d=document.createElement('p');d.id='tebPort';d.textContent='En construcción: ya puedes recorrer la ciudad, trabajar, comerciar, tener casa e ir a las fiestas. Faltan los mitos, la historia y los viajes.';$('stIntro').before(d);const h=$('goStory');if(h)h.hidden=true;}
   const n=$('goNet');if(n)n.hidden=true;}
 function tebArranca(){
   if(!tebPuede()){location.replace(location.pathname+langQuery()+(location.hash==='#debug'?'#debug':''));return;}

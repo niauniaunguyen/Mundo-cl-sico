@@ -2414,6 +2414,17 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v526 (27/12) · Tebas, fase 3: la vida («Seguir con la fase 3, la vida en Tebas»)
+- **Módulos nuevos:** `295t_vida.js` (origen, trueque, comida, ropa, sueños, casa y arraigo), `296t_oficios.js` (seis oficios y los diez primeros pasos) y `297t_fiestas.js` (ocho fiestas, la barca del dios y el oráculo). Todo se guarda en `state.tv` (`tvz()`).
+- **Origen:** Ugarit, Biblos, Canaán, Hatti, Alasiya, Creta, Micenas o Nubia. Cada uno trae cosas para cambiar, ropa de su tierra y un nombre egipcio. La pantalla de quién eres es propia (`pjDlg`).
+- **Sin monedas:** `TV_COSAS` da el valor de cada cosa en décimas de deben; los precios son de Janssen (1975), redondeados. Pan, cerveza, verdura y casa son estimaciones, y el juego lo dice. `tvTrueque()` es la ventana común. El primer precio va inflado hasta que se pregunta el valor en deben.
+- **Oficios:** contar en el muelle (números egipcios), ladrillos, raciones (como en el Papiro Rhind), agua para Deir el-Medina, campo según la estación y dibujo con la cuadrícula de 18. Una jornada de cada uno al día. Los de andar usan `tvRuta()`; la brújula los sigue por `guideTarget`.
+- **Fiestas:** `TV_FI` lleva mes civil y día (un mes son cinco días). En Opet la barca baja de Karnak a Luxor de 8 a 13 h: su sitio sale de la hora (`tvRutaOpet`), así que aguanta los saltos de tiempo. La gente de la fiesta se crea al empezar y se quita al acabar (`evCrowd`).
+- **Diario:** la pestaña «Forastero» pasa a ser «Tu vida». Mitos, dioses, curiosidades, guía, ficha y cronología quedan ocultas hasta sus fases (última línea de `fxJournal` en 295t).
+- **Arreglo de la v525:** la barca de paso no respondía a la E en el modo Tebas (`egxAct` no aceptaba funciones), y los jeroglíficos no salían en los círculos de los retratos.
+- **Prueba:** `tebas.js` hace un trato, una jornada de cada oficio, duerme, compra la casa y va a las ocho fiestas. Las distancias a pie de los nuevos personajes y de la casa también se comprueban.
+- **Falta:** burro propio, amistades y pareja no están; los textos solo están en español. Siguiente: fase 4, saber y mitos.
+
 ## v525 (27/12) · Tebas, fase 2: la ciudad («Seguir con la fase 2, la ciudad de Tebas»)
 - **Módulos nuevos** en `fuente/tebas/`: `288t_ciudad.js` (relieves pintados, pilonos con la puerta abierta, barcos del Nilo, estela de cima redonda, Karnak, Mut, camino de la procesión y Luxor), `289t_barrios.js` (muelle, mercado, unas 1600 casas, villa, talleres, ladrilleros, barca de paso, orilla oeste y Deir el-Medina con una casa abierta) y `290t_gente.js` (once personas con lección, pregunta y fuentes; 231 paseantes con frases propias; animales; Biblioteca).
 - **Solo lo que existía hacia el 1250 a.C.:** la fachada de Karnak es el segundo pilono; no hay primer pilono, patio de los libios, quiosco de Taharqa, templos de Ramsés III y de Jonsu, esfinges de Nectanebo ni Medinet Habu de Ramsés III. Sí están enteros el templo de Amenhotep III (tras los colosos) y el Rameseo. Lo dudoso va en «Precisiones y dudas» y en la Biblioteca, «Sobre la ciudad del juego».
