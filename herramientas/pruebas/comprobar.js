@@ -39,6 +39,12 @@ if(gf){const names=[...new Set([...gf[1].matchAll(/([A-Za-z_$][\w$]*)\((?:dt)?\)
 // 9. teclado: solo 002_teclado.js escucha la página entera; los demás apuntan su acción con tecla(id,nivel,…)
 {const m=mods.filter(f=>f!=='002_teclado.js'&&/(?<![.\w)\]])(?:window\.|document\.(?:body\.)?)?(?:addEventListener\(\s*['"]key|onkey(?:down|up)\s*=)/.test(fs.readFileSync(path.join(dir,f),'utf8')));
   if(m.length)mal('escuchan el teclado de toda la página sin pasar por tecla(): '+m.join(', '));else bien('teclado: un solo oyente ('+(all.match(/(?<![.\w])tecla\('/g)||[]).length+' acciones)');}
+// 9b. las respuestas de los personajes: QJ.h.clave=… una sola vez (si dos módulos usan la misma clave, los personajes del primero se quedan mudos)
+//     y toda 'qj:clave:' que se usa tiene su respuesta; lo mismo con las claves de partida hjz('clave',…)
+{const D=new Map(),Z=new Map();for(const f of mods){const s=fs.readFileSync(path.join(dir,f),'utf8');for(const m of s.matchAll(/QJ\.h\.(\w+)=/g)){if(new RegExp('=QJ\\.h\\.'+m[1]+';').test(s))continue;D.set(m[1],[...(D.get(m[1])||[]),f]);}
+   for(const m of s.matchAll(/hjz\('(\w+)'/g))Z.set(m[1],[...(Z.get(m[1])||[]),f]);}
+  const rep=[...D,...Z].filter(([,v])=>new Set(v).size>1).map(([k,v])=>k+' ('+v.join(', ')+')'),sin=[...new Set([...all.matchAll(/'qj:(\w+):/g)].map(m=>m[1]))].filter(k=>!D.has(k));
+  if(rep.length||sin.length)mal('claves de personajes: '+(rep.length?'repetidas '+rep.join('; '):'')+(sin.length?' sin respuesta '+sin.join(', '):''));else bien(D.size+' claves de personajes, ninguna repetida ni sin respuesta');}
 // 10. nada se pide a otras webs al jugar: tipos de letra dentro del juego, y todos los jeroglíficos usados están en la letra recortada
 {const w=(all+html).match(/fonts\.(googleapis|gstatic)\.com/g),css=fs.readFileSync(path.join(raiz,'fuente','vendor','letras','letras.css'),'utf8').split('jeroglíficos incluidos:')[1]||'',falta=[...new Set([...all+tebT].filter(c=>{const k=c.codePointAt(0);return k>=0x13000&&k<=0x143FF&&!css.includes(c);}))];
   if(w)mal('se piden tipos de letra a Google');else if(falta.length)mal('jeroglíficos sin su letra: '+falta.join(' ')+' (python3 -I herramientas/letras.py)');else bien('tipos de letra dentro del juego');}

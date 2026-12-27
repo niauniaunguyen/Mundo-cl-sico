@@ -334,8 +334,8 @@ const TQ_NPC={
   t:[['¿Qué carga sale de aquí?','Trigo, lino, madera de los montes y pescado salado. Llegan ánforas de vino de Hispania, aceite y cerámica roja de Arretium y de la Galia. Los barcos grandes fondean fuera; nosotros llevamos la carga en barcazas por el río.'],
      ['¿Es verdad que el aire es malo?','En verano, junto a las lagunas, sí: dan fiebres. Por eso los ricos viven arriba, en Tarquinii, y bajan solo a negociar. Los marineros nos acostumbramos… o nos vamos en cuanto llega agosto.']],src:'Escena verosímil; nombre inventado.'}};
 const TQ_P={};
-QJ.h.tq=function(arg){const D=TQ_NPC[arg];if(!D)return;const main=()=>hjSay(D.ic,D.name,D.sub,'<p>'+D.hi+'</p>',[...D.t.map(([q,a])=>[q,()=>hjSay(D.ic,D.name,D.sub,'<p>«'+a+'»</p>'+hjSrc(D.src),[['Otra pregunta',main],vmBye])]),vmBye]);main();};
-QJ_SETUP.push(['tq80',()=>{if(!TQ80.on||!qjRO()||HJ_OFF)return;for(const k in TQ_NPC){const D=TQ_NPC[k];if(TQ_P[k])continue;TQ_P[k]=hjPerson(D.at,D.dx,D.dz,D.look,'qj:tq:'+k,D.name,D.sub);if(TQ_P[k])TQ80.npc++;}}]);
+QJ.h.trq=function(arg){const D=TQ_NPC[arg];if(!D)return;const main=()=>hjSay(D.ic,D.name,D.sub,'<p>'+D.hi+'</p>',[...D.t.map(([q,a])=>[q,()=>hjSay(D.ic,D.name,D.sub,'<p>«'+a+'»</p>'+hjSrc(D.src),[['Otra pregunta',main],vmBye])]),vmBye]);main();};
+QJ_SETUP.push(['tq80',()=>{if(!TQ80.on||!qjRO()||HJ_OFF)return;for(const k in TQ_NPC){const D=TQ_NPC[k];if(TQ_P[k])continue;TQ_P[k]=hjPerson(D.at,D.dx,D.dz,D.look,'qj:trq:'+k,D.name,D.sub);if(TQ_P[k])TQ80.npc++;}}]);
 
 function tq80Report(){if(!TQ80.on)return 'Tarquinii del 80: apagada (?tq80=0)';if(MODE!=='roma')return 'Tarquinii del 80: solo en el modo Roma';
   return 'Tarquinii del 80: '+(TQ80.built?'construida':'sin construir')+' · '+TQ80.lots+' casas · '+TQ80.tum+' túmulos · '+TQ80.steles+' estelas · '+TQ80.npc+'/4 personajes · '+TQ80.mesh+' mallas'+(TQ80.err?' · error: '+TQ80.err:'');}

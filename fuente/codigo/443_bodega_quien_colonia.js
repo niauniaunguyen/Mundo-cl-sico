@@ -117,7 +117,7 @@ const FUN={atenas:{who:['Un constructor del Pireo','aprendió con los planos de 
   B:[['agora','Foro',2,'🏛','#d8c8a0'],['templo','Capitolio (templo de Júpiter)',1,'⛩','#e8e0c8'],['puerto','Puerto',1,'⚓','#5a7a9a'],['teatro','Anfiteatro',1,'🏟','#c8a878'],['fuente','Llegada del acueducto',1,'💧','#7ab0d0'],['gimnasio','Termas',1,'♨','#a8c078'],['necro','Necrópolis',1,'⚱','#8a8070'],['casa','Manzana de casas',1,'🏠','#c87a4a']],
   intro:'«El Senado deduce una colonia de veteranos y libertos, y hay que trazarla: cardo y decumano, el foro donde se cruzan, el Capitolio… ¿Me echas una mano?»'}};
 function funD(){return FUN[hjRO()?'roma':'atenas'];}
-function funZ(){return hjz('col',{done:0,best:0,day:0});}
+function funZ(){const z=hjz('col',{done:0,best:0,day:0});z.done=z.done||0;z.best=z.best||0;z.day=z.day||0;return z;}
 function funSetup(){const D=funD();hjPerson(D.at,-6,-6,hjRO()?{tunic:'#6a6a4a',hair:'#3a2a1a'}:{chiton:'#6a6a4a',hair:'#3a2a1a',beard:true},'qj:col:x',D.who[0],D.who[1]);}
 QJ.h.col=function(){const D=funD(),z=funZ();hjSay('📐',D.who[0],D.who[1],'<p>'+D.intro+'</p><p class="sub">Planos hechos: '+z.done+(z.best?' · mejor nota '+z.best:'')+'.</p>',[['Trazar una colonia',()=>funOpen(),'quiz'],vmBye]);};
 function funOpen(m){const D=funD();closeDialog();const map=m!==undefined?m:(qjDay()+funZ().done)%FUN_MAPS.length;HJ.col={map,T:FUN_MAPS[map].map(r=>r.split('')),P:{},sel:'agora'};hjBox('📐 Fundar una colonia',D.who[0]+' · '+D.who[1],620);funDraw();}

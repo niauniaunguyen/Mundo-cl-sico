@@ -71,7 +71,7 @@ const TQ={atenas:[
 function tqD(){return TQ[hjRO()?'roma':'atenas'];}
 function tqZ(){return hjz('tq',{st:0,done:0});}
 const TQP={made:{}};
-function tqEnsure(){if(W12_OFF||HJ_OFF||!state||typeof PLACES==='undefined')return;const D=tqD(),k=mirKey();
+function tqEnsure(){if(W12_OFF||HJ_OFF||!state||!QJ.ready||typeof PLACES==='undefined')return;const D=tqD(),k=mirKey();
   D.forEach((s,i)=>{const key=k+i;if(TQP.made[key])return;const p=w12Place(s.id);if(!p||Math.hypot(p.x-player.x,p.z-player.z)>260)return;
     if(hjPerson([s.id],s.dx,s.dz,w10Look(!!s.f,['#6a4a3a','#3a5a6a','#5a5a3a','#4a3a5a'][i%4]),'qj:tq:'+i,s.n,s.s))TQP.made[key]=1;});}
 slowTick(()=>{try{tqEnsure();}catch(e){w12E(e);}},2100,'454-tq');

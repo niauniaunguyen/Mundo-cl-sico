@@ -2414,6 +2414,11 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v528 (27/12) · Personajes mudos y repetidos en Atenas y Roma (lo destapó la CI de la v527)
+- **Claves repetidas en `QJ.h`:** Tarquinia (479) usaba `tq`, la de la cadena de trueques (454), y las colmenas (451) usaban `col`, la de fundar colonias (443). Los vecinos del trueque no contestaban y el agrimensor ofrecía colmenas. Ahora son `trq` y `abj`; `colZ()` recupera los años de colmenas guardados en `hj_col`.
+- **Personas dobles:** `tqEnsure` y `xenEnsure` podían colocar gente antes de `qjSetup` en ordenadores lentos (y en la plaza, no en su sitio). Esperan a `QJ.ready`.
+- `comprobar.js` falla si una clave de personaje o de partida se repite entre módulos o no tiene respuesta. `objetos.js` espera la respuesta hasta 15 s (la Venus del Panteón falló solo por lentitud del servidor: contesta bien).
+
 ## v527 (27/12) · Tebas, fase 4: el saber y los mitos («Sigue con ella»)
 - `300t_dioses.js`: ocho escenas pintadas en muros y paneles (`TM_ESC`, pintor 2D `tmFig`/`tmLienzo`; se reconocen con tres respuestas), los dioses en bulto (`tmDios`, `tmTesta`) y ocho altares pequeños (`TM_GOD`): se deja una ofrenda, el dios aparece, contesta y pide un encargo (dar, aprender signos, trabajar, ir a un sitio, una fiesta, una esfera o una lección).
 - `301t_esferas.js`: nueve esferas de sueño con el motor de 038 (segunda línea `copiar:` de `modulos.txt`): siete mitos y dos momentos de historia (Punt y el tratado con Hatti). Cada escena dice quién está (`lay`), qué objetos se ven (`ob`) y la cámara; entre decorados lejanos hay corte.

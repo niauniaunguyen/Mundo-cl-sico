@@ -199,11 +199,12 @@ const COL_T=[['Enero y febrero: el invierno',[['Tapar las piqueras contra el fr�
   ['Septiembre y octubre: la segunda castra',[['Castrar poco y dejar bastante para el invierno',2,'Así llegan fuertes a la primavera.'],['Sacarlo todo, que se vende bien',-2,'El invierno será muy duro para ellas.'],['No castrar',0,'Las abejas lo agradecen, pero tú te quedas sin esa miel.']]],
   ['Noviembre y diciembre: preparar el invierno',[['Abrigar las colmenas con paja y protegerlas del viento del norte',2,'Pasan el frío tranquilas.'],['Lavarlas por dentro con agua fría',-1,'La humedad las enferma.'],['Dejarlas tal cual',0,'Algunas resisten, otras no.']]]];
 function colD(){return COL[hjRO()?'roma':'atenas'];}
-function colZ(){return hjz('col',{years:0,best:0,miel:0});}
-function w11colSetup(){const D=colD(),P=hjPerson(D.at,10,6,w10Look(1,'#8a7a3a'),'qj:col:x',D.who[0],D.who[1]);if(!P)return;
+// hasta la v527 compartía la clave «col» con las colonias (443): se recupera de ahí lo que ya hubiera
+function colZ(){const o=(state.qj&&state.qj.hj_col)||{};return hjz('abj',{years:o.years||0,best:o.years?o.best||0:0,miel:o.miel||0});}
+function w11colSetup(){const D=colD(),P=hjPerson(D.at,10,6,w10Look(1,'#8a7a3a'),'qj:abj:x',D.who[0],D.who[1]);if(!P)return;
   const ro=hjRO(),M=new THREE.MeshLambertMaterial({color:ro?0x5a4632:0xb4673e}),G=ro?new THREE.BoxGeometry(0.45,0.45,0.9):new THREE.CylinderGeometry(0.22,0.22,0.9,10);
   for(let i=0;i<4;i++){const m=new THREE.Mesh(G,M);const x=P.g.position.x+2+i*0.6,z=P.g.position.z+2.2;m.position.set(x,floorAt(x,z)+0.3,z);if(!ro)m.rotation.x=Math.PI/2;m.userData.noInst=1;scene.add(m);}}
-QJ.h.col=function(){const D=colD(),z=colZ();hjSay('🐝',D.who[0],D.who[1],'<p>'+D.intro+'</p><p class="sub">Años de colmenas: '+z.years+(z.best?' · mejor cosecha '+z.best+' %':'')+' · miel recogida: '+z.miel+'.</p>',[['Un año de colmenas',colOpen,'quiz'],vmBye]);};
+QJ.h.abj=function(){const D=colD(),z=colZ();hjSay('🐝',D.who[0],D.who[1],'<p>'+D.intro+'</p><p class="sub">Años de colmenas: '+z.years+(z.best?' · mejor cosecha '+z.best+' %':'')+' · miel recogida: '+z.miel+'.</p>',[['Un año de colmenas',colOpen,'quiz'],vmBye]);};
 function colOpen(){closeDialog();const D=colD();hjBox('🐝 Un año de colmenas',D.who[0]+' · '+D.who[1],560);HJ.col={step:-1,bees:5,pts:0,log:[],miel:0};
   hjSet('<p>Primero, ¿en qué colmenas metemos los enjambres?</p>',hjShuffle(D.hives.map((h,i)=>i)).map(i=>[D.hives[i][0],()=>colHive(i)]));}
 function colHive(i){const S=HJ.col,D=colD(),h=D.hives[i];S.pts+=h[1];S.bees+=h[1]-1;S.log.push('Colmenas: '+h[2]);S.step=0;colStep();}

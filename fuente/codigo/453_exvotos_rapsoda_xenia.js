@@ -112,7 +112,7 @@ const XEN={atenas:{H:[['pireo',8,8,'Lampón','naviero del Pireo','miel'],['egina
 function xenD(){return XEN[hjRO()?'roma':'atenas'];}
 function xenZ(){return hjz('xen',{h:{},day:{}});}
 const XENP={made:{}};
-function xenEnsure(){if(W11_OFF||HJ_OFF||!state||typeof PLACES==='undefined')return;const D=xenD(),k=mirKey();
+function xenEnsure(){if(W11_OFF||HJ_OFF||!state||!QJ.ready||typeof PLACES==='undefined')return;const D=xenD(),k=mirKey();
   D.H.forEach((h,i)=>{const key=k+i;if(XENP.made[key])return;const p=PLACES.find(q=>q.id===h[0]);if(!p||Math.hypot(p.x-player.x,p.z-player.z)>260)return;
     const P=hjPerson([h[0]],h[1],h[2],w10Look(h[3]==='Cecilia','#4a3a5a'),'qj:xen:'+i,h[3],h[4]);if(P)XENP.made[key]=1;});}
 slowTick(()=>{try{xenEnsure();}catch(e){w11E(e);}},2000,'453-xen');

@@ -14,6 +14,8 @@ module.exports=async(p,P,foto)=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),[I
   const v=await p.evaluate(()=>{const e=document.getElementById('prompt');return e&&!e.hidden?e.innerText.replace(/\s+/g,' '):'';});
   if(process.env.SALIDA)await foto('obj'+i);
   const x0=await p.evaluate(()=>{const P=__d.QA().player||__d.RFX().player;return P?[P.x,P.z]:null;});await p.keyboard.press('e');await W(1300);
+  // en una máquina lenta la respuesta tarda más de un fotograma largo: se espera al texto o al viaje (hasta 15 s) antes de darlo por malo
+  await p.waitForFunction(x0=>{const d=document.getElementById('dialog'),P=__d.QA().player||__d.RFX().player;return(!d.hidden&&document.getElementById('dBody').innerText.trim().length>30)||document.querySelector('.eduX')||(x0&&P&&Math.hypot(x0[0]-P.x,x0[1]-P.z)>15);},x0,{timeout:15000,polling:200}).catch(()=>{});
   const t=await p.evaluate(()=>{const d=document.getElementById('dialog'),v=[...document.querySelectorAll('.eduX')].map(b=>b.closest('[id$=Box]')||b.parentElement);const P=__d.QA().player||__d.RFX().player;return{t:!d.hidden?document.getElementById('dBody').innerText:v.map(e=>e.innerText).join(' '),p:P?[P.x,P.z]:null,to:(document.getElementById('toast')||{}).innerText||''};});
   const viaje=x0&&t.p&&Math.hypot(x0[0]-t.p[0],x0[1]-t.p[1])>15,bien=r.libre&&(viaje||t.t.trim().length>30);if(!bien)mal++;
   console.log((bien?'✓ ':'✗ ')+i+' '+nm+' · '+r.sitio+' ('+r.x+','+r.z+') suelo '+r.suelo+(r.y!==undefined?' y '+r.y.toFixed(1):'')+(r.libre?'':' · SIN SITIO')+(r.cerca.length?' · cerca: '+r.cerca.join(', '):'')+' · aviso «'+v+'» · '+(viaje?'viaje a '+t.p.map(Math.round):t.t.replace(/\s+/g,' ').slice(0,140)));await cierra();await W(200);}
