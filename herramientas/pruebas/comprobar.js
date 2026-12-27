@@ -16,6 +16,7 @@ try{new vm.Script(code,{filename:'atenas.html'});bien('sintaxis correcta ('+Math
   let donde='';try{const tmp=path.join(require('os').tmpdir(),'nostos_main.js');fs.writeFileSync(tmp,code);execSync('node --check '+tmp,{stdio:'pipe'});}catch(c){const m=/:(\d+)\n/.exec(String(c.stderr||''));if(m){const ln=code.split('\n')[+m[1]-1]||'';const f=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).find(f=>fs.readFileSync(path.join(dir,f),'utf8').includes(ln.trim().slice(0,80)));donde='\n  en '+(f||'¿?')+': '+ln.trim().slice(0,160);}}
   mal('error de sintaxis: '+e.message+donde);}
 // 3. funciones de primer nivel declaradas dos veces (la segunda pisa a la primera sin avisar)
+const TEB=path.join(raiz,'fuente','tebas'),tebT=fs.readdirSync(TEB).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(path.join(TEB,f),'utf8')).join('\n');
 const mods=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).sort(),decl=new Map();
 for(const f of mods){const L=fs.readFileSync(path.join(dir,f),'utf8').split('\n');L.forEach((l,i)=>{const m=/^function\s+([A-Za-z_$][\w$]*)\s*\(/.exec(l);if(m){if(!decl.has(m[1]))decl.set(m[1],[]);decl.get(m[1]).push(f+':'+(i+1));}});}
 const dup=[...decl].filter(([,v])=>v.length>1);if(dup.length)for(const[k,v]of dup)mal('función declarada dos veces: '+k+' → '+v.join(', '));else bien(decl.size+' funciones de primer nivel, ninguna repetida');
@@ -39,8 +40,10 @@ if(gf){const names=[...new Set([...gf[1].matchAll(/([A-Za-z_$][\w$]*)\((?:dt)?\)
 {const m=mods.filter(f=>f!=='002_teclado.js'&&/(?<![.\w)\]])(?:window\.|document\.(?:body\.)?)?(?:addEventListener\(\s*['"]key|onkey(?:down|up)\s*=)/.test(fs.readFileSync(path.join(dir,f),'utf8')));
   if(m.length)mal('escuchan el teclado de toda la página sin pasar por tecla(): '+m.join(', '));else bien('teclado: un solo oyente ('+(all.match(/(?<![.\w])tecla\('/g)||[]).length+' acciones)');}
 // 10. nada se pide a otras webs al jugar: tipos de letra dentro del juego, y todos los jeroglíficos usados están en la letra recortada
-{const w=(all+html).match(/fonts\.(googleapis|gstatic)\.com/g),css=fs.readFileSync(path.join(raiz,'fuente','vendor','letras','letras.css'),'utf8').split('jeroglíficos incluidos:')[1]||'',falta=[...new Set([...all].filter(c=>{const k=c.codePointAt(0);return k>=0x13000&&k<=0x143FF&&!css.includes(c);}))];
+{const w=(all+html).match(/fonts\.(googleapis|gstatic)\.com/g),css=fs.readFileSync(path.join(raiz,'fuente','vendor','letras','letras.css'),'utf8').split('jeroglíficos incluidos:')[1]||'',falta=[...new Set([...all+tebT].filter(c=>{const k=c.codePointAt(0);return k>=0x13000&&k<=0x143FF&&!css.includes(c);}))];
   if(w)mal('se piden tipos de letra a Google');else if(falta.length)mal('jeroglíficos sin su letra: '+falta.join(' ')+' (python3 -I herramientas/letras.py)');else bien('tipos de letra dentro del juego');}
+// 11. el paquete de Tebas (fuente/tebas): sintaxis, nombres que faltan al día y ni una función declarada dos veces entre los módulos comunes y los propios
+try{new vm.Script(fs.readFileSync(path.join(raiz,'datos','tebas.js'),'utf8'),{filename:'tebas.js'});const o=execSync('node herramientas/tebas_huecos.js comprobar',{cwd:raiz,encoding:'utf8'});bien('paquete de Tebas: '+o.trim());}catch(e){mal('paquete de Tebas: '+String(e.stdout||e.message).trim().split('\n')[0]);}
 // 5. marcadores sin sustituir
 const left=html.match(/@@(LETRAS2?|GLB2?|RAFAEL|VER|TSIG|CODIGO)@@/g);   // marcadores de construcción (@@RF@@ es un marcador interno de la biblioteca)
 if(left)mal('marcadores sin sustituir: '+[...new Set(left)].join(', '));else bien('sin marcadores pendientes');

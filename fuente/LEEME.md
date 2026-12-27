@@ -8,6 +8,7 @@
 | `fuente/codigo/NNN_nombre.js` | El código del juego, en módulos. Se unen **en orden alfabético** dentro de un único `<script>`. |
 | `fuente/codigo/INDICE.md` | Índice de módulos y de sus secciones (se regenera solo al construir). |
 | `fuente/codigo/ENVOLTURAS.md` | Qué funciones amplían otros módulos y en qué orden (también se regenera al construir). Míralo antes de tocar una función: puede que otros cinco módulos la amplíen. |
+| `fuente/tebas/` | La época de Tebas: `modulos.txt` (qué módulos comunes entran) y sus módulos propios. `000z_huecos.js` lo escribe `node herramientas/tebas_huecos.js`; no lo edites a mano. |
 | `fuente/construir.py` | Une plantilla y módulos, aplica las traducciones (`i18n.py`), incrusta modelos e imagen y escribe `atenas.html` y `version.json`. |
 | `fuente/i18n/`, `fuente/i18n.py` | Traducciones al catalán y al inglés. |
 | `fuente/creditos.json` | Créditos y licencias: de aquí salen el artículo del juego y `CREDITOS.md`. Todo lo que hagan otras personas se apunta aquí. |

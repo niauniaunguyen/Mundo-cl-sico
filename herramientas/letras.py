@@ -1,7 +1,7 @@
 # Tipos de letra dentro del juego (sin pedirlos a Google al jugar) → fuente/vendor/letras/ (letras.css, *.woff2 y sus licencias OFL)
 #   python3 -I herramientas/letras.py        (hace falta conexión; solo al añadir una letra, un alfabeto o un jeroglífico nuevo)
 # construir.py mete letras.css en la página con cada .woff2 en base64. Alfabetos: latino, latino ampliado (ā, ē…), griego y griego politónico.
-# De los jeroglíficos solo se traen los signos que aparecen en fuente/codigo; comprobar.js avisa si falta alguno.
+# De los jeroglíficos solo se traen los signos que aparecen en fuente/codigo y fuente/tebas; comprobar.js avisa si falta alguno.
 import re, pathlib, urllib.request, urllib.parse
 R = pathlib.Path(__file__).resolve().parent.parent; O = R / 'fuente' / 'vendor' / 'letras'; O.mkdir(parents=True, exist_ok=True)
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'}
@@ -26,7 +26,7 @@ def add(txt, want, var=False):
         css.append('@font-face{font-family:%s;font-style:%s;font-weight:%s;font-display:swap;src:url(%s) format("woff2")%s}' % (p['font-family'], p['font-style'], w, n, ';unicode-range:' + p['unicode-range'].replace(' ', '') if 'unicode-range' in p else ''))
         print(len(b), n)
 add(get(API + 'Marcellus&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Atkinson+Hyperlegible:wght@400;700').decode(), ('latin', 'latin-ext', 'greek', 'greek-ext'))
-jer = ''.join(sorted({c for f in (R / 'fuente' / 'codigo').glob('*.js') for c in f.read_text(encoding='utf-8') if 0x13000 <= ord(c) <= 0x143FF}))
+jer = ''.join(sorted({c for f in [*(R / 'fuente' / 'codigo').glob('*.js'), *(R / 'fuente' / 'tebas').glob('*.js')] for c in f.read_text(encoding='utf-8') if 0x13000 <= ord(c) <= 0x143FF}))
 add(get(API + 'Noto+Sans+Egyptian+Hieroglyphs&text=' + urllib.parse.quote(jer)).decode(), None)
 css.append('/* jeroglíficos incluidos: ' + jer + ' */')
 (O / 'letras.css').write_text('\n'.join(css) + '\n', encoding='utf-8')

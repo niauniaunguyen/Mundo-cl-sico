@@ -7,18 +7,18 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-523 funciones ampliadas, 1107 capas.
+523 funciones ampliadas, 1108 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
 | `uxTick` | `091_para_que_sirven_los_objetos.js` | 59 | `146`:39 · `146`:85 · `146`:138 · `146`:156 · `148`:158 · `149`:354 · `151`:87 · `154`:32 · `156`:64 · `157`:89 · `158`:44 · `160`:32 · `164`:18 · `165`:46 · `166`:41 · `168`:45 · `170`:24 · `171`:38 · `172`:68 · `172`:118 · `173`:11 · `174`:55 · `175`:118 · `176`:30 · `179`:75 · `180`:67 · `181`:67 · `182`:69 · `184`:62 · `184`:84 · `186`:125 · `186`:160 · `186`:182 · `196`:38 · `196`:48 · `196`:88 · `198`:60 · `199`:38 · `200`:61 · `202`:76 · `203`:89 · `204`:185 · `205`:174 · `206`:50 · `208`:25 · `208`:149 · `208`:208 · `209`:16 · `211`:120 · `212`:105 · `213`:161 · `214`:130 · `215`:50 · `216`:155 · `217`:91 · `218`:72 · `218`:83 · `220`:35 · `222`:65 |
 | `sqMount` | `012_escenarios_cuadrados.js` | 31 | `273`:45 · `461`:29 · `462`:38 · `463`:16 · `464`:20 · `465`:58 · `466`:36 · `467`:47 · `468`:40 · `469`:34 · `470`:48 · `471`:40 · `472`:22 · `473`:30 · `474`:37 · `475`:41 · `476`:44 · `477`:38 · `478`:23 · `479`:68 · `480`:44 · `481`:33 · `482`:37 · `483`:37 · `484`:36 · `485`:27 · `486`:34 · `487`:35 · `488`:39 · `489`:41 · `499`:30 |
 | `egxAct0` | `060_egipto_2.js` | 28 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:113 · `306`:113 · `349`:94 · `431`:28 |
-| `buildIslandMesh` | `012_escenarios_cuadrados.js` | 23 | `161`:18 · `222`:45 · `292`:15 · `467`:62 · `468`:52 · `469`:42 · `470`:61 · `471`:48 · `473`:41 · `475`:50 · `476`:54 · `479`:80 · `481`:40 · `482`:43 · `483`:43 · `484`:41 · `485`:32 · `486`:40 · `487`:46 · `488`:51 · `489`:52 · `499`:44 · `900`:446 |
+| `buildIslandMesh` | `012_escenarios_cuadrados.js` | 23 | `161`:18 · `222`:45 · `292`:15 · `467`:62 · `468`:52 · `469`:42 · `470`:61 · `471`:48 · `473`:41 · `475`:50 · `476`:54 · `479`:80 · `481`:40 · `482`:43 · `483`:43 · `484`:41 · `485`:32 · `486`:40 · `487`:46 · `488`:51 · `489`:52 · `499`:44 · `900`:407 |
 | `gmDo` | `068_menu_del_juego.js` | 22 | `099`:149 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:235 · `220`:110 · `223`:18 · `227`:159 · `230`:96 · `232`:63 · `235`:114 · `350`:46 · `491`:54 · `492`:35 · `493`:34 · `495`:83 · `497`:115 · `498`:85 · `500`:123 · `506`:229 · `507`:304 |
-| `defineSimple` | `012_escenarios_cuadrados.js` | 14 | `282`:14 · `460`:18 · `469`:40 · `471`:46 · `474`:42 · `477`:54 · `480`:60 · `481`:56 · `482`:51 · `483`:49 · `484`:47 · `485`:37 · `486`:45 · `900`:449 |
+| `defineSimple` | `012_escenarios_cuadrados.js` | 14 | `282`:14 · `460`:18 · `469`:40 · `471`:46 · `474`:42 · `477`:54 · `480`:60 · `481`:56 · `482`:51 · `483`:49 · `484`:47 · `485`:37 · `486`:45 · `900`:410 |
 | `atCands` | `085_mirar_con_atencion.js` | 13 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 · `504`:227 |
-| `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 13 | `125`:39 · `222`:53 · `467`:68 · `468`:66 · `469`:57 · `470`:78 · `471`:62 · `473`:54 · `475`:62 · `476`:67 · `479`:94 · `504`:104 · `900`:451 |
+| `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 13 | `125`:39 · `222`:53 · `467`:68 · `468`:66 · `469`:57 · `470`:78 · `471`:62 · `473`:54 · `475`:62 · `476`:67 · `479`:94 · `504`:104 · `900`:412 |
 | `openDialog` | `015_dialogo.js` | 13 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:105 · `322`:33 · `335`:158 · `430`:73 · `507`:306 |
 | `defineRomaDests` | `028_roma.js` | 11 | `467`:61 · `468`:51 · `470`:60 · `473`:40 · `475`:49 · `476`:53 · `479`:79 · `487`:45 · `488`:50 · `489`:51 · `499`:43 |
 | `updateSky` | `003_escena.js` | 11 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 · `333`:34 · `503`:25 |
@@ -49,10 +49,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `pdRender` | `162_panel_docente.js` | 5 | `169`:23 · `180`:29 · `343`:185 · `428`:108 · `510`:141 |
 | `regionName` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `082`:49 · `084`:9 · `105`:503 · `275`:63 · `900`:311 |
 | `toast` | `014_hud.js` | 5 | `120`:132 · `128`:68 · `173`:8 · `200`:37 · `226`:113 |
-| `applyFlats` | `001_terreno.js` | 4 | `146`:60 · `185`:64 · `508`:13 · `900`:406 |
+| `applyFlats` | `001_terreno.js` | 4 | `146`:60 · `185`:64 · `508`:13 · `900`:367 |
 | `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:184 · `396`:34 · `400`:47 |
 | `bpTick` | `184_personajes_blender.js` | 4 | `214`:119 · `217`:32 · `370`:53 · `405`:11 |
-| `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:33 · `273`:55 · `274`:35 · `900`:427 |
+| `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:33 · `273`:55 · `274`:35 · `900`:388 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |
 | `findFocus` | `042_entrada.js` | 4 | `218`:25 · `248`:16 · `338`:30 · `497`:106 |
 | `hbRender` | `087_la_barra_de_objetos_como.js` | 4 | `091`:57 · `097`:66 · `225`:217 · `450`:5 |
@@ -62,7 +62,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `metActions` | `276_metas.js` | 4 | `280`:263 · `332`:158 · `334`:183 · `343`:191 |
 | `personWalk` | `052_las_nueve_musas_mnemosine_y.js` | 4 | `129`:80 · `146`:162 · `184`:55 · `319`:36 |
 | `phShot` | `086_el_anfiteatro_flavio_por_dentro.js` | 4 | `211`:48 · `213`:113 · `230`:51 · `433`:80 |
-| `startGame` | `900_creta_y_arranque.js` | 4 | `219`:227 · `227`:156 · `491`:51 · `511`:38 |
+| `startGame` | `899_empezar_y_carga.js` | 4 | `219`:227 · `227`:156 · `491`:51 · `511`:40 |
 | `updateStats` | `014_hud.js` | 4 | `077`:78 · `199`:35 · `229`:55 · `276`:101 |
 | `viajeHTML` | `134_tu_viaje_poco_a_poco.js` | 4 | `238`:35 · `494`:83 · `495`:85 · `506`:230 |
 | `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
@@ -71,14 +71,14 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `bp1Mat` | `269_figuras_optimizadas.js` | 3 | `322`:21 · `339`:38 · `345`:156 |
 | `bpConv` | `196_multitudes_con_modelos.js` | 3 | `196`:78 · `218`:20 · `320`:115 |
 | `bpSwap` | `184_personajes_blender.js` | 3 | `196`:28 · `308`:20 · `339`:85 |
-| `buildSimple` | `012_escenarios_cuadrados.js` | 3 | `469`:45 · `471`:51 · `900`:448 |
+| `buildSimple` | `012_escenarios_cuadrados.js` | 3 | `469`:45 · `471`:51 · `900`:409 |
 | `closeDialog` | `015_dialogo.js` | 3 | `080`:145 · `322`:34 · `335`:186 |
 | `cullRegister` | `113_templos_por_dentro.js` | 3 | `258`:16 · `274`:51 · `279`:74 |
 | `cyPay` | `096_la_ciudad_mas_viva.js` | 3 | `327`:13 · `329`:52 · `332`:143 |
 | `drawMap` | `020_plano.js` | 3 | `151`:12 · `434`:30 · `452`:48 |
 | `entablature` | `007_campos_del_atica_y_de.js` | 3 | `182`:12 · `193`:17 · `265`:28 |
 | `epiEnd` | `038_esferas_de_sueno.js` | 3 | `331`:33 · `332`:133 · `334`:176 |
-| `finishColumns` | `007_campos_del_atica_y_de.js` | 3 | `113`:122 · `193`:46 · `900`:434 |
+| `finishColumns` | `007_campos_del_atica_y_de.js` | 3 | `113`:122 · `193`:46 · `900`:395 |
 | `frame` | `043_bucle.js` | 3 | `219`:9 · `359`:22 · `396`:15 |
 | `gdTick` | `115_rutinas_y_sonido_por_zonas.js` | 3 | `203`:73 · `206`:31 · `504`:173 |
 | `gsTick` | `128_gestos.js` | 3 | `128`:56 · `128`:110 · `129`:47 |
@@ -92,9 +92,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `openMap` | `020_plano.js` | 3 | `154`:12 · `343`:139 · `430`:74 |
 | `phToggle` | `086_el_anfiteatro_flavio_por_dentro.js` | 3 | `089`:37 · `134`:25 · `211`:114 |
 | `placeModules` | `005_modelos_de_blender.js` | 3 | `264`:88 · `342`:112 · `504`:105 |
-| `placeNPCs` | `011_construccion_del_mundo.js` | 3 | `447`:92 · `459`:240 · `900`:437 |
+| `placeNPCs` | `011_construccion_del_mundo.js` | 3 | `447`:92 · `459`:240 · `900`:398 |
+| `profeOpen` | `052_las_nueve_musas_mnemosine_y.js` | 3 | `162`:32 · `180`:41 · `513`:18 |
 | `qAdd` | `048_cualidades_del_personaje_y_amistades.js` | 3 | `337`:119 · `442`:106 · `454`:164 |
-| `qcSetup` | `082_canteras_y_pigmentos.js` | 3 | `349`:188 · `431`:32 · `900`:391 |
+| `qcSetup` | `082_canteras_y_pigmentos.js` | 3 | `349`:188 · `431`:32 · `900`:352 |
 | `rndMeasure` | `219_prueba_de_rendimiento.js` | 3 | `350`:35 · `435`:30 · `435`:32 |
 | `romaNPCs` | `030_roma.js` | 3 | `446`:69 · `447`:97 · `459`:241 |
 | `swAction` | `105_mar_abierto.js` | 3 | `106`:93 · `288`:266 · `289`:174 |
@@ -107,21 +108,21 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `wxSpeed` | `090_el_tiempo.js` | 3 | `091`:31 · `097`:69 · `298`:66 |
 | `animal` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `093`:23 · `198`:26 |
 | `atDescOf` | `103_mirar_con_atencion.js` | 2 | `103`:33 · `103`:48 |
-| `athensDecor` | `034_atenas.js` | 2 | `318`:87 · `900`:407 |
+| `athensDecor` | `034_atenas.js` | 2 | `318`:87 · `900`:368 |
 | `atShow` | `085_mirar_con_atencion.js` | 2 | `100`:155 · `134`:26 |
 | `betterTrees` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `159`:60 · `183`:49 |
-| `buildAvatar` | `040_caballo.js` | 2 | `101`:52 · `900`:411 |
-| `buildDaedalus` | `047_dedalo_encerrado_en_su_propio.js` | 2 | `247`:42 · `900`:366 |
-| `buildGeoGR` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `125`:11 · `900`:412 |
-| `buildSpheres` | `038_esferas_de_sueno.js` | 2 | `345`:353 · `900`:370 |
+| `buildAvatar` | `040_caballo.js` | 2 | `101`:52 · `900`:372 |
+| `buildDaedalus` | `047_dedalo_encerrado_en_su_propio.js` | 2 | `247`:42 · `900`:327 |
+| `buildGeoGR` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `125`:11 · `900`:373 |
+| `buildSpheres` | `038_esferas_de_sueno.js` | 2 | `345`:353 · `900`:331 |
 | `clsPick` | `414_modo_clase.js` | 2 | `428`:88 · `510`:135 |
-| `colSetup` | `086_el_anfiteatro_flavio_por_dentro.js` | 2 | `120`:138 · `900`:405 |
+| `colSetup` | `086_el_anfiteatro_flavio_por_dentro.js` | 2 | `120`:138 · `900`:366 |
 | `dcK` | `291_optimizacion_4.js` | 2 | `294`:37 · `309`:26 |
-| `definePlaces` | `011_construccion_del_mundo.js` | 2 | `284`:21 · `900`:432 |
-| `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:99 · `900`:450 |
+| `definePlaces` | `011_construccion_del_mundo.js` | 2 | `284`:21 · `900`:393 |
+| `destHouses` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `291`:99 · `900`:411 |
 | `dsgStart` | `359_desglose_del_fotograma.js` | 2 | `376`:14 · `490`:9 |
 | `eduReport` | `099_para_aprender_y_ensenar.js` | 2 | `106`:216 · `111`:140 |
-| `egxSetup` | `060_egipto_2.js` | 2 | `140`:98 · `900`:375 |
+| `egxSetup` | `060_egipto_2.js` | 2 | `140`:98 · `900`:336 |
 | `faunaTalk` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `098`:11 · `455`:160 |
 | `fireStart` | `175_actividades_dinamicas.js` | 2 | `180`:65 · `218`:85 |
 | `floorAt` | `001_terreno.js` | 2 | `105`:501 · `900`:308 |
@@ -135,7 +136,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `guideTarget` | `014_hud.js` | 2 | `205`:173 · `229`:54 |
 | `hbIcon` | `087_la_barra_de_objetos_como.js` | 2 | `097`:15 · `349`:59 |
 | `hbOdre` | `087_la_barra_de_objetos_como.js` | 2 | `090`:114 · `091`:29 |
-| `hbSetup` | `087_la_barra_de_objetos_como.js` | 2 | `120`:108 · `900`:379 |
+| `hbSetup` | `087_la_barra_de_objetos_como.js` | 2 | `120`:108 · `900`:340 |
 | `hbStrigil` | `087_la_barra_de_objetos_como.js` | 2 | `097`:71 · `440`:157 |
 | `hbTablilla` | `087_la_barra_de_objetos_como.js` | 2 | `091`:42 · `097`:100 |
 | `heldModel` | `201_objeto_en_la_mano.js` | 2 | `205`:164 · `349`:60 |
@@ -143,11 +144,11 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `infAct` | `072_misiones_finales_de_las_cualidades.js` | 2 | `085`:52 · `097`:98 |
 | `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 2 | `341`:178 · `481`:65 |
 | `labelSprite` | `009_personas.js` | 2 | `279`:19 · `309`:67 |
-| `ldRun` | `900_creta_y_arranque.js` | 2 | `161`:28 · `508`:17 |
+| `ldRun` | `899_empezar_y_carga.js` | 2 | `161`:28 · `508`:17 |
 | `legChoose` | `210_mas_leyendas.js` | 2 | `237`:20 · `240`:22 |
 | `legLose` | `210_mas_leyendas.js` | 2 | `253`:52 · `254`:132 |
 | `leyHud` | `208_portal_de_las_leyendas.js` | 2 | `254`:133 · `280`:210 |
-| `loadModels` | `005_modelos_de_blender.js` | 2 | `264`:28 · `900`:443 |
+| `loadModels` | `005_modelos_de_blender.js` | 2 | `264`:28 · `900`:404 |
 | `lrnSummary` | `148_aprender.js` | 2 | `151`:41 · `154`:25 |
 | `mfx` | `181_materiales.js` | 2 | `436`:16 · `457`:74 |
 | `mg6Build` | `341_optimizacion_6.js` | 2 | `383`:67 · `393`:33 |
@@ -156,7 +157,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `momento` | `226_momentos.js` | 2 | `235`:61 · `337`:121 |
 | `natAct` | `093_la_naturaleza_entre_las_ciudades.js` | 2 | `093`:227 · `097`:89 |
 | `natNote` | `326_naturalista.js` | 2 | `334`:175 · `337`:133 |
-| `natSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 2 | `093`:228 · `900`:386 |
+| `natSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 2 | `093`:228 · `900`:347 |
 | `netList` | `045_modo_libre_en_linea_hasta.js` | 2 | `171`:49 · `180`:53 |
 | `netPresence` | `045_modo_libre_en_linea_hasta.js` | 2 | `211`:117 · `213`:151 |
 | `npbAnim` | `186_caras_cuerpos_y_estatuas.js` | 2 | `279`:64 · `308`:37 |
@@ -165,7 +166,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `pjGreet` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `129`:79 · `277`:25 |
 | `playerLook` | `040_caballo.js` | 2 | `076`:139 · `101`:50 |
 | `premHTML` | `252_premios_leyendas.js` | 2 | `253`:63 · `280`:258 |
-| `profeOpen` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `162`:32 · `180`:41 |
 | `progAct` | `076_progresion.js` | 2 | `083`:82 · `090`:104 |
 | `pvStart` | `322_personas_vivas.js` | 2 | `339`:54 · `345`:166 |
 | `rdAct` | `095_los_caminos_mas_vivos.js` | 2 | `095`:69 · `098`:81 |
@@ -186,15 +186,15 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `acroteria` | `008_edificios.js` | 1 | `265`:17 |
 | `addRiver` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `188`:62 |
 | `albPotter` | `329_albumes.js` | 1 | `332`:40 |
-| `amb2Setup` | `104_ambientacion_2.js` | 1 | `900`:357 |
+| `amb2Setup` | `104_ambientacion_2.js` | 1 | `900`:318 |
 | `ambAct` | `102_ambientacion.js` | 1 | `150`:18 |
-| `ambSetup` | `102_ambientacion.js` | 1 | `900`:358 |
+| `ambSetup` | `102_ambientacion.js` | 1 | `900`:319 |
 | `amTalk` | `149_atenea_minerva.js` | 1 | `160`:28 |
 | `animalGLB` | `011_construccion_del_mundo.js` | 1 | `198`:24 |
 | `artPerson` | `073_artistas_del_386_a_c.js` | 1 | `100`:138 |
-| `artSetup` | `073_artistas_del_386_a_c.js` | 1 | `900`:359 |
+| `artSetup` | `073_artistas_del_386_a_c.js` | 1 | `900`:320 |
 | `asEnd` | `152_asamblea_senado.js` | 1 | `170`:21 |
-| `atalSetup` | `071_atalanta_atenas_y_camila_roma.js` | 1 | `900`:360 |
+| `atalSetup` | `071_atalanta_atenas_y_camila_roma.js` | 1 | `900`:321 |
 | `atCardShow` | `085_mirar_con_atencion.js` | 1 | `281`:23 |
 | `atDone` | `299_atletas_y_juegos.js` | 1 | `299`:178 |
 | `atGlowSet` | `100_paredes_solidas_en_todos_los.js` | 1 | `103`:19 |
@@ -213,42 +213,42 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `bpCrowds` | `196_multitudes_con_modelos.js` | 1 | `196`:46 |
 | `bpLod` | `184_personajes_blender.js` | 1 | `245`:13 |
 | `bpSetup` | `184_personajes_blender.js` | 1 | `186`:127 |
-| `buildAcropolis` | `011_construccion_del_mundo.js` | 1 | `900`:408 |
-| `buildAgora` | `011_construccion_del_mundo.js` | 1 | `900`:409 |
-| `buildAthensSchools` | `033_escuelas_y_clases_atenas_y.js` | 1 | `900`:410 |
-| `buildBarco` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:361 |
-| `buildBirds` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:362 |
-| `buildCarters` | `051_conversaciones_que_se_oyen_por.js` | 1 | `900`:363 |
-| `buildCasa` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:364 |
-| `buildConvs` | `051_conversaciones_que_se_oyen_por.js` | 1 | `900`:365 |
-| `buildFauna` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:367 |
-| `buildGods` | `041_dioses.js` | 1 | `900`:413 |
-| `buildHandTorch` | `040_caballo.js` | 1 | `900`:368 |
-| `buildHarbor` | `012_escenarios_cuadrados.js` | 1 | `900`:414 |
-| `buildHouses` | `011_construccion_del_mundo.js` | 1 | `900`:415 |
+| `buildAcropolis` | `011_construccion_del_mundo.js` | 1 | `900`:369 |
+| `buildAgora` | `011_construccion_del_mundo.js` | 1 | `900`:370 |
+| `buildAthensSchools` | `033_escuelas_y_clases_atenas_y.js` | 1 | `900`:371 |
+| `buildBarco` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:322 |
+| `buildBirds` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:323 |
+| `buildCarters` | `051_conversaciones_que_se_oyen_por.js` | 1 | `900`:324 |
+| `buildCasa` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:325 |
+| `buildConvs` | `051_conversaciones_que_se_oyen_por.js` | 1 | `900`:326 |
+| `buildFauna` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:328 |
+| `buildGods` | `041_dioses.js` | 1 | `900`:374 |
+| `buildHandTorch` | `040_caballo.js` | 1 | `900`:329 |
+| `buildHarbor` | `012_escenarios_cuadrados.js` | 1 | `900`:375 |
+| `buildHouses` | `011_construccion_del_mundo.js` | 1 | `900`:376 |
 | `buildInf` | `255_inframundo.js` | 1 | `295`:326 |
-| `buildIslands` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:416 |
-| `buildKerameikos` | `011_construccion_del_mundo.js` | 1 | `900`:417 |
+| `buildIslands` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:377 |
+| `buildKerameikos` | `011_construccion_del_mundo.js` | 1 | `900`:378 |
 | `buildKnossosDream` | `038_esferas_de_sueno.js` | 1 | `297`:169 |
-| `buildLandRoute` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:418 |
-| `buildMount` | `040_caballo.js` | 1 | `900`:419 |
-| `buildMusas` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:369 |
-| `buildMyHouse` | `039_tu_casa_atenas.js` | 1 | `900`:420 |
-| `buildOutskirts` | `011_construccion_del_mundo.js` | 1 | `900`:421 |
-| `buildPerformers` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:422 |
-| `buildPort` | `012_escenarios_cuadrados.js` | 1 | `900`:447 |
-| `buildRaphaelHall` | `037_la_escuela_de_atenas_de.js` | 1 | `900`:423 |
-| `buildRome` | `029_roma.js` | 1 | `900`:424 |
-| `buildSocial` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:425 |
-| `buildSouthSlope` | `011_construccion_del_mundo.js` | 1 | `900`:426 |
+| `buildLandRoute` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:379 |
+| `buildMount` | `040_caballo.js` | 1 | `900`:380 |
+| `buildMusas` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:330 |
+| `buildMyHouse` | `039_tu_casa_atenas.js` | 1 | `900`:381 |
+| `buildOutskirts` | `011_construccion_del_mundo.js` | 1 | `900`:382 |
+| `buildPerformers` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:383 |
+| `buildPort` | `012_escenarios_cuadrados.js` | 1 | `900`:408 |
+| `buildRaphaelHall` | `037_la_escuela_de_atenas_de.js` | 1 | `900`:384 |
+| `buildRome` | `029_roma.js` | 1 | `900`:385 |
+| `buildSocial` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:386 |
+| `buildSouthSlope` | `011_construccion_del_mundo.js` | 1 | `900`:387 |
 | `buildSparta` | `035_esparta_386_a_c_y.js` | 1 | `310`:11 |
 | `buildThebes` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `307`:39 |
-| `buildTorches` | `011_construccion_del_mundo.js` | 1 | `900`:428 |
-| `buildTour` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:371 |
-| `buildTrees` | `011_construccion_del_mundo.js` | 1 | `900`:429 |
-| `buildTucGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:430 |
-| `buildWalls` | `011_construccion_del_mundo.js` | 1 | `900`:431 |
-| `buildWorld` | `011_construccion_del_mundo.js` | 1 | `900`:442 |
+| `buildTorches` | `011_construccion_del_mundo.js` | 1 | `900`:389 |
+| `buildTour` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:332 |
+| `buildTrees` | `011_construccion_del_mundo.js` | 1 | `900`:390 |
+| `buildTucGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:391 |
+| `buildWalls` | `011_construccion_del_mundo.js` | 1 | `900`:392 |
+| `buildWorld` | `011_construccion_del_mundo.js` | 1 | `900`:403 |
 | `bwSteps` | `011_construccion_del_mundo.js` | 1 | `313`:6 |
 | `c21Rocks` | `218_correcciones_video_21_11.js` | 1 | `406`:15 |
 | `casaTravel` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `445`:139 |
@@ -260,9 +260,9 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `colsTick` | `?` | 1 | `193`:47 |
 | `courtyardHouse` | `011_construccion_del_mundo.js` | 1 | `233`:45 |
 | `cullTick` | `113_templos_por_dentro.js` | 1 | `319`:11 |
-| `cvSetup` | `083_el_camino_del_forastero.js` | 1 | `900`:372 |
+| `cvSetup` | `083_el_camino_del_forastero.js` | 1 | `900`:333 |
 | `cyAct` | `096_la_ciudad_mas_viva.js` | 1 | `097`:102 |
-| `cySetup` | `096_la_ciudad_mas_viva.js` | 1 | `900`:373 |
+| `cySetup` | `096_la_ciudad_mas_viva.js` | 1 | `900`:334 |
 | `daedalusTalk` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `240`:36 |
 | `daysOf` | `016_viajes_en_barco.js` | 1 | `501`:165 |
 | `dcPre` | `291_optimizacion_4.js` | 1 | `385`:12 |
@@ -270,8 +270,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `decoVisit` | `257_jugabilidad_7.js` | 1 | `445`:140 |
 | `decRun` | `493_piloto_norte.js` | 1 | `497`:113 |
 | `defineMainlandLayout` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `307`:26 |
-| `defineRiversGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:433 |
-| `delfosPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:374 |
+| `defineRiversGR` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `900`:394 |
+| `delfosPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:335 |
 | `dlvPutPor` | `335_dialogos_vivos.js` | 1 | `345`:338 |
 | `dogMake` | `179_coleccionar.js` | 1 | `257`:169 |
 | `dogTalk` | `062_game_feel.js` | 1 | `455`:157 |
@@ -295,9 +295,9 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `fareOf0` | `016_viajes_en_barco.js` | 1 | `501`:164 |
 | `farmAct` | `066_la_granja.js` | 1 | `099`:145 |
 | `farmDay` | `066_la_granja.js` | 1 | `099`:137 |
-| `farmOfferSetup` | `066_la_granja.js` | 1 | `900`:376 |
+| `farmOfferSetup` | `066_la_granja.js` | 1 | `900`:337 |
 | `farmRain` | `066_la_granja.js` | 1 | `090`:106 |
-| `farmSetup` | `066_la_granja.js` | 1 | `900`:377 |
+| `farmSetup` | `066_la_granja.js` | 1 | `900`:338 |
 | `faunaAdd` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `272`:26 |
 | `faunaTick` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `205`:176 |
 | `festOfDay` | `050_calendario_de_fiestas.js` | 1 | `055`:44 |
@@ -307,8 +307,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `ffMat` | `341_optimizacion_6.js` | 1 | `342`:27 |
 | `ffStale` | `341_optimizacion_6.js` | 1 | `389`:62 |
 | `figApply` | `183_ropa_y_figura.js` | 1 | `241`:13 |
-| `finishRoofs` | `008_edificios.js` | 1 | `900`:435 |
-| `finSetup` | `072_misiones_finales_de_las_cualidades.js` | 1 | `900`:378 |
+| `finishRoofs` | `008_edificios.js` | 1 | `900`:396 |
+| `finSetup` | `072_misiones_finales_de_las_cualidades.js` | 1 | `900`:339 |
 | `flDist` | `340_figuras_lejanas.js` | 1 | `365`:23 |
 | `fljSlice` | `404_fondo_lejano.js` | 1 | `424`:15 |
 | `fljVis` | `404_fondo_lejano.js` | 1 | `424`:14 |
@@ -342,14 +342,14 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `hbBolsa` | `087_la_barra_de_objetos_como.js` | 1 | `097`:80 |
 | `hbSelect` | `087_la_barra_de_objetos_como.js` | 1 | `218`:32 |
 | `hdAct` | `084_el_hades_griego.js` | 1 | `097`:96 |
-| `hdSetup` | `084_el_hades_griego.js` | 1 | `900`:380 |
+| `hdSetup` | `084_el_hades_griego.js` | 1 | `900`:341 |
 | `hmBeacon` | `205_hermes_y_el_caduceo.js` | 1 | `229`:51 |
 | `hmClear` | `205_hermes_y_el_caduceo.js` | 1 | `229`:52 |
 | `honCheck` | `158_honra.js` | 1 | `160`:30 |
 | `horaRomana` | `055_los_fastos.js` | 1 | `207`:39 |
 | `horseXP` | `046_el_caballo.js` | 1 | `077`:94 |
 | `hourLabel` | `003_escena.js` | 1 | `090`:96 |
-| `houseApply` | `039_tu_casa_atenas.js` | 1 | `900`:436 |
+| `houseApply` | `039_tu_casa_atenas.js` | 1 | `900`:397 |
 | `housesGLB` | `005_modelos_de_blender.js` | 1 | `233`:23 |
 | `hueBuild` | `328_casa_huerto_y_trofeos.js` | 1 | `333`:66 |
 | `hueState` | `328_casa_huerto_y_trofeos.js` | 1 | `329`:54 |
@@ -367,7 +367,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `jpEvWin` | `324_inscripciones_y_atletismo.js` | 1 | `329`:71 |
 | `jpRaceEnd` | `323_juego_por_los_mapas.js` | 1 | `329`:72 |
 | `jpWin` | `323_juego_por_los_mapas.js` | 1 | `329`:70 |
-| `jrSetup` | `079_la_jornada_romana_a_partir.js` | 1 | `900`:381 |
+| `jrSetup` | `079_la_jornada_romana_a_partir.js` | 1 | `900`:342 |
 | `k11FreezeTick` | `279_optimizacion_3.js` | 1 | `360`:10 |
 | `k11Set` | `279_optimizacion_3.js` | 1 | `360`:31 |
 | `k7TradeExtra` | `257_jugabilidad_7.js` | 1 | `271`:17 |
@@ -394,10 +394,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `loadState` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `195`:66 |
 | `lPerro` | `216_jugar_mas_3.js` | 1 | `257`:176 |
 | `lySet` | `291_optimizacion_4.js` | 1 | `423`:18 |
-| `m386Setup` | `061_sacar_partido_a_los_diez.js` | 1 | `900`:382 |
+| `m386Setup` | `061_sacar_partido_a_los_diez.js` | 1 | `900`:343 |
 | `makeBeast` | `038_esferas_de_sueno.js` | 1 | `198`:25 |
 | `makePersonGLB` | `009_personas.js` | 1 | `241`:14 |
-| `mareShow` | `046_el_caballo.js` | 1 | `900`:383 |
+| `mareShow` | `046_el_caballo.js` | 1 | `900`:344 |
 | `memfTick` | `320_memoria.js` | 1 | `458`:51 |
 | `metHTML` | `276_metas.js` | 1 | `281`:67 |
 | `metPromise` | `276_metas.js` | 1 | `510`:134 |
@@ -405,11 +405,11 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `miBad` | `303_misiones_motor.js` | 1 | `493`:32 |
 | `miBoard` | `303_misiones_motor.js` | 1 | `303`:120 |
 | `miStart` | `303_misiones_motor.js` | 1 | `493`:30 |
-| `mktSetup` | `058_dias_de_mercado.js` | 1 | `900`:384 |
+| `mktSetup` | `058_dias_de_mercado.js` | 1 | `900`:345 |
 | `moNext` | `226_momentos.js` | 1 | `500`:74 |
 | `msgBtn` | `200_el_mensajero.js` | 1 | `225`:218 |
 | `msgPush` | `200_el_mensajero.js` | 1 | `500`:41 |
-| `mtSetup` | `092_ayuda_sin_llevar_de_la.js` | 1 | `900`:385 |
+| `mtSetup` | `092_ayuda_sin_llevar_de_la.js` | 1 | `900`:346 |
 | `natSpring` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `102`:84 |
 | `nbD` | `364_niebla_ajustable.js` | 1 | `386`:16 |
 | `nileX` | `059_egipto.js` | 1 | `285`:17 |
@@ -419,14 +419,14 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `obFinish` | `157_llegada.js` | 1 | `276`:116 |
 | `obSay` | `157_llegada.js` | 1 | `160`:18 |
 | `obStart` | `157_llegada.js` | 1 | `227`:151 |
-| `ofSetup` | `057_oficios.js` | 1 | `900`:387 |
+| `ofSetup` | `057_oficios.js` | 1 | `900`:348 |
 | `openJournal` | `019_biblioteca.js` | 1 | `128`:74 |
 | `openSphere` | `038_esferas_de_sueno.js` | 1 | `330`:184 |
 | `oqAfter` | `293_oclusion.js` | 1 | `384`:23 |
 | `origen` | `053_forastero_a.js` | 1 | `276`:28 |
 | `ostDomus` | `460_ostia_80.js` | 1 | `503`:16 |
 | `ostInsula` | `460_ostia_80.js` | 1 | `503`:15 |
-| `ovidSetup` | `075_las_metamorfosis_de_ovidio_libros.js` | 1 | `900`:388 |
+| `ovidSetup` | `075_las_metamorfosis_de_ovidio_libros.js` | 1 | `900`:349 |
 | `p8Reg` | `339_personas_8.js` | 1 | `345`:248 |
 | `p9Acc` | `345_personajes_9.js` | 1 | `346`:113 |
 | `p9Life` | `345_personajes_9.js` | 1 | `346`:118 |
@@ -442,22 +442,22 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `pieceAt` | `031_roma.js` | 1 | `272`:54 |
 | `pjAvatar` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `101`:51 |
 | `pjDlg` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `227`:148 |
-| `placeNewNPCs` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:438 |
-| `placeReliefs` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:439 |
-| `placeWalkers` | `011_construccion_del_mundo.js` | 1 | `900`:440 |
-| `popSetup` | `100_paredes_solidas_en_todos_los.js` | 1 | `900`:389 |
-| `poseDream` | `037_la_escuela_de_atenas_de.js` | 1 | `900`:441 |
+| `placeNewNPCs` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:399 |
+| `placeReliefs` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `900`:400 |
+| `placeWalkers` | `011_construccion_del_mundo.js` | 1 | `900`:401 |
+| `popSetup` | `100_paredes_solidas_en_todos_los.js` | 1 | `900`:350 |
+| `poseDream` | `037_la_escuela_de_atenas_de.js` | 1 | `900`:402 |
 | `pplK` | `294_vuelo_ligero.js` | 1 | `309`:64 |
 | `prjList` | `262_parejas_de_repaso.js` | 1 | `266`:111 |
 | `prjTalk` | `262_parejas_de_repaso.js` | 1 | `271`:103 |
-| `progSetup` | `076_progresion.js` | 1 | `900`:390 |
+| `progSetup` | `076_progresion.js` | 1 | `900`:351 |
 | `pscCalm` | `420_compilar_en_paralelo.js` | 1 | `426`:24 |
 | `pscOne` | `420_compilar_en_paralelo.js` | 1 | `458`:43 |
 | `qcBuild` | `082_canteras_y_pigmentos.js` | 1 | `349`:75 |
 | `qsbOne` | `387_grupos_quietos.js` | 1 | `419`:13 |
 | `rawH` | `001_terreno.js` | 1 | `273`:39 |
-| `rcSetup` | `098_el_campo.js` | 1 | `900`:392 |
-| `rdSetup` | `095_los_caminos_mas_vivos.js` | 1 | `900`:393 |
+| `rcSetup` | `098_el_campo.js` | 1 | `900`:353 |
+| `rdSetup` | `095_los_caminos_mas_vivos.js` | 1 | `900`:354 |
 | `recarveIsland` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `185`:55 |
 | `renderJournal` | `019_biblioteca.js` | 1 | `434`:80 |
 | `rfFloor` | `091_para_que_sirven_los_objetos.js` | 1 | `173`:14 |
@@ -467,17 +467,17 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `rndStations` | `219_prueba_de_rendimiento.js` | 1 | `350`:42 |
 | `rndSys` | `219_prueba_de_rendimiento.js` | 1 | `355`:14 |
 | `romaColosseum` | `029_roma.js` | 1 | `086`:7 |
-| `romaTheatres` | `032_glosario_lateral.js` | 1 | `900`:394 |
+| `romaTheatres` | `032_glosario_lateral.js` | 1 | `900`:355 |
 | `rvHouse` | `483_ravenna_80.js` | 1 | `503`:17 |
 | `save` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `348`:9 |
 | `seal2Cands` | `100_paredes_solidas_en_todos_los.js` | 1 | `259`:52 |
-| `sealFootprints` | `002_colisiones.js` | 1 | `900`:395 |
+| `sealFootprints` | `002_colisiones.js` | 1 | `900`:356 |
 | `sfxOficio` | `057_oficios.js` | 1 | `128`:79 |
 | `sfxStep` | `004_sonido_sintesis_sin_archivos.js` | 1 | `338`:64 |
 | `showArticle` | `019_biblioteca.js` | 1 | `167`:46 |
 | `showZone` | `014_hud.js` | 1 | `500`:81 |
 | `spAct` | `088_los_espiritus.js` | 1 | `150`:20 |
-| `spSetup` | `088_los_espiritus.js` | 1 | `900`:396 |
+| `spSetup` | `088_los_espiritus.js` | 1 | `900`:357 |
 | `stadiumG` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `324`:70 |
 | `startQuiz` | `015_dialogo.js` | 1 | `087`:74 |
 | `startStory` | `044_modo_historia.js` | 1 | `111`:137 |
@@ -488,7 +488,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `swEnterSeg` | `105_mar_abierto.js` | 1 | `106`:75 |
 | `swLeaveBoat` | `105_mar_abierto.js` | 1 | `106`:85 |
 | `swOwnerTalk` | `105_mar_abierto.js` | 1 | `111`:103 |
-| `termoPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:397 |
+| `termoPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:358 |
 | `terrainH0` | `001_terreno.js` | 1 | `001`:116 |
 | `thfSpawn` | `174_movimiento_dinamico.js` | 1 | `180`:66 |
 | `thfTick` | `174_movimiento_dinamico.js` | 1 | `179`:68 |
@@ -496,32 +496,32 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `tpDecorate` | `113_templos_por_dentro.js` | 1 | `173`:36 |
 | `tpStatue` | `113_templos_por_dentro.js` | 1 | `197`:5 |
 | `tryMove` | `043_bucle.js` | 1 | `168`:43 |
-| `ttSetup` | `094_petteia_y_ludus_latrunculorum.js` | 1 | `900`:398 |
+| `ttSetup` | `094_petteia_y_ludus_latrunculorum.js` | 1 | `900`:359 |
 | `twStart` | `064_game_feel_2.js` | 1 | `078`:345 |
 | `twTick` | `064_game_feel_2.js` | 1 | `335`:79 |
 | `urbScaffold` | `074_urbanismo.js` | 1 | `173`:35 |
-| `urbSetup` | `074_urbanismo.js` | 1 | `900`:399 |
+| `urbSetup` | `074_urbanismo.js` | 1 | `900`:360 |
 | `uxThiefTick` | `091_para_que_sirven_los_objetos.js` | 1 | `174`:50 |
 | `vcBuild` | `267_vida_en_las_ciudades.js` | 1 | `268`:32 |
 | `vcEvents` | `267_vida_en_las_ciudades.js` | 1 | `268`:35 |
 | `vcHerald` | `267_vida_en_las_ciudades.js` | 1 | `271`:60 |
 | `vcP` | `267_vida_en_las_ciudades.js` | 1 | `268`:21 |
 | `vcPedagogo` | `267_vida_en_las_ciudades.js` | 1 | `268`:34 |
-| `visSetup` | `089_mejoras_visuales_2.js` | 1 | `900`:400 |
+| `visSetup` | `089_mejoras_visuales_2.js` | 1 | `900`:361 |
 | `visSwitch` | `384_visibilidad_recordada.js` | 1 | `391`:30 |
 | `vjdEvent` | `498_viajes_con_decisiones.js` | 1 | `501`:174 |
 | `vmFrum` | `081_vida_y_muerte.js` | 1 | `083`:80 |
-| `vmSetup` | `081_vida_y_muerte.js` | 1 | `900`:401 |
-| `vocSetup` | `078_vocabulario.js` | 1 | `900`:402 |
+| `vmSetup` | `081_vida_y_muerte.js` | 1 | `900`:362 |
+| `vocSetup` | `078_vocabulario.js` | 1 | `900`:363 |
 | `vtProbe` | `168_saltar_muretes.js` | 1 | `174`:29 |
 | `vtTick` | `168_saltar_muretes.js` | 1 | `174`:31 |
 | `vuAct` | `056_vida_urbana.js` | 1 | `366`:14 |
 | `vueloBird` | `227_vuelo_de_entrada.js` | 1 | `232`:18 |
 | `vueloOK` | `227_vuelo_de_entrada.js` | 1 | `219`:226 |
-| `vuSetup` | `056_vida_urbana.js` | 1 | `900`:403 |
+| `vuSetup` | `056_vida_urbana.js` | 1 | `900`:364 |
 | `w10Buy` | `448_obras_y_oficios.js` | 1 | `454`:165 |
 | `w2Stall` | `214_graficos_2.js` | 1 | `243`:23 |
-| `warSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `900`:404 |
+| `warSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `900`:365 |
 | `wildBuild` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `093`:232 |
 | `windMat` | `064_game_feel_2.js` | 1 | `155`:14 |
 | `windTick` | `064_game_feel_2.js` | 1 | `214`:58 |

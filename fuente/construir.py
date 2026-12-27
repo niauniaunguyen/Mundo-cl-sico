@@ -54,7 +54,15 @@ def _capa_call(m):
     if not CAPA_PRE: return ''
     if m.stem == '000_inicio': _capa_in[0] = True
     return ("\n;__capa('%s',typeof __capaG==='function'?__capaG:null);\n" % m.stem) if _capa_in[0] else ''
-src = src.replace('@@CODIGO@@', CAPA_PRE + ''.join(("var __MOD='%s';\n" % m.stem) + _capa_mod(m) + _capa_call(m) for m in mods))
+def _une(ms):
+    _capa_in[0] = False
+    return CAPA_PRE + ''.join(("var __MOD='%s';\n" % m.stem) + _capa_mod(m) + _capa_call(m) for m in ms)
+# Tebas (tercera época): su propio paquete de código. Módulos comunes (fuente/tebas/modulos.txt) + los de fuente/tebas, por orden de nombre;
+# 000z_huecos.js (herramientas/tebas_huecos.js) lleva vacío lo que el motor nombra y allí no va
+_tl = re.sub(r'#.*', '', (raiz / 'fuente' / 'tebas' / 'modulos.txt').read_text(encoding='utf-8')).split()
+mods_t = sorted([m for m in mods if any(m.stem == p or m.stem.startswith(p + '_') for p in _tl)] + list((raiz / 'fuente' / 'tebas').glob('*.js')), key=lambda m: m.name)
+src_t = src.replace('@@CODIGO@@', _une(mods_t))
+src = src.replace('@@CODIGO@@', _une(mods))
 print('catch vacíos que ahora apuntan el fallo:', NERR_N[0])
 glb = (raiz / 'modelos' / 'atenas_modelos.glb').read_bytes()
 glb2 = (raiz / 'modelos' / 'animales.glb').read_bytes()   # animales (modelos/animales.blend)
@@ -119,6 +127,7 @@ assert src.count('@@GLB@@') == 1, 'falta el marcador @@GLB@@'
 assert src.count('@@GLB2@@') == 1, 'falta el marcador @@GLB2@@'
 assert src.count('@@RAFAEL@@') == 1, 'falta el marcador @@RAFAEL@@'
 src, n_tr = i18n.build(src)
+src_t, n_trt = i18n.build(src_t); _ta, _tb = i18n.main_script(src_t); COD_T = src_t[_ta:_tb]
 lupa_p = raiz / 'modelos' / 'vesubio_noche.jpg'   # cuadro del Vesubio en erupción de noche: imagen de la presentación de Roma
 lupa = lupa_p.read_bytes() if lupa_p.exists() else b''
 assert src.count('@@LOBA@@') == 1, 'falta el marcador @@LOBA@@ (imagen de Roma)'
@@ -129,7 +138,7 @@ assert src.count('@@DEM@@') == 1, 'falta el marcador @@DEM@@ (relieve real)'
 _demj = json.loads(dem) if dem.strip() else {}
 _dl = '<script type="application/json" id="demdata">@@DEM@@</script>'
 assert src.count(_dl) == 1, 'el marcador @@DEM@@ debe ir en <script id="demdata">'
-MODOS = ['atenas', 'roma']
+MODOS = ['atenas', 'roma', 'tebas']
 src = src.replace(_dl, '\n'.join('<script type="application/json" id="demdata_%s">%s</script>' % (m, json.dumps({m: _demj.get(m, {})}, separators=(',', ':'))) for m in MODOS))
 # tipos de letra dentro del juego (herramientas/letras.py): las básicas en la página; el resto, en 001_letras.js
 _ld = raiz / 'fuente' / 'vendor' / 'letras'; _lc = (_ld / 'letras.css').read_text(encoding='utf-8'); LETRAS = [[_lc.split('*/')[0] + '*/'], []]
@@ -139,6 +148,7 @@ for _l in _lc.splitlines():
     LETRAS[0 if _n.startswith(('marcellus', 'alegreya')) and _n.endswith('_latin.woff2') else 1].append(_l.replace(_n, 'data:font/woff2;base64,' + base64.b64encode((_ld / _n).read_bytes()).decode('ascii')))
 assert src.count('/*@@LETRAS@@*/') == 1 and src.count("'@@LETRAS2@@'") == 1, 'faltan los marcadores de los tipos de letra'
 src = src.replace('/*@@LETRAS@@*/', '\n'.join(LETRAS[0])).replace("'@@LETRAS2@@'", json.dumps(''.join(LETRAS[1])))
+COD_T = COD_T.replace("'@@LETRAS2@@'", json.dumps(''.join(LETRAS[1])))
 out = src.replace('@@LOBA@@', base64.b64encode(lupa).decode('ascii')).replace('@@GLB@@', base64.b64encode(glb).decode('ascii')).replace('@@GLB2@@', base64.b64encode(glb2).decode('ascii')).replace('@@RAFAEL@@', base64.b64encode(img).decode('ascii')).replace('@@GLBPJ@@', pj_tags)
 # firma del relieve: solo el código de los módulos que definen o modifican las funciones de altura y color del terreno.
 # La caché del relieve en el navegador (161_rendimiento.js) usa esta firma: sobrevive a las versiones que no tocan el terreno.
@@ -153,7 +163,9 @@ def _tpart(m):   # del arranque (900) y de la propia caché (161) solo cuentan l
 tsig = hashlib.sha1((''.join(m.name + _tpart(m) for m in _tmods) + hashlib.sha1(dem.encode('utf-8')).hexdigest() + (hashlib.sha1(_mt.read_bytes()).hexdigest() if _mt.exists() else '')).encode('utf-8')).hexdigest()[:12]   # con los datos del relieve real
 assert out.count('@@TSIG@@') == 1, 'falta el marcador @@TSIG@@'
 out = out.replace('@@TSIG@@', tsig)
-ver = hashlib.sha1(out.encode('utf-8')).hexdigest()[:12]   # versión: huella del contenido (para el aviso de versión nueva en la web)
+COD_T = COD_T.replace('@@TSIG@@', hashlib.sha1((tsig + ''.join(m.name + m.read_text(encoding='utf-8') for m in mods_t if m.parent.name == 'tebas' and _tre.search(m.read_text(encoding='utf-8')))).encode('utf-8')).hexdigest()[:12])
+assert '@@' not in re.sub(r'@@RF@@', '', COD_T) or not re.search(r'@@[A-Z0-9]+@@', re.sub(r'@@RF@@', '', COD_T)), 'marcadores sin sustituir en el paquete de Tebas'
+ver = hashlib.sha1((out + COD_T).encode('utf-8')).hexdigest()[:12]   # versión: huella del contenido (para el aviso de versión nueva en la web)
 assert out.count('@@VER@@') == 1, 'falta el marcador @@VER@@'
 out = out.replace('@@VER@@', ver)
 # Dos salidas:
@@ -168,7 +180,12 @@ VEN = raiz / 'fuente' / 'vendor'
 _t3 = (VEN / 'three.min.js').read_text(encoding='utf-8'); _gl = (VEN / 'GLTFLoader.js').read_text(encoding='utf-8')
 if CDN3[0] in out: out = out.replace(CDN3[0], '<script>' + _t3.replace('</script', '<\\/script') + '</script>', 1)
 if CDN3[1] in out: out = out.replace(CDN3[1], '<script>' + _gl.replace('</script', '<\\/script') + '</script>', 1)
-(raiz / 'Nóstos.html').write_text(out, encoding='utf-8')
+# en el archivo único, el paquete de Tebas va comprimido y solo se abre con ?modo=tebas (el código principal se retira: 000_inicio.js; se espera a que lo haya hecho)
+_embt = ('<script type="application/octet-stream" id="codigo_tebas">' + base64.b64encode(gzip.compress(COD_T.encode('utf-8'), 9, mtime=0)).decode('ascii') + '</script>\n'
+  '<script>if(/[?&]modo=tebas(&|$)/.test(location.search)){if(!window.DecompressionStream)alert("Este navegador es antiguo: actualízalo para entrar en Tebas.");else{window.__tebas=1;var s=atob(document.getElementById("codigo_tebas").textContent),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);'
+  'new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(function g(t){if(window.__tebas!==2){setTimeout(g,20,t);return;}var e=document.createElement("script");e.textContent="(function(){"+t+"\\n})();";document.body.appendChild(e);});}}</script>\n')
+_im = out.rindex('<script>')
+(raiz / 'Nóstos.html').write_text(out[:_im] + _embt + out[_im:], encoding='utf-8')
 datos = raiz / 'datos'; datos.mkdir(exist_ok=True)
 for f in datos.glob('*'):
     if f.suffix in ('.txt', '.js'): f.unlink()
@@ -189,57 +206,62 @@ assert i > 0 and j > i
 # las traducciones (unos 2,4 MB: catalán e inglés) salen del código a un archivo por idioma (datos/i18n_ca.txt, i18n_en.txt):
 # el cargador trae solo el del idioma elegido (en castellano, ninguno) y lo deja en window.__I18N antes de ejecutar el juego
 _code = light[i + 8:j]
-_k = _code.index('const I18N=') + len('const I18N=')
-_obj, _end = json.JSONDecoder().raw_decode(_code, _k)
-_code = _code[:_k] + 'window.__I18N||{tr:{},html:{}}' + _code[_end:]
-I18N_V = {}
-for _lg in _obj['tr']:
-    _t = json.dumps({'tr': {_lg: _obj['tr'][_lg]}, 'html': {_lg: _obj['html'].get(_lg, {})}}, ensure_ascii=False, separators=(',', ':'))
-    (datos / ('i18n_%s.txt' % _lg)).write_text(_t, encoding='utf-8'); I18N_V[_lg] = hashlib.sha1(_t.encode('utf-8')).hexdigest()[:10]
-# sin comentarios ni espacios (un 8 % menos, sin cambiar nombres): solo si está instalado herramientas/minificar (npm install);
-# si no, se deja tal cual. El Nóstos.html de un solo archivo no se toca.
-_mn = raiz / 'herramientas' / 'minificar'
-import shutil as _sh
-if (_mn / 'node_modules' / 'terser').exists() and _sh.which('node'):
-    import tempfile as _tf, subprocess as _sp
-    with _tf.TemporaryDirectory() as _td:
-        _a = pathlib.Path(_td) / 'a.js'; _b = pathlib.Path(_td) / 'b.js'; _a.write_text(_code, encoding='utf-8')
-        _r = _sp.run(['node', str(_mn / 'minificar.js'), str(_a), str(_b)], capture_output=True, text=True, timeout=300)
-        if _r.returncode == 0 and _b.exists():
-            _code = _b.read_text(encoding='utf-8'); print(_r.stdout.strip())
-        else:
-            print('minificar falló, juego.js sin minificar:', (_r.stderr or '').strip()[:300])
-else: print('AVISO: juego.js sin minificar: falta (cd herramientas/minificar && npm ci)')
-(datos / 'juego.js').write_text(_code, encoding='utf-8')
-vj = hashlib.sha1(_code.encode('utf-8')).hexdigest()[:10]
-# O7 (5/12): el mismo código comprimido con gzip y en base64 (datos/juegoz.txt, la mitad de tamaño). El cargador lo descomprime
-# con DecompressionStream; si el navegador no sabe, o algo falla, trae juego.js tal cual. Si el servidor ya comprime, da igual.
-_z = base64.b64encode(gzip.compress(_code.encode('utf-8'), 9, mtime=0)).decode('ascii')
-(datos / 'juegoz.txt').write_text(_z, encoding='utf-8')
-vz = hashlib.sha1(_z.encode('ascii')).hexdigest()[:10]
+def _guarda(_code, base, pre):   # saca las traducciones, minifica y escribe datos/<base>.js y datos/<base>z.txt; devuelve las huellas
+    _k = _code.index('const I18N=') + len('const I18N=')
+    _obj, _end = json.JSONDecoder().raw_decode(_code, _k)
+    _code = _code[:_k] + 'window.__I18N||{tr:{},html:{}}' + _code[_end:]
+    V = {}
+    for _lg in _obj['tr']:
+        _t = json.dumps({'tr': {_lg: _obj['tr'][_lg]}, 'html': {_lg: _obj['html'].get(_lg, {})}}, ensure_ascii=False, separators=(',', ':'))
+        (datos / ('i18n_%s%s.txt' % (pre, _lg))).write_text(_t, encoding='utf-8'); V[_lg] = hashlib.sha1(_t.encode('utf-8')).hexdigest()[:10]
+    # sin comentarios ni espacios (un 8 % menos, sin cambiar nombres): solo si está instalado herramientas/minificar (npm install);
+    # si no, se deja tal cual. El Nóstos.html de un solo archivo no se toca.
+    _mn = raiz / 'herramientas' / 'minificar'
+    import shutil as _sh
+    if (_mn / 'node_modules' / 'terser').exists() and _sh.which('node'):
+        import tempfile as _tf, subprocess as _sp
+        with _tf.TemporaryDirectory() as _td:
+            _a = pathlib.Path(_td) / 'a.js'; _b = pathlib.Path(_td) / 'b.js'; _a.write_text(_code, encoding='utf-8')
+            _r = _sp.run(['node', str(_mn / 'minificar.js'), str(_a), str(_b)], capture_output=True, text=True, timeout=300)
+            if _r.returncode == 0 and _b.exists():
+                _code = _b.read_text(encoding='utf-8'); print(base + '.js:', _r.stdout.strip())
+            else:
+                print('minificar falló, ' + base + '.js sin minificar:', (_r.stderr or '').strip()[:300])
+    else: print('AVISO: ' + base + '.js sin minificar: falta (cd herramientas/minificar && npm ci)')
+    (datos / (base + '.js')).write_text(_code, encoding='utf-8')
+    # O7 (5/12): el mismo código comprimido con gzip y en base64 (la mitad de tamaño). El cargador lo descomprime con
+    # DecompressionStream; si el navegador no sabe, o algo falla, trae el .js tal cual. Si el servidor ya comprime, da igual.
+    _z = base64.b64encode(gzip.compress(_code.encode('utf-8'), 9, mtime=0)).decode('ascii')
+    (datos / (base + 'z.txt')).write_text(_z, encoding='utf-8')
+    return V, hashlib.sha1(_code.encode('utf-8')).hexdigest()[:10], hashlib.sha1(_z.encode('ascii')).hexdigest()[:10]
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(2) as _ex:   # los dos paquetes, a la vez
+    _g1, _g2 = _ex.submit(_guarda, _code, 'juego', ''), _ex.submit(_guarda, COD_T, 'tebas', 'tb_')
+    (I18N_V, vj, vz), (I18N_VT, vjt, vzt) = _g1.result(), _g2.result()
+# qué paquete toca: el de Tebas con ?modo=tebas; si no, el de Atenas y Roma
 BOOT = ('<script>/* cargador: trae el código del juego (datos/juego.js) y arranca; los datos los pide el juego cuando le hacen falta */(function(){var m=document.createElement("div");'
-        'm.id="cargador";m.style.cssText="position:fixed;left:0;right:0;bottom:14px;text-align:center;font:15px Georgia,serif;color:#e8dcc0;text-shadow:0 1px 3px #000;z-index:9999;pointer-events:none";'
+        'var TB=/[?&]modo=tebas(&|$)/.test(location.search),CD="datos/"+(TB?"tebas":"juego"),VJ=TB?"@@VJT@@":"@@VJ@@",VZ=TB?"@@VZT@@":"@@VZ@@";m.id="cargador";m.style.cssText="position:fixed;left:0;right:0;bottom:14px;text-align:center;font:15px Georgia,serif;color:#e8dcc0;text-shadow:0 1px 3px #000;z-index:9999;pointer-events:none";'
         'm.textContent="Cargando Nóstos…";document.body.appendChild(m);'
         'function f(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u+" ("+r.status+")");return r.text();});}'
         'var PW=(location.protocol=="https:"||location.hostname=="localhost")&&"serviceWorker" in navigator&&(location.hash!="#debug"||/[?&]sw=1/.test(location.search));try{if(window.top!==window)PW=false;}catch(e){PW=false;}'
         'if(PW){var ml=document.createElement("link");ml.rel="manifest";ml.href="manifest.webmanifest";document.head.appendChild(ml);navigator.serviceWorker.register("sw.js").catch(function(){});}'
         'var P=window.__pre={};[].forEach.call(document.querySelectorAll("script[data-pre]"),function(e){P[e.id]=f(e.getAttribute("data-src"));P[e.id].catch(function(){});});'
-        'var LG=null;try{LG=new URLSearchParams(location.search).get("lang")||localStorage.getItem("mundo-clasico-lang");}catch(e){}var IV=%s,TRP=IV[LG]?f("datos/i18n_"+LG+".txt?v="+IV[LG]).then(function(t){window.__I18N=JSON.parse(t);}).catch(function(){}):Promise.resolve();'
-        'function gz(){if(!window.DecompressionStream||!window.Response||!window.Blob||!Blob.prototype.stream||!window.atob)return Promise.reject(0);return fetch("datos/juegoz.txt?v=@@VZ@@").then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(b){m.textContent="Cargando Nóstos… preparando";var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(t){if(!t||t.length<1000)throw 0;return t;});}'
+        'var LG=null;try{LG=new URLSearchParams(location.search).get("lang")||localStorage.getItem("mundo-clasico-lang");}catch(e){}var IV1=@@IV@@,IV2=@@IVT@@,IV=TB?IV2:IV1,TRP=IV[LG]?f("datos/i18n_"+(TB?"tb_":"")+LG+".txt?v="+IV[LG]).then(function(t){window.__I18N=JSON.parse(t);}).catch(function(){}):Promise.resolve();'
+        'function gz(){if(!window.DecompressionStream||!window.Response||!window.Blob||!Blob.prototype.stream||!window.atob)return Promise.reject(0);return fetch(CD+"z.txt?v="+VZ).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(b){m.textContent="Cargando Nóstos… preparando";var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(t){if(!t||t.length<1000)throw 0;return t;});}'
         # O10 (17/12): si en una visita anterior se vio que el servidor ya comprime juego.js (o lo sirve el modo sin conexión), se carga con
         # <script src>: así Chrome guarda el código ya compilado (caché de código de V8: compilar 8,6 MB pasa de ~220 ms a ~40 ms desde la
         # tercera visita). Si falla, el camino de siempre (juegoz.txt). La primera vez se comprueba, sin prisa, si el servidor comprime.
-        'var VJ="%s",SRC=false;try{SRC=location.protocol!="file:"&&(localStorage.getItem("nostos-src")=="1"||(PW&&!!navigator.serviceWorker.controller));}catch(e){}'
-        'function viaSrc(){return TRP.then(function(){return new Promise(function(ok,ko){var s=document.createElement("script");s.src="datos/juego.js?v="+VJ;s.onload=function(){ok(1);};s.onerror=function(){s.remove();ko(0);};document.body.appendChild(s);});});}'
-        'function sondeo(){setTimeout(function(){try{fetch("datos/juego.js?v="+VJ).then(function(r){return r.text();}).then(function(){var e=performance.getEntriesByName(new URL("datos/juego.js?v="+VJ,location.href).href).pop();if(e&&e.decodedBodySize&&e.encodedBodySize&&e.encodedBodySize<0.6*e.decodedBodySize)localStorage.setItem("nostos-src","1");}).catch(function(){});}catch(e){}},45000);}'
-        '(SRC?viaSrc().then(function(){m.remove();return null;}):Promise.reject(0)).catch(function(x){if(x===null)return null;return gz().catch(function(){return fetch("datos/juego.js?v=%s").then(function(r){if(!r.ok)throw new Error("datos/juego.js ("+r.status+")");var L=+r.headers.get("content-length")||0;if(!L||r.headers.get("content-encoding")||!r.body||!window.TextDecoder)return r.text();'
-        'var rd=r.body.getReader(),d=new TextDecoder(),s="",n=0;return(function g(){return rd.read().then(function(x){if(x.done)return s+d.decode();n+=x.value.length;s+=d.decode(x.value,{stream:true});m.textContent="Cargando Nóstos… "+Math.min(99,Math.round(100*n/L))+" %%";return g();});})();});})'
+        'var SRC=false;try{SRC=location.protocol!="file:"&&(localStorage.getItem("nostos-src")=="1"||(PW&&!!navigator.serviceWorker.controller));}catch(e){}'
+        'function viaSrc(){return TRP.then(function(){return new Promise(function(ok,ko){var s=document.createElement("script");s.src=CD+".js?v="+VJ;s.onload=function(){ok(1);};s.onerror=function(){s.remove();ko(0);};document.body.appendChild(s);});});}'
+        'function sondeo(){setTimeout(function(){try{fetch(CD+".js?v="+VJ).then(function(r){return r.text();}).then(function(){var e=performance.getEntriesByName(new URL(CD+".js?v="+VJ,location.href).href).pop();if(e&&e.decodedBodySize&&e.encodedBodySize&&e.encodedBodySize<0.6*e.decodedBodySize)localStorage.setItem("nostos-src","1");}).catch(function(){});}catch(e){}},45000);}'
+        '(SRC?viaSrc().then(function(){m.remove();return null;}):Promise.reject(0)).catch(function(x){if(x===null)return null;return gz().catch(function(){return fetch(CD+".js?v="+VJ).then(function(r){if(!r.ok)throw new Error(CD+".js ("+r.status+")");var L=+r.headers.get("content-length")||0;if(!L||r.headers.get("content-encoding")||!r.body||!window.TextDecoder)return r.text();'
+        'var rd=r.body.getReader(),d=new TextDecoder(),s="",n=0;return(function g(){return rd.read().then(function(x){if(x.done)return s+d.decode();n+=x.value.length;s+=d.decode(x.value,{stream:true});m.textContent="Cargando Nóstos… "+Math.min(99,Math.round(100*n/L))+" %";return g();});})();});})'
         '.then(function(code){return TRP.then(function(){return code;});})'
         '.then(function(code){return code;});})'
         '.then(function(code){if(code!==null){var s=document.createElement("script");s.textContent=code;document.body.appendChild(s);m.remove();if(location.protocol!="file:")sondeo();}'
-        'if(PW)navigator.serviceWorker.ready.then(function(r){var L=[].map.call(document.querySelectorAll("script[data-src]"),function(e){return e.getAttribute("data-src");});L.push("datos/juego.js?v=%s","datos/juegoz.txt?v=@@VZ@@",location.pathname);for(var lg in IV)L.push("datos/i18n_"+lg+".txt?v="+IV[lg]);if(r.active)r.active.postMessage({datos:L});}).catch(function(){});})'
-        '.catch(function(err){m.style.pointerEvents="auto";m.textContent="No se pudieron cargar los datos del juego: "+err.message+". "+(location.protocol==="file:"?"Si lo has abierto con doble clic desde una carpeta, abre Nóstos.html.":"Comprueba que junto a index.html está la carpeta «datos» (en minúsculas) con todos sus archivos. Para Netlify, sube la carpeta «web» que prepara construir.py.");});})();</script>') % (json.dumps(I18N_V), vj, vj, vj)
-BOOT = BOOT.replace('@@VZ@@', vz)
+        'if(PW)navigator.serviceWorker.ready.then(function(r){var L=[].map.call(document.querySelectorAll("script[data-src]"),function(e){return e.getAttribute("data-src");});L.push("datos/juego.js?v=@@VJ@@","datos/juegoz.txt?v=@@VZ@@","datos/tebas.js?v=@@VJT@@","datos/tebasz.txt?v=@@VZT@@",location.pathname);for(var lg in IV1)L.push("datos/i18n_"+lg+".txt?v="+IV1[lg]);for(lg in IV2)L.push("datos/i18n_tb_"+lg+".txt?v="+IV2[lg]);if(r.active)r.active.postMessage({datos:L});}).catch(function(){});})'
+        '.catch(function(err){m.style.pointerEvents="auto";m.textContent="No se pudieron cargar los datos del juego: "+err.message+". "+(location.protocol==="file:"?"Si lo has abierto con doble clic desde una carpeta, abre Nóstos.html.":"Comprueba que junto a index.html está la carpeta «datos» (en minúsculas) con todos sus archivos. Para Netlify, sube la carpeta «web» que prepara construir.py.");});})();</script>')
+for _a, _b in (('@@VJ@@', vj), ('@@VZ@@', vz), ('@@VJT@@', vjt), ('@@VZT@@', vzt), ('@@IV@@', json.dumps(I18N_V)), ('@@IVT@@', json.dumps(I18N_VT))): BOOT = BOOT.replace(_a, _b)
 light = light[:i] + BOOT + light[j + 9:]
 (raiz / 'atenas.html').write_text(light, encoding='utf-8')
 # juego instalable y sin conexión (fuente/pwa: service worker, manifiesto e iconos): se copian junto a atenas.html para servirlos desde la

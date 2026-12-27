@@ -405,7 +405,9 @@ function updateSocial(dt,t){
 }
 
 // ============================================================ estado y guardado
-let SAVE_KEY='atenas-386-v1';   // cada época guarda su progreso aparte (Roma: roma-80-v1)
+// cada época guarda su progreso aparte: clave de la partida y nombre del archivo al descargarla (Tebas va en su propio paquete: fuente/tebas)
+const EPOCAS={atenas:['atenas-386-v1','atenas-386'],roma:['roma-80-v1','roma-80'],tebas:['tebas-1250-v1','tebas-1250']};
+let SAVE_KEY=(EPOCAS[MODE]||EPOCAS.atenas)[0];
 let state;
 // Partida segura (v517). Al lado de cada partida (SAVE_KEY) se guardan copias automáticas, cada una como «fecha|partida»:
 //   ~min  de hace unos minutos    ~ses  de la última vez que se abrió    ~dia  de un día anterior    ~imp  la que había antes de cargar otra
@@ -445,7 +447,7 @@ function saveData(){save();return JSON.stringify({juego:'mundo-clasico',modo:MOD
 function saveDlg(title,html,opts){const prev=ui;dlg={n:null};ui='dialog';releasePointer();$('dGlyph').textContent='✎';setName(title);$('dTitle').textContent='Partidas guardadas';$('dBody').innerHTML=html;
   const o=$('dOpts');o.innerHTML='';let k=1;for(const[t,fn]of opts.concat([['Cerrar',null]])){const b=document.createElement('button');b.innerHTML='<span class="n">'+(k++)+'</span><span>'+t+'</span>';b.onclick=()=>{if(fn)fn();else{$('dialog').hidden=true;dlg=null;ui=prev==='dialog'?'play':prev;}};o.appendChild(b);}
   $('dialog').hidden=false;}
-function exportSave(){const txt=saveData(),name=(MODE==='roma'?'roma-80':'atenas-386')+'-dia'+(state.day||1)+'-'+new Date().toISOString().slice(0,10)+'.json';
+function exportSave(){const txt=saveData(),name=EPOCAS[MODE][1]+'-dia'+(state.day||1)+'-'+new Date().toISOString().slice(0,10)+'.json';
   saveDlg('Guardar partida','<p>Tu progreso se guarda solo en este navegador. Para llevártelo a otro ordenador o tener una copia, descarga el archivo o copia este texto y guárdalo donde quieras. Se carga con «Cargar partida».</p><textarea id="saveTxt" readonly style="width:100%;height:90px;font-size:.75rem">'+txt.replace(/</g,'&lt;')+'</textarea>',
    [['Descargar el archivo '+name,()=>offerDownload(name,txt)],
     ['Copiar el texto',()=>{const t=$('saveTxt');t.select();try{navigator.clipboard.writeText(txt).catch(()=>document.execCommand('copy'));}catch(e){try{document.execCommand('copy');}catch(e2){}}toast('Texto de la partida copiado.');}]]);}
@@ -458,7 +460,7 @@ async function offerDownload(name,txt){
 // «clave» dice de qué modo es la partida (Libre, Historia o Clase); las descargadas antes de la v517 no la llevan y van a Libre, como siempre
 function loadSaveText(txt){let d=null;try{d=JSON.parse(txt);}catch(e){}
   if(!d||d.juego!=='mundo-clasico'||!savLee(JSON.stringify(d.state||null))){alert('Eso no es una partida guardada de este juego.');return;}
-  const base=d.modo==='roma'?'roma-80-v1':'atenas-386-v1';savCambia([base,base+'-historia',base+'-clase'].includes(d.clave)?d.clave:base,JSON.stringify(d.state));}
+  const base=(EPOCAS[d.modo]||EPOCAS.atenas)[0];if(d.modo==='tebas')try{localStorage.setItem('nostos-tebas','1');}catch(e){}savCambia([base,base+'-historia',base+'-clase'].includes(d.clave)?d.clave:base,JSON.stringify(d.state));}
 function importSave(){
   saveDlg('Cargar partida','<p>Elige un archivo de partida o pega aquí el texto que copiaste. La partida que tengas ahora en esa época se sustituirá, pero quedará una copia.</p><textarea id="loadTxt" style="width:100%;height:90px;font-size:.75rem" placeholder="Pega aquí el texto de la partida"></textarea>',
    [['Elegir un archivo…',()=>{const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json,text/plain';inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>loadSaveText(rd.result);rd.readAsText(f);};inp.click();}],

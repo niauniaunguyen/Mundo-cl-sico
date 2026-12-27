@@ -1,5 +1,7 @@
 (function(){
 "use strict";
+// en Nóstos.html, con ?modo=tebas arranca el paquete de Tebas y este no (window.__tebas lo pone el elector de construir.py)
+if(window.__tebas===1){window.__tebas=2;return;}
 // ============================================================ idioma (es / ca / en)
 // construir.py envuelve los literales traducibles: 'texto' -> _t(id,'texto') y `a ${x} b` -> _tt(id,["a "," b"],x).
 // I18N.tr[idioma][id] es la traducción (o null: se queda el español); I18N.html traduce los textos fijos del HTML.

@@ -1,4 +1,4 @@
-# Nóstos — Atenas 386 a.C. y Roma 80 d.C. — documento de traspaso
+# Nóstos — Atenas 386 a.C., Roma 80 d.C. y Tebas hacia 1250 a.C. (en construcción) — documento de traspaso
 
 Juego 3D en primera persona para el navegador, en español. Al empezar se elige la época: **Atenas en la primavera del 386 a.C.** o **Roma en el año 80 d.C.** Sirve para aprender política, filosofía, sociedad y mitos.
 
@@ -2413,6 +2413,18 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - Ático (109): se corrigen la frase de Cicerón y la fecha («hace casi dos siglos»).
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
+
+## v524 (27/12) · Tebas, tercera época: fase 1, la base («Sí, con Ramsés II»)
+- **Qué es:** Tebas (Uaset) en el año 30 de Ramsés II, hacia el 1250 a.C. En la portada aparece una tercera tarjeta, cerrada y marcada «en construcción». Para verla antes de tiempo: `?modo=tebas&obra=1` (o `#debug`). De momento solo hay terreno: el Nilo, las dos orillas, palmeras, la montaña, el calendario y la partida propia.
+- **Candado** (`513`): se gana al terminar los diez capítulos de la Historia o al decidir el regreso, en Atenas o en Roma; valen las partidas que ya lo hicieron. Cuando `TEB.obra` (513) y `TEBAS.obra` (000y) pasen a `false`, quien lo tenga ganado entra, y el modo docente enseña un botón para abrirla a la clase (`nostos-tebas`).
+- **Paquete propio:** Tebas no carga el código de Atenas y Roma. `datos/tebas.js` = los módulos comunes que lista `fuente/tebas/modulos.txt` + los propios `fuente/tebas/*.js`, unidos por orden de nombre. `herramientas/tebas_huecos.js` escribe `000z_huecos.js`: versiones vacías de lo que los comunes nombran y no se incluye, más las funciones pequeñas de las líneas «copiar:». Tras cambiar un módulo común o la lista, ejecútalo; `comprobar.js` avisa si no está al día. `herramientas/dependencias.js` dice qué usa cada módulo.
+- **En `Nóstos.html`** van los dos paquetes: con `?modo=tebas`, el principal se retira (`000_inicio.js`) y entra el de Tebas dentro de su propia función.
+- **Partidas:** `EPOCAS` (013) reúne las claves de las tres épocas. La de Tebas es `tebas-1250-v1`.
+- **Época** (`286t`): año civil egipcio de tres estaciones (ajet, peret, shemu; un mes son cinco días de juego), años por el reinado, sol a 25,7° N y casi nunca lluvia. Hacia el 1250 a.C. el año civil casi coincidía con el solar: la partida empieza con la crecida. No hay óbolos: el trueque llega en la fase 3.
+- El arranque y la pantalla de carga salieron de `900` a `899_empezar_y_carga.js`, común a las tres épocas.
+- **Arreglo de paso** (`511`): al recuperar una copia sin clave desde Roma, se recargaba Atenas.
+- **Comprobado:** `herramientas/pruebas/tebas.js` (candado, entrada por la dirección, andar, plano, diario, guardado, y lo mismo en `Nóstos.html`), Atenas arranca, Roma pasa `solidez.js partidas`. Los textos nuevos solo están en español.
+- **Fases siguientes:** 2 la ciudad (Karnak, Luxor, barrios, orilla oeste, Deir el-Medina); 3 la vida (origen, casa, oficios, trueque, crecida, fiestas); 4 saber y mitos; 5 la Historia; 6 viajes y Clase. Para la fase 2 **no** usar tal cual `tbBuild` (285): incluye obras posteriores al 1250 a.C. (primer pilono, quiosco de Taharqa, Medinet Habu, templo de Jonsu, avenida de Nectanebo).
 
 ## v523 (27/12) · Los tipos de letra, dentro del juego
 - `herramientas/letras.py` baja los .woff2 y sus licencias OFL a `fuente/vendor/letras/` (256 KB: latino, latino ampliado, griego y griego politónico; de los jeroglíficos, solo los signos que usa el código). `construir.py` pone las básicas en la página (`@@LETRAS@@`) y el resto en `001_letras.js` (`@@LETRAS2@@`). Ya no se pide nada a Google.

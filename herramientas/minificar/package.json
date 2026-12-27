@@ -1,1 +1,1 @@
-{"name":"nostos-minificar","private":true,"description":"Quita comentarios y espacios de datos/juego.js al construir (sin cambiar nombres)","dependencies":{"terser":"5.31.0"}}
+{"name":"nostos-minificar","private":true,"description":"Quita comentarios y espacios de datos/juego.js al construir (sin cambiar nombres)","dependencies":{"eslint-scope":"^8.4.0","terser":"5.31.0"}}

@@ -5,7 +5,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | Módulo | Líneas | Secciones |
 |---|---:|---|
 | `000_color_calibrado.js` | 12 | COLOR CALIBRADO (experimental, se activa en Esc → Partida) |
-| `000_inicio.js` | 61 | idioma (es / ca / en)<br>utilidades |
+| `000_inicio.js` | 63 | idioma (es / ca / en)<br>utilidades |
 | `000_planificador.js` | 22 | PLANIFICADOR Y GANCHOS (O1, O2 · 5/12) |
 | `000b_decodificador_meshopt.js` | 200 | DECODIFICADOR MESHOPT (27/11) |
 | `001_letras.js` | 4 | (inicio del código) |
@@ -22,7 +22,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `010_contenido.js` | 929 | CONTENIDO |
 | `011_construccion_del_mundo.js` | 840 | construcción del mundo<br>caminos: Grecia e Italia recorribles a pie |
 | `012_escenarios_cuadrados.js` | 221 | ESCENARIOS CUADRADOS |
-| `013_destinos_nuevos_grecia_italia_hispania.js` | 485 | destinos nuevos (Grecia, Italia, Hispania): piezas comunes<br>estado y guardado<br>jugador |
+| `013_destinos_nuevos_grecia_italia_hispania.js` | 487 | destinos nuevos (Grecia, Italia, Hispania): piezas comunes<br>estado y guardado<br>jugador |
 | `014_hud.js` | 152 | HUD |
 | `015_dialogo.js` | 224 | diálogo |
 | `016_viajes_en_barco.js` | 78 | viajes en barco |
@@ -519,6 +519,8 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `508_fluidez.js` | 26 | FLUIDEZ EN ORDENADORES MODESTOS (24/12, propuesta 6)  ·  ?flu=0 apaga lo de este módulo |
 | `509_episodio_casos.js` | 184 | EPISODIO DE 50 MINUTOS (25/12, propuesta 9): LOS DOS CASOS  ·  el motor está en 510 |
 | `510_episodio_50_minutos.js` | 158 | EPISODIO DE 50 MINUTOS (25/12, propuesta 9): EL MOTOR  ·  ?epi=0 lo apaga |
-| `511_partida_segura.js` | 55 | PARTIDA SEGURA Y REINICIO DE LA GRÁFICA (v517) |
+| `511_partida_segura.js` | 57 | PARTIDA SEGURA Y REINICIO DE LA GRÁFICA (v517) |
 | `512_creditos.js` | 9 | CRÉDITOS Y LICENCIAS (27/12) |
-| `900_creta_y_arranque.js` | 650 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
+| `513_tebas_candado.js` | 20 | TEBAS, LA TERCERA ÉPOCA: SU TARJETA Y SU CANDADO |
+| `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
+| `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
