@@ -2414,6 +2414,17 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v525 (27/12) · Tebas, fase 2: la ciudad («Seguir con la fase 2, la ciudad de Tebas»)
+- **Módulos nuevos** en `fuente/tebas/`: `288t_ciudad.js` (relieves pintados, pilonos con la puerta abierta, barcos del Nilo, estela de cima redonda, Karnak, Mut, camino de la procesión y Luxor), `289t_barrios.js` (muelle, mercado, unas 1600 casas, villa, talleres, ladrilleros, barca de paso, orilla oeste y Deir el-Medina con una casa abierta) y `290t_gente.js` (once personas con lección, pregunta y fuentes; 231 paseantes con frases propias; animales; Biblioteca).
+- **Solo lo que existía hacia el 1250 a.C.:** la fachada de Karnak es el segundo pilono; no hay primer pilono, patio de los libios, quiosco de Taharqa, templos de Ramsés III y de Jonsu, esfinges de Nectanebo ni Medinet Habu de Ramsés III. Sí están enteros el templo de Amenhotep III (tras los colosos) y el Rameseo. Lo dudoso va en «Precisiones y dudas» y en la Biblioteca, «Sobre la ciudad del juego».
+- **Personas históricas:** Bakenjonsu (en el año 30, segundo servidor de Amón) y Ramose (escriba de la Tumba, años 5 a 38). El resto son inventadas y así lo dice su ficha.
+- **`tbKit` (286):** el juego de piezas de `tbBuild` (285) salió a una función común; la Tebas de Atenas y Roma se construye igual que antes.
+- **Los relieves** los dibuja `tbTex` en 288t (solo en este modo). Los signos son adorno, no texto legible.
+- **`TEB_OCC`** guarda las zonas donde no caen casas ni palmeras: al añadir un edificio, apúntalo ahí. `tebLugar()` coloca la estela y sus fuentes; `tebPon()`/`tebPonFin()` funden las piezas pequeñas por casillas.
+- **Lo griego que traían los módulos comunes** (lecciones de los destinos, curiosidades, «tres óbolos», Sophía, greca de los marcos) se limpia al final de 290t y en 900t. Si se añade un módulo común, mirar que no traiga más.
+- **Prueba** (`herramientas/pruebas/tebas.js`): ahora también recorre la ciudad a pie en una rejilla y comprueba que se llega a todas las personas y estelas, y abre todos los diálogos. Quitados dos fallos falsos de GitHub (aviso de `sw.js`, que allí no se construye, y la espera fija al andar).
+- **Falta (fase 3):** origen del forastero, casa propia, oficios, trueque, ropa, comida, crecida y fiestas. El diario aún enseña pestañas vacías. Los textos solo están en español.
+
 ## v524 (27/12) · Tebas, tercera época: fase 1, la base («Sí, con Ramsés II»)
 - **Qué es:** Tebas (Uaset) en el año 30 de Ramsés II, hacia el 1250 a.C. En la portada aparece una tercera tarjeta, cerrada y marcada «en construcción». Para verla antes de tiempo: `?modo=tebas&obra=1` (o `#debug`). De momento solo hay terreno: el Nilo, las dos orillas, palmeras, la montaña, el calendario y la partida propia.
 - **Candado** (`513`): se gana al terminar los diez capítulos de la Historia o al decidir el regreso, en Atenas o en Roma; valen las partidas que ya lo hicieron. Cuando `TEB.obra` (513) y `TEBAS.obra` (000y) pasen a `false`, quien lo tenga ganado entra, y el modo docente enseña un botón para abrirla a la clase (`nostos-tebas`).

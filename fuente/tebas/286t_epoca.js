@@ -31,7 +31,12 @@ wxPick=function(){const mo=calNow().mo,h=clock.h,W=mo>=10||mo<=1?{sol:8,nubes:1,
 // ---- el cartel de arriba y los primeros pasos (los de Atenas no valen aquí; los propios llegan con la fase 3)
 STEPS_ATENAS.length=0;
 {const f=updateStats;updateStats=function(){f.apply(this,arguments);$('sObols').hidden=true;   // en este Egipto no hay monedas: se cambia una cosa por otra
-  $('objective').innerHTML='<b>Tebas</b><br><span class="sub">'+(TEBAS.obra?'En construcción: puedes recorrer las dos orillas del Nilo.':'')+'</span>';};}
+  $('objective').innerHTML='<b>Tebas</b><br><span class="sub">'+'Lecciones: '+state.lessons.length+' de '+Object.keys(LESSONS).length+' · Estelas: '+state.places.length+' de '+PLACES.length+'.'+'</span>';};}
 // el plano: aquí no hay todavía mapa del mundo al que pasar
 setMed=function(){MED.on=false;drawMap();};{const b=$('mapMed');if(b)b.hidden=true;}
 pjDlg=function(done){if(done)done();};pjInit=function(){};
+
+// la leyenda del plano: sin esferas mientras no las haya
+{const f=drawMap;drawMap=function(){f.apply(this,arguments);if(MED.on||EPI.spheres.length)return;const c=$('mapc'),x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle='#17110d';x.fillRect(10,c.height-76,250,23);x.restore();};}
+// funciones vacías de 000z cuyo resultado se escribe en pantalla o se recorre: que den texto o lista vacíos y no «undefined»
+discOf=()=>[];rivalTaunt=memGreet=fastosHTML=festsHTML=guideHTML=qualHTML=rfHTML=storyJournal=fxJournal=horseName=fGrade=v2Greet=()=>'';

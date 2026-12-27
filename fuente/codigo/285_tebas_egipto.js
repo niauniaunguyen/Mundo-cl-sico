@@ -61,24 +61,8 @@ if(typeof ROMA_DESTS!=='undefined'){ROMA_DESTS.push(Object.assign({},TB_ISL,{nam
 // medidas reales: recinto de Amón (muralla de Nectanebo) unos 520 × 520 m; templo de Amón, del primer pilono al Akh-menu, unos 350 m;
 // sala hipóstila 102 × 53 m con 134 columnas (12 centrales de 21 m, el resto de 15 m); lago sagrado 120 × 77 m; Luxor 260 m;
 // Rameseo unos 180 m (recinto 270 × 175); Medinet Habu, recinto 210 × 315 m y templo de 150 m; Deir el-Bahari, unos 270 m con las rampas.
-function tbBuild(I){const ro=MODE==='roma',X=x=>I.x+x,Z=z=>I.z+z,N=z=>nileX(I,Z(z))-I.x,Y=(x,z)=>floorAt(X(x),Z(z)),
-  G0=tbGeo(),mud=tbMat('mud'),mud2=tbMat('mud2'),sand=tbMat('relief'),sand2=tbMat('stone'),qtz=tbMat('qtz'),gran=tbMat('gran'),gold=lam('#d8b050'),
+function tbBuild(I){const ro=MODE==='roma',KIT=tbKit(I),{X,Z,N,Y,G0,mud,mud2,sand,sand2,qtz,gran,gold,PUSH,addB,col,colW,wall,encl,obel,pylon,tbTemple,colossus,ram,OSI,SPHS}=KIT,
   P=(id,name,gr,txt,x,z,rot)=>place(id,name,gr,txt,X(x),Z(z),rot||0),grR=(r,g)=>ro?r:g;
-  const COLS=[],CAPS=[],BOX={},PUSH=(m,g,mt)=>{(BOX[m.uuid]=BOX[m.uuid]||{mat:m,L:[]}).L.push([g,mt]);},addB=(m,x,y,z,w,h,d,a)=>PUSH(m,boxUV(w,h,d,m.userData.s||4),new THREE.Matrix4().makeRotationY(a||0).setPosition(X(x),y,Z(z)));
-  const colW=(wx,wz,r,h,open,coll)=>{const y=floorAt(wx,wz);COLS.push([wx,y,wz,r,h]);CAPS.push([wx,y+h,wz,r,open]);if(coll!==false)addCirc(wx,wz,r*1.05);},TCTX=n=>({push:PUSH,col:colW,name:n}),
-    tbTemple=(wx,wz,a,sc,n)=>tbTempleParts(wx,floorAt(wx,wz),wz,a,sc,TCTX(n)),colossus=(x,z,a,H,m)=>{tbColossusParts(X(x),Y(x,z),Z(z),a,H,m,PUSH);addBox(X(x),Z(z),8*H/18,11*H/18,a);};
-  const col=(x,z,r,h,open,coll)=>{const y=Y(x,z);COLS.push([X(x),y,Z(z),r,h]);CAPS.push([X(x),y+h,Z(z),r,open]);if(coll!==false)addCirc(X(x),Z(z),r*1.05);};
-  const wall=(x1,z1,x2,z2,th,h,m)=>{const L=Math.hypot(x2-x1,z2-z1),a=Math.atan2(x2-x1,z2-z1),mx=(x1+x2)/2,mz=(z1+z2)/2,y=Math.min(Y(x1,z1),Y(x2,z2));addB(m,mx,y+h/2-1,mz,th,h+2,L,a);if(m===sand||m===sand2)addB(tbMat('corn'),mx,y+h+0.5,mz,th+0.9,1.1,L+0.9,a);
-    const nx=Math.cos(a)*th/2,nz=-Math.sin(a)*th/2;addSeg(X(x1+nx),Z(z1+nz),X(x2+nx),Z(z2+nz),0.4);addSeg(X(x1-nx),Z(z1-nz),X(x2-nx),Z(z2-nz),0.4);};
-  // recinto rectangular con huecos (puertas): sides = {n:[[x0,x1],...],...} huecos en coordenadas del lado
-  const encl=(x0,z0,x1,z1,th,h,m,gaps)=>{const side=(ax,az,bx,bz,G)=>{const horiz=az===bz,a0=horiz?ax:az,b0=horiz?bx:bz,cuts=(G||[]).slice().sort((p,q)=>p[0]-q[0]);let s=Math.min(a0,b0);const e=Math.max(a0,b0);
-      for(const[g0,g1]of cuts){if(g0>s)horiz?wall(s,az,g0,az,th,h,m):wall(ax,s,ax,g0,th,h,m);s=Math.max(s,g1);}if(e>s)horiz?wall(s,az,e,az,th,h,m):wall(ax,s,ax,e,th,h,m);};
-    side(x0,z0,x1,z0,gaps.n);side(x0,z1,x1,z1,gaps.s);side(x0,z0,x0,z1,gaps.w);side(x1,z0,x1,z1,gaps.e);};
-  const obel=(x,z,h)=>{const y=Y(x,z),b=h*0.1,g=new THREE.CylinderGeometry(b*0.62,b,h*0.92,4,1);g.rotateY(Math.PI/4);const m=new THREE.Mesh(g,tbMat('obel'));m.position.set(X(x),y+h*0.46+1.2,Z(z));m.castShadow=true;scene.add(m);
-    const t=new THREE.Mesh(new THREE.ConeGeometry(b*0.62*0.75,h*0.08,4),gold);t.rotation.y=Math.PI/4;t.position.set(X(x),y+h*0.96+1.2,Z(z));scene.add(t);addB(sand2,x,y+0.6,z,b*1.8,1.2,b*1.8);addCirc(X(x),Z(z),b*0.8);};
-  const pylon=(x,z,a,w,h)=>{const r=tbPylonParts(X(x),Y(x,z),Z(z),a,w,h,PUSH);for(const s of[-1,1]){const p=toW(s*w*0.29,0,X(x),Z(z),a);addBox(p[0],p[1],r.tw*0.95,r.td,a);}};
-  // carnero sentado (esfinge criocéfala), para las avenidas
-  const OSI=[],RAMS=[],SPHS=[],ram=(x,z,a)=>{RAMS.push([X(x),Y(x,z),Z(z),a]);addCirc(X(x),Z(z),1.6);};
   egNile(I,220);
   // ---------------- el embarcadero y la barca a la otra orilla
   {const z=-150;buildPort(I.id,'Tebas',X(N(z)+122),Z(z),-1,0);}
@@ -226,18 +210,7 @@ function tbBuild(I){const ro=MODE==='roma',X=x=>I.x+x,Z=z=>I.z+z,N=z=>nileX(I,Z(
    const e=ent[3];P('valle_reyes',grR('Las siringas','Las tumbas de los reyes'),'ΣΥΡΙΓΓΕΣ',grR('Unas cuarenta tumbas de reyes, dice Estrabón, excavadas en la roca: galerías largas que bajan a la montaña, por eso los griegos las llaman siringas, «flautas». Están vacías desde hace mil años, pero las pinturas de dioses y estrellas siguen ahí, y los visitantes bajan con antorchas y dejan su nombre escrito en las paredes. En el juego las entradas están en la ladera; las de verdad, en un valle escondido detrás de la montaña.\n(Estrabón XVII 1.46; Diodoro I 46.7)',
       'Detrás de esta montaña, en un valle seco y escondido, están las tumbas de los grandes faraones, excavadas en la roca y decoradas con los textos del viaje del sol por la noche. Casi todas las saquearon los ladrones hace siglos. En el juego las entradas están en esta ladera; las de verdad, en el valle de detrás.\n(Diodoro I 46.7; Golvin, p. 39, n.º 18)'),e[0]-I.x+16,e[1]-I.z,Math.PI/2);}
   P('montana_occidental','La montaña de Occidente','ΤΟ ΔΥΤΙΚΟΝ ΟΡΟΣ','La montaña tebana, con su cumbre en forma de pirámide natural, el Qurn: quizá por eso los reyes dejaron de construir pirámides y se enterraron debajo de ella. La protege una diosa serpiente, Meretseger, «la que ama el silencio».\n(Golvin, p. 39, n.º 19)',-860,-430,Math.PI/2);
-  // ---- columnas y bloques, instanciados o fundidos (cientos de piezas en pocas llamadas de dibujo)
-  {const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),V3=(a,b,c)=>new THREE.Vector3(a,b,c);
-   const sm=new THREE.InstancedMesh(G0.shaft,tbMat('colrel'),COLS.length);COLS.forEach((c,i)=>{m4.makeScale(c[3],c[4],c[3]).setPosition(c[0],c[1],c[2]);sm.setMatrixAt(i,m4);});sm.castShadow=true;sm.receiveShadow=true;scene.add(sm);
-   const ab=new THREE.InstancedMesh(G0.abac,sand2,CAPS.length);let k=0;
-   for(const[open,g]of[[true,G0.capO],[false,G0.capC]]){const Lc=CAPS.filter(c=>!!c[4]===open);if(!Lc.length)continue;const im=new THREE.InstancedMesh(g,tbMat('capt'),Lc.length);
-     Lc.forEach((c,i)=>{const hc=c[3]*(open?1.5:1.3);m4.makeScale(c[3]*0.95,hc,c[3]*0.95).setPosition(c[0],c[1],c[2]);im.setMatrixAt(i,m4);m4.makeScale(c[3]*(open?0.8:1),c[3],c[3]*(open?0.8:1)).setPosition(c[0],c[1]+hc,c[2]);ab.setMatrixAt(k++,m4);});im.castShadow=true;scene.add(im);}
-   ab.count=k;scene.add(ab);
-   for(const[L2,g]of[[RAMS,G0.ram],[SPHS,G0.sph]]){if(!L2.length)continue;const im=new THREE.InstancedMesh(g,tbMat('stone','#e8dcc0'),L2.length);L2.forEach((r,i)=>{q.setFromAxisAngle(up,r[3]);m4.compose(V3(r[0],r[1],r[2]),q,V3(1,1,1));im.setMatrixAt(i,m4);});im.castShadow=true;scene.add(im);}}
-  if(OSI.length){const L=[];for(const[x,y,z,a2,h]of OSI){const k=h/6.5,r=new THREE.Matrix4().makeRotationY(a2);const q=[[1.3,4.4,1,0,2.2,0],[1.7,0.7,1.1,0,4.6,0],[0.8,1,0.8,0,5.3,0],[0.9,1.1,0.7,0,6.1,-0.05],[0.25,0.7,0.25,0,4.9,0.45]];
-     for(const[w,hh,d,ox,oy,oz]of q){const g=boxUV(w*k,hh*k,d*k,4);g.translate(ox*k,oy*k,oz*k+0.6*k);L.push([g,r.clone().setPosition(X(x),y,Z(z))]);}}
-   const m=new THREE.Mesh(tbMerge(L),tbMat('stone','#f0e6d0'));m.castShadow=true;scene.add(m);}
-  for(const k in BOX){const B=BOX[k],m=new THREE.Mesh(tbMerge(B.L),B.mat);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
+  KIT.fin();
   // palmeras en las dos orillas
   {const pl=[];for(let i=0;i<320;i++){const z=I.z+rr(-I.R,I.R),s=R()<0.5?-1:1,x=nileX(I,z)+s*rr(125,230);if(isFree(x,z,3)&&terrainH(x,z)>1.5)pl.push([x,z]);}egPalms(pl);}
   TB.built=true;}
