@@ -3061,6 +3061,14 @@
    174326,
    46
   ],
+  "roma_augusto": [
+   177053,
+   -144
+  ],
+  "erecteion_r": [
+   177012,
+   -172
+  ],
   "neron_partenon": [
    177039,
    -156
@@ -3068,6 +3076,10 @@
   "puerta_arquegetis": [
    177004,
    -311
+  ],
+  "agora_romana": [
+   177060,
+   -320
   ],
   "torre_vientos": [
    177130,
@@ -3081,45 +3093,17 @@
    176890,
    -366
   ],
+  "stoa_atalo": [
+   176970,
+   -346
+  ],
+  "hefestion_r": [
+   176888,
+   -306
+  ],
   "olimpieion_atenas": [
    177215,
    -112
-  ],
-  "roma_augusto": [
-   177050,
-   -148
-  ],
-  "erecteion_r": [
-   177008,
-   -172
-  ],
-  "ath_odeon_agora": [
-   176800,
-   50
-  ],
-  "templo_ares": [
-   176809,
-   70
-  ],
-  "stoa_atalo": [
-   176866,
-   10
-  ],
-  "hefestion_r": [
-   176734,
-   10
-  ],
-  "agora_romana": [
-   176940,
-   30
-  ],
-  "puerta_atenea": [
-   176899,
-   35
-  ],
-  "ath_reloj_vientos": [
-   176991,
-   39
   ],
   "atenas_universidad": [
    176692,
@@ -3286,8 +3270,8 @@
    34
   ],
   "lon_puente": [
-   210002,
-   122
+   210000,
+   120
   ],
   "londinium_boudica": [
    209692,
@@ -3474,8 +3458,8 @@
    34
   ],
   "gal_tariquea": [
-   251851,
-   -46
+   251848,
+   -43
   ],
   "genesaret": [
    251692,
@@ -3558,8 +3542,8 @@
    -493
   ],
   "teu_muro": [
-   263958,
-   -32
+   263960,
+   -30
   ],
   "thebae_ruinas": [
    267099,
@@ -3923,7 +3907,7 @@
   ]
  },
  "edificios": 2828,
- "estelas": 979,
+ "estelas": 975,
  "mapas": 86,
  "muestra": [
   [

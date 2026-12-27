@@ -201,7 +201,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `192_talleres_de_fuentes.js` | 64 | TALLERES DE FUENTES (P9) |
 | `193_entablamentos_de_detalle.js` | 48 | ENTABLAMENTOS DE DETALLE (P7, arquitectura de detalle, segunda parte) |
 | `194_procesiones.js` | 105 | PROCESIONES (P8, fiestas con multitudes que se mueven) |
-| `195_atenas_romana.js` | 49 | ATENAS ROMANA, AÑO 80 (P10, modo Roma) |
+| `195_atenas_romana.js` | 67 | ATENAS ROMANA, AÑO 80 (P10, modo Roma) |
 | `196_multitudes_con_modelos.js` | 90 | MULTITUDES Y PROCESIONES CON LOS MODELOS DE BLENDER |
 | `197_estatuas_a_la_vista.js` | 18 | ESTATUAS EN «MIRAR CON ATENCIÓN» |
 | `198_animales_con_esqueleto.js` | 61 | ANIMALES CON ESQUELETO (Quaternius, CC0) |
@@ -240,7 +240,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `231_graficos_4.js` | 136 | GRÁFICOS (4): las diez propuestas del 22/11 |
 | `232_lo_que_faltaba.js` | 68 | LO QUE FALTABA (22/11): aves de Blender, casa habitada y color calibrado |
 | `233_correcciones_video_21_11_b.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11), SEGUNDA PARTE: el mundo y la gente |
-| `234_propuestas_p7_p10.js` | 146 | PROPUESTAS P7-P10 (22/11): arquitectura de detalle (2), procesiones, talleres de fuentes y la Atenas romana |
+| `234_propuestas_p7_p10.js` | 112 | PROPUESTAS P7-P10 (22/11): arquitectura de detalle (2), procesiones, talleres de fuentes y la Atenas romana |
 | `235_jugabilidad_6.js` | 119 | JUGABILIDAD (6): diez propuestas más (22/11) |
 | `236_graficos_5.js` | 101 | GRÁFICOS (5): cielo de noche, aves según la estación, luz baja, sombrillas, grafitos y pétalos |
 | `237_diomedes.js` | 107 | DIOMEDES EN EL PORTAL DE LAS LEYENDAS (210) |

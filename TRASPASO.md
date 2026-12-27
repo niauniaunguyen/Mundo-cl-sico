@@ -2414,11 +2414,17 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v519 (27/12) · Una sola Ágora en la Atenas romana (modo Roma)
+- **Quitada la segunda Ágora** (234, `p10Athenae`), repetida unos 350 m al sur. La ciudad está entera en `195_atenas_romana.js`.
+- **Pasado a la buena:** la Stoa de Átalo al este de la plaza, abierta al Odeón; el Hefestion al oeste, en la ladera, con escalinata (`atrHefesto`); el reloj que da la hora, en la Torre de los Vientos, con los nombres de los ocho vientos; y las estelas `roma_augusto`, `erecteion_r`, `stoa_atalo`, `hefestion_r` y `agora_romana`.
+- **Templo de Roma y Augusto:** había dos, y el de 195 estaba al sur del Partenón. Queda uno, delante de la fachada este. El Erecteion también estaba dos veces, uno encima de otro.
+- **Partidas anteriores:** quien leyó `templo_ares`, `puerta_atenea`, `ath_odeon_agora` o `ath_reloj_vientos` tiene leída la equivalente (`atrViejas`).
+
 ## v518 (26/12) · Estelas con nombre propio (los dos modos)
 - **Siete identificadores repetidos, separados.** Leer una daba la otra por leída. Nuevos: `cos_asclepiadas` (312), `teb_procesion` y `teb_memnon` (285), `pom_plinio` (109), `apr_arco` (109 y 486), `ath_odeon_agora` y `ath_reloj_vientos` (234). El nombre antiguo se queda en la otra; en una partida ya empezada, la renombrada sale como no leída.
 - **Cuatro estelas movidas.** `averno`, `cum_lucrino` y `cum_viveros` tenían el pie en el agua (se leían desde la orilla); `tir_dique` cambiaba de sitio al cargar y a veces caía dentro de una casa.
 - La prueba de humo falla ahora si aparece una estela repetida.
-- **Encontrado y sin tocar:** en la Atenas romana hay dos Ágoras. 195 construye el Odeón de Agripa, la Torre de los Vientos, el mercado romano con su puerta, el templo de Ares, el de Roma y Augusto y el Erecteion; 234 (`p10Athenae`) vuelve a construirlos, unos 350 m más al sur, con textos casi iguales, y además la Stoa de Átalo y el Hefestion. Falta decidir cuál se queda.
+- **Encontrado y sin tocar:** en la Atenas romana hay dos Ágoras. 195 construye el Odeón de Agripa, la Torre de los Vientos, el mercado romano con su puerta, el templo de Ares, el de Roma y Augusto y el Erecteion; 234 (`p10Athenae`) vuelve a construirlos, unos 350 m más al sur, con textos casi iguales, y además la Stoa de Átalo y el Hefestion. (Resuelto en la v519.)
 
 ## v517 (26/12) · Fase 1 de solidez: partidas, gráfica y pruebas en cada subida (los dos modos)
 - **Partidas (013, `SAV`).** Antes, una partida dañada se sustituía por otra vacía sin decir nada, y si no se podía guardar tampoco se decía. Ahora hay cuatro copias por partida (`~min`, `~ses`, `~dia`, `~imp`, con formato `fecha|partida`); `loadState` abre la más nueva que se lea y deja lo dañado en `~rota`. `savPon` hace sitio si no cabe y, si ni así, lo devuelve todo. `save(true)` apunta también el sitio con una ventana abierta.

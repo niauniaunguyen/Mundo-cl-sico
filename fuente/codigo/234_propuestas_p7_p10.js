@@ -11,9 +11,7 @@
 //      evitado: en el año 80 no hubo triunfo (el último fue el de Vespasiano y Tito, en el 71).
 // P9 Talleres de fuentes: en veinte destinos, un lector público te lee lo que escribió un autor antiguo sobre ese lugar (en resumen,
 //    con la cita) y te pregunta: una cosa del texto y otra que tienes que comprobar mirando a tu alrededor.
-// P10 La Atenas romana (80 d.C.), en el modo Roma: además del Partenón, la Atenas que veía un estudiante romano: el templo redondo
-//    de Roma y Augusto en la Acrópolis, el Erecteion, el Ágora con el Odeón de Agripa, el templo de Ares traído desde el campo, la
-//    Stoa de Átalo y el Hefestion; el mercado romano de César y Augusto con la puerta de Atenea Arquegetis y la Torre de los Vientos.
+// P10 La Atenas romana (80 d.C.): desde la v519 está entera en 195_atenas_romana.js (aquí había una segunda Ágora repetida).
 // ================================================================== P7
 const P7={tex:null,n:0};
 function p7Tex(){if(P7.tex)return P7.tex;const c=document.createElement('canvas');c.width=64;c.height=96;const x=c.getContext('2d');x.fillStyle='rgba(0,0,0,0)';x.fillRect(0,0,64,96);
@@ -109,37 +107,5 @@ function p9Q(id,T,i,ok){if(i>=2){const z=x4z();z.p9=z.p9||{};const first=!z.p9[i
     else jmSay('<p>'+(ok===2?'¡Bien leído y bien mirado!':'Has acertado '+ok+' de 2. Vuelve a leer el texto y mira a tu alrededor.')+'</p>');return;}
   const q=T[2+i],ans=[q[1],q[2],q[3]].sort(()=>Math.random()-0.5);jmDlg('📜','Taller de fuentes',(i===0?'Sobre el texto':'Mira a tu alrededor')+' · '+(i+1)+'/2','<p><b>'+q[0]+'</b></p>',ans.map(a=>[a,()=>p9Q(id,T,i+1,ok+(a===q[1]?1:0))]));}
 X4_TABS.fuentes={n:'Fuentes',h:()=>{const L=P9_T[MODE==='roma'?'roma':'atenas'],z=x4z().p9||{};return '<p>En estos destinos, un lector te lee lo que escribió un autor antiguo sobre el lugar:</p>'+Object.keys(L).map(k=>'<div class="m"><div class="tx"><span class="k">'+L[k][0]+'</span><br>'+((ISLANDS.find(i=>i.id===k)||{}).name||k)+'</div><small>'+(z[k]===2?'✔ hecho':z[k]?'a medias':'pendiente')+'</small></div>').join('');}};
-// ================================================================== P10: la Atenas romana
-function p10Athenae(I){const X=I.x,Z=I.z,rel=(x,z)=>{let p=[X+x,Z+z];try{const q=findFree(p[0],p[1],2);if(q)p=q;}catch(e){}return p;};
-  // en la Acrópolis: el templo redondo de Roma y Augusto delante del Partenón, y el Erecteion
-  const pf=footprints.find(f=>/Partenón/.test(f.name||'')&&Math.abs(f.x-X)<400&&Math.abs(f.z-Z)<400);
-  if(pf){const a=pf.a||0,ax=Math.sin(a),az=Math.cos(a),ex=pf.x+ax*((pf.d||70)/2+9),ez=pf.z+az*((pf.d||70)/2+9),gy=minGround(ex,ez,9,9,0);const g=grp(ex,gy,ez,0),mm=M.marble;
-    box(8.6,0.9,8.6,mm,0,0.45,0,g);for(let i=0;i<9;i++){const an=i/9*TAU;const c=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.32,6,10),mm);c.position.set(Math.cos(an)*3.5,3.9,Math.sin(an)*3.5);c.castShadow=true;g.add(c);}
-    const rf=new THREE.Mesh(new THREE.CylinderGeometry(4.1,4.1,0.7,18),mm);rf.position.y=7.2;g.add(rf);const cn=new THREE.Mesh(new THREE.ConeGeometry(4.3,1.6,18),M.tile);cn.position.y=8.35;g.add(cn);addCirc(ex,ez,4.3);
-    place('roma_augusto','Templo de Roma y Augusto','ΘΕΑΙ ΡΩΜΗΙ ΚΑΙ ΣΕΒΑΣΤΩΙ','Un templo redondo de nueve columnas jónicas, delante del Partenón, dedicado por los atenienses a la diosa Roma y a Augusto poco después del 27 a.C. Copia el estilo del Erecteion: los atenienses halagan al nuevo amo del mundo con su propia arquitectura.',ex+6,ez+2,0);
-    const nx=pf.x+az*22,nz=pf.z-ax*22;temple({x:nx,z:nz,rot:a,W:11,L:22,nW:6,nL:2,prostyle:true,colD:0.9,colH:6.6,order:'ionic',cella:{w:10,l:18}});
-    place('erecteion_r','Erecteion','ΕΡΕΧΘΕΙΟΝ','El templo de Atenea Polias y de Erecteo, con el pórtico de las Cariátides. Aquí está la vieja imagen de madera de Atenea, el olivo sagrado y la marca del tridente de Poseidón.',nx+8,nz,0);}
-  // el Ágora: Odeón de Agripa, templo de Ares, Stoa de Átalo y Hefestion
-  const ag=rel(-200,20);{const gy=minGround(ag[0],ag[1],46,52,0),g=grp(ag[0],gy,ag[1],0);box(46,16,52,roleMat('plaster'),0,8,0,g);box(48,0.8,54,M.tile,0,16.4,0,g);for(let i=0;i<8;i++)box(1,9,1,M.marble,-21+i*6,4.5,27,g);addBox(ag[0],ag[1],46,52,0);
-    place('ath_odeon_agora','Odeón de Agripa','ΩΙΔΕΙΟΝ','Marco Agripa, el yerno de Augusto, regaló a Atenas hacia el 15 a.C. un gran auditorio cubierto para mil espectadores, en medio del Ágora: la plaza de las asambleas y los mercados de la democracia quedó ocupada por un edificio romano.',ag[0],ag[1]+30,0);}
-  const ar=rel(-200,70);temple({x:ar[0],z:ar[1],rot:0,W:14,L:34,nW:6,nL:13,colD:1.1,colH:6.2});
-  place('templo_ares','Templo de Ares','ΑΡΗΣ','Un templo dórico del siglo V a.C. que estaba en el campo del Ática (en Acarnas): en época de Augusto lo desmontaron piedra a piedra y lo volvieron a montar aquí, en el Ágora. Las letras que marcaron los canteros para montarlo se ven todavía en las piedras.',ar[0]+9,ar[1],0);
-  const st=rel(-120,10);try{stoa({x:st[0],z:st[1],rot:Math.PI/2,len:110,depth:20,colH:6,name:'Stoa de Átalo'});}catch(e){}
-  place('stoa_atalo','Stoa de Átalo','ΣΤΟΑ ΑΤΤΑΛΟΥ','Un pórtico de dos pisos con tiendas, regalo de Átalo II, rey de Pérgamo, que estudió en Atenas de joven (hacia el 150 a.C.). Aquí pasean los estudiantes y los compradores al abrigo del sol.',st[0]-14,st[1],0);
-  const he=rel(-275,10);temple({x:he[0],z:he[1],rot:0,W:13.7,L:31.8,nW:6,nL:13,colD:1.0,colH:5.7});
-  place('hefestion_r','Hefestion','ΗΦΑΙΣΤΕΙΟΝ','El templo de Hefesto y Atenea, protectores de los artesanos del metal y de la cerámica, sobre la colina del Ágora. Se conserva casi entero hasta hoy.',he[0]+9,he[1],0);
-  // el mercado romano, la puerta de Atenea Arquegetis y la Torre de los Vientos
-  const ra=rel(-60,30);{const W=62,D=72;for(const[cx,cz,len,rot]of[[0,-D/2,W,0],[0,D/2,W,0],[-W/2,0,D,Math.PI/2],[W/2,0,D,Math.PI/2]]){try{stoa({x:ra[0]+cx,z:ra[1]+cz,rot:rot+(cz>0||cx>0?Math.PI:0),len,depth:8,colH:5,name:'Mercado romano'});}catch(e){}}
-    place('agora_romana','El mercado de César y Augusto','ΑΓΟΡΑ','Un patio cuadrado con pórticos y tiendas, pagado con dinero de Julio César y de Augusto (19-11 a.C.): aquí se vende el aceite y el grano. Una inscripción fija los precios y prohíbe el fraude en el aceite.',ra[0],ra[1],0);
-    const gt=[ra[0]-W/2-6,ra[1]];temple({x:gt[0],z:gt[1],rot:-Math.PI/2,W:12,L:6,nW:4,nL:2,prostyle:true,colD:1.1,colH:7.6});
-    place('puerta_atenea','Puerta de Atenea Arquegetis','ΑΘΗΝΑΙ ΑΡΧΗΓΕΤΙΔΙ','La entrada del mercado romano, con cuatro columnas dóricas: la dedicaron a «Atenea Arquegetis», la que guía a la ciudad, con dinero de César y de Augusto (11-10 a.C.).',gt[0]-4,gt[1]+5,0);
-    const tw=[ra[0]+W/2+14,ra[1]+6],gy=minGround(tw[0],tw[1],9,9,0),g=grp(tw[0],gy,tw[1],0);const oc=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,12,8),M.marble);oc.position.y=6;oc.castShadow=true;g.add(oc);
-    const fr=new THREE.Mesh(new THREE.CylinderGeometry(4.25,4.25,1.4,8),lam('#e0d6c2'));fr.position.y=10.6;g.add(fr);const rf=new THREE.Mesh(new THREE.ConeGeometry(4.6,2.6,8),M.marble);rf.position.y=13.3;g.add(rf);
-    const tr=new THREE.Mesh(new THREE.ConeGeometry(0.35,1.4,6),lam('#8a6a3a'));tr.position.y=15.3;g.add(tr);addCirc(tw[0],tw[1],4.4);
-    place('ath_reloj_vientos','La Torre de los Vientos','ΩΡΟΛΟΓΙΟΝ','Un reloj público de mármol, de ocho caras, construido por Andrónico de Cirro en el siglo I a.C. (Vitruvio I 6.4). Arriba, un tritón de bronce gira con el viento y señala con su vara cuál sopla. Cada cara tiene esculpido su viento: Bóreas (norte), Cecias, Apeliotes (este), Euro, Noto (sur), Lips, Céfiro (oeste) y Escirón (noroeste). Fuera hay relojes de sol; dentro, un reloj de agua.',tw[0]+6,tw[1]+3,0);
-    egxObj(tw[0]-5,tw[1],undefined,()=>{const h=clock.h,d=Math.max(1,Math.min(12,Math.floor((h-6)/12*12)+1));jmSay('<p>Miras el reloj de sol de la cara sur y el reloj de agua de dentro: es la <b>hora '+(h>=6&&h<18?['prima','segunda','tercia','cuarta','quinta','sexta','séptima','octava','nona','décima','undécima','duodécima'][d-1]:'de la noche: el reloj de agua sigue contando')+'</b> del día. Las horas antiguas dividen la luz del día en doce partes: en verano son más largas que en invierno.</p><p>El tritón de bronce de arriba señala el viento que sopla ahora.</p>');},'Torre de los Vientos','mirar el reloj · E',4);}
-  P10.ok=true;}
-const P10={ok:false};
-try{if(typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.athenae){const S=SIMPLE_RO.athenae,f=S.extra;S.extra=function(I){if(f)try{f.apply(this,arguments);}catch(e){console.warn(e);}try{p10Athenae(I);}catch(e){console.warn('atenas romana',e);}};}}catch(e){}
 // ================================================================== ticks
 gfHook('234_propuestas_p7_p10:145',function(dt){try{if(state&&ui!=='start'){p8Tick(dt);P9.t+=dt;if(P9.t>2){P9.t=0;p9Tick();}}}catch(e){console.warn('p8/p9',e);}});

@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-522 funciones ampliadas, 1106 capas.
+523 funciones ampliadas, 1107 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -99,7 +99,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `romaNPCs` | `030_roma.js` | 3 | `446`:69 · `447`:97 · `459`:241 |
 | `swAction` | `105_mar_abierto.js` | 3 | `106`:93 · `288`:266 · `289`:174 |
 | `swTick` | `105_mar_abierto.js` | 3 | `106`:100 · `288`:264 · `289`:171 |
-| `temple` | `008_edificios.js` | 3 | `234`:26 · `272`:52 · `436`:43 |
+| `temple` | `008_edificios.js` | 3 | `234`:24 · `272`:52 · `436`:43 |
 | `toggleTorch` | `040_caballo.js` | 3 | `090`:84 · `091`:8 · `491`:52 |
 | `treesGLB` | `005_modelos_de_blender.js` | 3 | `126`:11 · `155`:23 · `440`:101 |
 | `trPrice` | `099_para_aprender_y_ensenar.js` | 3 | `211`:52 · `257`:20 · `271`:16 |
@@ -391,6 +391,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `libSections` | `019_biblioteca.js` | 1 | `167`:44 |
 | `lJuegos` | `216_jugar_mas_3.js` | 1 | `257`:67 |
 | `lKottabos` | `216_jugar_mas_3.js` | 1 | `375`:36 |
+| `loadState` | `013_destinos_nuevos_grecia_italia_hispania.js` | 1 | `195`:66 |
 | `lPerro` | `216_jugar_mas_3.js` | 1 | `257`:176 |
 | `lySet` | `291_optimizacion_4.js` | 1 | `423`:18 |
 | `m386Setup` | `061_sacar_partido_a_los_diez.js` | 1 | `900`:382 |
