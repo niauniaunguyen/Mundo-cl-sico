@@ -1,6 +1,7 @@
 // Tebas (tercera época):  node herramientas/pruebas/tebas.js      (con el servidor en 8386)
 // 1. la tarjeta de la portada: cerrada con una partida nueva; se gana con la Historia terminada o con el regreso decidido
 // 2. entrar por la dirección sin haberla abierto devuelve a la portada   3. el mundo arranca, se anda, se abren el plano y el diario
+// 6. el saber: lecciones, escenas de los muros, escuela, dioses, esferas, cuentos y Biblioteca      (partes sueltas: candado | mundo | saber | esferas)
 // 4. guarda en su clave y no toca las otras partidas; nada griego ni romano a la vista   5. el archivo único (Nóstos.html), si está construido
 const P=require('../qa_visual/page.js'),fs=require('fs'),path=require('path');let mal=0;
 const ve=(ok,t)=>{console.log((ok?'✓ ':'✗ ')+t);if(!ok)mal++;};
@@ -41,5 +42,33 @@ async function mundo(archivo){if(archivo)process.env.HTMLF=archivo;else delete p
   ve(!w.length,n+': la vida diaria va bien '+w.join(' · '));
   await p.evaluate(()=>__d.ev('save()'));const s=await p.evaluate(()=>[!!localStorage.getItem('tebas-1250-v1'),localStorage.getItem('atenas-386-v1')]);ve(s[0]&&s[1]===at,n+': guarda en su clave y no toca la de Atenas');
   ve(!p.errs.length,n+': sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
-(async()=>{const s=process.argv[2];if(s!=='mundo')await candado();if(s!=='candado'){await mundo();if(fs.existsSync(path.join(__dirname,'../../Nóstos.html')))await mundo('N%C3%B3stos.html');}
+// el saber y los mitos: lecciones, muros, dioses, esferas, la escuela, los cuentos, la Biblioteca y el diario
+async function saber(){delete process.env.HTMLF;const p=await P.open('?modo=tebas#debug');try{await listo(p);}catch(e){ve(false,'saber: no arranca. '+p.errs.join(' · '));await p.browser_.close();return;}
+  await p.click('#go');await p.waitForSelector('#pjName');await p.evaluate(()=>__d.ev('closeDialog();state.day=5;clock.h=10;ui="play"'));
+  const e1=await p.evaluate(()=>__d.ev(`(()=>{const E=[],T=[],si=(b,m)=>{if(!b)E.push(m);},bt=()=>[...$('dOpts').children],lee=()=>T.push($('dialog').innerText),pul=q=>{const b=bt().find(x=>x.textContent.includes(q));lee();if(!b){E.push('falta «'+q+'» en '+$('dTitle').textContent);return;}b.click();lee();};
+    const S=2,I=TEB_I,v=new Set(),run=(sx,sz)=>{const q=[[Math.round(sx/S),Math.round(sz/S)]];while(q.length){const[a,b]=q.pop(),k=a+','+b;if(v.has(k)||Math.abs(a*S)>1000||Math.abs(b*S)>1000)continue;const x=I.x+a*S,z=I.z+b*S;if(Math.abs(x-nileX(I,z))<113||!isFree(x,z,0.4))continue;v.add(k);q.push([a+1,b],[a-1,b],[a,b+1],[a,b-1]);}};run(-11,-150);run(nileX(I,I.z+40)-I.x-145,40);
+    const al=(x,z)=>{for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(v.has((Math.round((x-I.x)/S)+i)+','+(Math.round((z-I.z)/S)+j)))return true;return false;};
+    for(const r of TM_ESC)si(al(r.obj.x,r.obj.z),'no se llega al muro '+r.id);for(const d of TM_GOD)si(al(d.x,d.z+1.6),'no se llega al altar '+d.id);for(const s of EPI.spheres)si(al(s.x!==undefined?s.x:s.g.position.x,s.z!==undefined?s.z:s.g.position.z),'no se llega a la esfera '+s.data.id);
+    si(reliefObjs.length===8&&TM_GOD.length===8&&EPI.spheres.length===9,'faltan muros, altares o esferas');
+    for(const r of TM_ESC){openRelief(r.obj);pul(r.a[1]);pul(r.a[0]);closeDialog();si(state.myths.includes(r.id),'muro '+r.id);}
+    for(let i=0;i<3;i++){tmEscuela(i);pul('Ponme a prueba');for(let k=0;k<5;k++){const q=$('dBody').innerText,L=TM_SIG[i].s,m=/escribe (.+)\\?/.exec(q),h=$('dBody').textContent,s=m?L.find(s=>s[2]===m[1].trim()):L.find(s=>h.includes(s[0]));const b=s&&bt().find(b=>b.textContent.replace(/^\\d+/,'').trim()===(m?s[0]:s[2]));if(!b){E.push('escuela '+i+': '+q.slice(0,60));break;}b.click();lee();if(!/Eso es/.test($('dBody').innerText))E.push('escuela '+i+' '+s[2]);bt()[0].click();}si(tvz().sig===i+1,'clase '+(i+1));closeDialog();}
+    tvDa('pan',40);for(const d of TM_GOD){openGod(d);pul('Dejar una ofrenda');for(const q of d.t)pul(q[0]);pul('algo por ti');si(state.gods.q[d.id]==='on','encargo '+d.id);closeDialog();}
+    for(const n of NPCS){openDialog(n);if(!state.lessons.includes(n.id)){startQuiz();const L=LESSONS[n.id];answer(true);}closeDialog();}si(Object.keys(LESSONS).length===19,'lecciones: '+Object.keys(LESSONS).length);si(NPCS.every(n=>state.lessons.includes(n.id)),'lecciones sin aprender '+NPCS.filter(n=>!state.lessons.includes(n.id)).map(n=>n.id));
+    tvz().tr.ladrillo=5;tvz().fe.opet=5;for(const d of TM_GOD)if(d.q.tipo==='lugar')state.seen['g:'+d.id+':ok']=1;state.seen['ep:sejmet']=1;
+    for(const d of TM_GOD){openGod(d);pul(d.q.tipo==='da'?'Entregar':'He cumplido tu encargo');si(state.gods.q[d.id]==='done','favor '+d.id);closeDialog();}si(!TMG.f,'el dios no se va');delete state.seen['ep:sejmet'];
+    for(const m of MYTHS){openDialog(NPCS.find(n=>n.id==='dyedi'));tellMyth(m);lee();closeDialog();}for(const k of['myths','gods','curios','time','steps','fx']){openJournal(k);T.push($('jBody').innerText);closeModals();}
+    openLibrary();const ids=[...document.querySelectorAll('#libList button,#libList a')];T.push($('library')?$('library').innerText:'');for(const b of ids){b.click();T.push(($('libArt')||$('library')).innerText);}closeModals();
+    for(let i=0;i<T.length;i++)T[i]=T[i].replace(/«La escuela de Atenas», de Rafael/g,'');   // los créditos del juego
+    const f=[...new Set(T.join(' ').match(/undefined|NaN|óbolos?|sestercios?|\\[object|Eunice|Demofonte|McKeown|Pausanias|Atenas|Zeus/g)||[])];if(f.length)E.push('textos: '+f.map(w=>T.join(' ').match(new RegExp('.{0,50}'+w.replace('[','\\\\[')+'.{0,30}'))).join(', '));return[E,ids.length,T.join('').length];})()`)).catch(e=>[[e.message.slice(0,400)]]);
+  ve(!e1[0].length,'saber: lecciones, muros, escuela, dioses, cuentos y Biblioteca ('+e1[1]+' artículos) '+e1[0].join(' · '));
+  ve(!p.errs.length,'saber: sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
+// las nueve esferas, enteras (la primera, con la tecla E); sin dibujar, que aquí no hace falta
+async function esferas(){delete process.env.HTMLF;const p=await P.open('?modo=tebas#debug');try{await listo(p);}catch(e){ve(false,'esferas: no arranca. '+p.errs.join(' · '));await p.browser_.close();return;}
+  await p.evaluate(()=>{__d.renderer.render=()=>{};});await p.click('#go');await p.waitForSelector('#pjName');await p.evaluate(()=>__d.ev('closeDialog()'));
+  const N=await p.evaluate(()=>__d.ev('EPISODES.map(e=>[e.id,e.beats.length])')),mal2=[];
+  for(const[id,n]of N){await p.evaluate(i=>__d.ev(`epiStart(EPISODES.find(e=>e.id==='${i}'))`),id);await p.waitForFunction(()=>__d.ui()==='episode',null,{timeout:15000}).catch(()=>mal2.push(id+' no empieza'));
+    for(let i=0;i<n;i++){await p.waitForTimeout(100);if(id===N[0][0])await p.keyboard.press('e');else await p.evaluate(()=>document.getElementById('epiNext').click());}
+    await p.waitForFunction(i=>__d.ui()!=='episode'&&__d.state().seen['ep:'+i],id,{timeout:15000}).catch(()=>mal2.push(id+' no acaba'));}
+  ve(N.length===9&&!mal2.length,'las nueve esferas se sueñan hasta el final '+mal2.join(' · '));ve(!p.errs.length,'esferas: sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
+(async()=>{const s=process.argv[2];if(!s||s==='candado')await candado();if(!s||s==='mundo'){await mundo();if(fs.existsSync(path.join(__dirname,'../../Nóstos.html')))await mundo('N%C3%B3stos.html');}if(!s||s==='saber')await saber();if(!s||s==='esferas')await esferas();
   console.log(mal?mal+' fallo(s)':'Todo bien');process.exit(mal?1:0);})();

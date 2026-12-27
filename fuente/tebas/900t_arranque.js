@@ -27,7 +27,7 @@ function tebTextos(){
 // la presentación (147, que aquí no va) en versión propia: fondo dibujado, título y botones
 function tebPortada(){if(MODE!=='tebas'||$('tebPort'))return;const st=document.createElement('style');st.textContent='#start.teb{align-items:flex-start;overflow:auto;background:#120d12 url("'+TEB_FONDO+'") center/cover fixed}#start.teb .inner{background:rgba(20,14,16,.72);padding:26px 30px;border-radius:14px}#zone .zg{font-family:var(--f-display),"Noto Sans Egyptian Hieroglyphs"}#tebPort{display:inline-block;margin:0 0 10px;padding:6px 12px;border:1px solid #c9a24a;border-radius:8px;color:#e8c98a}';
   document.head.appendChild(st);$('start').classList.add('teb');
-  if(TEBAS.obra){const d=document.createElement('p');d.id='tebPort';d.textContent='En construcción: ya puedes recorrer la ciudad, trabajar, comerciar, tener casa e ir a las fiestas. Faltan los mitos, la historia y los viajes.';$('stIntro').before(d);const h=$('goStory');if(h)h.hidden=true;}
+  if(TEBAS.obra){const d=document.createElement('p');d.id='tebPort';d.textContent='En construcción: ya puedes recorrer la ciudad, trabajar, comerciar, tener casa, ir a las fiestas, aprender y soñar los mitos. Faltan la historia y los viajes.';$('stIntro').before(d);const h=$('goStory');if(h)h.hidden=true;}
   const n=$('goNet');if(n)n.hidden=true;}
 function tebArranca(){
   if(!tebPuede()){location.replace(location.pathname+langQuery()+(location.hash==='#debug'?'#debug':''));return;}

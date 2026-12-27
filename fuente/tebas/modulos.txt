@@ -16,3 +16,5 @@
 059 060 283 285 286 287
 # ---- funciones sueltas que se copian de su módulo
 copiar: hz wz dz fz fxz ovz hbz eduz cuzZ place npcStep qz qLv v2Spd godsDone mgBtn mgHash mgGroup mgEligible cullRegister cullSkip CULL
+# ---- el motor de las esferas de sueño (038), sin sus episodios griegos y romanos
+copiar: EPI epiDone buildSpheres freeSpot updateSpheres openSphere stageKit makeBeast walkLegs walkTo epiFlash sfxThunder epiStart epiBeat epiTick _v3a epiEnd epiKey glowSprite fireSprite armUp

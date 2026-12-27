@@ -2414,6 +2414,15 @@ Prefijos y personas (todas con E; partida en `state.qj.hj_*`; `?w11=0` apaga la 
   - 023: «este año» pasa a «hace poco».
   - 327: el niño de las suertes se coloca junto al pozo.
 
+## v527 (27/12) · Tebas, fase 4: el saber y los mitos («Sigue con ella»)
+- `300t_dioses.js`: ocho escenas pintadas en muros y paneles (`TM_ESC`, pintor 2D `tmFig`/`tmLienzo`; se reconocen con tres respuestas), los dioses en bulto (`tmDios`, `tmTesta`) y ocho altares pequeños (`TM_GOD`): se deja una ofrenda, el dios aparece, contesta y pide un encargo (dar, aprender signos, trabajar, ir a un sitio, una fiesta, una esfera o una lección).
+- `301t_esferas.js`: nueve esferas de sueño con el motor de 038 (segunda línea `copiar:` de `modulos.txt`): siete mitos y dos momentos de historia (Punt y el tratado con Hatti). Cada escena dice quién está (`lay`), qué objetos se ven (`ob`) y la cámara; entre decorados lejanos hay corte.
+- `302t_saber.js`: ocho personas más (19 lecciones en total), la escuela de signos de Najt (tres clases con examen), trece cuentos de Dyedi, cuatro ensayos, curiosidades, cronología, Biblioteca y pestañas «Escenas», «Dioses», «Curiosidades» y «Cronología» del diario; el porcentaje de progreso cuenta lecciones, estelas, escenas, favores y esferas.
+- Errores míos corregidos: las noches de Tebas se quemaban hasta el blanco (nadie devolvía `toneMappingExposure` a su valor, y 503 lo multiplicaba en cada pasada; desde la v524); grafitos griegos («Nicias es hermoso») en las casas de Tebas (236, 261); peñascos de granito negro en las laderas (206, ahora aclarados solo en Tebas).
+- Las esferas: lo que se mueve lleva `noMerge`/`noInst`; si no, la fusión dejaba atrás la cabina de la barca. Los murciélagos (236) no salen durante un episodio.
+- Prueba: `tebas.js` tiene dos partes más, `saber` y `esferas` (se pueden lanzar a la vez). Sin probar en móvil. Textos solo en español.
+- Faltan: fase 5 (la Historia y el regreso) y fase 6 (viajes y Clase). El modo sigue «en construcción».
+
 ## v526 (27/12) · Tebas, fase 3: la vida («Seguir con la fase 3, la vida en Tebas»)
 - **Módulos nuevos:** `295t_vida.js` (origen, trueque, comida, ropa, sueños, casa y arraigo), `296t_oficios.js` (seis oficios y los diez primeros pasos) y `297t_fiestas.js` (ocho fiestas, la barca del dios y el oráculo). Todo se guarda en `state.tv` (`tvz()`).
 - **Origen:** Ugarit, Biblos, Canaán, Hatti, Alasiya, Creta, Micenas o Nubia. Cada uno trae cosas para cambiar, ropa de su tierra y un nombre egipcio. La pantalla de quién eres es propia (`pjDlg`).

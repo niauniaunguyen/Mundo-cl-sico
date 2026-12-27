@@ -1,5 +1,5 @@
 // ============================================================ LA GENTE DE TEBAS (fase 2)
-// Once personas con quien hablar, cada una con su lección, su pregunta y sus fuentes. Dos son históricas y están documentadas en este año:
+// Once personas con quien hablar (hay ocho más en 302t), cada una con su lección, su pregunta y sus fuentes. Dos son históricas y están documentadas en este año:
 //  · Bakenjonsu, segundo servidor de Amón (su estatua de Múnich da los años de cada cargo; será el sumo sacerdote desde hacia el año 39).
 //  · Ramose, escriba de la Tumba en Deir el-Medina (documentado del año 5 al 38 de Ramsés II).
 // Los demás son inventados, con nombres y oficios de la época. Lo que cuentan de años posteriores va en «Precisiones y dudas».

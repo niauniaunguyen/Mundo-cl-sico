@@ -40,3 +40,8 @@ pjDlg=function(done){if(done)done();};pjInit=function(){};
 {const f=drawMap;drawMap=function(){f.apply(this,arguments);if(MED.on||EPI.spheres.length)return;const c=$('mapc'),x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle='#17110d';x.fillRect(10,c.height-76,250,23);x.restore();};}
 // funciones vacías de 000z cuyo resultado se escribe en pantalla o se recorre: que den texto o lista vacíos y no «undefined»
 discOf=()=>[];rivalTaunt=memGreet=fastosHTML=festsHTML=guideHTML=qualHTML=rfHTML=storyJournal=fxJournal=horseName=fGrade=v2Greet=()=>'';
+// la exposición de partida en cada cambio de luz (en Atenas y Roma la pone 231, que aquí no va): sin esto, 503 la multiplicaba sobre sí misma y las noches se quemaban
+{const f=updateSky,C=new THREE.Color();updateSky=function(){const r=f.apply(this,arguments);if(!scene.fog)return r;const e=SUNDIR.y,low=Math.max(0,1-Math.abs(e-0.08)/0.22),n=clamp((-e+0.02)/0.15,0,1);
+  renderer.toneMappingExposure=1-0.07*clamp((e-0.4)/0.4,0,1)+0.1*low;if(low>0.01)scene.fog.color.lerp(C.set('#e9b27a'),0.35*low);if(n>0.01)scene.fog.color.lerp(C.set('#2a3550'),0.25*n);return r;};}
+// Los peñascos escaneados (206) son de granito oscuro: en las laderas de Tebas, de caliza dorada, parecían manchas negras.
+if(typeof rkRebuild==='function'){const f=rkRebuild;rkRebuild=function(){if(RK.tpl&&!RK.teb){RK.teb=1;for(const k in RK.tpl){const m=RK.tpl[k].m;m.color.setRGB(2.5,2.05,1.45);m.emissive.set('#8a6c42');m.emissiveIntensity=0.55;m.needsUpdate=true;}}return f.apply(this,arguments);};}

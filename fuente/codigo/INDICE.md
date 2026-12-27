@@ -243,7 +243,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `233_correcciones_video_21_11_b.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11), SEGUNDA PARTE: el mundo y la gente |
 | `234_propuestas_p7_p10.js` | 112 | PROPUESTAS P7-P10 (22/11): arquitectura de detalle (2), procesiones, talleres de fuentes y la Atenas romana |
 | `235_jugabilidad_6.js` | 119 | JUGABILIDAD (6): diez propuestas más (22/11) |
-| `236_graficos_5.js` | 101 | GRÁFICOS (5): cielo de noche, aves según la estación, luz baja, sombrillas, grafitos y pétalos |
+| `236_graficos_5.js` | 102 | GRÁFICOS (5): cielo de noche, aves según la estación, luz baja, sombrillas, grafitos y pétalos |
 | `237_diomedes.js` | 107 | DIOMEDES EN EL PORTAL DE LAS LEYENDAS (210) |
 | `238_fases.js` | 36 | LAS FASES DEL JUEGO (acordadas el 22/11; ver fuente/FASES.md) |
 | `239_archivo_suelto.js` | 13 | JUGAR DESDE EL ARCHIVO SUELTO (Nóstos.html, con doble clic) |

@@ -50,7 +50,8 @@ function g5Parasols(){const mo=g5Mo(),h=clock.h,on=mo>=5&&mo<=7&&h>10.5&&h<16&&!
     let p=G5.par.get(g);if(on&&!p){p=g5Parasol();p.position.set(0.22,1.32,0.08);p.rotation.z=-0.18;g.add(p);G5.par.set(g,p);}if(p)p.visible=on;}}
 // ---- V9 grafitos
 const G5_GRA={atenas:['ΚΑΛΟΣ','ΛΥΣΙΣ ΚΑΛΟΣ','ΧΑΙΡΕ','Ο ΠΑΙΣ ΚΑΛΟΣ','ΝΙΚΙΑΣ ΚΑΛΟΣ','ΑΓΑΘΗ ΤΥΧΗ'],roma:['VALE','SALVE','FELICITER','AMOR','VTERE FELIX','HIC FVI']};
-function g5Graffiti(){if(G5.graf||typeof footprints==='undefined')return;G5.graf=true;const L=G5_GRA[MODE==='roma'?'roma':'atenas'],hs=footprints.filter(f=>f.house&&f.w>3&&f.d>3);if(!hs.length)return;
+function g5Graffiti(){if(G5.graf||typeof footprints==='undefined')return;G5.graf=true;if(MODE==='tebas')return;   // en Tebas no hay letreros griegos
+  const L=G5_GRA[MODE==='roma'?'roma':'atenas'],hs=footprints.filter(f=>f.house&&f.w>3&&f.d>3);if(!hs.length)return;
   L.forEach((t,k)=>{const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.strokeStyle=MODE==='roma'&&k%2?'rgba(140,40,30,.7)':'rgba(40,32,26,.55)';x.lineWidth=2.2;
       x.font=(MODE==='roma'?'italic 34px serif':'30px serif');x.textAlign='center';x.textBaseline='middle';x.save();x.translate(128,32);x.rotate((g5R(k,3)-0.5)*0.12);x.strokeText(t,0,0);x.restore();
       const m=new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),sel=hs.filter((f,i)=>g5R(f.x+k*7.1,f.z)<0.09).slice(0,220);
@@ -88,7 +89,7 @@ function g5Tick(dt){if(!state||ui==='start')return;g5Init();const cam=camera.pos
     C.p.geometry.attributes.position.needsUpdate=true;C.p.material.opacity=Math.min(1,C.t/3);C.cry-=dt;if(C.cry<=0){C.cry=2+Math.random()*4;if(Math.hypot(C.x-player.x,C.z-player.z)<220)g5Crane();}
     if(C.t>45)C.on=0;}
   // V6 murciélagos
-  const B=G5.bats,bOn=mo>=4&&mo<=8&&((h>19.6&&h<21.5)||(h>4.6&&h<5.4))&&rain<0.2;B.p.visible=bOn;if(bOn){const a=B.p.geometry.attributes.position.array;B.s.forEach((q,i)=>{q.a+=dt*q.w*2.2;const j=Math.sin(q.a*3.1)*1.4;a[i*3]=player.x+Math.cos(q.a)*q.r+j;a[i*3+1]=player.feet+q.h+Math.sin(q.a*2.3)*1.2;a[i*3+2]=player.z+Math.sin(q.a*1.3)*q.r+Math.cos(q.a*2.7);});B.p.geometry.attributes.position.needsUpdate=true;B.p.material.opacity=1;}
+  const B=G5.bats,bOn=!(typeof EPI!=='undefined'&&EPI.S)&&mo>=4&&mo<=8&&((h>19.6&&h<21.5)||(h>4.6&&h<5.4))&&rain<0.2;B.p.visible=bOn;if(bOn){const a=B.p.geometry.attributes.position.array;B.s.forEach((q,i)=>{q.a+=dt*q.w*2.2;const j=Math.sin(q.a*3.1)*1.4;a[i*3]=player.x+Math.cos(q.a)*q.r+j;a[i*3+1]=player.feet+q.h+Math.sin(q.a*2.3)*1.2;a[i*3+2]=player.z+Math.sin(q.a*1.3)*q.r+Math.cos(q.a*2.7);});B.p.geometry.attributes.position.needsUpdate=true;B.p.material.opacity=1;}
   // V7 gorriones
   G5.spT-=dt;if(G5.spT<=0){G5.spT=12;if(DAYF>0.4&&rain<0.3&&(!G5.sp.length||Math.hypot(G5.sp[0].x-player.x,G5.sp[0].z-player.z)>55))g5Sparrows();if(DAYF<0.3){for(const s of G5.sp)scene.remove(s.m);G5.sp=[];}}
   for(const s of G5.sp){if(!s.fly){s.hop-=dt;if(s.hop<=0){s.hop=0.5+Math.random()*2;s.m.rotation.y+=Math.random()*2-1;s.m.position.y=s.y+0.05;}else s.m.position.y+=(s.y-s.m.position.y)*Math.min(1,dt*8);
