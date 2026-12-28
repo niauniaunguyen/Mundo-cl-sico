@@ -3355,6 +3355,16 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v536 · Tebas, fase 6: Biblos (último viaje)
+
+- `317t_biblos.js` (nuevo): región `tb_biblos`. Ciudad amurallada en un cabo, con el templo de la Señora y sus cuatro colosos (Montet), el patio de los obeliscos, la fuente, los pozos de los reyes, el palacio y la estela de Ramsés II; dos playas, el bosque de cedros arriba y el río rojo al sur.
+- **Relieve propio:** la rama `tb_biblos` de `sqMount` (costa en `bbCosta`). El camino al bosque (`BB_CAM`) toma la altura de la ladera en `bbRelieve`.
+- **Mar propio:** el modo Tebas no tiene plano de mar (`SEA` es null); lo pone `bbAgua`, solo al oeste de Biblos. La bruma allí es azulada (añadido a `updateSky`).
+- **Viaje:** con Yanhamu, desde Menfis (`mfSirio`, `bbPatron`), pagando ocho deben o ayudando en la proa (`BB_MAR`, tres decisiones). No usa el juego del río. Quien nació en Biblos no paga.
+- **Lo que se hace:** leer con un alfabeto y escribir tu nombre (`bbLetras`, `bbNombreL`), las cartas de Rib-Hadda (`bbCartas`), elegir, talar y bajar un cedro (`bbCedro`), plantar una piedra (`bbPiedra`), cajas de cedro (`bbTienda`), y tu casa y tu hermana si vienes de Biblos (`bbHermana`; si no, otra familia que espera). Abdi, en Tebas, quiere saberlo todo.
+- Cuatro personas nuevas: 36 lecciones. Datos en `mfz()`: `bbV, bbLet, bbRib, bbCed, bbM, bbPie, bbCasa, bbCaj, bbAb`.
+- Faltan las lecciones para Clase y las traducciones.
+
 ## v535 · Tebas, fase 6: Nubia
 
 - `316t_nubia.js` (nuevo): región `tb_nubia`. En la orilla del este, el muelle, la aldea, la fortaleza de Baki (Kubán, con muros, foso, dos puertas y pasillo cubierto al río), la casa de Horus, la estela de Kubán y, al final del desierto, los pozos y las minas de Akita. En la del oeste, los dos templos de Abu Simbel, con el interior abierto. Todo está mucho más cerca que en la realidad (lo dicen las notas).
