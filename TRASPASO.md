@@ -3355,6 +3355,17 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v535 · Tebas, fase 6: Nubia
+
+- `316t_nubia.js` (nuevo): región `tb_nubia`. En la orilla del este, el muelle, la aldea, la fortaleza de Baki (Kubán, con muros, foso, dos puertas y pasillo cubierto al río), la casa de Horus, la estela de Kubán y, al final del desierto, los pozos y las minas de Akita. En la del oeste, los dos templos de Abu Simbel, con el interior abierto. Todo está mucho más cerca que en la realidad (lo dicen las notas).
+- **Estatuas:** `nuFig(tipo, opciones)` hace figuras de piedra pintadas (`sen`, `pie`, `osi`, `rei`) y `nuPon` las coloca con la altura que se pida. `nuPena` hace peña con vetas en una sola caja (sin juntas).
+- **Ruta:** solo se va desde Asuán, con Tyau (`nuPatron`), porque Mindis no pasa la catarata. `vjRuta` decide el sentido con `VJ_PU[..].k`; hitos en `VJ_HITO.nubia` y `deNubia`.
+- **El desierto no se cruza a pie:** un añadido a `evTick` devuelve a quien entra entre x = 412 y 560. Se va con la caravana (`nuAgua`), que solo sale si llega el agua (`nuCuenta`: de día no se llega nunca).
+- **Lo que se hace:** la cuenta del agua y el camino (`nuAgua`, `nuCamino`), sacar agua (`nuPozo`), lavar oro (`nuLava`), tirar con arco a un muro (`nuArco`), el amanecer en el santuario (`nuSol`), escuchar los colosos (`nuGrieta`) y el cuenco y la palabra de Sati.
+- Jaemope, el de las cartas, es ahora también una persona de Baki; te reconoce si le has escrito.
+- Cuatro personas nuevas: 32 lecciones. Datos guardados en `mfz()`: `nubV, aki, akiP, poz, oroD, oroB, arN, arc, sol, pieL, grie, palS, cue`.
+- Faltan Biblos, las lecciones para Clase y las traducciones.
+
 ## v534 · Tebas, fase 6: Asuán
 
 - `315t_asuan.js` (nuevo): región `tb_asuan`. La isla de Abu entre dos brazos del Nilo (templos de Jnum y de Satis, templete de Amenhotep III, casas, escalera de la crecida), Sunu en la orilla del este (muelle, mercado, roca del rey), la cantera con el obelisco inacabado a tamaño real (41,75 m), la catarata con la isla de Sehel, y las tumbas del oeste con la carta de Pepi II.
