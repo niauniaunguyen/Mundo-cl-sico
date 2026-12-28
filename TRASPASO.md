@@ -3355,6 +3355,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v532 (28/12) · Tebas, fase 6 (1): el viaje por el Nilo y Menfis
+- Propuesta 20 de `docs/investigacion_tebas.md`, primera entrega. Faltan Abidos, Asuán, Nubia y Biblos, y las lecciones de Clase.
+- **`312t_viajes.js`**: región `tb_rio`. Mindis, el patrón, está en el muelle de Tebas y en el de Menfis. De piloto (gratis y con paga) se lleva el barco: A/D, W, y E para parar, hacer noche o dejar la vara. Hacia el norte, remos y corriente; hacia el sur, vela, y si cae el viento, la sirga. Tres jornadas y dos noches por sentido; bancos de arena, hipopótamos y otros barcos. De pasajero, 12 deben. `vjHondo` da la profundidad en codos. `state.tv.vj`; si se guarda en el río, se vuelve al muelle de salida. No hay viajes en la Historia ni en día malo. `VJ.rapida=1` acelera las pruebas.
+- **`313t_menfis.js`**: región `tb_menfis` (Menfis, Guiza y Saqqara con las distancias acortadas; se dice en el juego). Tres lecciones más (son 22), nueve estelas, la pendiente de la pirámide (`mfSeked`), la cuerda y la arena mojada (`mfPiedra`), los grafitos de visitantes, las estelas de orejas, Apis, y borricos para ir de un sitio a otro.
+- Lo que sale y entra del barco se añade o se quita del grupo: `visible=false` no basta, porque el descarte por distancia lo vuelve a encender.
+- Fuentes leídas: Erman, Breasted III, Steindorff, Hayes, Petrie (Memphis I). De memoria, y dicho en las notas: Lehner, papiro Rhind, inscripción de Mai, grafitos de Zoser, física de la arena mojada (2014).
+- Prueba: `tebas.js viajes` (ida y vuelta con un piloto automático). Sin traducir.
+
 ## v531 (28/12) · Tebas: el tribunal del pueblo, el pan del dios y «Un nombre en la lista»
 - Propuestas 11, 13 y 14 de `docs/investigacion_tebas.md`.
 - **`310t_tribunal.js`**: Ramose (no en la Historia mientras dura). Cinco casos (`TQ`), uno por día: dos versiones, tres preguntas de cinco y una propuesta; si se falla, se puede preguntar algo más. El de la herencia acaba en el oráculo, al que solo se le pregunta de sí o no (`tqDios`). Cada caso termina con lo que se sabe de casos reales (Heria, Naunajte, Merysejmet). `state.tv.trib`. Artículo `tribunal` en la Biblioteca. Casos y personas, inventados. El de Heria (óstracon Nash 1) y los burros (Janssen) van de memoria: no se han leído esos libros; McDowell, solo por la reseña.
