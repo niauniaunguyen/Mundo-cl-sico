@@ -3355,6 +3355,12 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v531 (28/12) · Tebas: el tribunal del pueblo, el pan del dios y «Un nombre en la lista»
+- Propuestas 11, 13 y 14 de `docs/investigacion_tebas.md`.
+- **`310t_tribunal.js`**: Ramose (no en la Historia mientras dura). Cinco casos (`TQ`), uno por día: dos versiones, tres preguntas de cinco y una propuesta; si se falla, se puede preguntar algo más. El de la herencia acaba en el oráculo, al que solo se le pregunta de sí o no (`tqDios`). Cada caso termina con lo que se sabe de casos reales (Heria, Naunajte, Merysejmet). `state.tv.trib`. Artículo `tribunal` en la Biblioteca. Casos y personas, inventados. El de Heria (óstracon Nash 1) y los burros (Janssen) van de memoria: no se han leído esos libros; McDowell, solo por la reseña.
+- **`311t_pan_y_nombres.js`**: dos encargos más de Qenna (son 18). `te_pandios` sigue una hogaza del campo a la puerta de Karnak; las cifras de Medinet Habu no coinciden (3.220 en Erman, 5.500 en Kemp) y el juego lo dice. `te_shifra`, sobre personas esclavizadas y huidas: serio, sin violencia a la vista y sin premio por elegir una cosa u otra. Paso nuevo del motor, `elige` (sin respuesta buena); guarda en `state.tv.eleg`.
+- Prueba: `tebas.js lejos` (tribunal) y `tebas.js encargos`. Sin traducir.
+
 ## v530 (28/12) · Tebas: días buenos y malos, cartas y «¿Quién lo cuenta?»
 - Tres propuestas de `docs/investigacion_tebas.md` (1, 3 y 12) y dos correcciones: Merit habla ya del telar vertical (290t) y en la Historia (304t) la madre es tejedora y la vieja que da palmas, molinera (la lavandería profesional era de hombres: Robins, p. 120).
 - **`307t_dias.js`**: dieciocho días documentados (`TD`), con fecha y fuente (Erman; Budge, a partir de Sallier IV y BM 10474). Cada día del juego vale por seis del calendario; si en esos seis hay uno apuntado, sale (`tdHoy`). Los demás se dan por buenos. Sale al despertar (`tdDlg`) o como aviso corto si no se ha dormido; se puede hacer caso o no, sin castigo. Cambia lo que dicen los puestos y la gente (`p` de cada día) y está en el diario, en «Fiestas». `state.tv.dias`.

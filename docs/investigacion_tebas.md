@@ -103,7 +103,7 @@ Esfuerzo: ● pequeño, ●● medio, ●●● grande. Riesgo: posibilidad de e
 
 ### C. Justicia y verdad
 
-**11. Juzgar en la qenbet.** Tres casos con testimonios que se contradicen: el burro alquilado, la herencia, la jarra que falta. Si no hay acuerdo, se pregunta a Amenhotep I. Las sentencias se comparan con las reales. Con lo que ahora sabemos puede hacerse bien:
+**11. Juzgar en la qenbet.** ✅ *Hecha (v531).* Tres casos con testimonios que se contradicen: el burro alquilado, la herencia, la jarra que falta. Si no hay acuerdo, se pregunta a Amenhotep I. Las sentencias se comparan con las reales. Con lo que ahora sabemos puede hacerse bien:
 - El tribunal cambia cada día, se reúne sobre todo en fiesta y pregunta por los hechos, sin citar leyes.
 - También hace de notario en ventas y herencias.
 - Casas y tumbas son del rey, así que esos pleitos van al oráculo. La estatua avanza o retrocede ante testigos, y suele ratificar lo que ya piensa el pueblo.
@@ -114,9 +114,9 @@ Esfuerzo: ● pequeño, ●● medio, ●●● grande. Riesgo: posibilidad de e
 
 **12. ¿Quién lo cuenta?** ✅ *Hecha (v530).* Un cuaderno con diez parejas de versiones: Qadesh en el muro y lo que pasó después; el soldado según el escriba; el pozo según el rey. Se marca qué quería cada autor. *Por qué:* es lo más valioso para clase, y serviría luego a Atenas y Roma. *Fuente:* Murnane; Erman/Blackman 193-197; Breasted. ●● · bajo.
 
-**13. Adónde va el pan del dios.** Seguir una hogaza: campo, granero, horno, altar, sacerdote, portero. Con las cuentas reales y una pregunta al final: ¿es un reparto justo? **Ojo con la cifra:** Erman da unos 3.220 panes diarios en Medinet Habu y Kemp 5.500, con 204 jarras de cerveza; hay que ir a la edición del calendario antes de poner una. Conviene añadir la renta del 30 % y el granero. *Fuente:* Kemp 243-250 y 261; Erman 277-278; Murnane, *United with Eternity*. ●● · bajo.
+**13. Adónde va el pan del dios.** ✅ *Hecha (v531).* Seguir una hogaza: campo, granero, horno, altar, sacerdote, portero. Con las cuentas reales y una pregunta al final: ¿es un reparto justo? **Ojo con la cifra:** Erman da unos 3.220 panes diarios en Medinet Habu y Kemp 5.500, con 204 jarras de cerveza; hay que ir a la edición del calendario antes de poner una. Conviene añadir la renta del 30 % y el granero. *Fuente:* Kemp 243-250 y 261; Erman 277-278; Murnane, *United with Eternity*. ●● · bajo.
 
-**14. Los que no eligieron venir.** Una historia corta y seria sobre una tejedora cananea y un hombre que ha huido, con la carta modelo de una persecución. Sin mostrar violencia y sin suavizar lo que era. *Por qué:* el modo registra la grandeza mejor que su coste. *Fuente:* Erman/Blackman 198 (carta del reinado de Seti II, unos 50 años posterior); Petrie 113-114 (Imperio Medio). Robins da un caso más cercano: el Estado prestaba esclavas a las familias de Deir el-Medina para moler, y cada casa podía vender sus días de trabajo (p. 102). También cuenta la suerte de las mujeres extranjeras enviadas al rey, probablemente puestas a tejer (p. 36). ●● · medio: exige mucho cuidado con el tono.
+**14. Los que no eligieron venir.** ✅ *Hecha (v531).* Una historia corta y seria sobre una tejedora cananea y un hombre que ha huido, con la carta modelo de una persecución. Sin mostrar violencia y sin suavizar lo que era. *Por qué:* el modo registra la grandeza mejor que su coste. *Fuente:* Erman/Blackman 198 (carta del reinado de Seti II, unos 50 años posterior); Petrie 113-114 (Imperio Medio). Robins da un caso más cercano: el Estado prestaba esclavas a las familias de Deir el-Medina para moler, y cada casa podía vender sus días de trabajo (p. 102). También cuenta la suerte de las mujeres extranjeras enviadas al rey, probablemente puestas a tejer (p. 36). ●● · medio: exige mucho cuidado con el tono.
 
 ### D. Extranjeros y grandes historias
 
