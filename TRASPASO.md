@@ -3355,6 +3355,16 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v534 · Tebas, fase 6: Asuán
+
+- `315t_asuan.js` (nuevo): región `tb_asuan`. La isla de Abu entre dos brazos del Nilo (templos de Jnum y de Satis, templete de Amenhotep III, casas, escalera de la crecida), Sunu en la orilla del este (muelle, mercado, roca del rey), la cantera con el obelisco inacabado a tamaño real (41,75 m), la catarata con la isla de Sehel, y las tumbas del oeste con la carta de Pepi II.
+- **Ríos:** el Nilo es `vjRio`; los otros dos brazos son `addRiver` (el del sur corta la isla de Sehel de la de Abu). De una orilla a otra se va con cuatro barqueros (`asBote`, `AS_PER.botes`, `vjPaso`). En las pruebas de llegar a pie se parte de cada barquero y se excluye el agua con `riverWater`.
+- **Ruta:** Asuán está al sur de Tebas, a una jornada. `vjRuta` lo trata aparte y usa el tercio del sur de `tb_rio`; los hitos los elige `vjHitos()`. Solo se va y se vuelve por Tebas (en `vjPatron`, `otros`).
+- **Lo que se hace:** la zanja de la cantera (`asCuadrilla`/`asGolpe`: golpear, barrer, girar la bola), por qué no salió el obelisco (`asGrieta`), medir la crecida (`asNilo`; `asAgua()` da el nivel del día, de 35 a 55 palmos), subir un barco a cuerda por el canal (`asSirga`), la carta (`asCarta`) y un encargo entre Abdi y Nehesi (`mfz().pal`, de 1 a 3).
+- Tres personas nuevas: 28 lecciones. Datos guardados en `mfz()`: `asuanV, bote, gol, golB, golD, gri, griF, nil, nilD, cat, catM, car, pal`.
+- El paso `tbPiezas` sigue siendo el último: el próximo destino debe insertarse antes que él.
+- Faltan Nubia y Biblos, las lecciones para Clase y las traducciones.
+
 ## v533 (28/12) · Tebas, fase 6 (2): Abidos
 - **`314t_abidos.js`**: región `tb_abidos`. Templo de Seti I (dos patios, dos salas de columnas, siete capillas y el pasillo de la lista, con los 76 cartuchos dibujados: `AB_LISTA`), cerro del Osireion (no se entra), templo de Ramsés II, recinto de Osiris, capillas y estelas de la «escalera del dios grande», recinto de Jasejemuy, Peqer (Umm el-Qaab) con su suelo de vasijas, canal con muelle y dos barrios. Distancias acortadas; se dice en el juego. Tres lecciones más (son 25): Unnefer, Merire e Isetnofret. Ocho estelas.
 - Qué se hace: buscar los reyes que faltan en la lista y decidir si se dicen sus nombres (`abLista`); encargar una estela propia que se queda en el mundo (`abCantero`, `abEstela`); la **gran salida de Osiris** (`abBarca` → `abSale`, cuatro tramos a pie, una noche y la vuelta; `AB_PR`); la vasija de Peqer; el barquito del padre de Hori, que se encarga y se cierra en Tebas (`mfz().bar` 1-3). La fiesta era anual y aquí sale cuando se llega: el juego lo avisa. Lo que era secreto se deja en secreto.
