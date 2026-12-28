@@ -3357,6 +3357,7 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
 
 ## Investigación de Tebas (27/12, sin versión nueva)
 - `docs/investigacion_tebas.md`: hallazgos, 20 propuestas y bibliografía (dice qué se leyó y qué no). Pendiente de que se elijan; no se ha implementado nada.
+- Ampliada el 28/12 con pasajes de Kemp (ed. española) y Robins, en PDF aportados por quien dirige el proyecto (no están en el repositorio ni deben subirse). De Kitchen y McDowell solo hay reseñas. Hay dos frases del juego por corregir, sin tocar: el telar de Merit (290t) y las lavanderas de la Historia (304t, dos sitios).
 - Robot de misiones: `pil_oro` falló una vez en el servidor (no en local). Si algo aparta a la persona del sitio, ahora lo anota y vuelve; si sigue parada, el fallo dice a qué distancia está y si la misión esperaba.
 
 ## v529 (27/12) · Tebas, fase 5: la Historia, los encargos y el regreso

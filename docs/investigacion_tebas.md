@@ -2,6 +2,8 @@
 
 Informe para decidir los próximos pasos del modo Tebas (año 30 de Ramsés II). Solo propone: no se ha cambiado nada del modo.
 
+*Ampliado el 28/12 con Kemp y Robins. Lo nuevo está en el apartado 2 bis y en las propuestas 5, 6, 8, 11, 13, 14, 18 y 19.*
+
 ## 1. Lo que cambia las cosas
 
 1. **El modo sabe mucho y deja hacer poco con ello.** Las faltas al trabajo, el oráculo, los días malos, las cartas o el pozo del desierto ya están contados en diálogos y artículos. Casi todo lo que falta es poder vivirlos. Por eso la mayoría de las propuestas convierten un texto en algo que se hace.
@@ -37,6 +39,31 @@ Informe para decidir los próximos pasos del modo Tebas (año 30 de Ramsés II).
 
 **Opet.** Los relieves de Luxor muestran la flota remolcada desde la orilla, soldados, tambores, músicos nubios, sacerdotisas con sistros y mesas de comida (Blackman, pp. 70-78). Blackman la pone en Año Nuevo; hoy se sitúa en el segundo mes de la crecida, como ya hace el juego.
 
+## 2 bis. Lo que añaden Kemp y Robins
+
+**El granero es un banco.** El del Rameseo, lleno, daba para unas 3.400 familias durante un año, entre 17.000 y 20.000 personas (Kemp, pp. 247-248). Es un cálculo de capacidad: no se sabe si estuvo lleno alguna vez. Las tierras del templo se arrendaban y pagaban hasta el 30 % de la cosecha (p. 243).
+
+**La ración es una cuenta, no un plato.** La base eran diez panes y una medida de cerveza; a los cargos se les contaba como si fueran varias personas, hasta más de 500 panes al día (pp. 159-160; los ejemplos son anteriores al Imperio Nuevo). Nadie los comía: el pan servía de unidad para pagar.
+
+**Los tratantes.** Había agentes, los *shuty*, que subían y bajaban el Nilo cambiando lo que sobraba por lo que faltaba. Trabajaban para un templo o una casa y tenían poca categoría: en Egipto nadie presumía de mercader (Kemp, pp. 326-329; Robins, p. 105).
+
+**Mujeres que venden.** En la tumba de Ipuy, a la orilla del río, las vendedoras cambian pan, pescado y verdura por grano (Kemp, pp. 321-322). Una mujer, preguntada por cómo había comprado a sus sirvientes, contestó: con lo que da mi huerto (Robins, p. 104).
+
+**Lo suyo es suyo, con límites.** Las mujeres heredaban, contrataban y pleiteaban sin tutor (Robins, pp. 136-137). Naunajte dejó sin su parte a los hijos que no la cuidaban, pero no pudo tocar la herencia del padre (p. 132). Aun así casi nunca formaban parte del tribunal, y solo una de cada diez personas arrendatarias del papiro Wilbour era mujer (p. 124).
+
+**El tribunal no era igual para todos.** Merysejmet se acostaba con la mujer de otro obrero. El marido denunció y fue a él a quien pegaron; solo la protesta de un capataz cambió las cosas. Merysejmet venía de una familia de más rango (Robins, pp. 70-72).
+
+**Dar a luz.** Se paría sobre ladrillos, a ser posible en un pabellón ligero con enredaderas, en el jardín o en la azotea. Bes y Tueris vigilaban, y después venían unos catorce días de purificación, según un cuento (Robins, pp. 83-84).
+
+**Dioses al alcance.** Detrás de Karnak había un «lugar de la oreja» para quien no podía entrar, con una estatua de «Ramsés, el que escucha las plegarias» (Kemp, p. 256). Una estatua de Deir el-Bahari se dirige a las mujeres de Tebas, «nobles señoras y muchachas pobres», y de 35 telas pintadas para Hathor, 17 las ofreció una mujer sola (Robins, pp. 161-162).
+
+**El vecindario mezclado.** Una lista ramésida de la orilla oeste da 155 casas en Maiunehes: sacerdotes, pescadores, sandaleros, lavanderos, policías y escribas puerta con puerta. La de El-Amarna es igual: casas grandes y pequeñas mezcladas (Kemp, pp. 387-389). La lista es posterior a nuestra fecha.
+
+### Dos frases del juego que conviene corregir
+
+1. **El telar de Merit.** Dice que teje «en un telar en el suelo». Existía, pero desde mediados de la dinastía XVIII también se usaba el **telar vertical**, y en las casas de los obreros hay restos de él (Robins, p. 104). En las pinturas lo manejan sobre todo hombres. Bastaría con que Merit nombrara los dos.
+2. **Las lavanderas de la Historia.** Hay dos: la madre de Iset y una vecina. Robins dice que el lavado como oficio lo hacían hombres, también el servicio del pueblo de los artesanos (p. 120). Mejor tejedora o molinera.
+
 ### Donde los libros viejos ya no valen
 
 | Dicen | Hoy se piensa | Qué hace el juego |
@@ -60,15 +87,15 @@ Esfuerzo: ● pequeño, ●● medio, ●●● grande. Riesgo: posibilidad de e
 
 **4. Un huerto propio.** Junto a la casa: cebollas, lechugas, lino y una higuera. Se riega con cigoñal y sigue la crecida. De noche, los árboles hablan, como en el poema. *Fuente:* Wente; Davies; canciones de Turín. ●● · bajo.
 
-**5. Dar un banquete en casa.** Invitar a personas conocidas, elegir comida, flores, arpista y asientos, y oír lo que se cuentan. *Por qué:* da sentido a la casa y a las amistades. *Fuente:* Najt; Blackman 31-33. ●● · bajo.
+**5. Dar un banquete en casa.** Invitar a personas conocidas, elegir comida, flores, arpista y asientos, y oír lo que se cuentan. *Por qué:* da sentido a la casa y a las amistades. La casa puede seguir la planta de El-Amarna: porche, sala alta con columna, tarima para quien invita y capilla familiar (Kemp 374-378, 383). *Fuente:* Najt; Blackman 31-33; Kemp. ●● · bajo.
 
 ### B. Trabajar con las manos
 
-**6. Diez días en el collado.** Subir con los artesanos, dormir en las cabañas y llevar tú la lista: quién falta y por qué. La lista verdadera se enseña al final para comparar. *Por qué:* hoy es una frase de Ramose. *Fuente:* óstracon BM EA 5634, año 40; Hayes 393. ●●● · bajo.
+**6. Diez días en el collado.** Subir con los artesanos, dormir en las cabañas y llevar tú la lista: quién falta y por qué. La lista verdadera se enseña al final para comparar. *Por qué:* hoy es una frase de Ramose. Las faltas reales son muchas: parece que no trabajaban más de dos días de cada tres, y se libraba por enfermedad o por el parto de la mujer. *Fuente:* óstracon BM EA 5634, año 40; Hayes 393; McDowell, *Village Life*, a través de la reseña de Kuhrt. ●●● · bajo.
 
 **7. Cuatro talleres con su proceso real.** Papiro, tinte, lino y pasta azul, paso a paso y con resultado visible: escribes en el papiro que has hecho. *Fuente:* Lucas; Davies. ●●● · bajo.
 
-**8. Comprar un buey sin cobre.** Tratos en cadena: quien vende quiere miel, quien tiene miel quiere un bastón. Hay que cuadrar 119 deben. *Por qué:* enseña equivalencias y sumas con un caso real. *Fuente:* Erman 497. ●● · bajo.
+**8. Comprar un buey sin cobre.** Tratos en cadena: quien vende quiere miel, quien tiene miel quiere un bastón. Hay que cuadrar 119 deben. *Por qué:* enseña equivalencias y sumas con un caso real. Hay dos casos más, con sus cuentas: un policía paga un buey de 50 deben con grasa, túnicas, aceite y solo 5 deben de metal, y un ataúd de 25,5 se paga con dos cabras, un cerdo, madera y cobre. *Fuente:* Erman 497; Kemp 316-317. ●● · bajo.
 
 **9. La consulta de Jonsumes.** Seis casos: examinar, elegir uno de los tres veredictos y tratar. Labio, clavícula, esguince, muela, ojos y picadura. Sin sangre. *Por qué:* enseña a razonar con método. *Fuente:* papiro Smith; muela, ojos y picadura no son suyos y necesitan otra. ●● · bajo.
 
@@ -76,13 +103,20 @@ Esfuerzo: ● pequeño, ●● medio, ●●● grande. Riesgo: posibilidad de e
 
 ### C. Justicia y verdad
 
-**11. Juzgar en la qenbet.** Tres casos con testimonios que se contradicen: el burro alquilado, la herencia, la jarra que falta. Si no hay acuerdo, se pregunta a Amenhotep I. Las sentencias se comparan con las reales. *Fuente:* McDowell, *Jurisdiction* (citada por el juego; no leída en esta investigación). ●● · medio.
+**11. Juzgar en la qenbet.** Tres casos con testimonios que se contradicen: el burro alquilado, la herencia, la jarra que falta. Si no hay acuerdo, se pregunta a Amenhotep I. Las sentencias se comparan con las reales. Con lo que ahora sabemos puede hacerse bien:
+- El tribunal cambia cada día, se reúne sobre todo en fiesta y pregunta por los hechos, sin citar leyes.
+- También hace de notario en ventas y herencias.
+- Casas y tumbas son del rey, así que esos pleitos van al oráculo. La estatua avanza o retrocede ante testigos, y suele ratificar lo que ya piensa el pueblo.
+- Lo grave sale del pueblo y va al visir.
+- Un caso debe enseñar que el rango pesaba (Merysejmet) y otro puede ser el testamento de Naunajte, unos cien años posterior.
+
+*Fuente:* McDowell, *Jurisdiction*, a través de la reseña de López; Robins 70-72, 132-137. ●● · bajo.
 
 **12. ¿Quién lo cuenta?** Un cuaderno con diez parejas de versiones: Qadesh en el muro y lo que pasó después; el soldado según el escriba; el pozo según el rey. Se marca qué quería cada autor. *Por qué:* es lo más valioso para clase, y serviría luego a Atenas y Roma. *Fuente:* Murnane; Erman/Blackman 193-197; Breasted. ●● · bajo.
 
-**13. Adónde va el pan del dios.** Seguir una hogaza: campo, granero, horno, altar, sacerdote, portero. Con las cuentas reales y una pregunta al final: ¿es un reparto justo? *Fuente:* Erman 277-278; Murnane, *United with Eternity*. ●● · bajo.
+**13. Adónde va el pan del dios.** Seguir una hogaza: campo, granero, horno, altar, sacerdote, portero. Con las cuentas reales y una pregunta al final: ¿es un reparto justo? **Ojo con la cifra:** Erman da unos 3.220 panes diarios en Medinet Habu y Kemp 5.500, con 204 jarras de cerveza; hay que ir a la edición del calendario antes de poner una. Conviene añadir la renta del 30 % y el granero. *Fuente:* Kemp 243-250 y 261; Erman 277-278; Murnane, *United with Eternity*. ●● · bajo.
 
-**14. Los que no eligieron venir.** Una historia corta y seria sobre una tejedora cananea y un hombre que ha huido, con la carta modelo de una persecución. Sin mostrar violencia y sin suavizar lo que era. *Por qué:* el modo registra la grandeza mejor que su coste. *Fuente:* Erman/Blackman 198 (carta del reinado de Seti II, unos 50 años posterior); Petrie 113-114 (Imperio Medio). ●● · medio: exige mucho cuidado con el tono.
+**14. Los que no eligieron venir.** Una historia corta y seria sobre una tejedora cananea y un hombre que ha huido, con la carta modelo de una persecución. Sin mostrar violencia y sin suavizar lo que era. *Por qué:* el modo registra la grandeza mejor que su coste. *Fuente:* Erman/Blackman 198 (carta del reinado de Seti II, unos 50 años posterior); Petrie 113-114 (Imperio Medio). Robins da un caso más cercano: el Estado prestaba esclavas a las familias de Deir el-Medina para moler, y cada casa podía vender sus días de trabajo (p. 102). También cuenta la suerte de las mujeres extranjeras enviadas al rey, probablemente puestas a tejer (p. 36). ●● · medio: exige mucho cuidado con el tono.
 
 ### D. Extranjeros y grandes historias
 
@@ -94,16 +128,22 @@ Esfuerzo: ● pequeño, ●● medio, ●●● grande. Riesgo: posibilidad de e
 
 ### E. La ciudad y el río
 
-**18. Los muros que escuchan.** Velos que se apartan en fiesta, un Amón que responde a los pobres en Luxor y encargar una piedra con orejas a un artesano. *Fuente:* SAOC 61, 57-65. ●● · bajo.
+**18. Los muros que escuchan.** Velos que se apartan en fiesta, un Amón que responde a los pobres en Luxor y encargar una piedra con orejas a un artesano. Se suma el «lugar de la oreja» detrás de Karnak y las telas para Hathor. *Fuente:* SAOC 61, 57-65; Kemp 256; Robins 161-162. ●● · bajo.
 
-**19. Opet y el Valle, de principio a fin.** Las dos fiestas grandes, jugables durante el día y la noche: tirar de la cuerda, repartir pan, cruzar el río y encender una lámpara por alguien de tu familia. *Por qué:* hoy se miran más que se hacen. *Fuente:* Blackman 70-78; SAOC 61. ●●● · medio, por rendimiento.
+**19. Opet y el Valle, de principio a fin.** Las dos fiestas grandes, jugables durante el día y la noche: tirar de la cuerda, repartir pan, cruzar el río y encender una lámpara por alguien de tu familia. *Por qué:* hoy se miran más que se hacen. En Luxor, el momento central es que el rey entra y sale transformado: la multitud espera fuera, y ahí debe estar quien juega. En el Valle, las familias cenan y pasan la noche junto a la tumba. *Fuente:* Kemp 261-267; Blackman 70-78; SAOC 61. ●●● · medio, por rendimiento.
 
 **20. Navegar de verdad en la fase 6.** Hacia el sur, a vela; hacia el norte, corriente y remos. Aldeas, bancos de arena y noches en la orilla. El viaje a Nubia incluye el camino del pozo y planear el agua. *Por qué:* cambia el viaje de menú a experiencia. *Fuente:* Erman 487; Breasted §§ 286-293. ●●● · medio.
+
+### F. Tres ideas nuevas que salen de estos libros
+
+- **A. Tratante por el río.** Un oficio nuevo: el templo te da lo que le sobra y una lista de lo que le falta. Encaja con la 8 y con la 20. *Fuente:* Kemp 326-329. ●●
+- **B. Un nacimiento en la calle.** Traer los ladrillos, montar el pabellón, colgar a Bes y Tueris y esperar fuera con la familia. Sin mostrar el parto. *Fuente:* Robins 83-85. ●
+- **C. El censo de la calle.** Ir puerta por puerta con un escriba apuntando nombre y oficio, y comparar la lista con la de Maiunehes. *Fuente:* Kemp 387-389. ●
 
 ### Por dónde empezaría
 
 1. **Las propuestas 1, 3 y 12**: mucho cambio con poco riesgo, y la 12 sirve a los tres modos.
-2. **Después 6, 13 y 14**: la parte que da profundidad y verdad.
+2. **Después 11, 13 y 14**: la parte que da profundidad y verdad. La 11 sube porque ya tiene buena base.
 3. **La 20 dentro de la fase 6**, que ya estaba prevista.
 4. **La 2** es la más original y la que más pruebas con personas necesita.
 
@@ -115,7 +155,7 @@ Toonen y otros (*Geoarchaeology* 33, 2018) encontraron un **brazo secundario del
 
 ### Qué he leído y cómo
 
-He trabajado sobre el texto completo de quince obras, buscando en cada una los capítulos sobre estos temas y leyendo **pasajes escogidos**, en total unas 50.000 palabras. **No las he leído de tapa a tapa.** Casi todas son textos escaneados, con errores de reconocimiento. Las páginas citadas son las que marca el propio texto; conviene cotejarlas antes de llevarlas al juego.
+He trabajado sobre el texto completo de diecisiete obras, buscando en cada una los capítulos sobre estos temas y leyendo **pasajes escogidos**, en total unas 85.000 palabras. **No las he leído de tapa a tapa.** Casi todas son textos escaneados, con errores de reconocimiento. Las páginas citadas son las que marca el propio texto; conviene cotejarlas antes de llevarlas al juego.
 
 | Obra | Leído | Fiabilidad hoy |
 |---|---|---|
@@ -123,6 +163,8 @@ He trabajado sobre el texto completo de quince obras, buscando en cada una los c
 | W. J. Murnane, *The Road to Kadesh* (SAOC 42, 2.ª ed., 1990) | Tratados, Urhi-Teshub, conclusión | Alta |
 | P. F. Dorman y B. M. Bryan (eds.), *Sacred Space and Sacred Function in Ancient Thebes* (SAOC 61, 2007) | Capítulo de P. Brand; parte del de Karnak antiguo | Alta |
 | W. J. Murnane, *United with Eternity* (1980) | Palacio, recinto y casa de Butehamón | Alta |
+| B. J. Kemp, *El Antiguo Egipto. Anatomía de una civilización* (ed. española de la 1.ª ed. inglesa, 1989) | Unas 75 páginas: raciones, templos, Tebas ceremonial, fiestas, economía, casas y vecindario de El-Amarna | Alta, pero hay una 3.ª ed. de 2018 muy revisada |
+| G. Robins, *Women in Ancient Egypt* (1993) | Pasajes de los capítulos 1 y 3-9: matrimonio, parto, casa, trabajo, derecho, templo y religión | Alta |
 | W. C. Hayes, *The Scepter of Egypt* II (Metropolitan Museum, 1959) | Ramsés II, óstraca, música, juegos, ajuar | Buena; cronología antigua |
 | A. Lucas, *Ancient Egyptian Materials and Industries* (3.ª ed.) | Papiro, tintes, cerveza, incienso, natrón | Buena; superada en parte por Nicholson y Shaw |
 | J. H. Breasted, *The Edwin Smith Surgical Papyrus* (1930) | Casos 26-29 y resumen de tratamientos | Buena |
@@ -147,12 +189,14 @@ Consultadas antes, con menos detalle: G. Maspero, *Manual of Egyptian Archaeolog
 
 ### Manuales modernos que no he podido leer
 
-No tienen edición libre y oficial, y no he usado copias piratas. Convendría consultarlos en biblioteca antes de hacer las propuestas 6, 9, 11 y 15:
+De tres de ellos he leído **una reseña, no el libro**:
 
-- K. A. Kitchen, *Pharaoh Triumphant* (1982).
-- A. G. McDowell, *Village Life in Ancient Egypt* (1999) y *Jurisdiction in the Workmen's Community of Deir el-Medîna* (1990).
-- B. Kemp, *Ancient Egypt: Anatomy of a Civilization* (3.ª ed., 2018).
-- G. Robins, *Women in Ancient Egypt* (1993).
+- K. A. Kitchen, *Pharaoh Triumphant* (1982). Reseña de R. J. Leprohon, *American Historical Review* 91/5 (1986), pp. 1167-1168. Solo describe el contenido: no aporta datos para las propuestas.
+- A. G. McDowell, *Village Life in Ancient Egypt* (1999). Reseña de A. Kuhrt, *BSOAS* 64/2 (2001).
+- A. G. McDowell, *Jurisdiction in the Workmen's Community of Deir el-Medîna* (1990). Reseña de J. López, *JESHO* 36/3 (1993), pp. 283-287. Es larga y detallada.
+
+Del resto no he visto nada. Conviene consultar a Kitchen antes de la propuesta 15 y a Nunn o Allen antes de la 9:
+
 - J. F. Nunn, *Ancient Egyptian Medicine* (1996).
 - P. T. Nicholson e I. Shaw (eds.), *Ancient Egyptian Materials and Technology* (2000).
 - J. J. Janssen, *Commodity Prices from the Ramessid Period* (1975).
