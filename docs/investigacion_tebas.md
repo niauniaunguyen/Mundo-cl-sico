@@ -132,7 +132,7 @@ Esfuerzo: ● pequeño, ●● medio, ●●● grande. Riesgo: posibilidad de e
 
 **19. Opet y el Valle, de principio a fin.** Las dos fiestas grandes, jugables durante el día y la noche: tirar de la cuerda, repartir pan, cruzar el río y encender una lámpara por alguien de tu familia. *Por qué:* hoy se miran más que se hacen. En Luxor, el momento central es que el rey entra y sale transformado: la multitud espera fuera, y ahí debe estar quien juega. En el Valle, las familias cenan y pasan la noche junto a la tumba. *Fuente:* Kemp 261-267; Blackman 70-78; SAOC 61. ●●● · medio, por rendimiento.
 
-**20. Navegar de verdad en la fase 6.** *(v532: hecho el viaje a Menfis; falta Nubia.)* Hacia el sur, a vela; hacia el norte, corriente y remos. Aldeas, bancos de arena y noches en la orilla. El viaje a Nubia incluye el camino del pozo y planear el agua. *Por qué:* cambia el viaje de menú a experiencia. *Fuente:* Erman 487; Breasted §§ 286-293. ●●● · medio.
+**20. Navegar de verdad en la fase 6.** *(v532, Menfis; v533, Abidos; falta Nubia.)* Hacia el sur, a vela; hacia el norte, corriente y remos. Aldeas, bancos de arena y noches en la orilla. El viaje a Nubia incluye el camino del pozo y planear el agua. *Por qué:* cambia el viaje de menú a experiencia. *Fuente:* Erman 487; Breasted §§ 286-293. ●●● · medio.
 
 ### F. Tres ideas nuevas que salen de estos libros
 
