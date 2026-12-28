@@ -1,8 +1,9 @@
 // Tebas (tercera época):  node herramientas/pruebas/tebas.js      (con el servidor en 8386)
 // 1. la tarjeta de la portada: cerrada con una partida nueva; se gana con la Historia terminada o con el regreso decidido
 // 2. entrar por la dirección sin haberla abierto devuelve a la portada   3. el mundo arranca, se anda, se abren el plano y el diario
-// 6. el saber: lecciones, escenas de los muros, escuela, dioses, esferas, cuentos y Biblioteca      (partes sueltas: candado | mundo | saber | esferas | historia | encargos)
+// 6. el saber: lecciones, escenas de los muros, escuela, dioses, esferas, cuentos y Biblioteca      (partes sueltas: candado | mundo | saber | esferas | historia | encargos | lejos)
 // 7. la Historia entera; los encargos y el regreso
+// 8. los días buenos y malos, las cartas y «¿Quién lo cuenta?» (lejos)
 // 4. guarda en su clave y no toca las otras partidas; nada griego ni romano a la vista   5. el archivo único (Nóstos.html), si está construido
 const P=require('../qa_visual/page.js'),fs=require('fs'),path=require('path');let mal=0;
 const ve=(ok,t)=>{console.log((ok?'✓ ':'✗ ')+t);if(!ok)mal++;};
@@ -116,5 +117,19 @@ async function encargos(){delete process.env.HTMLF;const p=await P.open('?modo=t
     for(const id in TR_CUAD){state.seen[id]=[0];openDialog(NPCS.find(n=>n.id===id));pul('en tu tierra');$('trA').value='Pues <b>así</b>';pul('Contárselo');closeDialog();}
     for(const[k,b]of[['volver','Volver a'],['quedarse','Quedarme']]){delete fxz().nostos;tvz().casa=1;tvz().jor=9;tvz().trq=3;tvz().fe={opet:1,valle:1};openDialog(A);pul('volver a casa');pul(b);si(fxz().nostos===k,k);const o=document.getElementById('trBox');si(o&&o.querySelector('img').src.length>9000&&!/undefined|NaN/.test(o.innerText),'muro '+k);o&&o.querySelector('.eduX').click();openJournal('fx');si($('trVer')||1,'diario');si(!/undefined|NaN/.test($('jBody').innerText)&&/16 de 16/i.test($('jBody').innerText)&&/8 de 8/i.test($('jBody').innerText),'diario del regreso');closeModals();}return E;})()`));
   ve(!q.length,'regreso: se decide, se pinta el muro y queda en el diario '+q.join(' · '));ve(!p.errs.length,'encargos y regreso: sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
-(async()=>{const s=process.argv[2];if(!s||s==='candado')await candado();if(!s||s==='mundo'){await mundo();if(fs.existsSync(path.join(__dirname,'../../Nóstos.html')))await mundo('N%C3%B3stos.html');}if(!s||s==='saber')await saber();if(!s||s==='esferas')await esferas();if(!s||s==='historia')await historia();if(!s||s==='encargos')await encargos();
+// los días buenos y malos, las cartas (doce, con sus respuestas) y las diez parejas de «¿Quién lo cuenta?»
+async function lejos(){delete process.env.HTMLF;const p=await P.open('?modo=tebas#debug');try{await listo(p);}catch(e){ve(false,'días y cartas: no arranca. '+p.errs.join(' · '));await p.browser_.close();return;}
+  await p.evaluate(()=>{__d.renderer.render=()=>{};});await p.click('#go');await p.waitForSelector('#pjName');await p.evaluate(()=>{document.getElementById('pjName').value='Ana';document.getElementById('pjOrig').value='micenas';document.querySelectorAll('#dOpts button')[1].click();[...document.querySelectorAll('#dOpts button')].pop().click();});
+  const E=await p.evaluate(()=>__d.ev(`(()=>{const E=[],T=[],bt=()=>[...$('dOpts').children],pul=q=>{T.push($('dialog').innerText);const b=bt().find(x=>x.textContent.includes(q));if(!b){E.push('falta «'+q+'» en '+$('dName').textContent);return;}b.click();};
+    const F=new Set();for(let d=1;d<=140;d++){state.day=d;const e=tdHoy();if(!e||F.has(e))continue;F.add(e);tdDlg();if(e.si)pul(F.size%2?'Hacer caso':'Hacer mi vida');T.push($('dialog').innerText);closeDialog();for(const n of NPCS)T.push(pjGreet(n,false));}
+    if(F.size!==TD.length)E.push('no salen todos los días: '+F.size);openJournal('fiestas');T.push($('jBody').innerText);closeModals();
+    state.day=2;tvDa('grano',12);for(const x of TCA)for(const q of x.c)if(q.pide)tvDa(q.pide[0],q.pide[1]);
+    for(let i=0;i<3;i++){for(const x of TCA){TCA.o.act();pul(tcN(x));pul('Ra-Horajti');bt()[0].click();pul('salud');if(i)pul(i===1||x.id==='tuya'?'Mandar':'Esta vez no');pul('Hasta');}state.day+=12;TCA.o.act();for(let j=0;j<4;j++)pul(j<3?'Leer la siguiente':'Guardar');}
+    TCA.o.act();if(bt().length!==1)E.push('sobran cartas');closeDialog();
+    for(const q of VR)if(q.ve&&!state.places.includes(q.ve)){if(vrPuede(q)||!PLACES.some(p=>p.id===q.ve))E.push('la puerta de '+q.id);state.places.push(q.ve);}
+    for(const q of VR){vrLista();pul(q.t);pul(q.a.it[1]);pul(q.a.it[0]);pul(q.b.it[0]);pul(q.p[1][0]);T.push($('dialog').innerText);}closeDialog();if(vrN()!==10)E.push('parejas '+vrN());
+    openJournal('fx');T.push($('jBody').innerText);if(document.querySelectorAll('.tcV').length!==24)E.push('faltan cartas en el diario');closeModals();
+    const f=T.join(' ').match(/.{0,40}(undefined|NaN|\\[object|[{}]).{0,20}/g);if(f)E.push('textos: '+f.slice(0,3).join(' // '));return E;})()`));
+  ve(!E.length,'días del calendario, doce cartas y diez parejas de versiones '+E.join(' · '));ve(!p.errs.length,'días y cartas: sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
+(async()=>{const s=process.argv[2];if(!s||s==='candado')await candado();if(!s||s==='mundo'){await mundo();if(fs.existsSync(path.join(__dirname,'../../Nóstos.html')))await mundo('N%C3%B3stos.html');}if(!s||s==='saber')await saber();if(!s||s==='esferas')await esferas();if(!s||s==='historia')await historia();if(!s||s==='encargos')await encargos();if(!s||s==='lejos')await lejos();
   console.log(mal?mal+' fallo(s)':'Todo bien');process.exit(mal?1:0);})();

@@ -3355,9 +3355,16 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v530 (28/12) · Tebas: días buenos y malos, cartas y «¿Quién lo cuenta?»
+- Tres propuestas de `docs/investigacion_tebas.md` (1, 3 y 12) y dos correcciones: Merit habla ya del telar vertical (290t) y en la Historia (304t) la madre es tejedora y la vieja que da palmas, molinera (la lavandería profesional era de hombres: Robins, p. 120).
+- **`307t_dias.js`**: dieciocho días documentados (`TD`), con fecha y fuente (Erman; Budge, a partir de Sallier IV y BM 10474). Cada día del juego vale por seis del calendario; si en esos seis hay uno apuntado, sale (`tdHoy`). Los demás se dan por buenos. Sale al despertar (`tdDlg`) o como aviso corto si no se ha dormido; se puede hacer caso o no, sin castigo. Cambia lo que dicen los puestos y la gente (`p` de cada día) y está en el diario, en «Fiestas». `state.tv.dias`.
+- **`308t_cartas.js`**: Teti, barquero, en el muelle. Cuatro personas (`TCA`): tu hermana (texto propio de cada una de las ocho tierras, `TC_TIERRA`), Jaemope en Kubán, Nebnefer en Asuán y Tuya en Menfis; tres cartas de cada una. La respuesta tarda de 3 a 8 días (uno más si se escribe en día malo). Piden cosas; si se mandan, vuelve un regalo. Todo queda en el diario. `state.tv.cart`. Personas y noticias, inventadas; fórmulas, de Wente y del papiro Anastasi V.
+- **`309t_versiones.js`**: Userhat. Diez parejas (`VR`); de cada texto se pregunta qué quería su autor. Cinco piden haber leído antes una estela (`ve`). `state.tv.ver`. Los textos son resúmenes, no citas.
+- Prueba: `node herramientas/pruebas/tebas.js lejos`. Sin traducir (como el resto de Tebas).
+
 ## Investigación de Tebas (27/12, sin versión nueva)
 - `docs/investigacion_tebas.md`: hallazgos, 20 propuestas y bibliografía (dice qué se leyó y qué no). Pendiente de que se elijan; no se ha implementado nada.
-- Ampliada el 28/12 con pasajes de Kemp (ed. española) y Robins, en PDF aportados por quien dirige el proyecto (no están en el repositorio ni deben subirse). De Kitchen y McDowell solo hay reseñas. Hay dos frases del juego por corregir, sin tocar: el telar de Merit (290t) y las lavanderas de la Historia (304t, dos sitios).
+- Ampliada el 28/12 con pasajes de Kemp (ed. española) y Robins, en PDF aportados por quien dirige el proyecto (no están en el repositorio ni deben subirse). De Kitchen y McDowell solo hay reseñas. Las dos frases por corregir (telar de Merit, lavanderas de la Historia) se arreglaron en la v530.
 - Robot de misiones: `pil_oro` falló una vez en el servidor (no en local). Si algo aparta a la persona del sitio, ahora lo anota y vuelve; si sigue parada, el fallo dice a qué distancia está y si la misión esperaba.
 
 ## v529 (27/12) · Tebas, fase 5: la Historia, los encargos y el regreso

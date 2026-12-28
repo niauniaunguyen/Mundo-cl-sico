@@ -140,7 +140,7 @@ const STORY_TEBAS=[
     {choose:[['Alegrarte',[['','Una hermana. Que corre como una liebre, dibuja narices enormes y sabe perfectamente quién eres.']],'alegria'],['Enfadarte',[['','Veinte años mandando gatos, y ni una palabra de esto. Respiras hondo. Quizá sí lo decía, por detrás de alguna lasca, y nadie supo leerlo.']],'enfado']]}]},
    {obj:'Habla con Nodyemet, «la que sabe»',npc:'nodyemet',scene:[
     ['Nodyemet','Has tardado. No, no soy adivina: tienes su frente.'],
-    ['Nodyemet','Su mujer era lavandera. Reía mucho. Se nos murió hace seis años, con las fiebres del verano. Ese mismo año él empezó a tropezar con los escalones.'],
+    ['Nodyemet','Su mujer era tejedora. Reía mucho. Se nos murió hace seis años, con las fiebres del verano. Ese mismo año él empezó a tropezar con los escalones.'],
     ['Nodyemet','Después faltó un cincel. El cobre es del rey, ¿entiendes? Se pesa cuando se entrega y se pesa cuando se devuelve. Dijeron que lo había cogido Pashed. Y él no dijo ni que sí ni que no. Se quedó callado. Aquí, callarse suena muy fuerte.'],
     ['Nodyemet','Yo no creo que lo cogiera. Pero lo que yo crea no pesa en la balanza. Vete a ver al maestro de obras del Rameseo: por sus manos pasa todo el cobre de esta orilla.']]}],
   end:'Tienes una hermana, Iset. Su madre murió, y tu padre se marchó del pueblo con una acusación encima: un cincel de cobre que no apareció. No se defendió. ¿Por qué?',
@@ -268,7 +268,7 @@ const STORY_TEBAS=[
   actors:[tsAct('iset','place:casa_artesano',0,-8,0.1),tsAct('pash','place:casa_artesano',0,-5.5,3.1)],prep:tsMenuda,
   steps:[
    {obj:'Acompaña a tu padre al pueblo: habla con él junto a la casa del artesano',actor:'pash',h:7,scene:[
-    ['','La calle está llena. Nadie dice nada. Entonces una lavandera vieja empieza a dar palmas, y las palmas corren de puerta en puerta. El gato flaco se le restriega en las piernas como si se hubiera ido ayer.'],
+    ['','La calle está llena. Nadie dice nada. Entonces una molinera vieja empieza a dar palmas, y las palmas corren de puerta en puerta. El gato flaco se le restriega en las piernas como si se hubiera ido ayer.'],
     ['Pashed','Aquí hay una pared que dejé a medias. Está la figura cuadriculada, en rojo. Yo ya no la veo. Pero me la sé. Iset pondrá la mano, y tú contarás los cuadros.'],
     {who:'Pashed',ask:'Una figura de pie: de la planta del pie al nacimiento del pelo, ¿cuántos cuadros?',a:['Dieciocho','Diez','Los que quepan'],ok:'Dieciocho. Siempre dieciocho, sea un rey o un aguador. Por eso puedo dibujarlo sin verlo: los números no necesitan luz.',ko:'No, no. Es la primera cosa que se aprende aquí. Más de diez, y siempre los mismos.'},
     ['Pashed','Rodilla en el seis. Hombros en el dieciséis. Ahora una línea, sin levantar la mano. ¿Tiembla? No importa. Detrás viene otra.']]},

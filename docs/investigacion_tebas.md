@@ -59,7 +59,7 @@ Informe para decidir los próximos pasos del modo Tebas (año 30 de Ramsés II).
 
 **El vecindario mezclado.** Una lista ramésida de la orilla oeste da 155 casas en Maiunehes: sacerdotes, pescadores, sandaleros, lavanderos, policías y escribas puerta con puerta. La de El-Amarna es igual: casas grandes y pequeñas mezcladas (Kemp, pp. 387-389). La lista es posterior a nuestra fecha.
 
-### Dos frases del juego que conviene corregir
+### Dos frases del juego que conviene corregir (✅ corregidas en la v530)
 
 1. **El telar de Merit.** Dice que teje «en un telar en el suelo». Existía, pero desde mediados de la dinastía XVIII también se usaba el **telar vertical**, y en las casas de los obreros hay restos de él (Robins, p. 104). En las pinturas lo manejan sobre todo hombres. Bastaría con que Merit nombrara los dos.
 2. **Las lavanderas de la Historia.** Hay dos: la madre de Iset y una vecina. Robins dice que el lavado como oficio lo hacían hombres, también el servicio del pueblo de los artesanos (p. 120). Mejor tejedora o molinera.
@@ -79,11 +79,11 @@ Esfuerzo: ● pequeño, ●● medio, ●●● grande. Riesgo: posibilidad de e
 
 ### A. Vivir en Tebas
 
-**1. El calendario de cada mañana.** Al despertar, el día es bueno, malo o a medias, con su porqué mítico: «hoy hicieron las paces Horus y Seth». Cambia lo que hace la gente: en un día malo hay menos barcos, nadie canta y se venden más amuletos. No castiga a quien juega. *Por qué:* convierte los mitos en vida diaria. *Fuente:* Erman 351-352; papiros Sallier IV y El Cairo 86637. ●● · riesgo bajo.
+**1. El calendario de cada mañana.** ✅ *Hecha (v530).* Al despertar, el día es bueno, malo o a medias, con su porqué mítico: «hoy hicieron las paces Horus y Seth». Cambia lo que hace la gente: en un día malo hay menos barcos, nadie canta y se venden más amuletos. No castiga a quien juega. *Por qué:* convierte los mitos en vida diaria. *Fuente:* Erman 351-352; papiros Sallier IV y El Cairo 86637. ●● · riesgo bajo.
 
 **2. Aprender a hablar.** Al llegar solo se entienden palabras sueltas: parte del diálogo sale en egipcio y se va aclarando con unas cincuenta palabras que se aprenden usándolas. Habrá un ajuste para quitarlo. *Por qué:* es lo que más diferencia ser extranjero de ser turista, y hoy no existe. *Fuente:* Any. La pronunciación es convencional, y se avisa. ●●● · riesgo medio: no puede estorbar la lectura.
 
-**3. Cartas que van y vuelven.** Escribir a tu tierra o a gente del sur con las fórmulas reales, dárselas a un barquero y recibir respuesta días después, con encargos y noticias. *Por qué:* es la mejor fuente sobre la gente corriente y ya hay un escribiente de cartas en la calle. *Fuente:* Wente. ●● · bajo.
+**3. Cartas que van y vuelven.** ✅ *Hecha (v530).* Escribir a tu tierra o a gente del sur con las fórmulas reales, dárselas a un barquero y recibir respuesta días después, con encargos y noticias. *Por qué:* es la mejor fuente sobre la gente corriente y ya hay un escribiente de cartas en la calle. *Fuente:* Wente. ●● · bajo.
 
 **4. Un huerto propio.** Junto a la casa: cebollas, lechugas, lino y una higuera. Se riega con cigoñal y sigue la crecida. De noche, los árboles hablan, como en el poema. *Fuente:* Wente; Davies; canciones de Turín. ●● · bajo.
 
@@ -112,7 +112,7 @@ Esfuerzo: ● pequeño, ●● medio, ●●● grande. Riesgo: posibilidad de e
 
 *Fuente:* McDowell, *Jurisdiction*, a través de la reseña de López; Robins 70-72, 132-137. ●● · bajo.
 
-**12. ¿Quién lo cuenta?** Un cuaderno con diez parejas de versiones: Qadesh en el muro y lo que pasó después; el soldado según el escriba; el pozo según el rey. Se marca qué quería cada autor. *Por qué:* es lo más valioso para clase, y serviría luego a Atenas y Roma. *Fuente:* Murnane; Erman/Blackman 193-197; Breasted. ●● · bajo.
+**12. ¿Quién lo cuenta?** ✅ *Hecha (v530).* Un cuaderno con diez parejas de versiones: Qadesh en el muro y lo que pasó después; el soldado según el escriba; el pozo según el rey. Se marca qué quería cada autor. *Por qué:* es lo más valioso para clase, y serviría luego a Atenas y Roma. *Fuente:* Murnane; Erman/Blackman 193-197; Breasted. ●● · bajo.
 
 **13. Adónde va el pan del dios.** Seguir una hogaza: campo, granero, horno, altar, sacerdote, portero. Con las cuentas reales y una pregunta al final: ¿es un reparto justo? **Ojo con la cifra:** Erman da unos 3.220 panes diarios en Medinet Habu y Kemp 5.500, con 204 jarras de cerveza; hay que ir a la edición del calendario antes de poner una. Conviene añadir la renta del 30 % y el granero. *Fuente:* Kemp 243-250 y 261; Erman 277-278; Murnane, *United with Eternity*. ●● · bajo.
 
