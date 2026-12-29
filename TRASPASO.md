@@ -3355,6 +3355,18 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v544 · Caminos con riesgo en Roma y Tebas (tanda 4 de las 14 propuestas: más de la 1)
+
+- **`522_caminos_con_riesgo.js`** (`cmr`, `CMR`, partida en `state.cmr`, `?cmr=0`). Dos caminos por modo (`CMR_T`), hermanos del sendero del Licabeto. Roma: «El barrio quemado» (Campo de Marte tras el incendio del 80) y «La orilla del Tíber». Tebas: «El almuerzo del cantero» (de la aldea al Valle) y «Los diques del oeste».
+- Cada tramo tiene una manera segura y lenta y otra rápida con riesgo: `alto` (tablones, losas o diques con huecos / suelo que frena a la mitad), `isla`, `salta`, `caen`, `rueda`, `acequia`. Lo que se recoge está por el lado del riesgo.
+- **No toca el terreno:** `cmrSitios` busca en el recorrido ventanas llanas, rectas y con sitio, y reparte los tramos; todo se pone al empezar y se quita al acabar (`cmrQuita`; las plataformas vuelven al número de antes).
+- `cmrLimpia` quita las idas y vueltas que deja `rtoCamino` cuando un sitio intermedio está metido en un edificio. Los retos de 518 siguen usando el camino sin limpiar.
+- Se empieza hablando con quien lo propone (junto al primer sitio de cada camino) o desde «Retos». «Corriendo» (reloj y medalla) o «A mi ritmo» (sin reloj ni golpes; con «Persecuciones: ninguna», siempre).
+- El rótulo del barrio (`#zone`) no sale durante estas actividades: tapaba los avisos.
+- Tebas no tiene vista en tercera persona: allí se corre en primera.
+- **Fallo antiguo corregido (000 `slowLoop`):** las tareas lentas que no cabían en su turno se aplazaban 50 ms y perdían el orden; en un equipo lento algunas no llegaban a ejecutarse nunca (en Roma, con el navegador de pruebas: ni quien propone los caminos ni el corredor de los retos). Ahora conservan su turno.
+- Prueba: `cmrBot(id,seguro)`, `cmrReport()`. Un bot termina los cuatro por las dos maneras. Sin probar por una persona; tiempos de medalla a ojo sobre los del bot; sin medir en el mini-PC. Textos nuevos solo en castellano.
+
 ## v543 · Por la ciudad (tanda 3 de las 14 propuestas: 2, 6 y 7)
 
 - **`521_por_la_ciudad.js`** (`cdd` y `atj`, los tres modos, `?cdd=0`). Sale solo al andar entre casas (`cddCalles()`): «Aventura» cada 170-260 s de marcha (400-490 dentro de la Historia), «Viaje» cada 15-19 min, nunca en Clase.

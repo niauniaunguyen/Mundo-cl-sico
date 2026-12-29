@@ -12,7 +12,7 @@ function slowTick(fn,ms,name){const T={fn,ms:Math.max(100,ms||1000),name:name||(
   if(!SLOW.t)SLOW.t=setInterval(slowLoop,100);return T;}
 function slowLoop(){const now=performance.now();let done=0;
   const due=SLOW.L.filter(T=>T.next<=now).sort((a,b)=>a.next-b.next);
-  for(const T of due){if(done>=SLOW.max&&(done>=8||performance.now()-now>4)){T.next=now+50;continue;}const t0=performance.now();try{T.fn();}catch(e){T.err++;}const d=performance.now()-t0;T.n++;T.tot+=d;if(d>T.worst)T.worst=d;T.next=now+T.ms;done++;}}
+  for(const T of due){if(done>=SLOW.max&&(done>=8||performance.now()-now>4))break;/* las que no caben conservan su turno: la próxima vez pasan las primeras */const t0=performance.now();try{T.fn();}catch(e){T.err++;}const d=performance.now()-t0;T.n++;T.tot+=d;if(d>T.worst)T.worst=d;T.next=now+T.ms;done++;}}
 function slowReport(){return 'Planificador: '+SLOW.L.length+' tareas · '+SLOW.L.slice().sort((a,b)=>b.tot-a.tot).slice(0,8).map(T=>T.name+' '+(T.n?(T.tot/T.n).toFixed(2):'-')+' ms (máx '+T.worst.toFixed(1)+')'+(T.err?' ✗'+T.err:'')).join(' · ');}
 const GFH={L:[],inst:false,prof:false,frames:0};
 function gfHook(name,fn){GFH.L.push({name,fn,tot:0,n:0,err:0});if(!GFH.inst&&typeof gfTick==='function'){GFH.inst=true;const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);gfHooksRun(dt);return r;};}}
