@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-530 funciones ampliadas, 1133 capas.
+532 funciones ampliadas, 1137 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -86,6 +86,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `honParts` | `158_honra.js` | 3 | `276`:32 · `280`:247 · `281`:65 |
 | `int2Leave` | `204_puertas_a_interiores.js` | 3 | `254`:138 · `290`:94 · `336`:95 |
 | `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 3 | `341`:178 · `481`:65 · `514`:47 |
+| `jmDlg` | `211_jugar_mas.js` | 3 | `335`:104 · `520`:30 · `521`:138 |
 | `jpBuild2` | `324_inscripciones_y_atletismo.js` | 3 | `332`:178 · `334`:188 · `343`:205 |
 | `jump` | `042_entrada.js` | 3 | `174`:35 · `253`:43 · `337`:33 |
 | `leyTick` | `208_portal_de_las_leyendas.js` | 3 | `210`:103 · `237`:74 · `280`:225 |
@@ -146,7 +147,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `impTick` | `259_optimizacion.js` | 2 | `270`:18 · `339`:152 |
 | `infAct` | `072_misiones_finales_de_las_cualidades.js` | 2 | `085`:52 · `097`:98 |
 | `introStep2` | `147_presentacion.js` | 2 | `219`:201 · `516`:31 |
-| `jmDlg` | `211_jugar_mas.js` | 2 | `335`:104 · `520`:30 |
 | `jmEvTick` | `211_jugar_mas.js` | 2 | `514`:256 · `516`:91 |
 | `labelSprite` | `009_personas.js` | 2 | `279`:19 · `309`:67 |
 | `ldRun` | `899_empezar_y_carga.js` | 2 | `161`:28 · `508`:17 |
@@ -181,6 +181,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `swLand` | `105_mar_abierto.js` | 2 | `106`:81 · `288`:276 |
 | `swRow` | `105_mar_abierto.js` | 2 | `106`:97 · `288`:245 |
 | `terrainMat` | `036_acabado.js` | 2 | `273`:77 · `457`:69 |
+| `thfSpawn` | `174_movimiento_dinamico.js` | 2 | `180`:66 · `521`:116 |
 | `tutStart` | `049_discipulos.js` | 2 | `157`:87 · `227`:152 |
 | `vtProbe` | `168_saltar_muretes.js` | 2 | `174`:29 · `520`:25 |
 | `vtTick` | `168_saltar_muretes.js` | 2 | `174`:31 · `520`:26 |
@@ -190,6 +191,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `accSave` | `099_para_aprender_y_ensenar.js` | 1 | `154`:31 |
 | `accSpeak` | `099_para_aprender_y_ensenar.js` | 1 | `160`:15 |
 | `acroteria` | `008_edificios.js` | 1 | `265`:17 |
+| `acxHud` | `516_dos_ritmos_y_accion.js` | 1 | `521`:137 |
 | `addRiver` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `188`:62 |
 | `albPotter` | `329_albumes.js` | 1 | `332`:40 |
 | `amb2Setup` | `104_ambientacion_2.js` | 1 | `900`:318 |
@@ -403,6 +405,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `makeBeast` | `038_esferas_de_sueno.js` | 1 | `198`:25 |
 | `makePersonGLB` | `009_personas.js` | 1 | `241`:14 |
 | `mareShow` | `046_el_caballo.js` | 1 | `900`:344 |
+| `mejVer` | `520_mejoras.js` | 1 | `521`:138 |
 | `memfTick` | `320_memoria.js` | 1 | `458`:51 |
 | `metHTML` | `276_metas.js` | 1 | `281`:67 |
 | `metPromise` | `276_metas.js` | 1 | `510`:134 |
@@ -499,7 +502,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `swOwnerTalk` | `105_mar_abierto.js` | 1 | `111`:103 |
 | `termoPlus` | `069_delfos_y_las_termopilas_ampliados.js` | 1 | `900`:358 |
 | `terrainH0` | `001_terreno.js` | 1 | `001`:116 |
-| `thfSpawn` | `174_movimiento_dinamico.js` | 1 | `180`:66 |
 | `thfTick` | `174_movimiento_dinamico.js` | 1 | `179`:68 |
 | `toggleWings` | `047_dedalo_encerrado_en_su_propio.js` | 1 | `240`:65 |
 | `tpDecorate` | `113_templos_por_dentro.js` | 1 | `173`:36 |

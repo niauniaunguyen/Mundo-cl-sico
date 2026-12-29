@@ -529,5 +529,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `518_ritmo_y_retos.js` | 112 | CORRER CON RITMO Y RETOS CON MEDALLA (v541; propuestas 1, 4 y 12 de diversión) |
 | `519_peligros_del_camino.js` | 175 | PELIGROS DEL CAMINO (v542; propuestas 5, 8 y 13 de diversión) |
 | `520_mejoras.js` | 32 | MEJORAS QUE CAMBIAN CÓMO JUEGAS (v542; propuesta 11 de diversión) |
+| `521_por_la_ciudad.js` | 140 | POR LA CIUDAD (v543; propuestas 2, 6 y 7 de diversión) |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

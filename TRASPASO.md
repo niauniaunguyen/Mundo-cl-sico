@@ -3355,6 +3355,18 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v543 · Por la ciudad (tanda 3 de las 14 propuestas: 2, 6 y 7)
+
+- **`521_por_la_ciudad.js`** (`cdd` y `atj`, los tres modos, `?cdd=0`). Sale solo al andar entre casas (`cddCalles()`): «Aventura» cada 170-260 s de marcha (400-490 dentro de la Historia), «Viaje» cada 15-19 min, nunca en Clase.
+  - `ladron`: carrera por un camino de 95-250 m, con obstáculos (los de los retos, `rtoPone`) y gente que cruza y te frena. Sustituye al ladrón de 174 cuando hay calles; si no, sale el de antes.
+  - `lio`: te confunden con el ladrón. Dos perseguidores; a salvo en el altar (Atenas), la estatua del emperador (Roma) o el puesto de los medyai (Tebas). Truco nuevo `voces`.
+  - `corona` (de noche): dejar una corona en una puerta. Lo que ven los que vigilan se pinta en el suelo y lo cortan los muros (`cddCono`); correr se oye a 9 m; piedrecitas y sandalias fuera. A la tercera, se acaba.
+  - `sigue` (de día): seguir a alguien sin que te vea. Al pararse él, hay que quedarse quieto.
+  - Con «Persecuciones: ninguna» no salen `ladron` ni `lio`.
+- **Atajos** (`state.atj`, hasta 12): al salir bien, alguien te deja cruzar de patio en patio (45-95 m). Puerta con lámpara en cada punta; `E` para cruzar y `4` en plena actividad (en `lio`, cruzar es librarse). Se buscan solos cerca (`atjBusca`). Medido antes: las manzanas de las tres ciudades son abiertas, y cruzar una sola casa no ahorra nada; por eso cruzan varias.
+- `enmSitio` (517) prueba hasta seis sitios en vez de rendirse con el primero.
+- Probado con un bot: las cuatro pruebas en `atenas`, `roma` y `tebas`, saliendo bien y saliendo mal. **Sin probar por una persona**; dificultad a ojo; sin medir en el mini-PC. Textos nuevos solo en castellano.
+
 ## v542 · Peligros del camino y mejoras (tanda 2 de las 14 propuestas: 5, 8, 11 y 13)
 
 - **`519_peligros_del_camino.js`** (`pel`, los tres modos, `?pel=0`). Salen solos al andar por el campo: en «Aventura» cada 210-320 s de marcha (el doble dentro de la Historia), en «Viaje» cada 15-20 min, nunca en Clase.
