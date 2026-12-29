@@ -17,7 +17,7 @@ function ritTick(dt){const P=player;let ok=ui==='play';try{if(MOUNT.riding||FLY.
   // cuesta abajo, corriendo
   if(P.grounded&&v>8&&!RIT.air){const e=1.2,h=floorAt(P.x+GF.vx/v*e,P.z+GF.vz/v*e)-y;if(h<-0.13&&h>-1.2)RIT.R=Math.min(1,RIT.R+dt*0.16);}
   // un choque: de correr a casi nada en un instante
-  if(P.grounded&&RIT.v0>7&&v<RIT.v0*0.45&&RIT.R>0.1&&keys.w){RIT.R*=0.35;}
+  if(P.grounded&&RIT.v0>7&&v<RIT.v0*0.45&&RIT.R>0.1&&keys.w){if(!(typeof mejTiene==='function'&&mejTiene('sandalias')))RIT.R*=0.35;}
   RIT.v0+=(v-RIT.v0)*Math.min(1,dt*14);RIT.q=(RIT.q||0)-dt;if(RIT.q<0)RIT.R=Math.max(0,RIT.R-dt*(v>7?0.075:0.7));
   if(RIT.R>0.55&&v>9&&P.grounded&&typeof gf6Dust==='function'&&Math.random()<dt*9)try{gf6Dust(1,'#cdb791',0.4,0.5);}catch(e){}
   ritPinta();}

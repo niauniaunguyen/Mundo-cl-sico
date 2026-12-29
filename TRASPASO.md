@@ -3355,6 +3355,19 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v542 · Peligros del camino y mejoras (tanda 2 de las 14 propuestas: 5, 8, 11 y 13)
+
+- **`519_peligros_del_camino.js`** (`pel`, los tres modos, `?pel=0`). Salen solos al andar por el campo: en «Aventura» cada 210-320 s de marcha (el doble dentro de la Historia), en «Viaje» cada 15-20 min, nunca en Clase.
+  - Animales: `perros`, `embiste` (jabalí o toro), `lobos` (noche, Atenas y Roma), `hipo` (orilla del Nilo). Si alcanzan: caída, 1,7 s aturdido y una moneda menos. Con «Persecuciones: suaves», más lentos y sin perder nada; con «ninguna», no salen.
+  - Tiempo: `abrigo` (tormenta, nieve, ceniza cerca del Vesubio, arena en la orilla oeste de Tebas) y `crecida` (Tebas, en ajet): llegar a un refugio o a lo alto con el tiempo contado. Llegar tarde = 45 s más despacio (en la crecida, te recoge una barca).
+  - **Saber da ventaja:** siete trucos con su fuente (`sentarse`, `pan`, `tumbarse`, `trapo`, `fuego`, `orilla`, `tapar`) en `state.enm.t`. Quien no lo sabe elige entre dos; quien lo sabe ve solo el bueno. También los cuenta la gente de los encuentros.
+  - Prueba: `pelLanza(tipo,{pide:'ceniza'})`, `pelReport()`. Partida: `state.pel`.
+- **`520_mejoras.js`** (`mej`, `?mej=0`): sandalias que agarran (2 retos con plata), cuerda (6 encuentros; trepar hasta 3,8 m), manto (1 refugio) y cayado (3 animales). Página «Tu equipo» en el menú de Retos. Manto y cayado son los mismos del zurrón (097). **En Tebas ya se puede trepar** (hasta 2,4 m; con cuerda, 3,8). `mejDa(id)`, `mejReport()`, `state.mej`.
+- La tarjeta de subida de nivel (076) y el aviso del primer rayo (090) esperan a que acabe la persecución o el reto.
+- Los encuentros (517) aceptan terreno con algo más de cuesta: en las laderas del Ática casi nunca encontraban sitio.
+- Probado con un bot (`atenas`, `roma`, `tebas`): cada peligro, sin hacer nada (te alcanzan), huyendo y con el truco. **Sin probar por una persona**, ni medida la fluidez en el mini-PC. La dificultad es a ojo.
+- Textos nuevos solo en castellano.
+
 ## v541 · Diversión, tanda 1: dos ritmos, encuentros en marcha y retos
 
 - **516 `dos_ritmos_y_accion`** (los tres modos): «Aventura» o «Viaje» en la portada y en Ajustes (`state.rtm`), ajuste «Persecuciones» (`acxCaza()`: si/suave/no) y las piezas comunes de acción: `acxRuta` (camino por las calles, A* a trozos), `acxAnda`, `acxHud`, `ACX.act` (una actividad a la vez). `?acx=0`.

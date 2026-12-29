@@ -116,7 +116,7 @@ function enmMeta(E){if(typeof hmBeacon!=='function')return;try{const m=E.P[E.P.l
 
 // ---------------------------------------------------------------- cuándo sale uno
 // busca un sitio libre delante, a 18-32 m y a la misma altura más o menos, y al que se pueda llegar andando
-function enmSitio(r,cb){const a0=player.yaw+Math.PI,y=player.feet;for(let i=0;i<26;i++){const a=a0+(i%2?1:-1)*(i*0.045),d=18+(i*7.3)%14,x=player.x+Math.sin(a)*d,z=player.z+Math.cos(a)*d;if(!isFree(x,z,r)||Math.abs(floorAt(x,z)-y)>4)continue;const w=riverWater(x,z);if(w!==null)continue;let mal=false;const e=r+0.6;for(const q of[[e,0],[-e,0],[0,e],[0,-e]])if(Math.abs(floorAt(x+q[0],z+q[1])-floorAt(x,z))>0.7)mal=true;if(mal)continue;
+function enmSitio(r,cb){const a0=player.yaw+Math.PI,y=player.feet;for(let i=0;i<26;i++){const a=a0+(i%2?1:-1)*(i*0.045),d=18+(i*7.3)%14,x=player.x+Math.sin(a)*d,z=player.z+Math.cos(a)*d;if(!isFree(x,z,r)||Math.abs(floorAt(x,z)-y)>8)continue;const w=riverWater(x,z);if(w!==null)continue;let mal=false;const e=r+0.6;for(const q of[[e,0],[-e,0],[0,e],[0,-e]])if(Math.abs(floorAt(x+q[0],z+q[1])-floorAt(x,z))>1.1)mal=true;if(mal)continue;
     acxRuta(player.x,player.z,x,z,P=>cb(P&&acxLargo(P)<d*1.7?[x,z]:null),{max:900,cerca:3});return;}cb(null);}
 function enmLanza(k,ya){if(!ENM.on||!acxLibre()||ENM.bus)return false;const T=ENM_T[k];if(!T)return false;ENM.bus=1;enmSitio(T.r,q=>{ENM.bus=0;if(!q||!acxLibre()){ENM.t=Math.min(ENM.t,12);return;}if(ENM.res)enmLimpia(ENM.res);
     const E={id:k,t:0,o:[],msg:'',msgT:0,tick(dt){E.t+=dt;T.tick(E,dt);}};ACX.act=E;try{T.pon(E,q[0],q[1]);ENM.last=k;ENM.log.push(k);}catch(e){acxErr('encuentro '+k,e);for(const o of E.o)acxQuita(o);E.o=[];ACX.act=null;acxHud(null);}});return true;}
