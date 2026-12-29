@@ -3355,6 +3355,10 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v540 — El Iliso entero y la ceniza de Pompeya
+- **Iliso (052, `ilisoNace`)**: el trazado empezaba detrás de una loma de unos 25 m y `addRiver` cortaba allí el agua. Ahora nace al pie de la loma y corre junto al Liceo y el Olimpieion hasta el mar; más estrecho (3,6 m) y poco hondo, como dice su estela. Al sur del Olimpieion el trazado se metía dentro de la muralla: ahora la rodea por fuera (`outsideWalls`); la estela se queda donde estaba.
+- **Pompeya**: los montones de ceniza salían verdes porque 477 (Clitumno) usaba la clave `ash` de `OSTC` para el verde de los fresnos y pisaba el gris de 466. Los fresnos usan ahora `frax`. `OSTC` es una sola lista para todas las ciudades: antes de añadir una clave, buscarla.
+
 ## v539 — Estilo de dibujo en prueba: cuaderno en acuarela con contorno firme (515)
 - Pedido tras ver cinco estilos en imágenes fijas: la acuarela, con los contornos del estilo de tinta. Atenas y Roma con sus destinos; Tebas aún no. Apagado de fábrica.
 - Menú › Ajustes › «Estilo de dibujo (prueba)» (se recuerda en `nostos-estilo`), `?estilo=acuarela`, `?estilo=no`. Objeto `EAQ`, `eaqSet(bool)`, `eaqReport()`.

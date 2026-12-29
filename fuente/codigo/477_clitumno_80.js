@@ -57,7 +57,7 @@ if(CLI80.on){const f=defineSimple;defineSimple=function(I,o){const r=f.apply(thi
   if(!best||bd>60)return;best[best.length-1]=[ex,ez];const P=[];for(let i=0;i<best.length-1;i++){const a=best[i],b=best[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/12));for(let k=0;k<n;k++)P.push([I.x+lerp(a[0],b[0],k/n),I.z+lerp(a[1],b[1],k/n)]);}
   P.push([e[0],e[1]]);path.length=0;hs.length=0;for(const p of P){path.push(p);hs.push(terrainH(p[0],p[1]));}};}
 if(CLI80.on&&typeof MF!=='undefined'&&MF.clitumno)MF.clitumno.build=function(){};
-Object.assign(OSTC,{cyp:'#2e4a2c',pop:'#5d7a3c',ash:'#6f8c4c',coin:'#d8b04a',peb:'#cfc9bb',foam:'#eef6f4',field:OSTC.field||'#b9a865',grn:OSTC.grn||'#7d8f4a',
+Object.assign(OSTC,{cyp:'#2e4a2c',pop:'#5d7a3c',frax:'#6f8c4c',coin:'#d8b04a',peb:'#cfc9bb',foam:'#eef6f4',field:OSTC.field||'#b9a865',grn:OSTC.grn||'#7d8f4a',
   olv:OSTC.olv||'#6c7a4a',bark:OSTC.bark||'#5a4632',trav:OSTC.trav||'#e3dccb',mar:OSTC.mar||'#e8e3d8'});
 
 function cliSt(I,id,name,gr,text,lx,lz,src){try{mfStele(id,name,gr,text,lx,lz,I,src);CLI80.steles++;}catch(e){CLI80.err='estela '+id+': '+String(e.message||e).slice(0,80);}}
@@ -107,7 +107,7 @@ function cli80(I){if(!CLI80.on||CLI80.built||!I||I.id!=='clitumno'||MODE!=='roma
   // --- fresnos y álamos en las orillas
   {const r=CLI80.riv;if(r&&r.pts)for(let i=0;i<r.pts.length-1;i++){const a=r.pts[i],b=r.pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L;
     for(let t=4;t<L;t+=11)for(const s of[-1,1]){const x=a[0]+ux*t-uz*s*(16+rnd()*4),z=a[1]+uz*t+ux*s*(16+rnd()*4);if(!ostFree(x-I.x,z-I.z,2,2,1)||ostRoadD(x-I.x,z-I.z)<4||rnd()<0.25)continue;const y=terrainH(x,z);
-      if(rnd()<0.55){B.cy('bark',x,y+1.5,z,0.2,3);B.co('pop',x,y+7.5,z,1.3,10);}else{B.cy('bark',x,y+2,z,0.25,4);for(const[ox,oz,oy,rr]of[[0,0,6.4,2.2],[1.1,0.6,4.8,1.6],[-1,-0.7,5.2,1.7]])B.co('ash',x+ox,y+oy,z+oz,rr,3.4);}addCirc(x,z,0.3);}}}
+      if(rnd()<0.55){B.cy('bark',x,y+1.5,z,0.2,3);B.co('pop',x,y+7.5,z,1.3,10);}else{B.cy('bark',x,y+2,z,0.25,4);for(const[ox,oz,oy,rr]of[[0,0,6.4,2.2],[1.1,0.6,4.8,1.6],[-1,-0.7,5.2,1.7]])B.co('frax',x+ox,y+oy,z+oz,rr,3.4);}addCirc(x,z,0.3);}}}
   // --- los baños y la posada que da Hispellum
   {const[bx,bz]=P.bath,y=ostGY(X(bx),Z(bz),18,12);B.bx('pla',X(bx),y+2.6,Z(bz),18,5.2,12);B.bx('tile',X(bx),y+5.4,Z(bz),18.6,0.5,12.6);B.cy('pla',X(bx+5),y+5.8,Z(bz),3.6,1.2);B.co('pla',X(bx+5),y+7.2,Z(bz),3.6,1.6);
    B.cy('brk',X(bx-7.5),y+6.8,Z(bz-4.5),0.45,3);B.bx('dark',X(bx-9.03),y+1.6,Z(bz),0.06,3.2,2);for(let i=0;i<3;i++)B.bx('dark',X(bx-6+i*6),y+3.8,Z(bz+6.03),1.4,1,0.06);
