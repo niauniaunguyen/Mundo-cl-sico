@@ -32,6 +32,8 @@ function esnInit(){if(ESN.mat)return;
       ' gl_FragColor=vec4(clamp((lobe*(b+d+f+h)+e)/(4.0*lobe+1.0),0.0,1.0),1.0);}'].join('\n')});
   const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),ESN.mat);q.frustumCulled=false;ESN.sc=new THREE.Scene();ESN.sc.add(q);ESN.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);}
 {const R=renderer.render;renderer.render=function(sc,cam){
+  if(typeof EAQ!=='undefined'&&EAQ.on&&!ESN.busy&&sc===scene&&cam===camera&&renderer.getRenderTarget()===null){   // 515: el estilo de dibujo pone su propio pase final
+    ESN.busy=true;try{return eaqDraw(R,this,arguments);}catch(e){eaqErr(e);}finally{ESN.busy=false;}}
   if(!ESN.act||ESN.busy||sc!==scene||cam!==camera||renderer.getRenderTarget()!==null)return R.apply(this,arguments);
   try{esnInit();const v=renderer.getDrawingBufferSize(ESN.v),w=Math.max(1,Math.round(v.x*ESN.s)),h=Math.max(1,Math.round(v.y*ESN.s));
     if(!ESN.rt){ESN.rt=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});ESN.rt.texture.generateMipmaps=false;}

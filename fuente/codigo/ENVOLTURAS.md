@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-527 funciones ampliadas, 1117 capas.
+527 funciones ampliadas, 1118 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -21,10 +21,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 13 | `125`:39 · `222`:53 · `467`:68 · `468`:66 · `469`:57 · `470`:78 · `471`:62 · `473`:54 · `475`:62 · `476`:67 · `479`:94 · `504`:104 · `900`:412 |
 | `openDialog` | `015_dialogo.js` | 13 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:105 · `322`:33 · `335`:158 · `430`:73 · `507`:306 |
 | `defineRomaDests` | `028_roma.js` | 11 | `467`:61 · `468`:51 · `470`:60 · `473`:40 · `475`:49 · `476`:53 · `479`:79 · `487`:45 · `488`:50 · `489`:51 · `499`:43 |
+| `gmRight` | `121_menu_de_esc.js` | 11 | `134`:29 · `138`:40 · `148`:139 · `158`:40 · `166`:38 · `179`:73 · `180`:42 · `202`:74 · `276`:125 · `514`:258 · `515`:68 |
 | `updateSky` | `003_escena.js` | 11 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 · `333`:34 · `503`:25 |
 | `v2Spd` | `114_vida_2.js` | 11 | `174`:23 · `202`:59 · `254`:140 · `329`:53 · `334`:174 · `337`:37 · `338`:63 · `439`:91 · `440`:54 · `442`:108 · `514`:244 |
 | `accMenu` | `099_para_aprender_y_ensenar.js` | 10 | `148`:150 · `151`:78 · `180`:60 · `189`:34 · `191`:14 · `200`:58 · `274`:83 · `279`:98 · `386`:21 · `430`:33 |
-| `gmRight` | `121_menu_de_esc.js` | 10 | `134`:29 · `138`:40 · `148`:139 · `158`:40 · `166`:38 · `179`:73 · `180`:42 · `202`:74 · `276`:125 · `514`:258 |
 | `sail` | `016_viajes_en_barco.js` | 10 | `090`:99 · `091`:35 · `099`:113 · `151`:59 · `257`:35 · `260`:81 · `271`:55 · `421`:10 · `498`:81 · `501`:166 |
 | `bpMake` | `184_personajes_blender.js` | 9 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:79 · `233`:81 · `269`:40 · `308`:50 |
 | `dzReport` | `151_diez_ideas.js` | 9 | `154`:17 · `158`:43 · `162`:10 · `166`:44 · `169`:18 · `180`:27 · `192`:62 · `428`:105 · `510`:139 |
@@ -50,7 +50,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `regionName` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `082`:49 · `084`:9 · `105`:503 · `275`:63 · `900`:311 |
 | `toast` | `014_hud.js` | 5 | `120`:132 · `128`:68 · `173`:8 · `200`:37 · `226`:113 |
 | `applyFlats` | `001_terreno.js` | 4 | `146`:60 · `185`:64 · `508`:13 · `900`:367 |
-| `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:184 · `396`:34 · `400`:47 |
+| `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:184 · `396`:34 · `400`:49 |
 | `bpTick` | `184_personajes_blender.js` | 4 | `214`:119 · `217`:32 · `370`:53 · `405`:11 |
 | `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:33 · `273`:55 · `274`:35 · `900`:388 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:63 · `225`:221 · `232`:17 · `243`:17 |

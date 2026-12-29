@@ -95,7 +95,7 @@ function gfxBuild(){const W=innerWidth,H=innerHeight,pr=renderer.getPixelRatio()
   c.addPass(g);GFX.comp=c;GFX.bloom=b;GFX.grade=g;addEventListener('resize',()=>{if(GFX.comp){GFX.comp.setSize(innerWidth,innerHeight);}});}
 function gfxTick(){if(!GFX.grade)return;const h=clock.h,u=GFX.grade.uniforms,dawn=Math.max(0,1-Math.abs(h-6.8)/1.6),dusk=Math.max(0,1-Math.abs(h-18.2)/1.8),nt=h<5||h>20?1:h<6?(6-h):h>19?(h-19):0;
   u.warm.value=Math.min(1,dawn+dusk)*0.9;u.night.value=clamp(nt,0,1)*0.8;u.sat.value=1.16-u.night.value*0.28;GFX.bloom.strength=0.28+u.warm.value*0.22+(u.night.value>0.3?0.25:0);}
-function gfxRender(){if(typeof PH!=='undefined'&&PH.on&&typeof DOF!=='undefined'&&DOF.on&&DOF.comp){DOF.comp.render();return true;}if(GFX.on&&GFX.comp){gfxTick();GFX.comp.render();return true;}return false;}
+function gfxRender(){if(typeof EAQ!=='undefined'&&EAQ.on)return false;if(typeof PH!=='undefined'&&PH.on&&typeof DOF!=='undefined'&&DOF.on&&DOF.comp){DOF.comp.render();return true;}if(GFX.on&&GFX.comp){gfxTick();GFX.comp.render();return true;}return false;}
 function gfxLabel(){return 'Iluminación: '+(GFX.on?'realzada':'normal');}
 function gfxSet(on){try{localStorage.setItem('nostos-gfx',on?'on':'off');}catch(e){}if(!on){GFX.on=false;toast('Iluminación normal.');return;}
   toast('Cargando la iluminación realzada…');gfxLoad().then(()=>{GFX.on=true;toast('<span class="label">Iluminación realzada</span><br>Resplandor, color según la hora y viñeta. Si va lenta, desactívala en el menú.');try{gmRender();}catch(e){}}).catch(e=>{GFX.on=false;toast('No se ha podido cargar la iluminación realzada (¿sin conexión?).');});}

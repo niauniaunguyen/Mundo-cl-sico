@@ -3355,6 +3355,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v539 — Estilo de dibujo en prueba: cuaderno en acuarela con contorno firme (515)
+- Pedido tras ver cinco estilos en imágenes fijas: la acuarela, con los contornos del estilo de tinta. Atenas y Roma con sus destinos; Tebas aún no. Apagado de fábrica.
+- Menú › Ajustes › «Estilo de dibujo (prueba)» (se recuerda en `nostos-estilo`), `?estilo=acuarela`, `?estilo=no`. Objeto `EAQ`, `eaqSet(bool)`, `eaqReport()`.
+- Dos pases sobre la escena ya dibujada: Kuwahara a media resolución y, encima, aguada + papel + tinta sacada de la profundidad (segunda diferencia de 1/z). Las manchas van pegadas al mundo.
+- Ganchos: 400 (dentro de `renderer.render`; usa la resolución reducida de `ESN.s`) y 086 (`gfxRender` cede el paso: con la acuarela no hay «Iluminación realzada» ni desenfoque del modo foto).
+- El fondo lejano (404) sigue funcionando: escribe su profundidad y la línea la aprovecha. Lo transparente (agua, humo) no tiene profundidad y sale sin línea.
+- Sin probar: rendimiento en un equipo real. Los programas del navegador de pruebas no sirven para medirlo.
+
 ## v538 · El sendero del Licabeto: el primer camino de aventura (modo Atenas, prototipo)
 
 - Módulo nuevo `514_sendero_del_licabeto.js` (prefijo `lkb`, objeto `LKB`, partida en `state.lkb`, `?lkb=0` lo apaga). 1.250 m de la puerta este a un mirador del Licabeto. Referencia: el *Hércules* de PlayStation; un peligro por tramo y siempre avisado.

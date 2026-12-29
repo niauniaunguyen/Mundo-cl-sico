@@ -408,7 +408,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `397_orden_segun_quien_frena.js` | 20 | IDEAS DE JUEGOS (14/12) · K7: ORDEN DE DIBUJO SEGÚN QUIÉN FRENA |
 | `398_calima.js` | 23 | IDEAS DE JUEGOS (14/12) · K5: CALIMA CON LÍMITE DE DIBUJO (SOLO EN EL NIVEL BAJO) |
 | `399_lista_reutilizada.js` | 38 | IDEAS DE JUEGOS (14/12) · K2: LA LISTA DE DIBUJO SE REUTILIZA |
-| `400_escalado_nitido.js` | 50 | IDEAS DE JUEGOS (14/12) · K6: MENOS RESOLUCIÓN SIN QUE SE VEA BORROSO |
+| `400_escalado_nitido.js` | 52 | IDEAS DE JUEGOS (14/12) · K6: MENOS RESOLUCIÓN SIN QUE SE VEA BORROSO |
 | `401_gente_lejana_aparte.js` | 29 | IDEAS DE JUEGOS (14/12) · K1: LO LEJANO Y ESCONDIDO, FUERA DE LA ESCENA |
 | `402_fotos_de_lejos.js` | 87 | IDEAS DE JUEGOS (14/12) · K3 + K4: LO LEJANO EN «FOTOS DESDE 8 LADOS», EN UNA SOLA LLAMADA |
 | `403_tiempo_de_la_grafica.js` | 24 | IDEAS DE JUEGOS (14/12) · K10: MEDIR EL TIEMPO DE LA GRÁFICA DE VERDAD |
@@ -523,5 +523,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `512_creditos.js` | 9 | CRÉDITOS Y LICENCIAS (27/12) |
 | `513_tebas_candado.js` | 20 | TEBAS, LA TERCERA ÉPOCA: SU TARJETA Y SU CANDADO |
 | `514_sendero_del_licabeto.js` | 266 | EL SENDERO DEL LICABETO (v538): UN CAMINO PARA CORRER, SALTAR Y ESQUIVAR |
+| `515_acuarela.js` | 74 | ESTILO DE DIBUJO (29/12, prueba): CUADERNO EN ACUARELA CON CONTORNO FIRME |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
