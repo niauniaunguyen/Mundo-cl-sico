@@ -3365,6 +3365,7 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
 - Se empieza hablando con Licas junto a la puerta este, con el encargo «El pan de Mosco» del tablón (`lkb_sendero`) o desde el menú (Tab → «Sendero del Licabeto», que te lleva allí).
 - Terreno: el último paso de `bwSteps` pone `LKB.flat` y desde entonces `terrainH` lleva el rellano (`lkbH`); así no cambia el orden de `R()`. La malla cercana baja bajo el sendero y encima va una tira propia. `roadDist` cuenta el sendero como camino (hierba y matas) y `rkCliffs` no le pone rocas encima.
 - Mientras corres no saltan los encuentros del camino (211) ni la pregunta del pedagogo (092).
+- El robot de misiones (`misiones.js`) sube el sendero entero para completar el encargo (paso `lkb`).
 - Pruebas: `lkbBot('corre'|'sienta'|'pan'|'torpe', suave)` lo recorre solo; `lkbReport()`.
 - Visto y no tocado: el Iliso (052) se dibuja solo en su tramo alto; `addRiver` lo corta hacia (869, -465) y no llega al Liceo.
 - Textos nuevos sin traducir.

@@ -219,7 +219,7 @@ function lkbTick(dt){const S=LKB.S,K=LKB.K;if(!S)return;if(ui!=='play'){if(LKB.h
 const LKB_ORO=125,LKB_PLATA=170,LKB_MED=['','de bronce','de plata','de oro'];
 function lkbFin(){const S=LKB.S,z=lkbZ();S.fin=1;lkbHud();const t=S.t,med=S.soft?0:t<=LKB_ORO?3:t<=LKB_PLATA?2:1,rec=!S.soft&&(!z.best||t<z.best),n=S.n+S.fl2,up=Math.max(0,med-(z.med||0)),primera=!z.n;z.n=(z.n||0)+1;z.med=Math.max(z.med||0,med);z.fl=Math.max(z.fl||0,n);if(rec){z.best=Math.round(t*10)/10;z.p=S.rec.slice(0,900);}LKB.fin++;save();try{nlog('sendero_termina',(S.soft?'tranquilo':lkbT(t))+' · tomillo '+n+' · caídas '+S.caidas);}catch(e){}
   sfxLyre(330,[0,4,7,12,16],0.07,0.13);const pan=S.pane,caz=S.pill,odi=S.odi,soft=S.soft,bot=LKB.bot;LKB.ult={t,med,n,tot:LKB.fl.length,caidas:S.caidas,pill:S.pill,pane:S.pane,odi:!!odi};
-  const M=miAct&&miAct(),mine=M&&M.id==='lkb_sendero'&&miStep()&&miStep().k==='lkb';lkbStop();if(bot)return;
+  const M=miAct&&miAct(),mine=M&&M.id==='lkb_sendero'&&miStep()&&miStep().k==='lkb';lkbStop();if(bot){if(mine)setTimeout(miNext,250);return;}
   let h='<p>«'+(pan?'¡Pan! Llevo aquí arriba desde ayer.':'¿Y el pan? Ya me contarán los perros a qué sabía.')+' Siéntate: desde aquí se ve toda la ciudad».</p>';
   h+='<p><b>'+(soft?'Has subido a tu ritmo.':'Tiempo: '+lkbT(t)+' · corona '+LKB_MED[med]+(rec&&!primera?' · ¡tu mejor subida!':''))+'</b><br>Tomillo: '+n+' · caídas: '+S.caidas+(soft?'':med<3?' · para la corona '+LKB_MED[med+1]+': '+lkbT(med===2?LKB_ORO:LKB_PLATA):'')+'</p>';
   h+=odi?'<p><b>Sabías algo de Homero.</b> Al llegar a la choza del porquero Eumeo, los perros se lanzan sobre Odiseo. Él se sienta y suelta el bastón. Aun así lo salva Eumeo, que los echa a gritos y a pedradas.</p>'+hjSrc('Homero, Odisea XIV 29-38.')

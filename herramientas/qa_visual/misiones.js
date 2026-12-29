@@ -100,6 +100,12 @@ const DENTRO=`window.__mr=(()=>{
     if(s.mno){if(!R.mno){R.mno=1;await ev('MNO.bot=true;window.__spd=3');lim+=90000;}await W(500);continue;}
     if(R.mno===1){R.mno=2;await ev('window.__spd=1');}
     if(s.k==='mno'){await ev("mnoBot(miStep().act)");lim+=90000;await W(1500);continue;}
+    if(s.k==='lkb'){   // el sendero del Licabeto: el robot lo sube entero, con reloj propio y sin dibujar (a 2 imágenes por segundo tardaría más de diez minutos)
+      if(++rep>2)throw 'el sendero no se termina';lim+=120000;
+      const r=await ev(`(()=>{const pn=performance.now,ra=window.requestAnimationFrame,rr=renderer.render;let T=performance.now();const T0=T;performance.now=()=>T;window.requestAnimationFrame=()=>0;renderer.render=()=>{};let n=0;
+        try{lkbBot('corre',false);while(LKB.S&&n<9000){T+=33;frame(T);n++;}}finally{const x=T-pn.call(performance);renderer.render=rr;window.requestAnimationFrame=ra;performance.now=()=>pn.call(performance)+Math.max(0,x);keys.w=keys.run=false;LKB.bot=null;requestAnimationFrame(()=>frame(performance.now()));}
+        return n+' imágenes · '+(LKB.ult?lkbT(LKB.ult.t)+' · caídas '+LKB.ult.caidas:'sin llegar arriba');})()`);
+      R.nota='sendero: '+r;await W(1500);continue;}
     if(s.k==='count'){const nE=await ev("(()=>{let n=0;const s=miStep();for(const q of signObjs){if(s.val()-miz().c0>=s.n)break;if(!q.data||q.data.go||!q.data.greek||state.places.includes(q.data.id))continue;readSign(q);closeDialog();n++;}return n;})()");if(nE!=='0')R.nota='el robot abre '+nE+' estelas';await W(1500);if(++rep>4)throw 'el contador no llega';continue;}
     if(['quiz','num','order','pick','time','maze'].includes(s.k)){await W(400);s=await est();if(!s.ov&&!s.dlg&&!s.lv&&s.act===id&&['quiz','num','order','pick','time','maze'].includes(s.k)){R.recupera=(R.recupera||0)+1;if(++rep>6)throw 'la ventana del paso '+(s.st+1)+' no se abre';await ev('miBoard()');await W(200);await dlg('Seguir con la misión');await W(200);}continue;}
     // todas las visitas hechas y ningún aviso abierto (otro aviso tapó el último): el juego avanza solo en la vuelta siguiente; se le dan 6 s
