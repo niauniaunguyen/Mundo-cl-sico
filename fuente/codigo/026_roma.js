@@ -140,7 +140,7 @@ function bridge(z,xA,xB,w,wood){
   box(L,1.2,w,mat,0,top-0.6,0,g);for(const s of[-1,1]){box(L,1,0.5,mat,0,top+0.5,s*(w/2-0.25),g);addSeg(xA,z+s*(w/2-0.25),xB,z+s*(w/2-0.25),0.3);}
   addPlat(mx,z,L,w,0,top);
   const np=Math.max(2,Math.round(L/(wood?7:16)));for(let i=1;i<np;i++){const px=-L/2+i*L/np;box(wood?0.6:4,top+6,wood?w*0.8:w,mat,px,top/2-4,0,g);}
-  for(const[xe,sg]of[[xA,Math.sign(xA-xB)],[xB,Math.sign(xB-xA)]]){for(let k=1;k<=6;k++){const ex=xe+sg*k*2,t=top-k*0.35;if(t<romaH(ex,z)-0.2)break;addPlat(ex,z,2.1,w,0,t);box(2.1,1,w,mat,ex-mx,t-0.5,0,g);}}
+  for(const[xe,sg]of[[xA,Math.sign(xA-xB)],[xB,Math.sign(xB-xA)]]){for(let k=1;k<=12;k++){const ex=xe+sg*(k*2-1),t=top-k*0.35;if(t<Math.min(romaH(ex,z),terrainH(ex,z))-0.9)break;addPlat(ex,z,2.1,w,0,t);box(2.1,1,w,mat,ex-mx,t-0.5,0,g);}}
   footprints.push({x:mx,z,w:L,d:w,a:0,c:'#cfc3a8'});return g;
 }
 // candelabro de siete brazos (menorá), del botín de Jerusalén

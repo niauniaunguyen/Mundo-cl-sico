@@ -240,7 +240,7 @@ function lkbBot(k,soft){lkbStart(soft,true);LKB.bot=k||'corre';}
 
 // ---------------------------------------------------------------- enganches
 if(LKB.on){
-  {const f=bwSteps;bwSteps=function(){const L=f.apply(this,arguments);L.push(['senderoLicabeto',()=>{try{lkbBuild();}catch(e){lkbErr('construir',e);LKB.flat=false;LKB.P=null;}}]);return L;};}
+  {const f=bwSteps;bwSteps=function(){const L=f.apply(this,arguments);if(MODE!=='atenas'){LKB.on=false;return L;}L.push(['senderoLicabeto',()=>{try{lkbBuild();}catch(e){lkbErr('construir',e);LKB.flat=false;LKB.P=null;}}]);return L;};}
   {const f=v2Spd;v2Spd=function(){let k=f.apply(this,arguments);const S=LKB.S;if(S&&!S.fin){k*=1+0.25*S.R;if(S.aton>0)k*=0.12;else if(S.bz)k*=0.4;if(S.off>5.5&&S.s>LKB.K.pie&&GF6.slope>0.3&&player.feet-terrainH(player.x,player.z)<0.4)k*=0.42;}return k;};}   // monte a través, cuesta arriba, se va mucho más despacio
   gfHook('514_sendero_del_licabeto',function(dt){if(!LKB.P||!state)return;try{if(LKB.bot)lkbBotTick();lkbTick(dt);if(LKB.S||Math.hypot(player.x-640,player.z+850)<160)if(ui==='play')lkbPerros(dt);}catch(e){lkbErr('marcha',e);lkbStop();}});
   slowTick(()=>{if(!LKB.P||!state)return;if(ui!=='play'||LKB.S)return;const z=lkbZ(),d=Math.hypot(player.x-LKB.N.o.x,player.z-LKB.N.o.z);if(LKB.bk&&(d<8||d>330)){qjBeaconOff('lkb');LKB.bk=0;}if(!z.h&&!z.n&&d<230){z.h=1;if(d>8){qjBeacon('lkb',LKB.N.o.x,LKB.N.o.z,'#ffd27a');LKB.bk=1;}toast('<span class="label">Un sendero para correr</span><br>Junto a la puerta este, un cabrero busca a alguien rápido que suba al Licabeto. Busca la luz.');save();}},900,'sendero');
