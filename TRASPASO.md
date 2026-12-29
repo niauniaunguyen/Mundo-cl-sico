@@ -3355,6 +3355,20 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v538 · El sendero del Licabeto: el primer camino de aventura (modo Atenas, prototipo)
+
+- Módulo nuevo `514_sendero_del_licabeto.js` (prefijo `lkb`, objeto `LKB`, partida en `state.lkb`, `?lkb=0` lo apaga). 1.250 m de la puerta este a un mirador del Licabeto. Referencia: el *Hércules* de PlayStation; un peligro por tramo y siempre avisado.
+- Tramos: muretes y tronco → vado con piedras (arroyo nuevo, `LKB_RIO`) → perros del rebaño → piedras que ruedan → desprendimiento → dos atajos en los recodos y un barranco → última cuesta con todo mezclado → mirador. Cada obstáculo tiene una vuelta lenta y segura.
+- **Ritmo** (`S.R`, 0-1): correr sin tropezar y saltar limpio da hasta un 25 % más de velocidad (capa de `v2Spd`). En el sendero no se gasta aguante (`AGL.st=1`). Monte a través, cuesta arriba, ×0,42.
+- **Perros** (`LKB.dg`, estados guarda/avisa/caza/pan/come/calma): corren a 11,7 m/s y aprietan si te alejas (14,2). Se libra uno corriendo hasta el pie del monte, subiéndose a una peña, tirando el pan (tecla 2) o sentándose (tecla 1), como Odiseo ante los perros de Eumeo.
+- Dos maneras: «corriendo» (reloj, corona de oro ≤ 2:05, de plata ≤ 2:50, y sombra de tu mejor subida) y «a tu ritmo» (ni perros detrás ni piedras que tiren).
+- Se empieza hablando con Licas junto a la puerta este, con el encargo «El pan de Mosco» del tablón (`lkb_sendero`) o desde el menú (Tab → «Sendero del Licabeto», que te lleva allí).
+- Terreno: el último paso de `bwSteps` pone `LKB.flat` y desde entonces `terrainH` lleva el rellano (`lkbH`); así no cambia el orden de `R()`. La malla cercana baja bajo el sendero y encima va una tira propia. `roadDist` cuenta el sendero como camino (hierba y matas) y `rkCliffs` no le pone rocas encima.
+- Mientras corres no saltan los encuentros del camino (211) ni la pregunta del pedagogo (092).
+- Pruebas: `lkbBot('corre'|'sienta'|'pan'|'torpe', suave)` lo recorre solo; `lkbReport()`.
+- Visto y no tocado: el Iliso (052) se dibuja solo en su tramo alto; `addRiver` lo corta hacia (869, -465) y no llega al Liceo.
+- Textos nuevos sin traducir.
+
 ## v537 · Tebas: lecciones para clase
 - **Nuevo `fuente/tebas/429t_clase.js`:** 25 lecciones del modo Clase (5 de Historia, 5 de Mitología, 4 de Política, 5 de Cultura, 6 de Etimologías), en lugares que ya existían (Tebas, Menfis, Abidos, Asuán, Nubia, Biblos), con personas inventadas de la época. Lo posterior al 1250 a.C. solo lo dice la Narración. Las fuentes que no se consultaron para esto llevan «citado de memoria». Va numerado 429 porque necesita 414 y 428 cargados. Todo lo anterior a `//FICHAS-FIN` lo lee también `herramientas/fichas_clase.js`: ahí solo pueden ir llamadas a `clsAdd`.
 - **Motor común:** 162, 414 y 428 entran en Tebas (`modulos.txt`). La época sale de `CLS_EP` y `clsHere` compara con `MODE`. El informe y el panel conocen Tebas; `151t_informe.js` trae su `dzReport`/`dzDownload`.
