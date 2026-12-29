@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-532 funciones ampliadas, 1139 capas.
+533 funciones ampliadas, 1145 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -29,10 +29,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `bpMake` | `184_personajes_blender.js` | 9 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:79 · `233`:81 · `269`:40 · `308`:50 |
 | `dzReport` | `151_diez_ideas.js` | 9 | `154`:17 · `158`:43 · `162`:10 · `166`:44 · `169`:18 · `180`:27 · `192`:62 · `428`:105 · `510`:139 |
 | `bpKind` | `184_personajes_blender.js` | 8 | `196`:16 · `196`:41 · `196`:69 · `218`:11 · `233`:80 · `308`:41 · `322`:14 · `339`:84 |
+| `placeCamera` | `040_caballo.js` | 8 | `227`:117 · `337`:153 · `338`:43 · `414`:121 · `439`:145 · `440`:98 · `502`:67 · `523`:234 |
 | `readSign` | `015_dialogo.js` | 8 | `190`:53 · `192`:57 · `202`:62 · `492`:32 · `493`:29 · `494`:80 · `495`:82 · `497`:111 |
 | `renderOpts` | `015_dialogo.js` | 8 | `151`:23 · `166`:27 · `170`:37 · `175`:45 · `175`:79 · `335`:139 · `437`:86 · `507`:313 |
 | `interact` | `042_entrada.js` | 7 | `127`:138 · `168`:44 · `175`:64 · `248`:18 · `271`:20 · `338`:40 · `497`:110 |
-| `placeCamera` | `040_caballo.js` | 7 | `227`:117 · `337`:153 · `338`:43 · `414`:121 · `439`:145 · `440`:98 · `502`:67 |
 | `eduEntries` | `099_para_aprender_y_ensenar.js` | 6 | `100`:131 · `101`:71 · `102`:27 · `105`:504 · `106`:197 · `335`:183 |
 | `fareOf` | `016_viajes_en_barco.js` | 6 | `052`:509 · `090`:102 · `091`:52 · `097`:70 · `202`:60 · `235`:103 |
 | `gfTick` | `062_game_feel.js` | 6 | `000`:18 · `264`:115 · `274`:93 · `276`:137 · `280`:265 · `281`:76 |
@@ -58,6 +58,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `findFocus` | `042_entrada.js` | 4 | `218`:25 · `248`:16 · `338`:30 · `497`:106 |
 | `hbRender` | `087_la_barra_de_objetos_como.js` | 4 | `091`:57 · `097`:66 · `225`:217 · `450`:5 |
 | `islandBase` | `011_construccion_del_mundo.js` | 4 | `188`:29 · `282`:25 · `283`:13 · `460`:14 |
+| `jump` | `042_entrada.js` | 4 | `174`:35 · `253`:43 · `337`:33 · `523`:233 |
 | `legHurt` | `210_mas_leyendas.js` | 4 | `253`:30 · `254`:123 · `280`:209 · `290`:110 |
 | `makePerson` | `009_personas.js` | 4 | `116`:318 · `184`:12 · `186`:81 · `341`:92 |
 | `metActions` | `276_metas.js` | 4 | `280`:263 · `332`:158 · `334`:183 · `343`:191 |
@@ -88,7 +89,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 3 | `341`:178 · `481`:65 · `514`:47 |
 | `jmDlg` | `211_jugar_mas.js` | 3 | `335`:104 · `520`:30 · `521`:138 |
 | `jpBuild2` | `324_inscripciones_y_atletismo.js` | 3 | `332`:178 · `334`:188 · `343`:205 |
-| `jump` | `042_entrada.js` | 3 | `174`:35 · `253`:43 · `337`:33 |
 | `leyTick` | `208_portal_de_las_leyendas.js` | 3 | `210`:103 · `237`:74 · `280`:225 |
 | `mgPay` | `177_oficios.js` | 3 | `179`:39 · `211`:47 · `213`:108 |
 | `newDay` | `014_hud.js` | 3 | `090`:109 · `202`:61 · `337`:126 |
@@ -101,6 +101,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `qcSetup` | `082_canteras_y_pigmentos.js` | 3 | `349`:188 · `431`:32 · `900`:352 |
 | `rndMeasure` | `219_prueba_de_rendimiento.js` | 3 | `350`:35 · `435`:30 · `435`:32 |
 | `romaNPCs` | `030_roma.js` | 3 | `446`:69 · `447`:97 · `459`:241 |
+| `rtoMenu` | `518_ritmo_y_retos.js` | 3 | `520`:30 · `522`:164 · `523`:238 |
 | `swAction` | `105_mar_abierto.js` | 3 | `106`:93 · `288`:266 · `289`:174 |
 | `swTick` | `105_mar_abierto.js` | 3 | `106`:100 · `288`:264 · `289`:171 |
 | `temple` | `008_edificios.js` | 3 | `234`:24 · `272`:52 · `436`:43 |
@@ -114,6 +115,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `athensDecor` | `034_atenas.js` | 2 | `318`:87 · `900`:368 |
 | `atShow` | `085_mirar_con_atencion.js` | 2 | `100`:155 · `134`:26 |
 | `betterTrees` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `159`:60 · `183`:49 |
+| `boatExit` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `105`:500 · `523`:232 |
+| `boatTick` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `105`:499 · `523`:231 |
 | `buildAvatar` | `040_caballo.js` | 2 | `101`:52 · `900`:372 |
 | `buildDaedalus` | `047_dedalo_encerrado_en_su_propio.js` | 2 | `247`:42 · `900`:327 |
 | `buildGeoGR` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `125`:11 · `900`:373 |
@@ -175,7 +178,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `pvStart` | `322_personas_vivas.js` | 2 | `339`:54 · `345`:166 |
 | `rdAct` | `095_los_caminos_mas_vivos.js` | 2 | `095`:69 · `098`:81 |
 | `rndReport` | `219_prueba_de_rendimiento.js` | 2 | `348`:65 · `350`:48 |
-| `rtoMenu` | `518_ritmo_y_retos.js` | 2 | `520`:30 · `522`:164 |
 | `rwDiscover` | `077_game_feel_3.js` | 2 | `226`:119 · `337`:120 |
 | `sfxCoin` | `004_sonido_sintesis_sin_archivos.js` | 2 | `077`:24 · `337`:122 |
 | `spMenu` | `088_los_espiritus.js` | 2 | `090`:112 · `091`:54 |
@@ -213,8 +215,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `bark` | `015_dialogo.js` | 1 | `345`:336 |
 | `bioOf` | `222_biomas.js` | 1 | `466`:140 |
 | `birdMesh` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `242`:22 |
-| `boatExit` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:500 |
-| `boatTick` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `105`:499 |
 | `bp1Budget` | `269_figuras_optimizadas.js` | 1 | `321`:10 |
 | `bp1Convert` | `269_figuras_optimizadas.js` | 1 | `308`:53 |
 | `bp1Make` | `269_figuras_optimizadas.js` | 1 | `321`:20 |
@@ -261,6 +261,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `c21Rocks` | `218_correcciones_video_21_11.js` | 1 | `406`:15 |
 | `casaTravel` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `445`:139 |
 | `cb3Report` | `311_chromebook_3.js` | 1 | `311`:89 |
+| `circStart` | `175_actividades_dinamicas.js` | 1 | `523`:235 |
 | `clsEnd` | `414_modo_clase.js` | 1 | `428`:41 |
 | `clsScene` | `414_modo_clase.js` | 1 | `510`:32 |
 | `clsStart` | `414_modo_clase.js` | 1 | `428`:38 |

@@ -3355,6 +3355,16 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v545 (2026-12-29): las pruebas estrella (tanda 5; propuesta 9 de diversión)
+Módulo nuevo `523_pruebas_estrella.js` (común; también en el paquete de Tebas). Prefijo `esr`, objeto `ESR`, `state.esr`, `?esr=0`.
+- **Una por modo, con tres niveles, rivales, puesto, medalla y marca.** El nivel siguiente se abre llegando 1.º o 2.º. Se empieza por quien la propone, por el menú de retos o, en Roma, por el sitio de las cárceres del Circo.
+  - Atenas, *la carrera del apobátes* (Teógenes, en el Dípilon): el auriga conduce. Equilibrio con A y D, Espacio en la raya roja para saltar, A y D alternadas para correr, Espacio pasada la raya azul para subir, y el último trecho a pie hasta el pie del Eleusinion. Va por la Vía Panatenaica: `apoVia` busca el centro libre de la calle.
+  - Roma, *cuadrigas en el Circo Máximo* (Félix): conducción libre, el carro se abre en las curvas, látigo con aliento de los caballos, naufragio si se roza la meta o el muro (los mozos lo enderezan). Se elige facción. Sustituye a la carrera de 175 (`circStart.vieja`), que vuelve con `?esr=0`.
+  - Tebas, *la regata del Nilo* (Pentauret, en el puerto): Espacio al compás, timón, corriente hacia el norte, bancos de arena, paso entre postes. Es inventada, y el texto lo dice.
+- **Cómo va:** `BOAT.on` con `ESR.E`; mueve `boatTick`, mira `esrCam` y `jump()` es la acción. Cada carro son 6 mallas (`esrFunde` une las piezas del GLB en una con color por vértice); cada barca, 3. Con persecuciones suaves o apagadas, rivales más lentos, zonas más anchas y sin equilibrio.
+- **Prueba:** `esrBot(nivel, destreza)` corre una entera sin dibujar; `esrReport()`.
+- Sin probar: que lo juegue una persona y medirlo en el mini-PC. Los textos no están traducidos.
+
 ## v544 · Caminos con riesgo en Roma y Tebas (tanda 4 de las 14 propuestas: más de la 1)
 
 - **`522_caminos_con_riesgo.js`** (`cmr`, `CMR`, partida en `state.cmr`, `?cmr=0`). Dos caminos por modo (`CMR_T`), hermanos del sendero del Licabeto. Roma: «El barrio quemado» (Campo de Marte tras el incendio del 80) y «La orilla del Tíber». Tebas: «El almuerzo del cantero» (de la aldea al Valle) y «Los diques del oeste».
