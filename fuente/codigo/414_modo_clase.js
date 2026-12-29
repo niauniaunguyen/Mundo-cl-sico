@@ -31,11 +31,14 @@ const CLS_LOOK={
  liberto:{short:true,chiton:'#c9b48b',hair:'#5b4532',beard:true}};
 function clsAdd(ep,cat,arr){for(const l of arr){l.ep=ep;l.cat=cat;CLS.L.push(l);}}
 function clsZ(){if(!state.clase||typeof state.clase!=='object')state.clase={done:{}};state.clase.done=state.clase.done||{};return state.clase;}
-function clsHere(l){return l.ep===(MODE==='roma'?'roma':'atenas');}
+// las lecciones de Tebas (429t) van en su propio paquete: allí se ven solo las suyas
+const CLS_EP={atenas:'Atenas, 386 a.C.',roma:'Roma, año 80 d.C.',tebas:'Tebas, año 30 de Ramsés II'};
+function clsHere(l){return l.ep===MODE;}
 function clsAnchor(l){const p=PLACES.find(q=>q.id===l.at);return p?{x:p.x,z:p.z,name:p.name}:null;}
 function clsPlaceName(l){try{const a=clsAnchor(l);if(a)return a.name;}catch(e){}return '';}
 // ---- estilos
 function clsCSS(){if($('clsCSS'))return;const s=document.createElement('style');s.id='clsCSS';s.textContent=`
+body.clsVe #hud{visibility:hidden}
 #clsPick{position:fixed;inset:0;z-index:60;background:rgba(10,8,6,.9);color:#f1e8d8;overflow:auto;padding:max(16px,env(safe-area-inset-top)) 16px 24px}
 #clsPick .in{max-width:980px;margin:0 auto}
 #clsPick h2{font-family:var(--f-display,Georgia,serif);font-size:clamp(1.5rem,4vw,2.2rem);margin:6px 0 2px;letter-spacing:.04em}
@@ -64,9 +67,9 @@ function clsCSS(){if($('clsCSS'))return;const s=document.createElement('style');
 // ---- selector de lecciones
 function clsPick(){if(!CLS.on)return;if(ui!=='play'&&ui!=='clase')return;clsCSS();releasePointer();ui='clase';
   let d=$('clsPick');if(!d){d=document.createElement('div');d.id='clsPick';document.body.appendChild(d);}
-  const Z=clsZ(),ro=MODE==='roma',L=CLS.L.filter(l=>l.cat===CLS.tab);
+  const Z=clsZ(),L=CLS.L.filter(l=>l.cat===CLS.tab);
   const cnt=c=>{const A=CLS.L.filter(l=>l.cat===c);return A.filter(l=>Z.done[l.id]!==undefined).length+'/'+A.length;};
-  d.innerHTML='<div class="in"><h2>Clase · '+(ro?'Roma, año 80 d.C.':'Atenas, 386 a.C.')+'</h2><p class="sub">Elige una lección: te llevará a su escenario, con sus personajes. Al final hay unas preguntas y un resumen.</p>'+
+  d.innerHTML='<div class="in"><h2>Clase · '+CLS_EP[MODE]+'</h2><p class="sub">Elige una lección: te llevará a su escenario, con sus personajes. Al final hay unas preguntas y un resumen.</p>'+
     '<div class="tabs">'+CLS_CATS.map(c=>'<button data-c="'+c+'" class="'+(c===CLS.tab?'on':'')+'">'+c+' · '+cnt(c)+'</button>').join('')+'</div>'+
     '<div class="grid">'+L.map((l,i)=>{const here=clsHere(l),dn=Z.done[l.id];
       return '<button class="card" data-i="'+CLS.L.indexOf(l)+'"'+(here?'':' disabled')+'><span class="n">'+l.cat.toUpperCase()+' '+(i+1)+(dn!==undefined?'<span class="ok">✓ '+dn+'</span>':'')+'</span><b>'+l.t+'</b><span class="w">'+
@@ -102,7 +105,7 @@ function clsStart(l){const A=clsAnchor(l);clsPickClose();if(!A){toast('No encuen
 // ---- cinemática: tres planos alrededor del escenario, con rótulos (clic, Espacio o Esc para saltar)
 function clsShots(l){const s=l.cs||1,C=l.cine||[l.intro];const base=[[-40,34,16,-12,26,11],[25,18,6,55,14,4.5],[12,12,3.6,0,9,2.6]];
   return C.slice(0,3).map((cap,i)=>{const b=base[i]||base[2];return[b[0],b[1]*s,b[2]*s,b[3],b[4]*s,b[5]*s,Math.max(5.5,Math.min(11,cap.length*0.055)),cap];});}
-function clsCine(l,A){cineCSS();clsCSS();const d=document.createElement('div');d.id='cine';
+function clsCine(l,A){cineCSS();clsCSS();document.body.classList.add('clsVe');const d=document.createElement('div');d.id='cine';
   d.innerHTML='<div class="clsT"><small>'+l.cat+'</small><span>'+l.t+'</span></div><div class="cap"></div><div class="sk">'+(isTouch?'Toca para saltar':'Clic, Espacio o Esc para saltar')+'</div>';
   document.body.appendChild(d);requestAnimationFrame(()=>{d.classList.add('on');d.querySelector('.clsT').classList.add('on');});
   setTimeout(()=>{const t=d.querySelector('.clsT');if(t)t.classList.remove('on');},3800);
@@ -113,7 +116,7 @@ function clsCineCam(){const C=CLS.cine,now=performance.now(),dt=Math.min(0.1,C.l
   if(C.t>S[6]){C.i++;C.t=0;S=C.shots[C.i];if(!S){clsCineEnd();return;}clsCap(S[7]);}
   const k=sstep(Math.min(1,C.t/S[6])),a=(S[0]+(S[3]-S[0])*k)*Math.PI/180,r=S[1]+(S[4]-S[1])*k,y=S[2]+(S[5]-S[2])*k;
   const x=C.A.x+Math.sin(a)*r,z=C.A.z+Math.cos(a)*r;camera.position.set(x,Math.max(floorAt(x,z)+1.3,C.y+y),z);camera.lookAt(C.A.x,C.y+1.5,C.A.z+1.5);}
-function clsCineEnd(){const C=CLS.cine;if(!C)return;CLS.cine=null;const d=C.d;d.classList.remove('on');setTimeout(()=>d.remove(),500);ui='play';
+function clsCineEnd(){const C=CLS.cine;if(!C)return;CLS.cine=null;document.body.classList.remove('clsVe');const d=C.d;d.classList.remove('on');setTimeout(()=>d.remove(),500);ui='play';
   setTimeout(()=>clsScene(C.l),350);}
 {const f=placeCamera;placeCamera=function(){const r=f.apply(this,arguments);if(CLS.cine){try{clsCineCam();}catch(e){CLS.err=String(e&&e.message||e).slice(0,140);clsCineEnd();}}return r;};}
 // ---- la escena: diálogo con preguntas (la cámara de diálogo encuadra al primer personaje)
@@ -157,4 +160,4 @@ function startClase(){CLS.on=true;
 // botón en la pantalla de inicio (además del de la portada, en 147)
 try{const gs=$('goStory');if(gs&&!$('goClase')){const b=gs.cloneNode(true);b.id='goClase';b.textContent='Clase';b.title='Lecciones sueltas para el aula';b.onclick=startClase;gs.after(b);
   const sync=setInterval(()=>{const g=$('go');if(!g)return;b.disabled=g.disabled;if(!g.disabled)clearInterval(sync);},500);}}catch(e){}
-function clsReport(){const n={atenas:0,roma:0};for(const l of CLS.L)n[l.ep]++;return 'Modo Clase: '+CLS.L.length+' lecciones ('+n.atenas+' en Atenas, '+n.roma+' en Roma)'+(CLS.err?' · ERROR '+CLS.err:'');}
+function clsReport(){const n={atenas:0,roma:0,tebas:0};for(const l of CLS.L)n[l.ep]++;return 'Modo Clase: '+CLS.L.length+' lecciones ('+n.atenas+' en Atenas, '+n.roma+' en Roma)'+(CLS.err?' · ERROR '+CLS.err:'');}

@@ -66,7 +66,7 @@ function cdcMin(l){const A=cdcAsks(l);let n=0;const walk=L=>{for(const x of L||[
   return Math.max(5,Math.round((25+(l.intro?15:0)+n*14+A.length*30+40)/60+(A.length?1:0)));}
 function cdcFichaHTML(l){const A=cdcAsks(l),Z=cdcZ(),cast=(l.cast||[]).map(c=>cdcEsc(c[0])+' ('+cdcEsc(c[1])+')').join(', ');
   const nar=[];const walk=L=>{for(const x of L||[]){if(Array.isArray(x)&&x[0]==='')nar.push(x[1]);else if(x&&x.choose)for(const c of x.choose)walk(c[1]);}};walk(l.sc);
-  const ep=l.ep==='roma'?'Roma, año 80 d.C.':'Atenas, 386 a.C.',pl=clsHere(l)?clsPlaceName(l):'';
+  const ep=CLS_EP[l.ep],pl=clsHere(l)?clsPlaceName(l):'';
   const pre=Z.pre[l.id],post=Z.post[l.id];
   return '<div class="cdcF"><p style="margin:4px 0 10px;color:#e8b06a;letter-spacing:.08em;font-size:.85rem">'+cdcEsc(l.cat.toUpperCase())+' · '+ep+(pl?' · '+cdcEsc(pl):'')+'</p><h2 style="margin:0 0 8px;font-family:var(--f-display,Georgia,serif)">'+cdcEsc(l.t)+'</h2>'+
    '<p><b>Duración aproximada:</b> '+cdcMin(l)+' min de juego (más el debate). <b>Preguntas:</b> '+A.length+'.'+(cast?' <b>Personajes:</b> '+cast+'.':'')+'</p>'+
@@ -74,7 +74,7 @@ function cdcFichaHTML(l){const A=cdcAsks(l),Z=cdcZ(),cast=(l.cast||[]).map(c=>cd
    (A.length?'<h4>Al terminar, el alumnado sabrá responder</h4><ol>'+A.map(q=>'<li>'+cdcEsc(q.ask)+' <i>('+cdcEsc(q.a[0])+')</i></li>').join('')+'</ol>':'')+
    (nar.length?'<h4>Lo que cuenta la Narración (lo que hoy se sabe y los personajes no)</h4><ul>'+nar.map(t=>'<li>'+cdcEsc(t)+'</li>').join('')+'</ul>':'')+
    '<h4>Licencias</h4><p>Los personajes son gente inventada de la época, con nombres de entonces; lo que dicen se ajusta a las fuentes citadas, pero las conversaciones son recreaciones. '+
-   (l.ep==='roma'?'Todo ocurre en el año 80 d.C.: lo anterior se cuenta como recuerdo o tradición.':'Todo ocurre en el 386 a.C.: lo anterior se cuenta como recuerdo o tradición, y lo posterior solo lo dice la Narración.')+
+   (l.ep==='roma'?'Todo ocurre en el año 80 d.C.: lo anterior se cuenta como recuerdo o tradición.':l.ep==='tebas'?'Todo ocurre en el año 30 de Ramsés II, hacia el 1250 a.C.: lo anterior se cuenta como recuerdo o tradición, y lo posterior solo lo dice la Narración.':'Todo ocurre en el 386 a.C.: lo anterior se cuenta como recuerdo o tradición, y lo posterior solo lo dice la Narración.')+
    ' El escenario es una reconstrucción a escala de juego (las distancias entre lugares están acortadas). Más en el ensayo «Licencias históricas» de la biblioteca del juego.</p>'+
    '<h4>Para el debate</h4><ul>'+(CDC_DEB[l.cat]||CDC_DEB.Historia).map(t=>'<li>'+cdcEsc(t)+'</li>').join('')+'</ul>'+
    '<h4>Fuentes</h4><p>'+cdcEsc(l.src||'—')+'</p>'+
@@ -93,7 +93,7 @@ function cdcPrint(L){const w=window.open('','_blank');if(!w){toast('El navegador
       mk(CDC.fichas?'✓ Fichas para el docente':'Fichas para el docente',()=>{CDC.fichas=!CDC.fichas;clsPick();},CDC.fichas);
       mk('Informe para el docente',()=>{try{dzDownload();}catch(e){toast('No se pudo generar el informe.');}});
       sub.after(bar);}
-    if(CDC.fichas){const g=d.querySelector('.grid');if(g&&!d.querySelector('.cdcHint')){const p=document.createElement('p');p.className='sub cdcHint';p.innerHTML='Toca una lección para ver su ficha (también las de la otra época). <button style="font:inherit;background:none;border:none;color:#e8b06a;text-decoration:underline;cursor:pointer">Imprimir todas las de esta materia</button>';
+    if(CDC.fichas){const g=d.querySelector('.grid');if(g&&!d.querySelector('.cdcHint')){const p=document.createElement('p');p.className='sub cdcHint';p.innerHTML='Toca una lección para ver su ficha '+(MODE==='tebas'?'':'(también las de la otra época)')+'. <button style="font:inherit;background:none;border:none;color:#e8b06a;text-decoration:underline;cursor:pointer">Imprimir todas las de esta materia</button>';
         p.querySelector('button').onclick=()=>cdcPrint(CLS.L.filter(l=>l.cat===CLS.tab));g.before(p);}
       d.querySelectorAll('.card').forEach(b=>{b.disabled=false;b.onclick=()=>{const l=CLS.L[+b.dataset.i];if(l){clsPickClose();ui='clase';cdcFicha(l);}};});}
     else{const Z=cdcZ();d.querySelectorAll('.card').forEach(b=>{const l=CLS.L[+b.dataset.i],p=l&&Z.pre[l.id],q=l&&Z.post[l.id];if(p&&q){const s=b.querySelector('.ok');if(s)s.title='Antes '+p.ok+'/'+p.n+' · después '+q.ok+'/'+q.n;}});}

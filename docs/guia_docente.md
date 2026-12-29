@@ -56,6 +56,7 @@ En el menú (**Tab**) → **Panel del profesor**:
 
 - **Informe del alumno:** lecciones aprendidas, estelas leídas, capítulos completados, mapas visitados, esferas de sueño vistas, cualidades y logros. Se puede descargar como texto.
 - **Código de partida:** una línea de letras que resume el progreso. El alumno la copia y la entrega (en un formulario, en el aula virtual o en papel).
+- **Lecciones de Tebas:** el modo Tebas tiene sus propias lecciones cortas (25: Historia, Mitología, Política, Cultura y Etimologías), con la misma prueba previa, repaso, fichas e informe. Mientras el modo siga en construcción, solo se ven al abrir Tebas. No tiene el episodio completo.
 - **Hoja de la clase:** el profesor pega los códigos de todo el grupo (uno por línea, con el nombre delante si quiere: `Ana: código`) y obtiene una tabla, descargable como hoja de cálculo (CSV). Todo se calcula en el ordenador: no se envía nada a ningún servidor.
 - **Repaso:** cinco preguntas al azar de las lecciones aprendidas.
 - **Preguntas del profesor:** se pueden escribir preguntas propias, que aparecen en el repaso de ese ordenador.

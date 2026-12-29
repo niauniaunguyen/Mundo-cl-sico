@@ -3355,6 +3355,13 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v537 · Tebas: lecciones para clase
+- **Nuevo `fuente/tebas/429t_clase.js`:** 25 lecciones del modo Clase (5 de Historia, 5 de Mitología, 4 de Política, 5 de Cultura, 6 de Etimologías), en lugares que ya existían (Tebas, Menfis, Abidos, Asuán, Nubia, Biblos), con personas inventadas de la época. Lo posterior al 1250 a.C. solo lo dice la Narración. Las fuentes que no se consultaron para esto llevan «citado de memoria». Va numerado 429 porque necesita 414 y 428 cargados. Todo lo anterior a `//FICHAS-FIN` lo lee también `herramientas/fichas_clase.js`: ahí solo pueden ir llamadas a `clsAdd`.
+- **Motor común:** 162, 414 y 428 entran en Tebas (`modulos.txt`). La época sale de `CLS_EP` y `clsHere` compara con `MODE`. El informe y el panel conocen Tebas; `151t_informe.js` trae su `dzReport`/`dzDownload`.
+- **Arreglo en los tres modos:** durante la cinemática de una lección se oculta la interfaz (asomaban el minimapa y el recuadro de objetivos).
+- **Decisiones que quedan para el usuario:** quitar «en construcción» y si Clase debe saltarse el candado. **Pendiente en Tebas:** traducciones.
+- Prueba: `node herramientas/pruebas/tebas.js clase`.
+
 ## v536 · Tebas, fase 6: Biblos (último viaje)
 
 - `317t_biblos.js` (nuevo): región `tb_biblos`. Ciudad amurallada en un cabo, con el templo de la Señora y sus cuatro colosos (Montet), el patio de los obeliscos, la fuente, los pozos de los reyes, el palacio y la estela de Ramsés II; dos playas, el bosque de cedros arriba y el río rojo al sur.
