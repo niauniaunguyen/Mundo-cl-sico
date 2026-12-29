@@ -532,5 +532,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `521_por_la_ciudad.js` | 140 | POR LA CIUDAD (v543; propuestas 2, 6 y 7 de diversión) |
 | `522_caminos_con_riesgo.js` | 166 | CAMINOS CON RIESGO (v544; propuesta 1 de diversión, tanda 4): ROMA Y TEBAS |
 | `523_pruebas_estrella.js` | 241 | LAS PRUEBAS ESTRELLA (v545; propuesta 9 de diversión, tanda 5) |
+| `524_objetos_que_se_usan.js` | 245 | OBJETOS QUE SE USAN (v546; tanda 1 de los objetos)  ·  ?uso=0 lo apaga |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-533 funciones ampliadas, 1145 capas.
+537 funciones ampliadas, 1154 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -18,9 +18,9 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `gmDo` | `068_menu_del_juego.js` | 22 | `099`:149 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:235 · `220`:110 · `223`:18 · `227`:159 · `230`:96 · `232`:63 · `235`:114 · `350`:46 · `491`:54 · `492`:35 · `493`:34 · `495`:83 · `497`:115 · `498`:85 · `500`:123 · `506`:229 · `507`:304 |
 | `v2Spd` | `114_vida_2.js` | 15 | `174`:23 · `202`:59 · `254`:140 · `329`:53 · `334`:174 · `337`:37 · `338`:63 · `439`:91 · `440`:54 · `442`:108 · `514`:244 · `518`:26 · `519`:166 · `520`:29 · `522`:161 |
 | `defineSimple` | `012_escenarios_cuadrados.js` | 14 | `282`:14 · `460`:18 · `469`:40 · `471`:46 · `474`:42 · `477`:54 · `480`:60 · `481`:56 · `482`:51 · `483`:49 · `484`:47 · `485`:37 · `486`:45 · `900`:410 |
+| `gmRight` | `121_menu_de_esc.js` | 14 | `134`:29 · `138`:40 · `148`:139 · `158`:40 · `166`:38 · `179`:73 · `180`:42 · `202`:74 · `276`:125 · `514`:258 · `515`:68 · `516`:35 · `518`:110 · `524`:241 |
 | `atCands` | `085_mirar_con_atencion.js` | 13 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 · `504`:227 |
 | `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 13 | `125`:39 · `222`:53 · `467`:68 · `468`:66 · `469`:57 · `470`:78 · `471`:62 · `473`:54 · `475`:62 · `476`:67 · `479`:94 · `504`:104 · `900`:412 |
-| `gmRight` | `121_menu_de_esc.js` | 13 | `134`:29 · `138`:40 · `148`:139 · `158`:40 · `166`:38 · `179`:73 · `180`:42 · `202`:74 · `276`:125 · `514`:258 · `515`:68 · `516`:35 · `518`:110 |
 | `openDialog` | `015_dialogo.js` | 13 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:105 · `322`:33 · `335`:158 · `430`:73 · `507`:306 |
 | `defineRomaDests` | `028_roma.js` | 11 | `467`:61 · `468`:51 · `470`:60 · `473`:40 · `475`:49 · `476`:53 · `479`:79 · `487`:45 · `488`:50 · `489`:51 · `499`:43 |
 | `updateSky` | `003_escena.js` | 11 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 · `333`:34 · `503`:25 |
@@ -65,6 +65,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `personWalk` | `052_las_nueve_musas_mnemosine_y.js` | 4 | `129`:80 · `146`:162 · `184`:55 · `319`:36 |
 | `phShot` | `086_el_anfiteatro_flavio_por_dentro.js` | 4 | `211`:48 · `213`:113 · `230`:51 · `433`:80 |
 | `updateStats` | `014_hud.js` | 4 | `077`:78 · `199`:35 · `229`:55 · `276`:101 |
+| `updateTorch` | `040_caballo.js` | 4 | `090`:88 · `201`:57 · `202`:63 · `524`:128 |
 | `viajeHTML` | `134_tu_viaje_poco_a_poco.js` | 4 | `238`:35 · `494`:83 · `495`:85 · `506`:230 |
 | `wxSpeed` | `090_el_tiempo.js` | 4 | `091`:31 · `097`:69 · `298`:66 · `520`:28 |
 | `accApply` | `099_para_aprender_y_ensenar.js` | 3 | `189`:39 · `258`:17 · `309`:23 |
@@ -84,6 +85,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `frame` | `043_bucle.js` | 3 | `219`:9 · `359`:22 · `396`:15 |
 | `gdTick` | `115_rutinas_y_sonido_por_zonas.js` | 3 | `203`:73 · `206`:31 · `504`:173 |
 | `gsTick` | `128_gestos.js` | 3 | `128`:56 · `128`:110 · `129`:47 |
+| `heldModel` | `201_objeto_en_la_mano.js` | 3 | `205`:164 · `349`:60 · `524`:108 |
 | `honParts` | `158_honra.js` | 3 | `276`:32 · `280`:247 · `281`:65 |
 | `int2Leave` | `204_puertas_a_interiores.js` | 3 | `254`:138 · `290`:94 · `336`:95 |
 | `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 3 | `341`:178 · `481`:65 · `514`:47 |
@@ -92,6 +94,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `leyTick` | `208_portal_de_las_leyendas.js` | 3 | `210`:103 · `237`:74 · `280`:225 |
 | `mgPay` | `177_oficios.js` | 3 | `179`:39 · `211`:47 · `213`:108 |
 | `newDay` | `014_hud.js` | 3 | `090`:109 · `202`:61 · `337`:126 |
+| `npbAnim` | `186_caras_cuerpos_y_estatuas.js` | 3 | `279`:64 · `308`:37 · `524`:127 |
 | `openMap` | `020_plano.js` | 3 | `154`:12 · `343`:139 · `430`:74 |
 | `phToggle` | `086_el_anfiteatro_flavio_por_dentro.js` | 3 | `089`:37 · `134`:25 · `211`:114 |
 | `placeModules` | `005_modelos_de_blender.js` | 3 | `264`:88 · `342`:112 · `504`:105 |
@@ -109,7 +112,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `toggleTorch` | `040_caballo.js` | 3 | `090`:84 · `091`:8 · `491`:52 |
 | `treesGLB` | `005_modelos_de_blender.js` | 3 | `126`:11 · `155`:23 · `440`:101 |
 | `trPrice` | `099_para_aprender_y_ensenar.js` | 3 | `211`:52 · `257`:20 · `271`:16 |
-| `updateTorch` | `040_caballo.js` | 3 | `090`:88 · `201`:57 · `202`:63 |
 | `animal` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `093`:23 · `198`:26 |
 | `atDescOf` | `103_mirar_con_atencion.js` | 2 | `103`:33 · `103`:48 |
 | `athensDecor` | `034_atenas.js` | 2 | `318`:87 · `900`:368 |
@@ -143,10 +145,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `guideTarget` | `014_hud.js` | 2 | `205`:173 · `229`:54 |
 | `hbIcon` | `087_la_barra_de_objetos_como.js` | 2 | `097`:15 · `349`:59 |
 | `hbOdre` | `087_la_barra_de_objetos_como.js` | 2 | `090`:114 · `091`:29 |
+| `hbSelect` | `087_la_barra_de_objetos_como.js` | 2 | `218`:32 · `524`:236 |
 | `hbSetup` | `087_la_barra_de_objetos_como.js` | 2 | `120`:108 · `900`:340 |
 | `hbStrigil` | `087_la_barra_de_objetos_como.js` | 2 | `097`:71 · `440`:157 |
 | `hbTablilla` | `087_la_barra_de_objetos_como.js` | 2 | `091`:42 · `097`:100 |
-| `heldModel` | `201_objeto_en_la_mano.js` | 2 | `205`:164 · `349`:60 |
 | `impTick` | `259_optimizacion.js` | 2 | `270`:18 · `339`:152 |
 | `infAct` | `072_misiones_finales_de_las_cualidades.js` | 2 | `085`:52 · `097`:98 |
 | `introStep2` | `147_presentacion.js` | 2 | `219`:201 · `516`:31 |
@@ -168,7 +170,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `natSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 2 | `093`:228 · `900`:347 |
 | `netList` | `045_modo_libre_en_linea_hasta.js` | 2 | `171`:49 · `180`:53 |
 | `netPresence` | `045_modo_libre_en_linea_hasta.js` | 2 | `211`:117 · `213`:151 |
-| `npbAnim` | `186_caras_cuerpos_y_estatuas.js` | 2 | `279`:64 · `308`:37 |
 | `npbTick` | `186_caras_cuerpos_y_estatuas.js` | 2 | `279`:62 · `308`:31 |
 | `npcStep` | `120_el_oscuro.js` | 2 | `319`:37 · `366`:15 |
 | `pjGreet` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `129`:79 · `277`:25 |
@@ -350,9 +351,11 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `gsSet` | `128_gestos.js` | 1 | `128`:106 |
 | `hbAddCnt` | `097_el_zurron_y_los_objetos.js` | 1 | `338`:35 |
 | `hbBolsa` | `087_la_barra_de_objetos_como.js` | 1 | `097`:80 |
-| `hbSelect` | `087_la_barra_de_objetos_como.js` | 1 | `218`:32 |
+| `hbUse` | `087_la_barra_de_objetos_como.js` | 1 | `524`:237 |
 | `hdAct` | `084_el_hades_griego.js` | 1 | `097`:96 |
 | `hdSetup` | `084_el_hades_griego.js` | 1 | `900`:341 |
+| `heldUpdate` | `201_objeto_en_la_mano.js` | 1 | `524`:110 |
+| `heldWant` | `201_objeto_en_la_mano.js` | 1 | `524`:109 |
 | `hmBeacon` | `205_hermes_y_el_caduceo.js` | 1 | `229`:51 |
 | `hmClear` | `205_hermes_y_el_caduceo.js` | 1 | `229`:52 |
 | `honCheck` | `158_honra.js` | 1 | `160`:30 |
@@ -428,6 +431,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `o10Blocked` | `259_optimizacion.js` | 1 | `319`:48 |
 | `o8Tick` | `259_optimizacion.js` | 1 | `279`:70 |
 | `obFinish` | `157_llegada.js` | 1 | `276`:116 |
+| `objZurron` | `097_el_zurron_y_los_objetos.js` | 1 | `524`:240 |
 | `obSay` | `157_llegada.js` | 1 | `160`:18 |
 | `obStart` | `157_llegada.js` | 1 | `227`:151 |
 | `ofSetup` | `057_oficios.js` | 1 | `900`:348 |

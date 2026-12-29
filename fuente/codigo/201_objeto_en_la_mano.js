@@ -46,7 +46,7 @@ function heldUpdate(dt){const k=heldWant();HELD.t+=dt||0;
   if(k!==HELD.k){if(HELD.g)scene.remove(HELD.g);HELD.g=null;HELD.k=k;if(k){const m=heldModel(k);if(m){HELD.g=m;scene.add(m);}}}
   const g=HELD.g;if(!g)return;
   const bob=Math.sin(HELD.t*1.6)*0.006;
-  if(AVATAR.view3){const body=MOUNT.riding?AVATAR.rider:AVATAR.walk,arm=body&&body.visible!==false&&body.userData.arms&&body.userData.arms[1];
+  if(AVATAR.view3){const body=MOUNT.riding?AVATAR.rider:AVATAR.walk,arm=body&&body.visible!==false&&body.userData.arms&&body.userData.arms[typeof TORCH!=='undefined'&&TORCH.on?1:0];
     if(arm){arm.rotation.x=-0.6;body.updateMatrixWorld(true);_hv.set(0,-0.58,0.08);arm.localToWorld(_hv);g.position.copy(_hv);g.rotation.set(0,player.yaw,0);g.rotateX(-0.4);g.scale.setScalar(1);heldHand(g,false);}
     else{const fx=-Math.sin(player.yaw),fz=-Math.cos(player.yaw),rx=Math.cos(player.yaw),rz=-Math.sin(player.yaw);g.position.set(player.x+rx*0.32+fx*0.3,player.feet+(MOUNT.riding?2.2:1.15),player.z+rz*0.32+fz*0.3);g.rotation.set(0,player.yaw,0);}}
   else{camera.updateMatrixWorld();_hv.set(0.36,-0.3+bob,-0.6);camera.localToWorld(_hv);g.position.copy(_hv);g.quaternion.copy(camera.quaternion);g.rotateY(-0.45);g.rotateX(0.25);g.scale.setScalar(0.7);heldHand(g,true);}}   // en la esquina de abajo, sujeto con la mano (antes flotaba en medio de la vista)

@@ -3355,6 +3355,18 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v546 (2026-12-29): objetos que se usan (tanda 1 de los objetos)
+Módulo nuevo `524_objetos_que_se_usan.js` (Atenas y Roma). Prefijo `uso`, objeto `USO`, `state.uso`, `?uso=0`. La tanda 6 de diversión (acción en la Historia) queda aplazada: la Historia se va a rehacer.
+- **Señales de luz** donde sirve cada objeto (haz, halo e icono; seis como mucho, cuatro en equipos modestos). Lo que no llevas sale tenue y dice qué es. Ajustes: todas / solo lo que llevo / ninguna. Los sitios los reúne `usoMira()` cada 0,8 s.
+- **R usa lo que toca** aunque no sea el objeto elegido; si se acaba de elegir otro a mano (4 s), manda ese. Botón `#usoP` (se puede tocar en el móvil). Lejos de su sitio, R enciende la columna de luz de 092 sobre el más cercano.
+- **En la mano:** modelos para los 17 objetos que no tenían, y un gesto al usarlos (`usoGesto`: vierte, eleva, golpea, agita). Partículas propias (`usoFx`: agua, fuego, notas, flores, oro, polvo).
+- **Usos nuevos:** altares con leña junto a los templos (arden hasta el día siguiente; encenderlos todos da premio), sombrero y capa que se ven puestos, cayado y siringa que traen el rebaño, lira en la plaza (la gente se para y mira), piedra de la honda que vuela y cae, copiar la inscripción (y leerla), torta que devuelve el aliento. Las opciones «★» de 298 se lanzan también con R.
+- El zurrón dice para qué sirve lo que ya llevas.
+- Los objetos y la antorcha van en la mano derecha (`arms[0]`); iban en la izquierda, que en Atenas queda bajo el manto y parecían flotar.
+- **Fallo antiguo corregido (097):** Caronte y Cerbero se quedaban con el óbolo o la torta aunque todavía no te dejaran pasar.
+- Pendiente (tandas 2 a 4): objetos que abren caminos, combinaciones, Tebas y escondites.
+- De cerca, la figura de piezas se cambia por el modelo con huesos (186, `npbHold`): `usoHuesos/usoBrazo` levantan su brazo derecho, ponen el objeto o la antorcha en la palma y colocan el pétaso y la capa sobre su cabeza y hombros. Sin eso, a los pocos segundos los objetos flotaban y las prendas no se veían.
+
 ## v545 (2026-12-29): las pruebas estrella (tanda 5; propuesta 9 de diversión)
 Módulo nuevo `523_pruebas_estrella.js` (común; también en el paquete de Tebas). Prefijo `esr`, objeto `ESR`, `state.esr`, `?esr=0`.
 - **Una por modo, con tres niveles, rivales, puesto, medalla y marca.** El nivel siguiente se abre llegando 1.º o 2.º. Se empieza por quien la propone, por el menú de retos o, en Roma, por el sitio de las cárceres del Circo.
