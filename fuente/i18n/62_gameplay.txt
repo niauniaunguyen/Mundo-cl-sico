@@ -1,0 +1,4875 @@
+@f06516f9
+Ritme de la partida
+Game pace
+
+@e598b79b
+<span class="rl">Ritme</span>
+<span class="rl">Pace</span>
+
+@265e882d
+més acció pel camí, textos curts
+more action along the way, short texts
+
+@88d88803
+amb calma, textos complets
+unhurried, full texts
+
+@2c4f915f
+"Ritme: "
+"Pace: "
+
+@17e3bf07
+més trobades pel camí i textos curts
+more encounters along the way and short texts
+
+@08cb4c23
+"Persecucions: "
+"Chases: "
+
+@3725707b
+curses, animals i lladres; suaus: més lentes i sense perdre res
+races, animals and thieves; gentle: slower, and you lose nothing
+
+@464b1d02
+Llegeix més ▾
+Read more ▾
+
+@1771d620
+Llegeix menys ▴
+Read less ▴
+
+@8ab68072
+botó
+button
+
+@7f284c52
+<span class="label">Una altra vegada serà</span><br>
+<span class="label">Better luck next time</span><br>
+
+@6fc26ec9
+Un traginer
+A porter
+
+@ddd9383f
+Ei, tu! La roda s'ha ficat a la rodera. Em dones un cop de mà per darrere?
+Hey, you! The wheel's stuck in the rut. Give me a hand from behind?
+
+@35a444d4
+Ei! Se m'ha encallat la roda. Empenys tu des de darrere?
+Hey! My wheel's stuck fast. Will you push from behind?
+
+@47451008
+Ei, tu! La pedra no vol caminar. Empenys des de darrere?
+Hey, you! The stone won't budge. Will you push from behind?
+
+@6659cc06
+Ajudar pel camí
+Help along the way
+
+@44fa5007
+A fora!
+It's out!
+
+@70b1089e
+«Que Hermes et guardi el camí!» Et dona un òbol i unes olives.
+“May Hermes watch over your road!” They give you an obol and some olives.
+
+@6a2f8923
+«Que Mercuri t'ho pagui!» De moment et paga ell.
+“May Mercury repay you!” For now, they do it themselves.
+
+@749c78d6
+«Vida, salut i força per a tu!» Et passa un grapat de gra.
+“Life, health and strength to you!” They hand you a fistful of grain.
+
+@b0262a63
+Un pal sota la roda aixeca molt amb poca força. Del perquè se n'ocuparà el segle següent una obra atribuïda a Aristòtil, <i>Mecànica</i>.
+A pole under the wheel lifts a lot with little effort. The reason will be explored in the next century in a work attributed to Aristotle, the <i>Mechanics</i>.
+
+@408ac1ee
+La palanca aixeca molt de pes amb poca força: ho explica Vitruvi (X 3).
+A lever lifts a great weight with little effort, as Vitruvius explains (X 3).
+
+@361b7d69
+A la tomba de Djehutihotep, segles abans de Ramsès, un home aboca líquid davant del trineu que porta una estàtua enorme. El 2014 es va mesurar: amb la sorra humida n'hi ha prou amb la meitat de força.
+In the tomb of Djehutihotep, centuries before Ramesses, a man pours liquid in front of the sledge carrying a huge statue. In 2014 it was measured: on damp sand, half the force is enough.
+
+@99dce1da
+Les roderes podien ser una ajuda: al <i>diolkos</i> de Corint guiaven les plataformes que duien els vaixells per terra d'un mar a l'altre.
+Ruts could be a help: on the <i>diolkos</i> of Corinth they guided the platforms that carried ships overland from one sea to the other.
+
+@567f9a11
+Dins de Roma, els carros de càrrega només podien circular de nit, tret d'excepcions (Taula d'Heraclea 56-61). Per això els veus fora.
+Inside Rome, goods carts could only travel at night, with some exceptions (Table of Heraclea 56-61). That is why you see them outside.
+
+@0512c0a7
+Gairebé no hi havia carros de càrrega: les pedres anaven en trineu, i el que pesava de debò, en vaixell.
+There were hardly any goods carts: stones went by sledge, and the really heavy things by boat.
+
+@8bea50c7
+El carreter es queda esperant algú amb més paciència.
+The carter stays there, waiting for someone more patient.
+
+@e6c6dc50
+Ja surt!
+Here it comes!
+
+@428a11fa
+Una altra!
+Again!
+
+@a0c737ee
+Gairebé, gairebé!
+Nearly there!
+
+@8a975309
+"Encara no: empeny quan "
+"Not yet: push when "
+
+@0f3a41c6
+estirin ells
+they pull
+
+@120d7768
+estiri l'ase
+the donkey pulls
+
+@635c0cce
+Fer palanca amb un pal
+Use a pole as a lever
+
+@a8f05cd3
+Tirar aigua davant del trineu
+Pour water in front of the sledge
+
+@b072e393
+Fiques un pal llarg sota l'eix. Ara cada empenta val per dues.
+You wedge a long pole under the axle. Now every push counts double.
+
+@5d052d17
+La sorra mullada ja no s'amuntega al davant. Cada empenta val per dues.
+The wet sand no longer piles up in front. Every push counts double.
+
+@efd98141
+Empeny al compàs
+Push in time
+
+@ced6051a
+Posa't darrere, a empènyer.
+Get behind it and push.
+
+@cbbc0ae3
+La mestressa de l'oca
+The goose's owner
+
+@ba9e5ee9
+Un pastor
+A shepherd
+
+@01fcaa1b
+L'oca! Que se m'escapa l'oca! Porta-me-la cap aquí
+My goose! My goose is getting away! Bring her this way
+
+@8fe3895e
+Aquesta cabra és meva! No l'empaitis: envolta-la i empeny-la cap a mi
+That goat's mine! Don't chase it: go round and drive it towards me
+
+@c19fa482
+L'oca s'ha ficat en un pati. Ja la traurà el veí.
+The goose has got into a courtyard. The neighbour will shoo her out.
+
+@dcf05a67
+La cabra s'ha enfilat a un penyal. Baixarà quan tingui gana.
+The goat has climbed a crag. It will come down when it's hungry.
+
+@04f7f676
+Saber portar un animal
+Know how to lead an animal
+
+@84517daf
+Tornar un animal
+Return an animal
+
+@b8d86e09
+L'oca, a casa
+The goose, home again
+
+@4b245074
+La cabra, amb les altres
+The goat, back with the others
+
+@55ea52d8
+«Lladre de gra! Aquesta nit dorms lligada». A tu et dona les gràcies i alguna cosa per l'estona.
+“Grain thief! You're sleeping tied up tonight.” You get thanks, and a little something for your time.
+
+@fc4f5528
+«Has nascut per a això». Et dona alguna cosa per l'estona, i un tros de formatge.
+“You were born for this.” You get a little something for your time, and a piece of cheese.
+
+@da177416
+A les tombes de Tebes es veuen els pagesos portant així les oques al recompte, de vegades a milers.
+In the tombs of Thebes you can see farmers bringing geese to be counted like this, sometimes by the thousand.
+
+@80b8695a
+"«Com els que porten el bestiar famolenc agitant al davant una branca verda»: "
+"“Like those who lead hungry cattle by waving a green branch before them”: "
+
+@be96cded
+ho escriurà Plató d'aquí a uns anys
+Plato will write it a few years from now
+
+@7b32f120
+ho va escriure Plató
+Plato wrote it
+
+@50c7b1bc
+" (<i>Fedre</i> 230d)."
+" (<i>Phaedrus</i> 230d)."
+
+@afa6f3c9
+Als oliverars no les hi deixen entrar: es mengen els brots.
+They aren't allowed into the olive groves: they eat the shoots.
+
+@d0aec816
+Al Capitoli hi ha oques de Juno: els seus crits van avisar de l'assalt dels gals (Livi V 47).
+On the Capitol there are geese sacred to Juno: their honking warned of the Gauls' attack (Livy V 47).
+
+@0e984b69
+En Virgili, un pastor no s'atreveix a apostar una cabra: a casa les hi compten dues vegades al dia (<i>Bucòliques</i> III 32-34).
+In Virgil, a shepherd doesn't dare to bet a goat: at home they count them twice a day (<i>Eclogues</i> III 32-34).
+
+@da79e687
+L'escriba comptava les oques una per una. L'oca, a més, és un animal d'Amon.
+The scribe counted the geese one by one. The goose, moreover, is an animal of Amun.
+
+@82e63a68
+Ensenyar-li un grapat de gra
+Show her a handful of grain
+
+@2a4a70cf
+Arrencar una branca verda i ensenyar-la-hi
+Break off a green branch and show it
+
+@ade301cb
+L'oca estira el coll. Ara et segueix: ves cap a la seva mestressa.
+The goose stretches her neck. Now she follows you: head for her owner.
+
+@09ceef21
+La cabra dreça les orelles. Ara et segueix: ves cap al pastor.
+The goat pricks up its ears. Now it follows you: head for the shepherd.
+
+@ba731a14
+L'oca escapada
+The runaway goose
+
+@fbb3d857
+La cabra escapada
+The runaway goat
+
+@f0a0aaec
+Fuig de tu: posa't darrere.
+It runs from you: get behind it.
+
+@05bcdb56
+Un missatger
+A messenger
+
+@6d69b15f
+Un corredor
+A runner
+
+@1dfefbd7
+Tu corres o només passeges? Et faig una cursa fins a la llum
+Do you run or just stroll? Race you to the light
+
+@76e480e0
+Tens cames, amic? Una cursa fins a la llum
+Got legs, friend? A race to the light
+
+@1694572c
+Tu corres, estranger? Fins a la llum, i que guanyi el millor
+Do you run, stranger? To the light, and may the best one win
+
+@1c56cc74
+Vinga!
+Let's go!
+
+@9801a5b9
+Fins a la llum
+To the light
+
+@60fabebe
+Guanyar un missatger
+Beat a messenger
+
+@171a065d
+Has guanyat!
+You win!
+
+@1b740952
+"Li treus "
+"You finish "
+
+@60da78e1
+" metres. «"
+" metres ahead. “"
+
+@b7c42174
+És que avui ja porto dos encàrrecs
+I've already run two errands today
+
+@dc7ce582
+Porto la bossa plena, no val
+My bag's full, that doesn't count
+
+@5a173b8c
+La pròxima, costa amunt
+Next time, uphill
+
+@c8a54d38
+», diu sense alè.
+,” they pant.
+
+@09f77c74
+Els corredors d'un dia, els <i>hemerodromoi</i>, portaven els missatges a peu. Filípides va anar així a Esparta abans de Marató i hi va arribar l'endemà (Heròdot VI 105-106).
+Day-runners, the <i>hemerodromoi</i>, carried messages on foot. Philippides ran to Sparta this way before Marathon and arrived the next day (Herodotus VI 105-106).
+
+@9509b548
+Els rics tenien els seus propis missatgers, els <i>tabellarii</i>. El correu de l'emperador anava amb cavalls i carros, de posta en posta (Suetoni, <i>August</i> 49).
+The rich had their own messengers, the <i>tabellarii</i>. The emperor's post went by horse and carriage, from station to station (Suetonius, <i>Augustus</i> 49).
+
+@eeb844d6
+Als escribes els agradava queixar-se de l'ofici de missatger: surt al desert i deixa els béns als fills, per por dels lleons (<i>Sàtira dels oficis</i>).
+Scribes liked to pity the messenger: he sets out for the desert after leaving his goods to his children, for fear of lions (<i>Satire of the Trades</i>).
+
+@ef0620dc
+El missatger arriba abans. «Si no correguessis amb aquesta bossa…», et diu, i segueix amb el seu encàrrec.
+The messenger gets there first. “If you weren't running with that bag…”, they say, and carry on with their errand.
+
+@2b9d20b7
+Vas al davant
+You're ahead
+
+@94066ca6
+Vas al darrere
+You're behind
+
+@b6729de1
+les cebes
+the onions
+
+@8e8e20ff
+les magranes
+the pomegranates
+
+@dbd57c94
+els dàtils
+the dates
+
+@3dfd192c
+Una dona amb un cistell
+A woman with a basket
+
+@0bfa6b82
+" ensopega just davant teu…"
+" stumbles right in front of you…"
+
+@aaebf0a3
+"!» Passa per sobre per "
+"!” Walk over them to "
+
+@c0a47b48
+" abans que rodolin carrer avall."
+" before they roll down the street."
+
+@54aeece3
+Ajudar a recollir
+Help pick things up
+
+@644b006f
+Tot el cistell!
+The whole basket!
+
+@05bed1d5
+Gairebé tot
+Almost everything
+
+@f74e76d6
+"Ni un de perdut. «Quines mans!», diu. "
+"Not one lost. “What hands!” she says. "
+
+@06226be9
+"Li tornes "
+"You give back "
+
+@ac756403
+" de 9. «El que falta, per als "
+" of 9. “As for the rest, let the "
+
+@93c45839
+"», diu rient. "
+",” she says, laughing. "
+
+@6d1745d6
+Et dona alguna cosa per l'estona, i les gràcies dues vegades.
+She gives you a little something for your time, and thanks you twice.
+
+@73328b44
+Et dona alguna cosa per l'estona.
+She gives you a little something for your time.
+
+@efcfcc54
+La ceba és menjar de soldat: en una comèdia, el general Làmac demana per al sarró sal amb farigola i cebes (Aristòfanes, <i>Acarnesos</i> 1099).
+Onions are soldiers' food: in a comedy, the general Lamachus asks for salt with thyme and onions in his pack (Aristophanes, <i>Acharnians</i> 1099).
+
+@ba2f9a62
+La magrana es diu en llatí «poma púnica», perquè arribava de Cartago (Plini, <i>Història natural</i> XIII 112).
+In Latin the pomegranate is called the “Punic apple”, because it came from Carthage (Pliny, <i>Natural History</i> XIII 112).
+
+@f76baae0
+Els dàtils endolcien el pa i la cervesa de gairebé tothom: la mel era cara.
+Dates sweetened almost everyone's bread and beer: honey was expensive.
+
+@7f360f83
+"Només queden "
+"Only "
+
+@b89eddb2
+. La resta ja se l'està menjant algú.
+left. Someone is already eating the rest.
+
+@029acb61
+A recollir
+Pick them up
+
+@52aec7cd
+El barret
+The hat
+
+@2153ff8c
+La carta
+The letter
+
+@e2347faf
+Un caminant
+A wayfarer
+
+@b1d8a4f4
+Un viatger
+A traveller
+
+@397fcab1
+Un escriba
+A scribe
+
+@adb37ccf
+El meu barret! Agafa'l, que és el dels viatges
+My hat! Catch it, it's my travelling hat
+
+@eee773b8
+El meu barret! Agafa'l, que avui pica el sol
+My hat! Catch it, the sun's fierce today
+
+@7cd0b732
+La carta! Agafa-la, que és per al visir
+The letter! Catch it, it's for the vizier
+
+@e75f64a3
+Agafar una cosa al vol
+Catch something in mid-air
+
+@2441ff4a
+Al vol!
+Caught it!
+
+@439fa36b
+Se'l cala fins a les orelles. «Me'l lligo amb la cinta, i ja no se'm vola».
+He pulls it down to his ears. “I'll tie the strap, and then it won't fly off.”
+
+@1a1a6ae8
+Se l'encaixa. «Al teatre no em passa: allà hi ha vela».
+He jams it on. “This never happens at the theatre: they have an awning there.”
+
+@3488cf1a
+L'enrotlla, la lliga i hi posa un segell de fang. «Així hauria d'haver sortit de casa».
+He rolls it up, ties it and presses a clay seal on it. “That's how it should have left home.”
+
+@4cb9ac8a
+El <i>pétasos</i>, d'ala ampla, és el barret dels viatgers, i també el d'Hermes. A la ciutat gairebé tothom va sense res al cap.
+The wide-brimmed <i>petasos</i> is the traveller's hat, and Hermes' too. In the city almost everyone goes bareheaded.
+
+@510dc2b2
+El <i>petasus</i> venia de Grècia. Calígula va deixar que els senadors el portessin al teatre, pel sol (Dió Cassi LIX 7).
+The <i>petasus</i> came from Greece. Caligula let senators wear it at the theatre because of the sun (Cassius Dio LIX 7).
+
+@a33972f6
+Les cartes en papir es doblegaven, es lligaven amb una corda i es tancaven amb un segell de fang. N'han arribat centenars, amb queixes, comptes i records a la família.
+Papyrus letters were folded, tied with string and closed with a clay seal. Hundreds have survived, with complaints, accounts and greetings to the family.
+
+@28af72b3
+" es perd per sobre d'una teulada."
+" disappears over a rooftop."
+
+@6836d615
+Salta!
+Jump!
+
+@c31e711b
+Un nen: «El meu cèrcol! Atura'l, atura'l!»
+A child: “My hoop! Stop it, stop it!”
+
+@afd2bb57
+Aturar el cèrcol
+Stop the hoop
+
+@b1410aed
+Aturat!
+Stopped!
+
+@02b56a89
+L'agafes al vol. El nen arriba sense alè, et dona les gràcies i el torna a llançar.
+You catch it as it rolls. The child arrives out of breath, thanks you and sends it off again.
+
+@3e82e4f6
+El cèrcol, <i>trochos</i>, surt en molts vasos: el bell Ganimedes en porta un quan Zeus se l'endurà a l'Olimp.
+The hoop, <i>trochos</i>, appears on many vases: handsome Ganymede has one when Zeus is about to carry him off to Olympus.
+
+@fc32a82c
+El cèrcol, <i>trochus</i>, venia de Grècia i portava anelles que sonaven perquè la gent s'apartés (Marcial XIV 169).
+The hoop, <i>trochus</i>, came from Greece and had rings that jingled so people would step aside (Martial XIV 169).
+
+@5e717faf
+El cèrcol s'ajeu tot sol al final del carrer. El nen ja hi corre al darrere.
+The hoop falls over by itself at the end of the street. The child is already running after it.
+
+@b3d2c10a
+El cèrcol
+The hoop
+
+@46630ac0
+corona de bronze
+bronze wreath
+
+@93af94bb
+corona de plata
+silver wreath
+
+@e649dce7
+corona d'or
+gold wreath
+
+@a3266d46
+El camí de les Panatenees
+The Panathenaic Way
+
+@7834c900
+De la font del Dípilon als Propileus, costa amunt al final.
+From the Dipylon fountain to the Propylaea, uphill at the end.
+
+@ce18bacc
+Per aquí puja cada quatre anys la gran processó amb el pèplum d'Atena. Els cavalls i els corredors amb torxa també fan servir aquest camí.
+Every four years the great procession climbs this way with Athena's peplos. Horses and torch runners use this road too.
+
+@bdf6944b
+Matí de mercat
+Market morning
+
+@c5a70287
+Una volta a l'Àgora entre parades.
+A lap of the Agora among the stalls.
+
+@ba8093b6
+A l'Àgora cada mercaderia té el seu lloc: «el peix», «els alls», «els llibres». La gent queda així: «ens veiem als formatges».
+In the Agora every product has its place: “the fish”, “the garlic”, “the books”. That's how people arrange to meet: “see you at the cheeses”.
+
+@429dc670
+Arribar a l'Assemblea
+Getting to the Assembly
+
+@159b2a1c
+De l'Àgora a la tribuna de la Pnix, costa amunt.
+From the Agora to the speaker's platform on the Pnyx, uphill.
+
+@8a3c70f2
+Als que trigaven a anar a l'Assemblea els empenyien amb una corda tenyida de vermell: qui hi arribava tacat quedava en evidència (Aristòfanes, <i>Acarnesos</i> 22).
+Stragglers were herded to the Assembly with a rope dyed red: anyone who arrived stained was put to shame (Aristophanes, <i>Acharnians</i> 22).
+
+@573ca90a
+Al peu de la Roca
+At the foot of the Rock
+
+@4a954938
+Mitja volta a l'Acròpolis, per l'est.
+Halfway round the Acropolis, on the east side.
+
+@55b66092
+Un camí envolta l'Acròpolis per baix. Unes dècades després algú gravarà a la roca quant fa: cinc estadis i divuit peus.
+A path runs round the foot of the Acropolis. A few decades from now someone will carve its length in the rock: five stadia and eighteen feet.
+
+@a2e6844e
+Al mar, iniciats!
+To the sea, initiates!
+
+@4ea8d8c5
+De l'Odèon a la porta que mira al mar.
+From the Odeon to the gate that faces the sea.
+
+@020830c8
+«Al mar, iniciats!» és el crit del segon dia dels Misteris: tothom corre a la platja a purificar-se.
+“To the sea, initiates!” is the cry on the second day of the Mysteries: everyone runs to the beach to be purified.
+
+@231c95cc
+Del Mil·liari a l'Amfiteatre
+From the Milestone to the Amphitheatre
+
+@cbe0ee76
+El Fòrum sencer, per la Via Sacra.
+The whole Forum, along the Sacred Way.
+
+@e75fc26c
+El Mil·liari d'Or el va posar August el 20 aC. Des d'aquí es compten, en teoria, tots els camins de l'Imperi.
+Augustus set up the Golden Milestone in 20 BC. In theory, every road in the Empire is measured from it.
+
+@0ed6b1f1
+De les ínsules al Fòrum, costa avall i amb gent.
+From the apartment blocks to the Forum, downhill and crowded.
+
+@d7ddbe46
+La Subura és el barri més sorollós de Roma. Juli Cèsar hi va viure de jove, en una casa modesta (Suetoni, <i>Cèsar</i> 46).
+The Subura is Rome's noisiest quarter. Julius Caesar lived there as a young man, in a modest house (Suetonius, <i>Caesar</i> 46).
+
+@a7fcc5d8
+El Clivus Capitolinus
+The Clivus Capitolinus
+
+@b5c47edb
+Curt i costerut, fins al temple de Júpiter.
+Short and steep, up to the temple of Jupiter.
+
+@519657fe
+És l'última costa del triomf. El general baixava del carro i pujava a deixar la corona de llorer a la falda de Júpiter.
+This is the last climb of the triumph. The general stepped down from his chariot and went up to lay his laurel wreath in Jupiter's lap.
+
+@359251b0
+Els dos ponts de l'illa
+The two bridges of the island
+
+@e2c6bbb0
+Del teatre de Marcel a l'altra riba del Tíber.
+From the Theatre of Marcellus to the far bank of the Tiber.
+
+@e1ce0d6b
+El pont Fabrici és del 62 aC i encara s'aguanta amb els seus arcs d'aleshores. A l'illa hi ha el temple d'Esculapi: s'hi dorm esperant un somni que curi.
+The Fabrician Bridge dates from 62 BC and still stands on its original arches. On the island is the temple of Aesculapius: people sleep there hoping for a healing dream.
+
+@16b0aec9
+El gra de l'Empori
+The Emporium's grain
+
+@7b48a5d5
+La riba del riu, fins als molls.
+The river bank, as far as the docks.
+
+@7d83676a
+Les àmfores d'oli que arriben de la Bètica es trenquen i s'apilen aquí al costat. El munt acabarà sent un turó: el Testaccio.
+The oil amphorae that come from Baetica are broken and piled up nearby. The heap will end up as a hill: Monte Testaccio.
+
+@daff57ae
+L'encàrrec del moll
+The quayside errand
+
+@e0ad1e16
+La riba sencera, del moll al temple de Luxor.
+The whole river bank, from the quay to Luxor temple.
+
+@89579e37
+A la festa d'Opet, l'estàtua d'Amon va de Karnak a Luxor en barca, i la gent la segueix per aquesta riba entre música i parades de menjar.
+At the Opet festival, the statue of Amun goes from Karnak to Luxor by boat, and people follow it along this bank amid music and food stalls.
+
+@baad11f5
+Pels carrerons
+Through the alleys
+
+@18a91c07
+Del carrer dels de fora als tallers.
+From the foreigners' street to the workshops.
+
+@dda30354
+Els carrers d'una ciutat egípcia són estrets a propòsit: fan ombra. La vida es fa al pati i al terrat.
+The streets of an Egyptian city are narrow on purpose: they give shade. Life happens in the courtyard and on the roof.
+
+@c79839b8
+L'avinguda dels moltons
+The avenue of rams
+
+@e1984397
+De la ciutat a la porta sud de Karnak.
+From the city to the south gate of Karnak.
+
+@1a44af67
+El moltó és l'animal d'Amon. Entre les potes de cada estàtua, petitó, hi ha el rei: el protegeix el déu.
+The ram is Amun's animal. Between the legs of each statue, very small, stands the king: the god protects him.
+
+@9a197ddc
+Els temples de l'oest
+The temples of the west
+
+@455ae8af
+Del temple de Ramsès als colossos d'Amenhotep.
+From the temple of Ramesses to the colossi of Amenhotep.
+
+@3c17a495
+El temple dels colossos va ser el més gran d'aquesta riba. Menys d'un segle després de Ramsès serà gairebé en ruïnes, i les seves pedres, en altres temples.
+The temple of the colossi was the largest on this bank. Less than a century after Ramesses it will be almost in ruins, its stones reused in other temples.
+
+@52e7dacc
+El camí dels obrers
+The workmen's path
+
+@0c88256d
+De l'aldea a la Vall, per sobre de la muntanya.
+From the village to the Valley, over the mountain.
+
+@c3161a53
+Els obrers de les tombes pujaven per aquí cada deu dies, dormien en unes barraques del cim i baixaven a la Vall. El camí encara es fa servir.
+The tomb workers climbed this way every ten days, slept in huts at the top and went down to the Valley. The path is still in use.
+
+@848013c8
+«He corregut a Nemea i a l'Istme, i he perdut als dos llocs. Però aquesta ciutat me la sé pedra a pedra. T'hi jugues alguna cosa contra el rellotge d'aigua?»
+“I've run at Nemea and at the Isthmus, and lost at both. But I know this city stone by stone. Fancy your chances against the water clock?”
+
+@ecf2ec20
+«Celer, “el ràpid”. M'ho van posar de broma, i m'ho vaig haver de guanyar. Porto cartes de punta a punta de Roma. Quant trigaries tu?»
+“Celer, ‘the swift’. They called me that as a joke, and I had to earn it. I carry letters from one end of Rome to the other. How long would you take?”
+
+@06e06df5
+recader del moll
+quayside errand runner
+
+@0b198bee
+«El meu nom vol dir “el que corre”. Bé, gairebé. Porto encàrrecs del moll als temples i ningú no els porta abans. Vols provar-ho?»
+“My name means ‘the one who runs’. Well, almost. I run errands from the quay to the temples, and nobody gets there sooner. Want to try?”
+
+@f11514c5
+</span><br>Avui no s'hi pot passar.
+</span><br>You can't get through there today.
+
+@72822f3c
+Mesurant el recorregut…
+Measuring the course…
+
+@3580bb03
+" · plata "
+" · silver "
+
+@22b45b17
+Una altra vegada, contra la meva ombra
+Again, against my shadow
+
+@c23d069c
+Un altre repte
+Another challenge
+
+@f3d5f35c
+</span><br>Sense pressa també s'hi arriba. Un altre dia ho intentes.
+</span><br>You get there without hurrying too. Try it another day.
+
+@79a2d30b
+Te n'has sortit: torna a les petjades daurades.
+You've strayed: go back to the golden footprints.
+
+@6b4e9f86
+Salta els obstacles sense aturar-te: encadenar-los et fa córrer més.
+Jump the obstacles without stopping: chaining them makes you run faster.
+
+@1c51bffd
+Tornar al camí
+Back to the path
+
+@05cc0c39
+"La teva millor marca. "
+"Your best time. "
+
+@f4626540
+"La teva millor: "
+"Your best: "
+
+@9a45771f
+"Per a "
+"For "
+
+@7f86d8ae
+l'or
+gold
+
+@27b8c5cf
+la plata
+silver
+
+@382cd848
+· sense córrer
+· not run yet
+
+@6d2fa2be
+"Ritme de la partida: "
+"Game pace: "
+
+@1c71d7d8
+" (canviar)"
+" (change)"
+
+@e488ee77
+<span class="label">Ritme</span><br>
+<span class="label">Pace</span><br>
+
+@41d5f23d
+Aventura: més trobades pel camí i textos curts.
+Adventure: more encounters along the way and short texts.
+
+@85f2a16a
+Viatge: amb calma i amb els textos complets.
+Journey: unhurried, with the full texts.
+
+@9ee99b2f
+<span class="label">Persecucions</span><br>
+<span class="label">Chases</span><br>
+
+@ca775bc8
+Suaus: més lentes i sense perdre res.
+Gentle: slower, and you lose nothing.
+
+@668b512c
+Cinc recorreguts per la ciutat
+Five courses through the city
+
+@03783aeb
+Cadascun dura un o dos minuts. Segueix les petjades daurades i salta el que trobis: si encadenes, corres més.
+Each lasts a minute or two. Follow the golden footprints and jump whatever you find: chain jumps to run faster.
+
+@73654468
+<p class="sub">Segueix les petjades daurades i salta el que trobis. La segona vegada corre amb tu la teva ombra.</p>
+<p class="sub">Follow the golden footprints and jump whatever you find. The second time, your shadow runs with you.</p>
+
+@04eea741
+Parlar de curses
+Talk about racing
+
+@67cd25b5
+<span class="t">Reptes</span><span class="k">recorreguts amb medalla i la teva ombra</span>
+<span class="t">Challenges</span><span class="k">courses with medals and your shadow</span>
+
+@b9a23fab
+"Ritme "
+"Pace "
+
+@1dff4f52
+Enrere! L'atures amb el bastó. No n'hi haurà una altra.
+Back! You stop it with your staff. That won't work twice.
+
+@0e94505a
+" En caure perds "
+" As you fall you lose "
+
+@97532c02
+una mesura de gra
+a measure of grain
+
+@a6c68610
+" El mantell s'emporta l'estrebada: no perds res."
+" Your cloak takes the tug: you lose nothing."
+
+@076de3bc
+Dos gossos de pastor
+Two sheepdogs
+
+@e8aaf109
+Dos gossos del barri
+Two neighbourhood dogs
+
+@bc432c22
+Corre! Surt del seu terreny o puja a algun lloc.
+Run! Leave their territory or climb onto something.
+
+@22692d0a
+Grunyen: no volen que t'hi acostis. Fes una volta.
+They're growling: they don't want you near. Go round.
+
+@8a8acf7c
+T'has mogut: tornen a per tu.
+You moved: they're after you again.
+
+@c6bfbf06
+No et moguis
+Don't move
+
+@5dc1efda
+Et tiren a terra, t'ensumen de dalt a baix i se'n van tan contents.
+They knock you down, sniff you from head to toe and trot off happily.
+
+@980f1611
+Et tiren a terra, et llepen la cara i s'emporten el teu berenar.
+They knock you down, lick your face and run off with your snack.
+
+@f5d7db8f
+Tirar-los un tros de pa
+Throw them a piece of bread
+
+@1dcefa06
+S'obliden de tu a l'acte.
+They forget about you at once.
+
+@3034ba11
+Cridar i agitar els braços
+Shout and wave your arms
+
+@0f30d286
+Mala idea: ara borden i corren més.
+Bad idea: now they bark and run even more.
+
+@dce13b26
+Asseure't a terra i quedar-te quiet
+Sit on the ground and keep still
+
+@71febae6
+T'asseus i deixes anar el que portes. No et moguis…
+You sit down and drop what you're holding. Don't move…
+
+@ad231166
+Aquí no hi pugen
+They can't get up here
+
+@d1ac8385
+Els gossos!
+The dogs!
+
+@2d7a82c3
+Espera que es cansin.
+Wait for them to get bored.
+
+@fddc31f8
+Un toro solt
+A loose bull
+
+@f59a0e7a
+Un senglar
+A wild boar
+
+@5cf77544
+T'ha vist i abaixa el cap. Millor fes una volta.
+It has seen you and lowers its head. Better go round.
+
+@b42323cb
+T'aixeca pels aires i caus assegut en un arbust. Ell segueix el seu camí, molt digne.
+It tosses you in the air and you land sitting in a bush. It walks on, full of dignity.
+
+@83771b29
+Et passa per sota les cames i fas una tombarella. Quan t'aixeques, ja no hi és.
+It shoots between your legs and you turn a somersault. By the time you get up, it's gone.
+
+@11cc6496
+Contra la paret! Es queda veient estrelles.
+Into the wall! It's seeing stars.
+
+@d23f8fba
+Esquivat!
+Dodged!
+
+@520fdee9
+Ha passat de llarg!
+It went right past!
+
+@7ec1d7b4
+Bravo per les teves cames!
+Bravo, legs!
+
+@5342ff02
+Tirar a un costat un drap vermell
+Throw a red cloth to one side
+
+@3e35b12b
+El toro mira el drap. Tu, quiet a un costat.
+The bull watches the cloth. You keep still to one side.
+
+@d3e5b1f6
+Sortir corrent en línia recta
+Run off in a straight line
+
+@42bb6131
+En línia recta corre més que tu. A un costat!
+In a straight line it's faster than you. Step aside!
+
+@fe4b612e
+Ajeure't bocaterrosa, agafat a les mates
+Lie face down, holding on to the bushes
+
+@db68de87
+T'enganxes a terra. Els ullals, corbats cap amunt, no t'arriben.
+You press yourself to the ground. Its tusks curve upwards and can't reach you.
+
+@036fda62
+Posar-te de genolls
+Get down on your knees
+
+@f068ba8f
+Així t'agafa de ple. Aixeca't i salta a un costat!
+It'll hit you head-on like that. Get up and jump aside!
+
+@41b18e2a
+Ara, a un costat!
+Now, to one side!
+
+@6f2e1dfb
+Aquí no hi puja. Espera.
+It can't get up here. Wait.
+
+@52a38316
+Arrencarà en línia recta: aparta't a l'últim moment.
+It will charge in a straight line: step aside at the last moment.
+
+@316205cf
+Llops. Només s'acosten quan no els mires: camina cap al foc i gira't de tant en tant.
+Wolves. They only come closer when you aren't looking: walk towards the fire and turn round now and then.
+
+@f446c6ab
+Un llop t'agafa del mantell i estira. Caus, crides, i de l'ensurt surten tots corrents.
+A wolf grabs your cloak and pulls. You fall, you yell, and they all run off in fright.
+
+@d30e16e9
+Els llops es cansen de seguir-te i es perden en la foscor.
+The wolves tire of following you and vanish into the dark.
+
+@e1f35e11
+Encendre una branca i portar-la en alt
+Light a branch and hold it high
+
+@be63dac8
+El foc els manté a ratlla.
+The fire keeps them at bay.
+
+@f4abbef4
+Arrencar a córrer
+Start running
+
+@60a7436a
+Si corres, ells corren més. Camina i gira't a mirar-los.
+If you run, they run faster. Walk, and turn to look at them.
+
+@2fdefa65
+Fins al foc
+To the fire
+
+@87882b8f
+No corris: gira't i mira'ls.
+Don't run: turn and look at them.
+
+@b1af4e8e
+Gira't a mirar-los.
+Turn and look at them.
+
+@35e1224f
+Corre!
+Run!
+
+@7c376526
+Un hipopòtam
+A hippopotamus
+
+@45faf594
+Obre la boca: no badalla, avisa. Allunya't de la riba.
+It opens its mouth: that's not a yawn, it's a warning. Move away from the bank.
+
+@77d7d8a3
+T'aparta d'un cop de cap, com qui treu una cadira. I se'n torna al riu.
+It nudges you out of the way like someone moving a chair. And back it goes to the river.
+
+@17e5a824
+Deixar-li lliure el camí a l'aigua
+Leave its way to the water clear
+
+@09e18f86
+Ves terra endins: que el riu li quedi a l'esquena.
+Head inland, so the river is behind it.
+
+@af6fe57a
+Tirar-te al riu
+Jump into the river
+
+@573f1409
+A l'aigua neda molt millor que tu. Terra endins!
+It swims far better than you. Head inland!
+
+@4192c5eb
+L'hipopòtam!
+The hippo!
+
+@b93a951f
+Terra endins.
+Head inland.
+
+@b0fe36b7
+Se'n torna a l'aigua
+Back to the water
+
+@420ff1a2
+" Durant una estona vas més a poc a poc."
+" You're slower for a while."
+
+@698937c9
+Tapar-te el nas i la boca amb el mantell mullat
+Cover your nose and mouth with your wet cloak
+
+@3f3e2103
+Respires millor. Aguantaràs més.
+You breathe better. You'll last longer.
+
+@8cf6426c
+Cridar perquè et sentin
+Shout so they hear you
+
+@882a7f4d
+Només aconsegueixes empassar-te'n més. Tapa't i segueix!
+You only swallow more of it. Cover up and keep going!
+
+@9d9062b3
+Un pagès, des de dalt: «S'ha trencat el dic! Puja aquí, que l'aigua corre!»
+A farmer, from high ground: “The dyke's broken! Get up here, the water's coming!”
+
+@fc4a3a7d
+L'aigua t'arriba al pit. Dos homes amb una barca de papir et recullen i et deixen en sec: «Estranger, aquí a akhet no es passeja pels camps!»
+The water reaches your chest. Two men in a papyrus boat pick you up and leave you on dry land: “Stranger, nobody strolls through the fields here in akhet!”
+
+@f7e573a6
+Puja l'aigua
+The water is rising
+
+@f76926c7
+A l'aigua vas més a poc a poc: busca el lloc més alt.
+You're slower in the water: look for higher ground.
+
+@70a6956b
+Saber tractar un gos
+Know how to handle a dog
+
+@56f85d81
+Escapar dels gossos
+Escape from the dogs
+
+@26bbf9d8
+Els gossos es calmen
+The dogs calm down
+
+@c553cacf
+Fora de perill!
+Safe!
+
+@1617045e
+Es mengen el pa i t'acompanyen un tros, movent la cua.
+They eat the bread and walk with you for a while, wagging their tails.
+
+@b304eee6
+S'acosten, t'ensumen i mouen la cua. El pastor els crida amb un xiulet.
+They come up, sniff you and wag their tails. The shepherd whistles them back.
+
+@3776abd5
+S'aturen, borden dues vegades més i fan mitja volta: fins aquí arriba el seu terreny.
+They stop, bark twice more and turn back: this is where their territory ends.
+
+@b0dc44dd
+Els tebans posaven nom als seus gossos. A la seva estela, el rei Antef II surt amb uns quants dels seus, segles abans de Ramsès.
+Thebans gave their dogs names. On his stela, King Intef II appears with several of his, centuries before Ramesses.
+
+@20eaae68
+És el que fa Odisseu en arribar a la cabana d'Eumeu: s'asseu i deixa anar el bastó (<i>Odissea</i> XIV 29-31).
+It's what Odysseus does on reaching Eumaeus' hut: he sits down and drops his staff (<i>Odyssey</i> XIV 29-31).
+
+@b9d0596e
+" Plini ho confirma: la fúria dels gossos es calma asseient-se a terra (VIII 146)."
+" Pliny confirms it: dogs' fury is calmed by sitting on the ground (VIII 146)."
+
+@1b96e669
+«Compte amb el gos!» també es diu a Atenes: així acaba una broma del cor a la <i>Lisístrata</i> d'Aristòfanes (1215).
+“Beware of the dog!” is said in Athens too: that's how a chorus joke ends in Aristophanes' <i>Lysistrata</i> (1215).
+
+@949282f6
+Els gossos de pastor han de ser blancs, diu Columel·la, per no confondre'ls amb el llop de matinada (VII 12, 3).
+Sheepdogs should be white, says Columella, so as not to be mistaken for the wolf at dawn (VII 12, 3).
+
+@840ca7cb
+Els gossos apareixen sota la cadira dels seus amos en moltes tombes d'aquesta riba.
+Dogs appear under their owners' chairs in many tombs on this bank.
+
+@027468bc
+Deslliurar-te d'un toro
+Get away from a bull
+
+@4629758a
+Deslliurar-te d'un senglar
+Get away from a wild boar
+
+@72fcf007
+El toro s'avorreix
+The bull gets bored
+
+@40ae064a
+El senglar se'n va
+The boar leaves
+
+@e6c3addc
+Es queda donant voltes al drap i tu te'n vas per l'altre costat.
+It keeps circling the cloth and you leave the other way.
+
+@a5d81a46
+Esbufega, no troba per on agafar-te i es fica a la malesa.
+It snorts, can't find a way to get at you and goes off into the scrub.
+
+@9166ca6d
+Tres vegades ha passat de llarg. Esbufega i se'n va a buscar algú més lent.
+Three times it has charged past. It snorts and goes to look for someone slower.
+
+@00eff449
+Teseu va agafar viu el toro de Marató: el tens esculpit al temple d'Hefest, sobre l'Àgora.
+Theseus caught the bull of Marathon alive: you can see it carved on the temple of Hephaestus, above the Agora.
+
+@663b9023
+«El color vermell irrita el toro», va escriure Sèneca (<i>Sobre la ira</i> III 30). Avui sabem que no distingeix aquest vermell: el que el molesta és que es mogui.
+“The colour red enrages the bull,” wrote Seneca (<i>On Anger</i> III 30). Today we know it can't tell that red apart: what bothers it is the movement.
+
+@6d1fc990
+Als toros perillosos se'ls lligava fenc en una banya. D'aquí ve la dita: «porta fenc a la banya, fuig lluny» (Horaci, <i>Sàtires</i> I 4, 34).
+Dangerous bulls had hay tied to one horn. Hence the saying: “he has hay on his horn, run far away” (Horace, <i>Satires</i> I 4, 34).
+
+@9ce2375f
+«Toro fort» és el primer nom del rei, i també el dels seus avantpassats: a ningú no li estranya que se li tingui respecte.
+“Strong bull” is the king's first name, and his ancestors' too: nobody is surprised that bulls command respect.
+
+@7835077f
+És el consell de Xenofont als caçadors: si el senglar et tomba, enganxa't a terra, perquè els seus ullals es corben cap amunt (<i>Cinegètic</i> X 13).
+This is Xenophon's advice to hunters: if the boar knocks you down, press yourself to the ground, because its tusks curve upwards (<i>On Hunting</i> X 13).
+
+@d985aeb5
+Arribar al foc
+Reach the fire
+
+@44d178a5
+Vora el foc
+By the fire
+
+@0b076121
+El pastor hi tira una altra branca i et fa lloc. «Han estat els de sempre. Venen a veure si m'adormo». Els llops es queden a la fosca.
+The shepherd throws on another branch and makes room for you. “Just the usual ones. They come to see if I've dozed off.” The wolves stay in the dark.
+
+@cc6f6642
+A la <i>Ilíada</i>, els gossos, els pastors i les teies enceses mantenen lluny el lleó que vol entrar a l'estable (XI 548-555).
+In the <i>Iliad</i>, dogs, herdsmen and burning torches keep away the lion that wants to get into the byre (XI 548-555).
+
+@c672b27f
+Es diu que si un llop et veu abans que tu el vegis, et quedes sense veu (Virgili, <i>Bucòliques</i> IX 53; Plini VIII 80). Per això cal mirar-los primer.
+They say that if a wolf sees you before you see it, you lose your voice (Virgil, <i>Eclogues</i> IX 53; Pliny VIII 80). That's why you must look first.
+
+@455f3d1e
+Deslliurar-te de l'hipopòtam
+Get away from the hippo
+
+@ec2ecac9
+Torna al riu
+Back in the river
+
+@efb23f9c
+Només volia la seva aigua. S'enfonsa a poc a poc, i al final queden dues orelles i una bufada.
+It only wanted its water. It sinks slowly, until all that's left is two ears and a puff.
+
+@2a1efce7
+En una burla escolar sobre els oficis, el pagès perd mitja collita: «la serp es va endur la meitat del gra i l'hipopòtam es va menjar la resta» (papir Lansing). I, tanmateix, la deessa que protegeix els parts, Tueris, té el seu cos.
+In a school satire on the trades, the farmer loses his harvest: “the snake took half the grain and the hippopotamus ate the rest” (Papyrus Lansing). And yet the goddess who protects childbirth, Taweret, has its body.
+
+@d2ae9c2f
+Arribar al refugi a temps
+Reach shelter in time
+
+@e8662d01
+Sota sostre
+Under cover
+
+@95bf271e
+Escapar de la crescuda
+Escape the flood
+
+@6d6cf7ee
+En sec
+On dry land
+
+@60b4c172
+El pagès et dona la mà. A baix, el camp ja és un mirall. «Demà caldrà tancar el dic. Avui, a mirar».
+The farmer gives you a hand. Below, the field is already a mirror. “Tomorrow we'll have to close the dyke. Today, we watch.”
+
+@fcdd6c44
+La vall es dividia en estanys amb dics de terra: s'obrien per regar i es tancaven per guardar l'aigua. Tocar-los sense permís era una falta greu: davant d'Osiris, el mort jura «no he posat un dic a l'aigua que corre» (<i>Llibre dels morts</i> 125).
+The valley was divided into basins by earth dykes: they were opened to water the land and closed to hold the water. Touching them without leave was a serious offence: before Osiris, the dead swear “I have not dammed running water” (<i>Book of the Dead</i> 125).
+
+@89aa9b67
+La tempesta
+The storm
+
+@92f6c732
+El cel es posa negre. Hi ha una cabana de pastor més endavant: arriba-hi abans que descarregui!
+The sky turns black. There's a shepherd's hut up ahead: get there before it breaks!
+
+@489b5644
+T'atrapa el xàfec i acabes xop.
+The downpour catches you and you end up soaked through.
+
+@15987d47
+Hi entres just quan es posa a ploure. El pastor et deixa un lloc vora el foc i mitja coca.
+You get in just as the rain starts. The shepherd gives you a place by the fire and half a flatbread.
+
+@c5f30a14
+A la cabana d'Eumeu, una nit de pluja, Odisseu aconsegueix que li deixin un mantell a força d'explicar una història (<i>Odissea</i> XIV 457-522).
+In Eumaeus' hut, one rainy night, Odysseus gets himself lent a cloak by telling a story (<i>Odyssey</i> XIV 457-522).
+
+@09dfbdaf
+Tiberi es posava una corona de llorer quan tronava: es deia que el llamp no toca aquest arbre (Plini XV 134-135). No ho provis: sota un arbre és on s'està pitjor.
+Tiberius put on a laurel wreath when it thundered: lightning was said never to strike that tree (Pliny XV 134-135). Don't try it: under a tree is the worst place to be.
+
+@9d70ed0a
+El torb
+The blizzard
+
+@587851e1
+La neu esborra el camí. Hi ha una cabana més endavant: no t'aturis!
+The snow wipes out the path. There's a hut up ahead: don't stop!
+
+@f1ea08c4
+T'atrapa el torb i se't queden els peus com pedres.
+The blizzard catches you and your feet turn to stone.
+
+@79c2e3a1
+La porta pesa per la neu. A dins hi ha foc, i algú que et frega les mans sense preguntar qui ets.
+The door is heavy with snow. Inside there's a fire, and someone who rubs your hands without asking who you are.
+
+@19ded6b1
+Fa quinze anys, a les muntanyes d'Armènia, els mercenaris grecs que es descalçaven de nit i no paraven de moure's van salvar els peus. Ho explica Xenofont, que anava amb ells (<i>Anàbasi</i> IV 5).
+Fifteen years ago, in the mountains of Armenia, the Greek mercenaries who took off their shoes at night and kept moving saved their feet. Xenophon, who was with them, tells the story (<i>Anabasis</i> IV 5).
+
+@4f4d24c7
+A les muntanyes d'Armènia, Xenofont va veure que els soldats que es treien les sandàlies de nit i no paraven de moure's salvaven els peus (<i>Anàbasi</i> IV 5).
+In the mountains of Armenia, Xenophon saw that the soldiers who took off their sandals at night and kept moving saved their feet (<i>Anabasis</i> IV 5).
+
+@f3291d72
+Vent de cendra
+Ash wind
+
+@089b4cbf
+El vent aixeca la cendra que va deixar el Vesuvi l'any passat. Hi ha un cobert més endavant: corre!
+The wind lifts the ash Vesuvius left last year. There's a shed up ahead: run!
+
+@59347b62
+Arribes gris de cap a peus, tossint.
+You arrive grey from head to toe, coughing.
+
+@66fc92ee
+A dins n'esperen dos més, amb un drap a la boca. Us mireu i us fa riure: sembleu estàtues.
+Two others are waiting inside with cloths over their mouths. You look at each other and burst out laughing: you look like statues.
+
+@54c23600
+L'any passat, durant l'erupció, la gent d'Estàbies va sortir amb coixins lligats al cap, contra les pedres que queien. Ho explicarà Plini el Jove, que era a l'altre costat de la badia (<i>Cartes</i> VI 16). La cendra va arribar fins a Roma, segons escriurà Dió Cassi (LXVI 23).
+Last year, during the eruption, the people of Stabiae went out with pillows tied to their heads against the falling stones. Pliny the Younger, who was across the bay, will tell the story (<i>Letters</i> VI 16). The ash reached as far as Rome, as Cassius Dio will write (LXVI 23).
+
+@ea1a398a
+Vent de sorra
+Sandstorm
+
+@dedde62b
+L'horitzó es torna vermell: ve sorra del desert. Hi ha una caseta de guàrdies més endavant. Corre!
+The horizon turns red: sand is coming from the desert. There's a guard hut up ahead. Run!
+
+@d9cb43f9
+T'atrapa la sorra i no et veus ni les mans. Quan passa, et surt per les orelles.
+The sand catches you and you can't even see your hands. When it passes, it's coming out of your ears.
+
+@5b2a508d
+Un guàrdia medjai tanca l'estora darrere teu. «Seth està de mal humor», diu, i et passa l'aigua.
+A Medjay guard closes the mat behind you. “Seth is in a bad mood,” he says, and passes you the water.
+
+@efc022ef
+La terra vermella, el desert, és de Seth, déu de les tempestes. Els medjai, gent de Núbia, vigilaven els camins d'aquesta riba i les tombes dels reis.
+The red land, the desert, belongs to Seth, god of storms. The Medjay, people from Nubia, guarded the paths on this bank and the royal tombs.
+
+@6db0a0e6
+Si et surten gossos, seu a terra i no els miris: s'aturen
+If dogs come at you, sit on the ground and don't look at them: they'll stop
+
+@a4ffe5c5
+Si et tomba un senglar, bocaterrosa i agafat a les mates: els ullals es corben cap amunt
+If a boar knocks you down, lie face down and hold on to the bushes: its tusks curve upwards
+
+@3d75f6ff
+Un toro s'enganya amb un drap vermell tirat a un costat
+You can fool a bull with a red cloth thrown to one side
+
+@6b6e1ce8
+Els llops no s'acosten a una branca encesa
+Wolves won't come near a burning branch
+
+@f6ef7902
+Porta sempre un tros de pa per als gossos
+Always carry a piece of bread for the dogs
+
+@7028bd64
+A l'hipopòtam deixa-li lliure el camí a l'aigua: no vol altra cosa
+Leave a hippo's way to the water clear: that's all it wants
+
+@587c39f5
+Si ve vent brut, un drap mullat a la boca
+If a dirty wind blows, put a wet cloth over your mouth
+
+@e5636c05
+<br><b>Un consell:</b> «
+<br><b>A tip:</b> “
+
+@78e484a5
+Guanya plata o or en dos reptes
+Win silver or gold in two challenges
+
+@7b053390
+Botes amb claus
+Hobnailed boots
+
+@295300ca
+Sandàlies amb claus
+Hobnailed sandals
+
+@c35d8c67
+Sandàlies de cuir
+Leather sandals
+
+@c898c81e
+Al fang, la neu i l'aigua ja no vas més a poc a poc, i si ensopegues no perds el ritme.
+Mud, snow and water no longer slow you down, and if you trip you don't lose your stride.
+
+@4843cb73
+El sabater treballava al costat de l'Àgora: s'hi han trobat els seus claus de ferro, i una copa amb el nom de Simó.
+The cobbler worked beside the Agora: his iron hobnails have been found there, and a cup with the name Simon.
+
+@d38c13cc
+Són les del soldat. En el setge de Jerusalem, al centurió Julià li van fallar justament pels claus: va relliscar al paviment llis del Temple (Josep, <i>Guerra</i> VI 81-91).
+These are the soldier's. At the siege of Jerusalem, the hobnails were what let the centurion Julianus down: he slipped on the smooth pavement of the Temple (Josephus, <i>War</i> VI 81-91).
+
+@8213881c
+Gairebé tothom va descalç, i les sandàlies es porten a la mà per no gastar-les. El rei tenia un criat només per a les seves.
+Almost everyone goes barefoot, and sandals are carried in the hand so as not to wear them out. The king had a servant just for his.
+
+@2544d0ca
+Ajuda sis persones pel camí
+Help six people along the way
+
+@bc4ae8fd
+Una corda amb ganxo
+A rope with a hook
+
+@913fde1a
+Ara t'enfiles a murs i roques de fins a quatre metres: mira amunt i prem <b>E</b>.
+Now you can climb walls and rocks up to four metres high: look up and press <b>E</b>.
+
+@72ac0cc2
+És de jonc trenat: en grec, <i>schoinos</i> vol dir les dues coses, jonc i corda.
+It's made of plaited rush: in Greek, <i>schoinos</i> means both rush and rope.
+
+@36ac4d0f
+És d'espart, dels camps de Cartago Nova: el millor per a maromes, segons Plini (XIX 26-30).
+It's made of esparto grass from the fields of Carthago Nova: the best for ropes, according to Pliny (XIX 26-30).
+
+@6c0e146c
+És de fibra de palmera. Amb cordes així es baixen els taüts als pous de les tombes.
+It's made of palm fibre. Ropes like this lower coffins down the shafts of tombs.
+
+@fc96469f
+Arriba a temps a un refugi, o a un lloc alt si creix el riu
+Reach a shelter in time, or high ground if the river rises
+
+@02c69433
+Una clàmide de viatge
+A travelling chlamys
+
+@d7305fef
+Una <i>paenula</i>, la capa de viatge
+A <i>paenula</i>, the travelling cloak
+
+@709b7d2c
+Un mantell de lli gruixut
+A thick linen cloak
+
+@a2936d96
+El mal temps et dona més marge, el vent no t'empeny, i si un animal t'atrapa l'estrebada se l'emporta el mantell.
+Bad weather gives you more time, the wind doesn't push you, and if an animal catches you the cloak takes the tug.
+
+@8459e17e
+La clàmide és el mantell curt dels viatgers i els genets, cordat a l'espatlla. Hermes en porta una.
+The chlamys is the short cloak of travellers and riders, pinned at the shoulder. Hermes wears one.
+
+@b3a6c086
+Porta caputxa i es fica pel cap: és la capa de viatge de tothom.
+It has a hood and goes on over the head: it's everyone's travelling cloak.
+
+@49fff1ab
+El lli fi és per a les festes. Aquest, atapeït, és el dels que dormen al ras.
+Fine linen is for festivals. This one, closely woven, is for those who sleep in the open.
+
+@91c20c3a
+Deslliura't de tres animals
+Get away from three animals
+
+@3d7aba1d
+Un gaiato de pastor
+A shepherd's crook
+
+@94bb9280
+Un gaiato, el <i>pedum</i>
+A crook, the <i>pedum</i>
+
+@f503f0cb
+Un bastó d'acàcia
+An acacia staff
+
+@560926c9
+Una vegada per persecució, l'animal que t'atrapi es queda aturat.
+Once per chase, the animal that catches you stops in its tracks.
+
+@9d44515e
+El gaiato corbat dels pastors és també el que porta Pan.
+The shepherds' curved crook is also the one Pan carries.
+
+@492c3d86
+En Virgili, un pastor regala el seu <i>pedum</i>, amb nusos iguals i adorns de bronze (<i>Bucòliques</i> V 88-90).
+In Virgil, a shepherd gives away his <i>pedum</i>, with even knots and bronze fittings (<i>Eclogues</i> V 88-90).
+
+@47642fae
+El bastó és cosa de respecte: els notables de les tombes d'aquesta riba en porten sempre un a la mà.
+A staff is a mark of respect: the notables in the tombs on this bank always hold one.
+
+@7a2c0c10
+"<span class=\"label\">Per al teu equip · "
+"<span class=\"label\">For your kit · "
+
+@9f06e87c
+El teu equip
+Your kit
+
+@8d2253cb
+el que has guanyat pel camí
+what you've earned along the way
+
+@0431acef
+Veure els reptes
+See the challenges
+
+@fc9e296d
+Enfilar-te amb la corda
+Climb with the rope
+
+@fb032bbf
+"El teu equip <small style=\"opacity:.75\">· "
+"Your kit <small style=\"opacity:.75\">· "
+
+@e7fac779
+Ei, mira per on vas!
+Hey, watch where you're going!
+
+@d4496ae3
+Que porto ous!
+I'm carrying eggs!
+
+@993813f8
+Aquests forasters…!
+These foreigners…!
+
+@12c4f3ec
+La teva bossa! Que se l'emporta!
+Your purse! He's got it!
+
+@7a84881f
+«Al lladre! La meva bossa! Que s'emporta la meva bossa!»
+“Stop, thief! My purse! He's taking my purse!”
+
+@3a579d7e
+Atrapar un lladre
+Catch a thief
+
+@13b5036b
+Atrapat!
+Got him!
+
+@6f4cdc14
+L'agafes del mantell i deixa anar la teva bossa. S'esmuny entre la gent sense mirar enrere.
+You grab his cloak and he drops your purse. He slips away through the crowd without looking back.
+
+@bf9da468
+L'agafes del mantell, deixa anar la bossa i s'esmuny. Qui l'havia perduda et beneeix a crits per mig carrer.
+You grab his cloak, he drops the purse and slips away. Its owner blesses you at the top of their voice halfway down the street.
+
+@496a836a
+A Atenes no hi ha policia que investigui. Un lladre enxampat amb les mans a la massa el pot portar qualsevol davant dels Onze.
+In Athens there's no police to investigate. A thief caught red-handed can be taken before the Eleven by anyone.
+
+@b81783c3
+Ja les Dotze Taules volien que, en sorprendre un lladre de dia, es cridés: així hi havia testimonis (<i>Digest</i> IX 2, 4).
+The Twelve Tables already required anyone who surprised a thief by day to shout out: that way there were witnesses (<i>Digest</i> IX 2, 4).
+
+@b29b105b
+El lladre descobert tornava el que havia robat i pagava, a més, dues o tres vegades el seu valor. Així consta als comptes del poble dels artesans.
+A thief who was found out gave back what he'd stolen and paid two or three times its value on top. The records of the artisans' village show it.
+
+@5985bb87
+"S'emporta "
+"He makes off with "
+
+@6952f981
+mesures de gra
+measures of grain
+
+@537327a9
+El lladre tomba una cantonada i ja no hi és. Els carrerons són seus.
+The thief turns a corner and he's gone. The alleys belong to him.
+
+@d77c4ff1
+Demanar ajuda a crits
+Shout for help
+
+@00beb39c
+«Al lladre!» Un veí li talla el pas.
+“Stop, thief!” A neighbour blocks his way.
+
+@c14aefb8
+Tirar-li una sandàlia
+Throw a sandal at him
+
+@6bb912b9
+Falles per molt, i ara corres amb un peu descalç.
+You miss by a mile, and now you're running with one bare foot.
+
+@0b215ad3
+Al lladre!
+Stop, thief!
+
+@87799aae
+"«Aquest, aquest és el que em va robar!» T'han confós amb un altre. Fins a la llum, "
+"“That's the one, that's who robbed me!” They've mistaken you for someone else. Run to the light, "
+
+@2a4cfd92
+a l'altar: allà no et poden tocar
+to the altar: they can't touch you there
+
+@1138f335
+a l'estàtua de l'emperador: allà no et poden tocar
+to the emperor's statue: they can't touch you there
+
+@367bb520
+al lloc dels medjai: que ho aclareixin ells
+to the Medjay post: let them sort it out
+
+@5d06d738
+" Entre les empentes perds "
+" In the scuffle you lose "
+
+@4922fba2
+Et subjecten entre dos. Arriba el robat, et mira bé… «No, aquest no era». Es disculpen de mala gana.
+Two of them hold you. The victim arrives, looks you over… “No, that's not the one.” They apologise grudgingly.
+
+@dd687c7d
+Sortir d'un malentès
+Get out of a misunderstanding
+
+@025a8a25
+Els has despistat
+You've lost them
+
+@22a7135a
+Fora de perill
+Safe
+
+@c7289c82
+Creues el pati i surts a un altre carrer. Sents com passen de llarg, corrent.
+You cross the courtyard and come out in another street. You hear them run right past.
+
+@ff64d45c
+T'agafes a l'altar. S'aturen en sec: ningú no arrenca un suplicant. Amb calma, tot s'aclareix.
+You cling to the altar. They stop dead: nobody drags a suppliant away. Once everyone's calm, it all gets cleared up.
+
+@2e0c9e9c
+T'abraces a l'estàtua. S'aturen en sec. Amb calma, tot s'aclareix.
+You throw your arms round the statue. They stop dead. Once everyone's calm, it all gets cleared up.
+
+@a099bb0b
+El medjai aixeca el bastó i s'aturen en sec. Et fa jurar per la vida del Senyor i tot s'aclareix.
+The Medjay raises his staff and they stop dead. He has you swear by the life of the Lord and it all gets cleared up.
+
+@1148d132
+Qui s'agafa a un altar queda sota la protecció del déu. Quan van matar els suplicants de Ciló, Atenes va carregar amb la taca durant segles (Tucídides I 126).
+Whoever clings to an altar is under the god's protection. When Cylon's suppliants were killed, Athens bore the stain for centuries (Thucydides I 126).
+
+@c1ea9bb9
+Agafar-se a una imatge de l'emperador protegia qualsevol. En temps de Tiberi, el Senat es va queixar de l'abús; ho explicarà Tàcit (<i>Annals</i> III 36).
+Clinging to an image of the emperor protected anyone. Under Tiberius, the Senate complained of the abuse; Tacitus will tell of it (<i>Annals</i> III 36).
+
+@a257dd49
+Els plets entre veïns els resolia la <i>qenbet</i>, un tribunal de gent del lloc. Es jurava «per la vida del Senyor», és a dir, del rei.
+Disputes between neighbours were settled by the <i>qenbet</i>, a court of local people. Oaths were sworn “by the life of the Lord”, that is, the king.
+
+@161396e0
+Demanar socors a crits
+Cry for help
+
+@25af3bba
+Cridar «a mi, quirites!»
+Shout “to me, Quirites!”
+
+@285daa3b
+Jurar per la vida del Senyor
+Swear by the life of the Lord
+
+@d57d7e38
+La gent es gira, i els que et segueixen dubten un moment. Aprofita-ho!
+People turn round, and your pursuers hesitate for a moment. Make the most of it!
+
+@84bdf5cf
+Aturar-te a explicar-ho
+Stop and explain
+
+@926d65a1
+Ningú no escolta qui ja ha decidit que ets culpable. Corre!
+Nobody listens once they've decided you're guilty. Run!
+
+@452328cc
+Fins a l'altar
+To the altar
+
+@f4ff2e36
+Fins a l'estàtua
+To the statue
+
+@f97b9bea
+Fins als medjai
+To the Medjay
+
+@62e47e38
+Els tens a sobre!
+They're right behind you!
+
+@81f26122
+Un noi, en veu baixa: «Psst. Em fas un favor? Vull deixar aquesta corona de flors a la seva porta, però a mi ja em coneixen els que vigilen».
+A boy, in a low voice: “Psst. Do me a favour? I want to leave this garland at her door, but the watchmen already know me.”
+
+@4d688e74
+Un noi enamorat
+A boy in love
+
+@a8e64c91
+Dona'm la corona
+Give me the garland
+
+@ab51b727
+«Deixa-ho. Avui hi ha massa gent desperta».
+“Forget it. Too many people are awake tonight.”
+
+@b1c79736
+«És aquella porta…»
+“It's that door…”
+
+@e3e264c0
+T'han sentit. Quiet.
+They heard you. Keep still.
+
+@9e0584c1
+" «I paga la molèstia»: "
+" “And pay for the trouble”: "
+
+@71c7e23d
+una mesura
+a measure
+
+@e932b81b
+«Una altra vegada tu!» T'acompanyen fins a la cantonada. El noi sospira: «Demà serà».
+“You again!” They walk you to the corner. The boy sighs: “Tomorrow, then.”
+
+@867ed57c
+«Qui hi ha? Fora!» Et fan fora del carrer.
+“Who's there? Clear off!” They chase you out of the street.
+
+@95f9e50e
+" Torna-ho a provar."
+" Try again."
+
+@bfd9bc4f
+Deixar una corona sense que et vegin
+Leave a garland unseen
+
+@b0903429
+La corona, a la porta
+The garland, on the door
+
+@a8857f59
+La penges del tirador i te'n vas de puntetes. Darrere, un llum s'encén i algú riu fluixet.
+You hang it on the handle and tiptoe away. Behind you a lamp is lit and someone laughs softly.
+
+@fe1db045
+Rondar de nit una porta tancada, amb corones i cançons, tenia fins i tot nom: el còmic Aristòfanes se'n burla a <i>Les assembleistes</i> (952-975).
+Serenading a closed door at night with garlands and songs even had a name: the comic poet Aristophanes makes fun of it in <i>Assemblywomen</i> (952-975).
+
+@f404da87
+«L'amant, davant la porta tancada, cobreix moltes vegades el llindar de flors i garlandes», va escriure Lucreci (IV 1177-1179). Ovidi va dedicar un poema sencer al porter (<i>Amors</i> I 6).
+“The lover, shut out, often covers the threshold with flowers and garlands,” wrote Lucretius (IV 1177-1179). Ovid devoted a whole poem to the doorkeeper (<i>Amores</i> I 6).
+
+@6145fbb9
+En els cants d'amor egipcis hi ha un enamorat que passa de nit davant de casa d'ella, truca i ningú no obre, i parla amb el forrellat.
+In Egyptian love songs a lover passes her house at night, knocks, nobody opens, and he talks to the bolt.
+
+@08d973fc
+Tirar una pedreta (
+Throw a pebble (
+
+@8aff738b
+Clic, clac… Es torna a mirar cap a l'altre costat.
+Click, clack… They turn to look the other way.
+
+@f927f2cf
+Treure't les sandàlies
+Take off your sandals
+
+@84e8d79d
+Descalç fas la meitat de soroll.
+Barefoot, you make half the noise.
+
+@09d96817
+Fas molt de soroll
+You're making a lot of noise
+
+@e561e64e
+Fins a la porta
+To the door
+
+@e07b9106
+Un forner, en veu baixa: «Veus aquell del sac? Compra blat i l'amaga per vendre'l més car. Esbrines on el guarda? Que no et vegi».
+A baker, under their breath: “See the one with the sack? He buys wheat and hides it to sell it dearer. Will you find out where he keeps it? Don't let him see you.”
+
+@05b1d553
+Un client, en veu baixa: «Aquest taverner ens ven el vi aigualit. El segueixes, a veure on hi tira l'aigua? Que no et vegi».
+A customer, under their breath: “That innkeeper waters our wine. Will you follow him and see where he adds the water? Don't let him see you.”
+
+@d71ddeeb
+Un escriba, en veu baixa: «Em falten dos cisells de coure, i crec que els porta aquest. Esbrines on va? Que no et vegi».
+A scribe, under their breath: “I'm missing two copper chisels, and I think that one has them. Will you find out where he's going? Don't let him see you.”
+
+@03d36982
+Un forner
+A baker
+
+@fd1cad34
+Un client enfadat
+An angry customer
+
+@a364dd9c
+El segueixo
+I'll follow him
+
+@5c9d6833
+«Deixa-ho, ja se n'ha anat».
+“Forget it, he's gone.”
+
+@42f535c4
+Segueix-lo de lluny. Quan s'aturi, queda't quiet: qui està aturat no segueix ningú.
+Follow him from a distance. When he stops, keep still: someone standing still isn't following anyone.
+
+@d6b44679
+Es gira i et mira de dalt a baix. «Se t'ha perdut res?» I marxa per on ha vingut.
+He turns and looks you up and down. “Lost something?” And he goes back the way he came.
+
+@0c59075b
+L'has perdut de vista. A aquestes hores, mitja ciutat porta un sac.
+You've lost sight of him. At this hour half the city is carrying a sack.
+
+@2279ffe1
+Seguir algú sense que et vegi
+Follow someone unseen
+
+@cfd301ef
+Ja saps on
+Now you know where
+
+@af7b0822
+Un magatzem ple fins al sostre. El forner somriu: «Amb això, als inspectors del gra».
+A storeroom full to the ceiling. The baker smiles: “This is going straight to the grain inspectors.”
+
+@5dbe4842
+Darrere de la taverna hi ha una font. No cal res més. El client riu: «Ho sabia».
+Behind the tavern there's a fountain. That says it all. The customer laughs: “I knew it.”
+
+@283a4aa2
+Una casa amb la porta mig oberta i lluïssor de coure a dins. L'escriba ho apunta tot: «Bé. Demà es pesa».
+A house with its door ajar and a gleam of copper inside. The scribe writes it all down: “Good. We weigh them tomorrow.”
+
+@6cd977a3
+Per aquestes dates es va jutjar uns tractants per comprar més blat del permès. L'acusació la va escriure Lísies (discurs XXII): només podien guanyar un òbol per mesura.
+Around this time some dealers were tried for buying more grain than allowed. Lysias wrote the prosecution speech (XXII): they could only make one obol's profit per measure.
+
+@6a09c6e9
+En una paret de Pompeia algú es queixava: «Tu vens aigua, taverner, i el vi pur te'l beus tu» (CIL IV 3948). El Vesuvi la va enterrar l'any passat.
+On a wall in Pompeii someone complained: “You sell water, innkeeper, and drink the pure wine yourself” (CIL IV 3948). Vesuvius buried it last year.
+
+@17cd124d
+El coure era del rei. Al poble dels artesans, els escribes pesaven els cisells en lliurar-los i en recollir-los, perquè no hi faltés res.
+Copper belonged to the king. In the artisans' village, scribes weighed the chisels when they handed them out and when they collected them, so nothing went missing.
+
+@f078788a
+Segueix-lo de lluny
+Follow from a distance
+
+@3d5ac181
+S'atura!
+He's stopping!
+
+@c2c7b630
+La llum de terra és el que veuen. Ves a poc a poc, enganxa't als cistells i espera que es girin.
+The light on the ground is what they can see. Go slowly, hug the baskets and wait for them to turn round.
+
+@ec0348eb
+la vídua Lisila
+the widow Lysilla
+
+@dbc2e05c
+el terrissaire Mikon
+the potter Mikon
+
+@494f5e01
+el sabater
+the cobbler
+
+@86dcf867
+una venedora de cintes
+a ribbon seller
+
+@cffd2802
+la bugadera Fortunata
+the laundress Fortunata
+
+@682d9414
+el bataner
+the fuller
+
+@8e7f60a0
+un llibert dels Cornelis
+a freedman of the Cornelii
+
+@086b62e0
+la fornera
+the baker woman
+
+@41c7f722
+la teixidora Merit
+the weaver Merit
+
+@e2f24912
+el fuster
+the carpenter
+
+@2a1fc11f
+un barber
+a barber
+
+@1e5cafc7
+la cervesera
+the brewer woman
+
+@c75cf088
+"<span class=\"label\">Una drecera nova</span><br>Corre la veu del que has fet, i "
+"<span class=\"label\">A new shortcut</span><br>Word of what you did gets around, and "
+
+@a2fcdbc4
+" et deixa travessar pel seu pati, i d'aquí al següent, fins a l'altra punta del barri. Busca la porta del llum: són "
+" lets you cut through their courtyard, and from there to the next, right across the quarter. Look for the door with the lamp: it's "
+
+@97d3d3d2
+" m pel carrer, i dues passes per dins. Serveix sempre.<br><span style=\"opacity:.82\">"
+" m by the street, and two steps through the inside. It works for good.<br><span style=\"opacity:.82\">"
+
+@bad1e8f2
+Els de Platea, per reunir-se sense que els veiessin els tebans, van obrir els murs que separaven les seves cases i van anar de l'una a l'altra (Tucídides II 3).
+The Plataeans, to meet without the Thebans seeing them, broke through the walls between their houses and went from one to the next (Thucydides II 3).
+
+@ddf61785
+Horaci l'hi aconsella a un advocat: «Per la porta del darrere, burla el client que t'espera a l'atri» (<i>Epístoles</i> I 5, 31).
+Horace advises a lawyer to do it: “Slip out the back door and dodge the client waiting in your atrium” (<i>Epistles</i> I 5, 31).
+
+@59dbb8ab
+A les cases de la riba oest es passava del carrer al fons per una filera d'habitacions, i una escala pujava al terrat.
+In the houses of the west bank a row of rooms led from the street to the back, and a stair went up to the roof.
+
+@7c9af98d
+Una drecera
+A shortcut
+
+@d791c2e1
+"Travessar pel pati de "
+"Cut through the courtyard of "
+
+@6f5f1a39
+"Drecera: el pati de "
+"Shortcut: the courtyard of "
+
+@48197734
+<p><b>🚪 Dreceres</b><br>
+<p><b>🚪 Shortcuts</b><br>
+
+@e7aacd10
+" per on pots travessar. Tenen un llum al costat de la porta."
+" you can cut through. They have a lamp by the door."
+
+@9ff37b55
+Ajuda la gent de la ciutat i et deixaran travessar pels seus patis.
+Help the people of the city and they'll let you cut through their courtyards.
+
+@3e9ee559
+El barri cremat
+The burnt quarter
+
+@c2838d93
+fuster d'obra
+building carpenter
+
+@4465e7ca
+«Tres dies va cremar això. Ara tot són bastides, i jo aquí sense claus. Hilari és a l'altre costat, vora els Saepta: digues-li que dilluns arriba la fusta. Pels taulons hi aniràs de pressa, si no mires avall. I si veus claus de bronze, recull-los: es tornen a fer servir.»
+“This burned for three days. Now it's all scaffolding, and here I am without nails. Hilarius is on the other side, by the Saepta: tell him the timber comes on Monday. You'll go fast along the planks, if you don't look down. And if you see bronze nails, pick them up: they get reused.”
+
+@50394f3b
+Hilari apunta l'encàrrec amb carbó en un tros de marbre. «Fusta nova per a murs vells. Així es fa Roma».
+Hilarius notes the message in charcoal on a piece of marble. “New wood for old walls. That's how Rome gets built.”
+
+@c27ca32f
+Aquest any un incendi ha cremat durant tres dies i tres nits bona part del Camp de Mart: el temple d'Isis, els Saepta, el Panteó… (Dió Cassi LXVI 24). Titus ha destinat a les obres els adorns de les seves pròpies vil·les (Suetoni, <i>Titus</i> 8).
+This year a fire burned for three days and three nights through much of the Campus Martius: the temple of Isis, the Saepta, the Pantheon… (Cassius Dio LXVI 24). Titus has given the ornaments of his own villas to the works (Suetonius, <i>Titus</i> 8).
+
+@4b2ab090
+Pels taulons, de pressa i amb forats. Per la runa, segur i a poc a poc.
+Along the planks: fast, with gaps. Over the rubble: safe and slow.
+
+@99e53d18
+La cendra frena: ves de carreu en carreu.
+The ash slows you down: go from block to block.
+
+@abd9efa0
+Baixen bigues! La marca de terra avisa.
+Beams coming down! The mark on the ground warns you.
+
+@36d3c29f
+Tambors de columna rodolant. Espera el buit… o salta.
+Column drums rolling. Wait for the gap… or jump.
+
+@cd3cac3b
+Bigues cremades: salta-les o envolta-les.
+Burnt beams: jump them or go round.
+
+@90f0343a
+La riba del Tíber
+The bank of the Tiber
+
+@18c89060
+carregador del port
+docker
+
+@bb5a7275
+comptador de sacs
+sack counter
+
+@5a5d8031
+«Soc <i>saccarius</i>: carrego sacs. Cada sac, una fitxa; i avui se m'ha trencat la bossa i van per tota la riba. Porta les que trobis a Afrodisi, vora el teatre de Marcel. Compte amb els tonells, que aquí ningú no avisa.»
+“I'm a <i>saccarius</i>: I carry sacks. One sack, one token; and today my bag split and they're all over the bank. Take the ones you find to Aphrodisius, by the Theatre of Marcellus. Mind the barrels, nobody gives a warning here.”
+
+@8a9fa229
+Afrodisi compta les fitxes de dues en dues. «Doncs sí que treballa, Fortunat. Jo pensava que s'adormia darrere dels sacs».
+Aphrodisius counts the tokens two by two. “So Fortunatus does work. I thought he slept behind the sacks.”
+
+@c376ca18
+A Roma arriba pel riu el blat d'Egipte i d'Àfrica, l'oli de la Bètica i vi en tonells de la Gàl·lia. Les barques pugen des d'Òstia a la sirga, estirades des de la riba. <i>Avui</i> es conserva un relleu de Portus, posterior, on els carregadors baixen les àmfores i els donen alguna cosa per cadascuna: potser una fitxa per portar el compte.
+Up the river to Rome come wheat from Egypt and Africa, oil from Baetica and wine in barrels from Gaul. The barges are towed up from Ostia by people pulling from the bank. <i>Today</i> a later relief from Portus survives in which dockers unload amphorae and are given something for each one: perhaps a token to keep count.
+
+@b26d9964
+Per les passarel·les, de pressa i amb forats. Pel fang, segur i a poc a poc.
+Along the gangways: fast, with gaps. Through the mud: safe and slow.
+
+@0b219066
+Fang de la riba: ves de pedra en pedra.
+River mud: go from stone to stone.
+
+@24a65bf4
+Descarreguen fardells! La marca de terra avisa.
+They're unloading bales! The mark on the ground warns you.
+
+@c64a284f
+Tonells rodolant cap al magatzem. Espera el buit… o salta.
+Barrels rolling towards the warehouse. Wait for the gap… or jump.
+
+@5b089d9c
+Cistells al mig: salta'ls o envolta'ls.
+Baskets in the way: jump them or go round.
+
+@46d4ad25
+El dinar del picapedrer
+The stonecutter's lunch
+
+@4465ce88
+òstraca
+ostraca
+
+@589edc2c
+aprenent de l'aldea
+village apprentice
+
+@37fdc427
+Paneb el vell
+Old Paneb
+
+@5fca704d
+picapedrer de la Vall
+stonecutter in the Valley
+
+@1ae2f565
+«El meu avi pica pedra a la Vall i s'ha deixat el dinar. Jo no hi puc anar: tinc escola. Si veus pel camí ascles escrites, recull-les; l'escriba les llença i jo en copio les lletres. Per les lloses s'hi va més de pressa, si no caus.»
+“My grandfather cuts stone in the Valley and he's left his lunch behind. I can't go: I've got school. If you see any flakes with writing on the way, pick them up; the scribe throws them out and I copy the letters. You go faster along the slabs, if you don't fall.”
+
+@d9b1e973
+El vell parteix el pa en dos i te'n dona la meitat. «Digues al noi que estudiï. A un escriba no li cau pols als ulls».
+The old man breaks the bread in two and gives you half. “Tell the boy to study. Scribes don't get dust in their eyes.”
+
+@badcd362
+Els obrers de les tombes reials van i venen a peu entre l'aldea i la Vall. En ascles de calcària s'hi apunta tot: les racions, els contes, les absències. D'aquí a uns anys un escriba n'omplirà una de sencera amb els dies que va faltar cadascú i per què: «el va picar l'escorpí», «feia cervesa» (<i>avui</i> al Museu Britànic).
+The workers of the royal tombs walk back and forth between the village and the Valley. Everything gets noted on limestone flakes: rations, stories, absences. A few years from now a scribe will fill a whole one with the days each man missed and why: “the scorpion stung him”, “brewing beer” (<i>today</i> in the British Museum).
+
+@aafab48e
+Per les lloses, de pressa i amb forats. Pel pedruscall, segur i a poc a poc.
+Along the slabs: fast, with gaps. Over the scree: safe and slow.
+
+@ef2e6b5c
+Pedruscall solt: ves de llosa en llosa.
+Loose scree: go from slab to slab.
+
+@7f8b9936
+Pedres que baixen del vessant. Espera el buit… o salta.
+Stones coming down the slope. Wait for the gap… or jump.
+
+@4fd24e2d
+Murets de pedra: salta'ls o envolta'ls.
+Low stone walls: jump them or go round.
+
+@4e29886f
+Els dics de l'oest
+The dykes of the west
+
+@a1c7d1a6
+guarda dels dics
+dyke keeper
+
+@602e8408
+filla d'un jardiner del temple
+daughter of a temple gardener
+
+@1bf671d5
+«L'aigua se n'ha anat i ha deixat el que és seu: fang negre, el millor del món per al blat i el pitjor per a les sandàlies. Per sobre dels dics s'hi passa bé. Porta uns lotus a Tamit, vora el temple de Ramsès, que els està esperant per a una ofrena.»
+“The water's gone and left its gift behind: black mud, the best in the world for wheat and the worst for sandals. It's easy going along the top of the dykes. Take some lotuses to Tamit, by the temple of Ramesses; she's waiting for them for an offering.”
+
+@6996af86
+Tamit ensuma els lotus un per un. «Es tanquen al capvespre i es tornen a obrir al matí. Per això agraden als déus».
+Tamit smells the lotuses one by one. “They close at dusk and open again in the morning. That's why the gods like them.”
+
+@b8802469
+El camp es divideix en estanys amb dics de terra. A la crescuda s'omplen i el fang es diposita; després es deixa anar l'aigua i se sembra sobre el que és humit. El lotus s'obre amb la llum del dia: als himnes, el sol neix d'aquesta flor.
+The fields are divided into basins by earth dykes. In the flood they fill and the silt settles; then the water is let out and people sow on the damp ground. The lotus opens with daylight: in the hymns, the sun is born from that flower.
+
+@f1275c24
+Pel dic, de pressa i amb forats. Pel fang, segur i a poc a poc.
+Along the dyke: fast, with gaps. Through the mud: safe and slow.
+
+@0dea3bc5
+Fang negre: ves de terròs en terròs.
+Black mud: go from clod to clod.
+
+@723dffad
+Sèquies: salta-les corrent, o busca el tronc de palmera.
+Ditches: take a running jump, or find the palm trunk.
+
+@33fd6091
+Garbes al mig: salta-les o envolta-les.
+Sheaves in the way: jump them or go round.
+
+@3f738727
+" Perds "
+" You lose "
+
+@96c3e143
+Preparant el camí…
+Preparing the path…
+
+@19b0c56f
+Al teu ritme: sense rellotge i sense cops.
+At your own pace: no clock and no knocks.
+
+@55987499
+. El que brilla és pel costat del risc.
+. The shining things are on the risky side.
+
+@2caee4f9
+A l'aigua! No cobreix, però frena.
+Into the water! It isn't deep, but it slows you down.
+
+@17208a8f
+</span><br>Sense pressa també s'hi arriba: prova de fer-ho al teu ritme.
+</span><br>You get there without hurrying too: try it at your own pace.
+
+@88735cab
+Un embalum cau als teus peus i et tomba. Mira la marca de terra.
+A load lands at your feet and knocks you over. Watch the mark on the ground.
+
+@6b92e8fa
+T'escombra els peus. Espera que passi, o salta.
+It sweeps you off your feet. Wait for it to pass, or jump.
+
+@a672d76e
+" · al seu ritme"
+" · at their own pace"
+
+@6dff63f7
+Has arribat
+You made it
+
+@821054cf
+</p><p class="sub">Dues maneres de passar per gairebé tot: una de segura i lenta, i una altra de ràpida, amb risc. Tu tries a cada tram.
+</p><p class="sub">Two ways through almost everything: one safe and slow, the other fast and risky. You choose at every stretch.
+
+@6b7d0793
+Corrent, amb rellotge
+Running, against the clock
+
+@07a0ce16
+Al meu ritme
+At my own pace
+
+@1ed29053
+Què se'n sap, d'això?
+What do we know about this?
+
+@94c56ef6
+</b> <small style="opacity:.75">· camí amb risc
+</b> <small style="opacity:.75">· risky path
+
+@60d5a472
+No s'ha pogut carregar: aquest navegador no deixa desar dades o no hi queda lloc. La teva partida segueix com estava.
+It couldn't be loaded: this browser doesn't allow saving data or there's no space left. Your game is as it was.
+
+@3a7e17cb
+" a les "
+" at "
+
+@d341bb1f
+de fa poc
+recent
+
+@35bd8173
+en obrir el joc
+when the game was opened
+
+@11780bbe
+d'un dia anterior
+from an earlier day
+
+@e9782bb7
+abans de carregar una altra partida
+before loading another game
+
+@8e954557
+"): dia "
+"): day "
+
+@c98ed635
+lliçó
+lesson
+
+@ac48f219
+Còpies automàtiques
+Automatic backups
+
+@0369345c
+<p>El joc desa tot sol unes quantes còpies de cada partida en aquest navegador. Tria'n una per tornar-hi; la partida d'ara no es perd, també queda com a còpia.</p>
+<p>The game keeps several backups of each game in this browser by itself. Choose one to go back to it; your current game isn't lost, it's kept as a backup too.</p>
+
+@1af227fe
+<p>Encara no hi ha cap còpia diferent de la teva partida d'ara.</p>
+<p>There's no backup different from your current game yet.</p>
+
+@42a49f30
+No queda lloc en aquest navegador
+There's no space left in this browser
+
+@79703a4a
+Hi ha hagut un error en preparar la partida
+Something went wrong while preparing the game
+
+@94570b41
+Aquest navegador no deixa desar dades
+This browser doesn't allow saving data
+
+@292f399a
+"<b>La teva partida no s'està desant.</b> "
+"<b>Your game isn't being saved.</b> "
+
+@b2866224
+. Si tanques el joc, perdràs el que facis des d'ara
+. If you close the game, you'll lose what you do from now on
+
+@cb11d22e
+. Descarrega-la per no perdre-la.
+. Download it so you don't lose it.
+
+@ac3f6464
+Descarregar la partida
+Download the game
+
+@1fdf1175
+"<b>Partida recuperada.</b> L'última estava malmesa, així que has tornat a la còpia de "
+"<b>Game recovered.</b> The last one was damaged, so you're back to the backup from "
+
+@84400c20
+<b>La teva partida desada estava malmesa</b> i no hi havia cap còpia, així que comences de nou. Si vas descarregar un arxiu, el pots fer servir a «Carregar partida».
+<b>Your saved game was damaged</b> and there was no backup, so you're starting afresh. If you downloaded a file, you can use it in “Load game”.
+
+@4814e959
+La gràfica s'ha reiniciat
+The graphics card has restarted
+
+@bd154440
+<div style="max-width:560px"><h2 style="color:#f0c890;margin:0 0 10px">La gràfica de l'ordinador s'ha reiniciat</h2><p>
+<div style="max-width:560px"><h2 style="color:#f0c890;margin:0 0 10px">Your computer's graphics card has restarted</h2><p>
+
+@e2155878
+<b>La partida no s'ha pogut desar en aquest navegador.</b> Descarrega-la abans de continuar.
+<b>The game couldn't be saved in this browser.</b> Download it before you go on.
+
+@1645e080
+La teva partida està desada.
+Your game is saved.
+
+@4cfb3e25
+No s'ha perdut res.
+Nothing has been lost.
+
+@ad72c0b7
+El món es torna a carregar i segueixes on eres.
+The world loads again and you carry on where you were.
+
+@d7419063
+En continuar, el món es torna a carregar
+When you continue, the world loads again
+
+@ca11ad4e
+" i segueixes on eres"
+" and you carry on where you were"
+
+@82d11f59
+<p>Ha passat diverses vegades seguides. Amb els gràfics lleugers és més difícil que es repeteixi; ho pots canviar després a Accessibilitat.</p>
+<p>This has happened several times in a row. With light graphics it's less likely to happen again; you can change it later in Accessibility.</p>
+
+@103b389a
+Continuar amb gràfics lleugers
+Continue with light graphics
+
+@0214e96c
+Continuar igual
+Continue as is
+
+@330b528e
+Continuar ara
+Continue now
+
+@8160e9d7
+Crèdits i llicències
+Credits and licences
+
+@fa59a529
+Crèdits
+Credits
+
+@a585880e
+En construcció. Ja l'has guanyada: hi podràs entrar tan bon punt estigui acabada.
+Under construction. You've already earned it: you'll be able to enter as soon as it's finished.
+
+@a5e6c888
+En construcció. S'obrirà en completar Atenes o Roma.
+Under construction. It will open when you complete Athens or Rome.
+
+@801ace9b
+S'obre en completar Atenes o Roma: els deu capítols de la Història, o la decisió del retorn al mode Lliure.
+It opens when you complete Athens or Rome: the ten chapters of the Story, or the decision to return in Free mode.
+
+@6fc14286
+Tebes està oberta: tancar-la
+Thebes is open: close it
+
+@2503f7c2
+Obrir Tebes en aquest ordinador
+Open Thebes on this computer
+
+@33405d18
+"aquarel·la lleugera: falta "
+"light watercolour: missing "
+
+@fc84d9ad
+aquarel·la lleugera
+light watercolour
+
+@ff6cac48
+Dibuix normal.
+Normal drawing.
+
+@dc13138a
+Aquarel·la lleugera
+Light watercolour
+
+@6a663afb
+Quadern en aquarel·la
+Watercolour sketchbook
+
+@a03ffed9
+"La mateixa pàgina amb menys feina per a l'ordinador. "
+"The same page with less work for the computer. "
+
+@4bf8ffcc
+És una prova. Per canviar-ho: Menú, Ajustos, «Estil de dibuix».
+This is a trial. To change it: Menu, Settings, “Drawing style”.
+
+@c5a51133
+"Comparant estils: volta "
+"Comparing styles: round "
+
+@671d7308
+. No toquis res.
+. Don't touch anything.
+
+@2f324523
+<b>Imatges per segon aquí</b><br>
+<b>Frames per second here</b><br>
+
+@0d4be3cd
+"Hi ha hagut un error: "
+"There was an error: "
+
+@1557a93b
+Tots tres arriben al màxim de la pantalla: aquí no es nota la diferència.
+All three reach the screen's limit: there's no visible difference here.
+
+@560092fa
+La lleugera va igual que el dibuix normal.
+The light one runs the same as the normal drawing.
+
+@132a045c
+"La lleugera va un "
+"The light one is "
+
+@9ae9e4f7
+més ràpida
+faster
+
+@1cd82761
+més lenta
+slower
+
+@e28c2359
+" que el dibuix normal."
+" than the normal drawing."
+
+@b5f48bd7
+Comparar la fluïdesa dels tres estils (1 minut)
+Compare how smoothly the three styles run (1 minute)
+
+@6d6b7cc4
+"Estil de dibuix (prova): "
+"Drawing style (trial): "
+
+@a76b6be1
+La cursa de l'apobates
+The apobates race
+
+@037e37fb
+Teògenes
+Theogenes
+
+@d0194f31
+amo d'un carro
+chariot owner
+
+@722e0aef
+«El meu apobates s'ha girat el turmell, el carro ja està enganxat i tu tens cara de córrer. És fàcil d'explicar: el meu auriga condueix i tu vas dret, amb casc i escut. A la ratlla, saltes en marxa. Corres al costat. A l'altra ratlla, tornes a pujar. I l'últim tros, a peu fins a la meta. Amb el casc posat, ningú no pregunta de qui ets.»
+“My apobates has twisted his ankle, the chariot's already harnessed and you look like a runner. It's easy to explain: my charioteer drives and you stand beside him, with helmet and shield. At the line, you jump off while we're moving. You run alongside. At the next line, you climb back on. And the last stretch, on foot to the finish. With the helmet on, nobody asks whose child you are.”
+
+@d0bfda55
+des de l'Àgora, un salt
+from the Agora, one jump
+
+@0c442e1a
+des del Dípilon, dos salts
+from the Dipylon, two jumps
+
+@bd6ee9e7
+Contra els millors
+Against the best
+
+@cd75a3c9
+des del Dípilon, tres salts
+from the Dipylon, three jumps
+
+@dfa79de2
+Teògenes et treu el casc i et mira la cara. «Doncs no et coneixia. Però ja et conec».
+Theogenes takes off your helmet and looks at your face. “Well, I didn't know you. But I do now.”
+
+@09eaccb3
+L'<i>apobates</i>, «el que baixa», és una prova de les Panatenees: un home armat salta d'un carro en marxa, corre al seu costat i torna a pujar. Al fris del Partenó, esculpit fa uns seixanta anys, hi ha una filera sencera d'aquests carros. La meta era a l'Àgora o al peu de l'Eleusinion. <i>Avui</i> sabem per un discurs atribuït a Demòstenes, una mica posterior, que només podien competir-hi ciutadans: que et deixin córrer a tu és cosa del joc.
+The <i>apobates</i>, “the one who dismounts”, is an event at the Panathenaia: an armed man jumps from a moving chariot, runs beside it and climbs back on. The Parthenon frieze, carved some sixty years ago, has a whole row of these chariots. The finish was in the Agora or at the foot of the Eleusinion. <i>Today</i> we know from a slightly later speech attributed to Demosthenes that only citizens could compete: letting you race is the game's idea.
+
+@46c6898e
+Quadrigues al Circ Màxim
+Four-horse chariots in the Circus Maximus
+
+@79be11ba
+auriga dels Verds
+charioteer of the Greens
+
+@dfc8d091
+«Avui entrenem, i et deixo quatre cavalls i un carro que pesa menys que tu. Escolta: a la recta, fuet a l'aire; abans de la meta, frena; i al revolt, arran de l'espina, però sense tocar-la. Qui entra de pressa, surt obert. Qui frega la meta, naufraga. De quin color et vesteixo?»
+“We're training today, and I'll lend you four horses and a chariot lighter than you are. Listen: on the straight, crack the whip in the air; before the turning post, brake; and on the bend, hug the spina, but don't touch it. Go in fast and you come out wide. Clip the post and you're shipwrecked. What colour shall I dress you in?”
+
+@e5276e9c
+una volta
+one lap
+
+@122a2746
+Dia de jocs
+Games day
+
+@cd25c6d3
+dues voltes
+two laps
+
+@0af11ef2
+La gran cursa
+The great race
+
+@ed7ead61
+tres voltes
+three laps
+
+@cf424890
+Fèlix dona de beure als cavalls abans que a tu. «Primer ells. Tu només anaves dret».
+Felix gives the horses water before you. “Them first. You were only standing.”
+
+@0e8e25b8
+Les curses de debò són de set voltes, que es compten amb set ous i set dofins sobre l'espina. Hi ha quatre faccions: vermells, blancs, verds i blaus. L'auriga es lliga les regnes a la cintura i porta un ganivet per tallar-les si el carro bolca, cosa que la gent anomena «naufragi»: molts van morir així. Al Circ hi caben, segons Plini, dues-centes cinquanta mil persones (<i>Història natural</i> XXXVI 102).
+Real races are seven laps, counted with seven eggs and seven dolphins on the spina. There are four factions: Reds, Whites, Greens and Blues. The charioteer ties the reins round his waist and carries a knife to cut them if the chariot overturns, which people call a “shipwreck”: many died that way. According to Pliny, the Circus holds two hundred and fifty thousand people (<i>Natural History</i> XXXVI 102).
+
+@59776785
+La regata del Nil
+The Nile boat race
+
+@e17a4bdf
+patró d'una barca de rems
+skipper of a rowing boat
+
+@62ddd68f
+«Els de l'altra riba diuen que remen millor. Els de l'altra riba! Tinc deu remers i em falta qui porti el timó i marqui la vogada. Tu crides, ells remen. Si crides a temps, la barca vola. Si no, es donen amb els rems a l'esquena. Passa entre els pals i compte amb la sorra.»
+“The lot on the other bank say they row better. The other bank! I've got ten rowers and nobody to steer and call the stroke. You shout, they row. Shout in time and the boat flies. If not, they whack each other in the back. Go between the poles, and mind the sand.”
+
+@9ecc14d2
+Amb el corrent
+With the current
+
+@106ec93b
+riu avall
+downriver
+
+@a9645a16
+Anada i tornada
+There and back
+
+@df4a0055
+riu avall i tornada
+downriver and back
+
+@38971909
+L'aposta de les dues ribes
+The wager of the two banks
+
+@d4c69cb0
+anada i tornada, més llarga
+there and back, longer
+
+@bea83345
+Els remers es deixen caure a l'aigua, morts de riure. Pentauret compta el que ha guanyat: tres pans i una gerra de cervesa.
+The rowers flop into the water, helpless with laughter. Pentaweret counts the winnings: three loaves and a jar of beer.
+
+@26082a99
+No es coneix cap regata amb regles a l'Egipte d'aquests anys: aquesta és una aposta entre barquers, i és inventada. El que sí que es conserva és l'orgull de remar. En una estela vora l'Esfinx, el rei Amenhotep II presumeix d'haver remat tres <i>iteru</i>, uns trenta quilòmetres, quan als seus dos-cents homes se'ls acabaven les forces a la meitat del primer. El riu corre cap al nord: baixar costa poc, i pujar, molt.
+No boat race with rules is known from Egypt in these years: this one is a wager between boatmen, and it's invented. What does survive is the pride in rowing. On a stela near the Sphinx, King Amenhotep II boasts of rowing three <i>iteru</i>, about thirty kilometres, when his two hundred men gave out halfway through the first. The river flows north: going down is easy, going up is hard.
+
+@c52826b9
+De nit no es corre. Esperes que es faci de dia.
+There's no racing at night. You wait for daybreak.
+
+@c782d187
+"Arribes "
+"You finish "
+
+@05cc0c39
+"La teva millor marca. "
+"Your best time. "
+
+@f4626540
+"La teva millor: "
+"Your best: "
+
+@8d5a175a
+S'obre el nivell «
+You unlock the level “
+
+@44209af0
+Per obrir el nivell següent, arriba 1r o 2n.
+To unlock the next level, finish 1st or 2nd.
+
+@16219356
+Preparant la sortida…
+Preparing the start…
+
+@d6030d7b
+Triar nivell
+Choose level
+
+@b47506b5
+Amunt altra vegada!
+Up again!
+
+@bf8a4d04
+T'obres! Frena abans del revolt.
+You're going wide! Brake before the bend.
+
+@77d619d2
+Naufragi! Has fregat la meta. Talles les regnes i els mossos redrecen el carro.
+Shipwreck! You clipped the post. You cut the reins and the grooms set the chariot upright.
+
+@efd4f7fe
+Contra el mur! Els mossos redrecen el carro.
+Into the wall! The grooms set the chariot upright.
+
+@9b251d33
+Fregues l'espina.
+You scrape the spina.
+
+@86750a65
+Fregues el mur.
+You scrape the wall.
+
+@642e8290
+" freguen la meta! Envolta'ls."
+" clip the post! Go round them."
+
+@069c7f8e
+. A l'espina baixen un ou de fusta.
+. On the spina a wooden egg is lowered.
+
+@6bc05a99
+Palanca: als costats gires, amunt fuet, avall frenes.
+Stick: sideways to turn, up for the whip, down to brake.
+
+@6f15e0bb
+A i D, girar · W, fuet · S, frenar. Frena abans dels revolts.
+A and D, turn · W, whip · S, brake. Brake before the bends.
+
+@249fe15b
+Els cavalls estan sense alè.
+The horses are out of breath.
+
+@62e2c51a
+La barra és l'alè dels cavalls: guarda'l per a les rectes.
+The bar is the horses' breath: save it for the straights.
+
+@55fa2b32
+Els deu alhora! La barca vola.
+All ten together! The boat flies.
+
+@b0730412
+Massa aviat! Els rems s'emboliquen.
+Too soon! The oars tangle.
+
+@a9a0d685
+Tard! Els rems s'emboliquen.
+Too late! The oars tangle.
+
+@34d6f3f4
+Sorra! L'aigua clara és aigua baixa.
+Sand! Pale water is shallow water.
+
+@ae9e377b
+Fora dels pals: quatre segons més.
+Outside the poles: four seconds added.
+
+@8c42ae07
+Toca «Voga!» quan la ratlla creui la franja. La palanca, als costats, és el timó.
+Tap “Stroke!” when the line crosses the band. The stick, sideways, is the helm.
+
+@87bee666
+Espai quan la ratlla creui la franja: voga! · A D, el timó. Amb W remen sols, més a poc a poc.
+Space when the line crosses the band: stroke! · A D, the helm. With W they row on their own, more slowly.
+
+@9967275e
+Envolta el pal daurat per fora i fes la volta.
+Round the golden pole on the outside and turn back.
+
+@12f86c93
+Passa entre els pals daurats.
+Go between the golden poles.
+
+@e461ae81
+Voga!
+Stroke!
+
+@a287f06c
+Encara no: passada la ratlla blava.
+Not yet: after the blue line.
+
+@86e61f59
+Amunt! L'auriga deixa anar les regnes.
+Up! The charioteer gives the horses their head.
+
+@d7da699d
+Et falta una mica: atrapa la caixa del carro.
+Not quite there: catch up with the chariot.
+
+@33dde19a
+T'has passat: afluixa un pas.
+You've overshot: ease off a little.
+
+@55a7e18e
+Salt net!
+Clean jump!
+
+@768f97cb
+Bon salt.
+Good jump.
+
+@b3a2fd27
+Ensopegues, però segueixes.
+You stumble, but keep going.
+
+@3949b499
+T'agafes a la barana i l'auriga frena.
+You grab the rail and the charioteer brakes.
+
+@022eef54
+«A baix!», crida l'auriga. Gairebé se't passa.
+“Off!” shouts the charioteer. You nearly missed it.
+
+@917a86cb
+Sense temps de pujar: segueix a peu.
+No time to climb on: carry on running.
+
+@423835ae
+A la ratlla vermella, salta. Corre amb la palanca, alternant als costats. A la blava, puja.
+At the red line, jump. Run with the stick, side to side. At the blue one, climb on.
+
+@d067d1d8
+Ratlla vermella: Espai i saltes. Corre alternant A i D. Ratlla blava: Espai i puges al carro.
+Red line: Space to jump. Run by alternating A and D. Blue line: Space to climb on.
+
+@8df0f810
+Salta a la ratlla vermella!
+Jump at the red line!
+
+@6836d615
+Salta!
+Jump!
+
+@540676cc
+Mantén l'equilibri amb A i D: al centre, l'auriga va més de pressa.
+Keep your balance with A and D: in the centre, the charioteer goes faster.
+
+@748bb266
+Corre: A, D, A, D… Puja després de la ratlla blava.
+Run: A, D, A, D… Climb on after the blue line.
+
+@2ffdea08
+Posa't a l'altura de la caixa i puja.
+Draw level with the chariot and climb on.
+
+@f0554c60
+Amunt!
+Up!
+
+@6e9d9651
+L'últim tros, a peu! A, D, A, D…
+The last stretch, on foot! A, D, A, D…
+
+@9c1aa122
+"Córrer amb els "
+"Race with the "
+
+@dfb02e38
+" <small style=\"opacity:.8\">· canviar de color</small>"
+" <small style=\"opacity:.8\">· change colour</small>"
+
+@1ed29053
+Què se'n sap, d'això?
+What do we know about this?
+
+@505222da
+<p class="sub">Arriba 1r o 2n per obrir «
+<p class="sub">Finish 1st or 2nd to unlock “
+
+@d5b6c368
+Acaba primer el que tens entre mans.
+Finish what you're doing first.
+
+@2da31600
+</b> <small style="opacity:.75">· prova estrella
+</b> <small style="opacity:.75">· star event
+
+@152f5c59
+Il·lumina, encén els altars amb llenya i espanta els lladres de nit.
+Gives light, lights altars that have firewood and scares off thieves at night.
+
+@a5582482
+Copia les inscripcions d'esteles i monuments.
+Copies the inscriptions on stelae and monuments.
+
+@6d24ae87
+Compra menjar a les parades del barri, torxes i coses de viatge.
+Buys food at the neighbourhood stalls, torches and things for the road.
+
+@72d5bbee
+S'omple a fonts i rius. Beure treu la calor i la set del camí.
+Fill it at fountains and rivers. Drinking relieves heat and thirst on the road.
+
+@448975d0
+A la palestra o a les termes, una vegada al dia. Gasta oli.
+At the palaestra or the baths, once a day. Uses oil.
+
+@a867407e
+Per a l'estrígil; i encén una llàntia si no queden torxes.
+For the strigil; and lights a lamp if you run out of torches.
+
+@a895237b
+En altars i cruïlles: una ofrena al dia et protegeix.
+At altars and crossroads: one offering a day protects you.
+
+@f6d82a52
+Posa-te'l (R): amb sol et canses la meitat.
+Put it on (R): in the sun you tire half as much.
+
+@a6c95ddd
+Posa-te-la (R): la pluja gairebé no et frena.
+Put it on (R): rain hardly slows you down.
+
+@38eba842
+Costa amunt vas més de pressa. R: piques a terra i el ramat ve.
+You go faster uphill. R: you strike the ground and the flock comes.
+
+@57566711
+Calma els gossos i atrau el ramat. A la muntanya, de nit, la senten les nimfes.
+Calms dogs and draws the flock. In the hills, at night, the nymphs hear it.
+
+@67ddbed5
+Toca a la plaça: la gent s'atura i deixa monedes, una vegada al dia.
+Play in the square: people stop and leave coins, once a day.
+
+@6c6a46e3
+Fora de la teva ciutat, ensenya-la als barris: menjar i sostre.
+Outside your city, show it in the neighbourhoods: food and a roof.
+
+@f6cb4b88
+Per pagar a Caront, a l'Inframon.
+To pay Charon, in the Underworld.
+
+@9b54ba7a
+Per a la porta de la ciutat de Dite, a l'Inframon.
+For the gate of the city of Dis, in the Underworld.
+
+@41daabca
+Per a Cèrber; o te'n menges una i recuperes l'alè.
+For Cerberus; or eat one yourself and get your breath back.
+
+@4117e8a4
+Al klērōtḗrion de l'Àgora: sorteig de jurats.
+At the klērōtḗrion in the Agora: drawing lots for jurors.
+
+@8905e0b2
+Davant del carreter de la porta: viatges gratis per terra.
+Show it to the carter at the gate: you travel free by land.
+
+@b4ff31c2
+Segella acords i cartes a les escenes dels barris.
+Seals agreements and letters in the neighbourhood scenes.
+
+@42a7ce9b
+Al santuari del déu metge.
+At the sanctuary of the healing god.
+
+@322e8db5
+Llança una pedra on mires.
+Throws a stone where you're looking.
+
+@42c18cbf
+Et treus el barret.
+You take off your hat.
+
+@4c1d5ca6
+Et treus la capa i la deses.
+You take off the cloak and put it away.
+
+@a6b10f35
+</span><br>Te'l cales: l'ala ampla et fa ombra i amb sol et canses la meitat.
+</span><br>You put it on: the wide brim shades you, and in the sun you tire half as much.
+
+@d76643d8
+Te la fiques pel cap: llana gruixuda, tancada per davant i amb caputxa.
+You pull it on over your head: thick wool, closed in front, with a hood.
+
+@c1208e8c
+La cordes a l'espatlla dreta: així queda lliure el braç.
+You pin it at the right shoulder: that leaves your arm free.
+
+@ecea1074
+" La pluja ja gairebé no et frena."
+" Rain hardly slows you down now."
+
+@52624649
+No et queden torxes. Es compren amb la bossa (casella 3).
+You're out of torches. Buy them with the purse (slot 3).
+
+@eff3cd11
+<span class="label">Encens l'altar</span><br>
+<span class="label">You light the altar</span><br>
+
+@91a4ac52
+Els altars són a fora, davant del temple: a dins hi viu l'estàtua del déu. Hi tires uns grans d'encens i el fum puja.
+Altars stand outside, in front of the temple: inside lives the god's statue. You drop in a few grains of incense and the smoke rises.
+
+@cd0d338f
+La llenya pren de seguida.
+The wood catches at once.
+
+@aa2cc158
+" <span class=\"sub\">Avui cremen "
+" <span class=\"sub\">Burning today: "
+
+@80a13564
+Tots els altars cremen
+Every altar is lit
+
+@2c57d6bb
+Roma fa olor d'encens
+Rome smells of incense
+
+@b2a8dd3f
+Atenes fa olor d'encens
+Athens smells of incense
+
+@9a6224af
+Encendre l'altar
+Light the altar
+
+@42b7a46a
+Omplir el bot
+Fill the waterskin
+
+@a49b2d0a
+Oli i estrígil
+Oil and strigil
+
+@20ca0676
+Et falta oli
+You need oil
+
+@f20d1d6c
+Deixar unes flors
+Leave some flowers
+
+@e306b2c2
+Deixar l'exvot
+Leave the votive offering
+
+@73338669
+Cridar el ramat amb el gaiato
+Call the flock with the crook
+
+@ce4ca5cb
+Tocar per al ramat
+Play for the flock
+
+@b3fe84a4
+Ficar el teu pinákion
+Insert your pinákion
+
+@4e97aee2
+Pagar al barquer
+Pay the ferryman
+
+@b5c19bc6
+Tirar-li una coca
+Throw it a cake
+
+@23d826b3
+Ensenyar el diploma
+Show the diploma
+
+@6b3a40ee
+Tocar per a la gent
+Play for the people
+
+@09198c51
+Copiar la inscripció
+Copy the inscription
+
+@cad6f317
+Posar-te el barret
+Put on your hat
+
+@612b7aa5
+Posar-te la capa
+Put on your cloak
+
+@58f425f8
+<span class="label">Bot ple</span><br>
+<span class="label">Waterskin full</span><br>
+
+@a41110f9
+Tres glops d'aigua fresca.
+Three gulps of fresh water.
+
+@7971c250
+Aigua corrent: Roma té centenars de fonts públiques, i l'aigua sobrant neteja les clavegueres.
+Running water: Rome has hundreds of public fountains, and the overflow flushes the sewers.
+
+@4a398f55
+A Atenes l'aigua bona és un tresor: cada font es cuida entre tots.
+In Athens good water is a treasure: everyone looks after each fountain together.
+
+@be7551c7
+Per als Lars de la cruïlla
+For the Lares of the crossroads
+
+@f57edb08
+Per a la deessa dels camins
+For the goddess of the roads
+
+@230f4402
+Deixes unes flors a l'altar de la cruïlla: August va manar adornar-los dues vegades l'any, a la primavera i a l'estiu (Suetoni, <i>August</i> 31).
+You leave some flowers on the crossroads altar: Augustus ordered them to be decorated twice a year, in spring and summer (Suetonius, <i>Augustus</i> 31).
+
+@b09250dd
+Deixes unes flors a Hècate, que mira els tres camins alhora.
+You leave some flowers for Hecate, who looks down all three roads at once.
+
+@a4d30ff9
+" <span class=\"sub\">Avui et protegeix dels lladres.</span>"
+" <span class=\"sub\">Today she protects you from thieves.</span>"
+
+@281d6db0
+El ramat aixeca el cap i ve cap a tu.
+The flock look up and come towards you.
+
+@de440458
+Piques a terra i xiules: el ramat ve cap a tu.
+You strike the ground and whistle: the flock comes to you.
+
+@bd60a850
+Piques a terra amb el gaiato. A prop de cabres o ovelles, vindrien.
+You strike the ground with the crook. Near goats or sheep, they'd come.
+
+@9ee637a2
+La pedra surt xiulant. Els pastors la fan servir per espantar el llop i guiar el ramat; els foners de Rodes i de les Balears tenien fama a tot el mar.
+The stone whistles away. Shepherds use a sling to scare off wolves and guide the flock; the slingers of Rhodes and the Balearics were famous all over the sea.
+
+@a9447bc2
+el klērōtḗrion
+the klērōtḗrion
+
+@ae7a0437
+el carreter
+the carter
+
+@beda6bbe
+l'illa Tiberina, amb el temple d'Esculapi
+Tiber Island, with the temple of Aesculapius
+
+@18bcb16a
+una font
+a fountain
+
+@d6862bc0
+"Et menges una coca de mel: recuperes l'alè. <span class=\"sub\">En queden "
+"You eat a honey cake: you get your breath back. <span class=\"sub\">Left: "
+
+@d13c8ff4
+. Guarda'n una si vas a veure Cèrber.</span>
+. Keep one if you're going to see Cerberus.</span>
+
+@24bf51b2
+"</span><br>Es fa servir a "
+"</span><br>Use it at "
+
+@842d62b1
+", a uns "
+", about "
+
+@742fa0e4
+" m. Segueix la columna de llum."
+" m away. Follow the column of light."
+
+@a62f95d5
+"<span class=\"label\">Aquí es fa servir: "
+"<span class=\"label\">Use it here: "
+
+@8e89d892
+"Aquí es fa servir: "
+"Use it here: "
+
+@bdc52837
+<span class="label">Senyals de llum</span><br>On vegis un feix de color amb un dibuix, portes alguna cosa que hi serveix. Acosta-t'hi i prem <b>R</b>
+<span class="label">Signals of light</span><br>Where you see a coloured beam with a symbol, you're carrying something that works there. Go near and press <b>R</b>
+
+@cd9fab96
+" (o toca el botó)"
+" (or tap the button)"
+
+@a66f18bd
+: l'objecte surt sol del sarró.
+: the object comes out of your bag by itself.
+
+@d3c72a41
+" <i style=\"opacity:.7\">Fet servir "
+" <i style=\"opacity:.7\">Used "
+
+@6fcbe278
+sarró
+bag
+
+@2d5b4cdd
+"<span class=\"t\">Senyals dels objectes: "
+"<span class=\"t\">Object signals: "
+
+@929501d7
+només el que porto
+only what I carry
+
+@3d71e004
+</span><span class="k">llums on pots fer servir alguna cosa del sarró; el botó R surt sempre</span>
+</span><span class="k">lights where you can use something from your bag; the R button always appears</span>
+
+@de4801e9
+La torre trencada dels Murs Llargs
+The broken tower of the Long Walls
+
+@8ace0378
+Una embocadura d'<i>aulós</i>
+An <i>aulos</i> mouthpiece
+
+@b1ed1e91
+El 404 aC, en perdre la guerra, Atenes va haver d'enderrocar aquests murs. Els vencedors ho van celebrar tirant-los a terra al so dels <i>auloi</i>, creient que aquell dia començava la llibertat de Grècia (Xenofont, <i>Hel·lèniques</i> II 2, 23). Fa set anys Conó els va tornar a aixecar, amb diners perses (IV 8, 9-10).
+In 404 BC, having lost the war, Athens had to tear down these walls. The victors celebrated by pulling them down to the sound of <i>auloi</i>, believing that day was the beginning of freedom for Greece (Xenophon, <i>Hellenica</i> II 2, 23). Seven years ago Conon raised them again, with Persian money (IV 8, 9-10).
+
+@6c8086de
+El penyal de les Nimfes
+The rock of the Nymphs
+
+@40ace55e
+Una tauleta per a les nimfes
+A tablet for the nymphs
+
+@32574ca6
+Algú va pujar fins aquí a deixar un regal. En aquest turó, unes lletres tallades a la roca avisen de qui és el lloc: «Santuari de les Nimfes, del poble» (IG I³ 1065). <i>Avui</i> el turó es diu així per aquesta inscripció, i a sobre hi ha un observatori.
+Someone climbed up here to leave a gift. On this hill, letters cut in the rock say whose place it is: “Sanctuary of the Nymphs, of the people” (IG I³ 1065). <i>Today</i> the hill takes its name from that inscription, and there's an observatory on top.
+
+@26dfaf4e
+L'esbarzer del vessant nord
+The brambles on the north slope
+
+@d3bd34bf
+Un test amb un nom: Temístocles
+A potsherd with a name: Themistocles
+
+@724e30fc
+És un <i>óstrakon</i>: amb tests així es votava qui s'havia de desterrar durant deu anys. <i>Avui</i> se'n coneixen gairebé dos-cents amb el nom de Temístocles, trets d'un pou d'aquest mateix vessant i escrits per unes poques mans. Algú els portava ja preparats per repartir-los.
+It's an <i>ostrakon</i>: with sherds like this people voted on whom to exile for ten years. <i>Today</i> nearly two hundred are known with Themistocles' name, found in a well on this very slope and written by just a few hands. Someone brought them ready-made to hand out.
+
+@dd4015b5
+La llosa vora l'Erectèon
+The slab by the Erechtheion
+
+@73eea2b7
+Un tros de marbre pintat
+A piece of painted marble
+
+@c30625cc
+Els perses van cremar l'Acròpolis el 480 aC. En tornar, els atenesos no van llençar les estàtues trencades: eren de la deessa, i les van enterrar aquí. Te'l mires i el deixes on era. <i>Avui</i>, el 1886, en van sortir juntes catorze noies de marbre molt a prop d'aquest lloc, amb restes de color.
+The Persians burned the Acropolis in 480 BC. When they returned, the Athenians didn't throw away the broken statues: they belonged to the goddess, so they buried them here. You look at it and leave it where it was. <i>Today</i>: in 1886 fourteen marble maidens came to light together very near this spot, with traces of colour.
+
+@3169156f
+El pou tapat de l'Àgora
+The covered well in the Agora
+
+@3a16ddf5
+Un bol amb dues lletres: ΔΕ
+A bowl with two letters: ΔΕ
+
+@a43a97e2
+ΔΕ, de <i>dēmósion</i>: propietat pública. És la vaixella dels que mengen a compte de la ciutat. Hi posaven la marca perquè ningú no se l'endugués a casa, i es veu que no sempre funcionava.
+ΔΕ, for <i>dēmósion</i>: public property. It's the tableware of those who eat at the city's expense. The mark was there so nobody would take it home, and apparently it didn't always work.
+
+@898ec3ee
+El cobert dels carboners
+The charcoal burners' shed
+
+@9c082cfe
+Un cistell de carbó
+A basket of charcoal
+
+@0e69a9ea
+Els d'Acarnes fan el carbó de mitja ciutat. Aristòfanes se'n va riure amb afecte: a <i>Els acarnesos</i>, el protagonista agafa com a ostatge un cistell de carbó, i els carboners li supliquen que no li faci mal (versos 325-346).
+The people of Acharnae make charcoal for half the city. Aristophanes teased them fondly: in <i>Acharnians</i>, the hero takes a basket of charcoal hostage, and the charcoal burners beg him not to hurt it (lines 325-346).
+
+@fdfd8782
+La caseta dels senyals de Muníquia
+The signal hut at Munychia
+
+@6b4f5e8d
+El llum del vigia
+The lookout's lamp
+
+@40471878
+Les notícies urgents viatgen amb foc. El 429 aC, quan la flota enemiga va atacar Salamina de nit, es van aixecar torxes cap a Atenes per avisar, i tota la ciutat va córrer al Pireu (Tucídides II 94). Tres focs alhora: el vigia ho entén i obre.
+Urgent news travels by fire. In 429 BC, when the enemy fleet attacked Salamis at night, torches were raised towards Athens as a warning, and the whole city ran to Piraeus (Thucydides II 94). Three fires at once: the lookout understands and opens up.
+
+@57a18bf2
+El lloc dels foners
+The slingers' post
+
+@db57f1c8
+Una bala de plom amb una paraula
+A lead bullet with a word on it
+
+@cc59d4ea
+Hi diu ΔΕΞΑΙ, «agafa-la!». Els foners escriuen bromes al plom. En la marxa dels Deu Mil, fa quinze anys, els rodis arribaven amb plom el doble de lluny que els perses amb pedra (Xenofont, <i>Anàbasi</i> III 3, 16-17). <i>Avui</i> n'hi ha una amb aquesta paraula al Museu Britànic.
+It says ΔΕΞΑΙ, “catch!”. Slingers write jokes on the lead. On the march of the Ten Thousand, fifteen years ago, the Rhodians with lead shot twice as far as the Persians with stones (Xenophon, <i>Anabasis</i> III 3, 16-17). <i>Today</i> there's one with that word in the British Museum.
+
+@c3444ab8
+El pilar abandonat de l'aqüeducte
+The abandoned aqueduct pier
+
+@7ccb0441
+Un tros de canonada de plom
+A piece of lead pipe
+
+@1d0f18a6
+Porta lletres en relleu: el nom de l'amo de la casa on anava l'aigua. Des dels arcs de l'aqüeducte que va acabar Claudi l'any 52, l'aigua baixa a les fonts del carrer i, per tubs com aquest, a qui té permís de l'emperador.
+It has raised letters: the name of the owner of the house the water went to. From the arches of the aqueduct Claudius finished in 52, water runs down to the street fountains and, through pipes like this, to those with the emperor's permission.
+
+@e3ba4b99
+El munt d'àmfores
+The heap of amphorae
+
+@5b8f9267
+Un test amb números pintats
+A sherd with painted numbers
+
+@e8f5c470
+L'àmfora d'oli de la Bètica no es pot tornar a fer servir: el greix es torna ranci. Es trenca i s'apila aquí, darrere dels magatzems. Porta a pinzell el pes buida, el pes plena i el nom del comerciant. <i>Avui</i> és un turó d'uns 35 metres fet només de tests: el mont Testaccio.
+Oil amphorae from Baetica can't be reused: the fat goes rancid. They're broken and piled up here, behind the warehouses. Painted on each is its empty weight, its full weight and the merchant's name. <i>Today</i> it's a hill some 35 metres high made of nothing but sherds: Monte Testaccio.
+
+@ee66698b
+La font perduda de les Camenes
+The lost spring of the Camenae
+
+@fbfbdc11
+Una moneda per a les nimfes
+A coin for the nymphs
+
+@6168efe0
+Vora la porta Capena hi ha un bosquet amb una font consagrat a les Camenes. El rei Numa explicava que de nit s'hi veia amb la nimfa Egèria, i que ella li dictava les lleis (Titus Livi I 21). Molta gent hi deixa una moneda. Tu hi deixes la que has trobat.
+By the Porta Capena there's a grove with a spring sacred to the Camenae. King Numa said he met the nymph Egeria there at night, and that she dictated the laws to him (Livy I 21). Many people leave a coin. You leave the one you found.
+
+@10eaa67a
+La llosa de la claveguera
+The sewer slab
+
+@87e8ea3d
+La pedra d'un anell
+The stone from a ring
+
+@88f18ce8
+A les termes, el vapor estova la cola dels anells i les pedres se'n van pel desguàs. <i>Avui</i> es troben a les clavegueres dels banys, de vegades a dotzenes. Agripa, que va arreglar les clavegueres de Roma, les va recórrer en barca per sota la ciutat (Dió Cassi XLIX 43).
+At the baths, steam softens the glue in rings and the stones go down the drain. <i>Today</i> they're found in bathhouse sewers, sometimes by the dozen. Agrippa, who repaired Rome's sewers, travelled through them by boat beneath the city (Cassius Dio XLIX 43).
+
+@875dfb5a
+La runa de la Casa Daurada
+The rubble of the Golden House
+
+@fe2dcead
+Un tros de sostre daurat
+A piece of gilded ceiling
+
+@a182eaac
+Neró es va fer un palau amb menjadors de sostre d'ivori que tiraven flors i perfum. Quan el va veure acabat va dir que per fi començava a viure com una persona (Suetoni, <i>Neró</i> 31). Han passat dotze anys des de la seva mort: on tenia l'estany hi ha l'Amfiteatre.
+Nero built himself a palace with dining rooms whose ivory ceilings scattered flowers and perfume. When he saw it finished he said that at last he was beginning to live like a human being (Suetonius, <i>Nero</i> 31). Twelve years have passed since his death: where his lake was, the Amphitheatre now stands.
+
+@c590c081
+El magatzem que encara crema
+The storehouse still burning
+
+@e3038b16
+La galleda d'un <i>vigil</i>
+A <i>vigil</i>'s bucket
+
+@1aece142
+És d'espart, untada de pega perquè no perdi aigua. Pesa poc i no es trenca si cau. Aquest any el foc ha durat tres dies al Camp de Mart (Dió Cassi LXVI 24), i sota la cendra queden brases molt després.
+It's made of esparto, smeared with pitch so it doesn't leak. It's light and doesn't break if dropped. This year the fire lasted three days in the Campus Martius (Cassius Dio LXVI 24), and embers live on under the ash long afterwards.
+
+@09b7fa1c
+La capella que s'obre sola
+The shrine that opens by itself
+
+@4afc9f53
+Un Lar de bronze
+A bronze Lar
+
+@39bf2aa6
+L'amo d'aquest jardí ha copiat un invent d'Heró d'Alexandria: el foc escalfa l'aire d'una caixa amagada, l'aire empeny aigua a una galleda, i la galleda, en pesar, estira les portes (<i>Pneumàtica</i> I 38). La capella és inventada; el mecanisme és al seu llibre.
+The owner of this garden has copied an invention of Hero of Alexandria: the fire heats the air in a hidden box, the air pushes water into a bucket, and the bucket, growing heavy, pulls the doors (<i>Pneumatics</i> I 38). The shrine is invented; the mechanism is in his book.
+
+@3e8753d5
+El joc dels foners
+The slingers' game
+
+@60f87259
+Un pa ben guanyat
+A well-earned loaf
+
+@01705f2f
+A les Balears, expliquen, les mares posen el pa dalt d'un pal i els nens no el tasten fins que l'encerten amb la fona (Estrabó III 5, 1; Diodor V 18). Un veterà illenc ha muntat aquí el mateix joc. Tu també has menjat.
+In the Balearics, they say, mothers put bread on top of a pole and the children don't taste it until they hit it with the sling (Strabo III 5, 1; Diodorus V 18). A veteran from the islands has set up the same game here. You've earned your meal too.
+
+@3e758dd1
+Corda amb ganxo
+Rope with a hook
+
+@15c16f67
+Un bon ganxo i una corda llarga. Es fa servir al peu de roques i torres.
+A good hook and a long rope. Use it at the foot of rocks and towers.
+
+@2929e6b4
+Es compra amb la bossa (6 monedes), o te la dona la gent que ajudes pel camí.
+Buy it with the purse (6 coins), or get it from people you help along the way.
+
+@fb07dfc8
+Palanca (vectis)
+Lever (vectis)
+
+@9383954d
+Palanca (mochlós)
+Lever (mochlós)
+
+@7ee8627c
+Una barra llarga: amb ella una persona mou el que no mourien cinc.
+A long bar: with it, one person moves what five couldn't.
+
+@eedbc01a
+Es compra amb la bossa (5 monedes).
+Buy it with the purse (5 coins).
+
+@2defffb8
+Llança-la dalt de roques i torres (R) i puja. També t'enfiles a murs més alts.
+Throw it to the top of rocks and towers (R) and climb. You can also climb higher walls.
+
+@6415d627
+Mou pedres caigudes. Empeny quan la pedra és a dalt.
+Moves fallen stones. Push when the stone is at its highest.
+
+@fd9d98e7
+Il·lumina, encén altars i brasers, crema esbarzers i espanta els lladres de nit.
+Gives light, lights altars and braziers, burns brambles and scares off thieves at night.
+
+@73f940b1
+S'omple a fonts i rius. Treu la calor i la set, i apaga focs.
+Fill it at fountains and rivers. Relieves heat and thirst, and puts out fires.
+
+@0a5697bf
+Llança una pedra on mires. Busca blancs a dalt.
+Throws a stone where you're looking. Look for targets high up.
+
+@d60b9a2e
+No tens prou diners.
+You don't have enough money.
+
+@7d7b0d3d
+Comprar una corda amb ganxo
+Buy a rope with a hook
+
+@d142b5f4
+Corda d'espart d'Hispània
+Esparto rope from Hispania
+
+@26ade74e
+Corda de jonc trenat
+Plaited rush rope
+
+@5a027e39
+" i un ganxo de ferro, dels que treuen les galledes que cauen al pou. Serveix per pujar a roques i torres."
+" and an iron hook, the kind used to fish out buckets that fall down wells. Good for climbing rocks and towers."
+
+@fc9e23f3
+Comprar una palanca
+Buy a lever
+
+@29ad48cf
+Una barra de ferro. Vitruvi ho explica: amb la llengua sota el pes i la mà a l'altra punta, un home sol mou el que en demana molts (X 3).
+An iron bar. Vitruvius explains it: with its tongue under the weight and your hand at the other end, one man alone moves what takes many (X 3).
+
+@953f14b6
+Una barra llarga i forta. Amb palanques com aquesta empeny Ulisses la seva balsa fins al mar (<i>Odissea</i> V 261).
+A long, strong bar. With levers like this Odysseus pushes his raft down to the sea (<i>Odyssey</i> V 261).
+
+@afadbdbc
+Comprar una fona
+Buy a sling
+
+@794f3604
+Dos cordons i un tros de cuir. Els pastors la porten sempre; les pedres les posa el camí.
+Two cords and a scrap of leather. Shepherds always carry one; the road provides the stones.
+
+@9deb7718
+<span class="label">Els esbarzers prenen</span><br>Tira't una mica enrere. Eren secs: cremen de pressa i queden en cendra.
+<span class="label">The brambles catch fire</span><br>Step back a little. They were dry: they burn fast and turn to ash.
+
+@74ca465f
+El bot és buit. Omple'l en una font o al riu.
+The waterskin is empty. Fill it at a fountain or in the river.
+
+@531ca981
+"El foc baixa a la meitat. Un raig més. <span class=\"sub\">Bot: "
+"The fire drops by half. One more splash. <span class=\"sub\">Waterskin: "
+
+@32f6dfab
+" de 3.</span>"
+" of 3.</span>"
+
+@59e8a6c9
+<span class="label">Apagat</span><br>Fum, vapor i un pas lliure per sobre de les bigues.
+<span class="label">It's out</span><br>Smoke, steam and a clear way over the beams.
+
+@6e734e8d
+Bé! Has empès amb la pedra a dalt.
+Good! You pushed with the stone at its highest.
+
+@1697709f
+Es mou poc. Fixa't en el balanceig: empeny quan és <b>a dalt</b>.
+It barely moves. Watch it rock: push when it's <b>at the top</b>.
+
+@da79dc9d
+"<span class=\"label\">Els "
+"<span class=\"label\">All "
+
+@de73dbbd
+" focs alhora</span><br>"
+" fires at once</span><br>"
+
+@9e17e4d6
+Alguna cosa gorgoteja sota terra i les portes s'obren soles.
+Something gurgles under the floor and the doors open by themselves.
+
+@c671f43c
+Des de la caseta han vist el senyal: se sent córrer la tranca.
+They've seen the signal from the hut: you hear the bar slide back.
+
+@4b1496c4
+"</span><br>La llenya és poca i dura "
+"</span><br>There's little wood, and it lasts "
+
+@99a0df7f
+" segons: encén els altres abans que s'apagui."
+" seconds: light the others before it goes out."
+
+@1b7b670c
+"Apunta a un dels "
+"Aim at one of the "
+
+@22c65c89
+" de dalt."
+" high up."
+
+@3f1f417f
+<span class="label">Tots tres!</span><br>L'últim estira la corda i cau una escala.
+<span class="label">All three!</span><br>The last one tugs the cord and a ladder drops down.
+
+@e60b54c1
+Al blanc! En queda
+Hit! Still to go:
+
+@8fa918b5
+Pujar per l'escala
+Climb the ladder
+
+@01799db2
+Pujar per la corda
+Climb the rope
+
+@2889319b
+Llançar el ganxo
+Throw the hook
+
+@77513679
+Cremar els esbarzers
+Burn the brambles
+
+@51367cdd
+Tirar aigua al foc
+Pour water on the fire
+
+@8aaf7a37
+Et falta aigua al bot
+You need water in the skin
+
+@c4a98ce8
+"Fer palanca "
+"Use the lever "
+
+@2801200b
+Tirar al blanc (
+Shoot at the target (
+
+@b3378803
+Encendre el braser
+Light the brazier
+
+@5cbcfb0f
+No queda cap porta tancada a Roma
+There isn't a closed door left in Rome
+
+@26e8b748
+No queda cap porta tancada a Atenes
+There isn't a closed door left in Athens
+
+@06dabc70
+"</p><p class=\"sub\">El racó és inventat; el que explica, no. +3 "
+"</p><p class=\"sub\">The hidden corner is invented; what it tells isn't. +3 "
+
+@5fac1936
+Queda un terra de cendra i, al darrere, una entrada.
+All that's left is ash on the ground and, behind it, an entrance.
+
+@73c69b28
+S'ha apagat un braser. <span class="sub">Tots tres han de cremar alhora.</span>
+A brazier has gone out. <span class="sub">All three must burn at once.</span>
+
+@5afb0874
+<span class="label">El ganxo agafa</span><br>Estires dues vegades per assegurar-te'n i puges. La corda es queda aquí posada.
+<span class="label">The hook holds</span><br>You tug twice to make sure and climb. The rope stays in place here.
+
+@ba2f08f8
+"Racons tancats <small style=\"opacity:.75\">· "
+"Closed corners <small style=\"opacity:.75\">· "
+
+@6f5a6c73
+Racons tancats
+Closed corners
+
+@169fa8e3
+cadascun s'obre amb un objecte
+each opens with an object
+
+@be3aeab8
+"S'obre amb: "
+"Opens with: "
+
+@5c16c41f
+. <i>Encara no el tens.</i>
+. <i>You don't have it yet.</i>
+
+@cdbe4f0b
+"Assenyalar el més proper: "
+"Point to the nearest: "
+
+@f3d1c5e4
+"Segueix la columna de llum: "
+"Follow the column of light: "
+
+@c489c82d
+Tornar als reptes
+Back to the challenges
+
+@4a1e2b9f
+"no n'hi ha "
+"none "
+
+@a067ef74
+Es compra en un farcell amb la bossa (2 monedes).
+Buy it in a bundle with the purse (2 coins).
+
+@13309358
+Farina d'ordi
+Barley flour
+
+@74f53829
+Farina d'ordi (álphita)
+Barley meal (álphita)
+
+@264cd18a
+" També als ruscs del camp: fumeja'ls amb la torxa."
+" Also from hives in the country: smoke them with your torch."
+
+@a41ce85b
+Draps nets
+Clean rags
+
+@86319f0d
+" O dona de menjar a una ovella."
+" Or feed a sheep."
+
+@1f1d7f9a
+Creixen en mates pertot arreu. Busca la llum rosa.
+They grow in clumps everywhere. Look for the pink light.
+
+@a733f787
+Pa d'ordi
+Barley bread
+
+@f8269d32
+Coca d'ordi (mâza)
+Barley cake (mâza)
+
+@c4883ad8
+Es fa al sarró: farina i aigua del bot.
+Made in the bag: flour and water from the skin.
+
+@2ded8aa5
+Aigua amb mel (aqua mulsa)
+Honey water (aqua mulsa)
+
+@14b3a02d
+Aigua amb mel (melíkraton)
+Honey water (melíkraton)
+
+@f767548d
+Es fa al sarró: mel i aigua del bot.
+Made in the bag: honey and water from the skin.
+
+@05b9cfd5
+Corona de flors
+Flower garland
+
+@d625c238
+Es fa al sarró: flors i llana.
+Made in the bag: flowers and wool.
+
+@3da69fd3
+Oli perfumat
+Perfumed oil
+
+@aaeea967
+Es fa al sarró: oli i flors.
+Made in the bag: oil and flowers.
+
+@943e21ab
+Bena amb mel
+Honey bandage
+
+@1c4c582f
+Es fa al sarró: mel i draps.
+Made in the bag: honey and rags.
+
+@6367ddab
+Per barrejar: amb aigua, amb mel.
+To mix: with water, with honey.
+
+@bdbe8c8d
+Per barrejar: amb farina, amb aigua, amb draps.
+To mix: with flour, with water, with rags.
+
+@63c59939
+Per barrejar: amb oli, amb mel, amb aigua.
+To mix: with oil, with honey, with water.
+
+@eb44bdff
+Per lligar una corona de flors.
+To tie a flower garland.
+
+@38263036
+Per barrejar: amb llana, amb oli.
+To mix: with wool, with oil.
+
+@82c7a38a
+Dona-la a un animal o a algú amb gana.
+Give it to an animal or to someone hungry.
+
+@e1caba26
+Beu-la i durant un minut vas més de pressa. O convida algú.
+Drink it and you go faster for a minute. Or offer it to someone.
+
+@b3ff7cb3
+Posa-la a algú, o deixa-la en un altar de cruïlla.
+Put it on someone, or leave it on a crossroads altar.
+
+@aaae09b8
+Posa-te'n: la gent es gira quan passes. O regala'l.
+Put some on: people turn as you go by. Or give it away.
+
+@a20c105b
+Cura l'animal que coixeja.
+Heals a limping animal.
+
+@df200137
+Per a Cèrber, per a un gos guardià o per a tu: recuperes l'alè.
+For Cerberus, for a guard dog or for you: you get your breath back.
+
+@4e062315
+Segella acords i cartes, i t'obre portes guardades.
+Seals agreements and letters, and opens guarded doors for you.
+
+@224ea613
+" Barreja'l amb draps o amb flors."
+" Mix it with rags or with flowers."
+
+@03d2122b
+Dues torxes
+Two torches
+
+@7e04e70d
+Enrotlles els draps en un pal i els amares. Cremen millor que la fusta sola. <b>+2 torxes.</b>
+You wind the rags round a stick and soak them. They burn better than wood alone. <b>+2 torches.</b>
+
+@5d08bb62
+Dues coques de mel
+Two honey cakes
+
+@3d5221df
+Les mateixes coques que els romans ofereixen als Lars i a Terme. Als gossos els agraden tant com als déus.
+The same cakes the Romans offer to the Lares and to Terminus. Dogs like them as much as the gods do.
+
+@98cdb89f
+A Atenes es deixen coques de mel a la serp que guarda l'Acròpolis: una cada mes (Heròdot VIII 41). Als gossos també els agraden.
+In Athens honey cakes are left for the snake that guards the Acropolis: one every month (Herodotus VIII 41). Dogs like them too.
+
+@3bfb284d
+Dues coques d'ordi
+Two barley cakes
+
+@30ebdc78
+Pa d'ordi. Els romans el deixen per als animals i per als soldats castigats. Varró el dona als gossos del ramat (II 9).
+Barley bread. Romans leave it for animals and for soldiers being punished. Varro gives it to sheepdogs (II 9).
+
+@8e0b42f0
+Farina d'ordi torrada, pastada amb aigua i sense forn: la <i>mâza</i>, el que menja cada dia gairebé tota Atenes. El pa de blat es deixa per a les festes.
+Toasted barley meal kneaded with water, no oven needed: <i>mâza</i>, what almost all Athens eats every day. Wheat bread is kept for feast days.
+
+@91255aae
+Dues copes d'aigua amb mel
+Two cups of honey water
+
+@b742f78c
+L'<i>aqua mulsa</i> dona forces a qui està cansat o malalt; Plini li dedica unes quantes pàgines.
+<i>Aqua mulsa</i> gives strength to the tired and the sick; Pliny devotes several pages to it.
+
+@7c46c892
+El <i>melíkraton</i>: els metges de Cos el donen als malalts, i Ulisses el vessa per als morts (<i>Odissea</i> X 519).
+<i>Melíkraton</i>: the doctors of Cos give it to the sick, and Odysseus pours it out for the dead (<i>Odyssey</i> X 519).
+
+@25efd3e6
+Una corona de flors
+A flower garland
+
+@856f16b5
+Compte amb portar-la fora d'una festa: a la guerra contra Anníbal, un banquer va treure el cap al Fòrum amb una corona de roses i va acabar a la presó (Plini XXI 8).
+Careful about wearing it outside a festival: during the war with Hannibal, a banker looked out on the Forum wearing a rose garland and ended up in prison (Pliny XXI 8).
+
+@7ed0dc96
+A l'Àgora hi ha una parada només de corones. A <i>Les tesmofories</i>, una vídua amb cinc fills viu de trenar-les, i té un encàrrec de vint (versos 446-458).
+In the Agora there's a stall just for garlands. In <i>Women at the Thesmophoria</i>, a widow with five children makes her living weaving them, and has an order for twenty (lines 446-458).
+
+@69ea1748
+Un flascó d'oli perfumat
+A flask of perfumed oil
+
+@fd8a7fc4
+Plini l'anomena el luxe més inútil: una lliura pot costar més de quatre-cents denaris, i qui el porta ni tan sols l'ensuma (XIII 20).
+Pliny calls it the most pointless luxury: a pound can cost over four hundred denarii, and the person wearing it can't even smell it (XIII 20).
+
+@b3e9bb0e
+Sòcrates deia que un home lliure ha de fer olor de l'oli del gimnàs i no de perfum. Xenofont ho explicarà al seu <i>Banquet</i> (2, 3-4).
+Socrates used to say that a free man should smell of gymnasium oil, not perfume. Xenophon will tell it in his <i>Symposium</i> (2, 3-4).
+
+@3a27b576
+Una bena amb mel
+A honey bandage
+
+@3bb58012
+La mel neteja les ferides: Cels la posa a la seva llista de remeis (<i>Sobre la medicina</i> V).
+Honey cleans wounds: Celsus includes it in his list of remedies (<i>On Medicine</i> V).
+
+@1568d6c3
+Els metges de l'escola d'Hipòcrates posen mel als remeis per a les nafres (<i>Sobre les úlceres</i>).
+Doctors of Hippocrates' school use honey in remedies for sores (<i>On Ulcers</i>).
+
+@d00d90a6
+Un drap mullat
+A wet cloth
+
+@8aaa4095
+Te'l poses al clatell. Quin descans! Recuperes l'alè i et passa la calor.
+You put it on the back of your neck. What a relief! You get your breath back and the heat eases.
+
+@3bdd7c6b
+Aigua del bot
+Water from the skin
+
+@b35badac
+Barrejar dues coses
+Mix two things
+
+@daace824
+Tria dues coses. Si no lliguen, no es gasta res.
+Choose two things. If they don't go together, nothing is used up.
+
+@78ac82db
+<div class="w"><h3>Barrejar</h3><div class="m">
+<div class="w"><h3>Mix</h3><div class="m">
+
+@7d71737d
+"<p style=\"opacity:.85;margin:14px 0 4px\"><b>El que ja saps fer: "
+"<p style=\"opacity:.85;margin:14px 0 4px\"><b>What you can already make: "
+
+@4d614c81
+<p class="sub" style="opacity:.75">Farina, mel, draps i llana es compren junts en un farcell, amb la bossa. Les flors creixen on veus la llum rosa.</p>
+<p class="sub" style="opacity:.75">Flour, honey, rags and wool are bought together in a bundle, with the purse. Flowers grow where you see the pink light.</p>
+
+@7db0e152
+<p style="text-align:center;margin-top:14px"><button class="z">Tornar al sarró</button></p></div>
+<p style="text-align:center;margin-top:14px"><button class="z">Back to the bag</button></p></div>
+
+@e2624055
+I amb què més?
+And with what else?
+
+@43b8a33b
+: no en surt res d'útil. Ho deixes tot com estava.
+: nothing useful comes of it. You leave everything as it was.
+
+@f176a75c
+" <span class=\"sub\">Barreja nova.</span>"
+" <span class=\"sub\">New mixture.</span>"
+
+@f2e3284a
+"<br><b>Ja coneixes les vuit! +8 "
+"<br><b>You know all eight! +8 "
+
+@740cc46a
+<span class="label">Aigua amb mel</span><br>Dolça i fresca. Durant un minut camines més lleuger.
+<span class="label">Honey water</span><br>Sweet and cool. For a minute you walk with a lighter step.
+
+@f8a8e28f
+<span class="label">Oli perfumat</span><br>Unes gotes al coll i als canells. Passeja a prop de la gent.
+<span class="label">Perfumed oil</span><br>A few drops on your neck and wrists. Walk near people.
+
+@f04db23a
+"Te la menges tu. Omple, encara que sola té poc gust. <span class=\"sub\">En queden "
+"You eat it yourself. It's filling, though plain on its own. <span class=\"sub\">Left: "
+
+@9f778afe
+És per regalar-la: acosta't a algú i prem R, o deixa-la en un altar de cruïlla.
+It's a gift: go up to someone and press R, or leave it on a crossroads altar.
+
+@0a4f48a8
+"Hi ha un animal que coixeja a uns "
+"There's a limping animal about "
+
+@b10b4e8c
+És per a un animal ferit. Busca'n un que coixegi: té una llum verda.
+It's for an injured animal. Look for one that limps: it has a green light.
+
+@65b14fd7
+Culls un ram. <b>+2 flors.</b> <span class="sub">Demà n'hi haurà més.</span>
+You pick a bunch. <b>+2 flowers.</b> <span class="sub">There'll be more tomorrow.</span>
+
+@189b8184
+<br><span class="sub">Obre el sarró
+<br><span class="sub">Open your bag
+
+@4a660875
+" i toca <b>Barrejar</b>.</span>"
+" and tap <b>Mix</b>.</span>"
+
+@bcc7dc15
+Sense fum les abelles no et deixen. No et queden torxes: es compren amb la bossa.
+The bees won't let you without smoke. You're out of torches: buy them with the purse.
+
+@623bb527
+<span class="label">+2 de mel</span><br>
+<span class="label">+2 honey</span><br>
+
+@41529a77
+Amb fum suau s'aparten i deixen agafar la bresca. Virgili afegeix un altre consell: esbandeix-te abans la boca (<i>Geòrgiques</i> IV 229-230).
+With gentle smoke they move aside and let you take the comb. Virgil adds another tip: rinse your mouth first (<i>Georgics</i> IV 229-230).
+
+@3721edac
+Amb fum s'aparten. Ho sap qualsevol a Atenes: a <i>Les vespes</i>, als jutges, vestits de vespes, els fan fora així de la porta (vers 457).
+Smoke drives them off. Everyone in Athens knows it: in <i>Wasps</i>, the jurors, dressed as wasps, are chased from the door this way (line 457).
+
+@d26d399e
+Posar-li la corona
+Put the garland on them
+
+@244dacc2
+Donar-li una coca d'ordi
+Give them a barley cake
+
+@e90192a4
+Donar-li una coca de mel
+Give them a honey cake
+
+@3aa7fc50
+Convidar a aigua amb mel
+Offer honey water
+
+@4d722bbb
+Regalar-li el perfum
+Give them the perfume
+
+@b4921024
+Embenar-li la pota
+Bandage its leg
+
+@f269ddd3
+Per a mi? Quina bona olor!
+For me? It smells wonderful!
+
+@27a18fff
+Avui no me la trec.
+I'm not taking it off today.
+
+@34e6b55e
+Ni que hagués guanyat una cursa.
+Anyone would think I'd won a race.
+
+@72dd3634
+Des d'ahir que no menjo. Gràcies.
+I haven't eaten since yesterday. Thank you.
+
+@7937d69c
+Mitja per a mi i mitja per als nens.
+Half for me and half for the children.
+
+@637480e2
+Bona massa. L'has feta tu?
+Good dough. Did you make it?
+
+@b4a2193a
+Mel! Això no es rebutja.
+Honey! You don't say no to that.
+
+@486a93ac
+Em recorda les de la meva àvia.
+They remind me of my grandmother's.
+
+@b7da75c9
+Just el que demanava aquesta gola.
+Just what this throat was asking for.
+
+@3ef91682
+A la teva salut, i a la dels teus.
+To your health, and your family's.
+
+@64d1b43c
+Ja veuràs a casa quan m'ensumin.
+Wait till they smell me at home.
+
+@30f8b0ab
+Això costa més que el meu mantell.
+This costs more than my cloak.
+
+@30680666
+"<span class=\"label\">Et dona una pista</span><br>«Coneixes "
+"<span class=\"label\">They give you a clue</span><br>“Do you know "
+
+@c747e85b
+"? Diuen que a dins hi ha alguna cosa». Segueix la columna de llum: és a uns "
+"? They say there's something inside.” Follow the column of light: it's about "
+
+@7ca9f33a
+Remena a la bossa i et dona alguna cosa a canvi: <b>
+They rummage in their purse and give you something in return: <b>
+
+@7e445dec
+Et dona les gràcies i promet explicar-ho a la font. A Roma, un favor sempre es deu.
+They thank you and promise to tell everyone at the fountain. In Rome, a favour is always owed.
+
+@9d4e0b88
+Et dona les gràcies. Un regal en demana un altre: no ho oblidarà.
+They thank you. One gift asks for another: they won't forget.
+
+@b2f7b472
+Ei, compte amb les pedres!
+Hey, watch it with the stones!
+
+@22bef544
+Apunta cap a una altra banda.
+Aim somewhere else.
+
+@af96c173
+Una torxa a migdia?
+A torch at midday?
+
+@66144086
+Guarda la llum per a la nit.
+Save the light for tonight.
+
+@b6462417
+Un pastor a la ciutat…
+A shepherd in the city…
+
+@caa195e6
+On has deixat les cabres?
+Where did you leave the goats?
+
+@a1699e43
+Toca'n una altra.
+Play another.
+
+@0fff014a
+Bé!
+Bravo!
+
+@4e2c6132
+Això sona a muntanya.
+That sounds like the hills.
+
+@5e8dd73a
+El meu avi en tocava una igual.
+My grandfather played one just like it.
+
+@fc85a386
+Pujaràs allà dalt?
+Are you going up there?
+
+@22800cf6
+Agafa't bé.
+Hold on tight.
+
+@d931d3e5
+Amb l'esquena no, amb les cames.
+Not with your back, with your legs.
+
+@758f7250
+Et dono un cop de mà?
+Shall I give you a hand?
+
+@45c64fd8
+Que esquitxes!
+You're splashing!
+
+@89dc290b
+Aigua fresca, quina sort.
+Fresh water, lucky you.
+
+@bac7c5f6
+Quina bona olor!
+What a lovely smell!
+
+@32413eda
+Qui ha passat?
+Who just went by?
+
+@7c75f7db
+Fa olor de casament.
+Smells like a wedding.
+
+@6b4e7463
+Bon barret.
+Nice hat.
+
+@4fc7ef4f
+Plourà, oi?
+It's going to rain, isn't it?
+
+@fc186c64
+Hi ha festa?
+Is there a party?
+
+@c672c780
+Fas bé.
+Good for you.
+
+@7cf7424c
+Què apuntes?
+What are you writing down?
+
+@6b72cd7a
+També saps llegir?
+Can you read too?
+
+@69828424
+Bonic anell.
+Nice ring.
+
+@dea93547
+<span class="label">Un amic</span><br>Se la menja en dos mossos i ja no se separa de tu.
+<span class="label">A friend</span><br>It eats it in two bites and won't leave your side.
+
+@e198ff57
+Se la menja en dos mossos i mou la cua.
+It eats it in two bites and wags its tail.
+
+@cf89a568
+Mentre menja es deixa treure un floc. <b>+1 de llana
+While it eats it lets you take a tuft. <b>+1 wool
+
+@54042b45
+" (de cabra)"
+" (goat's)"
+
+@3dd129a3
+Les engrunes no duren gens: venen totes corrents.
+The crumbs don't last: they all come running.
+
+@9f0a7e26
+El porc no en deixa ni el terra.
+The pig leaves nothing, not even the ground.
+
+@391ca2e4
+Menja de la teva mà, amb cura.
+It eats from your hand, gently.
+
+@c390155e
+<span class="label">Curat</span><br>
+<span class="label">Healed</span><br>
+
+@f9b66a01
+Es deixa embenar sense queixar-se i et llepa la mà.
+It lets you bandage it without a sound and licks your hand.
+
+@b6b8cce9
+Tremola una mica, però es deixa. En deixar-lo anar, recolza la pota.
+It trembles a little, but lets you. When you let go, it puts its foot down.
+
+@8dc288a7
+Columel·la dedica capítols sencers a curar els animals de la granja (llibre VI).
+Columella devotes whole chapters to healing farm animals (book VI).
+
+@d12f590f
+Als ramats, el pastor és també el metge.
+In a flock, the shepherd is also the doctor.
+
+@e228bc70
+Auuuuu!
+Awoooo!
+
+@b2c51ef0
+El rebost segellat
+The sealed larder
+
+@554afaa0
+Un tros de fang amb la marca d'un anell
+A piece of clay with a ring's mark
+
+@01983dc4
+Molts marits segellen el rebost amb l'anell per saber si algú hi entra. A <i>Les tesmofories</i>, una dona es queixa: abans n'hi havia prou d'encarregar un anell igual, per tres òbols. Ara, per culpa d'Eurípides, fan servir trossets de fusta menjada pel corc, que ningú no pot copiar (versos 424-428).
+Many husbands seal the larder with their ring to know if anyone goes in. In <i>Women at the Thesmophoria</i>, a woman complains: it used to be enough to order an identical ring for three obols. Now, thanks to Euripides, they use bits of worm-eaten wood that nobody can copy (lines 424-428).
+
+@d181bf1e
+El pati del molós
+The Molossian's courtyard
+
+@983c7ecc
+Un collar de gos
+A dog collar
+
+@ecbff0e9
+Els molossos guarden les cases d'Atenes. Però el gos més famós de la ciutat va ser el de Xantip, el pare de Pèricles: quan tothom va fugir dels perses, es va tirar al mar darrere del vaixell del seu amo i va arribar nedant a Salamina, on va morir de cansament. Encara s'ensenya el lloc, «la tomba del gos». Plutarc ho explicarà al seu <i>Temístocles</i> (10).
+Molossian hounds guard the houses of Athens. But the city's most famous dog belonged to Xanthippus, Pericles' father: when everyone fled the Persians, it leapt into the sea after its master's ship and swam all the way to Salamis, where it died of exhaustion. The place is still shown, “the dog's tomb”. Plutarch will tell the story in his <i>Themistocles</i> (10).
+
+@b8f99dc5
+El celler segellat
+The sealed wine cellar
+
+@65c54486
+Un segell de fang trencat
+A broken clay seal
+
+@7949afa5
+«Avui fins i tot el menjar i la beguda es guarden sota l'anell», es queixava Plini (XXXIII 26). Amb tanta gent a casa, l'amo segella el celler perquè no li falti vi. Plini va morir l'any passat, en l'erupció del Vesuvi.
+“Today even food and drink are kept under the ring,” complained Pliny (XXXIII 26). With so many people in the house, the owner seals the cellar so no wine goes missing. Pliny died last year, in the eruption of Vesuvius.
+
+@5bf71417
+La casa de «Compte amb el gos»
+The “Beware of the dog” house
+
+@92a9b82b
+Un collar de gos amb campaneta
+A dog collar with a little bell
+
+@2393f740
+CAVE CANEM: està escrit en més d'una entrada. Al <i>Satiricó</i>, Encolpi s'espanta d'un gos enorme encadenat… pintat a la paret (29). A la sortida en borda un de debò, i el seu amic Gitó el calma com tu: tirant-li les sobres del sopar (72).
+CAVE CANEM: it's written at more than one entrance. In the <i>Satyricon</i>, Encolpius is frightened by a huge chained dog… painted on the wall (29). On the way out a real one barks, and his friend Giton calms it as you did: by throwing it the leftovers from dinner (72).
+
+@2e3fa9ab
+Ensenyar el teu anell de segell
+Show your signet ring
+
+@8db96a10
+Convidar el porter a beure
+Offer the doorkeeper a drink
+
+@8562bc2c
+Donar-li la corona
+Give him the garland
+
+@dac45f2c
+Tirar-li la coca d'ordi
+Throw it the barley cake
+
+@d54cefa6
+Tirar-li una coca de mel
+Throw it a honey cake
+
+@06f89c43
+Tocar-li alguna cosa tranquil·la
+Play it something calm
+
+@c5dcba0f
+Bon segell. Quedes tu de fiador.
+A good seal. You'll be the guarantor.
+
+@bb98242b
+Per fi algú pensa en mi! Passa, passa.
+At last, someone thinks of me! In you go.
+
+@61defc92
+Vens de la festa? Entra, entra.
+Coming from the party? In, in.
+
+@fa7040b4
+El gos s'ajeu
+The dog lies down
+
+@16d0d057
+El porter obre
+The doorkeeper opens
+
+@b2bf66d6
+Amb la boca plena no es borda.
+You can't bark with your mouth full.
+
+@02e6a8e6
+Si val per a Cèrber, val per a aquest.
+If it works on Cerberus, it works on this one.
+
+@01408869
+Inclina el cap, badalla i s'adorm, com Cèrber amb Orfeu.
+It tilts its head, yawns and falls asleep, like Cerberus with Orpheus.
+
+@777fea83
+" La porta només estava ajustada."
+" The door was only pulled to."
+
+@001699db
+Prem el teu anell en una mica de fang: així consta qui ha entrat.
+He presses your ring into a bit of clay: now there's a record of who went in.
+
+@998764cb
+Es beu la copa d'un glop i s'aparta.
+He drains the cup in one gulp and steps aside.
+
+@13d57fef
+Se la posa, es mira en una galleda d'aigua i et deixa passar.
+He puts it on, looks at himself in a bucket of water and lets you through.
+
+@c050bf86
+Collir flors
+Pick flowers
+
+@6e0bd8a0
+Fumejar el rusc
+Smoke the hive
+
+@21c34e86
+Com calmar-lo?
+How to calm it?
+
+@76bc2d35
+Parlar amb el porter
+Talk to the doorkeeper
+
+@c760c0fb
+Està segellada. Sense permís no hi passa ningú.
+It's sealed. Nobody gets in without permission.
+
+@4e62a372
+<span class="label">Un molós de guàrdia</span><br>No et deixa acostar. Tira-li alguna cosa de menjar (una coca d'ordi o de mel) o toca-li música tranquil·la (siringa o lira).
+<span class="label">A Molossian on guard</span><br>It won't let you near. Throw it something to eat (a barley or honey cake) or play it calm music (panpipes or lyre).
+
+@c80d2664
+<span class="label">Porta segellada</span><br>El porter vol un fiador: un anell de segell serviria. Tot i que té cara de set, i mira molt les corones de flors.
+<span class="label">Sealed door</span><br>The doorkeeper wants a guarantor: a signet ring would do. Though he does look thirsty, and he keeps eyeing the garlands.
+
+@83d40027
+Deixar la corona
+Leave the garland
+
+@f07e63a0
+Donar-li de menjar
+Feed it
+
+@a1c92c8a
+senyals
+signals
+
+@f457595a
+Et passa l'efecte de l'aigua amb mel.
+The honey water wears off.
+
+@791a0b12
+Bup! Bup!
+Woof! Woof!
+
+@3edab710
+<b>Barrejar</b> <small>
+<b>Mix</b> <small>
+
+@df3ef884
+<span class="n">·</span><span>Comprar un farcell per barrejar: farina, mel, draps i llana (2)</span>
+<span class="n">·</span><span>Buy a mixing bundle: flour, honey, rags and wool (2)</span>
+
+@443e82a8
+Un farcell amb dues mesures de farina, un pot de mel, dos draps i un cabdell de llana.
+A bundle with two measures of flour, a jar of honey, two rags and a ball of wool.
+
+@c597985a
+Ei, tu, el que acaba d'arribar! Aquesta bossa pesa molt. Te la porto?
+Hey, you, just off the boat! That bag's heavy. Shall I carry it?
+
+@c1162599
+Salve! Tu, sí, tu! Aquesta bossa pesa molt. Te la porto?
+Salve! You, yes, you! That bag's heavy. Shall I carry it?
+
+@a10bc261
+Ei, estranger! Aquesta bossa pesa molt. Te la porto?
+Hey, stranger! That bag's heavy. Shall I carry it?
+
+@ff60230e
+El teu paisà, <b>
+Your fellow countryman, <b>
+
+@e38c382a
+</b>, t'espera. El veuràs al plànol (<b>M</b>).
+</b>, is waiting for you. You'll find him on the map (<b>M</b>).
+
+@0ca07689
+el teu paisà
+your fellow countryman
+
+@74c725dd
+"La teva bossa! "
+"Your bag! "
+
+@33ef1913
+La nena
+The girl
+
+@58561490
+El nen
+The boy
+
+@2beb1a18
+" ha sortit corrent amb ella."
+" has run off with it."
+
+@1187e1a0
+Una nena
+A girl
+
+@cdb1dd67
+Un nen
+A boy
+
+@5346f8e0
+Camina amb W A S D i mira amb el ratolí.
+Walk with W A S D and look with the mouse.
+
+@b6e8f2ce
+Llisca el polze esquerre per caminar.
+Slide your left thumb to walk.
+
+@47f7b471
+Ja t'has cansat?
+Tired already?
+
+@14d5d85c
+Que soc aquí!
+I'm over here!
+
+@3d58cbf3
+Vinga, que gairebé m'atrapes!
+Come on, you nearly got me!
+
+@7ee48c81
+Salta amb la barra espaiadora.
+Jump with the space bar.
+
+@492f2b1e
+Toca el botó de saltar.
+Tap the jump button.
+
+@8da6b1ec
+Mantén Maj per córrer.
+Hold Shift to run.
+
+@b8587d5f
+Porta el polze fins a la vora per córrer.
+Push your thumb to the edge to run.
+
+@48988dde
+«Aquí dalt! A veure si l'atrapes.»
+“Up there! See if you can reach it.”
+
+@8b0b6d7a
+La teva bossa!
+Your bag!
+
+@038dc4e5
+"Al final la baixa "
+"In the end it's brought down by "
+
+@9481b2fb
+. «Té, que em fas pena.»
+. “Here, I feel sorry for you.”
+
+@ff5cc1fe
+La teva bossa! No hi falta res.
+Your bag! Nothing's missing.
+
+@ff52f519
+La bossa, a dalt
+The bag, up high
+
+@ba527685
+"Puja de caixa en caixa: "
+"Climb from crate to crate: "
+
+@71e4455f
+barra espaiadora
+space bar
+
+@884a57b9
+botó de saltar
+jump button
+
+@68c30318
+" i endavant."
+" and forward."
+
+@87f07ada
+És a sobre de les caixes.
+It's on top of the crates.
+
+@e50b377a
+La teva bossa
+Your bag
+
+@4e52e756
+"«No me la volia quedar. És que… des d'ahir que no menjo». "
+"“I wasn't going to keep it. It's just… I haven't eaten since yesterday.” "
+
+@3f12bf64
+Acosta't.
+Come closer.
+
+@02f6c54e
+"Partir el teu pa amb "
+"Share your bread with "
+
+@a986dba7
+«Gràcies! Jo sé on hi ha coses amagades. T'ho explicaré». Després diu: «
+“Thank you! I know where things are hidden. I'll tell you.” Then: “
+
+@367ebce4
+" és de la teva terra, oi? És allà al costat»."
+" is from your country, right? Just over there.”"
+
+@b8d08bfa
+«Doncs ara m'ensenyes la ciutat»
+“Then show me the city”
+
+@3293f822
+"«Fet. Però abans ves a veure "
+"“Deal. But first go and see "
+
+@a82463d6
+, que és de la teva terra. T'espero allà».
+, who's from your country. I'll wait for you there.”
+
+@dcf5bb4d
+«Ves-te'n, i no ho facis més»
+“Off you go, and don't do it again”
+
+@422b5c6c
+Abaixa el cap i se'n va a poc a poc. «
+The child looks down and walks slowly away. “
+
+@dd9ed2ee
+" pregunta per tu», diu sense girar-se."
+" is asking for you,” without turning round."
+
+@38d71486
+"Ves amb "
+"Go to "
+
+@90a417e2
+És de la teva terra. Té l'altra meitat del que portes a la bossa.
+From your own country, with the other half of what you carry in your bag.
+
+@de095173
+Treure la teva mitja taba
+Take out your half knucklebone
+
+@b3f4abb2
+Treure la teva mitja tauleta
+Take out your half tablet
+
+@93ad501c
+Treure la carta segellada
+Take out the sealed letter
+
+@e420d2c0
+la teva terra
+your country
+
+@6610ee63
+Les meitats d'una taba o una moneda, els <i>sýmbola</i>, servien per reconèixer-se entre famílies amigues. Jàson ofereix enviar-los als seus hostes (Eurípides, <i>Medea</i> 613).
+The halves of a knucklebone or a coin, the <i>sýmbola</i>, let friendly families recognise each other. Jason offers to send them to his guest-friends (Euripides, <i>Medea</i> 613).
+
+@394ca6a5
+Era la <i>tessera hospitalis</i>. En una comèdia de Plaute, dues famílies es reconeixen en ajuntar les seves (<i>El cartaginès</i> 1047-1049).
+It was the <i>tessera hospitalis</i>. In a comedy by Plautus, two families recognise each other by joining theirs (<i>The Little Carthaginian</i> 1047-1049).
+
+@2b7227f7
+Un cilindre gravat, rodolat sobre fang fresc, era la signatura de la gent de Síria: cada família guardava el seu.
+An engraved cylinder rolled over fresh clay was the signature of the people of Syria: each family kept its own.
+
+@5dade817
+Els topògrafs del faraó mesuren els camps amb una corda de nusos: està pintada a la tomba de Menna.
+Pharaoh's surveyors measure the fields with a knotted rope: it's painted in the tomb of Menna.
+
+@d84b0964
+Darios va deixar als grecs que guardaven el seu pont una corretja amb seixanta nusos: un per cada dia que havien d'esperar (Heròdot IV 98).
+Darius left the Greeks guarding his bridge a strap with sixty knots: one for each day they were to wait (Herodotus IV 98).
+
+@60fb1789
+Abdi passa el dit pel segell. És el mateix que li penja del coll.
+Abdi runs a finger over the seal. It's the same one that hangs from his neck.
+
+@8151b05f
+Ajuntes les dues meitats. Encaixen.
+You join the two halves. They fit.
+
+@784d5b07
+la casa del teu pare i la meva són amigues des dels avis. Aquí tens algú».</p>
+your father's house and mine have been friends since our grandparents. You have someone here.”</p>
+
+@e4cb3f4a
+"<p>«Tornar a "
+"<p>“Going back to "
+
+@bb335873
+" no és només pagar un vaixell. Agafa aquest cordill: té <b>dotze nusos</b>. Desfés-ne un cada vegada que aprenguis alguna cosa, ajudis algú, trobis alguna cosa o facis una gesta. Amb vuit de solts, parlem del viatge».</p>"
+" isn't just a matter of paying for a ship. Take this cord: it has <b>twelve knots</b>. Untie one each time you learn something, help someone, find something or do a great deed. With eight undone, we'll talk about the journey.”</p>"
+
+@57e677ee
+"<p>«I agafa aquesta "
+"<p>“And take this "
+
+@f80abbbd
+. Diuen que hi ha alguna cosa a «
+. They say there's something at “
+
+@d226e0e3
+». Ja m'ho explicaràs».</p>
+”. You'll tell me all about it.”</p>
+
+@d51720c2
+Ara em toca a mi! Primer et presento algú. Per aquí!
+Now it's my turn! First I'll introduce you to someone. This way!
+
+@37e71734
+guia
+guide
+
+@acbc0bde
+Desar el cordill
+Put the cord away
+
+@4bd423c6
+Canvia alguna cosa ser home o dona a Tebes?
+Does it matter whether you're a man or a woman in Thebes?
+
+@6cb90ed4
+Canvia alguna cosa ser home o dona a Roma?
+Does it matter whether you're a man or a woman in Rome?
+
+@813ce5fe
+Canvia alguna cosa ser home o dona a Atenes?
+Does it matter whether you're a man or a woman in Athens?
+
+@6fa95cab
+lliçons apreses
+lessons learned
+
+@aff59091
+persones ajudades
+people helped
+
+@1964b02b
+racons oberts
+corners opened
+
+@b0048be9
+Gestes
+Deeds
+
+@ea25a9b4
+reptes, camins i proves
+challenges, paths and events
+
+@64a38197
+<span class="label">Un cordill amb dotze nusos</span><br>
+<span class="label">A cord with twelve knots</span><br>
+
+@16680e8b
+"Amb el que ja has fet se'n desfan "
+"What you've already done unties "
+
+@216120f5
+Ho veuràs al diari (<b>J</b>).
+You'll see it in the journal (<b>J</b>).
+
+@5dc7c369
+Ho veuràs al menú (<b>Tab</b>).
+You'll see it in the menu (<b>Tab</b>).
+
+@e0540d2e
+"Et donen "
+"You get "
+
+@4ba1d4fe
+" pel que saps."
+" for what you know."
+
+@ac78843d
+Lligant caps: a <b>
+Putting two and two together: at <b>
+
+@80a30021
+"</b> hi ha alguna cosa amagada. "
+"</b> something is hidden. "
+
+@b48cd8b8
+"L'obre el teu "
+"It opens with your "
+
+@169b865f
+"Cal: "
+"You need: "
+
+@470c99bd
+. Potser te'l regala algú a qui ajudis.
+. Perhaps someone you help will give it to you.
+
+@5126088b
+Te l'ha donat algú a qui vas ajudar.
+Someone you helped gave it to you.
+
+@e50a416c
+Corre la veu que ajudes, i et regalen alguna cosa: <b>
+Word gets round that you help people, and you're given something: <b>
+
+@d5da260d
+"</b>. Obre "
+"</b>. It opens "
+
+@3a7b5d37
+"Corre la veu que ajudes. Entre uns quants ajunten "
+"Word gets round that you help people. Between them they collect "
+
+@ee719ba2
+" per al teu viatge."
+" for your journey."
+
+@5d4fa693
+</b> vol que li expliquis el que has trobat. Escolta'l tu també: en sap molt.
+</b> wants to hear what you've found. Listen in return: there's a lot to learn.
+
+@f2477ee6
+"Un curiós et paga "
+"A curious person pays you "
+
+@b909e5ee
+" per explicar-l'hi."
+" to hear about it."
+
+@dbf8ae12
+"Es parla de tu. Et donen "
+"People are talking about you. You get "
+
+@4516008e
+, i ara et demanaran ajuda més sovint.
+, and now you'll be asked for help more often.
+
+@6952f981
+mesures de gra
+measures of grain
+
+@a3ed2b93
+Ja pots decidir el retorn
+You can now decide about going home
+
+@058181b4
+, el teu paisà
+, your fellow countryman
+
+@aebbc6b9
+"Explica el que has trobat a "
+"Tell what you've found to "
+
+@15cd32f2
+En sap molt, de l'assumpte: aprèn la seva lliçó
+An expert on the subject: learn their lesson
+
+@81db71db
+"Obre "
+"Open "
+
+@14fb2e3d
+: vora la llum, prem R
+: by the light, press R
+
+@f8f22c53
+Ajuda algú pel camí
+Help someone along the way
+
+@2d5d86da
+"Et falten "
+"You still need "
+
+@ae3ef79f
+Passeja pels carrers: sempre hi ha qui necessita un cop de mà
+Walk the streets: there's always someone who needs a hand
+
+@4f1fa128
+"Aprèn alguna cosa de "
+"Learn something from "
+
+@eac94f01
+Aprèn una lliçó
+Learn a lesson
+
+@2c2a0329
+Parla amb la gent
+Talk to people
+
+@79b5606e
+Fes una gesta
+Do a great deed
+
+@49e9d661
+Un repte, un camí amb risc o una cursa. Te'ls proposa el corredor de la ciutat
+A challenge, a risky path or a race. The city's runner offers them
+
+@503b92f1
+" o el menú (Esc)"
+" or the menu (Esc)"
+
+@822279be
+" nusos solts de dotze\">"
+" of twelve knots undone\">"
+
+@f039fcc0
+"<div class=\"via\" id=\"corBox\"><b>El cordill · "
+"<div class=\"via\" id=\"corBox\"><b>The cord · "
+
+@655e7c87
+" de 12 nusos solts</b>"
+" of 12 knots undone</b>"
+
+@28b36eb2
+<div class="opt">Amb vuit de solts ja pots decidir si tornes a casa.</div></div>
+<div class="opt">With eight undone you can decide whether to go home.</div></div>
+
+@88979f85
+"<span class=\"label\">Un nus menys · "
+"<span class=\"label\">One knot fewer · "
+
+@55c08794
+" de 12</span><br><b>"
+" of 12</span><br><b>"
+
+@920abfdb
+<br>Amb vuit de solts, el teu paisà ja et pot parlar del retorn.
+<br>With eight undone, your fellow countryman can talk to you about going home.
+
+@575698bf
+<span class="n">✦</span><span>«Què necessito per tornar a casa?»</span>
+<span class="n">✦</span><span>“What do I need to go home?”</span>
+
+@90e98d15
+<p>«Aprendre, ajudar, trobar i atrevir-te. Agafa aquest cordill: té dotze nusos. Desfés-ne un cada vegada que facis un pas. Amb vuit de solts, parlem del vaixell».</p>
+<p>“To learn, to help, to find and to dare. Take this cord: it has twelve knots. Untie one each time you take a step. With eight undone, we'll talk about the ship.”</p>
+
+@9444dee9
+Els que mesuren els camps del faraó fan servir una corda de nusos: està pintada a la tomba de Menna.
+Those who measure Pharaoh's fields use a knotted rope: it's painted in the tomb of Menna.
+
+@e27d5828
+" Aquest cordill és inventat.</p>"
+" This cord is invented.</p>"
+
+@5bf9cafd
+opció
+option
+
+@c5f970dd
+"Li expliques el que has trobat, amb tot detall. Et dona "
+"You describe what you found in full detail. In return you get "
+
+@b4878c78
+" per al viatge."
+" for the journey."
+
+@5cef0c9a
+" · Nusos "
+" · Knots "
+
+@7d9379a3
+menú
+menu
+
+@96186bec
+" A la butxaca hi portes un cordill amb "
+" In your pocket you carry a cord with "
+
+@7d19b306
+. El penges vora la porta.
+. You hang it by the door.
+
+@bc726115
+" A la butxaca hi portes un cordill sense ni un nus. El penges vora la porta."
+" In your pocket you carry a cord without a single knot. You hang it by the door."
+
+@6be45682
+" El cordill es queda lligat a la teva finestra, per si un dia."
+" The cord stays tied to your window, just in case, some day."

@@ -3355,6 +3355,13 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v562 (30/12) — Catalán e inglés de lo nuevo en los modos (v541 a v557)
+
+`fuente/i18n/62_gameplay.txt`: 1.210 textos de los módulos 511-533 (ritmo, encuentros, retos, peligros, persecuciones, atajos, caminos con riesgo, pruebas estrella, objetos, mezclas, la llegada, el cordel, copias automáticas y créditos). No se traducen los rótulos del informe técnico.
+
+- Herramienta nueva: `python3 herramientas/i18n_por_archivo.py` dice cuánto falta en cada módulo; con números de módulo, lista sus textos con la clave @.
+- **Lo que falta es mucho más:** unos 3,8 millones de letras en todo el juego, de las que unas 560.000 son de Tebas. Casi todo es anterior a v541. Mientras tanto, sale en español.
+
 ## v561 (30/12) — Tebas: Opet y el Valle, de principio a fin (propuesta 19)
 
 `fuente/tebas/321t_fiestas_de_principio_a_fin.js`; se guarda en `state.tv.fd` (por año de reinado) y las lámparas en `fd.lz`.
