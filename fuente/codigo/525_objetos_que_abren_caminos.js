@@ -14,7 +14,7 @@ const abrErr=(w,e)=>{if(!ABR.err)console.warn('abr',w,e);ABR.err=w+': '+String(e
 function abrz(){const z=state.abr&&typeof state.abr==='object'?state.abr:(state.abr={});z.a=z.a||{};z.f=z.f||{};return z;}
 const ABR_T={
 atenas:[
- {id:'muros',k:'cuerda',x:-960,z:546,a:0.4,e:'torre',n:'La torre rota de los Muros Largos',m:'aulos',t:'Una boquilla de <i>aulós</i>',
+ {id:'muros',k:'cuerda',x:-966,z:532,a:0.4,e:'torre',n:'La torre rota de los Muros Largos',m:'aulos',t:'Una boquilla de <i>aulós</i>',
   h:'En el 404 a.C., al perder la guerra, Atenas tuvo que derribar estos muros. Los vencedores lo celebraron tirándolos al son de los <i>auloí</i>, creyendo que aquel día empezaba la libertad de Grecia (Jenofonte, <i>Helénicas</i> II 2, 23). Hace siete años Conón los levantó otra vez, con dinero persa (IV 8, 9-10).'},
  {id:'ninfas',k:'cuerda',x:-712,z:-42,a:-0.9,e:'roca',n:'El peñasco de las Ninfas',m:'tablita',t:'Una tablilla para las ninfas',
   h:'Alguien subió hasta aquí a dejar un regalo. En esta colina, unas letras cortadas en la roca avisan de quién es el sitio: «Santuario de las Ninfas, del pueblo» (IG I³ 1065). <i>Hoy</i> la colina se llama así por esa inscripción, y encima hay un observatorio.'},
@@ -45,7 +45,7 @@ roma:[
   h:'Es de esparto, untado de pez para que no pierda agua. Pesa poco y no se rompe si se cae. Este año el fuego ha durado tres días en el Campo de Marte (Dion Casio LXVI 24), y debajo de la ceniza quedan brasas mucho después.'},
  {id:'puertas',k:'brasero',x:-107,z:-842,a:1.6,n:'La capilla que se abre sola',m:'lar',t:'Un Lar de bronce',
   h:'El dueño de este jardín ha copiado un invento de Herón de Alejandría: el fuego calienta el aire de una caja escondida, el aire empuja agua a un cubo, y el cubo, al pesar, tira de las puertas (<i>Neumática</i> I 38). La capilla es inventada; el mecanismo está en su libro.'},
- {id:'baleares',k:'honda',x:-516,z:-893,a:-1.2,n:'El juego de los honderos',m:'pan',t:'Un pan bien ganado',
+ {id:'baleares',k:'honda',x:629,z:-741,a:-1.2,n:'El juego de los honderos',m:'pan',t:'Un pan bien ganado',
   h:'En las Baleares, cuentan, las madres ponen el pan en lo alto de un palo y los niños no lo prueban hasta que le dan con la honda (Estrabón III 5, 1; Diodoro V 18). Un veterano isleño ha montado aquí el mismo juego. Tú también has comido.'}]};
 const ABR_K={cuerda:'cuerda',zarza:'antorcha',brasero:'antorcha',palanca:'palanca',fuego:'odre',honda:'honda'};
 
@@ -116,7 +116,7 @@ function abrMonta(S){S.r=abrRnd(S.id.length*31+S.id.charCodeAt(0)+S.id.charCodeA
           const u=abrFunde(S,q);u.position.set(x,y,w+0.15+(r()-0.5)*0.3);S.za.push(u);}S.co=[abrSeg(S,-1.1,w+0.1,1.1,w+0.1,0.45)];}}
     else if(S.k==='fuego'){for(let i=0;i<6;i++){const v=abrCaja(g,2.1+r()*0.5,0.2,0.2,['#2a2018','#3a2a1c','#1c1612'][i%3],(r()-0.5)*0.3,0.14+Math.floor(i/2)*0.22,w+0.1+(i%2?0.22:-0.22),(r()-0.5)*0.5);v.rotation.z=(r()-0.5)*0.2;}S.vi=abrFunde(S,g);if(ab)S.vi.position.y=-0.42;else{for(let i=0;i<7;i++)abrLlama(S,-0.95+i*0.32,0.9+(i%2)*0.35,w+0.1+(i%3-1)*0.15,1.1+(i%3)*0.45);S.co=[abrSeg(S,-1.1,w+0.1,1.1,w+0.1,0.45)];S.hp=2;}}
     else{S.pu=[];for(const s of[-1,1]){const p=new THREE.Group(),q=new THREE.Group();abrCaja(p,1.04,2.45,0.09,'#7a4e2c',-s*0.52,1.22,0);for(const y of[0.4,1.25,2.1])abrCaja(p,0.98,0.1,0.12,'#b8904a',-s*0.52,y,0);for(let i=0;i<9;i++)abrCaja(p,0.05,0.05,0.14,'#d8b060',-s*(0.2+(i%3)*0.32),0.4+Math.floor(i/3)*0.85,0);q.position.set(s*1.05,0,w);S.g.add(q);const m=abrFunde(S,p);S.g.remove(m);q.add(m);if(ab)q.rotation.y=s*1.9;S.pu.push([q,s]);}
-      if(!ab)S.co=[abrSeg(S,-1.1,w,1.1,w,0.25)];S.bz=[];for(const[d,l]of[[0.5,19],[2.4,19],[-1.6,19],[1.4,16],[-0.7,16],[3.1,16],[-2.4,16],[0.2,12],[1.9,12],[-1.2,12],[2.8,11]]){if(S.bz.length>=3)break;const a=S.a+d,p=findFree(S.x+Math.sin(a)*l,S.z+Math.cos(a)*l,1.3);if(Math.abs(floorAt(p[0],p[1])-S.y)>4||Math.hypot(p[0]-S.x,p[1]-S.z)<7||Math.hypot(p[0]-S.x,p[1]-S.z)>34||S.bz.some(b=>Math.hypot(b.x-p[0],b.z-p[1])<6))continue;S.bz.push(abrBrasero(S,p[0],p[1],S.bz.length));}}}
+      if(!ab)S.co=[abrSeg(S,-1.1,w,1.1,w,0.25)];S.bz=[];if(S.k==='brasero')for(const[d,l]of[[0.5,19],[2.4,19],[-1.6,19],[1.4,16],[-0.7,16],[3.1,16],[-2.4,16],[0.2,12],[1.9,12],[-1.2,12],[2.8,11]]){if(S.bz.length>=3)break;const a=S.a+d,p=findFree(S.x+Math.sin(a)*l,S.z+Math.cos(a)*l,1.3);if(Math.abs(floorAt(p[0],p[1])-S.y)>4||Math.hypot(p[0]-S.x,p[1]-S.z)<7||Math.hypot(p[0]-S.x,p[1]-S.z)>34||S.bz.some(b=>Math.hypot(b.x-p[0],b.z-p[1])<6))continue;S.bz.push(abrBrasero(S,p[0],p[1],S.bz.length));}}}
   abrPeana(S);S.hp0=abrW(S,S.hz[0],S.hz[1]);S.pp=abrW(S,S.pt[0],S.pt[1]);}
 function abrBrasero(S,x,z,i){const g=new THREE.Group(),y=floorAt(x,z);for(let k=0;k<3;k++){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.028,1,6),lam('#6a4a22'));m.position.set(Math.cos(k*2.1)*0.24,0.48,Math.sin(k*2.1)*0.24);m.rotation.set(Math.sin(k*2.1)*0.18,0,-Math.cos(k*2.1)*0.18);g.add(m);}
   const b=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.24,0.24,16),lam('#8a6430'));b.position.y=1.05;g.add(b);for(let k=0;k<6;k++)abrCaja(g,0.42,0.08,0.08,'#4a3422',Math.cos(k)*0.1,1.18+k*0.015,Math.sin(k)*0.1,k);const m=new THREE.Mesh(esrFunde(g),esrMat());m.position.set(x,y,z);m.castShadow=true;m.userData.noMerge=m.userData.noInst=m.userData.noCol=1;scene.add(m);addCirc(x,z,0.42);

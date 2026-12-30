@@ -534,5 +534,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `523_pruebas_estrella.js` | 241 | LAS PRUEBAS ESTRELLA (v545; propuesta 9 de diversión, tanda 5) |
 | `524_objetos_que_se_usan.js` | 245 | OBJETOS QUE SE USAN (v546; tanda 1 de los objetos)  ·  ?uso=0 lo apaga |
 | `525_objetos_que_abren_caminos.js` | 202 | OBJETOS QUE ABREN CAMINOS (v547; tanda 2 de los objetos)  ·  ?abr=0 lo apaga |
+| `526_combinar_y_reaccionar.js` | 183 | COMBINAR Y REACCIONAR (v548; tanda 3 de los objetos)  ·  ?cmb=0 lo apaga |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

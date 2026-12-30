@@ -3355,6 +3355,16 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v548 (2026-12-30): combinar y reaccionar (tanda 3 de los objetos)
+Módulo nuevo `526_combinar_y_reaccionar.js` (Atenas y Roma). Prefijo `cmb`, objeto `CMB`, `state.cmb={r,d,dio,cur}`, `?cmb=0`.
+- **Mezclar** (botón en el zurrón, `cmbMesa`): ocho mezclas de dos cosas (`CMB_R`): antorchas, tortas de miel, torta de cebada, agua con miel, corona, perfume, venda y paño mojado. Lo que no casa no se gasta. Las cantidades son inventadas; los usos llevan fuente.
+- **Ingredientes:** hatillo en la bolsa (2 monedas); 16 matas de flores por modo (`cmbSitios`, rebrotan cada día); cuatro colmenas por modo (`CMB_CO`), que se ahúman con la antorcha.
+- **La gente** acepta corona, comida, bebida o perfume (una vez al día cada persona) y responde con una pista de un rincón sin abrir, un ingrediente o una frase. Si usas algo cerca, se vuelve y lo comenta (`CMB_C`).
+- **Los animales** comen; uno de cada 19 perros, cabras y ovejas cojea y se cura con la venda; los perros aúllan con la música; las aves huyen de la honda, el cayado y la antorcha.
+- **Dos rincones más por modo** (entran en `ABR_T`, ahora diez): portero (`sello`: anillo, agua con miel o corona) y perro (`perro`: comida o música).
+- **Corregido de v547:** «baleares» estaba sobre una calzada y «muros» la pisaba. Antes de poner algo en el suelo hay que mirar `roadDist(x,z)` además de `isFree`.
+- Pruebas: `cmbReport()`, `cmbMezcla(a,b)`. Guiones con la señal y la R en los dos modos. Sin probar por una persona ni en el móvil. Solo castellano.
+
 ## v547 (2026-12-30): objetos que abren caminos (tanda 2 de los objetos)
 Módulo nuevo `525_objetos_que_abren_caminos.js` (Atenas y Roma). Prefijo `abr`, objeto `ABR`, `state.abr={a:{abiertos},f:{hallazgos}}`, `?abr=0`.
 - **Ocho rincones cerrados por modo** (`ABR_T`), cada uno con su manera de abrirse: `cuerda` (gancho, trepar y bajar), `zarza` (antorcha), `brasero` (tres a la vez, 45 s), `palanca` (al compás del balanceo), `fuego` (dos tragos del odre) y `honda` (tres blancos que sueltan una escala). Dentro, un hallazgo con su nota histórica. Los rincones son inventados y se dice; las notas llevan su fuente.
