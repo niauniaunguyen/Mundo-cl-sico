@@ -3355,6 +3355,10 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v568 (30/12) — Tebas en catalán e inglés: dioses, esferas, calendario y cartas
+- 564 textos más en `fuente/i18n/63_tebas.txt`: módulos 300t (escenas de los muros y altares), 301t (esferas de los mitos), 307t (días buenos y malos) y 308t (cartas). En inglés, la serpiente es «Apophis» en todas partes.
+- Quedan por traducir de Tebas: 302t, 309t a 321t, 429t y restos de 151t, 295t, 296t, 527t y 900t.
+
 ## v567 (30/12) — Fluidez al moverse, sin parones al compilar y acuarela más fina
 Con el informe 30 del mini-PC (nivel bajo, limitado por el procesador):
 - **Parones** (buceo 4,5 s, Egina 5,4 s): módulo nuevo `357b_sin_esperar_a_la_grafica.js` (prefijo SVE, `?sve=0`). Lo que pide un sombreador que la tarjeta aún no ha terminado no se dibuja todavía, o sigue con el anterior; máximo 6 s. El cielo y el terreno esperan si no tienen ninguno. Necesita KHR_parallel_shader_compile. **Ojo**: tras cortar a three.js a mitad hay que poner `__version=-1` en las propiedades del material; si no, no vuelve a pedir el sombreador (todo negro). Para probarlo sin una tarjeta lenta: simular 1,2 s por programa parcheando `getProgramParameter`.
