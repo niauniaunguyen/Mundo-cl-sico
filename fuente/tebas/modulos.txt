@@ -26,3 +26,6 @@ copiar: EPI epiDone buildSpheres freeSpot updateSpheres openSphere stageKit make
 copiar: jmDlg eduOverlay mgBar hmBeacon plXZ
 copiar: storyOn stAnchor spawnActor clearActors curChapter curStoryStep stepAnchor storyTarget storyStatus storyMarkers storyResume storyCard storyHook storySignMatch storyT storyTick storyFire playScene storyNext
 copiar: personPose personKnees personShort SIT_STONES sitStone sitLow
+# ---- los objetos (527t): el motor de la barra, la mano, las señales de luz y los rincones, sin sus tablas griegas y romanas
+copiar: hbCSS hbRender hbSelect heldUpdate heldHand usz usoErr usoLuz usoCol usoTexHaz USO_IC usoTexIc usoLuzNueva usoLuces usoPon usoTexN usoP usoFxTick usoMano usoFx usoHuesos usoGira usoDedos usoBrazo usoGesto usoSopla usoLibre usoCuenta usoCopia usoMiran usoDo usoCSS usoBoton mtBeacon
+copiar: abrz abrW abrSeg abrFuera abrRnd abrCaja abrFunde abrMuro abrRecinto abrPeana abrLlama abrMonta abrBrasero abrSubida abrPiedra abrHecho abrLanza abrSube abrSbTick abrEmpuja ABR_BR abrSitios abrTick

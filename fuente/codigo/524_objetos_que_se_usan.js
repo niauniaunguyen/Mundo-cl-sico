@@ -5,7 +5,7 @@
 //  · Lejos de su sitio, R con un objeto que solo sirve en un lugar enciende la columna dorada (092) sobre el más cercano.
 //  · Efectos: el objeto sale en la mano y hace un gesto; gotas, chispas, notas y polvo; sonido propio; y algo que se queda (el altar arde hasta mañana).
 //  · Los que no hacían nada: el sombrero y la capa se ponen y se ven; el cayado y la siringa traen el rebaño; el resto actúa en su sitio.
-// Las acciones de los barrios y del Inframundo son las de 298 (ouExtras): aquí solo se lanzan con R. Tebas no tiene barra todavía (tanda 4).
+// Las acciones de los barrios y del Inframundo son las de 298 (ouExtras): aquí solo se lanzan con R. Tebas tiene los suyos en tebas/527t_objetos.js, con este motor copiado (modulos.txt).
 // Partida: state.uso={d:{id:día}, k:{uso:veces}, cop:{lugar:1}, w:{petaso,capa}}. Prueba: usoReport(), usoDo().
 const USO={on:!/[?&]uso=0/.test(location.search),L:[],P:[],cur:null,hold:null,holdT:0,ge:null,geT:0,selT:-1e9,alt:{},herd:0,hits:[],fx:[],w:{},err:null,quiet:false};
 const usoErr=(w,e)=>{if(!USO.err)console.warn('uso',w,e);USO.err=w+': '+String(e&&e.message||e).slice(0,120);};

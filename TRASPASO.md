@@ -3355,6 +3355,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v549 (2026-12-30): los objetos en Tebas (tanda 4 de los objetos)
+Módulo propio `fuente/tebas/527t_objetos.js`. Prefijo `tob`, `state.hb`, `state.uso`, `state.abr`, `?uso=0`, `?abr=0`. El motor de 087, 201, 524 y 525 se copia función a función con las líneas `copiar:` de `modulos.txt`: si se cambia allí, cambia aquí; las tablas y los textos son propios.
+- **Once objetos:** antorcha, odre, pan, bastón arrojadizo, paleta, udyat, espejo, sistro, sandalias, palanca y cuerda. Mindis da el odre y dos panes a los 14 s (y entonces sale la barra); los demás están en cestas con luz (`TOB_DA`). El amuleto y las sandalias del trueque también valen. R usa, 1-9 y rueda eligen, I o el botón de la barra abre el zurrón.
+- **Diez escondites** (`ABR_T.tebas`), uno por cierre: cuerda, blancos, signo que falta, barro sellado, ojo vacío, sistro, espejo y placa, losa, tres braseros y barro. Cada hallazgo cuenta algo real; el escondite se dice inventado.
+- **Inventado y dicho en el juego:** el espejo para llevar luz a una tumba (idea moderna sin pruebas), las sandalias contra el barro, que el udyat pare a un animal.
+- Atenas y Roma ya tenían sus diez rincones desde v548.
+- Pruebas: `tobReport()`, `abrVe(id)`. Los diez abiertos y recogidos con guion. Sin probar por una persona ni en el móvil. Solo castellano. La CI no cubre Tebas.
+
 ## v548 (2026-12-30): combinar y reaccionar (tanda 3 de los objetos)
 Módulo nuevo `526_combinar_y_reaccionar.js` (Atenas y Roma). Prefijo `cmb`, objeto `CMB`, `state.cmb={r,d,dio,cur}`, `?cmb=0`.
 - **Mezclar** (botón en el zurrón, `cmbMesa`): ocho mezclas de dos cosas (`CMB_R`): antorchas, tortas de miel, torta de cebada, agua con miel, corona, perfume, venda y paño mojado. Lo que no casa no se gasta. Las cantidades son inventadas; los usos llevan fuente.

@@ -8,7 +8,7 @@
 //   honda    tres blancos en lo alto sueltan una escala (si miras cerca del blanco, la piedra va a él)
 // Los sitios están elegidos sobre suelo llano y libre (medido el 30/12). Los rincones son inventados y el juego lo dice; lo que se cuenta en ellos, no.
 // Se montan al acercarse a 140 m, así que la huella del mundo no cambia. Lo abierto se queda abierto: state.abr={a:{id:1},f:{id:1},n}.
-// Tebas aún no tiene barra de objetos (tanda 4). Prefijo abr, objeto ABR. Prueba: abrVe(id); abrAbre(id); abrReport().
+// Los escondites de Tebas están en tebas/527t_objetos.js. Prefijo abr, objeto ABR. Prueba: abrVe(id); abrAbre(id); abrReport().
 const ABR={on:USO.on&&!/[?&]abr=0/.test(location.search),S:null,M:null,sb:null,br:null,err:null};
 const abrErr=(w,e)=>{if(!ABR.err)console.warn('abr',w,e);ABR.err=w+': '+String(e&&e.message||e).slice(0,160);};
 function abrz(){const z=state.abr&&typeof state.abr==='object'?state.abr:(state.abr={});z.a=z.a||{};z.f=z.f||{};return z;}
