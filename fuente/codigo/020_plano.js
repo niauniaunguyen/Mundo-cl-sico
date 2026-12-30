@@ -4,9 +4,16 @@ const MAPC={};let MB=MAPB;
 function mapStale(c){return c._fp!==footprints.length&&performance.now()-(c._t||0)>15000;}   // el plano se rehace si han cambiado los edificios
 function regionBounds(k){const S=regionSquare(k);if(!S)return MAPB;const hh=S.h*1.05,w=hh*900/760;return{x0:S.cx-w,x1:S.cx+w,z0:S.cz-hh,z1:S.cz+hh};}   // el cuadrado entero del escenario (con el Pireo, Ostia o la Vía Apia)
 function mapXY(x,z,W,H){return[(x-MB.x0)/(MB.x1-MB.x0)*W,(z-MB.z0)/(MB.z1-MB.z0)*H];}
-function buildMapBase(W,H,step){
+// (v569) el dibujo del plano (medio millón de consultas de altura) se puede hacer a trozos: el minimapa lo pide así y, mientras, enseña el
+// de antes o el fondo liso; el plano grande lo termina de una vez (lo que falte).
+function buildMapBase(W,H,step){const g=mapBaseG(W,H,step);let r;do r=g.next();while(!r.done);return r.value;}
+const MAPJ={};
+function mapBaseJob(key,B,W,H,ms,step){let J=MAPJ[key];if(!J)J=MAPJ[key]={g:mapBaseG(W,H,step),B};const old=MB,t0=performance.now();MB=J.B;try{do{const r=J.g.next();if(r.done){delete MAPJ[key];return MAPC[key]=r.value;}}while(performance.now()-t0<ms);}catch(e){delete MAPJ[key];throw e;}finally{MB=old;}return null;}
+// avanza el plano que esté a medias (231, cada imagen)
+function mapBaseObra(ms){for(const k in MAPJ){try{mapBaseJob(k,null,900,760,ms);}catch(e){console.warn('plano',e);}return true;}return false;}
+function* mapBaseG(W,H,step){
   step=step||2;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const img=x.createImageData(W,H);
-  for(let j=0;j<H;j+=step)for(let i=0;i<W;i+=step){const wx=MB.x0+i/W*(MB.x1-MB.x0),wz=MB.z0+j/H*(MB.z1-MB.z0);const h=terrainH(wx,wz);const hx=terrainH(wx+3,wz)-h,hz=terrainH(wx,wz+3)-h;const sh=clamp(1+(-hx-hz)*0.25,0.55,1.4);
+  for(let j=0;j<H;j+=step)for(let i=0;i<W;i+=step){if(!(i%128)&&(i||j))yield;const wx=MB.x0+i/W*(MB.x1-MB.x0),wz=MB.z0+j/H*(MB.z1-MB.z0);const h=terrainH(wx,wz);const hx=terrainH(wx+3,wz)-h,hz=terrainH(wx,wz+3)-h;const sh=clamp(1+(-hx-hz)*0.25,0.55,1.4);
     let r,g,b;if(h<-0.5){r=58;g=110;b=135;}else{const t=clamp(h/60,0,1);r=lerp(176,140,t);g=lerp(160,128,t);b=lerp(112,104,t);if(wx<8000&&(MODE==='roma'?romaInUrbs(wx,wz):insideWalls(wx,wz))){r+=18;g+=10;}
       else if(MODE==='atenas'&&wx<8000&&h>0.6){const ft=fieldAt(wx,wz);if(ft){const C=[0,[206,186,112],[128,146,84],[150,128,84],[196,176,108],[118,150,80]][ft]||[0,0,0];r=C[0];g=C[1];b=C[2];}}}   // campos: trigo, olivos, viñas, cebada, huertos
     r*=sh;g*=sh;b*=sh;for(let dj=0;dj<step&&j+dj<H;dj++)for(let di=0;di<step&&i+di<W;di++){const k=((j+dj)*W+(i+di))*4;img.data[k]=r;img.data[k+1]=g;img.data[k+2]=b;img.data[k+3]=255;}}
@@ -46,7 +53,7 @@ function sphereIcon(x,q,r,done){const g=x.createRadialGradient(q[0]-r*0.3,q[1]-r
   x.fillStyle=g;x.strokeStyle='#16100c';x.lineWidth=1.5;x.beginPath();x.arc(q[0],q[1],r,0,TAU);x.fill();x.stroke();x.strokeStyle=done?'rgba(143,160,184,.8)':'rgba(127,178,255,.9)';x.lineWidth=1.5;x.beginPath();x.ellipse(q[0],q[1],r*1.7,r*0.6,-0.4,0,TAU);x.stroke();}
 function drawMap(){
   if(MED.on)return drawMed();
-  const c=$('mapc'),W=c.width,H=c.height,x=c.getContext('2d');const key=regionOf(player.x);MB=regionBounds(key);if(!MAPC[key]||mapStale(MAPC[key]))MAPC[key]=buildMapBase(W,H);
+  const c=$('mapc'),W=c.width,H=c.height,x=c.getContext('2d');const key=regionOf(player.x);MB=regionBounds(key);if(!MAPC[key]||mapStale(MAPC[key])){if(W===900&&H===760)mapBaseJob(key,MB,W,H,1e9);else MAPC[key]=buildMapBase(W,H);}
   // ampliado: plano en alta resolución (se construye una vez, la primera vez que se amplía)
   if(MV.s>1.5&&!MAPHI[key])MAPHI[key]=buildMapBase(W*3,H*3,4);
   const base=MV.s>1.5?MAPHI[key]:MAPC[key],v=mapVB(),kx=base.width/(MB.x1-MB.x0),kz=base.height/(MB.z1-MB.z0);

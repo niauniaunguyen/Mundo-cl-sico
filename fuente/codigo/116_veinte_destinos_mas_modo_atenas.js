@@ -324,11 +324,12 @@ function meshH(x,z){if(!SUELO.meshes||!SUELO.meshes.length)SUELO.meshes=sueloMes
     return fu+fv<=1?a+(d-a)*fu+(b-a)*fv:c+(b-c)*(1-fu)+(d-c)*(1-fv);}
   return null;}
 // la altura a la que debe estar alguien que pisa el suelo en (x,z)
-function groundY(x,z){const f=floorAt(x,z),t=terrainH(x,z);if(f>t+0.05)return f;const m=meshH(x,z);return m===null?f:m;}
-function sueloTick(){if(!SUELO.on||!state||typeof player==='undefined')return;const R2=SUELO.R*SUELO.R;
+function groundY(x,z,f0){const f=f0===undefined?floorAt(x,z):f0,t=terrainH(x,z);if(f>t+0.05)return f;const m=meshH(x,z);return m===null?f:m;}
+function sueloTick(){if(!SUELO.on||!state||typeof player==='undefined')return;const R2=SUELO.R*SUELO.R,fr=SUELO.fr=(SUELO.fr|0)+1;
   for(let i=PEOPLE.length-1;i>=0;i--){const g=PEOPLE[i];if(!g.parent){if(g.userData.gone>200)PEOPLE.splice(i,1);else g.userData.gone=(g.userData.gone||0)+1;continue;}g.userData.gone=0;
     if(g.parent!==scene||!g.visible||g.userData.noSnap)continue;const p=g.position,dx=p.x-player.x,dz=p.z-player.z;if(dx*dx+dz*dz>R2)continue;
-    const f=floorAt(p.x,p.z),y=groundY(p.x,p.z);
+    if(g.__sx===p.x&&g.__sz===p.z&&g.__sy===p.y&&((fr+i)&31))continue;g.__sx=p.x;g.__sz=p.z;g.__sy=p.y;   // (v569) quien no se ha movido no se vuelve a medir (una de cada 32 imágenes, por si cambia el suelo)
+    const f=floorAt(p.x,p.z),y=groundY(p.x,p.z,f);
     if(p.y<y-0.03&&p.y>y-1.2){p.y=y;SUELO.fix++;continue;}   // nadie por debajo del suelo que se ve
     if(Math.abs(p.y-f)>0.2)continue;   // por encima, solo se baja a quien está puesto en el suelo físico: no a las estatuas ni a quien está a otra altura a propósito
 if(Math.abs(y-p.y)>0.03&&Math.abs(y-p.y)<2.5){p.y=y;SUELO.fix++;}}}

@@ -3355,6 +3355,21 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v569 (30/12) — El parón del principio y el trabajo fijo de cada imagen (pasos 2 y 3 del informe 30)
+- **El parón de 4,4 s** era `g4Build` (231): colores de las laderas, matorral, casas y suelo de una vez en la primera imagen de juego. Ahora son
+  generadores (`G4.job`, `g4Obra(ms)`, gancho `231_obra`): 24 ms por imagen en la portada, 5 jugando, 12 en diálogos. `G4.built` se pone al
+  terminar. `v21Houses`/`v21Court` (233) también, y se adelantan en la portada. `?g4j=0`: de golpe. Lo construido sale igual (mismos números).
+- **El minimapa** calculaba su plano (medio millón de alturas) en una imagen: `mapBaseG`/`mapBaseJob` (020), primero un boceto (`~clave`) y luego
+  el bueno a trozos; el plano grande (M) termina de una vez lo que falte. `p9Old` (345) también a trozos. `compEscena` (357b), sin la extensión de
+  compilar en paralelo, pasa por la cola de 420 y no todo junto.
+- **Cupo común de obras** (392, `CUP`): 20 tareas de mantenimiento con tope propio se repartían hasta ~15 ms por imagen a la vez. Jugando y fuera
+  del nivel alto comparten 5 ms (2,5 mientras haya `G4.job`), por turno, y ninguna espera más de 24 imágenes. `?cu=0` lo apaga.
+- Menos: `sueloTick` no vuelve a medir a quien no se ha movido; pétalos, mercado de 256, luces del fondo (424), figuras lejanas (341) con tope.
+- Corrección del análisis anterior: con el juego asentado las consultas de altura del terreno casi no cuentan; eran de las obras del principio.
+- Medido aquí con el procesador frenado 5 veces, trabajo de los ganchos por imagen (v568 → v569): Ágora recién llegado 77 → 44 ms y asentado
+  40 → 22; Pnyx 100 → 45 y 23 → 15. Fundir tarda más imágenes en terminar (a cambio de no frenar), pero acaba
+  igual (Ágora: 439 → 426 llamadas). En un equipo rápido y ya asentado no se gana: es el mismo trabajo, repartido. Falta medirlo en el mini-PC.
+
 ## v568 (30/12) — Tebas en catalán e inglés: dioses, esferas, calendario y cartas
 - 564 textos más en `fuente/i18n/63_tebas.txt`: módulos 300t (escenas de los muros y altares), 301t (esferas de los mitos), 307t (días buenos y malos) y 308t (cartas). En inglés, la serpiente es «Apophis» en todas partes.
 - Quedan por traducir de Tebas: 302t, 309t a 321t, 429t y restos de 151t, 295t, 296t, 527t y 900t.

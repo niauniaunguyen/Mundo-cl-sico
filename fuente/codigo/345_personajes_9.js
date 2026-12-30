@@ -34,13 +34,13 @@ function p9Err(w,e){if(!PJ9.err++)console.warn('p9 '+w,e);}
 // cabeza en y 1,663 / z 0,078) se evalúa en los puntos de la rejilla al cargar
 const P9_OLD=(()=>{const L=[];try{for(const[sx,arr]of[['male',CARAS.h],['female',CARAS.m]])arr.forEach((c,i)=>{L.push({id:'c224_'+sx[0]+i,n:c.n,sx,m:c.m,w:(c.w||2)*0.6,src:'224',sk:c.sk,pelo:c.pelo,barba:c.barba?1:0,nino:0,old:/anciano|anciana/i.test(c.n)?0.9:0.2,P:c.P});});}catch(e){}return L;})();
 const P9_ALL=(typeof CN9!=='undefined'?CN9.caras:[]).concat(P9_OLD);
-function p9Old(d,f0){const G=CN9.grid,A=G.amp/127;let k=0;for(let j=0;j<P9_OLD.length;j++){const P=P9_OLD[j].P||{},f=f0+j;
-  for(let iy=0;iy<G.ny;iy++)for(let iz=0;iz<G.nz;iz++)for(let ix=0;ix<G.nx;ix++){const x=G.x0+ix*G.h,y=1.663+G.y0+iy*G.h,z=0.078+G.z0+iz*G.h,o=fvMove(x,y,z,P);
-    const i=((f*G.ny+iy)*G.nz+iz)*G.nx+ix;for(let c=0;c<3;c++){const q=Math.max(-127,Math.min(127,Math.round((o[c]-[x,y,z][c])/A)));d[i*4+c]=q+128;}d[i*4+3]=255;k++;}}return k;}
+async function p9Old(d,f0){let t0=performance.now();const G=CN9.grid,A=G.amp/127;let k=0;for(let j=0;j<P9_OLD.length;j++){const P=P9_OLD[j].P||{},f=f0+j;
+  for(let iy=0;iy<G.ny;iy++){if(performance.now()-t0>4){await new Promise(r=>setTimeout(r,8));t0=performance.now();}for(let iz=0;iz<G.nz;iz++)for(let ix=0;ix<G.nx;ix++){const x=G.x0+ix*G.h,y=1.663+G.y0+iy*G.h,z=0.078+G.z0+iz*G.h,o=fvMove(x,y,z,P);
+    const i=((f*G.ny+iy)*G.nz+iz)*G.nx+ix;for(let c=0;c<3;c++){const q=Math.max(-127,Math.min(127,Math.round((o[c]-[x,y,z][c])/A)));d[i*4+c]=q+128;}d[i*4+3]=255;k++;}}}return k;}
 function p9Load(){if(PJ9.loading||typeof CN9==='undefined'||typeof bpBytes!=='function')return;PJ9.loading=1;
   try{PJ9.vtf=!!(renderer&&renderer.capabilities&&renderer.capabilities.maxVertexTextures>0);}catch(e){PJ9.vtf=false;}if(!PJ9.vtf)return;
-  bpBytes('carasn').then(buf=>{if(!buf)return;const G=CN9.grid,F0=CN9.caras.length,F=P9_ALL.length,W=G.nx*G.nz,H=G.ny*F,s=new Int8Array(buf);if(s.length<W*G.ny*F0*3)return;const d=new Uint8Array(W*H*4);
-    try{PJ9.oldN=p9Old(d,F0)?P9_OLD.length:0;}catch(e){p9Err('caras 224',e);}
+  bpBytes('carasn').then(async buf=>{if(!buf)return;const G=CN9.grid,F0=CN9.caras.length,F=P9_ALL.length,W=G.nx*G.nz,H=G.ny*F,s=new Int8Array(buf);if(s.length<W*G.ny*F0*3)return;const d=new Uint8Array(W*H*4);
+    try{PJ9.oldN=await p9Old(d,F0)?P9_OLD.length:0;}catch(e){p9Err('caras 224',e);}
     for(let i=0,n=W*G.ny*F0;i<n;i++){d[i*4]=s[i*3]+128;d[i*4+1]=s[i*3+1]+128;d[i*4+2]=s[i*3+2]+128;d[i*4+3]=255;}
     const t=new THREE.DataTexture(d,W,H,THREE.RGBAFormat,THREE.UnsignedByteType);t.magFilter=t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.flipY=false;t.needsUpdate=true;PJ9.tex.value=t;PJ9.ok=1;}).catch(e=>p9Err('carga',e));}
 // centro de los ojos de cada tipo: punta de la nariz (piel, en el centro, la más adelantada) menos la distancia nariz-ojos de MakeHuman

@@ -21,17 +21,19 @@ function v21MeshH(x,z){try{const G=terrainInner&&terrainInner.geometry&&terrainI
   return (H(i,j)*(1-u)+H(i+1,j)*u)*(1-v)+(H(i,j+1)*(1-u)+H(i+1,j+1)*u)*v;}catch(e){return terrainH(x,z);}}
 // ---- D1: casas
 {const f=housesGLB;housesGLB=function(list){const n0=CHUNKS.length;const r=f.apply(this,arguments);for(let i=n0;i<CHUNKS.length;i++)CHUNKS[i].im.userData.house=1;return r;};}
-function v21Houses(){if(V21B.done.house)return;V21B.done.house=1;const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),E=new THREE.Euler(),Z=new THREE.Matrix4().makeScale(0,0,0);
+function* v21Houses(){if(V21B.done.house)return;V21B.done.house=1;const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),E=new THREE.Euler(),Z=new THREE.Matrix4().makeScale(0,0,0);
   const plan=new Map();let raised=0,removed=0,straight=0;
-  for(const c of CHUNKS){const im=c.im;if(!im.userData.house)continue;const g=im.geometry;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;
-    for(let i=0;i<im.count;i++){im.getMatrixAt(i,M);M.decompose(P,Q,S);if(S.x===0)continue;const key=Math.round(P.x*10)+','+Math.round(P.z*10);let p=plan.get(key);
+  // (v569) a trozos; otra tarea puede partir un grupo mientras tanto: se vuelve a pasar hasta que no quede ninguno sin mirar (el plan de cada casa se guarda)
+  const vis=new Set();for(let mas=true;mas;){mas=false;for(const c of CHUNKS.slice()){const im=c.im;if(vis.has(im)||!im.userData.house||!im.parent)continue;vis.add(im);mas=true;const g=im.geometry;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;
+    for(let i=0;i<im.count;i++){if((i&7)===7){im.instanceMatrix.needsUpdate=true;yield;}im.getMatrixAt(i,M);M.decompose(P,Q,S);if(S.x===0)continue;const key=Math.round(P.x*10)+','+Math.round(P.z*10);let p=plan.get(key);
       if(!p){E.setFromQuaternion(Q,'YXZ');const yaw=E.y,tilt=Math.abs(E.x)+Math.abs(E.z)>0.02;const hw=Math.max(Math.abs(bb.min.x),Math.abs(bb.max.x))*S.x,hd=Math.max(Math.abs(bb.min.z),Math.abs(bb.max.z))*S.z;
         const ca=Math.cos(yaw),sa=Math.sin(yaw);let hi=-1e9,lo=1e9;for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1],[0,0],[-1,0],[1,0],[0,-1],[0,1]]){const lx=u*hw*0.92,lz=v*hd*0.92,x=P.x+lx*ca+lz*sa,z=P.z-lx*sa+lz*ca,h=terrainH(x,z),hm=v21MeshH(x,z);hi=Math.max(hi,h,hm);lo=Math.min(lo,h,hm);V21B.dist=V21B.dist||[0,0,0,0,0];const dd=Math.max(h,hm)-P.y;V21B.dist[dd<0.6?0:dd<1.6?1:dd<3?2:dd<6?3:4]++;}
         let y=P.y,act='keep';if(hi-P.y>1.6){y=hi-0.9;act='raise';}if(y-lo>6.5)act='remove';p={y,act,yaw,tilt,hw,hd,lo,x:P.x,z:P.z};plan.set(key,p);
         if(act==='raise')raised++;else if(act==='remove')removed++;if(tilt)straight++;}
       if(p.act==='remove'){im.setMatrixAt(i,Z);continue;}if(p.act==='keep'&&!p.tilt)continue;
       E.set(0,p.yaw,0);Q.setFromEuler(E);P.y=p.y;M.compose(P,Q,S);im.setMatrixAt(i,M);}
-    im.instanceMatrix.needsUpdate=true;}
+    im.instanceMatrix.needsUpdate=true;}}
+  yield;
   // zócalos de piedra bajo las casas levantadas
   const soc=[];for(const p of plan.values()){if(p.act!=='raise'||p.y-p.lo<0.3)continue;const h=p.y-p.lo+0.4;E.set(0,p.yaw,0);Q.setFromEuler(E);S.set(p.hw*2,h,p.hd*2);M.compose(P.set(p.x,p.lo-0.4+h/2,p.z),Q,S);soc.push({m:M.clone()});}
   if(soc.length)chunked(new THREE.BoxGeometry(1,1,1),lam('#a89a82'),soc,{shadow:true,receive:true});
@@ -39,12 +41,12 @@ function v21Houses(){if(V21B.done.house)return;V21B.done.house=1;const M=new THR
   for(const p of plan.values()){if(p.act!=='remove')continue;try{const C=[[-p.hw,-p.hd],[p.hw,-p.hd],[p.hw,p.hd],[-p.hw,p.hd]].map(q=>toW(q[0],q[1],p.x,p.z,p.yaw));
       for(const[k,a]of cgrid){for(let i=a.length-1;i>=0;i--){const o=a[i];if(!o.s)continue;const near=(x,z)=>C.some(c=>Math.abs(c[0]-x)<0.6&&Math.abs(c[1]-z)<0.6);if(near(o.x1,o.z1)&&near(o.x2,o.z2))a.splice(i,1);}}
       const fi=footprints.findIndex(f=>f.house&&Math.abs(f.x-p.x)<0.2&&Math.abs(f.z-p.z)<0.2);if(fi>=0)footprints.splice(fi,1);}catch(e){}}
-  V21B.houses={raised,removed,straight,zocalos:soc.length,conPatio:v21Court()};}
+  V21B.houses={raised,removed,straight,zocalos:soc.length,conPatio:yield* v21Court()};}
 // las casas con patio sueltas (barrios, Pireo, destinos): se guarda lo que añaden a la escena y se comprueba igual
 V21B.ch=[];
 {const f=courtyardHouse;courtyardHouse=function(x,z,a,w,d){const n0=scene.children.length;const r=f.apply(this,arguments);try{const objs=scene.children.slice(n0);if(objs.length)V21B.ch.push({objs,x,z,a:a||0,w,d});}catch(e){}return r;};}
-function v21Court(){let up=0;const soc=[],M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),P=new THREE.Vector3(),E=new THREE.Euler();
-  for(const h of V21B.ch){if(h.ok)continue;h.ok=1;const y0=h.objs[0].position.y;let hi=-1e9,lo=1e9;
+function* v21Court(){let up=0;const soc=[],M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),P=new THREE.Vector3(),E=new THREE.Euler();
+  for(const h of V21B.ch.slice()){if(h.ok)continue;h.ok=1;yield;const y0=h.objs[0].position.y;let hi=-1e9,lo=1e9;
     for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1],[0,0],[-1,0],[1,0],[0,-1],[0,1]]){const q=toW(u*h.w*0.46,v*h.d*0.46,h.x,h.z,h.a),t=Math.max(terrainH(q[0],q[1]),v21MeshH(q[0],q[1]));hi=Math.max(hi,t);lo=Math.min(lo,t);}
     if(!(hi-y0>1.6)||hi-lo>6.5)continue;const dy=hi-0.9-y0;for(const o of h.objs)o.position.y+=dy;up++;
     E.set(0,h.a,0);Q.setFromEuler(E);const hh=hi-0.9-lo+0.4;S.set(h.w,hh,h.d);M.compose(P.set(h.x,lo-0.4+hh/2,h.z),Q,S);soc.push({m:M.clone()});}
@@ -85,8 +87,9 @@ function v21CaveSwap(o){if(o.v21||!RK.tpl||!o.g)return;o.v21=1;const g=o.g;for(c
 {const f=bpKind;bpKind=function(c){if(c&&c.scale&&c.scale<0.6&&c.scale>=0.36&&!c.statue&&!c.stKind){const r=f(Object.assign({},c,{scale:0.6}));if(r)return r;}return f(c);};}
 {const f=bpMake;bpMake=function(k,c){const g=f.apply(this,arguments);try{if(g&&c&&c.scale&&c.scale<0.45&&c.scale>=0.36){g.scale.multiplyScalar(c.scale/0.45);g.userData.young=1;try{BP_YOUNG.add(g);}catch(e){}}}catch(e){}return g;};}
 // ---- arranque
-gfHook('233_correcciones_video_2:83',function(dt){try{if(V21B.job){const t0=performance.now();try{do{if(V21B.job.next().done){V21B.job=null;break;}}while(performance.now()-t0<3);}catch(e){V21B.job=null;console.warn('v21b',e);}return;}
-  if(state&&ui==='play'){V21B.t=(V21B.t||0)+dt;if(V21B.t>1.5){V21B.t=0;v21Sky();if(typeof G4!=='undefined'&&G4.built){v21Houses();if(!V21B.done.trees||!V21B.done.rocks)V21B.job=(function*(){yield* v21Trees();yield* v21Rocks();})();if(V21B.ch.some(h=>!h.ok))v21Court();}}}}catch(e){console.warn('v21b',e);}});
+gfHook('233_correcciones_video_2:83',function(dt){try{if(V21B.job){const t0=performance.now();try{do{if(V21B.job.next().done){V21B.job=null;break;}}while(performance.now()-t0<(ui==='start'?24:ui==='play'?3:10));}catch(e){V21B.job=null;console.warn('v21b',e);}return;}
+  if(!state&&ui==='start'&&G4.built&&!V21B.pre&&!G4_GO){V21B.pre=1;V21B.job=(function*(){yield* v21Houses();yield* v21Trees();yield* v21Rocks();})();return;}   // en la portada
+  if(state&&ui==='play'){V21B.t=(V21B.t||0)+dt;if(V21B.t>1.5){V21B.t=0;v21Sky();if(typeof G4!=='undefined'&&G4.built&&(!V21B.done.house||!V21B.done.trees||!V21B.done.rocks||V21B.ch.some(h=>!h.ok)))V21B.job=(function*(){yield* v21Houses();yield* v21Trees();yield* v21Rocks();yield* v21Court();})();}}}catch(e){console.warn('v21b',e);}});
 // ---- D3 (Roma): el Clivus Capitolinus, la cuesta del Foro al Capitolio. Chocaba con la esquina del podio del templo de Saturno y,
 // pasado el templo, el suelo allanado del Foro cortaba la rampa y dejaba una pared de 14 m («medio camino, medio pared»).
 // El primer tramo pasa ahora junto al podio (por el sur) y la rampa manda sobre el allanado en todo su recorrido.

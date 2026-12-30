@@ -29,7 +29,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `017_minijuego_de_navegacion.js` | 197 | minijuego de navegación: el sueño de Ulises (Odisea XII)<br>mitos en piedra |
 | `018_juicio_en_la_heliea.js` | 45 | juicio en la Heliea |
 | `019_biblioteca.js` | 91 | biblioteca<br>diario |
-| `020_plano.js` | 98 | plano |
+| `020_plano.js` | 105 | plano |
 | `021_el_mediterraneo_entero_boton_del.js` | 102 | el Mediterráneo entero (botón del plano) |
 | `022_roma_ano_80_d_c.js` | 619 | ROMA, AÑO 80 d.C.: contenido |
 | `023_roma.js` | 175 | ROMA: dioses fuera de la ciudad |
@@ -125,7 +125,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `113_templos_por_dentro.js` | 186 | TEMPLOS POR DENTRO: estatuas de culto, tesoros, ofrendas y sacerdotes<br>COLUMNAS QUE SE CONSTRUYEN TARDE<br>CARGA POR TROZOS (como los chunks de Minecraft)<br>FUSIÓN DE PIEZAS ESTÁTICAS |
 | `114_vida_2.js` | 119 | VIDA 2: una ciudad menos estática |
 | `115_rutinas_y_sonido_por_zonas.js` | 114 | RUTINAS Y SONIDO POR ZONAS |
-| `116_veinte_destinos_mas_modo_atenas.js` | 336 | VEINTE DESTINOS MÁS (modo Atenas, 386 a.C.)<br>SUELO: las personas, sobre el suelo que se ve |
+| `116_veinte_destinos_mas_modo_atenas.js` | 337 | VEINTE DESTINOS MÁS (modo Atenas, 386 a.C.)<br>SUELO: las personas, sobre el suelo que se ve |
 | `117_el_tabano.js` | 79 | EL TÁBANO: la sombra de Sócrates (modo Atenas) |
 | `118_el_perro.js` | 74 | EL PERRO: la sombra de Diógenes (modo Roma) |
 | `119_el_silencio.js` | 85 | EL SILENCIO: la sombra de Pitágoras en Crotona (modo Atenas) |
@@ -238,9 +238,9 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `228_pies_al_suelo.js` | 48 | PIES AL SUELO (22/11) |
 | `229_jugabilidad_4.js` | 160 | JUGABILIDAD (4): diario de misiones, calendario, discursos y cargos (22/11) |
 | `230_jugabilidad_5.js` | 100 | JUGABILIDAD (5): música, trofeos, acertijos, compañía, giros y sesión de clase (22/11) |
-| `231_graficos_4.js` | 136 | GRÁFICOS (4): las diez propuestas del 22/11 |
+| `231_graficos_4.js` | 146 | GRÁFICOS (4): las diez propuestas del 22/11 |
 | `232_lo_que_faltaba.js` | 68 | LO QUE FALTABA (22/11): aves de Blender, casa habitada y color calibrado |
-| `233_correcciones_video_21_11_b.js` | 96 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11), SEGUNDA PARTE: el mundo y la gente |
+| `233_correcciones_video_21_11_b.js` | 99 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11), SEGUNDA PARTE: el mundo y la gente |
 | `234_propuestas_p7_p10.js` | 112 | PROPUESTAS P7-P10 (22/11): arquitectura de detalle (2), procesiones, talleres de fuentes y la Atenas romana |
 | `235_jugabilidad_6.js` | 119 | JUGABILIDAD (6): diez propuestas más (22/11) |
 | `236_graficos_5.js` | 102 | GRÁFICOS (5): cielo de noche, aves según la estación, luz baja, sombrillas, grafitos y pétalos |
@@ -365,7 +365,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `355_referencia_del_ordenador.js` | 21 | PLAN DE 30 FPS · MEDIR BIEN (9/12): ¿IBA EL ORDENADOR IGUAL DE RÁPIDO? |
 | `356_terreno_por_niveles.js` | 87 | PLAN DE 30 FPS · FASE 3 ADELANTADA (10/12): EL TERRENO, MÁS SENCILLO LEJOS |
 | `357_personas_a_media_distancia.js` | 49 | PLAN DE 30 FPS · FASE 2 (10/12): LAS PERSONAS A MEDIA DISTANCIA, MÁS SENCILLAS |
-| `357b_sin_esperar_a_la_grafica.js` | 43 | (v567, informe 30) SIN ESPERAR A LA TARJETA AL DIBUJAR |
+| `357b_sin_esperar_a_la_grafica.js` | 44 | (v567, informe 30) SIN ESPERAR A LA TARJETA AL DIBUJAR |
 | `358_piezas_sueltas_lejanas.js` | 30 | PLAN DE 30 FPS · FASE 1 (10/12): LAS PIEZAS SUELTAS LEJANAS |
 | `359_desglose_del_fotograma.js` | 244 | PLAN DE 30 FPS · FASE 2 (8/12): EN QUÉ SE VA EL FOTOGRAMA |
 | `360_congelar_antes.js` | 39 | PLAN DE 30 FPS · FASE 2 (12/12): CONGELAR LO QUIETO ANTES |
@@ -402,7 +402,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `390_descarte_plano.js` | 43 | IDEAS DE JUEGOS (13/12) · J4: DESCARTE EN LISTA PLANA DE LOS GRUPOS QUIETOS |
 | `391_visibilidad_guardada.js` | 37 | IDEAS DE JUEGOS (13/12) · J5: LA VISIBILIDAD, PRECALCULADA Y GUARDADA |
 | `391b_visibilidad_semilla.js` | 4 | (inicio del código) |
-| `392_presupuesto_por_importancia.js` | 32 | IDEAS DE JUEGOS (13/12) · J6: UN PRESUPUESTO DE TIEMPO PARA LAS TAREAS DE FONDO |
+| `392_presupuesto_por_importancia.js` | 46 | IDEAS DE JUEGOS (13/12) · J6: UN PRESUPUESTO DE TIEMPO PARA LAS TAREAS DE FONDO |
 | `393_trabajo_troceado.js` | 42 | IDEAS DE JUEGOS (13/12) · J9: EL TRABAJO PESADO, TROCEADO POR TIEMPO |
 | `394_precalentar.js` | 21 | IDEAS DE JUEGOS (13/12) · PCL: PRECALENTAR AL LLEGAR Y EN LOS MENÚS |
 | `396_ritmo_estable.js` | 37 | IDEAS DE JUEGOS (14/12) · K8: RITMO ESTABLE PARA QUE EL EQUIPO NO SE CALIENTE |

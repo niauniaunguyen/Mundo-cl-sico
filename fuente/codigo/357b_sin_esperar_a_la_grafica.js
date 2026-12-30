@@ -31,7 +31,8 @@ gfHook('357b_sin_esperar',function(){if(!SVE.P.size||!SVE.ok)return;const now=pe
   // la imagen guardada del fondo lejano se hizo sin esas piezas: otra vez
   if(!SVE.P.size&&SVE.lejos){SVE.lejos=false;try{fljDrop();}catch(e){sveErr(e);}}});
 // preparar toda la escena sin parar la imagen
-function compEscena(){if(sveOn()){PSC.lastPass=0;return;}renderer.compile(scene,camera);}
+// (v569) sin la extensión, también por la cola: cada sombreador hace esperar lo suyo, pero no todos en la misma imagen
+function compEscena(){if(sveOn()||(!PSC.ext&&SVE.ok&&!SVE.off&&!PSC.off&&!!state&&ui!=='start')){PSC.lastPass=0;return;}renderer.compile(scene,camera);}
 // preparar una escena de paso y esperar por turnos a que esté (para las hojas de figuras lejanas, 339)
 function* sveEspera(sc,cam){if(!SVE.ok||SVE.off||PSC.off||!PSC.ext)return;const t0=performance.now();
   while(performance.now()-t0<SVE.max){PSC.arm=true;try{renderer.compile(sc,cam);return;}catch(e){if(e!==PSC.tok)return;}finally{PSC.arm=false;}yield;}}

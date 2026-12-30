@@ -19,36 +19,40 @@ function g4R(x,z){const s=Math.sin(x*12.9898+z*78.233)*43758.5453;return s-Math.
 function g4Center(){return MODE==='roma'?{x:0,z:0}:(typeof WALLC!=='undefined'?{x:WALLC.x,z:WALLC.z}:{x:0,z:0});}
 // ---- V1a: color de las laderas
 const G4_ROCK=new THREE.Color('#b3a68e'),G4_SCRUB=new THREE.Color('#7b7d4c'),G4_DARK=new THREE.Color('#5f6a3e'),G4_C=new THREE.Color();
-function g4Slopes(){if(typeof TERR_MATS==='undefined')return;let n=0;scene.traverse(o=>{if(!o.isMesh||!o.geometry||o.geometry.userData.g4||!TERR_MATS.includes(o.material))return;const g=o.geometry,P=g.attributes.position,N=g.attributes.normal,C=g.attributes.color;
-  if(!P||!N||!C)return;g.userData.g4=1;o.updateMatrixWorld();const e=o.matrixWorld.elements;
-  for(let i=0;i<P.count;i++){const ny=N.getY(i);if(ny>0.985)continue;const x=P.getX(i)+e[12],z=P.getZ(i)+e[14],r=g4R(Math.floor(x/7),Math.floor(z/7));
+// (v569) a trozos: el color de las laderas, el matorral y los detalles de las casas se hacían de una vez en la primera imagen de juego. En
+// un equipo modesto eran unos cuatro segundos parado (informe 30: la peor imagen, 4,4 s). Ahora son generadores: avanzan mientras se
+// lee la portada y, si no da tiempo, unos milisegundos por imagen (G4.job). ?g4j=0 lo hace de golpe, como antes.
+function* g4Slopes(){if(typeof TERR_MATS==='undefined')return;let n=0;const T=[];scene.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.userData.g4&&TERR_MATS.includes(o.material))T.push(o);});
+ for(const o of T){const g=o.geometry;if(g.userData.g4)continue;const P=g.attributes.position,N=g.attributes.normal,C=g.attributes.color;
+  if(!P||!N||!C)continue;g.userData.g4=1;o.updateMatrixWorld();const e=o.matrixWorld.elements;
+  for(let i=0;i<P.count;i++){if((i&511)===511)yield;const ny=N.getY(i);if(ny>0.985)continue;const x=P.getX(i)+e[12],z=P.getZ(i)+e[14],r=g4R(Math.floor(x/7),Math.floor(z/7));
     const rock=Math.min(1,Math.max(0,(0.9-ny)/0.2))*0.75,scrub=Math.min(1,Math.max(0,(0.985-ny)/0.09))*(0.25+0.4*r)*(1-rock);
     G4_C.setRGB(C.getX(i),C.getY(i),C.getZ(i));if(scrub>0)G4_C.lerp(r>0.6?G4_DARK:G4_SCRUB,scrub);if(rock>0)G4_C.lerp(G4_ROCK,rock*(0.7+0.3*g4R(x,z)));C.setXYZ(i,G4_C.r,G4_C.g,G4_C.b);}
-  C.needsUpdate=true;n++;});return n;}
+  C.needsUpdate=true;n++;yield;}return n;}
 // celdas de 5 m pegadas a un camino (se calcula una vez)
 function g4NearRoad(x,z){if(!G4.rg){G4.rg=new Set();try{for(const r of ROADS){const p=r.pts;for(let i=0;i<p.length-1;i++){const ax=p[i][0],az=p[i][1],bx=p[i+1][0],bz=p[i+1][1],L=Math.hypot(bx-ax,bz-az);for(let t=0;t<=L;t+=2.5){const px=ax+(bx-ax)*t/L,pz=az+(bz-az)*t/L;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)G4.rg.add(Math.floor(px/5+a)+','+Math.floor(pz/5+b));}}}}catch(e){}}return G4.rg.has(Math.floor(x/5)+','+Math.floor(z/5));}
 // ---- V1b: matorral, olivos y caliza en las laderas
-function g4Veg(){if(G4.done.veg||typeof chunked!=='function'||typeof terrainH!=='function')return;G4.done.veg=1;const c=g4Center(),R0=MODE==='roma'?1300:820,R1=R0+1000,M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),V=new THREE.Vector3(),E=new THREE.Euler();
+function* g4Veg(){if(G4.done.veg||typeof chunked!=='function'||typeof terrainH!=='function')return;G4.done.veg=1;const c=g4Center(),R0=MODE==='roma'?1300:820,R1=R0+1000,M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),V=new THREE.Vector3(),E=new THREE.Euler();
   const shrub=[],olive=[],rock=[],cliff=[];const slope=(x,z)=>{const a=terrainH(x+2,z)-terrainH(x-2,z),b=terrainH(x,z+2)-terrainH(x,z-2);return Math.hypot(a,b)/4;};
-  for(let k=0;k<26000&&shrub.length<7000;k++){const a=g4R(k,1)*TAU,r=R0+Math.sqrt(g4R(k,2))*(R1-R0),x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r,y=terrainH(x,z);if(!isFinite(y)||y<0.6)continue;
+  for(let k=0;k<26000&&shrub.length<7000;k++){if((k&31)===31)yield;const a=g4R(k,1)*TAU,r=R0+Math.sqrt(g4R(k,2))*(R1-R0),x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r,y=terrainH(x,z);if(!isFinite(y)||y<0.6)continue;
     const s=slope(x,z);if(s<0.06)continue;try{if(!isFree(x,z,1.2))continue;if(g4NearRoad(x,z))continue;if(typeof riverWater==='function'&&riverWater(x,z)!==null)continue;}catch(e){}
     const q=g4R(x,z);if(s>0.55){if(q<0.35){E.set(q*3,q*7,q*2);Q.setFromEuler(E);const sc=1.5+q*4;S.set(sc*1.4,sc*0.7,sc);M.compose(V.set(x,y-sc*0.25,z),Q,S);cliff.push({m:M.clone(),c:new THREE.Color().setHSL(0.09,0.12,0.55+q*0.15)});}continue;}
     if(q<0.07&&s<0.4){E.set(0,q*90,0);Q.setFromEuler(E);const sc=0.8+q*5;S.set(sc,sc,sc);M.compose(V.set(x,y,z),Q,S);olive.push({m:M.clone()});continue;}
     if(q>0.93){E.set(q*2,q*9,q);Q.setFromEuler(E);const sc=0.5+(q-0.93)*25;S.set(sc*1.3,sc*0.6,sc);M.compose(V.set(x,y-sc*0.15,z),Q,S);rock.push({m:M.clone(),c:new THREE.Color().setHSL(0.1,0.1,0.6+(q-0.93)*3)});continue;}
     E.set(0,q*30,0);Q.setFromEuler(E);const sc=0.55+q*1.1;S.set(sc*1.3,sc*0.62,sc*1.2);M.compose(V.set(x,y+sc*0.15,z),Q,S);shrub.push({m:M.clone(),c:new THREE.Color().setHSL(0.17+q*0.06,0.28+q*0.15,0.22+q*0.1)});}
   // escarpes de la Acrópolis
-  if(MODE!=='roma'&&typeof ACRO!=='undefined'){for(let i=0;i<260;i++){const a=i/260*TAU,j=g4R(i,7),rx=ACRO.rx*(1.02+j*0.18),rz=ACRO.rz*(1.02+j*0.18),x=ACRO.x+Math.cos(a)*rx,z=ACRO.z+Math.sin(a)*rz,y=terrainH(x,z);
+  if(MODE!=='roma'&&typeof ACRO!=='undefined'){for(let i=0;i<260;i++){if((i&31)===31)yield;const a=i/260*TAU,j=g4R(i,7),rx=ACRO.rx*(1.02+j*0.18),rz=ACRO.rz*(1.02+j*0.18),x=ACRO.x+Math.cos(a)*rx,z=ACRO.z+Math.sin(a)*rz,y=terrainH(x,z);
       E.set(j*2,a,j);Q.setFromEuler(E);const sc=3+j*5;S.set(sc,sc*1.6,sc*0.9);M.compose(V.set(x,y-sc*0.4,z),Q,S);cliff.push({m:M.clone(),c:new THREE.Color().setHSL(0.09,0.14,0.5+j*0.12)});}}
   const mS=IMF.on&&typeof whiteRole==='function'?whiteRole('foliage'):new THREE.MeshLambertMaterial({color:0xffffff}),mR=new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true});
-  if(shrub.length)chunked(new THREE.IcosahedronGeometry(0.9,0),mS,shrub,{veg:true,shadow:false});
+  yield;if(shrub.length)chunked(new THREE.IcosahedronGeometry(0.9,0),mS,shrub,{veg:true,shadow:false});yield;
   G4.rockL=rock;G4.cliffL=cliff;   // las rocas se ponen con los modelos escaneados (233), no con poliedros
   if(olive.length){const tg=new THREE.CylinderGeometry(0.12,0.2,2.2,5);tg.translate(0,1.1,0);const cg=new THREE.IcosahedronGeometry(1.5,0);cg.scale(1.3,0.8,1.3);cg.translate(0,2.7,0);
     chunked(tg,new THREE.MeshLambertMaterial({color:'#5b4a38'}),olive,{veg:true});chunked(cg,new THREE.MeshLambertMaterial({color:'#7d8a62'}),olive,{veg:true});}
   G4.vegN={shrub:shrub.length,olive:olive.length,rock:rock.length,cliff:cliff.length};}
 // ---- V2: detalles junto a las casas
-function g4Houses(){if(G4.done.house||typeof footprints==='undefined'||typeof chunked!=='function')return;G4.done.house=1;const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),V=new THREE.Vector3(),E=new THREE.Euler();
+function* g4Houses(){if(G4.done.house||typeof footprints==='undefined'||typeof chunked!=='function')return;G4.done.house=1;const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),V=new THREE.Vector3(),E=new THREE.Euler();
   const jars=[],pots=[],plants=[],awn=[],wood=[],AW=['#a8452c','#c9a24a','#4a6a8a','#e0d4b4','#7a3a4a','#6a7a3a'];
-  for(const f of footprints){if(!f.house)continue;const q=g4R(f.x,f.z),ca=Math.cos(f.a),sa=Math.sin(f.a),W=(lx,lz)=>[f.x+lx*ca+lz*sa,f.z-lx*sa+lz*ca];
+  let fk=0;for(const f of footprints.slice()){if(!f.house)continue;if((++fk&15)===0)yield;const q=g4R(f.x,f.z),ca=Math.cos(f.a),sa=Math.sin(f.a),W=(lx,lz)=>[f.x+lx*ca+lz*sa,f.z-lx*sa+lz*ca];
     if(q<0.35){const n=1+Math.floor(q*8);for(let i=0;i<n;i++){const [x,z]=W(-f.w/2+0.7+i*0.75,-f.d/2-0.45);const y=floorAt(x,z);S.setScalar(0.85+g4R(i,f.x)*0.4);M.compose(V.set(x,y,z),Q.identity(),S);jars.push({m:M.clone()});}}
     if(q>0.45&&q<0.75){const [x,z]=W(f.w*0.15+1.1,f.d/2+0.4);const y=floorAt(x,z);S.setScalar(1);M.compose(V.set(x,y,z),Q.identity(),S);pots.push({m:M.clone()});plants.push({m:M.clone(),c:new THREE.Color().setHSL(0.25+q*0.1,0.4,0.28)});}
     if(q>0.62&&q<0.85){const [x,z]=W(f.w*0.15,f.d/2+0.75);const y=floorAt(x,z);E.set(-0.35,f.a,0,'YXZ');Q.setFromEuler(E);S.set(2.4,1,1.4);M.compose(V.set(x,y+2.25,z),Q,S);awn.push({m:M.clone(),c:new THREE.Color(AW[Math.floor(q*97)%AW.length])});}
@@ -67,10 +71,10 @@ function g4Light(){if(typeof SUNDIR==='undefined'||!scene.fog)return;const e=SUN
 {const f=updateSky;updateSky=function(){const r=f.apply(this,arguments);try{g4Light();}catch(e){}return r;};}
 function g4Grade(){const c=renderer.domElement;if(c&&!c.style.filter&&!(typeof GFX!=='undefined'&&GFX.on))c.style.filter='saturate(1.07) contrast(1.04)';}
 // ---- V5: rodadas, charcos y restos del mercado
-function g4Ground(){if(G4.done.ground||typeof chunked!=='function')return;G4.done.ground=1;const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),V=new THREE.Vector3(),E=new THREE.Euler(),ruts=[],litter=[];
+function* g4Ground(){if(G4.done.ground||typeof chunked!=='function')return;G4.done.ground=1;const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),V=new THREE.Vector3(),E=new THREE.Euler(),ruts=[],litter=[];
   try{for(const rd of ROADS){const P=rd.pts||rd;if(!P||P.length<2)continue;
       for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],ax=a[0]!==undefined?a[0]:a.x,az=a[1]!==undefined?a[1]:a.z,bx=b[0]!==undefined?b[0]:b.x,bz=b[1]!==undefined?b[1]:b.z,L=Math.hypot(bx-ax,bz-az);if(!(L>1))continue;const ang=Math.atan2(bx-ax,bz-az),nx=Math.cos(ang),nz=-Math.sin(ang);
-        for(let t=0;t<L;t+=6){const x=ax+(bx-ax)*t/L,z=az+(bz-az)*t/L;if(ruts.length>9000)break;for(const s of[-0.75,0.75]){const px=x+nx*s,pz=z+nz*s,y=floorAt(px,pz);E.set(0,ang,0);Q.setFromEuler(E);S.set(0.22,1,6.2);M.compose(V.set(px,y+0.03,pz),Q,S);ruts.push({m:M.clone()});}}}}}catch(e){}
+        for(let t=0;t<L;t+=6){const x=ax+(bx-ax)*t/L,z=az+(bz-az)*t/L;if(ruts.length>9000)break;for(const s of[-0.75,0.75]){const px=x+nx*s,pz=z+nz*s,y=floorAt(px,pz);E.set(0,ang,0);Q.setFromEuler(E);S.set(0.22,1,6.2);M.compose(V.set(px,y+0.03,pz),Q,S);ruts.push({m:M.clone()});}}yield;}}}catch(e){}
   if(ruts.length){const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);chunked(g,new THREE.MeshLambertMaterial({color:'#6a5640',transparent:true,opacity:0.35,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),ruts,{shadow:false,receive:true});}
   const mk=MODE==='roma'?{x:0,z:-22,r:40}:(typeof AG!=='undefined'?{x:AG.x+30,z:AG.z-10,r:70}:null);
   if(mk)for(let i=0;i<500;i++){const a=g4R(i,3)*TAU,r=Math.sqrt(g4R(i,4))*mk.r,x=mk.x+Math.cos(a)*r,z=mk.z+Math.sin(a)*r;try{if(!isFree(x,z,0.3))continue;}catch(e){}const y=floorAt(x,z);E.set(0,a*5,0);Q.setFromEuler(E);const q=g4R(x,z);S.set(0.3+q*0.6,1,0.08+q*0.1);M.compose(V.set(x,y+0.02,z),Q,S);litter.push({m:M.clone(),c:new THREE.Color().setHSL(0.12,0.45,0.55+q*0.2)});}
@@ -130,6 +134,12 @@ function g4Res(dt){if(dt<=0)return;G4.fps.push(1/dt);if(G4.fps.length<90)return;
   if(G4.pr===null)G4.pr=renderer.getPixelRatio();let pr=G4.pr;if(avg<38)pr=Math.max(base*0.6,pr-0.1);else if(avg>56)pr=Math.min(base,pr+0.05);
   if(Math.abs(pr-renderer.getPixelRatio())>0.02){renderer.setPixelRatio(pr);G4.pr=pr;try{resize();}catch(e){}}}
 // ---- arranque y ticks
-function g4Build(){if(!state||G4.built)return;G4.built=1;const T=(k,f)=>{try{f();}catch(e){console.warn('g4 '+k,e);}};T('laderas',g4Slopes);T('veg',g4Veg);T('casas',g4Houses);T('suelo',g4Ground);T('ofrendas',g4Offer);}
-gfHook('231_graficos_4:134',function(dt){try{if(!state||ui==='start')return;if(!G4.built&&ui==='play')g4Build();G4.t+=dt;g4Res(dt);g4Pigeons(dt);g4Smoke(dt);
-  if(G4.t>0.5){G4.t=0;g4Crowd();g4Puddles(0.5);g4Grade();G4.t2=(G4.t2||0)+1;if(G4.t2%10===0){g4Slopes();g4Poly();}}}catch(e){}});
+function* g4Build(){if(G4.built)return;for(const [k,f] of [['laderas',g4Slopes],['veg',g4Veg],['casas',g4Houses],['suelo',g4Ground]]){try{yield* f();}catch(e){console.warn('g4 '+k,e);}yield;}try{g4Offer();}catch(e){console.warn('g4 ofrendas',e);}G4.built=1;}
+// avanza ms milisegundos el trabajo pendiente; true si ya no queda
+function g4Obra(ms){const t0=performance.now();while(G4.job){let r;try{r=G4.job.next();}catch(e){console.warn('g4',e);r={done:true};}if(r.done){G4.job=null;break;}if(performance.now()-t0>=ms)return false;}return true;}
+const G4_GO=/[?&]g4j=0/.test(location.search);
+gfHook('231_obra',function(){if(typeof ui==='undefined')return;const st=ui==='start';if(!G4.built&&!G4.job){if(st){const b=document.getElementById('go');if(G4_GO||!b||b.disabled)return;}G4.job=g4Build();}
+  if(!G4.job){if(st&&G4.built&&!G4.mapa&&!G4_GO&&V21B.pre&&!V21B.job){const k=regionOf(player.x);if(!MAPC[k])mapBaseJob(k,regionBounds(k),900,760,1);G4.mapa=1;}mapBaseObra(st?24:ui==='play'?5:12);}
+  if(G4.job)g4Obra(G4_GO?1e9:st?24:ui==='play'?5:12);});
+gfHook('231_graficos_4:134',function(dt){try{if(!state||ui==='start')return;G4.t+=dt;g4Res(dt);g4Pigeons(dt);g4Smoke(dt);
+  if(G4.t>0.5){G4.t=0;g4Crowd();g4Puddles(0.5);g4Grade();G4.t2=(G4.t2||0)+1;if(G4.t2%10===0){if(G4.built&&!G4.job)G4.job=g4Slopes();g4Poly();}}}catch(e){}});

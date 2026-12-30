@@ -37,7 +37,7 @@ if(!G6.lights){G6.lights=[0,1].map(()=>{const l=new THREE.PointLight('#ffb466',0
 const G6_SMOKE=/ceram|alfar|horno|forja|fragua|herrer|kiln|fabri|metal|vidri|panader/i,G6_MARKET=/agora|ágora|foro|forum|mercad|macellum|emporio/i;
 function g6Atmos(dt){const P=player,t=performance.now()/1000,h=clock.h;
   // neblina del amanecer
-  const dawn=h>=5&&h<8.2&&P.x<8000&&!(INT2&&INT2.in);let low=false;try{low=terrainH(P.x,P.z)<terrainH(P.x+60,P.z)-4||terrainH(P.x,P.z)<terrainH(P.x-60,P.z)-4;}catch(e){}
+  const dawn=h>=5&&h<8.2&&P.x<8000&&!(INT2&&INT2.in);let low=false;if(dawn&&G6.mist.length<14)try{low=terrainH(P.x,P.z)<terrainH(P.x+60,P.z)-4||terrainH(P.x,P.z)<terrainH(P.x-60,P.z)-4;}catch(e){}
   if(dawn&&low&&G6.mist.length<14&&Math.random()<dt*3){const s=g6Sprite('#e8eef2',0,false);const a=Math.random()*TAU,r=10+Math.random()*40;s.scale.set(26,9,1);s.position.set(P.x+Math.cos(a)*r,floorAt(P.x+Math.cos(a)*r,P.z+Math.sin(a)*r)+1.5,P.z+Math.sin(a)*r);scene.add(s);G6.mist.push({s,t:0,life:14});}
   for(let i=G6.mist.length-1;i>=0;i--){const m=G6.mist[i];m.t+=dt;m.s.material.opacity=Math.sin(Math.min(1,m.t/m.life)*Math.PI)*0.28*(dawn?1:0.4);m.s.position.x+=dt*0.4;if(m.t>m.life||Math.hypot(m.s.position.x-P.x,m.s.position.z-P.z)>90){scene.remove(m.s);G6.mist.splice(i,1);}}
   // humo de los talleres (columnas fijas, hasta 6 cerca)
@@ -46,7 +46,7 @@ function g6Atmos(dt){const P=player,t=performance.now()/1000,h=clock.h;
     for(const p of near)if(!G6.smoke.some(s=>s.p===p)){const q=[];for(let k=0;k<7;k++){const sp=g6Sprite('#5a5650',0.0,false);sp.scale.set(3,3,1);scene.add(sp);q.push({s:sp,ph:k/7});}G6.smoke.push({p,q,y:floorAt(p.x,p.z)+5});}}
   for(const S of G6.smoke)for(const q of S.q){const u=(t*0.06+q.ph)%1;q.s.position.set(S.p.x+6+u*6*Math.sin(t*0.1),S.y+u*28,S.p.z+4+u*4);q.s.scale.set(3+u*9,3+u*9,1);q.s.material.opacity=0.32*(1-u)*(clock.h>6&&clock.h<20?1:0.5);}
   // polvo al sol en el mercado
-  const mk=h>8&&h<18&&PLACES.some(p=>G6_MARKET.test(p.id+' '+p.name)&&Math.hypot(p.x-P.x,p.z-P.z)<60);
+  if(!(performance.now()<G6.mkT)){G6.mkT=performance.now()+500;G6.mk=h>8&&h<18&&PLACES.some(p=>G6_MARKET.test(p.id+' '+p.name)&&Math.hypot(p.x-P.x,p.z-P.z)<60);}const mk=G6.mk;
   if(mk&&G6.motes.length<40&&Math.random()<dt*20){const s=g6Sprite('#fff0c8',0,true);s.scale.set(0.12,0.12,1);s.position.set(P.x+(Math.random()-0.5)*16,P.feet+0.5+Math.random()*3,P.z+(Math.random()-0.5)*16);scene.add(s);G6.motes.push({s,t:0,life:4+Math.random()*4,v:(Math.random()-0.5)*0.3});}
   for(let i=G6.motes.length-1;i>=0;i--){const m=G6.motes[i];m.t+=dt;m.s.position.y+=dt*0.08;m.s.position.x+=m.v*dt;m.s.material.opacity=Math.sin(Math.min(1,m.t/m.life)*Math.PI)*0.6;if(m.t>m.life){scene.remove(m.s);G6.motes.splice(i,1);}}}
 // ---- G5 huellas, polvo y ropa

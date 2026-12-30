@@ -142,11 +142,11 @@ function placeCamera0(){
 const MINI_R=230;
 function drawMini(){
   const c=$('mini');if(!c)return;const cb=typeof crtBand==='function'&&MODE==='atenas'&&crtBand(player.x,player.z),x=c.getContext('2d'),W=c.width,key=cb?'crt_'+crtSegOf(player.z):regionOf(player.x),B=cb?(()=>{const z0=crtSegZ(crtSegOf(player.z));return{x0:CRT.X-450,x1:CRT.X+450,z0:z0-450,z1:z0+450};})():regionBounds(key);   // los tramos del interior de Creta tienen su propio plano
-  if(!MAPC[key]||mapStale(MAPC[key])){const old=MB;MB=B;MAPC[key]=buildMapBase(900,760);MB=old;}
-  const base=MAPC[key],kx=base.width/(B.x1-B.x0),kz=base.height/(B.z1-B.z0),R0=key==='atenas'?MINI_R:MINI_R*0.8;
+  if(!MAPC[key]||mapStale(MAPC[key])){const q='~'+key;if(!MAPC[key]&&!MAPC[q])mapBaseJob(q,B,900,760,16,12);else if(mapBaseJob(key,B,900,760,ui==='play'?5:12))delete MAPC[q];}   // primero un boceto (36 veces menos puntos); después, el bueno
+  const base=MAPC[key]||MAPC['~'+key],kx=900/(B.x1-B.x0),kz=760/(B.z1-B.z0),R0=key==='atenas'?MINI_R:MINI_R*0.8;
   const P=(wx,wz)=>[(wx-player.x)/R0*W/2+W/2,(wz-player.z)/R0*W/2+W/2];
   x.save();x.clearRect(0,0,W,W);x.beginPath();x.arc(W/2,W/2,W/2-3,0,TAU);x.clip();x.fillStyle='#3a6a80';x.fillRect(0,0,W,W);
-  x.drawImage(base,(player.x-R0-B.x0)*kx,(player.z-R0-B.z0)*kz,2*R0*kx,2*R0*kz,0,0,W,W);
+  if(base)x.drawImage(base,(player.x-R0-B.x0)*kx,(player.z-R0-B.z0)*kz,2*R0*kx,2*R0*kz,0,0,W,W);
   const dot=(p,r,fill,stroke)=>{if(p[0]<-6||p[1]<-6||p[0]>W+6||p[1]>W+6)return;x.beginPath();x.arc(p[0],p[1],r,0,TAU);x.fillStyle=fill;x.fill();if(stroke){x.strokeStyle=stroke;x.lineWidth=1.5;x.stroke();}};
   for(const s of signObjs){const p=P(s.x,s.z),ok=state.places.includes(s.data.id);x.fillStyle=ok?'#d9874a':'rgba(22,16,12,.6)';x.beginPath();x.moveTo(p[0],p[1]-5);x.lineTo(p[0]+4,p[1]);x.lineTo(p[0],p[1]+5);x.lineTo(p[0]-4,p[1]);x.closePath();x.fill();}
   for(const n of npcObjs)if(!n.hidden)dot(P(n.x,n.z),4.5,state.lessons.includes(n.data.id)?'#6f8a4e':'#f0b45c','#16100c');

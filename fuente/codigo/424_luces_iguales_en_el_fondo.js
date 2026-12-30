@@ -13,7 +13,7 @@ const LSV={off:/[?&](lv|nuevo)=0/.test(location.search),pt:0,f0:0,n0:0,err:null}
 function lsvRoot(o){while(o.parent)o=o.parent;return o;}
 if(typeof fljVis==='function'){const f=fljVis;fljVis=function(o){if(!LSV.off&&o&&o.isLight&&lsvRoot(o)!==scene)return false;return f.apply(this,arguments);};}
 if(typeof fljSlice==='function'){const f=fljSlice;fljSlice=function(){try{const B=FLJ.back;if(!LSV.off&&B&&B.lights){const L=B.lights;L.length=0;
-    for(const o of scene.children)if(o.isLight)L.push(o);try{LMP.all.forEach(l=>{if(l.parent&&l.parent!==scene)L.push(l);});}catch(e){}}}catch(e){if(!LSV.err)LSV.err=String(e&&e.message||e).slice(0,120);}
+    /* (v569) la lista de luces de la escena se rehace una de cada 20 imágenes o si cambia mucho el número de hijos: recorrer los ~10.000 en cada una dejaba 115 KB de basura */const ch=scene.children;if(!LSV.lc||--LSV.lf<=0||Math.abs(ch.length-LSV.ln)>8){LSV.lf=20;LSV.ln=ch.length;LSV.lc=[];for(let i=0,n=ch.length;i<n;i++)if(ch[i].isLight)LSV.lc.push(ch[i]);}for(const o of LSV.lc)if(o.parent===scene)L.push(o);try{LMP.all.forEach(l=>{if(l.parent&&l.parent!==scene)L.push(l);});}catch(e){}}}catch(e){if(!LSV.err)LSV.err=String(e&&e.message||e).slice(0,120);}
   return f.apply(this,arguments);};}
 // cuántas veces se prepara un material (three.js pide su clave de programa cada vez)
 {const f=THREE.Material.prototype.customProgramCacheKey;THREE.Material.prototype.customProgramCacheKey=function(){LSV.pt++;return f.call(this);};}
