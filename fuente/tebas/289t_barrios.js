@@ -19,7 +19,7 @@ const E2=Math.PI/2;
 // ================= las casas: hileras pegadas, con callejones; blancas o de adobe, de una a tres alturas
 function tebBarrios(I){const X=x=>I.x+x,Z=z=>I.z+z,G=tbGeo(),BT=[[8,4,7],[9,7.5,8],[8,11,8],[11,3.6,9]],IT=[[],[],[],[]],PU=[],segD=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1);return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t);};
   const busy=(x,z,r)=>TEB_OCC.some(o=>x>o[0]-r&&x<o[2]+r&&z>o[1]-r&&z<o[3]+r)||TB.route.some((p,i)=>i>0&&segD(x,z,TB.route[i-1],p)<r+9);
-  const q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),cols=['#ffffff','#fbf2e0','#f0dfc0','#ffffff','#d8b88c','#c8a274'],pc=['#7a4a2c','#a83c2c','#5a3a22','#3f6f7a'];
+  const q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),cols=['#fff3dd','#fbebcf','#f0dfc0','#fff8ea','#d8b88c','#c8a274'],pc=['#7a4a2c','#a83c2c','#5a3a22','#3f6f7a'];
   // la villa con jardín, los talleres, los ladrilleros, los pozos
   tebVilla(I,340,190);tebTalleres(I,205,-262);tebLadrillos(I,60,300);
   const casa=(lx,lz,ty,f,a)=>{const w=BT[ty][0]*f,d=BT[ty][2]*f,x=X(lx),z=Z(lz);if(busy(lx,lz,Math.max(w,d)/2+1)||lx-(nileX(I,z)-I.x)<130)return false;const h=[[0,0],[-w/2,-d/2],[w/2,d/2],[-w/2,d/2],[w/2,-d/2]].map(p=>terrainH(x+p[0],z+p[1])),y=Math.min(...h);if(y<1.2||Math.max(...h)-y>2)return false;

@@ -30,8 +30,8 @@ vec2 dp=wp.xz-uP.xz;float dl=length(dp);float pu=(1.0-smoothstep(0.2,1.3,dl))*st
 wp.xz+=normalize(dp+vec2(0.0001))*pu*0.38*hk;wp.y-=pu*0.25*hk;
 for(int i=0;i<4;i++){vec2 dq=wp.xz-uQ[i].xz;float dm=length(dq);float pq=(1.0-smoothstep(0.15,uQ[i].w,dm))*step(abs(wp.y-uQ[i].y),2.0);wp.xz+=normalize(dq+vec2(0.0001))*pq*0.34*hk;wp.y-=pq*0.22*hk;}
 vec4 mvPosition=viewMatrix*wp;gl_Position=projectionMatrix*mvPosition;`);
-  sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true');};
-  m.customProgramCacheKey=()=>'hierba3';return m;}
+  sh.uniforms.uTi=GFXU.uTi;sh.fragmentShader='uniform float uTi;\n'+sh.fragmentShader.split('gl_FrontFacing').join('true').replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(uTi>0.5)gl_FragColor.a=0.0;');};
+  m.customProgramCacheKey=()=>'hierba4';return m;}
 function grInit(){const touch=typeof isTouch!=='undefined'&&isTouch,lite=typeof ACC!=='undefined'&&ACC.lite;GR.R=lite?20:touch?26:34;GR.max=lite?3000:touch?6000:14000;
   GR.mesh=new THREE.InstancedMesh(grGeo(),grMat(),GR.max);GR.mesh.count=0;GR.mesh.frustumCulled=false;GR.mesh.receiveShadow=true;GR.mesh.castShadow=false;GR.mesh.userData.noCull=true;GR.mesh.userData.veg=true;
   GR.mesh.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(GR.max*3),3);scene.add(GR.mesh);}

@@ -3355,6 +3355,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v557 (30/12) — Retoques de dibujo: contorno liso, hierbas sin tinta, casas de Tebas y texturas del modo ligero
+
+- **Acuarela ligera, contorno** (`515`): la línea en pequeño se lee con cuatro muestras en rombo al subirla (11 lecturas por píxel en vez de 8). Los bordes ya no salen a escalones.
+- **Hierbas sin tinta** (los dos estilos): `hierbaMat()` (`036`) pinta las briznas con las dos caras iguales (la de atrás salía negra también en el dibujo normal) y, con la acuarela puesta (`GFXU.uTi`), deja el canal alfa a 0; `515` borra la línea donde hay alfa 0. Lo usan `533` (matas), `531` y, con su propio sombreador, `156`. Los arbustos bajos siguen con contorno.
+- **Copas** (`036`, `IMF_COPA`): menos trozos sueltos alrededor y el borde más claro, como hojas al trasluz.
+- **Casas blancas de Tebas**: cal algo tostada (`289t`, mismas tiradas de azar) y un cielo menos azul en la luz de relleno (`533`, `IMF_PAL.tebas`). En sombra ya no salen grises.
+- **`o5Shrink` (`259`)**: en r128 las texturas no tienen `userData` y la función fallaba siempre. Ahora lleva la cuenta en un `WeakMap` y, si alguien repinta un lienzo ya reducido, le devuelve el suyo. **Ojo:** el mundo principal casi no tiene texturas de más de 1024×1024 (una en Atenas), así que ahorra poco; puede contar en algún destino.
+
 ## v556 · Acuarela ligera (515) y comparación de estilos
 - Tres estilos: `normal`, `acuarela` (la de la v539) y `ligera`. `eaqModo()`, `eaqPon(m)` (cambia sin guardar), `eaqSet(m)` (guarda y avisa), `?estilo=ligera`. También en Tebas: 515 entra en su paquete, y como allí no hay menú de Ajustes, los botones van al pie del diario (J).
 - **Qué ahorra la ligera**: escena al 62 % (`EAQ.S`) con papel y tinta al 100 %; línea calculada en pequeño y afilada al subir (`EAQ.ri`); Kuwahara de 16 lecturas; paredes y suelo con una sola lectura borrosa (`GFXU.uLi`, 036), sin relieve, grava, grietas ni hojas recortadas; árboles de detalle al 60 % de distancia; sombra cada tres imágenes.

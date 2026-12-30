@@ -6,7 +6,7 @@
 // Las manchas de la aguada van pegadas al mundo, no a la pantalla; el papel y su margen, a la pantalla.
 // ACUARELA LIGERA (v556): lo mismo con menos trabajo para la tarjeta gráfica.
 //  · la escena se dibuja al 62 % de la pantalla (o menos, si la calidad automática ya la había bajado) y el papel y la tinta, al 100 %;
-//  · la línea se calcula en pequeño y se afila al subirla: el pase final lee 8 veces por píxel, no 27; el Kuwahara, 16 y no 64;
+//  · la línea se calcula en pequeño y se afila al subirla: el pase final lee 11 veces por píxel, no 32; el Kuwahara, 16 y no 64;
 //  · paredes y suelo leen la textura una vez y ya borrosa (uLi, 036), sin relieve, grava, grietas ni hojas recortadas;
 //  · los árboles de detalle llegan menos lejos y la sombra se rehace cada tres imágenes.
 // Apagado de fábrica. Menú › Ajustes › «Estilo de dibujo», o ?estilo=acuarela (?estilo=no lo apaga). Prefijo eaq; el gancho está en 400 y en 086.
@@ -33,6 +33,7 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     'float L(vec3 c){return dot(c,vec3(.3,.59,.11));}',
     'float iz(vec2 u){float d=texture2D(tD,u).x*2.-1.;return (NF.y+NF.x-d*(NF.y-NF.x))/(2.*NF.x*NF.y);}',   // 1/z
     'float lin(vec2 u,float w,float k,float c){vec2 a=vec2(w,0.)*px,b=vec2(0.,w)*px;float x=abs(iz(u+a)+iz(u-a)-2.*c),y=abs(iz(u+b)+iz(u-b)-2.*c);return smoothstep(k,k*2.4,max(x,y)/c);}',
+    'float mh(vec2 u,float w){vec2 a=vec2(max(1.3,w*.8),0.)*px;return smoothstep(.6,.98,min(texture2D(tC,u).a,min(min(texture2D(tC,u+a).a,texture2D(tC,u-a).a),min(texture2D(tC,u+a.yx*px.y/px.x).a,texture2D(tC,u-a.yx*px.y/px.x).a))));}',
     'void main(){vec2 s=v*R/e;',   // e: píxeles por punto de 900 de alto; el papel mide lo mismo en cualquier pantalla
     ' vec2 j=(texture2D(tN,s/420.).ba-.5)*3.2*e/R,u=v+j;float c=iz(u),z=1./c;bool sky=z>2600.;',
     ' vec4 q=IP*vec4(v*2.-1.,1.,1.);vec3 r=normalize((CW*vec4(q.xyz/q.w,0.)).xyz);float vz=max(.05,dot(r,-CW[2].xyz));vec3 P=CW[3].xyz+r*min(z,2600.)/vz;',
@@ -49,7 +50,7 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     ' vec3 o=pp*mix(vec3(1.),ink,clamp(dn*1.2,0.,1.))*(1.-.15*dn*g);o=mix(o,pp*ink*.5,clamp(dn-.74,0.,1.));',
     // la tinta: gruesa cerca, fina lejos, firme siempre; dentro de las figuras, un trazo más suave donde cambia el color
     ' float w=max(1.,mix(2.1,1.05,smoothstep(5.,80.,z))*e*px.y*R.y),t=.5*(lin(u+.5*px,w,.030,iz(u+.5*px))+lin(u-.5*px,w,.030,iz(u-.5*px)));t=min(1.,t*1.35)*(.88+.24*texture2D(tN,s/300.).b)*(1.-.22*far);',
-    ' if(!sky)t=max(t,smoothstep(.45,1.,bd)*.34*(1.-smoothstep(8.,40.,z)));o=mix(o,mix(vec3(.17,.105,.085),vec3(.07,.07,.13),no),clamp(t,0.,.96));',
+    ' if(!sky)t=max(t,smoothstep(.45,1.,bd)*.34*(1.-smoothstep(8.,40.,z)));t*=mh(u,w);o=mix(o,mix(vec3(.17,.105,.085),vec3(.07,.07,.13),no),clamp(t,0.,.96));',
     ' vec2 b=min(v,1.-v)*R/e;float br=smoothstep(2.,20.,min(b.x,b.y)+26.*(texture2D(tN,s/520.).r-.5));gl_FragColor=vec4(mix(pp,o,br),1.);}'].join('\n')},o));
   // ---- los tres pases de la ligera. El final sale del mismo texto que el completo: solo cambian de dónde se leen la línea y los ruidos
   const U=EAQ.mf.uniforms;
@@ -57,17 +58,19 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     'uniform sampler2D tC;uniform vec2 px;varying vec2 v;vec3 bs;float mv;',
     'void sec(vec2 g){vec3 m=vec3(0.),s=vec3(0.);for(int i=0;i<2;i++)for(int j=0;j<2;j++){vec3 c=texture2D(tC,v+g*(vec2(float(i),float(j))*1.5+.25)*px).rgb;m+=c;s+=c*c;}m/=4.;s=abs(s/4.-m*m);float t=s.r+s.g+s.b;if(t<mv){mv=t;bs=m;}}',
     'void main(){mv=1e9;bs=vec3(0.);sec(vec2(-1.,-1.));sec(vec2(1.,-1.));sec(vec2(-1.,1.));sec(vec2(1.,1.));gl_FragColor=vec4(bs,1.);}'].join('\n')},o));
-  EAQ.mi=new THREE.ShaderMaterial(Object.assign({uniforms:{tD:U.tD,tK:U.tK,px:U.px,R:U.R,NF:U.NF,e:U.e},fragmentShader:[
-    'uniform sampler2D tD,tK;uniform vec2 px,R,NF;uniform float e;varying vec2 v;',
+  EAQ.mi=new THREE.ShaderMaterial(Object.assign({uniforms:{tC:U.tC,tD:U.tD,tK:U.tK,px:U.px,R:U.R,NF:U.NF,e:U.e},fragmentShader:[
+    'uniform sampler2D tC,tD,tK;uniform vec2 px,R,NF;uniform float e;varying vec2 v;',
     'float iz(vec2 u){float d=texture2D(tD,u).x*2.-1.;return (NF.y+NF.x-d*(NF.y-NF.x))/(2.*NF.x*NF.y);}',
     'void main(){float c=iz(v),z=1./c,w=max(1.,mix(2.1,1.05,smoothstep(5.,80.,z))*e/(px.y*R.y));vec2 a=vec2(w,0.)*px,b=vec2(0.,w)*px;float x=abs(iz(v+a)+iz(v-a)-2.*c),y=abs(iz(v+b)+iz(v-b)-2.*c);',
     ' vec2 p=vec2(3.*e,0.)/R,q=vec2(0.,3.*e)/R;vec3 K2=texture2D(tK,v+p).rgb-texture2D(tK,v-p).rgb,K3=texture2D(tK,v+q).rgb-texture2D(tK,v-q).rgb;',
-    ' gl_FragColor=vec4(smoothstep(.030,.072,max(x,y)/c),smoothstep(.10,.46,length(K2)+length(K3)),0.,1.);}'].join('\n')},o));
+    ' float o=max(1.3,w*.8);vec2 g=vec2(o,0.)*px,h=vec2(0.,o)*px;float m=smoothstep(.6,.98,min(texture2D(tC,v).a,min(min(texture2D(tC,v+g).a,texture2D(tC,v-g).a),min(texture2D(tC,v+h).a,texture2D(tC,v-h).a))));',
+    ' gl_FragColor=vec4(m*smoothstep(.030,.072,max(x,y)/c),smoothstep(.10,.46,length(K2)+length(K3)),0.,1.);}'].join('\n')},o));
   {let f=EAQ.mf.fragmentShader;const c=(a,b)=>{if(f.indexOf(a)<0)throw new Error('acuarela ligera: falta '+a.slice(0,40));f=f.replace(a,()=>b);};
     c('uniform sampler2D tC,tK,tD,tN;','uniform sampler2D tC,tK,tD,tN,tI;');
-    c('vec2 j=(texture2D(tN,s/420.).ba-.5)*3.2*e/R,u=v+j;','vec4 n4=texture2D(tN,s/420.);vec2 j=(n4.ba-.5)*3.2*e/R,u=v+j;vec2 In=texture2D(tI,u).rg;');
+    c('vec2 j=(texture2D(tN,s/420.).ba-.5)*3.2*e/R,u=v+j;','vec4 n4=texture2D(tN,s/420.);vec2 j=(n4.ba-.5)*3.2*e/R,u=v+j;vec2 a4=.62*px,b4=vec2(a4.x,-a4.y),In=.25*(texture2D(tI,u+a4).rg+texture2D(tI,u-a4).rg+texture2D(tI,u+b4).rg+texture2D(tI,u-b4).rg);');
+    c('t*=mh(u,w);','');f=f.replace(/float mh\(.*\n/,'');
     f=f.replace(/ vec3 K2=.*?float bd=[^;]*;/,' float bd=In.g;');
-    f=f.replace(/ float w=max\(1\..*?t=min\(1\.,t\*1\.35\)/,' float t=smoothstep(.12,.78,In.r)*mix(1.,.74,smoothstep(20.,140.,z))');
+    f=f.replace(/ float w=max\(1\..*?t=min\(1\.,t\*1\.35\)/,' float t=smoothstep(.20,.62,In.r)*mix(1.,.74,smoothstep(20.,140.,z))');
     c('texture2D(tN,s/300.).b','n4.b');c('texture2D(tN,s/520.).r','n4.r');
     EAQ.mg=new THREE.ShaderMaterial(Object.assign({uniforms:Object.assign({tI:{value:null}},U),fragmentShader:f},o));}
   const mk=m=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m),s=new THREE.Scene();q.frustumCulled=false;s.add(q);return s;};EAQ.sk=mk(EAQ.mk);EAQ.sf=mk(EAQ.mf);EAQ.sl=mk(EAQ.ml);EAQ.si=mk(EAQ.mi);EAQ.sg=mk(EAQ.mg);EAQ.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);}
@@ -92,9 +95,9 @@ function eaqModo(){return !EAQ.on?'normal':EAQ.li?'ligera':'acuarela';}
 const EAQ_N={normal:'normal',acuarela:'acuarela',ligera:'acuarela ligera'};
 // lo que cambia al poner un estilo, sin avisos ni guardar nada (lo usan también las comparaciones)
 function eaqPon(m){EAQ.on=EAQ.ok&&m!=='normal';EAQ.li=EAQ.on&&m==='ligera';EAQ.err=null;if(!EAQ.on)eaqFree();eaqLi();}
-function eaqLi(){GFXU.uLi.value=EAQ.on&&EAQ.li?1:0;try{aqApply();}catch(e){}}
+function eaqLi(){GFXU.uLi.value=EAQ.on&&EAQ.li?1:0;GFXU.uTi.value=EAQ.on?1:0;try{aqApply();}catch(e){}}
 {const f=aqApply;aqApply=function(){const r=f.apply(this,arguments);try{if(EAQ.on&&EAQ.li){TLOD.R*=0.6;TLOD.max=Math.round(TLOD.max*0.6);}}catch(e){}return r;};}
-if(EAQ.li)eaqLi();
+if(EAQ.on)eaqLi();
 function eaqSet(m){m=m===true?'acuarela':m||'normal';if(!EAQ.ok)m='normal';eaqPon(m);try{localStorage.setItem('nostos-estilo',m);}catch(e){}
   toast(m==='normal'?'Dibujo normal.':'<span class="label">'+(m==='ligera'?'Acuarela ligera':'Cuaderno en acuarela')+'</span><br>'+(m==='ligera'?'La misma página con menos trabajo para el ordenador. ':'')+'Es una prueba. Para cambiarlo: Menú, Ajustes, «Estilo de dibujo».');}
 // ---- comparar la fluidez de los tres estilos aquí mismo: cuatro vueltas de 3 s por estilo, en orden alterno (una tendencia del equipo se anula)

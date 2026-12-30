@@ -109,10 +109,13 @@ function instTick(dt){if(!INST.on||ui==='start')return;INST.t+=dt;if(INST.t<0.5)
 // ---------------------------------------------------------------- O5 memoria
 if(typeof bpBytes==='function'){const f=bpBytes;bpBytes=async function(id){const r=await f.apply(this,arguments);try{if(r&&!/^glbpj_/.test(id)){const el=document.getElementById(id);
   if(el&&el.textContent.length>200000){const web=!!(el.dataset&&el.dataset.src);el.textContent='';if(web)delete DATO.p[id];else DATO.p[id]=Promise.resolve('');O9.freed=(O9.freed||0)+1;}}}catch(e){}return r;};}
+// En r128 las texturas no tienen userData: lo que se sabe de cada una va en O5T {v: versión vista, o: la imagen grande si es un lienzo}.
+// Si alguien vuelve a pintar un lienzo ya reducido, se le devuelve el suyo y no se toca más.
+const O5T=new WeakMap();
 function o5Shrink(){if(!(typeof K8!=='undefined'&&k8On()))return;const seen=new Set();let n=0;
-  scene.traverse(o=>{if(!o.material)return;for(const m of(Array.isArray(o.material)?o.material:[o.material]))for(const k of['map','normalMap','roughnessMap','aoMap','emissiveMap']){const t=m[k];if(!t||seen.has(t)||t.userData.o5)continue;seen.add(t);const im=t.image;
-    if(!im||t.isDataTexture||t.isVideoTexture||t.isCompressedTexture||!im.width||im.width*im.height<=1024*1024)continue;if(t.userData.o5v===undefined){t.userData.o5v=t.version;continue;}if(t.userData.o5v!==t.version){t.userData.o5v=t.version;continue;}
-    try{const c=document.createElement('canvas');c.width=Math.max(1,im.width>>1);c.height=Math.max(1,im.height>>1);c.getContext('2d').drawImage(im,0,0,c.width,c.height);t.image=c;t.needsUpdate=true;t.userData.o5=1;n++;}catch(e){t.userData.o5=1;}}});
+  scene.traverse(o=>{if(!o.material)return;for(const m of(Array.isArray(o.material)?o.material:[o.material]))for(const k of['map','normalMap','roughnessMap','aoMap','emissiveMap']){const t=m[k];if(!t||seen.has(t))continue;seen.add(t);const im=t.image;let u=O5T.get(t);if(u&&u.fin){if(u.o&&u.v!==t.version){t.image=u.o;u.o=null;t.needsUpdate=true;}continue;}
+    if(!im||t.isDataTexture||t.isVideoTexture||t.isCompressedTexture||!im.width||im.width*im.height<=1024*1024)continue;if(!u){O5T.set(t,{v:t.version});continue;}if(u.v!==t.version){u.v=t.version;continue;}
+    try{const c=document.createElement('canvas');c.width=Math.max(1,im.width>>1);c.height=Math.max(1,im.height>>1);c.getContext('2d').drawImage(im,0,0,c.width,c.height);t.image=c;t.needsUpdate=true;u.v=t.version;u.o=t.isCanvasTexture?im:null;u.fin=1;n++;}catch(e){u.fin=1;}}});
   O9.shrunk=(O9.shrunk||0)+n;}
 // ---------------------------------------------------------------- O7 materiales
 const O7={done:false,map:new Map(),t:0};
