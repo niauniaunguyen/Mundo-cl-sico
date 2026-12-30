@@ -122,13 +122,13 @@ Esfuerzo: ● pequeño, ●● medio, ●●● grande. Riesgo: posibilidad de e
 
 **15. El rey sin trono.** Una segunda historia, de cinco capítulos: en el muelle se habla de un señor hitita refugiado. Hay que leer el tratado de verdad y decidir qué contar. Lo que hizo Urhi-Teshub después no se sabe, y el final lo dice. *Fuente:* Murnane 57-58; Breasted §§ 370-391. ●●● · medio: separar bien ficción y dato.
 
-**16. El dios de tu tierra.** Una capilla pequeña de Astarté y Reshef en la calle de los de fuera; puedes sumar una piedra a tu dios junto a los egipcios. Entra gente que falta, como los sherden de la guardia. *Fuente:* Steindorff y Seele 115; Wente. ●● · bajo.
+**16. El dios de tu tierra.** ✅ *Hecha (v558).* Una capilla pequeña de Astarté y Reshef en la calle de los de fuera; puedes sumar una piedra a tu dios junto a los egipcios. Entra gente que falta, como los sherden de la guardia. *Fuente:* Steindorff y Seele 115; Wente. ●● · bajo.
 
 **17. Diez años después.** Epílogo al terminar la Historia: vuelves en el año 40. La boda hitita ya ha pasado, ha habido más jubileos, hay niños crecidos y puedes leer la lista de faltas en su día. *Por qué:* enseña que una vida cabe dentro de un reinado. ●●● · medio.
 
 ### E. La ciudad y el río
 
-**18. Los muros que escuchan.** Velos que se apartan en fiesta, un Amón que responde a los pobres en Luxor y encargar una piedra con orejas a un artesano. Se suma el «lugar de la oreja» detrás de Karnak y las telas para Hathor. *Fuente:* SAOC 61, 57-65; Kemp 256; Robins 161-162. ●● · bajo.
+**18. Los muros que escuchan.** ✅ *Hecha (v558).* Velos que se apartan en fiesta, un Amón que responde a los pobres en Luxor y encargar una piedra con orejas a un artesano. Se suma el «lugar de la oreja» detrás de Karnak y las telas para Hathor. *Fuente:* SAOC 61, 57-65; Kemp 256; Robins 161-162. ●● · bajo.
 
 **19. Opet y el Valle, de principio a fin.** Las dos fiestas grandes, jugables durante el día y la noche: tirar de la cuerda, repartir pan, cruzar el río y encender una lámpara por alguien de tu familia. *Por qué:* hoy se miran más que se hacen. En Luxor, el momento central es que el rey entra y sale transformado: la multitud espera fuera, y ahí debe estar quien juega. En el Valle, las familias cenan y pasan la noche junto a la tumba. *Fuente:* Kemp 261-267; Blackman 70-78; SAOC 61. ●●● · medio, por rendimiento.
 

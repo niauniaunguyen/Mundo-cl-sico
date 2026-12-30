@@ -3355,6 +3355,17 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v558 (30/12) — Tebas: los que escuchan (propuestas 16 y 18)
+
+Módulo nuevo `fuente/tebas/318t_los_que_escuchan.js`; se guarda en `state.tv.oi`.
+
+- **La casa de Astarté y de Reshef**, en la calle de los de fuera, con Addaya, que la barre. Se puede dejar una piedra para el dios de la tierra de la que vienes (`OI_DIOS`, uno por origen; donde no se sabe el nombre, se dice).
+- **Pasherden, un guardia *sherden***, ante Luxor: casco con cuernos y escudo redondo, sin armas. Da un guijarro de su playa para la capilla.
+- **El Amón que responde a los pobres**, por fuera de Luxor: un velo que solo se abre en días de fiesta. Se le pide pan, justicia, salud o por los que están lejos, y responde quien está al lado.
+- **La piedra con orejas**: se encarga a Jay, en el pueblo de los artesanos (dios, número de orejas y color), tarda dos días y se pone detrás de Karnak o junto al altar elegido. Queda en el mundo y se le puede hablar.
+- **Los paños de Hathor**: se pinta uno sobre una pieza de lino y queda colgado.
+- Artículo «Hablar con un dios sin pasar de la puerta». Las marcas de rascar los muros, solo en futuro.
+
 ## v557 (30/12) — Retoques de dibujo: contorno liso, hierbas sin tinta, casas de Tebas y texturas del modo ligero
 
 - **Acuarela ligera, contorno** (`515`): la línea en pequeño se lee con cuatro muestras en rombo al subirla (11 lecturas por píxel en vez de 8). Los bordes ya no salen a escalones.
