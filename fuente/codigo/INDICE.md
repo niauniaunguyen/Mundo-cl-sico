@@ -155,7 +155,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `144_creta_oeste.js` | 61 | CRETA (4): el oeste de la isla (modo Atenas, 386 a.C.) |
 | `145_creta_tercera.js` | 137 | CRETA (5): tercera tanda (modo Atenas, 386 a.C.) |
 | `146_atencion_mas.js` | 171 | MIRAR CON ATENCIÓN (5): edificios enteros, estatuas con nombre, puentes y ríos con su nombre<br>NADAR EN LOS RÍOS: flotar en la superficie (antes se caminaba por el fondo y el personaje desaparecía bajo el <br>ÁRBOLES: al suelo después de rebajar el terreno bajo los edificios, y fuera de las ínsulas<br>ROMA: barca en el Tíber, junto al Emporio, y Tiberino que te la señala<br>ESFERA DE SUEÑO EN CARTAGO: DIDO Y ENEAS (Eneida IV)<br>CARTAGO: un combate de gladiadores en el anfiteatro (vídeo: «estaría bien algún espectáculo»)<br>AL ENTRAR EN UNA CIUDAD: su nombre en grande en el centro de la pantalla<br>ANDAR Y CORRER MÁS NATURALES |
-| `147_presentacion.js` | 66 | PRESENTACIÓN AL ELEGIR ÉPOCA |
+| `147_presentacion.js` | 64 | PRESENTACIÓN AL ELEGIR ÉPOCA |
 | `148_aprender.js` | 159 | APRENDER MEJOR: diez ayudas para quien juega para aprender |
 | `149_atenea_minerva.js` | 357 | ATENEA EN EL PARTENÓN Y MINERVA EN EL CAPITOLIO: la diosa enseña |
 | `150_hecate.js` | 23 | HÉCATE EN LOS UMBRALES (Atenas) y TRIVIA / LOS DIOSES DE LA PUERTA (Roma) |
@@ -165,7 +165,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `154_pruebas_aula.js` | 33 | PROBAR CON ALUMNOS: dónde se atascan, encuesta breve e informe, y menos texto al empezar |
 | `155_vegetacion.js` | 28 | VEGETACIÓN MEJOR: consejos de arte de entornos aplicados |
 | `156_hierba.js` | 85 | HIERBA DE VERDAD: briznas instanciadas alrededor del jugador |
-| `157_llegada.js` | 116 | LA LLEGADA: los primeros minutos con un guía, sin carteles de instrucciones |
+| `157_llegada.js` | 117 | LA LLEGADA: los primeros minutos con un guía, sin carteles de instrucciones |
 | `158_honra.js` | 45 | LA HONRA (timḗ / dignitas): el hilo que une todo lo que haces |
 | `159_personas.js` | 61 | PERSONAS MÁS CUIDADAS: cabeza, pelo, brazos con manos y ropa suavizada |
 | `160_voces_musica.js` | 35 | VOCES Y MÚSICA POR MOMENTOS |
@@ -535,5 +535,9 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `524_objetos_que_se_usan.js` | 245 | OBJETOS QUE SE USAN (v546; tanda 1 de los objetos)  ·  ?uso=0 lo apaga |
 | `525_objetos_que_abren_caminos.js` | 202 | OBJETOS QUE ABREN CAMINOS (v547; tanda 2 de los objetos)  ·  ?abr=0 lo apaga |
 | `526_combinar_y_reaccionar.js` | 183 | COMBINAR Y REACCIONAR (v548; tanda 3 de los objetos)  ·  ?cmb=0 lo apaga |
+| `529_la_llegada.js` | 118 | LA LLEGADA (v551; análisis del 30/12, medida 1)  ·  ?llg=0 lo apaga |
+| `530_el_cordel.js` | 89 | EL CORDEL DE DOCE NUDOS (v552; análisis del 30/12, medidas 2 y 3)  ·  ?cor=0 lo apaga |
+| `531_hombros_y_calles.js` | 72 | LA IMAGEN DE CERCA (v554; análisis del 30/12, medida 5)  ·  ?img5=0 lo apaga |
+| `532_prueba_con_gente.js` | 35 | PRUEBA CON GENTE (v554; análisis del 30/12, medida 4)  ·  solo con ?prueba=1 |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

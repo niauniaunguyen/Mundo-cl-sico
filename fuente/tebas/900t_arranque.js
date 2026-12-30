@@ -19,6 +19,8 @@ function tebTextos(){
    '<p>La corte está lejos, en Pi-Ramsés, en el delta. Pero esta es la ciudad de Amón, el rey de los dioses: en la orilla del este, donde nace el sol, están Karnak, Luxor y las casas de los vivos; en la del oeste, donde se pone, los templos de los reyes antiguos y, escondidas en la montaña, sus tumbas. Los egipcios la llaman Uaset, o solo «la Ciudad».</p>'+
    '<p>Has remontado el Nilo durante semanas con el viento del norte en la vela. No hablas bien la lengua, no conoces a nadie y nadie te conoce. Un barquero señala el muelle: «Baja. Aquí empieza Tebas».</p>';
   const im=$('stImg');if(im)im.hidden=true;
+  // los botones, a la vista también en pantallas bajas: de la introducción queda la llegada; el resto, plegado
+  {const I=$('stIntro'),P=[...I.querySelectorAll('p')],D=document.createElement('details');D.innerHTML='<summary style="cursor:pointer;color:#e8c98a">La ciudad y su rey</summary>';D.append(P[0],P[1]);I.appendChild(D);}
   // la cenefa de los marcos: bloques de color, como los que separan las escenas en los muros de los templos (la greca es griega)
   document.documentElement.style.setProperty('--meander','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="12"><path fill="#17100c" d="M0 0h48v12H0z"/><path fill="#c8502f" d="M1 2h7v8H1z"/><path fill="#e8dcc0" d="M9 2h2v8H9zM21 2h2v8h-2zM33 2h2v8h-2zM45 2h2v8h-2z"/><path fill="#3d77b0" d="M13 2h7v8h-7z"/><path fill="#d8a838" d="M25 2h7v8h-7z"/><path fill="#4a8a5c" d="M37 2h7v8h-7z"/></svg>')+'")');
   // los jeroglíficos, en todas las letras: sin esto el círculo del retrato y los rótulos salían vacíos en un equipo sin ellos
@@ -27,7 +29,7 @@ function tebTextos(){
 // la presentación (147, que aquí no va) en versión propia: fondo dibujado, título y botones
 function tebPortada(){if(MODE!=='tebas'||$('tebPort'))return;const st=document.createElement('style');st.textContent='#start.teb{align-items:flex-start;overflow:auto;background:#120d12 url("'+TEB_FONDO+'") center/cover fixed}#start.teb .inner{background:rgba(20,14,16,.72);padding:26px 30px;border-radius:14px}#zone .zg{font-family:var(--f-display),"Noto Sans Egyptian Hieroglyphs"}#tebPort{display:inline-block;margin:0 0 10px;padding:6px 12px;border:1px solid #c9a24a;border-radius:8px;color:#e8c98a}';
   document.head.appendChild(st);$('start').classList.add('teb');
-  if(TEBAS.obra){const d=document.createElement('p');d.id='tebPort';d.textContent='En construcción: ya puedes recorrer la ciudad, trabajar, comerciar, tener casa, ir a las fiestas, aprender, soñar los mitos, vivir la Historia en diez capítulos y decidir el regreso. Con Mindis, el patrón, ya puedes ir por el Nilo a Abidos, Menfis y Asuán, y desde allí, con Tyau, a Nubia; y desde Menfis, por mar, a Biblos. También hay lecciones sueltas para clase. Faltan las traducciones.';$('stIntro').before(d);}
+  if(TEBAS.obra){const d=document.createElement('p');d.id='tebPort';d.textContent='En construcción: se puede jugar entero, pero por ahora solo en español.';$('stIntro').before(d);}
   const n=$('goNet');if(n)n.hidden=true;}
 function tebArranca(){
   if(!tebPuede()){location.replace(location.pathname+langQuery()+(location.hash==='#debug'?'#debug':''));return;}

@@ -3355,6 +3355,17 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v554 · Las seis medidas del análisis: llegada, cordel, poda, imagen de cerca y prueba con gente (30/12)
+El usuario pidió las seis («Hazlo todo»). Cuatro módulos nuevos, comunes a los tres modos (y en `fuente/tebas/modulos.txt`):
+- **529 La llegada** (`?llg=0`): primeros minutos con una sola voz. Se llevan tu bolsa, corres, trepas a tres cajas, eliges qué hacer con quien la cogió y llegas a tu paisano, que te da un cordel con doce nudos y un objeto (palanca o cuerda) con un rincón señalado. Estado `state.lleg`. Prueba: `llgBot(true,'pan')`, `llgReport()`.
+- **530 El cordel** (`?cor=0`): el hilo del modo libre, volver a casa. Cuatro cosas con tres nudos (saber, gente, hallazgos, hazañas); cada nudo trae la puerta de otra: una lección señala un rincón, ayudar da el objeto para abrirlo, lo encontrado lleva a alguien que enseña, y las hazañas traen más encargos. Ocho nudos permiten decidir el regreso (se suma a las doce lecciones; en Tebas, `TR_OK`). Un único paso siguiente arriba, en la brújula y con la G (`corSig`). Cuenta lo ya hecho en partidas viejas. Estado `state.cor`. Prueba: `corVer()`.
+- **531 Imagen de cerca** (`?img5=0`): hombros naturales en las figuras sencillas (se corrige la geometría una vez al cargar), manchas, piedras y matas en los sitios principales, y muralla de Atenas con adobe y zócalo de piedra.
+- **532 Prueba con gente** (solo con `?prueba=1`): registro de 20 minutos con tiempos, paradas, atascos, ventanas sin leer y fotogramas. Guía en `docs/prueba_con_gente.md`.
+- Poda: fuera de la portada «Multijugador, aún no disponible» y el paso «Un jugador»; en Tebas los botones de jugar caben en pantallas de 800 px; la pastilla de metas, «Primeros pasos» y los avisos de adorno pasan al diario o al caduceo mientras hay cordel. No se ha borrado nada.
+- Sombras: `normalBias` de 0,4 a 0,13 (003): los pies ya no parecen flotar.
+- Visto y sin tocar: `259_optimizacion.js:112 o5Shrink` falla (en r128 las texturas no tienen `userData`), así que en el modo ligero las texturas grandes no se reducen.
+- Textos nuevos solo en español.
+
 ## v550 (2026-12-30): tu cuerpo en tercera persona en Tebas
 El arranque de Tebas (`900t`) no llamaba a `buildAvatar`, así que con V no se veía a nadie. Ahora se construye, y `528t_cuerpo.js` lo rehace cuando cambia `playerLook` (al cargar partida, al presentarte o al conseguir ropa de lino). Los objetos de la barra van en la mano también en tercera persona. No cambia nada en Atenas ni en Roma.
 

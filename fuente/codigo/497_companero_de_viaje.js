@@ -98,7 +98,7 @@ function cpnTalk(){const P=cpnWho(),z=cpnz();if(!P)return;nlog('habla_companero'
 // ---------------------------------------------------------------- el reloj
 const CPNT={t:0};
 function cpnTick(dt){if(!cpnOn())return;const z=cpnz();
-  if(!z.who){cpnDrop();if(!z.offered&&ui==='play'&&$('dialog').hidden&&((state.places||[]).length>=3||(state.lessons||[]).length>=1)){const now=performance.now();if(now-CPNT.t>3000){CPNT.t=now;cpnOffer();}}return;}
+  if(!z.who){cpnDrop();if(!z.offered&&ui==='play'&&$('dialog').hidden&&((state.places||[]).length>=3||(state.lessons||[]).length>=1)&&!(typeof corOn==='function'&&corOn()&&cuzZ().t<600)){const now=performance.now();if(now-CPNT.t>3000){CPNT.t=now;cpnOffer();}}return;}
   if(!CPN.g)cpnSpawn();cpnMove(dt);if(ui!=='play')return;z.pt+=Math.min(dt,0.25);
   const now=performance.now();if(now-CPNT.t<2000)return;CPNT.t=now;cpnHint();
   if(!z.quiet&&!z.ask&&z.pt-(z.lastQpt||0)>360&&cpnDue()){z.ask=1;try{save();}catch(e){}toast('<span class="label">💬 '+cpnWho().n+'</span><br>«Oye, ¿te acuerdas de lo que leímos? Háblame (E) y te pregunto.»');}}

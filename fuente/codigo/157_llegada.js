@@ -43,7 +43,7 @@ function obStart(){const z=obz();if(z.done||z.st>0||storyOn())return;z.st=1;save
 function obSpawn(){const ro=MODE==='roma',a=player.yaw,x=player.x-Math.sin(a)*4,z=player.z-Math.cos(a)*4;
   const g=makePerson(ro?{female:true,chiton:'#c9a46a',short:true,noHimation:true,hair:'#3a2a1e',scale:0.78,noVary:true}:{chiton:'#d8ccb4',short:true,noHimation:true,hair:'#5a3a22',scale:0.8,noVary:true});
   g.position.set(x,floorAt(x,z),z);scene.add(g);OB.g=g;const lb=labelSprite(obT().name,obT().sub,false);lb.position.y=2.2;g.add(lb);OB.lb=lb;}
-function obStage(i){OB.stage=i;try{OB_CELL.clear();}catch(e){}const z=obz();z.st=i+1;save();const S=OB.route[i],T=obT();if(!S)return obFinish(false);
+function obStage(i){OB.stage=i;OB.nw=0;try{OB_CELL.clear();}catch(e){}const z=obz();z.st=i+1;save();const S=OB.route[i],T=obT();if(!S)return obFinish(false);
   OB.wp=(S.wp||[]).filter(Boolean);OB.wi=0;OB.stuck=0;
   if(S.k==='talk')obSay(i===0?T.hello:T.talk,10);else if(S.k==='dream')obSay(T.talkDone,8);else if(S.k==='god')obSay(T.dreamDone,8);
   else if(S.k==='map'){obSay(T.godDone,8);setTimeout(()=>{if(ui==='play'){openMap();obSay(T.map,8);}},2500);}
@@ -78,7 +78,8 @@ function obTick(dt){if(!state||ui==='start')return;const z=obz();
     if(ok){moving=true;OB.stuck=0;}else{OB.stuck+=dt;if(OB.stuck>6&&!obSeen(tgt[0],tgt[1])&&!obSeen(gx,gz)){g.position.x=tgt[0];g.position.z=tgt[1];OB.stuck=0;OB.path=null;OB_CELL.clear();}}   // atascado de verdad: solo si no lo ves
     g.position.y=floorAt(g.position.x,g.position.z);}
   else{const a=Math.atan2(P.x-gx,P.z-gz);let d=a-g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));g.rotation.y+=d*Math.min(1,dt*3);
-    if(dP>16&&performance.now()-OB.last>9000){OB.last=performance.now();obSay(pick(obT().wait),3);}
+    if(dP>16&&(OB.nw||0)<4&&performance.now()-OB.last>9000*Math.pow(2,OB.nw||0)){OB.last=performance.now();OB.nw=(OB.nw||0)+1;   // cada vez avisa menos, y a la cuarta espera callado
+      obSay(pick(obT().wait),3);}
     if(dP>60){const a2=Math.atan2(gx-P.x,gz-P.z),q=findFree(P.x-Math.sin(P.yaw)*7,P.z-Math.cos(P.yaw)*7,0.5);if(!obSeen(q[0],q[1])){g.position.x=q[0];g.position.z=q[1];g.position.y=floorAt(q[0],q[1]);OB.path=null;}}}   // te has ido lejos: vuelve a por ti, por detrás, sin que lo veas aparecer
   if(moving)personWalk(g,performance.now()/170,1);else personWalk(g,0,0);
   // al llegar al destino de la etapa, explica qué hacer (una vez)

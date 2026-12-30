@@ -47,7 +47,7 @@ const sun=new THREE.DirectionalLight(0xfff0d2,1.0);
 const SUNDIR=new THREE.Vector3(-0.55,0.62,0.4).normalize();
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:1,far:600});
-sun.shadow.bias=-0.0008;sun.shadow.normalBias=0.4;
+sun.shadow.bias=-0.0008;sun.shadow.normalBias=0.13;
 scene.add(sun);scene.add(sun.target);
 
 // cielo, estrellas y ciclo del día
