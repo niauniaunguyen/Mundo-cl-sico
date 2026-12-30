@@ -3355,6 +3355,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v556 · Acuarela ligera (515) y comparación de estilos
+- Tres estilos: `normal`, `acuarela` (la de la v539) y `ligera`. `eaqModo()`, `eaqPon(m)` (cambia sin guardar), `eaqSet(m)` (guarda y avisa), `?estilo=ligera`. También en Tebas: 515 entra en su paquete, y como allí no hay menú de Ajustes, los botones van al pie del diario (J).
+- **Qué ahorra la ligera**: escena al 62 % (`EAQ.S`) con papel y tinta al 100 %; línea calculada en pequeño y afilada al subir (`EAQ.ri`); Kuwahara de 16 lecturas; paredes y suelo con una sola lectura borrosa (`GFXU.uLi`, 036), sin relieve, grava, grietas ni hojas recortadas; árboles de detalle al 60 % de distancia; sombra cada tres imágenes.
+- El pase final de la ligera sale del texto del completo con sustituciones: si se cambia una línea de `EAQ.mf`, `eaqInit` avisa si alguna sustitución ya no encaja.
+- **Comparar la fluidez de los tres estilos** (Ajustes o diario): cuatro vueltas alternas de 3 s por estilo donde se esté; el resultado queda en `eaqReport()`. La prueba de rendimiento larga lleva dos filas nuevas y anota el estilo.
+- Medida sin tarjeta gráfica (solo compara trabajo de relleno), en una calle de Tebas: normal 504 ms, completa 660, ligera 298. Falta medirla en un equipo real.
+- Diario de Tebas: la pista de las lecciones ponía una nota histórica donde iba el nombre de la persona.
+
 ## v555 · Una imagen más pareja (módulo 533; `?img6=0` lo apaga casi todo)
 - **Causa de fondo**: three.js r128 no da `cameraPosition` a los materiales Lambert (valía 0,0,0). La bruma de la lejanía (273), el reflejo de los charcos y el contraluz de las hojas medían la distancia al centro del mapa: en Tebas y en los destinos el suelo salía velado de gris. Se añade a `ShaderLib.lambert` en 036.
 - **Casas** (`imfPared`, 036): enlucido gastado con el adobe o el ladrillo a la vista, chorreones, zócalo pintado en algunas, suciedad al pie; en Tebas, ventanas altas y cabezas de viga. `userData.fa`: 1 enlucido, 2 zócalo, 3 casa de Tebas, 4 enlucido suelto.

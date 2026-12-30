@@ -126,7 +126,7 @@ function o7Tick(dt){O7.t+=dt;if(ui!=='play')return;
   O7.map.forEach((b,a)=>{if(a!==b){b.color.copy(a.color);b.opacity=a.opacity;b.visible=a.visible;}});}   // K9: sin arreglo por entrada
 // ---------------------------------------------------------------- O8 sombras
 const O8={f:0};
-function o8Tick(){try{if(!renderer.shadowMap.enabled){renderer.shadowMap.autoUpdate=true;return;}renderer.shadowMap.autoUpdate=false;O8.f++;if(O8.f%2===0||O8.jump)renderer.shadowMap.needsUpdate=true;
+function o8Tick(){try{if(!renderer.shadowMap.enabled){renderer.shadowMap.autoUpdate=true;return;}renderer.shadowMap.autoUpdate=false;O8.f++;if(O8.f%(GFXU.uLi.value?3:2)===0||O8.jump)renderer.shadowMap.needsUpdate=true;
   const p=player,j=O8.lx===undefined||Math.abs(p.x-O8.lx)+Math.abs(p.z-O8.lz)>8;O8.lx=p.x;O8.lz=p.z;if(j)renderer.shadowMap.needsUpdate=true;}catch(e){}}
 // ---------------------------------------------------------------- O9 reparto del trabajo
 {const f=frame;let lastRun=0;frame=function(now){if(typeof K8!=='undefined'&&k8On()&&now-lastRun<1000/30-3){requestAnimationFrame(frame);return;}lastRun=now;return f.apply(this,arguments);};}

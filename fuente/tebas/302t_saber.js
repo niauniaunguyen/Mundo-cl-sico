@@ -91,7 +91,7 @@ const TM_SABE=[
  who:'Panehesy es un nombre egipcio frecuente que significa «el nubio». Hubo orfebres, soldados y altos cargos de origen nubio.',fict:'Este Panehesy es inventado.',
  src:{a:['Estela de Kubban, año 3 de Ramsés II (el pozo de Akuyati)','Tumba de Huy, virrey de Kush (TT 40)','Tumba de Rejmira (TT 100): talleres de orfebres'],m:['D. N. Edwards, The Nubian Past (2004)','R. Klemm y D. Klemm, Gold and Gold Mining in Ancient Egypt and Nubia (2013)'],n:['Siglos más tarde, hacia el 730 a.C., los reyes de Kush conquistarán Egipto y lo gobernarán: son la dinastía XXV.']}}];
 for(const n of TM_SABE){TEB_GENTE.push(n);NPCS.push({id:n.id,name:n.name,title:n.title,glyph:n.glyph,look:tebMira(n.look),cat:n.cat,lesson:n.lesson,where:n.where,summary:n.summary,intro:n.intro,topics:n.topics,quiz:n.quiz,mythBrowser:n.mythBrowser});
- LESSONS[n.id]={title:n.lesson,cat:n.cat,summary:n.summary,where:n.where,who:n.who,fict:n.fict};SRC[n.id]=n.src;}
+ LESSONS[n.id]={title:n.lesson,cat:n.cat,summary:n.summary,where:n.where,who:n.who,fict:n.fict,hint:'Habla con '+n.name+' y supera su pregunta.'};SRC[n.id]=n.src;}
 
 // ---------------------------------------------------------------- la escuela de signos de Najt
 // [signo, qué se ve, cómo suena]. Tres clases: signos de un sonido, más signos, y palabras con su «determinativo» (el dibujo final, que no se lee)
