@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-549 funciones ampliadas, 1190 capas.
+549 funciones ampliadas, 1191 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -22,8 +22,8 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `atCands` | `085_mirar_con_atencion.js` | 13 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 · `504`:227 |
 | `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 13 | `125`:39 · `222`:53 · `467`:68 · `468`:66 · `469`:57 · `470`:78 · `471`:62 · `473`:54 · `475`:62 · `476`:67 · `479`:94 · `504`:104 · `900`:412 |
 | `openDialog` | `015_dialogo.js` | 13 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:105 · `322`:33 · `335`:158 · `430`:73 · `507`:306 |
+| `updateSky` | `003_escena.js` | 12 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 · `333`:34 · `503`:25 · `533`:18 |
 | `defineRomaDests` | `028_roma.js` | 11 | `467`:61 · `468`:51 · `470`:60 · `473`:40 · `475`:49 · `476`:53 · `479`:79 · `487`:45 · `488`:50 · `489`:51 · `499`:43 |
-| `updateSky` | `003_escena.js` | 11 | `089`:6 · `090`:90 · `123`:74 · `207`:18 · `208`:207 · `212`:34 · `231`:67 · `275`:40 · `295`:331 · `333`:34 · `503`:25 |
 | `accMenu` | `099_para_aprender_y_ensenar.js` | 10 | `148`:150 · `151`:78 · `180`:60 · `189`:34 · `191`:14 · `200`:58 · `274`:83 · `279`:98 · `386`:21 · `430`:33 |
 | `sail` | `016_viajes_en_barco.js` | 10 | `090`:99 · `091`:35 · `099`:113 · `151`:59 · `257`:35 · `260`:81 · `271`:55 · `421`:10 · `498`:81 · `501`:166 |
 | `bpMake` | `184_personajes_blender.js` | 9 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:79 · `233`:81 · `269`:40 · `308`:50 |

@@ -15,7 +15,7 @@ const DTEX={
  walk:canvasTex(128,128,(x)=>{x.fillStyle='#8f8268';x.fillRect(0,0,128,128);const r=mulberry32(5);for(let j=0;j<4;j++)for(let i=0;i<2;i++){const c=140+r()*22|0;x.fillStyle='rgb('+c+','+(c-12)+','+(c-34)+')';x.fillRect(i*64+(j%2)*32+1,j*32+1,62,30);}}),
  curb:canvasTex(64,32,(x)=>{x.fillStyle='#9d9482';x.fillRect(0,0,64,32);x.fillStyle='#857c6a';for(let i=0;i<4;i++)x.fillRect(i*16,0,1,32);})
 };
-const DMAT=k=>{const m=new THREE.MeshLambertMaterial({map:DTEX[k],color:0xe4cfa8,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});return m;};
+const DMAT=k=>{const m=new THREE.MeshLambertMaterial({map:DTEX[k],color:0xe4cfa8,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});return typeof imfPiso==='function'?imfPiso(m,k):m;};
 // superficie que sigue el terreno: rectángulo (cx, cz, w, d, giro), con la textura repetida cada 'tile' metros
 function drape(cx,cz,w,d,a,tex,tile,yo){
   const nx=Math.max(2,Math.ceil(w/4)),nz=Math.max(2,Math.ceil(d/4)),pos=[],uv=[],idx=[];

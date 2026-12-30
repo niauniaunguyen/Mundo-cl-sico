@@ -4,7 +4,12 @@
 //  · Ramose, escriba de la Tumba en Deir el-Medina (documentado del año 5 al 38 de Ramsés II).
 // Los demás son inventados, con nombres y oficios de la época. Lo que cuentan de años posteriores va en «Precisiones y dudas».
 const TEB_LINO={chiton:'#f4eee0',short:true,noHimation:true,border:null,skin:'#b07a50',hair:'#1c1612',beard:false},TEB_LINA={female:true,chiton:'#f6f0e4',noHimation:true,border:null,skin:'#bd8a60',hair:'#1a1410'};
-const tebMira=o=>Object.assign({},o.female?TEB_LINA:TEB_LINO,o);
+// (v555) La ropa de la época en las pinturas tebanas: el trabajador lleva faldellín de lino y el torso al aire; las mujeres, un vestido
+// ceñido de tirantes; quien puede, peluca y collar ancho. Sacerdotes afeitados, ancianos con sus canas, nubios con su pelo, sirios con su túnica.
+const tebRopa=c=>{if(typeof IMF==='undefined'||!IMF.on||c.beard||c.mask||c.himOnly===false&&c.exomis)return c;const nub=c.skin==='#4a2f20',osc=new THREE.Color(c.hair||'#1a1410');
+  if(!c.bald&&!c.veil&&!nub&&osc.r+osc.g+osc.b<0.5)c.peluca=c.female?'f':'m';if(c.female){c.tirantes=true;if(c.collar===undefined)c.collar=!c.carry;}
+  else if(c.short!==false){c.himOnly=true;c.faldellin=true;c.himation=c.chiton;}else if(c.collar===undefined)c.collar=true;return c;};
+const tebMira=o=>tebRopa(Object.assign({},o.female?TEB_LINA:TEB_LINO,o));
 // [x, z, giro] en coordenadas de la región
 const TEB_SITIO={abdi:[8,-147,-1.57],tamit:[24,-143.5,Math.PI],bakenjonsu:[304,-742,-1.57],henuttaui:[132,440,Math.PI],najt:[-640,-196,1.57],merit:[148,64,0.6],sennu:[-318,96,1.57],pennut:[-846,-540,1.57],ramose:[-953,222,Math.PI],ipi:[-520,-500,1.57],hori:[34,46,-1.57]};
 const TEB_GENTE=[

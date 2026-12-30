@@ -25,7 +25,7 @@ function tebBarrios(I){const X=x=>I.x+x,Z=z=>I.z+z,G=tbGeo(),BT=[[8,4,7],[9,7.5,
   const casa=(lx,lz,ty,f,a)=>{const w=BT[ty][0]*f,d=BT[ty][2]*f,x=X(lx),z=Z(lz);if(busy(lx,lz,Math.max(w,d)/2+1)||lx-(nileX(I,z)-I.x)<130)return false;const h=[[0,0],[-w/2,-d/2],[w/2,d/2],[-w/2,d/2],[w/2,-d/2]].map(p=>terrainH(x+p[0],z+p[1])),y=Math.min(...h);if(y<1.2||Math.max(...h)-y>2)return false;
     q.setFromAxisAngle(up,a);const m=new THREE.Matrix4().compose(new THREE.Vector3(x,y-0.2,z),q,new THREE.Vector3(f,f*rr(0.9,1.12),f));IT[ty].push({m,c:new THREE.Color(pick(cols))});
     const dx=rr(-0.25,0.25)*w,p=toW(dx,d/2+0.04,x,z,a),dm=new THREE.Matrix4().makeRotationY(a).setPosition(p[0],terrainH(p[0],p[1])+1.05,p[1]);PU.push({m:dm,c:new THREE.Color(pick(pc))});
-    addBox(x,z,w,d,a);footprints.push({x,z,w,d,a,c:'#c8ac80',house:true});if(R()<0.12){const o=toW(dx+1.6,d/2+0.7,x,z,a);tebJarras(o[0],o[1],3,0.45);}return true;};
+    addBox(x,z,w,d,a);footprints.push({x,z,w,d,a,c:'#c8ac80',house:true,h:BT[ty][1]*f,px:dx});if(R()<0.12){const o=toW(dx+1.6,d/2+0.7,x,z,a);tebJarras(o[0],o[1],3,0.45);}return true;};
   let n=0;const filas=(ax,az,bx,bz,p,maxTy)=>{for(let z=az,r=0;z<bz;z+=r%2?14.6:9.2,r++){let x=ax+rr(0,5),k=0,grupo=2+Math.floor(R()*4);while(x<bx){const ty=pick(maxTy),f=rr(0.92,1.08),w=BT[ty][0]*f;if(k>=grupo){x+=rr(2.8,5);k=0;grupo=2+Math.floor(R()*4);continue;}if(R()<p&&casa(x+w/2,z+rr(-0.4,0.4),ty,f,r%2?0:Math.PI))n++;x+=w+0.15;k++;}}};
   filas(40,-1010,200,-845,0.45,[0,1,3]);filas(20,-680,205,-250,0.62,[0,0,1,1,2,3]);filas(25,-240,240,425,0.58,[0,0,1,1,2,3]);filas(290,70,520,430,0.42,[0,1,1,2,3]);
   filas(625,-470,830,120,0.16,[0,0,3]);filas(190,470,430,900,0.2,[0,0,1,3]);filas(20,760,190,930,0.32,[0,0,3]);

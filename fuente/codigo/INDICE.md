@@ -18,7 +18,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `006_murallas_circuito_de_temistocles_reconstruido.js` | 96 | murallas (circuito de Temístocles, reconstruido por Conón)<br>malla del terreno<br>columnas instanciadas (dóricas y jónicas) |
 | `007_campos_del_atica_y_de.js` | 95 | campos del Ática y de la campiña romana<br>texturas pintadas (policromía) |
 | `008_edificios.js` | 140 | edificios |
-| `009_personas.js` | 145 | personas |
+| `009_personas.js` | 167 | personas |
 | `010_contenido.js` | 929 | CONTENIDO |
 | `011_construccion_del_mundo.js` | 840 | construcción del mundo<br>caminos: Grecia e Italia recorribles a pie |
 | `012_escenarios_cuadrados.js` | 221 | ESCENARIOS CUADRADOS |
@@ -45,7 +45,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `033_escuelas_y_clases_atenas_y.js` | 212 | escuelas y clases (Atenas y Roma) |
 | `034_atenas.js` | 74 | ATENAS: decoración de la polis (siglo IV a.C.) |
 | `035_esparta_386_a_c_y.js` | 406 | ESPARTA (386 a.C.) y MICENAS (en ruinas desde el 468 a.C.) |
-| `036_acabado.js` | 90 | acabado: texturas procedurales y luz |
+| `036_acabado.js` | 124 | acabado: texturas procedurales y luz |
 | `037_la_escuela_de_atenas_de.js` | 97 | «La escuela de Atenas» de Rafael: biblioteca, sueño en la Academia y diálogo libre con Platón |
 | `038_esferas_de_sueno.js` | 1747 | esferas de sueño: momentos míticos |
 | `039_tu_casa_atenas.js` | 356 | tu casa (Atenas): casa con patio y andrón, donde se puede contratar a un sofista |
@@ -61,7 +61,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `049_discipulos.js` | 391 | discípulos: escuelas, encargos y rivalidades<br>tutorial de los primeros segundos (una vez por partida) |
 | `050_calendario_de_fiestas.js` | 415 | calendario de fiestas: un año religioso condensado |
 | `051_conversaciones_que_se_oyen_por.js` | 93 | conversaciones que se oyen por la calle (el jugador solo escucha)<br>carreteros: en cada salida, por unas monedas te llevan hasta el borde del mapa |
-| `052_las_nueve_musas_mnemosine_y.js` | 1531 | las nueve Musas, Mnemósine y el Olimpo |
+| `052_las_nueve_musas_mnemosine_y.js` | 1536 | las nueve Musas, Mnemósine y el Olimpo |
 | `053_forastero_a.js` | 240 | forastero/a: patria, estatus legal (meteco / ciudadanía), hospitalidad, cuaderno de comparaciones y regreso (n |
 | `054_el_culto_domestico_romano.js` | 78 | el culto doméstico romano: Lares, Penates, Genio y Juno, Vesta y el hogar, Manes y Lemures |
 | `055_los_fastos.js` | 46 | los fastos: el calendario romano mes a mes (modo Roma) |
@@ -293,7 +293,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `283_ostia_portus.js` | 55 | OSTIA: EL TÍBER Y EL PUERTO DE CLAUDIO (modo Roma, 80 d.C.) (28/11) |
 | `284_acropolis_golvin.js` | 22 | LA ACRÓPOLIS, COMPLETADA CON GOLVIN (modo Atenas, 386 a.C.) (28/11) |
 | `285_tebas_egipto.js` | 217 | TEBAS DE EGIPTO: destino nuevo en las dos épocas (28/11) |
-| `286_tebas_modelos.js` | 146 | TEBAS: MODELOS MEJORADOS CASI SIN COSTE (28/11) |
+| `286_tebas_modelos.js` | 148 | TEBAS: MODELOS MEJORADOS CASI SIN COSTE (28/11) |
 | `287_giza.js` | 65 | GIZA: LAS PIRÁMIDES, LA ESFINGE Y SUS TEMPLOS (Menfis, las dos épocas) (28/11) |
 | `288_buceo.js` | 312 | EL BUCEO, MEJORADO: 20 PROPUESTAS (28/11) |
 | `289_buceo_2.js` | 208 | EL BUCEO (2): LA RESPIRACIÓN, LA FAUNA, EL PORTAL, EL PALACIO DE POSEIDÓN Y LA ATLÁNTIDA (28/11) |
@@ -539,5 +539,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `530_el_cordel.js` | 89 | EL CORDEL DE DOCE NUDOS (v552; análisis del 30/12, medidas 2 y 3)  ·  ?cor=0 lo apaga |
 | `531_hombros_y_calles.js` | 72 | LA IMAGEN DE CERCA (v554; análisis del 30/12, medida 5)  ·  ?img5=0 lo apaga |
 | `532_prueba_con_gente.js` | 35 | PRUEBA CON GENTE (v554; análisis del 30/12, medida 4)  ·  solo con ?prueba=1 |
+| `533_imagen_pareja.js` | 113 | LA IMAGEN PAREJA (v555; las ocho propuestas de «la imagen es irregular»)  ·  ?img6=0 lo apaga |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

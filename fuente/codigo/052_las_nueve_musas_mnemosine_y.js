@@ -606,8 +606,8 @@ function moonAct(o){if(o.act==='volver'){moonBack();return;}const one=bdlg(o.act
 const nz3=(x,y,z)=>{const s=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;return s-Math.floor(s);};
 function blobGeo(r,ws,hs,sq,amp,seed){const g=new THREE.SphereGeometry(r,ws,hs),p=g.attributes.position;
   for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const k=1+(nz3(Math.round(x*7)+seed,Math.round(y*7),Math.round(z*7))-0.5)*2*amp;p.setXYZ(i,x*k,y*k*sq,z*k);}g.computeVertexNormals();return g;}
-function limbGeo(r0,r1,h,bend,twist,seed){const g=new THREE.CylinderGeometry(r1,r0,h,6,4,true),p=g.attributes.position;g.translate(0,h/2,0);
-  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),t=y/h,a=t*twist,c=Math.cos(a),s=Math.sin(a);const k=1+(nz3(i,seed,3)-0.5)*0.25;p.setXYZ(i,(x*c-z*s)*k+bend[0]*t*t,y,(x*s+z*c)*k+bend[1]*t*t);}g.computeVertexNormals();return g;}
+function limbGeo(r0,r1,h,bend,twist,seed){const g=new THREE.CylinderGeometry(r1,r0,h,9,6,true),p=g.attributes.position;g.translate(0,h/2,0);
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),t=y/h,a=t*twist,c=Math.cos(a),s=Math.sin(a);const k=(1+(nz3(i%10===9?i-9:i,seed,3)-0.5)*0.16)*(1+0.45*Math.pow(Math.max(0,1-t/0.34),2)*(h>0.9&&r0>0.3?1:0));p.setXYZ(i,(x*c-z*s)*k+bend[0]*t*t,y,(x*s+z*c)*k+bend[1]*t*t);}g.computeVertexNormals();return g;}
 function mergeG(list){let nv=0,ni=0;for(const{g}of list){nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count;}
   const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),idx=new Uint32Array(ni);let ov=0,oi=0;const v=new THREE.Vector3(),nm=new THREE.Matrix3();
   for(const{g,m}of list){const P=g.attributes.position,N=g.attributes.normal;nm.getNormalMatrix(m);
@@ -615,9 +615,14 @@ function mergeG(list){let nv=0,ni=0;for(const{g}of list){nv+=g.attributes.positi
     if(g.index)for(let i=0;i<g.index.count;i++)idx[oi++]=g.index.getX(i)+ov;else for(let i=0;i<P.count;i++)idx[oi++]=i+ov;ov+=P.count;}
   const r=new THREE.BufferGeometry();r.setAttribute('position',new THREE.BufferAttribute(pos,3));r.setAttribute('normal',new THREE.BufferAttribute(nor,3));r.setIndex(new THREE.BufferAttribute(idx,1));r.computeBoundingSphere();return r;}
 const MT=(x,y,z,sx,sy,sz,ry,rz)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry||0,rz||0)),new THREE.Vector3(sx||1,sy||sx||1,sz||sx||1));
+// mata de monte bajo: un bulto pequeño y oscuro dentro y hojas sueltas apuntando hacia fuera (menos triángulos que las tres bolas de antes)
+let MATOJO=null;function matojoGeo(){if(MATOJO)return MATOJO;const L=[{g:blobGeo(0.42,6,4,0.72,0.2,20),m:MT(0,0.26,0)},{g:blobGeo(0.3,5,4,0.7,0.2,21),m:MT(0.42,0.18,0.16)},{g:blobGeo(0.28,5,4,0.7,0.2,22),m:MT(-0.3,0.17,-0.34)}],P=[],N=[];
+  for(let i=0;i<64;i++){const c=i%5<3?[0,0.24,0,0.5]:i%5===3?[0.42,0.16,0.16,0.34]:[-0.3,0.15,-0.34,0.33],a=nz3(i,1,2)*TAU,e=0.12+nz3(i,3,4)*1.35,n=[Math.cos(a)*Math.cos(e),Math.sin(e)*0.8,Math.sin(a)*Math.cos(e)],r=c[3]*(0.72+0.2*nz3(i,5,6)),l=0.17+0.16*nz3(i,7,8),w=0.05+0.035*nz3(i,9,1),t=nz3(i,2,9)*TAU,u=[-Math.sin(a)*Math.cos(t)-n[0]*0.2,Math.sin(t),Math.cos(a)*Math.cos(t)-n[2]*0.2],b=[c[0]+n[0]*r,c[1]+n[1]*r,c[2]+n[2]*r],
+      A=[b[0]-u[0]*w,b[1]-u[1]*w,b[2]-u[2]*w],B=[b[0]+u[0]*w,b[1]+u[1]*w,b[2]+u[2]*w],C=[b[0]+n[0]*l+u[1]*0.08,b[1]+n[1]*l+0.05,b[2]+n[2]*l+u[1]*0.08];for(const T of[[A,B,C],[B,A,C]])for(const v of T){P.push(...v);N.push(n[0],n[1]*0.6+0.4,n[2]);}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));L.push({g,m:new THREE.Matrix4()});return MATOJO=mergeG(L);}
 function betterTrees(){if(!GLB.ok)return;const I=new THREE.Matrix4(),part=(name,meshes)=>{GLB.parts[name]={pos:new THREE.Vector3(),meshes:meshes.map(([geo,role])=>{geo.computeBoundingSphere();return{geo,role,mat:I.clone()};})};};
   // olivo: tronco retorcido que se abre en tres ramas y copa en racimos plateados
-  {const tr=[{g:limbGeo(0.42,0.28,1.0,[0.15,0.05],1.4,1),m:I}];for(let k=0;k<3;k++){const a=k/3*TAU+0.4;tr.push({g:limbGeo(0.24,0.1,1.3,[Math.cos(a)*0.6,Math.sin(a)*0.6],0.9,k+5),m:MT(0,0.9,0)});}
+  {const tr=[{g:limbGeo(0.42,0.28,1.0,[0.15,0.05],1.4,1),m:I},{g:blobGeo(0.275,8,5,1.3,0.04,33),m:MT(0.13,0.95,0.04)}];for(let k=0;k<3;k++){const a=k/3*TAU+0.4;tr.push({g:limbGeo(0.24,0.1,1.3,[Math.cos(a)*0.6,Math.sin(a)*0.6],0.9,k+5),m:MT(0,0.9,0)});}
    const cr=[];for(let k=0;k<6;k++){const a=k/5*TAU+0.3,d=k<5?0.85:0;cr.push({g:blobGeo(k<5?1.0:1.25,7,6,0.85,0.2,k*7),m:MT(Math.cos(a)*d,2.45+(k%2)*0.3+(k<5?0:0.7),Math.sin(a)*d)});}
    part('T_olive_trunk',[[mergeG(tr),'bark']]);part('T_olive_crown',[[mergeG(cr),'foliage']]);}
   // ciprés: una llama oscura y estrecha
@@ -628,11 +633,11 @@ function betterTrees(){if(!GLB.ok)return;const I=new THREE.Matrix4(),part=(name,
   {const tr=[{g:limbGeo(0.36,0.2,9.2,[1.4,0.4],0.3,4),m:I}],cr=[];for(let k=0;k<6;k++){const a=k/6*TAU,d=k?2.4:0;cr.push({g:blobGeo(k?1.9:2.3,8,5,0.42,0.18,k*3+1),m:MT(1.4+Math.cos(a)*d,9.9+nz3(k,1,1)*0.6,0.4+Math.sin(a)*d)});}
    part('T_pine_trunk',[[mergeG(tr),'bark']]);part('T_pine_crown',[[mergeG(cr),'foliage']]);}
   // plátano: tronco grueso, ramas abiertas y copa amplia
-  {const tr=[{g:limbGeo(0.5,0.34,2.6,[0,0],0.4,6),m:I}];for(let k=0;k<3;k++){const a=k/3*TAU;tr.push({g:limbGeo(0.28,0.1,2.8,[Math.cos(a)*1.6,Math.sin(a)*1.6],0.5,k+9),m:MT(0,2.4,0)});}
+  {const tr=[{g:limbGeo(0.5,0.34,2.6,[0,0],0.4,6),m:I},{g:blobGeo(0.31,9,6,1.2,0.03,31),m:MT(0,2.52,0)}];for(let k=0;k<3;k++){const a=k/3*TAU;tr.push({g:limbGeo(0.28,0.1,2.8,[Math.cos(a)*1.6,Math.sin(a)*1.6],0.5,k+9),m:MT(0,2.4,0)});}
    const cr=[];for(let k=0;k<7;k++){const a=k/6*TAU,d=k?2.3:0;cr.push({g:blobGeo(k?1.7:2.2,8,6,0.75,0.2,k*5+2),m:MT(Math.cos(a)*d,5.6+(k%3)*0.6+(k?0:1),Math.sin(a)*d)});}
    part('T_plane_trunk',[[mergeG(tr),'bark']]);part('T_plane_crown',[[mergeG(cr),'foliage']]);}
   // arbusto: tres matas bajas
-  {const cr=[];for(let k=0;k<3;k++){const a=k/3*TAU;cr.push({g:blobGeo(0.55,6,4,0.7,0.25,k+20),m:MT(Math.cos(a)*0.45,0.35,Math.sin(a)*0.45)});}part('T_bush',[[mergeG(cr),'foliage']]);}}
+  part('T_bush',[[matojoGeo(),'foliage']]);}
 // ---- cultivos: matas de cereal y de hortalizas que se mecen; rastrojo en otoño y brotes en invierno; surcos en la tierra arada
 const CROP={t:{value:0},tall:[],low:[],mats:{}};
 function clumpGeo(h,n,ears,sp){const pos=[],uv=[],idx=[];sp=sp||1;for(let k=0;k<3;k++){const a=k/3*Math.PI+nz3(k,h,7)*0.4,c=Math.cos(a)*sp*0.6,s=Math.sin(a)*sp*0.6,b=pos.length/3,u0=nz3(k,h,8)*0.5;

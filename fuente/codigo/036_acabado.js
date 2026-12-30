@@ -37,27 +37,60 @@ const PTEX={
 // proyección triplanar en un MeshLambertMaterial (con o sin instancias); 'scale' son los metros que ocupa la textura; flat: solo desde arriba (terreno)
 // relieve de detalle (212): la textura se «graba» con la luz del sol: más clara donde sube hacia el sol, más oscura donde baja
 const GFXU={uLd:{value:LIGHTDIR},uEmb:{value:1.0}};
+// ---- LA IMAGEN PAREJA (v555; ?img6=0 lo apaga). Fachadas, copas y suelos se mejoran aquí, en su sombreador: sin una sola pieza más.
+//   userData.fa: 1 enlucido de casa griega o romana · 2 zócalo o ladrillo (solo suciedad) · 3 casa de Tebas (con ventanas altas y vigas) · 4 enlucido
+//   suelto (sin saber dónde pisa: solo desconchones). userData.fol: copa de árbol (borde de hojas).
+//   El mapa de pisadas (imK) lo pinta 533 alrededor de quien juega: R tierra pisada, G pie de muros y troncos, B roderas.
+const IMF={on:!/[?&]img6=0/.test(location.search),err:null};
+// three.js r128 no da cameraPosition a los materiales Lambert: valía (0,0,0), y la bruma de la lejanía (273), los charcos o el contraluz de las hojas (436)
+// medían la distancia al centro del mapa y no a quien mira. Lejos del origen (Tebas, los destinos) todo el suelo salía velado de gris.
+if(IMF.on)THREE.ShaderLib.lambert.uniforms.cameraPosition={value:{get x(){return camera.position.x;},get y(){return camera.position.y;},get z(){return camera.position.z;}}};
+const IMF_U={imK:{value:(()=>{const t=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1,THREE.RGBAFormat);t.needsUpdate=true;return t;})()},imC:{value:new THREE.Vector2(1e7,1e7)},imL:{value:256},imPal:{value:new THREE.Color(1,1,1)},imTierra:{value:new THREE.Color('#c4a87c')},
+  imFab:{value:new THREE.Color('#a98a62')},imDado:{value:new THREE.Color('#c9a483')},imNoche:{value:0}};
+const IMF_RUIDO='float iH(vec2 p){p=mod(p,289.0);return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat iV(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(iH(i),iH(i+vec2(1.0,0.0)),f.x),mix(iH(i+vec2(0.0,1.0)),iH(i+vec2(1.0,1.0)),f.x),f.y);}\n';
+// pared: enlucido gastado que deja ver el adobe o el ladrillo, chorreones, zócalo pintado en parte de las casas y tierra al pie
+function imfPared(fa){const b=fa!==4;return '\n{vec3 fN=normalize(vTpNor);float fD=length(vTpPos-cameraPosition);if(abs(fN.y)<0.5&&fD<150.0){float fF=1.0-smoothstep(90.0,150.0,fD);vec2 fT=normalize(vec2(fN.z,-fN.x)+vec2(1e-5));float fu=dot(vTpPos.xz,fT),fy='+(b?'vTpPos.y-vFaO.y':'vTpPos.y')+';float fs='+(b?'fract(sin(dot(floor(vFaO.xz*0.5),vec2(12.9898,78.233)))*43758.5453)':'0.4')+';vec2 fq=vec2(fu,fy);'+
+  'float fr=iV(fq*3.1+fs*31.0);'+
+  (fa===2?'':'float n1=iV(fq*0.42+fs*57.0)*0.55+iV(fq*1.5+fs*19.0)*0.3+fr*0.1+iV(fq*9.0)*0.05;float th='+(b?'mix(0.6,0.74,smoothstep(0.1,2.4,fy))+(fs-0.5)*0.1':'0.7')+';float pa=smoothstep(th,th+0.012,n1),lip=smoothstep(th-0.035,th,n1)*(1.0-pa);'+
+   // la fábrica que asoma: hiladas con sus juntas
+   'if(pa>0.0){float hy=fy*'+(fa===3?'8.0':'9.5')+',ro=floor(hy),hx=fu*'+(fa===3?'2.9':'3.3')+'+mod(ro,2.0)*0.5;float jy=abs(fract(hy)-0.5),jx=abs(fract(hx)-0.5);float ju=max(smoothstep(0.38,0.47,jy),smoothstep(0.44,0.48,jx));float tn=0.78+0.34*iH(vec2(floor(hx),ro)+3.0);vec3 fb=imFab*tn*(1.0-0.3*ju)*(0.9+0.2*iV(fq*14.0));diffuseColor.rgb=mix(diffuseColor.rgb,fb,pa*0.88*fF);}'+
+   'diffuseColor.rgb*=1.0-0.2*lip*fF;'+
+   'diffuseColor.rgb*=1.0-0.13*fF*smoothstep(0.62,0.9,iV(vec2(fu*2.3+fs*9.0,fy*0.16)))*(1.0-pa);'+
+   (b?'if(fs>0.52){float za='+(fa===3?'0.62':'1.05')+'+0.05*(fr-0.5);float zo=1.0-smoothstep(za,za+0.02,fy);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*imDado,zo*(1.0-pa)*(0.65+0.35*fr)*fF);}':''))+
+  (fa===3?'if(vFaL.y>1.9){float pi0=floor((vFaL.y-0.35)/3.7),wy=vFaL.y-pi0*3.7-2.55,cu=fu/2.7+fs*7.0,ci=floor(cu),wx=(fract(cu)-0.5)*2.7;if(iH(vec2(ci,pi0+fs*50.0))>0.42){float mk=step(abs(wx),0.36)*step(abs(wy),0.27),hu=step(abs(wx),0.29)*step(abs(wy),0.2),ba=step(0.32,abs(fract(wx*8.6)-0.5));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.42,0.3,0.19),mk*fF);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.06,0.045,0.035),hu*(1.0-ba*0.75)*fF);diffuseColor.rgb*=1.0-0.35*fF*step(abs(wx),0.4)*step(abs(wy+0.31),0.03);}'+
+    'float vy=vFaL.y-pi0*3.7-3.32;vec2 vg=vec2((fract(fu*1.55)-0.5)/1.55,vy);float vr=length(vg);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.36,0.24,0.14)*(0.75+0.5*smoothstep(0.02,0.07,vr)),(1.0-smoothstep(0.075,0.085,vr))*fF);diffuseColor.rgb*=1.0-0.25*fF*(1.0-smoothstep(0.05,0.1,length(vg+vec2(0.03,0.1))))*step(0.08,vr);}':'')+
+  (b?'float su=1.0-smoothstep(0.0,0.32+0.4*fr,fy),sa=(1.0-smoothstep(0.2,1.1,fy))*smoothstep(0.35,0.8,fr);su*=step(-0.6,fy);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.62,0.54,0.43),clamp(su*0.8+sa*0.35,0.0,0.85));':'')+'}}';}
+// copa: el borde se deshace en hojas de cerca, y dentro hay manojos claros y oscuros
+const IMF_COPA='\n{float cD=length(vTpPos-cameraPosition);if(cD<130.0){vec3 cV=(cameraPosition-vTpPos)/cD,cN=normalize(vTpNor);float cf=abs(dot(cV,cN));vec3 cp=vTpPos;float n0=iV(cp.xy*2.1+cp.z*1.3)*0.5+iV(cp.zy*2.3-cp.x*1.1)*0.5,n2=iV(cp.xy*9.0+cp.z*5.0)*0.5+iV(cp.zy*8.0+cp.x*6.0)*0.5;float ck=1.0-smoothstep(70.0,130.0,cD);if(cD<95.0&&cf<0.62*n2+0.42*n0-0.1)discard;diffuseColor.rgb*=mix(1.0,(0.62+0.52*n0+0.42*n2)*(0.86+0.2*cN.y),ck);}}';
+// suelo: mapa de pisadas. Primero se lee (imLee) y, con el color ya puesto, se aplica (imPon)
+const IMF_LEE='{vec2 iq=(vTpPos.xz-imC)/imL;float ie=1.0-smoothstep(0.42,0.49,max(abs(iq.x),abs(iq.y)));if(ie>0.0){vec3 ik=texture2D(imK,iq+0.5).rgb*ie;float ir=iV(vTpPos.xz*0.55)*0.6+iV(vTpPos.xz*2.3)*0.4;iTr=smoothstep(0.3,0.72,ik.r+(ir-0.5)*0.55);iCo=ik.g*(0.75+0.5*ir);iRu=ik.b*smoothstep(0.25,0.6,ir);}}';
+const IMF_PON='{float il=clamp(dot(iTx,vec3(0.36)),0.45,1.35);float dt=iV(vTpPos.xz*6.0);diffuseColor.rgb=mix(diffuseColor.rgb,imTierra*il*(0.9+0.16*dt),iTr*0.72);diffuseColor.rgb*=(1.0-0.3*iRu)*(1.0-clamp(iCo,0.0,1.0)*0.5);{float lu=dot(diffuseColor.rgb,vec3(0.299,0.587,0.114));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(lu*1.07,lu,lu*0.88),0.34*(1.0-0.6*iVe));}diffuseColor.rgb*=imPal;}';
+const IMF_SU='uniform sampler2D imK;uniform vec2 imC;uniform float imL;uniform vec3 imPal,imTierra;float iTr=0.0,iCo=0.0,iRu=0.0,iVe=0.0;vec3 iTx=vec3(1.0);\n';
 function triplanar(mat,tex,scale,flat){
-  mat.map=tex;mat.customProgramCacheKey=()=>'tp'+(flat?'f':'')+(mat.userData.grime?'g':'');mat.userData.tpScale=1/scale;
+  mat.map=tex;mat.customProgramCacheKey=()=>'tp'+(flat?'f':'')+(mat.userData.grime?'g':'')+(IMF.on?(mat.userData.fa||'')+(mat.userData.fol?'h':''):'');mat.userData.tpScale=1/scale;
   mat.onBeforeCompile=sh=>{sh.uniforms.tpScale={value:mat.userData.tpScale};sh.uniforms.uLd=GFXU.uLd;sh.uniforms.uEmb=GFXU.uEmb;
     sh.vertexShader='varying vec3 vTpPos;\nvarying vec3 vTpNor;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 tpw=vec4(transformed,1.0);vec3 tpn=objectNormal;\n#ifdef USE_INSTANCING\ntpw=instanceMatrix*tpw;tpn=mat3(instanceMatrix)*tpn;\n#endif\ntpw=modelMatrix*tpw;vTpPos=tpw.xyz;vTpNor=normalize(mat3(modelMatrix)*tpn);'+(mat.userData.grime?'vec4 tpo=vec4(0.0,0.0,0.0,1.0);\n#ifdef USE_INSTANCING\ntpo=instanceMatrix*tpo;\n#endif\nvTpBase=(modelMatrix*tpo).y;':''));if(mat.userData.grime)sh.vertexShader='varying float vTpBase;\n'+sh.vertexShader;
     sh.fragmentShader='uniform float tpScale,uEmb;uniform vec3 uLd;\nvarying vec3 vTpPos;\nvarying vec3 vTpNor;\n'+sh.fragmentShader.replace('#include <map_fragment>',flat?
       'vec4 tc=texture2D(map,vTpPos.xz*tpScale);diffuseColor*=tc;':
-      'vec3 tb=pow(abs(normalize(vTpNor)),vec3(4.0));tb/=(tb.x+tb.y+tb.z);tb=max(tb-0.006,0.0);tb/=(tb.x+tb.y+tb.z);vec3 pB=vTpPos+uLd*0.035/max(tpScale*3.0,0.2);vec4 tc=vec4(0.0),tB=vec4(0.0);if(tb.x>0.0){tc+=texture2D(map,vTpPos.zy*tpScale)*tb.x;tB+=texture2D(map,pB.zy*tpScale)*tb.x;}if(tb.y>0.0){tc+=texture2D(map,vTpPos.xz*tpScale)*tb.y;tB+=texture2D(map,pB.xz*tpScale)*tb.y;}if(tb.z>0.0){tc+=texture2D(map,vTpPos.xy*tpScale)*tb.z;tB+=texture2D(map,pB.xy*tpScale)*tb.z;}diffuseColor*=tc*(1.0+clamp((dot(tc.rgb,vec3(0.333))-dot(tB.rgb,vec3(0.333)))*uEmb*1.6,-0.22,0.22));'+(mat.userData.grime?'\n{float gh=vTpPos.y-vTpBase;float gn=fract(sin(dot(floor(vTpPos.xz*1.7+vTpPos.y*0.4),vec2(12.9898,78.233)))*43758.5453);float wav=0.55+0.25*sin(vTpPos.x*2.3+vTpPos.z*1.9)+0.2*gn;float damp=(1.0-smoothstep(0.0,wav,gh))*step(abs(normalize(vTpNor).y),0.6);diffuseColor.rgb*=1.0-damp*0.28;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.92,0.9,0.84),smoothstep(0.55,0.95,gn)*0.25);}':''));if(mat.userData.grime)sh.fragmentShader='varying float vTpBase;\n'+sh.fragmentShader;};
+      'vec3 tb=pow(abs(normalize(vTpNor)),vec3(4.0));tb/=(tb.x+tb.y+tb.z);tb=max(tb-0.006,0.0);tb/=(tb.x+tb.y+tb.z);vec3 pB=vTpPos+uLd*0.035/max(tpScale*3.0,0.2);vec4 tc=vec4(0.0),tB=vec4(0.0);if(tb.x>0.0){tc+=texture2D(map,vTpPos.zy*tpScale)*tb.x;tB+=texture2D(map,pB.zy*tpScale)*tb.x;}if(tb.y>0.0){tc+=texture2D(map,vTpPos.xz*tpScale)*tb.y;tB+=texture2D(map,pB.xz*tpScale)*tb.y;}if(tb.z>0.0){tc+=texture2D(map,vTpPos.xy*tpScale)*tb.z;tB+=texture2D(map,pB.xy*tpScale)*tb.z;}diffuseColor*=tc*(1.0+clamp((dot(tc.rgb,vec3(0.333))-dot(tB.rgb,vec3(0.333)))*uEmb*1.6,-0.22,0.22));'+(mat.userData.grime?'\n{float gh=vTpPos.y-vTpBase;float gn=fract(sin(dot(floor(vTpPos.xz*1.7+vTpPos.y*0.4),vec2(12.9898,78.233)))*43758.5453);float wav=0.55+0.25*sin(vTpPos.x*2.3+vTpPos.z*1.9)+0.2*gn;float damp=(1.0-smoothstep(0.0,wav,gh))*step(abs(normalize(vTpNor).y),0.6);diffuseColor.rgb*=1.0-damp*0.28;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.92,0.9,0.84),smoothstep(0.55,0.95,gn)*0.25);}':''));if(mat.userData.grime)sh.fragmentShader='varying float vTpBase;\n'+sh.fragmentShader;
+    if(IMF.on&&(mat.userData.fa||mat.userData.fol)){const fa=mat.userData.fa;sh.uniforms.imFab=IMF_U.imFab;sh.uniforms.imDado=IMF_U.imDado;let cab=IMF_RUIDO;
+      if(fa){cab='uniform vec3 imFab,imDado;\nvarying vec3 vFaO,vFaL;\n'+cab;sh.vertexShader='varying vec3 vFaO,vFaL;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvFaL=position;\n#ifdef USE_INSTANCING\nvFaO=(modelMatrix*instanceMatrix[3]).xyz;\n#else\nvFaO=vec3(modelMatrix[3].x,-1000.0,modelMatrix[3].z);\n#endif\n');}
+      sh.fragmentShader=cab+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>'+(fa?imfPared(fa):IMF_COPA));}};
   mat.needsUpdate=true;return mat;}
 const ROLE_TEX={wall:['plaster',5],plaster:['plaster',5],brick:['brick',2.6],roof:['tile',3],foliage:['leaf',2.2],travertine:['stone',3.4],socle:['stone',2.6],stone:['stone',2],bark:['bark',1.6],wood:['wood',2],marble:['marble',4],granite:['marble',3],vine:['leaf',1.5]};
 const WHITE_ROLE={},ROLE_MAT={};
 const GRIME_ROLES=['wall','plaster','brick','socle'];   // paredes con historia (217): humedad que sube del suelo y manchas
-function whiteRole(role){const t=ROLE_TEX[role];if(!t)return WHITE_M;if(!WHITE_ROLE[role]){WHITE_ROLE[role]=triplanar(new THREE.MeshLambertMaterial({color:0xffffff}),PTEX[t[0]],t[1]);if(GRIME_ROLES.includes(role))WHITE_ROLE[role].userData.grime=1;}return WHITE_ROLE[role];}
-function roleMat(role){const c=ROLE_C[role]||'#999999',t=ROLE_TEX[role];if(!t)return lam(c);if(!ROLE_MAT[role]){ROLE_MAT[role]=triplanar(new THREE.MeshLambertMaterial({color:c}),PTEX[t[0]],t[1]);if(GRIME_ROLES.includes(role))ROLE_MAT[role].userData.grime=1;}return ROLE_MAT[role];}
+function imfRol(m,role){if(role==='wall'||role==='plaster')m.userData.fa=1;else if(role==='socle'||role==='brick')m.userData.fa=2;else if(role==='foliage')m.userData.fol=1;}
+function whiteRole(role){const t=ROLE_TEX[role];if(!t)return WHITE_M;if(!WHITE_ROLE[role]){WHITE_ROLE[role]=triplanar(new THREE.MeshLambertMaterial({color:0xffffff}),PTEX[t[0]],t[1]);if(GRIME_ROLES.includes(role))WHITE_ROLE[role].userData.grime=1;imfRol(WHITE_ROLE[role],role);}return WHITE_ROLE[role];}
+function roleMat(role){const c=ROLE_C[role]||'#999999',t=ROLE_TEX[role];if(!t)return lam(c);if(!ROLE_MAT[role]){ROLE_MAT[role]=triplanar(new THREE.MeshLambertMaterial({color:c}),PTEX[t[0]],t[1]);if(GRIME_ROLES.includes(role))ROLE_MAT[role].userData.grime=1;imfRol(ROLE_MAT[role],role);}return ROLE_MAT[role];}
 // los mapas y escalas del suelo son uniformes compartidos (TERR_U): 209 los cambia por los escaneos de Poly Haven cuando llegan
 const TERR_U={uLd:GFXU.uLd,uEmb:GFXU.uEmb,tpScale:{value:1/9},groundMap:{value:PTEX.ground},rockMap:{value:PTEX.rock},grassMap:{value:PTEX.grass},gravMap:{value:PTEX.gravel},crackMap:{value:PTEX.cracks},rS:{value:0.2},hS:{value:0.6},vS:{value:0.42},cS:{value:0.11},cShK:{value:0},cShC:{value:0.6},cShO:{value:new THREE.Vector2()},uWet:{value:0},uWetSky:{value:new THREE.Color('#b8c4cc')}};
 function terrainMat(){const m=new THREE.MeshLambertMaterial({vertexColors:true,color:'#e2c99e'});TERR_MATS.push(m);triplanar(m,PTEX.ground,9,true);m.customProgramCacheKey=()=>'terr2';
   // el suelo cambia según el sitio: roca en las pendientes, hierba donde el color es verde, grava y tierra cuarteada a manchas,
   // y grandes manchas de color (tierra roja, zonas más claras u oscuras) para que no se repita la misma textura cada 9 m
-  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,TERR_U);
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,TERR_U,IMF_U);
     sh.vertexShader='varying vec3 vTpPos;\nvarying vec3 vTpNor;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 tpw=modelMatrix*vec4(transformed,1.0);vTpPos=tpw.xyz;vTpNor=normalize(mat3(modelMatrix)*objectNormal);');
-    sh.fragmentShader='uniform float tpScale,rS,hS,vS,cS,uEmb,cShK,cShC,uWet;uniform vec2 cShO;uniform vec3 uWetSky;uniform vec3 uLd;uniform sampler2D groundMap,rockMap,grassMap,gravMap,crackMap;\nvarying vec3 vTpPos;\nvarying vec3 vTpNor;\n'+
+    sh.fragmentShader='uniform float tpScale,rS,hS,vS,cS,uEmb,cShK,cShC,uWet;uniform vec2 cShO;uniform vec3 uWetSky;uniform vec3 uLd;uniform sampler2D groundMap,rockMap,grassMap,gravMap,crackMap;\nvarying vec3 vTpPos;\nvarying vec3 vTpNor;\n'+IMF_SU+IMF_RUIDO+
      'float tH(vec2 p){p=mod(p,289.0);return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat tV(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(tH(i),tH(i+vec2(1.0,0.0)),f.x),mix(tH(i+vec2(0.0,1.0)),tH(i+vec2(1.0,1.0)),f.x),f.y);}\n'+
      sh.fragmentShader.replace('#include <map_fragment>',[
       'vec2 wp=vTpPos.xz;float m1=tV(wp*0.006),m2=tV(wp*0.021+3.7)*0.7+tV(wp*0.06+9.1)*0.3,m3=tV(wp*0.08+11.3);',
@@ -67,6 +100,7 @@ function terrainMat(){const m=new THREE.MeshLambertMaterial({vertexColors:true,c
       '#ifdef USE_COLOR\nfloat green=smoothstep(0.0,0.05,vColor.g-vColor.r*0.93);\n#else\nfloat green=0.0;\n#endif',
       'float rockW=smoothstep(0.2,0.48,slope+(m2-0.5)*0.22);',
       'float grassW=green*(0.5+0.5*m3)*(1.0-rockW);',
+      ''+(IMF.on?IMF_LEE+'grassW*=1.0-iTr*0.85;':''),
       'float dry=(1.0-green)*(1.0-rockW);float gravW=dry*smoothstep(0.62,0.78,m2)*0.5;float crackW=dry*smoothstep(0.7,0.88,m1)*(1.0-gravW)*0.25;',
       'if(gravW>0.003)col=mix(col,texture2D(gravMap,wp*vS).rgb,gravW);if(crackW>0.003)col=mix(col,texture2D(crackMap,wp*cS).rgb,crackW);if(grassW>0.004)col=mix(col,texture2D(grassMap,wp*hS).rgb,grassW*0.8);if(rockW>0.003){rk=nn.x>nn.z?texture2D(rockMap,vTpPos.zy*rS).rgb:texture2D(rockMap,vTpPos.xy*rS).rgb;if(nn.y>0.003)rk=mix(rk,texture2D(rockMap,wp*rS).rgb,nn.y);col=mix(col,rk,rockW);}',
       '{vec2 eo=normalize(uLd.xz+vec2(1e-4))*0.012/tpScale;float eA=dot(texture2D(groundMap,wp*tpScale).rgb,vec3(0.333)),eB=dot(texture2D(groundMap,(wp+eo)*tpScale).rgb,vec3(0.333));col*=1.0+clamp((eA-eB)*uEmb*(1.6-uLd.y),-0.3,0.3)*(1.0-rockW);}',   // relieve (212)
@@ -74,15 +108,15 @@ function terrainMat(){const m=new THREE.MeshLambertMaterial({vertexColors:true,c
       'col=mix(col,col*vec3(1.08,0.95,0.84),smoothstep(0.55,0.82,m2)*0.55*dry);',   // tierra rojiza (terra rossa) a manchas
       'col=mix(col,col*vec3(0.9,0.97,1.0),smoothstep(0.62,0.88,m3)*0.25);',
       'if(cShK>0.0){vec2 cq=wp*0.0045+cShO*60.0;float cn=tV(cq)*0.62+tV(cq*2.7+5.3)*0.38;col*=1.0-cShK*smoothstep(cShC,cShC+0.14,cn);}',   // sombras de nubes (214)
-      'if(uWet>0.0){float flat0=smoothstep(0.82,0.97,nn.y);float pd=uWet*flat0*smoothstep(0.6,0.68,tV(wp*0.33+7.1))*(1.0-rockW)*(1.0-grassW);col*=1.0-uWet*0.28*(1.0-grassW*0.5);vec3 vd=normalize(cameraPosition-vTpPos);float fr=pow(1.0-clamp(vd.y,0.0,1.0),3.0);col=mix(col,uWetSky*0.9,clamp(pd*(0.45+0.5*fr)+uWet*flat0*fr*0.12,0.0,0.8));}',   // suelo mojado y charcos (217)
-      'diffuseColor.rgb*=col;'].join('\n'));};
+      'if(uWet>0.0){float flat0=smoothstep(0.82,0.97,nn.y);float pd=uWet*smoothstep(0.9865,0.9985,nn.y)*smoothstep(0.58,0.76,tV(wp*0.33+7.1)*0.82+tV(wp*1.7)*0.18)*(1.0-rockW)*(1.0-grassW);col*=1.0-uWet*0.28*(1.0-grassW*0.5);vec3 vd=normalize(cameraPosition-vTpPos);float fr=pow(1.0-clamp(vd.y,0.0,1.0),3.0);col=mix(col,uWetSky*0.9,clamp(pd*(0.45+0.5*fr)+uWet*flat0*fr*0.12,0.0,0.8));}',   // suelo mojado y charcos (217)
+      'diffuseColor.rgb*=col;iTx=col;iVe=green;'].join('\n')).replace('#include <color_fragment>','#include <color_fragment>'+(IMF.on?'\n'+IMF_PON:''));};
   m.needsUpdate=true;return m;}   // tinte cálido: compensa la desaturación del mapeo tonal
 // materiales de los edificios
 triplanar(M.marble,PTEX.marble,4);triplanar(M.marbleShade,PTEX.marble,4);triplanar(M.stone,PTEX.stone,3);triplanar(M.limestone,PTEX.stone,3);
 triplanar(M.tile,PTEX.tile,3);triplanar(M.wood,PTEX.wood,2);
-triplanar(TRAV,PTEX.stone,3.6);triplanar(TRAV2,PTEX.stone,3.6);triplanar(BRICK,PTEX.brick,2.6);triplanar(PLAST,PTEX.plaster,5);triplanar(TUFA,PTEX.stone,3);
+triplanar(TRAV,PTEX.stone,3.6);triplanar(TRAV2,PTEX.stone,3.6);triplanar(BRICK,PTEX.brick,2.6);triplanar(PLAST,PTEX.plaster,5).userData.fa=4;triplanar(TUFA,PTEX.stone,3);
 triplanar(RING_M,PTEX.stone,3);
-for(const c of['#e8dfcc','#e6dcc6','#e3d8c2','#d9c7a8'])triplanar(lam(c),PTEX.plaster,5);   // enlucidos de casas griegas, escuelas y palestra
+for(const c of['#e8dfcc','#e6dcc6','#e3d8c2','#d9c7a8'])triplanar(lam(c),PTEX.plaster,5).userData.fa=4;   // enlucidos de casas griegas, escuelas y palestra
 // luz: mapeo tonal filmico (los blancos ya no se queman), sombras más nítidas y amplias
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 {const sm=2048;sun.shadow.mapSize.set(sm,sm);}   // 4096 costaba mucho en escritorio y apenas se notabaObject.assign(sun.shadow.camera,{left:-130,right:130,top:130,bottom:-130,far:700});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.5;

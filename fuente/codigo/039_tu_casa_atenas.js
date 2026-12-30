@@ -15,7 +15,7 @@ function buildMyHouse(){
     if(ok||!c){c=cc;a=aa;}if(ok)break;}
   // suelo a la altura del punto más alto del solar (el terreno no debe asomar dentro)
   let top=-1e9;for(let i=-1;i<=1;i+=0.25)for(let j=-1;j<=1;j+=0.25){const p=toW(i*W/2,j*D/2,c[0],c[1],a);top=Math.max(top,terrainH(p[0],p[1]));}
-  const gy=top-0.08,g=grp(c[0],gy,c[1],a),wm=typeof triplanar==='function'?triplanar(new THREE.MeshLambertMaterial({color:'#efe3c9'}),PTEX.plaster,5):lam('#e8dcc4'),T=0.45,P=(lx,lz)=>toW(lx,lz,c[0],c[1],a);
+  const gy=top-0.08,g=grp(c[0],gy,c[1],a),wm=typeof triplanar==='function'?triplanar(new THREE.MeshLambertMaterial({color:'#efe3c9'}),PTEX.plaster,5):lam('#e8dcc4'),T=0.45,P=(lx,lz)=>toW(lx,lz,c[0],c[1],a);if(wm.userData.tpScale)wm.userData.fa=4;
   Object.assign(HOUSE,{x:c[0],z:c[1],a,gy,g,P});
   const wall=(x1,z1,x2,z2,hh)=>{const L=Math.hypot(x2-x1,z2-z1),m=box(L+(x1===x2||z1===z2?T:0),(hh||h)+1.5,T,wm,(x1+x2)/2,(hh||h)/2-0.75,(z1+z2)/2,g);m.rotation.y=-Math.atan2(z2-z1,x2-x1);
     const p=P(x1,z1),q=P(x2,z2);addSeg(p[0],p[1],q[0],q[1],T/2);};

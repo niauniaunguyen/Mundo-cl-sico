@@ -52,7 +52,9 @@ function tbTex(k){if(TBM.tex[k])return TBM.tex[k];const R0=forRng(k.length*0.137
   t.anisotropy=4;TBM.tex[k]=t;return t;}
 // material con textura y su escala (metros que ocupa una repetición), que usan boxUV y las piezas
 function tbMat(k,col){const key=k+(col||'');if(TBM.mat[key])return TBM.mat[key];const S={relief:8,relief2:8,relief3:8,nemesQ:2,nemesG:2,casing:8,colrel:4,stone:4,mud:4,mud2:4,ceil:4,corn:4,capt:1,gran:3,obel:1,house:8,qtz:4}[k]||4;
-  const m=new THREE.MeshLambertMaterial({map:tbTex(k),color:col||'#ffffff'});m.userData.s=S;TBM.mat[key]=m;return m;}
+  const m=new THREE.MeshLambertMaterial({map:tbTex(k),color:col||'#ffffff'});m.userData.s=S;
+  if(k==='house'&&IMF.on&&typeof PTEX!=='undefined'){triplanar(m,PTEX.plaster,5);m.userData.grime=1;m.userData.fa=3;}   // (v555) la textura pintada se veía borrosa de cerca
+  TBM.mat[key]=m;return m;}
 // caja con las UV a escala del mundo: la textura se repite cada s metros en cada cara, sin estirarse
 function boxUV(w,h,d,s){const g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv,F=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let v=0;v<4;v++){const i=f*4+v;uv.setXY(i,uv.getX(i)*F[f][0]/s,uv.getY(i)*F[f][1]/s);}return g;}
 // fundir piezas conservando las UV (mergeGeos solo guarda posición y normal)

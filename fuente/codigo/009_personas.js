@@ -80,6 +80,8 @@ function personMat(hex,kind,o){o=o||{};const k=hex+kind+(o.bare||'')+(o.skin||''
     if(o.praet)extra+='{float dg=vOP.y-(1.3-vOP.x*0.8);if((abs(dg)<0.024&&vOP.y>0.7)||(vOP.y>0.1&&vOP.y<0.155))diffuseColor.rgb*=pmPur;}';
     if(o.pat)extra+='{vec2 q=vec2(vOP.x+vOP.z,vOP.y)*vec2(24.0,20.0);vec2 f=fract(q+vec2(floor(q.y)*0.5,0.0))-0.5;float d='+(o.pat==='stars'?'abs(f.x)+abs(f.y)':'length(f)')+';if(d<'+(o.pat==='stars'?'0.16':'0.12')+'&&vOP.y<1.42&&vOP.y>0.12)diffuseColor.rgb*=pmPat;}';
     if(o.bare==='exo')extra+='if(vOP.y>1.14&&vOP.x>-0.01+(1.63-vOP.y)*0.72){diffuseColor.rgb=diffuseColor.rgb/max(tc,vec3(0.01))*pmSkin;}';
+    if(o.bare==='tir')extra+='{float ax=abs(vOP.x);if(vOP.y>1.33&&!(ax>0.062&&ax<0.108&&vOP.y<1.52))discard;}';   // vestido egipcio de lino: por debajo del pecho, con dos tirantes anchos
+    if(o.bare==='kilt')extra+='if(vOP.y>1.035)discard;';
     if(o.bare==='chest')extra+='if(vOP.y>1.02){diffuseColor.rgb=diffuseColor.rgb/max(tc,vec3(0.01))*pmSkin;}else{diffuseColor.rgb*=pmDrape;}';
     if(o.border)extra+='float bh=vOP.y-pmBY;if((bh>0.03&&bh<0.085)||(bh>0.11&&bh<0.125))diffuseColor.rgb*=pmBorder;';
     sh.vertexShader='varying vec3 vOP;\nvarying vec3 vON;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvOP=transformed;vON=objectNormal;');
@@ -87,11 +89,29 @@ function personMat(hex,kind,o){o=o||{};const k=hex+kind+(o.bare||'')+(o.skin||''
   return PMAT[k]=m;}
 // cenefas: colores de los bordes tejidos
 const BORDER_C=['#7a2a1e','#2f4a6a','#8a6a2a','#3f5a3a','#2a2018','#6a3a5a'];
+// (v555) ropa egipcia: peluca de trencillas ('m' corta, a la altura de la nuca; 'f' larga, en tres partes), collar ancho y ceñidor del faldellín
+const EGI={};
+function egiGeo(k){if(EGI[k])return EGI[k];const P=[],C=[],ix=[],fila=(n,y,f)=>{for(let j=0;j<=n;j++)P.push(...f(j/n,y));};
+  if(k==='m'||k==='f'){const F=k==='f',N=36,bajo=F?1.5:1.765,R=[[2.012,0.012],[2.004,0.055],[1.985,0.09],[1.955,0.116],[1.92,0.13],[1.88,0.136],[1.84,0.14],[1.8,0.145],...(F?[[1.72,0.146],[1.63,0.15],[1.55,0.158]]:[]),[bajo,F?0.15:0.142]];
+    // delante la peluca se abre: por debajo de la frente solo quedan los lados
+    R.forEach(([y,r])=>{const ab=y>1.93?0:y>1.905?0.35:F?0.62:0.78;fila(N,y,(t)=>{const a=ab+t*(TAU-2*ab),del=Math.cos(a)>0?1:0,z=Math.cos(a)*r*(F&&y<1.66?(del?0.92:0.98):1.02),q=0.55+0.45*Math.abs(Math.sin(a*17+y*2)),b=(y*46%1)<0.24?0.78:1;C.push(q*b,q*b,q*b);return[Math.sin(a)*r*0.98,y+(F&&y<1.6&&del?0.03:0),z-0.012];});});
+    for(let i=0;i<R.length-1;i++)for(let j=0;j<N;j++){const b=i*(N+1)+j;ix.push(b,b+N+1,b+1,b+1,b+N+1,b+N+2);}}
+  else if(k==='torso'||k==='torsa'){const F=k==='torsa',N=24,R=F?[[0.96,0.118,0.09],[1.1,0.112,0.086],[1.22,0.126,0.1],[1.31,0.14,0.116],[1.4,0.156,0.104],[1.47,0.18,0.086],[1.508,0.152,0.074],[1.548,0.076,0.062],[1.62,0.05,0.052]]:
+      [[0.96,0.15,0.11],[1.08,0.142,0.102],[1.2,0.156,0.112],[1.32,0.176,0.124],[1.41,0.19,0.12],[1.475,0.204,0.094],[1.512,0.172,0.08],[1.55,0.088,0.068],[1.62,0.056,0.056]];
+    // pecho, esternón y ombligo, apenas marcados con el color
+    R.forEach(([y,a,b],i)=>fila(N,y,t=>{const q=t*TAU,x=Math.sin(q),z=Math.cos(q),v=z>0.5?1-0.1*Math.exp(-Math.pow(x/0.13,2))-(i===2&&!F?0.08*(1-Math.abs(x)):0)+(i===3||i===4?0.04:0):1-(Math.abs(x)<0.15?0.1:0);C.push(v,v,v);return[x*a,y,z*b+(z>0&&(i===3||i===4)?0.012*(1-Math.abs(Math.abs(x)-0.5)*2):0)-0.004];}));
+    for(let i=0;i<R.length-1;i++)for(let j=0;j<N;j++){const b=i*(N+1)+j;ix.push(b,b+1,b+N+1,b+1,b+N+2,b+N+1);}}
+  else{const col=k==='collar'?['#2f6a8a','#b8402f','#d8b04a','#2f7a5a','#2f6a8a','#d8b04a']:['#e9dcc0','#f4ecd8','#e2d2ae'],N=28,n=col.length,cc=new THREE.Color();for(let i=0;i<n;i++)for(const e of[0,1]){const t=(i+e)/n;fila(N,0,u=>{const a=u*TAU;cc.set(col[i]);C.push(cc.r,cc.g,cc.b);if(k==='collar'){const r=0.075+t*0.115;return[Math.sin(a)*r*1.12,1.575-t*t*0.1-t*0.03-0.02*Math.cos(a)*t,Math.cos(a)*r*0.95+0.005];}return[Math.sin(a)*0.176,1.045-t*0.055,Math.cos(a)*0.138];});}
+    for(let i=0;i<n;i++)for(let j=0;j<N;j++){const b=i*2*(N+1)+j;ix.push(b,b+N+1,b+1,b+1,b+N+1,b+N+2);}
+    if(k==='cinto'){const b=P.length/3;for(let i=0;i<=5;i++)for(const s of[-1,1]){const t=i/5;P.push(s*(0.045+t*0.075),1.02-t*0.4,0.142+t*0.075);const v=0.86+0.14*(i%2);C.push(v,v*0.98,v*0.92);}for(let i=0;i<5;i++){const q=b+i*2;ix.push(q,q+2,q+1,q+1,q+2,q+3);}}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(ix);g.computeVertexNormals();return EGI[k]=g;}
+let EGI_M=null;
+function pelucaMesh(k,mat){const m=new THREE.Mesh(egiGeo(k),k==='m'||k==='f'?(mat.userData.dos||(mat.userData.dos=Object.assign(new THREE.MeshLambertMaterial({color:mat.color.clone(),vertexColors:true,side:THREE.DoubleSide})))):(EGI_M||(EGI_M=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}))));m.castShadow=k==='f';return m;}
 function makePersonGLB(c){
   const g=new THREE.Group(),hairC=c.hair||'#3b2a1e',skinC=c.skin||(c.glow?'#e9cba4':PSKIN[Math.floor(Math.random()*PSKIN.length)]);
   // exomis: túnica corta de trabajo con un hombro al aire; himOnly: solo el manto, sin quitón; cenefa en el bajo de algunos vestidos
   const exo=!!c.exomis,him=!!c.himOnly&&!c.female,border=c.border!==undefined?c.border:(!c.glow&&!c.soldier&&!c.toga&&!exo&&Math.random()<0.3?BORDER_C[Math.floor(Math.random()*BORDER_C.length)]:null);
-  const ro={cloth:personMat(c.chiton,'cloth',{bare:exo?'exo':him?'chest':null,skin:skinC,drape:him?(c.himation||c.chiton):null,border:him?null:border,by:(c.short||exo)?0.5:(c.female?0.02:0.05),clavus:c.clavus,pat:c.pattern,patC:c.pattern?(c.patC||c.himation||'#7a2a1e'):null}),
+  const ro={cloth:personMat(c.chiton,'cloth',{bare:exo?'exo':him?(c.faldellin?'kilt':'chest'):c.tirantes?'tir':null,skin:skinC,drape:him?(c.himation||c.chiton):null,border:him?null:border,by:(c.short||exo)?0.5:(c.female?0.02:0.05),clavus:c.clavus,pat:c.pattern,patC:c.pattern?(c.patC||c.himation||'#7a2a1e'):null}),
     drape:personMat(c.himation||c.chiton,'cloth',Object.assign(c.female&&border?{border,by:0.47}:{},c.praetexta&&c.toga?{praet:true}:{})),skin:c.glow?glowSkin(skinC,c.glow):personMat(skinC,'skin'),hair:personMat(hairC,'hair'),
     eye:lam(c.glow?'#2a3d6a':'#1a120c'),sandal:lam(c.glow?'#b8862f':'#5a3d26'),mask:lam(c.mask||'#efe5d4'),leaf:lam(c.leaf||ROLE_C.leaf)};
   Object.assign(ro,c.attrRoles||{});
@@ -105,9 +125,9 @@ function makePersonGLB(c){
   {const F=faceSpots();if(F.mat&&!c.mask&&!corinth)g.add(new THREE.Mesh(faceGeo('#'+new THREE.Color(c.beardC||hairC).multiplyScalar(0.55).getHexString(),!c.beard),F.mat));}
   if(c.soldier){add('P_lorica');add('P_galea');add('P_galea_crest');add('P_scutum');add('P_scutum_boss');if(c.soldier!=='nospear'){add('P_spear');add('P_spearhead');}}
   if(c.mask){add('P_mask');add('P_mask_hair',null,Object.assign({},ro,{hair:lam('#2a1a12')}));}
-  else{if(!corinth&&!c.soldier)add(c.female?'P_hair_f':'P_hair_m');if(c.beard)add('P_beard',null,Object.assign({},ro,{hair:lam(c.beardC||hairC)}));}
+  else{if(c.peluca)g.add(pelucaMesh(c.peluca,ro.hair));else if(!corinth&&!c.soldier)add(c.female?'P_hair_f':'P_hair_m');if(c.beard)add('P_beard',null,Object.assign({},ro,{hair:lam(c.beardC||hairC)}));}
   if(c.veil)add('P_veil',null,Object.assign({},ro,{drape:lam(c.veil===true?(c.himation||c.chiton):c.veil)}));
-  const arms=['l','r'].map(k=>{const a=glbPart('P_arm_'+k,ro);if(!(him||(exo&&k==='r'))){const s=glbPart('P_sleeve_'+k,ro);s.position.set(0,0,0);a.add(s);}g.add(a);return a;});
+  const arms=['l','r'].map(k=>{const a=glbPart('P_arm_'+k,ro);if(!(him||c.tirantes||(exo&&k==='r'))){const s=glbPart('P_sleeve_'+k,ro);s.position.set(0,0,0);a.add(s);}g.add(a);return a;});
   if(c.carry==='hydria'){add('P_hydria');add('P_hydria_band');}
   else if(c.carry==='amphora')add('P_amphora');
   else if(c.carry==='basket')add('P_basket',arms[1]);
@@ -120,6 +140,8 @@ function makePersonGLB(c){
   if(c.scale)g.scale.setScalar(c.scale);
   // complexión: unos más altos, otros más anchos (no en los niños ni en el propio jugador)
   else if(!c.noVary){const hf=0.95+Math.random()*0.09,wf=0.93+Math.random()*0.13;g.scale.set(wf,hf,wf);}
+  if(c.faldellin||c.tirantes){const t=new THREE.Mesh(egiGeo(c.female?'torsa':'torso'),ro.skin);t.castShadow=true;g.add(t);}
+  if(c.collar)g.add(pelucaMesh('collar'));if(c.faldellin)g.add(pelucaMesh('cinto'));
   dressExtras(g,c,ro);g.userData.arms=arms;
   return g;
 }

@@ -3355,6 +3355,15 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v555 · Una imagen más pareja (módulo 533; `?img6=0` lo apaga casi todo)
+- **Causa de fondo**: three.js r128 no da `cameraPosition` a los materiales Lambert (valía 0,0,0). La bruma de la lejanía (273), el reflejo de los charcos y el contraluz de las hojas medían la distancia al centro del mapa: en Tebas y en los destinos el suelo salía velado de gris. Se añade a `ShaderLib.lambert` en 036.
+- **Casas** (`imfPared`, 036): enlucido gastado con el adobe o el ladrillo a la vista, chorreones, zócalo pintado en algunas, suciedad al pie; en Tebas, ventanas altas y cabezas de viga. `userData.fa`: 1 enlucido, 2 zócalo, 3 casa de Tebas, 4 enlucido suelto.
+- **Suelo** (`imfMapa`): mapa de pisadas de 256 m (calles, puertas, rodadas). `imfPie`: tierra acumulada al pie de casas y troncos. Los charcos solo salen en llano.
+- **Árboles y matas**: copas de borde deshecho de cerca (`IMF_COPA`), troncos con raíz, `matojoGeo` para el monte bajo. `imfMatas`: matas, rocas y arbustos según la pendiente, en cinco pasos.
+- **Gente de Tebas** (`tebRopa`, 290t; `egiGeo`/`pelucaMesh`, 009): faldellín con el torso desnudo, vestido de lino de tirantes, pelucas y collar ancho.
+- **Luz** (`IMF_PAL`, `imfLuz`): una paleta por ciudad. **Fachadas** (`imfVida`): bancos, tinajas, leña, ropa tendida, escaleras, toldos y carros en una sola malla.
+- `tu casa` (039) lleva también el enlucido gastado. `herramientas/pruebas/tebas.js`: la prueba del regreso vacía el cordel, porque los dieciocho encargos ya dan los ocho nudos que desde la v554 permiten volver.
+
 ## v554 · Las seis medidas del análisis: llegada, cordel, poda, imagen de cerca y prueba con gente (30/12)
 El usuario pidió las seis («Hazlo todo»). Cuatro módulos nuevos, comunes a los tres modos (y en `fuente/tebas/modulos.txt`):
 - **529 La llegada** (`?llg=0`): primeros minutos con una sola voz. Se llevan tu bolsa, corres, trepas a tres cajas, eliges qué hacer con quien la cogió y llegas a tu paisano, que te da un cordel con doce nudos y un objeto (palanca o cuerda) con un rincón señalado. Estado `state.lleg`. Prueba: `llgBot(true,'pan')`, `llgReport()`.

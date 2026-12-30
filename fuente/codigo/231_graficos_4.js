@@ -39,7 +39,7 @@ function g4Veg(){if(G4.done.veg||typeof chunked!=='function'||typeof terrainH!==
   // escarpes de la Acrópolis
   if(MODE!=='roma'&&typeof ACRO!=='undefined'){for(let i=0;i<260;i++){const a=i/260*TAU,j=g4R(i,7),rx=ACRO.rx*(1.02+j*0.18),rz=ACRO.rz*(1.02+j*0.18),x=ACRO.x+Math.cos(a)*rx,z=ACRO.z+Math.sin(a)*rz,y=terrainH(x,z);
       E.set(j*2,a,j);Q.setFromEuler(E);const sc=3+j*5;S.set(sc,sc*1.6,sc*0.9);M.compose(V.set(x,y-sc*0.4,z),Q,S);cliff.push({m:M.clone(),c:new THREE.Color().setHSL(0.09,0.14,0.5+j*0.12)});}}
-  const mS=new THREE.MeshLambertMaterial({color:0xffffff}),mR=new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true});
+  const mS=IMF.on&&typeof whiteRole==='function'?whiteRole('foliage'):new THREE.MeshLambertMaterial({color:0xffffff}),mR=new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true});
   if(shrub.length)chunked(new THREE.IcosahedronGeometry(0.9,0),mS,shrub,{veg:true,shadow:false});
   G4.rockL=rock;G4.cliffL=cliff;   // las rocas se ponen con los modelos escaneados (233), no con poliedros
   if(olive.length){const tg=new THREE.CylinderGeometry(0.12,0.2,2.2,5);tg.translate(0,1.1,0);const cg=new THREE.IcosahedronGeometry(1.5,0);cg.scale(1.3,0.8,1.3);cg.translate(0,2.7,0);

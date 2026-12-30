@@ -78,7 +78,7 @@ function housesGLB(list){
   const G={H_gra:[],H_grb:[],H_grc:[]};
   for(const hs of list){const v=hs.two?'H_grb':(hs.w<11.5&&hs.d<11.5?'H_grc':'H_gra'),B=v==='H_grc'?[9,9]:[12,11];
     G[v].push({x:hs.x,y:hs.gy,z:hs.z,a:hs.a,sx:hs.w/B[0],sy:hs.h/3.6,sz:hs.d/B[1],cw:new THREE.Color(pick(walls)),cr:new THREE.Color(pick(roofs))});
-    addBox(hs.x,hs.z,hs.w,hs.d,hs.a);footprints.push({x:hs.x,z:hs.z,w:hs.w,d:hs.d,a:hs.a,c:'#b8a280',house:true});
+    addBox(hs.x,hs.z,hs.w,hs.d,hs.a);footprints.push({x:hs.x,z:hs.z,w:hs.w,d:hs.d,a:hs.a,c:'#b8a280',house:true,h:hs.h});
     if(R()<0.07)TORCH_SPOTS.push(toW(hs.w*0.15+2,hs.d/2+0.9,hs.x,hs.z,hs.a));
     if(R()<0.05){const hp=toW(hs.w*0.15-0.4,hs.d/2+0.6,hs.x,hs.z,hs.a);herm(hp[0],hp[1],hs.a);}}
   for(const k in G)placeModules(k,G[k],{far:1500});
