@@ -3355,6 +3355,9 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v550 (2026-12-30): tu cuerpo en tercera persona en Tebas
+El arranque de Tebas (`900t`) no llamaba a `buildAvatar`, así que con V no se veía a nadie. Ahora se construye, y `528t_cuerpo.js` lo rehace cuando cambia `playerLook` (al cargar partida, al presentarte o al conseguir ropa de lino). Los objetos de la barra van en la mano también en tercera persona. No cambia nada en Atenas ni en Roma.
+
 ## v549 (2026-12-30): los objetos en Tebas (tanda 4 de los objetos)
 Módulo propio `fuente/tebas/527t_objetos.js`. Prefijo `tob`, `state.hb`, `state.uso`, `state.abr`, `?uso=0`, `?abr=0`. El motor de 087, 201, 524 y 525 se copia función a función con las líneas `copiar:` de `modulos.txt`: si se cambia allí, cambia aquí; las tablas y los textos son propios.
 - **Once objetos:** antorcha, odre, pan, bastón arrojadizo, paleta, udyat, espejo, sistro, sandalias, palanca y cuerda. Mindis da el odre y dos panes a los 14 s (y entonces sale la barra); los demás están en cestas con luz (`TOB_DA`). El amuleto y las sandalias del trueque también valen. R usa, 1-9 y rueda eligen, I o el botón de la barra abre el zurrón.

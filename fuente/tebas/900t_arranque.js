@@ -38,7 +38,7 @@ function tebArranca(){
 function tebMundo(){ldShipShow();ldShipSet(0.02);setTimeout(()=>loadModels(()=>{ldShipSet(0.05);
   ldRun(bwSteps().concat([
     ['sello',()=>{scene.traverse(o=>{if(o.isInstancedMesh&&!o.userData.chunk)o.frustumCulled=false;});SEALED=sealFootprints();}],
-    ['buildHandTorch',()=>{buildHandTorch();}],['buildBirds',()=>{buildBirds();}],['waterSetup',()=>{waterSetup();}],['swSetup',()=>{swSetup();}],['sw2Setup',()=>{sw2Setup();}],['bpSetup',()=>{bpSetup();}]]),
+    ['buildAvatar',()=>{buildAvatar();}],['buildHandTorch',()=>{buildHandTorch();}],['buildBirds',()=>{buildBirds();}],['waterSetup',()=>{waterSetup();}],['swSetup',()=>{swSetup();}],['sw2Setup',()=>{sw2Setup();}],['bpSetup',()=>{bpSetup();}]]),
    err=>{console.error(err);ldShipFail();$('loadmsg').textContent='Algo falló al construir la ciudad: '+err.message;},()=>{
     setTimeout(()=>{try{rfSetup();}catch(e){console.warn('rfSetup',e);}},1500);
     signObjs.forEach(s=>{if(state.places.includes(s.data.id))s.mk.visible=false;});
