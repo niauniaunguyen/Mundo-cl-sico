@@ -21,7 +21,8 @@ function x3Sea(){if(typeof SEA==='undefined'||!SEA||!SEA.material||!SEA.material
     'vec2 huv2=(vWP.xz-uHgtB.xy)/uHgtB.z;float ins2=step(0.0,huv2.x)*step(huv2.x,1.0)*step(0.0,huv2.y)*step(huv2.y,1.0)*uHgtB.w;float dep2=vWP.y-texture2D(uHgt,clamp(huv2,0.0,1.0)).r;float brk=ins2*smoothstep(0.75,1.0,sin(dep2*2.2-uT*1.1))*(1.0-smoothstep(0.6,3.5,dep2))*smoothstep(0.05,0.4,dep2);gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(0.95,0.97,0.97),brk*(0.35+0.35*uWc));}\n#include <fog_fragment>');};
   m.needsUpdate=true;}
 // ---------------------------------------------------------------- X3 suelo mojado
-function x3Wet(){if(typeof TERR_U==='undefined'||!TERR_U.uWet)return;const now=(state.day||1)*24+clock.h;if((WXS.rain||0)>0.15)X3.wetH=now;
+function x3Wet(){if(typeof TERR_U==='undefined'||!TERR_U.uWet)return;const now=(state.day||1)*24+clock.h;if((WXS.rain||0)>0.15)X3.wetH=now;else if(X3.wetH>now)X3.wetH=now-24;   // (v566) el reloj ha vuelto atrás (prueba de rendimiento, otra partida, otra época): suelo seco. Antes «quedaba más que mojado» y el terreno se volvía negro
+ 
   const w=(WXS.rain||0)>0.15?Math.min(1,(WXS.rain||0)*1.4):Math.max(0,1-(now-X3.wetH)/5);const inside=typeof INT2!=='undefined'&&INT2.in;TERR_U.uWet.value=inside?0:w*(gqOn('medio')?1:0.6);
   if(scene.fog)TERR_U.uWetSky.value.copy(scene.fog.color).lerp(X3W,0.15);}
 const X3W=new THREE.Color(1,1,1);

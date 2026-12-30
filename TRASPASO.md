@@ -3355,6 +3355,10 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v566 (30/12) — El suelo negro con manchas claras
+
+Salió en otra foto del usuario, volando a 250 m durante la prueba de rendimiento. `x3Wet` (217) seca el suelo según las horas desde la última lluvia (`X3.wetH`). Si el reloj volvía atrás (la prueba cambia la hora; también al cargar otra partida), salía un número negativo, la humedad pasaba de 1 y el terreno se multiplicaba por casi cero: negro, con los charcos como manchas claras. Ahora, si la última lluvia queda en el futuro, el suelo se da por seco. No cambia los FPS: el sombreado hace el mismo trabajo.
+
 ## v565 (30/12) — Las rocas de la Acrópolis, la Prómacos y la Historia de Tebas en catalán e inglés
 
 Los dos fallos gráficos salieron de la foto que mandó el usuario desde el mini-PC.
