@@ -240,7 +240,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `230_jugabilidad_5.js` | 100 | JUGABILIDAD (5): música, trofeos, acertijos, compañía, giros y sesión de clase (22/11) |
 | `231_graficos_4.js` | 136 | GRÁFICOS (4): las diez propuestas del 22/11 |
 | `232_lo_que_faltaba.js` | 68 | LO QUE FALTABA (22/11): aves de Blender, casa habitada y color calibrado |
-| `233_correcciones_video_21_11_b.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11), SEGUNDA PARTE: el mundo y la gente |
+| `233_correcciones_video_21_11_b.js` | 94 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11), SEGUNDA PARTE: el mundo y la gente |
 | `234_propuestas_p7_p10.js` | 112 | PROPUESTAS P7-P10 (22/11): arquitectura de detalle (2), procesiones, talleres de fuentes y la Atenas romana |
 | `235_jugabilidad_6.js` | 119 | JUGABILIDAD (6): diez propuestas más (22/11) |
 | `236_graficos_5.js` | 102 | GRÁFICOS (5): cielo de noche, aves según la estación, luz baja, sombrillas, grafitos y pétalos |
@@ -318,7 +318,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `308_modelos_al_dia.js` | 54 | NADIE CON LA FIGURA ANTIGUA DE CERCA (29/11) |
 | `309_chromebook_2.js` | 90 | CHROMEBOOKS, SEGUNDA RONDA (29/11) |
 | `310_esparta_pausanias.js` | 60 | ESPARTA: LO QUE FALTABA, CON PAUSANIAS (29/11) |
-| `311_chromebook_3.js` | 90 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
+| `311_chromebook_3.js` | 96 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
 | `312_mapas_fieles.js` | 166 | MAPAS FIELES: KIT Y PRIMERA TANDA (30/11)<br>PRIMERA TANDA: modo Atenas (386 a.C.) |
 | `313_mapas_fieles_2.js` | 74 | MAPAS FIELES: SEGUNDA TANDA (30/11, modo Atenas) |
 | `314_mapas_fieles_3.js` | 95 | MAPAS FIELES: TERCERA TANDA (30/11, modo Atenas) |

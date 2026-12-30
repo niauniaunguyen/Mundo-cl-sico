@@ -63,9 +63,13 @@ function v21Trees(){if(V21B.done.trees)return;V21B.done.trees=1;const M=new THRE
   for(const c of CHUNKS){const im=c.im;if(!im.userData.veg)continue;let ch=false;for(let i=0;i<im.count;i++){im.getMatrixAt(i,M);P.setFromMatrixPosition(M);if(M.elements[0]===0&&M.elements[5]===0)continue;
       if(v21Slope(P.x,P.z)>1.15){im.setMatrixAt(i,Z);ch=true;n++;}}if(ch)im.instanceMatrix.needsUpdate=true;}V21B.trees=n;}
 // ---- D4: rocas escaneadas para lo nuevo (escarpes, laderas, cuevas)
+// (v565) la roca no asoma por encima del borde del escarpe: desde arriba (la explanada de la Acrópolis) se veía por detrás, y son láminas
+// escaneadas, abiertas por esa cara: parecían tablones y esquirlas negras. Se baja hasta el punto más alto del suelo que tiene alrededor.
+function v21Below(G,P,S){if(!G.boundingBox)G.computeBoundingBox();let h=-1e9;for(let a=0;a<8;a++)for(const r of[5,11])h=Math.max(h,terrainH(P.x+Math.cos(a*0.785)*r,P.z+Math.sin(a*0.785)*r));
+  const top=P.y+G.boundingBox.max.y*S.y;if(top>h-0.2){P.y-=top-h+0.2;V21B.low=(V21B.low||0)+1;}}
 function v21RockMesh(items,names,isCliff){if(!items.length||!RK.tpl)return 0;const N=names.filter(k=>RK.tpl[k]);if(!N.length)return 0;const per={};
   const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3();
-  items.forEach((it,i)=>{const k=N[i%N.length],T=RK.tpl[k];it.m.decompose(P,Q,S);const k2=1/(T.max||1);S.multiplyScalar(k2*(isCliff?1.6:1.4));M.compose(P,Q,S);(per[k]||(per[k]=[])).push({m:M.clone(),c:it.c||new THREE.Color().setHSL(MODE==='roma'?0.08:0.09,MODE==='roma'?0.2:0.1,0.62+hash(P.x,P.z)*0.12)});   /* sin color, la instancia salía negra (23/11) */});
+  items.forEach((it,i)=>{const k=N[i%N.length],T=RK.tpl[k];it.m.decompose(P,Q,S);const k2=1/(T.max||1);S.multiplyScalar(k2*(isCliff?1.6:1.4));if(isCliff)v21Below(T.g,P,S);M.compose(P,Q,S);(per[k]||(per[k]=[])).push({m:M.clone(),c:it.c||new THREE.Color().setHSL(MODE==='roma'?0.08:0.09,MODE==='roma'?0.2:0.1,0.62+hash(P.x,P.z)*0.12)});   /* sin color, la instancia salía negra (23/11) */});
   for(const k in per)chunked(RK.tpl[k].g,RK.tpl[k].m,per[k],{shadow:true,receive:true});return items.length;}
 function v21Rocks(){if(V21B.done.rocks)return;if(typeof RK==='undefined')return;if(!RK.tpl){try{rkLoad();}catch(e){}return;}V21B.done.rocks=1;
   const cl=(typeof G4!=='undefined'&&G4.cliffL)||[],rk=(typeof G4!=='undefined'&&G4.rockL)||[],city=v21CityCliffs();

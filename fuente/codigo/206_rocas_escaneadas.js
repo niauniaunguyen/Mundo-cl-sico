@@ -14,7 +14,7 @@ function rkLoad(){if(RK.loading||typeof bpBytes!=='function'||!THREE.GLTFLoader)
   bpBytes('glbrk').then(buf=>{if(!buf)return;new THREE.GLTFLoader().parse(buf,'',gl=>{const T={};gl.scene.updateMatrixWorld(true);
     gl.scene.traverse(o=>{if(!o.isMesh||!/^RK_/.test(o.name))return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);g.computeBoundingBox();const b=g.boundingBox,s=new THREE.Vector3();b.getSize(s);
       const sm=o.material,m=new THREE.MeshPhongMaterial({map:sm.map||null,normalMap:sm.normalMap||null,shininess:4,specular:new THREE.Color('#1a1a1a'),color:new THREE.Color('#f2ece2')});
-      if(m.normalMap)m.normalScale=new THREE.Vector2(1,-1);const nm=o.name.replace(/\.\d+$/,'');T[nm]={g,m,size:s,max:Math.max(s.x,s.y,s.z)};});
+      if(m.normalMap)m.normalScale=new THREE.Vector2(1,-1);m.userData.roca=1;/* 311: de lejos, su forma y no una caja */const nm=o.name.replace(/\.\d+$/,'');T[nm]={g,m,size:s,max:Math.max(s.x,s.y,s.z)};});
     if(!Object.keys(T).length)return;RK.tpl=T;for(const k in T){const n=k===RK_CLIFF[0]||RK_CLIFF.includes(k)||RK_PARED.includes(k)?RK.CMX:RK.MX,im=new THREE.InstancedMesh(T[k].g,T[k].m,n);im.count=0;im.frustumCulled=false;im.castShadow=true;im.receiveShadow=true;
       im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(n*3),3);scene.add(im);RK.ims[k]=im;}
     GD.cx=1e9;RK.cx=1e9;},e=>console.warn('rocas',e));}).catch(e=>console.warn('rocas',e));}

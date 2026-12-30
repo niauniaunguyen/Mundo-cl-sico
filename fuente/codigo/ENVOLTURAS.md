@@ -26,10 +26,10 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `defineRomaDests` | `028_roma.js` | 11 | `467`:61 · `468`:51 · `470`:60 · `473`:40 · `475`:49 · `476`:53 · `479`:79 · `487`:45 · `488`:50 · `489`:51 · `499`:43 |
 | `accMenu` | `099_para_aprender_y_ensenar.js` | 10 | `148`:150 · `151`:78 · `180`:60 · `189`:34 · `191`:14 · `200`:58 · `274`:83 · `279`:98 · `386`:21 · `430`:33 |
 | `sail` | `016_viajes_en_barco.js` | 10 | `090`:99 · `091`:35 · `099`:113 · `151`:59 · `257`:35 · `260`:81 · `271`:55 · `421`:10 · `498`:81 · `501`:166 |
-| `bpMake` | `184_personajes_blender.js` | 9 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:79 · `233`:81 · `269`:40 · `308`:50 |
+| `bpMake` | `184_personajes_blender.js` | 9 | `186`:68 · `196`:42 · `214`:66 · `218`:17 · `221`:55 · `233`:83 · `233`:85 · `269`:40 · `308`:50 |
 | `dzReport` | `151_diez_ideas.js` | 9 | `154`:17 · `158`:43 · `162`:10 · `166`:44 · `169`:18 · `180`:27 · `192`:62 · `428`:105 · `510`:139 |
 | `renderOpts` | `015_dialogo.js` | 9 | `151`:23 · `166`:27 · `170`:37 · `175`:45 · `175`:79 · `335`:139 · `437`:86 · `507`:313 · `530`:65 |
-| `bpKind` | `184_personajes_blender.js` | 8 | `196`:16 · `196`:41 · `196`:69 · `218`:11 · `233`:80 · `308`:41 · `322`:14 · `339`:84 |
+| `bpKind` | `184_personajes_blender.js` | 8 | `196`:16 · `196`:41 · `196`:69 · `218`:11 · `233`:84 · `308`:41 · `322`:14 · `339`:84 |
 | `placeCamera` | `040_caballo.js` | 8 | `227`:117 · `337`:153 · `338`:43 · `414`:121 · `439`:145 · `440`:98 · `502`:67 · `523`:234 |
 | `readSign` | `015_dialogo.js` | 8 | `190`:53 · `192`:57 · `202`:62 · `492`:32 · `493`:29 · `494`:80 · `495`:82 · `497`:111 |
 | `interact` | `042_entrada.js` | 7 | `127`:138 · `168`:44 · `175`:64 · `248`:18 · `271`:20 · `338`:40 · `497`:110 |
@@ -115,7 +115,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `swAction` | `105_mar_abierto.js` | 3 | `106`:93 · `288`:266 · `289`:174 |
 | `swTick` | `105_mar_abierto.js` | 3 | `106`:100 · `288`:264 · `289`:171 |
 | `temple` | `008_edificios.js` | 3 | `234`:24 · `272`:52 · `436`:43 |
-| `terrainH` | `001_terreno.js` | 3 | `233`:88 · `514`:46 · `900`:309 |
+| `terrainH` | `001_terreno.js` | 3 | `233`:92 · `514`:46 · `900`:309 |
 | `treesGLB` | `005_modelos_de_blender.js` | 3 | `126`:11 · `155`:23 · `440`:101 |
 | `trPrice` | `099_para_aprender_y_ensenar.js` | 3 | `211`:52 · `257`:20 · `271`:16 |
 | `tutStart` | `049_discipulos.js` | 3 | `157`:88 · `227`:152 · `529`:96 |
@@ -272,7 +272,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `buildWorld` | `011_construccion_del_mundo.js` | 1 | `900`:403 |
 | `c21Rocks` | `218_correcciones_video_21_11.js` | 1 | `406`:15 |
 | `casaTravel` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `445`:139 |
-| `cb3Report` | `311_chromebook_3.js` | 1 | `311`:89 |
+| `cb3Report` | `311_chromebook_3.js` | 1 | `311`:95 |
 | `circStart` | `175_actividades_dinamicas.js` | 1 | `523`:235 |
 | `clsEnd` | `414_modo_clase.js` | 1 | `428`:41 |
 | `clsScene` | `414_modo_clase.js` | 1 | `510`:32 |
@@ -379,7 +379,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `inf2In` | `275_inframundo_2.js` | 1 | `295`:328 |
 | `infBuild` | `072_misiones_finales_de_las_cualidades.js` | 1 | `085`:49 |
 | `infTalk` | `255_inframundo.js` | 1 | `298`:64 |
-| `int2Door` | `204_puertas_a_interiores.js` | 1 | `233`:74 |
+| `int2Door` | `204_puertas_a_interiores.js` | 1 | `233`:78 |
 | `int2Fade` | `204_puertas_a_interiores.js` | 1 | `336`:87 |
 | `int2Setup` | `204_puertas_a_interiores.js` | 1 | `208`:17 |
 | `introStep1` | `147_presentacion.js` | 1 | `516`:32 |

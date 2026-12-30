@@ -4879,3 +4879,3967 @@ third
 cuarto
 quart
 fourth
+
+@a71ab8c8
+=
+=
+
+@964f68e9
+=
+=
+
+@722b3aab
+=
+=
+
+@abd80ff1
+B. Kemp, Ancient Egypt: Anatomy of a Civilization (2a ed., 2006)
+B. Kemp, Ancient Egypt: Anatomy of a Civilization (2nd ed., 2006)
+
+@06c7c44d
+=
+=
+
+@87ed4db2
+El canal de Karnak
+The Karnak canal
+
+@aab38485
+Temple de Montu
+Temple of Montu
+
+@1470ab22
+Temple de Karnak
+Temple of Karnak
+
+@06acb418
+Temple de Karnak, eix sud
+Temple of Karnak, southern axis
+
+@e7dc442d
+Karnak, la casa d'Amon
+Karnak, the house of Amun
+
+@00e2fe35
+"Ipet-sut, «el més selecte dels llocs»: la casa d'Amon-Ra, el rei dels déus. Fa més de set-cents anys que cada rei hi afegeix un piló, un pati, una sala o un obelisc. Un piló són dues torres amb una porta al mig: recorden les dues muntanyes entre les quals surt el sol. Als màstils onegen banderes de tela. Amon és amo de camps, ramats, vaixells i tallers a tot Egipte, i aquí hi treballen milers de persones.\nAl joc es pot entrar fins al fons. De veritat, un foraster s'hauria quedat fora, al pati, i només uns pocs sacerdots arribaven al santuari."
+"Ipet-sut, “the most select of places”: the house of Amun-Ra, king of the gods. For more than seven hundred years every king has added a pylon, a courtyard, a hall or an obelisk. A pylon is two towers with a gate between them: they recall the two mountains the sun rises between. Cloth banners wave on the masts. Amun owns fields, herds, ships and workshops all over Egypt, and thousands of people work here.\nIn the game you can go all the way in. In reality a stranger would have stayed outside, in the courtyard, and only a few priests ever reached the sanctuary."
+
+@c3dfd2f7
+Papir Harris I (regnat de Ramsès III): els béns d'Amon, un segle després
+Papyrus Harris I (reign of Ramesses III): the possessions of Amun, a century later
+
+@98fd5b29
+El segon piló és la façana aquest any. El primer, el que es veu avui, l'aixecarà Nectanebo I gairebé nou-cents anys després.
+The second pylon is the front of the temple this year. The first, the one seen today, will be built by Nectanebo I almost nine hundred years later.
+
+@5caf48a8
+La sala de les 134 columnes
+The hall of the 134 columns
+
+@10ca6801
+Un bosc de pedra: cent trenta-quatre columnes en forma de papir, en una sala de 102 × 53 m. Les dotze del centre fan uns vint-i-un metres i tenen la flor oberta; les altres, la poncella tancada, perquè allà gairebé no hi arriba la llum. Representa el pantà d'on va néixer el món. La va aixecar Seti, el pare del rei, i Ramsès n'ha acabat la decoració: els relleus de Seti sobresurten de la paret; els de Ramsès estan enfonsats en la pedra. Tot està pintat de blau, vermell, verd i groc.
+A forest of stone: a hundred and thirty-four columns shaped like papyrus, in a hall of 102 × 53 m. The twelve in the centre are some twenty-one metres high and their flowers are open; the others are closed buds, because hardly any light gets there. It stands for the marsh the world was born from. Seti, the king's father, built it, and Ramesses has finished decorating it: Seti's reliefs stand out from the wall; Ramesses' are sunk into the stone. Everything is painted blue, red, green and yellow.
+
+@69098098
+P. Brand i W. Murnane, The Great Hypostyle Hall Project (Universitat de Memphis)
+P. Brand and W. Murnane, The Great Hypostyle Hall Project (University of Memphis)
+
+@7c8e0616
+L'alçada de les columnes laterals es dona entre 12 i 15 m segons si es compta o no el capitell.
+The height of the side columns is given as 12 to 15 m, depending on whether the capital is counted.
+
+@c4f7b5ba
+Els obeliscs
+The obelisks
+
+@91322d75
+Agulles de granit rosa d'Assuan, d'una sola peça, amb la punta folrada d'electre, or barrejat amb plata, perquè brillin amb el primer raig de sol. Els més alts, de gairebé trenta metres, són els de Hatshepsut, una reina que va governar com a faraó fa més de dos-cents anys. A la base explica que van trigar set mesos a treure'ls de la pedrera. El seu successor, Tutmosis III, els va envoltar amb un mur i va fer esborrar el nom d'ella de molts llocs. Els qui copien les llistes de reis tampoc no l'anomenen.
+Needles of pink granite from Aswan, each a single piece, their tips sheathed in electrum, gold mixed with silver, so that they shine with the first ray of the sun. The tallest, almost thirty metres high, belong to Hatshepsut, a queen who ruled as pharaoh more than two hundred years ago. On the base she tells that it took seven months to get them out of the quarry. Her successor, Thutmose III, surrounded them with a wall and had her name erased in many places. Those who copy the lists of kings don't mention her either.
+
+@eb405e64
+Inscripció de la base de l'obelisc de Hatshepsut (Urkunden IV 356-369)
+Inscription on the base of Hatshepsut's obelisk (Urkunden IV 356-369)
+
+@2757c9fe
+El mur que tapava els obeliscs no està representat, perquè es vegin. La reina falta a la llista d'Abidos, de Seti I.
+The wall that hid the obelisks isn't shown, so that they can be seen. The queen is missing from Seti I's list at Abydos.
+
+@d2993201
+La casa del déu
+The house of the god
+
+@55c791ed
+A la capella de granit reposa la barca d'Amon, i al darrere, en un armari de pedra, la seva estàtua. Cada matí, un sacerdot trenca el segell, obre les portes, desperta el déu amb un himne, el renta, el vesteix amb lli net i li ofereix menjar. És el rei qui ho hauria de fer a tots els temples; com que no pot, ho fan els sacerdots en nom seu. Després, el menjar es reparteix entre ells: el déu ja n'ha pres el que volia.
+The boat of Amun rests in the granite chapel, and behind it, in a stone cabinet, his statue. Every morning a priest breaks the seal, opens the doors, wakes the god with a hymn, washes him, dresses him in clean linen and offers him food. It's the king who ought to do this in every temple; as he can't, the priests do it in his name. Afterwards they share out the food: the god has already taken what he wanted.
+
+@39ba47a4
+Ritual diari d'Amon (papir Berlín 3055, cap al segle X aC)
+Daily ritual of Amun (Papyrus Berlin 3055, around the 10th century BC)
+
+@e2c7d880
+La capella de granit que es visita avui és de Filip Arrideu (cap al 320 aC); va substituir la de Tutmosis III.
+The granite chapel visitors see today was built for Philip Arrhidaeus (around 320 BC); it replaced Thutmose III's.
+
+@c70528e5
+El jardí de pedra de Tutmosis
+Thutmose's garden of stone
+
+@fdfb31db
+Tutmosis III va fer construir aquesta sala de festes amb columnes que imiten els pals d'una tenda de campanya, com les que va fer servir a les guerres de Síria. En una cambra del fons va fer tallar les plantes i els animals que hi havia vist: lliris, magranes, vedells, agrons, i alguns de tan estranys que ningú no sap què són. També hi ha una llista amb els seus avantpassats, els reis d'abans.
+Thutmose III had this festival hall built with columns that imitate tent poles, like the ones he used in his wars in Syria. In a room at the back he had the plants and animals he'd seen there carved on the walls: lilies, pomegranates, calves, herons, and some so strange that nobody knows what they are. There's also a list of his ancestors, the kings of old.
+
+@ba3b1e2d
+=
+=
+
+@bbb1da8f
+La llista de reis de l'Akh-menu és avui al Louvre.
+The Akh-menu king list is now in the Louvre.
+
+@bf95c5a4
+L'Amon que escolta
+The Amun who listens
+
+@64fded41
+A l'esquena del gran temple, per on surt el sol, hi ha un lloc per a qui no pot entrar: la gent ve a parlar amb «Amon que escolta les pregàries». Demanen salut, un fill, un judici just. Molts deixen una pedra amb orelles tallades, perquè el déu hi senti bé. L'obelisc que s'aixeca aquí tot sol, sense parella, fa més de trenta metres. Un foraster també pot pregar.
+At the back of the great temple, where the sun rises, there's a place for those who can't go in: people come to speak with “Amun who hears prayers”. They ask for health, a child, a fair trial. Many leave a stone carved with ears, so that the god can hear well. The obelisk that stands here alone, without a partner, is more than thirty metres high. A stranger may pray too.
+
+@0e8d1c1e
+=
+=
+
+@409d0959
+L'obelisc és avui a Roma, a la plaça de Sant Joan del Laterà: és el més alt que es conserva. Els anys següents, Ramsès II ampliarà aquí un temple per a les pregàries.
+The obelisk is now in Rome, in the square of St John Lateran: it's the tallest one surviving. In the following years Ramesses II will enlarge a temple for prayers here.
+
+@301319f5
+El llac sagrat
+The sacred lake
+
+@955ee5b8
+Un estany de pedra de 120 × 77 m; l'omple l'aigua del Nil, que es filtra per sota terra. Els sacerdots s'hi renten abans de cada ritu, de dia i de nit. També s'afaiten tot el cos, s'esbandeixen la boca amb natró i només vesteixen lli: res de llana. «Sacerdot pur», uab, s'escriu amb un home i un raig d'aigua.
+A stone pool of 120 × 77 m, filled by water from the Nile that seeps in underground. The priests wash here before every rite, by day and by night. They also shave their whole bodies, rinse their mouths with natron and wear nothing but linen: no wool. “Pure priest”, wab, is written with a man and a jet of water.
+
+@0a5a1f94
+Heròdot II 37 (cap al 430 aC) ho explicarà gairebé igual
+Herodotus II 37 (around 430 BC) will tell it in much the same way
+
+@700e4e0d
+Els graners d'Amon
+The granaries of Amun
+
+@cbe41b29
+Torres rodones de tova, com ruscos. El gra s'hi tira per dalt i se'n treu per una porteta de baix. Un escriba compta els sacs que pugen i un altre els que baixen: si no quadra, algú ho haurà d'explicar. Amb aquest gra es paga els qui treballen per al déu, perquè a Egipte no hi ha monedes: el sou és pa, cervesa i cereal.
+Round mud-brick towers, like beehives. Grain is poured in at the top and taken out through a little door at the bottom. One scribe counts the sacks going up and another the sacks coming down: if they don't match, someone will have to explain why. This grain pays those who work for the god, because there are no coins in Egypt: wages are bread, beer and grain.
+
+@f054dfbd
+Els graners de Karnak en aquest lloc exacte són una suposició; la forma surt de les pintures de les tombes i d'altres temples.
+The granaries of Karnak on this exact spot are a guess; their shape comes from tomb paintings and other temples.
+
+@1b24f15c
+El camí del sud
+The southern road
+
+@b74f345f
+Karnak té dues entrades. Aquesta, amb quatre pilons seguits, surt cap al temple de Mut, l'esposa d'Amon, i cap a Luxor. L'últim piló el va aixecar Horemheb, un general que va arribar a rei. Està farcit de blocs d'un temple que va fer desmuntar: el d'Akhenaton, el rei que fa un segle va tancar les cases dels déus i va adorar només el disc del sol. D'ell se'n parla poc; quan cal, en diuen «l'enemic d'Akhetaton».
+Karnak has two entrances. This one, with four pylons in a row, leads to the temple of Mut, Amun's wife, and to Luxor. The last pylon was built by Horemheb, a general who became king. It's filled with blocks from a temple he had taken down: that of Akhenaten, the king who a century ago closed the houses of the gods and worshipped only the disc of the sun. People say little about him; when they have to, they call him “the enemy of Akhetaten”.
+
+@192a4de9
+Inscripció de Mes, a Saqqara (regnat de Ramsès II): «l'enemic d'Akhetaton»
+Inscription of Mes, at Saqqara (reign of Ramesses II): “the enemy of Akhetaten”
+
+@5142eb73
+Els blocs, anomenats talatat, es van trobar dins dels pilons segon, novè i desè.
+The blocks, known as talatat, were found inside the second, ninth and tenth pylons.
+
+@323442a3
+El temple de Montu
+The temple of Montu
+
+@bbc30b56
+Montu té cap de falcó i porta dues plomes altes. Era el déu de Tebes abans que Amon es fes tan gran, i és el qui acompanya el rei a la guerra. Aquest temple el va construir Amenhotep III.
+Montu has a falcon's head and wears two tall plumes. He was the god of Thebes before Amun grew so great, and he's the one who goes with the king to war. Amenhotep III built this temple.
+
+@8205b073
+Temple de Mut
+Temple of Mut
+
+@7ecb335e
+Temple de Luxor
+Temple of Luxor
+
+@c225215c
+El marrà és l'animal d'Amon. Aquestes esfinxs amb cos de lleó i cap de marrà guarden el camí entre la casa d'Amon i la de la seva esposa, i cadascuna protegeix entre les potes una figura petita del rei.
+The ram is Amun's animal. These sphinxes with a lion's body and a ram's head guard the road between Amun's house and his wife's, and each one shelters a small figure of the king between its paws.
+
+@313b194c
+La casa de Mut
+The house of Mut
+
+@08085f04
+Mut, «la mare», és l'esposa d'Amon. El seu nom s'escriu amb un voltor. L'aigua envolta el temple per tres costats, com una mitja lluna: és el llac Isheru. Al pati hi ha moltes estàtues de pedra negra de Sekhmet, la deessa amb cap de lleona, que porta les malalties i també les cura. Les va fer fer a centenars Amenhotep III, i cada dia es prega a una perquè estigui tranquil·la.
+Mut, “the mother”, is Amun's wife. Her name is written with a vulture. Water surrounds the temple on three sides, like a crescent moon: it's the lake of Isheru. The courtyard is full of black stone statues of Sekhmet, the goddess with the head of a lioness, who brings diseases and also cures them. Amenhotep III had them made by the hundred, and each day people pray to one of them to keep her calm.
+
+@8bc31f84
+Es calcula que hi va haver més de set-centes estàtues de Sekhmet. Moltes potser van estar primer al temple d'Amenhotep III, a la riba oest.
+It's estimated that there were more than seven hundred statues of Sekhmet. Many may have stood first in Amenhotep III's temple on the west bank.
+
+@0254c9f3
+El camí de la processó
+The processional way
+
+@e016524d
+Un cop l'any, a la inundació, Amon surt de Karnak i viatja a Luxor. Va dins d'una barca daurada que porten els sacerdots a les espatlles, tapat perquè ningú no el vegi. En aquestes capelles la barca descansa. És la festa d'Opet: dura unes tres setmanes i hi ha pa i cervesa per a tothom. La gent aprofita per fer preguntes al déu: si la barca s'inclina endavant, és que sí.
+Once a year, during the flood, Amun leaves Karnak and travels to Luxor. He rides inside a golden boat that the priests carry on their shoulders, covered so that nobody can see him. The boat rests in these chapels. It's the festival of Opet: it lasts about three weeks and there's bread and beer for everyone. People take the chance to ask the god questions: if the boat leans forward, the answer is yes.
+
+@d61e805f
+Relleus d'Opet a la columnata de Luxor (regnat de Tutankamon)
+Opet reliefs in the Luxor colonnade (reign of Tutankhamun)
+
+@095409a6
+Amb Tutmosis III la festa durava 11 dies; amb Ramsès III, 27. Al joc el camí fa uns 1200 m; el real, gairebé 3 km. Les esfinxs que es veuen avui són de Nectanebo I, vuit segles i mig posteriors.
+Under Thutmose III the festival lasted 11 days; under Ramesses III, 27. In the game the road is about 1,200 m long; the real one, almost 3 km. The sphinxes seen today are Nectanebo I's, eight and a half centuries later.
+
+@15a7faa4
+Luxor, el lloc d'Opet
+Luxor, the place of Opet
+
+@d29b8ae6
+La casa del sud d'Amon, de 260 m de llarg. Ramsès hi acaba d'afegir aquest pati i aquest piló, amb les seves estàtues i dos obeliscs. Aquí ve el déu cada any, i aquí el rei en rep la força per continuar regnant: per això les parets mostren com Amon va ser el pare d'Amenhotep III.
+Amun's southern house, 260 m long. Ramesses has just added this courtyard and this pylon, with their statues and two obelisks. The god comes here every year, and here the king receives from him the strength to go on reigning: that's why the walls show how Amun was the father of Amenhotep III.
+
+@b5409bcf
+Un dels obeliscs és a París, a la plaça de la Concòrdia, des del 1836. El pati i el piló són dels primers anys del regnat.
+One of the obelisks has stood in Paris, in the Place de la Concorde, since 1836. The courtyard and the pylon date from the first years of the reign.
+
+@e0f56801
+La batalla a la paret
+The battle on the wall
+
+@bf503551
+A les torres del piló, Ramsès explica la batalla de Cadeix, de fa vint-i-cinc anys: el rei de Hatti li va parar un parany i ell, tot sol al seu carro, ho va salvar tot. Això diu la paret. A les tauletes de Hatti, el vencedor és l'altre. En realitat no va guanyar ningú, i Cadeix va continuar sent dels hitites. Setze anys després, els dos reis van signar la pau: és el tractat de pau més antic del qual es conserven les dues versions.
+On the towers of the pylon Ramesses tells of the battle of Kadesh, twenty-five years ago: the king of Hatti set a trap for him and he, alone in his chariot, saved the day. That's what the wall says. On the tablets of Hatti the winner is the other one. In truth nobody won, and Kadesh stayed in Hittite hands. Sixteen years later the two kings made peace: it's the oldest peace treaty of which both versions survive.
+
+@e9f6a52e
+Poema de Pentaur i Butlletí de Cadeix
+Poem of Pentaur and Kadesh Bulletin
+
+@f93b056d
+Tractat de pau de l'any 21 (Karnak i arxiu de Hattusa)
+Peace treaty of year 21 (Karnak and the Hattusa archive)
+
+@b6b050fc
+=
+=
+
+@cc13c6f1
+Una còpia de la versió hitita està exposada a la seu de l'ONU, a Nova York.
+A copy of the Hittite version is on display at the UN headquarters in New York.
+
+@ae7879a5
+La columnata d'Amenhotep
+Amenhotep's colonnade
+
+@99537c69
+Catorze columnes en forma de papir obert, en dues files: el passadís per on entra la processó. La va començar Amenhotep III. Als murs, el jove Tutankamon va fer tallar la festa d'Opet: remers, músics, soldats nubis que ballen, dones que fan acrobàcies. Després, Horemheb va esborrar el seu nom i hi va posar el propi.
+Fourteen columns shaped like open papyrus, in two rows: the corridor the procession enters by. Amenhotep III began it. On the walls young Tutankhamun had the festival of Opet carved: rowers, musicians, dancing Nubian soldiers, women doing acrobatics. Later Horemheb erased his name and put his own.
+
+@eef00ebd
+=
+=
+
+@124a7813
+El moll de la Ciutat
+The quay of the City
+
+@07617adf
+Per aquí entra gairebé tot: gra, pedra, bestiar, fusta de Biblos, vi i oli de Síria, coure d'Alasiya (l'illa de Xipre), or i encens del sud. El Nil és la carretera d'Egipte: per pujar cap al sud s'hissa la vela, perquè el vent bufa del nord; per baixar, un es deixa portar pel corrent. Per això «anar al sud» s'escriu amb un vaixell amb vela, i «anar al nord», amb un que no en té.
+Almost everything comes in through here: grain, stone, cattle, timber from Byblos, wine and oil from Syria, copper from Alashiya (the island of Cyprus), gold and incense from the south. The Nile is Egypt's highway: to go up to the south you hoist the sail, because the wind blows from the north; to come down you let the current carry you. That's why “to go south” is written with a boat with a sail, and “to go north” with one without.
+
+@d1dbd5b9
+Pintures de la tomba de Kenamon (TT 162): vaixells sirians en un port egipci
+Paintings in the tomb of Kenamun (TT 162): Syrian ships in an Egyptian harbour
+
+@9ee34764
+El moll de la ciutat no s'ha trobat; aquí és una suposició. El Nil del joc fa 220 m d'ample; el real, més del doble.
+The city's quay has not been found; here it's a guess. The Nile in the game is 220 m wide; the real one is more than twice that.
+
+@d3b62e8b
+Pa, cebes, peix, sandàlies, lli. Ningú no paga amb monedes: no n'hi ha. Tot es canvia per una altra cosa, i per saber si el tracte és just es compara amb un pes de coure, el deben, d'uns noranta grams. Unes sandàlies en valen un o dos; una túnica, uns cinc; un ase, uns trenta. A les tombes pintades es veu qui ven: hi ha moltes dones.
+Bread, onions, fish, sandals, linen. Nobody pays with coins: there aren't any. Everything is swapped for something else, and to know whether a deal is fair people compare it with a weight of copper, the deben, of about ninety grams. A pair of sandals is worth one or two; a tunic, about five; a donkey, about thirty. The painted tombs show who does the selling: many of them are women.
+
+@04f8b7ad
+Pintures de les tombes de Kenamon (TT 162) i Ipuy (TT 217)
+Paintings in the tombs of Kenamun (TT 162) and Ipuy (TT 217)
+
+@10953b99
+Els preus surten dels apunts de Deir el-Medina, gairebé tots una mica posteriors a aquest any; canviaven molt d'un tracte a l'altre.
+The prices come from the notes of Deir el-Medina, almost all of them slightly later than this year; they varied a lot from one deal to the next.
+
+@eb8ad3ce
+La Ciutat
+The City
+
+@5171a302
+Els tebans en diuen només així: «la Ciutat». Cases de tova enganxades les unes a les altres, emblanquinades perquè no hi entri la calor, amb finestres petites i altes. Al terrat s'hi dorm a l'estiu i s'hi asseca el peix. La gent amb diners té cases de dos i tres pisos. La tova és fang del Nil amb palla, assecat al sol: quan una casa cau, se'n construeix una altra al damunt.
+The Thebans call it just that: “the City”. Mud-brick houses packed against one another, whitewashed to keep out the heat, with small, high windows. On the roof people sleep in summer and dry fish. Those with money have houses of two or three storeys. The bricks are Nile mud mixed with straw and dried in the sun: when a house falls down, another is built on top.
+
+@3be62686
+Pintura de la casa de Djehutynefer (TT 104), de diversos pisos
+Painting of the house of Djehutynefer (TT 104), several storeys high
+
+@8527e122
+Els barris antics són sota la ciutat moderna: el traçat dels carrers és inventat.
+The ancient districts lie under the modern city: the layout of the streets is invented.
+
+@815fb878
+Aquí se senten altres llengües. Hi ha sirians que treballen als vaixells, nubis que són soldats i policies, teixidores de Canaan, un cretenc, una família hitita. Uns van arribar com a presoners a les guerres; d'altres, a comerciar. Molts es posen un nom egipci, i els seus fills ja són de la Ciutat. També han vingut els seus déus: Baal, Astarte i Reshef tenen aquí qui els pregui.
+You hear other languages here. There are Syrians who work on the ships, Nubians who are soldiers and police, weavers from Canaan, a Cretan, a Hittite family. Some came as prisoners of war; others, to trade. Many take an Egyptian name, and their children already belong to the City. Their gods have come too: Baal, Astarte and Resheph have people here who pray to them.
+
+@323f9c8b
+Papir Wilbour i llistes de treballadors de l'Imperi Nou, amb molts noms estrangers
+Wilbour Papyrus and New Kingdom workers' lists, with many foreign names
+
+@4460f257
+=
+=
+
+@b39bd671
+Que visquessin junts en un carrer de Tebes és una suposició del joc.
+That they lived together in one street of Thebes is an assumption of the game.
+
+@f370da73
+La casa d'un escriba ric
+The house of a rich scribe
+
+@197daa99
+Darrere el mur hi ha un jardí amb un estany: flors de lotus, peixos, figueres i palmeres datileres. És el somni de qualsevol egipci, i qui pot se'l fa pintar també a la tomba, per tenir-lo sempre. L'ombra i l'aigua són els luxes més cars a la vora del desert.
+Behind the wall there's a garden with a pool: lotus flowers, fish, fig trees and date palms. It's every Egyptian's dream, and those who can have it painted in their tomb too, to keep it for ever. Shade and water are the most expensive luxuries on the edge of the desert.
+
+@f7dcded5
+Pintura de l'estany de la tomba de Nebamun (Museu Britànic)
+Painting of the pool from the tomb of Nebamun (British Museum)
+
+@947f8e18
+Jardí de Sennefer (TT 96)
+Garden of Sennefer (TT 96)
+
+@83775de6
+Pa, cervesa i fang
+Bread, beer and clay
+
+@5d6a2eec
+«Mil pans i mil cerveses»: això es desitja als morts, i això mengen els vius. El pa i la cervesa es fan junts, amb la mateixa massa de blat o ordi. La cervesa és espessa, alimenta i la beuen també els nens; es cola abans de servir-la. Al costat, el terrissaire fa les gerres: es fan servir i es llencen a centenars, i després els trossos serveixen per escriure.
+“A thousand loaves and a thousand beers”: that's what people wish the dead, and that's what the living eat. Bread and beer are made together, from the same wheat or barley dough. The beer is thick and nourishing, and children drink it too; it's strained before serving. Next door the potter makes the jars: they're used and thrown away by the hundred, and then the pieces are used to write on.
+
+@20c62185
+P. T. Nicholson i I. Shaw (eds.), Ancient Egyptian Materials and Technology (2000)
+P. T. Nicholson and I. Shaw (eds.), Ancient Egyptian Materials and Technology (2000)
+
+@8cdcd90f
+Els qui fan tovots
+The brickmakers
+
+@50befb70
+Fang del riu, palla tallada i aigua. Es trepitja la barreja, s'omple un marc de fusta, s'aixeca el marc i ja hi ha un tovot; en uns dies de sol és dur. Amb això es fan cases, palaus i muralles: la pedra és només per als déus i els morts. En una tomba de fa dos segles es veu presoners sirians i nubis fent tovots per als magatzems d'Amon. És una feina dura, i qui la fa no sempre l'ha triada.
+River mud, chopped straw and water. You tread the mixture, fill a wooden frame, lift the frame and there's your brick; after a few days of sun it's hard. Houses, palaces and walls are made of this: stone is only for the gods and the dead. A tomb from two centuries ago shows Syrian and Nubian prisoners making bricks for the storehouses of Amun. It's hard work, and those who do it haven't always chosen it.
+
+@fdddce6d
+Pintura de la tomba de Rekhmira (TT 100)
+Painting in the tomb of Rekhmire (TT 100)
+
+@a9e1612a
+La Bíblia explica que els israelites feien tovots a Pi-Ramsès (Èxode 1 i 5); els textos egipcis no ho esmenten.
+The Bible says the Israelites made bricks at Pi-Ramesses (Exodus 1 and 5); the Egyptian texts don't mention it.
+
+@1ab5315e
+El barquer et creua a rem. Des de l'aigua veus tota la riba: camps verds, temples blancs i, al darrere, la muntanya on dormen els reis.
+The boatman rows you across. From the water you see the whole bank: green fields, white temples and, behind them, the mountain where the kings sleep.
+
+@ad2d3e7f
+creuar a l'Occident
+cross to the West
+
+@eea0f3aa
+Tornes a la riba dels vius. El fum dels forns puja recte per sobre de les cases.
+You return to the bank of the living. The smoke from the ovens rises straight up above the houses.
+
+@1e520bd2
+tornar a la Ciutat
+go back to the City
+
+@cc92c6cf
+Els colossos d'Amenhotep
+The colossi of Amenhotep
+
+@674b5a72
+Dos reis de pedra de divuit metres, asseguts mirant el sol que neix. Són Amenhotep III, que va regnar fa un segle, i guarden la porta del temple més gran de la riba oest. La pedra és quarsita: la van portar de molt lluny, i el seu arquitecte, Amenhotep fill de Hapu, n'estava tan orgullós que ho va deixar escrit.
+Two stone kings eighteen metres high, seated facing the rising sun. They're Amenhotep III, who reigned a century ago, and they guard the gate of the largest temple on the west bank. The stone is quartzite: it was brought from very far away, and his architect, Amenhotep son of Hapu, was so proud of it that he put it in writing.
+
+@0de634f1
+Inscripció d'Amenhotep fill de Hapu (Karnak)
+Inscription of Amenhotep son of Hapu (Karnak)
+
+@37226cf2
+H. Sourouzian, excavacions del temple d'Amenhotep III (des del 1998)
+H. Sourouzian, excavations at the temple of Amenhotep III (since 1998)
+
+@257ff9fe
+Un terratrèmol ensorrarà el temple, potser cap al 1200 aC, i altres reis se n'enduran les pedres: avui gairebé només queden els colossos. Des del segle I aC, els grecs en diran «de Mèmnon».
+An earthquake will bring down the temple, perhaps around 1200 BC, and other kings will carry off its stones: today little more than the colossi remains. From the 1st century BC the Greeks will call them the colossi “of Memnon”.
+
+@21a83830
+El temple que ningú no recorda sencer
+The temple nobody remembers whole
+
+@aaf056aa
+Tres pilons de tova pintada, un pati amb més de cent columnes i, entre elles, estàtues del rei. Quan puja el Nil, l'aigua entra fins als primers patis i el temple sembla sortir del mar, com el primer turó del món. Els reis construeixen aquí les seves «cases de milions d'anys»: serveixen perquè el seu culte continuï després de la mort.
+Three pylons of painted mud brick, a courtyard with more than a hundred columns and, between them, statues of the king. When the Nile rises, the water comes into the first courtyards and the temple seems to rise from the sea, like the first hill in the world. The kings build their “houses of millions of years” here: they're there so that their cult goes on after death.
+
+@1b327cd6
+La forma dels murs i les alçades són hipòtesis. El recinte real feia uns 700 × 550 m; aquí és més petit.
+The shape of the walls and their heights are hypotheses. The real enclosure measured some 700 × 550 m; here it's smaller.
+
+@bf0ae232
+La casa de milions d'anys de Ramsès
+Ramesses' house of millions of years
+
+@19c12d3c
+El temple del rei que regna ara, perquè el recordin sempre. A dins hi ha la seva estàtua més gran: dinou metres de granit, d'una sola peça, mil tones. La van portar en barca des d'Assuan. Al voltant hi ha magatzems de tova amb sostre corbat: guarden el gra amb què es paga els artesans de les tombes. També hi ha una escola: s'hi han trobat els exercicis dels aprenents d'escriba.
+The temple of the king who reigns now, so that he's remembered for ever. Inside is his largest statue: nineteen metres of granite, a single piece, a thousand tonnes. It was brought by boat from Aswan. Around it are mud-brick storehouses with vaulted roofs: they hold the grain that pays the craftsmen of the tombs. There's a school too: the exercises of the apprentice scribes have been found.
+
+@04617bd2
+Diodor I 47-49 (segle I aC) l'anomenarà «la tomba d'Osimandias»
+Diodorus I 47-49 (1st century BC) will call it “the tomb of Osymandias”
+
+@ed905b72
+C. Leblanc, excavacions del Ramesseum
+C. Leblanc, excavations at the Ramesseum
+
+@2e647893
+«Osimandias» ve d'Usermaatra, un dels noms de Ramsès. Avui l'estàtua està trencada a terra; Shelley li va dedicar un poema el 1818.
+“Ozymandias” comes from Usermaatre, one of Ramesses' names. Today the statue lies broken on the ground; Shelley wrote a poem about it in 1818.
+
+@167ebdec
+Temple de Seti I
+Temple of Seti I
+
+@6986a90f
+Temple de Tutmosis III
+Temple of Thutmose III
+
+@6a926d46
+Temple de Tutmosis IV
+Temple of Thutmose IV
+
+@fca03e25
+Temple de Horemheb
+Temple of Horemheb
+
+@613f695f
+Temple petit d'Amon
+Small temple of Amun
+
+@d9b738a6
+El temple de Seti
+Seti's temple
+
+@9c06f960
+Seti I, el pare de Ramsès, no va arribar a veure'l acabat: el va acabar el seu fill. És la primera parada d'Amon quan creua el riu a la Bella Festa de la Vall. Aquell dia, les famílies de la Ciutat vénen amb flors i menjar i passen la nit vora les tombes dels seus, amb música i vi.
+Seti I, Ramesses' father, didn't live to see it finished: his son completed it. It's Amun's first stop when he crosses the river for the Beautiful Festival of the Valley. On that day the families of the City come with flowers and food and spend the night beside the tombs of their dead, with music and wine.
+
+@468c9394
+El turó del començament
+The hill of the beginning
+
+@0315581f
+Un temple petit i molt antic d'Amon. Diuen que a sota hi ha enterrats els primers déus, els vuit que hi havia abans que el món fos món. Cada deu dies, Amon ve de Luxor a fer-los ofrenes.
+A small and very ancient temple of Amun. They say the first gods are buried beneath it, the eight who existed before the world was the world. Every ten days Amun comes from Luxor to make offerings to them.
+
+@9d8532ed
+És de Hatshepsut i Tutmosis III. Uns setanta anys després d'aquest, Ramsès III hi construirà al costat el seu gran temple, Medinet Habu. La visita cada deu dies està ben documentada sobretot des de la dinastia XXI.
+It's the work of Hatshepsut and Thutmose III. Some seventy years after this one, Ramesses III will build his great temple, Medinet Habu, beside it. The visit every ten days is well documented mainly from the 21st Dynasty on.
+
+@e02b55b9
+El temple de Hatshepsut
+The temple of Hatshepsut
+
+@cb793ee4
+«El més sagrat dels sagrats»: tres terrasses al peu del cingle, unides per rampes. Hatshepsut va ser reina, després regent d'un nen i, al final, faraó, amb la barba postissa i tot. En una paret explica el viatge que va enviar al país de Punt, a la costa de la mar Roja: van tornar amb encens, micos i arbres vius plantats en cistells. S'hi pot pujar per les rampes.
+“The holiest of the holy”: three terraces at the foot of the cliff, joined by ramps. Hatshepsut was a queen, then regent for a child and, in the end, pharaoh, false beard and all. On one wall she tells of the voyage she sent to the land of Punt, on the Red Sea coast: they came back with incense, monkeys and live trees planted in baskets. You can climb the ramps.
+
+@f5241d66
+Relleus de l'expedició a Punt (Urkunden IV 315-355)
+Reliefs of the expedition to Punt (Urkunden IV 315-355)
+
+@ff8faf15
+=
+=
+
+@95050b48
+Es va començar cap al 1470 aC, uns dos-cents vint anys abans. El lloc exacte de Punt es discuteix: potser Eritrea o l'est del Sudan.
+It was begun around 1470 BC, some two hundred and twenty years earlier. The exact location of Punt is debated: perhaps Eritrea or eastern Sudan.
+
+@095612bc
+El rei que va tornar a unir Egipte
+The king who reunited Egypt
+
+@8a673a84
+Fa uns vuit-cents anys, Egipte estava partit en dos. Mentuhotep, un rei de Tebes, el va tornar a ajuntar, i es va fer aquí el temple i la tomba, amb un bosc d'arbres plantat al davant. La reina Hatshepsut va copiar la idea de les terrasses. Al costat hi ha un altre temple, de Tutmosis III, dalt a la roca.
+Some eight hundred years ago Egypt was split in two. Mentuhotep, a king from Thebes, put it back together, and made his temple and his tomb here, with a grove of trees planted in front. Queen Hatshepsut copied the idea of the terraces. Beside it is another temple, Thutmose III's, up on the rock.
+
+@77671775
+=
+=
+
+@a57d44be
+No se sap si damunt de la terrassa hi havia una piràmide, un turó de terra o un bloc quadrat, com aquí. El temple de Tutmosis III no està construït al joc.
+It isn't known whether there was a pyramid on top of the terrace, a mound of earth or a square block, as here. The temple of Thutmose III isn't built in the game.
+
+@297548b9
+Temple d'Amenhotep III
+Temple of Amenhotep III
+
+@3444522d
+Temple de Hatshepsut
+Temple of Hatshepsut
+
+@de5448c6
+Temple de Mentuhotep II
+Temple of Mentuhotep II
+
+@67b509f8
+Les cases d'eternitat
+The houses of eternity
+
+@036fc331
+En aquest vessant hi tenen la tomba els visirs, els alcaldes, els caps dels graners. A dalt, una capella pintada on la família ve a portar menjar; a sota, un pou amb el taüt. Les parets no parlen de mort: hi ha collites, banquets, pesca, jardins. El que s'hi pinta es tindrà per sempre. Per això sabem tant de com vivia la gent.
+The viziers, the mayors and the overseers of the granaries have their tombs on this slope. Above, a painted chapel where the family comes to bring food; below, a shaft with the coffin. The walls don't talk of death: there are harvests, banquets, fishing, gardens. Whatever is painted will be theirs for ever. That's why we know so much about how people lived.
+
+@11f1fc07
+=
+=
+
+@e70d2ad3
+El Gran Lloc
+The Great Place
+
+@4e0ba54b
+Aquí s'enterren els reis des de fa més de dos-cents cinquanta anys: galeries llargues que baixen per dins de la roca, amb les parets plenes del viatge del sol durant la nit. Les entrades es tapen i ningú no en parla. La de Ramsès està gairebé a punt: es va començar el segon any del seu regnat. Els medjai vigilen dia i nit. Des de fora no hi ha res a veure, i així ha de ser.
+Kings have been buried here for more than two hundred and fifty years: long galleries that go down inside the rock, their walls filled with the sun's journey through the night. The entrances are sealed and nobody speaks of them. Ramesses' is almost ready: it was begun in the second year of his reign. The Medjay keep watch day and night. From outside there's nothing to see, and that's how it should be.
+
+@9696b261
+Papir de Torí 1885: plànol d'una tomba reial, un segle posterior
+Turin Papyrus 1885: plan of a royal tomb, a century later
+
+@0b43abc0
+N. Reeves i R. H. Wilkinson, The Complete Valley of the Kings (1996)
+N. Reeves and R. H. Wilkinson, The Complete Valley of the Kings (1996)
+
+@64b3203b
+La vall de veritat està amagada darrere la muntanya; aquí les entrades donen a aquest costat. La tomba de Ramsès II és la KV7; la dels seus fills, la KV5, la més gran de la vall.
+The real valley is hidden behind the mountain; here the entrances face this side. Ramesses II's tomb is KV7; his sons' is KV5, the largest in the valley.
+
+@acbc3b54
+El Cim
+The Peak
+
+@08a201cd
+La muntanya acaba en punta, com una piràmide que ningú no ha construït. És la casa de Meretseger, «la que estima el silenci», una deessa cobra. Els artesans diuen que pica o deixa cec qui jura en fals, i que perdona qui l'hi demana de cor. Un d'ells ho va deixar escrit en una pedra: «Compte amb el Cim, perquè hi ha un lleó a dins».
+The mountain ends in a point, like a pyramid nobody built. It's the home of Meretseger, “she who loves silence”, a cobra goddess. The craftsmen say she bites or blinds those who swear falsely, and forgives those who ask her from the heart. One of them wrote it on a stone: “Beware of the Peak, for there is a lion within it”.
+
+@a866ed9d
+Estela de Neferabu (Torí 50058), segle XIII aC
+Stela of Neferabu (Turin 50058), 13th century BC
+
+@9058759d
+El Lloc de la Veritat
+The Place of Truth
+
+@94a2ff7e
+Un poble d'un sol carrer: aquí viuen els qui fan les tombes dels reis, picapedrers, dibuixants, escultors, amb les seves famílies. Són unes setanta llars. No hi ha pou: l'aigua la pugen amb ase des de la vall, i la roba s'envia a rentar al riu. A canvi, el rei els paga amb gra, peix, verdura i llenya. Aquí gairebé tothom sap una mica de lletra i ho apunten tot en trossos de pedra: qui va faltar, qui deu un ase, què va somiar algú. Llencen els trossos, i per això els coneixem tan bé.
+A village with a single street: here live the people who make the kings' tombs, stonecutters, draughtsmen, sculptors, with their families. There are about seventy households. There's no well: the water comes up from the valley by donkey, and the clothes are sent to the river to be washed. In return the king pays them in grain, fish, vegetables and firewood. Almost everyone here can read a little and they note everything down on bits of stone: who missed work, who owes a donkey, what somebody dreamed. They throw the bits away, and that's why we know them so well.
+
+@77411601
+Òstraca de Deir el-Medina (milers, en diversos museus)
+Ostraca from Deir el-Medina (thousands, in several museums)
+
+@d673eaff
+Una casa per dins
+Inside a house
+
+@63740aca
+Cinc passes d'ample i setze de llarg. A l'entrada, un altar de maó per als déus de la casa: Bes, el nan que espanta els mals esperits, i Tueris, la hipopòtama que té cura dels parts. Després, la sala, amb el sostre més alt perquè hi entri llum, una columna i un banc on es menja i es dorm. Al fons, una cambra petita i la cuina, sense sostre perquè en surti el fum.
+Five paces wide and sixteen long. At the entrance, a brick altar for the household gods: Bes, the dwarf who scares off evil spirits, and Taweret, the hippopotamus who watches over births. Then the main room, with a higher ceiling to let in light, a column and a bench where people eat and sleep. At the back, a small room and the kitchen, open to the sky to let the smoke out.
+
+@971c3640
+El plànol és el típic de les cases excavades per B. Bruyère. No se sap del cert per a què servia l'altar de l'entrada.
+The plan is the typical one of the houses excavated by B. Bruyère. It isn't certain what the altar at the entrance was for.
+
+@a6313e98
+Les tombes dels qui fan tombes
+The tombs of the tomb makers
+
+@9e97c299
+Els dies lliures, els artesans es fan la seva, i s'ajuden entre ells. A sobre hi posen una piràmide petita de maó emblanquinat: els reis ja no fan servir piràmides, i ells sí. La de Sennedjem està pintada per dins amb ell i la seva dona, Iineferti, segant un blat tan alt com ells als camps d'Osiris.
+On their days off the craftsmen make their own, and they help one another. On top they put a small pyramid of whitewashed brick: kings no longer use pyramids, but they do. Sennedjem's is painted inside with him and his wife, Iineferti, reaping wheat as tall as they are in the fields of Osiris.
+
+@9632ec1b
+Tomba de Sennedjem (TT 1)
+Tomb of Sennedjem (TT 1)
+
+@a0151c0f
+La tomba de Sennedjem es va trobar intacta el 1886.
+The tomb of Sennedjem was found intact in 1886.
+
+@14ff68f4
+"</span><br>Et paguen amb "
+"</span><br>They pay you with "
+
+@120019bc
+La vida
+Life
+
+@46fd7896
+Una carta per a Memfis
+A letter for Memphis
+
+@9212cf9b
+Una mare vol escriure al seu fill i no sap com es comença.
+A mother wants to write to her son and doesn't know how to begin.
+
+@228474d8
+«La Tamit té el fill gran a Memfis, a les drassanes. Li vol enviar una carta. Jo hi poso la lletra, però ella diu que se li oblida tot així que m'assec. Ves-hi i que t'ho expliqui mentre pasta».
+“Tamit's eldest son is in Memphis, in the shipyards. She wants to send him a letter. I do the writing, but she says she forgets everything the moment I sit down. Go and let her tell you while she kneads.”
+
+@19dd2f75
+«Digue-li que estic bé. Que mengi. Que la seva germana ja camina. Que per què no escriu. Que mengi. Això ja ho he dit?»
+“Tell him I'm well. To eat. That his sister's walking now. To ask why he doesn't write. To eat. Have I said that already?”
+
+@fd85b71b
+Parla amb la Tamit, la fornera, al mercat.
+Talk to Tamit, the baker, in the market.
+
+@49848af2
+La Tamit està bé, la germana petita ja camina, i ell no escriu.
+Tamit is well, his little sister is walking now, and he doesn't write.
+
+@50a33074
+Una carta egípcia segueix un ordre. Posa'l bé.
+An Egyptian letter follows an order. Put it right.
+
+@2537c854
+Qui escriu i a qui: «La Tamit saluda el seu fill Amenemuia»
+Who's writing and to whom: “Tamit greets her son Amenemwia”
+
+@d9d9e175
+El desig: «Que tinguis vida, salut i força, en el favor d'Amon»
+The wish: “May you have life, health and strength, in the favour of Amun”
+
+@2af8d7aa
+L'oració: «Demano a Amon, a Mut i a Khonsu que et cuidin»
+The prayer: “I ask Amun, Mut and Khonsu to take care of you”
+
+@827f8e45
+Les notícies: «La teva germana ja camina»
+The news: “Your sister is walking now”
+
+@99121bbe
+L'encàrrec: «Escriu-me com estàs. Menja»
+The request: “Write and tell me how you are. Eat”
+
+@e6ddcb7d
+El comiat: «Que estiguis bé»
+The farewell: “May you be well”
+
+@465516dc
+Així comencen gairebé totes les cartes que es conserven. De vegades la fórmula ocupa més que les notícies.
+That's how almost all the surviving letters begin. Sometimes the formula takes up more room than the news.
+
+@dda6b9f5
+Primer, qui parla. Al final, el comiat. Els déus van abans que les xafarderies.
+First, who's speaking. Last, the farewell. The gods come before the gossip.
+
+@7a2c8289
+«Per a Memfis? El meu cosí baixa demà amb una barcassa de gra. La fico a la gerra, que allà no es mulla. En dotze o quinze dies la té, si el cosí no s'atura a cada festa».
+“For Memphis? My cousin's going down tomorrow with a grain barge. I'll put it in the jar, where it won't get wet. He'll have it in twelve or fifteen days, if my cousin doesn't stop at every festival.”
+
+@abb2fdf1
+Porta-la a en Hori, el barquer.
+Take it to Hori, the boatman.
+
+@49cae6bf
+A Egipte no hi ha correu per a la gent corrent: les cartes viatgen amb qui va de camí. La Tamit et guarda des d'avui el pa més torrat.
+There's no postal service for ordinary people in Egypt: letters travel with whoever is going that way. From today Tamit keeps the crustiest loaf for you.
+
+@e6f1e40c
+E. F. Wente, Letters from Ancient Egypt (1990). La carta és inventada; les fórmules són reals.
+E. F. Wente, Letters from Ancient Egypt (1990). The letter is invented; the formulas are real.
+
+@8a08f60d
+Noranta-sis pans
+Ninety-six loaves
+
+@a79cb653
+Un banquet, un forn i molt poc temps.
+A banquet, an oven and very little time.
+
+@80a8f621
+«Demà enterren… no, perdona: demà casen la filla del sabater. La Tamit necessita mans i algú que sàpiga comptar».
+“Tomorrow they're burying… no, sorry: tomorrow they're marrying off the sandal-maker's daughter. Tamit needs hands, and someone who can count.”
+
+@ed0b779b
+«En vénen molts. Vull noranta-sis pans, ni un de menys, i d'una mesura de farina me'n surten vuit. Abans que em posi a plorar: quantes mesures demano al moliner?»
+“There's a crowd coming. I want ninety-six loaves, not one less, and I get eight from one measure of flour. Before I burst into tears: how many measures do I ask the miller for?”
+
+@9ce1f008
+Ves al forn de la Tamit.
+Go to Tamit's oven.
+
+@8bfb55f9
+D'una mesura de farina surten 8 pans. Quantes mesures calen per a 96?
+One measure of flour makes 8 loaves. How many measures are needed for 96?
+
+@7412d4f7
+Dotze. Els escribes tenien una paraula per a això, <b>pefsu</b>: quants pans o gerres surten de cada mesura de gra. Com més en surten, més fluixos són.
+Twelve. The scribes had a word for this, <b>pefsu</b>: how many loaves or jars come out of each measure of grain. The more you get, the weaker they are.
+
+@ccfe6875
+Reparteix els 96 pans en pilons de vuit.
+Share out the 96 loaves in piles of eight.
+
+@76ce1c78
+Ara, a pastar: empeny quan la massa torna.
+Now for the kneading: push when the dough comes back.
+
+@a179d377
+Empeny!
+Push!
+
+@f58f8baa
+Bé, amb ritme.
+Good, in rhythm.
+
+@85a87dab
+Així s'enganxa. Espera que torni.
+It sticks like that. Wait for it to come back.
+
+@b22617ef
+La Tamit tasta la massa amb el dit i no diu res. En ella és un elogi.
+Tamit tries the dough with her finger and says nothing. From her, that's praise.
+
+@08298afa
+Per què a tants egipcis se'ls gastaven les dents?
+Why did so many Egyptians have worn-down teeth?
+
+@6e1e0eba
+Perquè el pa duia sorra i pols de la pedra de moldre
+Because the bread had sand and grit from the grindstone in it
+
+@05d08bd2
+Perquè menjaven molta mel
+Because they ate a lot of honey
+
+@4a40d0ba
+Perquè mastegaven papir per netejar-se-les
+Because they chewed papyrus to clean them
+
+@22726f16
+A les mòmies s'hi veuen queixals gastats fins a l'arrel, també en gent rica.
+Mummies have molars worn down to the root, even among the rich.
+
+@d2c04e49
+Pensa en com es mol el gra, i en el que hi ha al voltant.
+Think about how grain is ground, and what's all around.
+
+@9bd0d6df
+La núvia parteix el primer pa. No hi ha cerimònia ni sacerdot: casar-se és anar a viure junts, i que ho sàpiga tothom.
+The bride breaks the first loaf. There's no ceremony and no priest: getting married means moving in together, and everyone knowing it.
+
+@1cad0346
+Papir Rhind, problemes 69-78 (pefsu). D. Samuel, a Ancient Egyptian Materials and Technology (2000).
+Rhind Papyrus, problems 69-78 (pefsu). D. Samuel, in Ancient Egyptian Materials and Technology (2000).
+
+@6ba560e6
+On és en Miu?
+Where's Miu?
+
+@2629f00b
+Falta un gat al barri, i dos ratolins ho estan celebrant.
+A cat has gone missing in the neighbourhood, and two mice are celebrating.
+
+@2fdb795d
+«Una nena ha vingut a dictar-me això: “Miu, torna”. Li he dit que els gats no llegeixen. S'ha enfadat. Busca'l tu, que em fa mala consciència».
+“A little girl came to dictate this to me: ‘Miu, come back.’ I told her cats can't read. She got cross. You look for it; I feel guilty.”
+
+@f692c5ad
+Pregunta per en Miu a tres llocs.
+Ask about Miu in three places.
+
+@700e4e0d
+Els graners d'Amon
+The granaries of Amun
+
+@55c4edd9
+«Abans-d'ahir va venir aquí», diu el guarda. «Va caçar tres ratolins i me'n va deixar un a la sandàlia. Molt atent».
+“Came by the day before yesterday,” says the guard. “Caught three mice and left me one in my sandal. Very thoughtful.”
+
+@5e2fa6c6
+Als graners va caçar i se'n va anar cap al sud.
+Hunted in the granaries, then went south.
+
+@b3814e58
+Els forns
+The ovens
+
+@a785cb84
+Petjades petites a la farina. Van i vénen, i sempre surten pel mateix forat.
+Small prints in the flour. They come and go, and always leave by the same hole.
+
+@df095113
+Petjades a la farina: va carregant alguna cosa.
+Prints in the flour: carrying something.
+
+@51a64e5c
+La casa de l'escriba ric
+The rich scribe's house
+
+@63affb55
+El jardiner es posa el dit a la boca: «Xxxt». Darrere d'una gerra, dins d'un cistell, hi ha la Miu. I no està sola: té quatre cries.
+The gardener puts a finger to his lips: “Shhh.” Behind a jar, inside a basket, is Miu. And she's not alone: she has four kittens.
+
+@93423982
+La Miu és al jardí, amb quatre cries.
+Miu is in the garden, with four kittens.
+
+@6d76d963
+Els egipcis diuen «miu» al gat. Per què deu ser?
+The Egyptians call a cat “miu”. Why might that be?
+
+@274438d6
+Pel so que fa
+Because of the sound it makes
+
+@8ca46721
+Per una deessa
+After a goddess
+
+@a2a05b65
+Per un rei
+After a king
+
+@1d8d15bf
+S'escriu tal com sona. És de les poques paraules egípcies que entén tothom.
+It's written just as it sounds. It's one of the few Egyptian words anyone can understand.
+
+@562eb37c
+Digues-ho en veu alta.
+Say it out loud.
+
+@94c2a60e
+Quina deessa té cap de gata, tranquil·la i casolana?
+Which goddess has the head of a cat, calm and homely?
+
+@598d9f94
+Bastet, que té la ciutat al delta. La seva altra cara, la que s'enfada, és Sekhmet, la lleona.
+Bastet, whose city is in the delta. Her other face, the angry one, is Sekhmet, the lioness.
+
+@ea710db8
+No és la del cel ni l'esposa d'Amon.
+She's not the sky goddess, nor Amun's wife.
+
+@4e7583e1
+La nena es queda dues cries. L'escriba ric, les altres dues. Els ratolins, un problema.
+The girl keeps two kittens. The rich scribe, the other two. The mice are left with a problem.
+
+@c0c8a3f5
+J. Malek, The Cat in Ancient Egypt (1993). Els animals sagrats momificats a milers són de segles després.
+J. Malek, The Cat in Ancient Egypt (1993). The sacred animals mummified by the thousand are from centuries later.
+
+@7d58ba9f
+El que mana el llibre
+What the book prescribes
+
+@be367ee1
+En Khonsumes té un pacient i li falten tres coses.
+Khonsumose has a patient and is short of three things.
+
+@ffb31400
+«El metge m'ha enviat un encàrrec amb lletra de metge. Crec que hi posa “vine”. O “vi”».
+“The doctor's sent me a message in doctor's handwriting. I think it says ‘wait’. Or ‘wine’.”
+
+@7a15abad
+«Un picapedrer. S'ha fet un tall al braç; net, sense tocar l'os. És “un mal que tractaré”. Primer, carn fresca a sobre el primer dia. I després? A veure si n'aprens».
+“A stonecutter. He's cut his arm; a clean cut, not down to the bone. It's ‘an ailment I will treat’. First, fresh meat on it the first day. And then? Let's see if you learn something.”
+
+@820b8ad1
+Parla amb en Khonsumes, el metge, a la Ciutat.
+Talk to Khonsumose, the doctor, in the City.
+
+@cd60f9eb
+Tria amb què curar-lo els dies següents.
+Choose what to treat him with on the following days.
+
+@1ef729bd
+La mel impedeix que la ferida es faci malbé: avui s'ha comprovat que frena els bacteris.
+Honey keeps the wound from going bad: today it's known to hold back bacteria.
+
+@96b8b297
+El greix evita que l'embenat s'enganxi.
+Grease stops the bandage from sticking.
+
+@b8cc1781
+Fils de lli nets
+Clean linen lint
+
+@0b4f9e20
+El lli absorbeix i tapa.
+Linen absorbs and covers.
+
+@6c1502e1
+Fang del riu
+River mud
+
+@2a3c37c6
+El fang pot infectar la ferida.
+Mud can infect the wound.
+
+@95d522cd
+Sorra calenta
+Hot sand
+
+@779ceeb4
+La sorra crema i no cura.
+Sand burns and doesn't heal.
+
+@e340ac51
+«Greix, mel i fils de lli, cada dia, fins que es posi bé»: així ho diu el papir.
+“Grease, honey and lint, every day, until he is well”: that's what the papyrus says.
+
+@9dc28fe7
+«Li posaries això al teu germà?».
+“Would you put that on your own brother?”
+
+@7fb9af36
+Abans de tractar, el metge diu una d'aquestes tres frases. Quina és la més difícil de dir?
+Before treating, the doctor says one of these three sentences. Which is the hardest to say?
+
+@5043d441
+«Un mal amb el qual no es pot fer res»
+“An ailment for which nothing can be done”
+
+@1d35a178
+«Un mal que tractaré»
+“An ailment I will treat”
+
+@1435c35b
+«Un mal amb el qual lluitaré»
+“An ailment I will fight”
+
+@0a29c69d
+Dir-ho també és ser bon metge: no enganyar qui pateix.
+Saying it is also part of being a good doctor: not deceiving those who suffer.
+
+@7bb3a49e
+Pensa quina no voldria sentir ningú.
+Think which one nobody would want to hear.
+
+@35af7d60
+Al cap de deu dies el picapedrer torna a treballar. T'ensenya la cicatriu com qui ensenya una medalla.
+Ten days later the stonecutter is back at work. He shows you the scar as if it were a medal.
+
+@9024e512
+Papir Edwin Smith (cap al 1600 aC, còpia d'un text més antic). J. F. Nunn, Ancient Egyptian Medicine (1996).
+Edwin Smith Papyrus (around 1600 BC, copy of an older text). J. F. Nunn, Ancient Egyptian Medicine (1996).
+
+@8398f562
+Els temples i el cel
+The temples and the sky
+
+@96dbd355
+Les dotze hores de la nit
+The twelve hours of the night
+
+@01b8ab0a
+El vigilant de les hores s'ha quedat sense company.
+The watcher of the hours has lost his partner.
+
+@19e96f59
+«L'Amenemopet, el del terrat de Karnak, busca algú que s'estigui quiet assegut tota la nit. M'ha demanat que no hi enviï ningú que ronqui».
+“Amenemopet, the one on the roof at Karnak, is looking for someone to sit still all night. He asked me not to send anyone who snores.”
+
+@49bb02ca
+«Seu aquí, d'esquena al nord, i no et moguis. Tu ets el meu regle: quan una estrella passi per sobre del teu cap serà una hora; per l'orella, una mica més; per l'espatlla, gairebé la següent. Et pica el nas? T'aguantes».
+“Sit there, with your back to the north, and don't move. You're my ruler: when a star passes over your head, that's one hour; by your ear, a little more; by your shoulder, nearly the next. Your nose itches? Put up with it.”
+
+@676274cf
+Ves de nit al llac sagrat de Karnak.
+Go to the sacred lake of Karnak at night.
+
+@94e13a07
+Les estrelles es compten de nit: torna després de la posta de sol.
+Stars are counted at night: come back after sunset.
+
+@f7b2ecc0
+Cada deu dies surt a trenc d'alba un grup nou d'estrelles. Quants grups calen per a un any de 360 dies?
+Every ten days a new group of stars rises at dawn. How many groups are needed for a year of 360 days?
+
+@20e7b7ee
+Trenta-sis: els grecs en diran <b>decans</b>. Els cinc dies que sobren són els aniversaris d'Osiris, Horus, Seth, Isis i Neftis.
+Thirty-six: the Greeks will call them <b>decans</b>. The five days left over are the birthdays of Osiris, Horus, Seth, Isis and Nephthys.
+
+@15aeafb8
+Reparteix 360 dies de deu en deu.
+Share out 360 days ten by ten.
+
+@17f3e4db
+Aquí la nit té sempre dotze hores. Aleshores, a l'hivern…
+Here the night always has twelve hours. So, in winter…
+
+@3e45bd99
+les hores de la nit són més llargues
+the hours of the night are longer
+
+@0251a17d
+hi ha més hores de nit
+there are more hours of night
+
+@0cc1f38c
+la nit no es compta
+the night isn't counted
+
+@134eceb6
+Dotze hores de dia i dotze de nit, que s'estiren i s'encongeixen. D'aquí ve el nostre dia de vint-i-quatre.
+Twelve hours of day and twelve of night, which stretch and shrink. That's where our twenty-four-hour day comes from.
+
+@8dec995a
+El nombre no canvia. Què canvia?
+The number doesn't change. What does?
+
+@983f16f3
+Per a què vol saber l'hora el temple?
+Why does the temple want to know the time?
+
+@6950da4f
+Per fer cada ritu al seu moment
+To carry out each rite at its proper moment
+
+@9202748a
+Per cobrar als visitants
+To charge visitors
+
+@2f8b84b8
+Per obrir el mercat
+To open the market
+
+@a1c4ff33
+El sol ha de ser saludat just quan surt. Ni abans ni després.
+The sun has to be greeted exactly as it rises. Neither before nor after.
+
+@bda62a58
+Pensa en el que es fa dins del temple.
+Think about what's done inside the temple.
+
+@d859a6cc
+Es fa de dia. «Dia», diu l'Amenemopet, i a baix algú obre una porta. No t'ha donat les gràcies, però t'ha guardat el lloc per a demà.
+Dawn breaks. “Day,” says Amenemopet, and down below someone opens a door. He hasn't thanked you, but he's kept your place for tomorrow.
+
+@2a5adf96
+Taules d'estrelles de les tombes de Ramsès VI, VII i IX, d'un segle després. O. Neugebauer i R. A. Parker, Egyptian Astronomical Texts (1960-1969).
+Star tables from the tombs of Ramesses VI, VII and IX, a century later. O. Neugebauer and R. A. Parker, Egyptian Astronomical Texts (1960-1969).
+
+@af5737e4
+Reis dins d'un llaç
+Kings inside a loop
+
+@5e3d65d5
+Aprèn a reconèixer un rei encara que no sàpigues llegir.
+Learn to recognise a king even if you can't read.
+
+@c56b8fb3
+«Hem apostat un vi que un estranger pot reconèixer quatre reis en un dia. Jo he apostat per tu. No em fallis, que no tinc vi».
+“We've bet a jar of wine that a foreigner can recognise four kings in a day. I bet on you. Don't let me down: I haven't got any wine.”
+
+@13e6591c
+Busca el nom de quatre reis: Karnak, Luxor, Hatshepsut i el Ramesseum.
+Find the names of four kings: Karnak, Luxor, Hatshepsut and the Ramesseum.
+
+@546d5283
+Seti: Men-Maat-Ra
+Seti: Men-Maat-Re
+
+@6b1c1ad3
+Un sol, la deessa asseguda de la justícia i un tauler de joc. «Ferma és la justícia de Ra».
+A sun, the seated goddess of justice and a game board. “Firm is the justice of Re.”
+
+@4d069e92
+Seti I: sol, Maat i tauler (men).
+Seti I: sun, Maat and board (men).
+
+@89624db0
+Amenhotep III: Neb-Maat-Ra
+Amenhotep III: Neb-Maat-Re
+
+@9f47ad67
+El sol, Maat i un cistell. El cistell es llegeix «neb», senyor. «Ra és el senyor de la justícia».
+The sun, Maat and a basket. The basket is read “neb”, lord. “Re is the lord of justice.”
+
+@7b14f439
+Amenhotep III: sol, Maat i cistell (neb).
+Amenhotep III: sun, Maat and basket (neb).
+
+@d2def434
+Hatshepsut: Maat-Ka-Ra
+Hatshepsut: Maat-Ka-Re
+
+@92dba2f6
+El sol, Maat i dos braços enlaire, el ka. En molts llocs l'han esborrat, però amb la llum de costat encara es veu.
+The sun, Maat and two raised arms, the ka. It's been erased in many places, but with the light from the side you can still see it.
+
+@d6b66338
+Hatshepsut: sol, Maat i dos braços (ka). Esborrat.
+Hatshepsut: sun, Maat and two arms (ka). Erased.
+
+@1a2c6487
+Ramsès: User-Maat-Ra
+Ramesses: User-Maat-Re
+
+@4959dd3d
+El sol, un coll de xacal i Maat. «Poderosa és la justícia de Ra». És tan fondo que hi cap el puny.
+The sun, a jackal's neck and Maat. “Powerful is the justice of Re.” It's carved so deep your fist fits inside.
+
+@bf9dc220
+Ramsès II: sol, coll de xacal (user) i Maat.
+Ramesses II: sun, jackal's neck (user) and Maat.
+
+@fb027b62
+Quin signe porten els quatre noms?
+Which sign do all four names have?
+
+@cf7f5b52
+El disc del sol, Ra
+The disc of the sun, Re
+
+@7ccf29a2
+Un lleó
+A lion
+
+@4cbf3827
+Una corona
+A crown
+
+@85a9a310
+Va sempre davant, per respecte, encara que es llegeixi al final.
+It always goes first, out of respect, even though it's read last.
+
+@123763ff
+Mira'ls una altra vegada: és rodó.
+Look at them again: it's round.
+
+@d0f71318
+Què és el llaç ovalat que els envolta?
+What's the oval loop around them?
+
+@e4968c9b
+Una corda lligada: el rei posseeix tot el que el sol envolta
+A tied rope: the king owns everything the sun goes round
+
+@1f8dd035
+Un escut de guerra
+A war shield
+
+@0af614f4
+Un anell de casament
+A wedding ring
+
+@38c77d37
+Avui en diem cartutx, pels soldats francesos que hi van veure la forma dels seus cartutxos.
+Today we call it a cartouche, because French soldiers thought it looked like their cartridges.
+
+@9c48e516
+Fixa't en el nus.
+Look at the knot.
+
+@3e52cdb0
+Per què Ramsès fa tallar tan fondo?
+Why does Ramesses have his name carved so deep?
+
+@9f9e2dc8
+Perquè ningú no el pugui esborrar ni reutilitzar
+So that nobody can erase or reuse it
+
+@e7ca345d
+Perquè la pedra és dolenta
+Because the stone is poor
+
+@c8e548aa
+Perquè es vegi de nit
+So that it can be seen at night
+
+@1e7c5366
+Ell mateix havia posat el seu nom sobre el d'altres. Sabia de què parlava.
+He himself had put his name over other people's. He knew what he was talking about.
+
+@676115c1
+Recorda't de Hatshepsut.
+Remember Hatshepsut.
+
+@b56d7ff3
+En Qenna guanya el vi i te'n dona la meitat. «La pròxima vegada apostem alguna cosa que no em begui».
+Qenna wins his wine and gives you half. “Next time let's bet something I won't drink.”
+
+@7f17f414
+=
+=
+
+@59dae290
+Que no caigui la barca
+Don't let the boat fall
+
+@2be04926
+Assaig de la processó: el camí té sots.
+Procession rehearsal: the road has bumps.
+
+@bb8e93d3
+«Els portadors del déu volen que algú revisi el camí de Karnak a Luxor. L'any passat Amon va fer un sotrac i es van passar un mes explicant-ho».
+“The god's bearers want someone to check the road from Karnak to Luxor. Last year Amun gave a lurch and they spent a month explaining it.”
+
+@dce2204c
+Recorre el camí de la barca i mira el terra.
+Walk the boat's route and look at the ground.
+
+@9395b0f1
+La sortida de Karnak
+The way out of Karnak
+
+@04ee859d
+Hi ha un càntir trencat al mig. L'apartes.
+There's a broken pitcher in the middle. You move it aside.
+
+@00bdcb3d
+Karnak: càntir trencat, apartat.
+Karnak: broken pitcher, moved aside.
+
+@0212b843
+El camí
+The road
+
+@bc8a4a0e
+Una rodera fonda. Dos nois l'omplen de sorra i es queden mirant per si hi tornes a passar.
+A deep rut. Two boys fill it with sand and stay to watch in case you walk past again.
+
+@ad1a58d7
+El camí: una rodera, plena.
+The road: one rut, filled.
+
+@9253814c
+L'arribada a Luxor
+The arrival at Luxor
+
+@d41fb2c9
+Tot llis. Una dona ha escombrat pel seu compte. «Perquè el déu vegi que aquí també s'escombra».
+All smooth. A woman has swept it off her own bat. “So the god can see we sweep here too.”
+
+@ec9dfe05
+Luxor: escombrat.
+Luxor: swept.
+
+@81c8540b
+Els portadors assagen amb pedres. Marca tu el pas.
+The bearers are rehearsing with stones. You call the step.
+
+@c02ef609
+Pas!
+Step!
+
+@72b1adde
+Tots alhora.
+All together.
+
+@c7647cd4
+El de darrere s'ha perdut.
+The one at the back has lost it.
+
+@3be19110
+Al sisè pas ja no semblen trenta homes: en semblen un.
+By the sixth step they no longer look like thirty men: they look like one.
+
+@bee1caca
+A la barca, l'estàtua va amagada darrere un vel. Per què?
+In the boat, the statue is hidden behind a veil. Why?
+
+@782bf35f
+Perquè el déu surt, però gairebé ningú no el pot veure
+Because the god comes out, but hardly anyone may see him
+
+@e865df22
+Perquè no li toqui el sol
+To keep the sun off it
+
+@c2b73e18
+Perquè no la robin
+So that nobody steals it
+
+@2d231297
+Veure'l de prop és només per als sacerdots. La gent veu la barca, i en té prou.
+Only the priests see him up close. The people see the boat, and that's enough for them.
+
+@1608b96a
+Pensa en el que passa dins del temple.
+Think about what happens inside the temple.
+
+@ffc773ee
+«Si enguany no hi ha sotrac, és gràcies a tu», diu el cap dels portadors. «I si n'hi ha, també».
+“If there's no lurch this year, it's your doing,” says the chief bearer. “And if there is, that's you too.”
+
+@af276d8c
+Relleus de la columnata de Luxor, de l'època de Tutankamon.
+Reliefs in the Luxor colonnade, from the time of Tutankhamun.
+
+@6724b0fc
+L'ombra de l'obelisc
+The obelisk's shadow
+
+@e33c98c0
+Quant fa? Ningú no pujarà a mirar-ho.
+How tall is it? Nobody's going up there to see.
+
+@11797b40
+«En Minmose, el mestre d'obres, i en Bakenkhonsu discuteixen per l'alçada d'un obelisc. Tots dos m'han dictat cartes molt educades. Ves a mesurar-lo abans que deixin de ser-ho».
+“Minmose, the master builder, and Bakenkhonsu are arguing about the height of an obelisk. They've both dictated very polite letters to me. Go and measure it before they stop being polite.”
+
+@ed2154e0
+És de dia i el sol pica de costat. Claves a terra un pal de dos colzes: la seva ombra fa un colze just. Després mesures amb la corda l'ombra de l'obelisc, des del centre de la base: vint-i-vuit colzes.
+It's daytime and the sun is slanting. You plant a two-cubit stick in the ground: its shadow measures exactly one cubit. Then you measure the obelisk's shadow with the rope, from the centre of the base: twenty-eight cubits.
+
+@c49ddd37
+Ves als obeliscs de Karnak, de dia.
+Go to the obelisks of Karnak, by day.
+
+@5777a392
+El pal i la corda
+The stick and the rope
+
+@599527c6
+Pal de 2 colzes: ombra d'1. Ombra de l'obelisc: 28 colzes.
+2-cubit stick: 1-cubit shadow. Obelisk's shadow: 28 cubits.
+
+@a84ee661
+Quants colzes fa l'obelisc?
+How many cubits high is the obelisk?
+
+@23f2af32
+Cinquanta-sis colzes, uns 29 metres: és el de Hatshepsut. Pesa més de tres-centes tones i és una sola pedra.
+Fifty-six cubits, about 29 metres: it's Hatshepsut's. It weighs more than three hundred tonnes and it's a single stone.
+
+@8435436d
+El pal fa el doble que la seva ombra. L'obelisc, també.
+The stick is twice as long as its shadow. So is the obelisk.
+
+@a2bfe5ac
+Com ha arribat aquí? Ordena els passos.
+How did it get here? Put the steps in order.
+
+@b935d354
+A Assuan s'obre una rasa al voltant, colpejant amb boles de pedra dura
+In Aswan a trench is opened around it, pounding with balls of hard stone
+
+@91468a88
+S'arrossega en trineu fins al riu
+It's dragged on a sledge to the river
+
+@29dd32ee
+Baixa el Nil en una barcassa enorme
+It goes down the Nile on an enormous barge
+
+@c92f591d
+Es puja ajagut per una rampa i es deixa caure dret sobre la base
+It's hauled up a ramp lying down and tipped upright onto its base
+
+@6e3303b7
+S'allisa, es grava i es folra la punta de metall brillant
+It's smoothed and carved, and the tip is sheathed in shining metal
+
+@bdf83303
+Ningú no va deixar escrit com es posaven drets. La rampa és l'explicació més acceptada. A Assuan n'hi ha un a mitges, que es va esquerdar: encara hi és.
+Nobody wrote down how they were raised. The ramp is the most widely accepted explanation. In Aswan there's an unfinished one that cracked: it's still there.
+
+@647d5b13
+Comença a la pedrera; l'últim és la brillantor de la punta.
+Begin in the quarry; the last thing is the shine on the tip.
+
+@2db0a32e
+En Bakenkhonsu tenia raó per un colze. En Minmose diu que ha mesurat també la base. Es disposen a escriure's una altra carta.
+Bakenkhonsu was right by one cubit. Minmose says he measured the base as well. They're about to write each other another letter.
+
+@d54d19f6
+Els egipcis feien servir proporcions així per als pendents (Papir Rhind, 56-60). Que mesuressin obeliscs amb l'ombra és una suposició. D. Arnold, Building in Egypt (1991).
+The Egyptians used ratios like these for slopes (Rhind Papyrus, 56-60). That they measured obelisks by their shadow is a guess. D. Arnold, Building in Egypt (1991).
+
+@8058160c
+La feina i els comptes
+Work and sums
+
+@b1959902
+Sacs per a la colla
+Sacks for the crew
+
+@1e3fc0b4
+El gra dels artesans no quadra, i ells tampoc.
+The craftsmen's grain doesn't add up, and neither do they.
+
+@79c82e83
+«Els del Lloc de la Veritat cobren el dia 28. Avui és 28. En Ramose m'escriu amb lletra molt petita: vol dir que està nerviós».
+“The men of the Place of Truth get paid on day 28. Today's the 28th. Ramose writes to me in very small letters: that means he's nervous.”
+
+@ceccb713
+«A cada home, quatre sacs de blat i un i mig d'ordi, al mes. Amb el blat fan pa; amb l'ordi, cervesa. Avui s'ha de pagar deu homes del costat dret. Quants sacs han de sortir del graner?»
+“For each man, four sacks of wheat and one and a half of barley a month. They make bread with the wheat; beer with the barley. Today we pay ten men from the right side. How many sacks must leave the granary?”
+
+@09c57e99
+Creua el riu i parla amb en Ramose.
+Cross the river and talk to Ramose.
+
+@641e6ad4
+Per home: 4 sacs de blat i 1,5 d'ordi. Són deu homes.
+Per man: 4 sacks of wheat and 1.5 of barley. There are ten men.
+
+@cbd26a77
+Quants sacs, entre blat i ordi, per a tots deu?
+How many sacks, wheat and barley together, for all ten?
+
+@31962512
+Cinquanta-cinc. Cada sac té uns 77 litres. Amb cinc i mig menja una família gran i en sobra per canviar.
+Fifty-five. Each sack holds about 77 litres. Five and a half feed a large family, with some left over to trade.
+
+@c164a814
+Suma el d'un i multiplica per deu.
+Add up one man's share and multiply by ten.
+
+@a4e97a14
+L'encarregat compta els sacs en veu alta, i tu al darrere, en veu baixa. Al cinquanta-tres s'atura. «Cinquanta-cinc», dius. Sospira i en treu dos més.
+The man in charge counts the sacks aloud, and you count behind him, under your breath. At fifty-three he stops. “Fifty-five,” you say. He sighs and brings out two more.
+
+@45bafb54
+Ves als graners d'Amon i comprova el lliurament.
+Go to the granaries of Amun and check the delivery.
+
+@4044b378
+L'encarregat
+The man in charge
+
+@cfe99f0e
+Cinquanta-tres…
+Fifty-three…
+
+@80489020
+Si el gra es retarda setmanes, què podrien fer els artesans?
+If the grain is weeks late, what could the craftsmen do?
+
+@26ff7c07
+Deixar la feina i asseure's a protestar
+Stop work and sit down in protest
+
+@f24a9598
+Res: són esclaus
+Nothing: they're slaves
+
+@057be94b
+Agafar el dels temples de nit
+Take the temples' grain by night
+
+@95ea52a6
+Uns noranta anys després ho faran, en el regnat de Ramsès III: deixaran l'obra i s'asseuran davant dels temples. És la primera vaga de què es té notícia.
+Some ninety years later they will, in the reign of Ramesses III: they'll leave the site and sit down in front of the temples. It's the first strike on record.
+
+@f1f00133
+No són esclaus: són treballadors del rei, i ho saben.
+They aren't slaves: they're the king's workers, and they know it.
+
+@c8ad596b
+Deu famílies cobren. En Ramose apunta la xifra i, per primera vegada avui, escriu amb lletra gran.
+Ten families get paid. Ramose notes down the figure and, for the first time today, writes in large letters.
+
+@34cabd40
+J. J. Janssen, Commodity Prices (1975). Papir de la Vaga (Torí, any 29 de Ramsès III). El lliurament des dels graners d'Amon és una simplificació.
+J. J. Janssen, Commodity Prices (1975). Strike Papyrus (Turin, year 29 of Ramesses III). The delivery from the granaries of Amun is a simplification.
+
+@e70ea790
+Un ase de Síria no
+Not a donkey from Syria
+
+@f1dc8d09
+L'Abdi vol comprar un ase, i li estan prenent el pèl.
+Abdi wants to buy a donkey, and they're pulling his leg.
+
+@94a1dc60
+«L'Abdi parla cinc llengües i regateja fatal en totes. Acompanya'l».
+“Abdi speaks five languages and haggles terribly in all of them. Go with him.”
+
+@b3ee2be4
+«L'amo en demana el valor de trenta deben. Tinc cinc peces de tela, a tres deben cadascuna, i un munt de gerres d'oli, a deben i mig. Hi poso les teles. Quantes gerres em falten? I no em diguis “moltes”».
+“The owner's asking the worth of thirty deben. I've got five pieces of cloth, at three deben each, and a pile of jars of oil, at a deben and a half. I'll put in the cloth. How many jars am I short? And don't say ‘lots’.”
+
+@1b52f2a8
+Parla amb l'Abdi al moll.
+Talk to Abdi on the quay.
+
+@b4571800
+Ase: 30 deben. Tela: 3 deben (en té 5). Gerra d'oli: 1,5 deben.
+Donkey: 30 deben. Cloth: 3 deben (he has 5). Jar of oil: 1.5 deben.
+
+@a25d85a3
+Quantes gerres d'oli hi ha d'afegir?
+How many jars of oil does he have to add?
+
+@e59d3780
+Quinze deben en tela i quinze en oli. Deu gerres.
+Fifteen deben in cloth and fifteen in oil. Ten jars.
+
+@0b02a193
+Primer, quant valen les cinc teles. Després, quant falta fins a trenta.
+First, how much the five cloths are worth. Then, how much is missing to reach thirty.
+
+@94c0a627
+El venedor jura «per la vida del rei» que l'ase està sa. Serveix de res?
+The seller swears “by the life of the king” that the donkey is healthy. Is that any use?
+
+@f09cbb93
+Sí: si menteix, se'l pot portar al tribunal
+Yes: if he's lying, he can be taken to court
+
+@3c6cbf9f
+No: els juraments són per als temples
+No: oaths are for the temples
+
+@d6576651
+Només si el rei se n'assabenta
+Only if the king finds out
+
+@37f07446
+Hi ha diversos plets per ases que es van morir al cap de pocs dies.
+There are several lawsuits over donkeys that died within a few days.
+
+@1f968532
+Aquí un jurament és cosa seriosa.
+An oath is a serious matter here.
+
+@16b4ac06
+Un ase val uns trenta deben. Un artesà cobra al mes gra per valor d'uns onze. Quant triga a guanyar-lo?
+A donkey is worth about thirty deben. A craftsman earns about eleven deben' worth of grain a month. How long does it take him to earn one?
+
+@db6ab8cc
+Gairebé tres mesos
+Almost three months
+
+@99c224e7
+Una setmana
+A week
+
+@8753404b
+Deu anys
+Ten years
+
+@39774fa4
+Per això molts el llogaven. I per això discutien tant.
+That's why many people rented one. And why they argued so much.
+
+@50bf150b
+Divideix trenta entre onze.
+Divide thirty by eleven.
+
+@62824ebc
+L'Abdi ja té ase. Li ha posat «Hattusili». «No ho diguis als hitites».
+Abdi has his donkey. He's called it “Hattusili”. “Don't tell the Hittites.”
+
+@1c8b09f1
+J. J. Janssen, Donkeys at Deir el-Medîna (2005) i Commodity Prices (1975).
+J. J. Janssen, Donkeys at Deir el-Medîna (2005) and Commodity Prices (1975).
+
+@9f576cbb
+Del colze a la punta dels dits
+From elbow to fingertip
+
+@082eeff4
+En Minmose ha perdut el regle i diu que l'hi han escurçat.
+Minmose lost his measuring rod and says someone's shortened it.
+
+@af0876db
+«En Minmose jura que algú li ha canviat el colze per un de més curt. Jo dic que els anys encongeixen tothom. Tu ves-hi».
+“Minmose swears someone's swapped his cubit rod for a shorter one. I say the years shrink us all. You go.”
+
+@b7aa389e
+«Un colze del rei té set pams, i cada pam quatre dits. Si el meu no té els dits que ha de tenir, algú em sentirà. Compta'ls: amb els anys, jo ja no els veig».
+“A king's cubit has seven palms, and each palm four fingers. If mine hasn't got the fingers it should have, someone's going to hear about it. Count them: at my age I can't see them any more.”
+
+@b3f66ceb
+Parla amb en Minmose al costat del Ramesseum.
+Talk to Minmose beside the Ramesseum.
+
+@1dcd7036
+Quants dits té un colze reial?
+How many fingers are there in a royal cubit?
+
+@15c6b3f0
+Vint-i-vuit dits: uns 52,4 centímetres. El regle d'en Minmose està bé. No s'ho vol creure.
+Twenty-eight fingers: about 52.4 centimetres. Minmose's rod is fine. He refuses to believe it.
+
+@0cb643be
+Set pams de quatre dits.
+Seven palms of four fingers.
+
+@3349b77d
+El buit d'una porta fa 2 colzes i 2 pams. Quants pams són en total?
+A doorway is 2 cubits and 2 palms wide. How many palms is that in all?
+
+@4326d2db
+Dos colzes són catorze pams, i dos més, setze. Hi cap una caixa. Un sarcòfag, no.
+Two cubits are fourteen palms, plus two more, sixteen. A chest fits through. A sarcophagus doesn't.
+
+@1d61446e
+Passa els colzes a pams: set cadascun.
+Turn the cubits into palms: seven each.
+
+@0c268e86
+La gent corrent fa servir un colze «curt», de sis pams. Per què per al rei se'n fa servir un de set?
+Ordinary people use a “short” cubit of six palms. Why is one of seven used for the king?
+
+@c3433389
+És la mesura oficial dels edificis, i així ningú no es confon
+It's the official measure for buildings, and that way nobody gets mixed up
+
+@b048cd4b
+Perquè el rei tenia el braç molt llarg
+Because the king had a very long arm
+
+@04ebf29c
+Perquè el set porta mala sort
+Because seven is unlucky
+
+@9db10277
+No sabem com va néixer, però els temples s'hi van mesurar durant més de dos mil anys.
+We don't know how it began, but temples were measured with it for more than two thousand years.
+
+@153629dd
+Oblida't del braç del rei. Pensa en cent picapedrers alhora.
+Forget the king's arm. Think of a hundred stonecutters at once.
+
+@d5ede218
+En Minmose guarda el regle a la caixa. «Aleshores és que la porta ha crescut», remuga.
+Minmose puts the rod back in its case. “Then the door must have grown,” he mutters.
+
+@b2715d7a
+Colzes votius de fusta i pedra (Museu Egipci de Torí, colze de Maya). D. Arnold, Building in Egypt (1991).
+Votive cubit rods in wood and stone (Egyptian Museum in Turin, cubit of Maya). D. Arnold, Building in Egypt (1991).
+
+@e516d8fd
+El que cap en un collaret
+What fits in a necklace
+
+@206e18a3
+Quatre pedres, quatre països i un orfebre amb presses.
+Four stones, four countries and a goldsmith in a hurry.
+
+@39d1c575
+«En Panehesy, l'orfebre, ha d'explicar a un client per què un collaret costa el que costa. Diu que amb tu assaja».
+“Panehesy, the goldsmith, has to explain to a customer why a necklace costs what it costs. He says he'll practise on you.”
+
+@0eee3ac1
+«L'or és fàcil: de la meva terra, de Kush, i del desert de Coptos. El blau fosc ve de tan lluny que ningú d'aquí no ha vist la muntanya. El blau verdós el treuen al Sinaí, on fan expedicions amb ases i aigua. I aquest vermell es recull de terra, al desert. Ara repeteix-ho tu».
+“Gold's easy: from my country, from Kush, and from the desert of Coptos. The dark blue comes from so far away that nobody here has ever seen the mountain. The greenish blue is mined in Sinai, where they send donkeys and water. And this red one is picked up off the ground, in the desert. Now you say it.”
+
+@93b9293b
+Parla amb en Panehesy al carrer dels de fora.
+Talk to Panehesy in the outsiders' street.
+
+@f29aa322
+Or: Núbia i desert oriental. Blau fosc: lluníssim. Blau verdós: Sinaí. Vermell: desert.
+Gold: Nubia and the eastern desert. Dark blue: very far away. Greenish blue: Sinai. Red: desert.
+
+@f89ea5c5
+D'on ve el lapislàtzuli, el blau fosc?
+Where does lapis lazuli, the dark blue one, come from?
+
+@0bb40ff6
+De les muntanyes de Badakhxan, a l'actual Afganistan
+From the mountains of Badakhshan, in present-day Afghanistan
+
+@deabcce3
+Del Sinaí
+From Sinai
+
+@a0495a62
+Del Nil
+From the Nile
+
+@4e9cb3c6
+Més de quatre mil quilòmetres, de mà en mà. Els egipcis només sabien qui els el venia.
+More than four thousand kilometres, from hand to hand. The Egyptians only knew who sold it to them.
+
+@ee2c6317
+De tan lluny que ningú d'aquí no ha vist la muntanya.
+From so far away that nobody here has seen the mountain.
+
+@3926c644
+I la turquesa, el blau verdós?
+And turquoise, the greenish blue one?
+
+@df99df3e
+De Creta
+From Crete
+
+@13a4f2b5
+De Punt
+From Punt
+
+@70ad7b95
+Allà Hathor té un temple i un nom: «Senyora de la turquesa».
+Hathor has a temple there, and a name: “Lady of Turquoise”.
+
+@da388945
+Hi van amb ases i aigua.
+They go with donkeys and water.
+
+@a7ec69f9
+Qui no pot pagar aquestes pedres porta comptes blaus de faiança. De què són?
+Those who can't afford these stones wear blue faience beads. What are they made of?
+
+@c42fd7ec
+De sorra de quars, cuita amb un esmalt
+Quartz sand, fired with a glaze
+
+@43515e24
+D'os pintat
+Painted bone
+
+@d15ff18b
+De vidre de Síria
+Glass from Syria
+
+@fd410914
+Els egipcis en diuen <b>tjehenet</b>, «el que brilla». Hi ha collarets preciosos que només valen uns quants deben.
+The Egyptians call it <b>tjehenet</b>, “that which shines”. There are beautiful necklaces worth only a few deben.
+
+@ef288c8b
+No és una pedra: es fabrica en un forn.
+It isn't a stone: it's made in a kiln.
+
+@4fe76e39
+Ara enfila els comptes sense que se t'escapi cap.
+Now thread the beads without letting any get away.
+
+@04815622
+Passa'l!
+Thread it!
+
+@2a8e9649
+Un més.
+One more.
+
+@834c8368
+A terra. A buscar-lo.
+On the floor. Go and find it.
+
+@75cc33da
+Blau, verd, vermell, or; blau, verd, vermell, or.
+Blue, green, red, gold; blue, green, red, gold.
+
+@bd508919
+El client paga sense piular. En Panehesy et regala un compte: és de faiança. «Els altres no me'ls deixen regalar».
+The customer pays without a murmur. Panehesy gives you a bead: it's faience. “They won't let me give the others away.”
+
+@4e0e690a
+C. Andrews, Ancient Egyptian Jewellery (1990). P. T. Nicholson i I. Shaw (eds.), Ancient Egyptian Materials and Technology (2000).
+C. Andrews, Ancient Egyptian Jewellery (1990). P. T. Nicholson and I. Shaw (eds.), Ancient Egyptian Materials and Technology (2000).
+
+@500cf301
+La justícia i la memòria
+Justice and memory
+
+@f5110960
+El riu s'ha menjat la fita
+The river ate the boundary
+
+@91335616
+Dos veïns, un camp i cap pedra al seu lloc.
+Two neighbours, one field and not a stone in its place.
+
+@dfc9ca78
+«En Sennu diu que el seu veí ha mogut la fita. El veí diu que ha estat el riu. El riu no ha contestat la meva carta».
+“Sennu says his neighbour's moved the boundary stone. The neighbour says it was the river. The river hasn't answered my letter.”
+
+@405b80c2
+«El meu camp fa tres-cents colzes per cent cinquanta. El mesurava el meu pare i el mesurava el meu avi. Els tensadors de la corda vénen amb la corda de nusos. Tu saps quant és això en arures?»
+“My field is three hundred cubits by a hundred and fifty. My father measured it and so did my grandfather. The rope stretchers are coming with the knotted rope. Do you know how much that is in arouras?”
+
+@f6f5a9cf
+Parla amb en Sennu a la riba oest.
+Talk to Sennu on the west bank.
+
+@16b5a34e
+Camp de 300 × 150 colzes. Una arura és un quadrat de 100 × 100 colzes.
+Field of 300 × 150 cubits. An aroura is a square of 100 × 100 cubits.
+
+@b8636a9b
+Quantes arures té el camp?
+How many arouras is the field?
+
+@6f21560e
+Quatre i mitja: més o menys una hectàrea i quart. Per això en Sennu paga l'impost de quatre i mitja, i ni un grapat més.
+Four and a half: about one and a quarter hectares. So Sennu pays tax on four and a half, and not a handful more.
+
+@6f305652
+Multiplica els costats i mira quantes vegades hi cap un quadrat de 10 000 colzes.
+Multiply the sides and see how many times a square of 10,000 cubits fits.
+
+@d5321ec8
+La corda es tensa des d'un punt que el riu no pot moure: els colossos. Els tensadors compten nusos, un escriba apunta i els dos veïns caminen al darrere, sense mirar-se. La pedra era vint colzes més enllà, ajaguda al fang. No l'havia mogut ningú. Es miren per fi.
+The rope is stretched from a point the river can't move: the colossi. The rope stretchers count knots, a scribe takes notes and the two neighbours walk behind, not looking at each other. The stone was twenty cubits further on, lying in the mud. Nobody had moved it. At last they look at each other.
+
+@c41c6592
+Acompanya els mesuradors fins als colossos.
+Go with the surveyors to the colossi.
+
+@3848a359
+La corda
+The rope
+
+@481e0fdd
+Els tensadors de la corda
+The rope stretchers
+
+@cecb4a31
+Al judici dels morts, un jura que no ha fet coses dolentes. Quina d'aquestes surt a la llista?
+At the judgement of the dead you swear you have done no wrong. Which of these is on the list?
+
+@03beca9b
+«No he mogut les fites dels camps»
+“I have not moved the boundaries of the fields”
+
+@3aac0582
+«No he explicat acudits»
+“I have not told jokes”
+
+@497dce78
+«No he menjat ceba»
+“I have not eaten onions”
+
+@121af654
+És al capítol 125 del Llibre dels Morts, al costat de «no he falsejat la balança».
+It's in chapter 125 of the Book of the Dead, next to “I have not falsified the balance”.
+
+@b23a99fb
+Pensa en el que has vist avui.
+Think about what you've seen today.
+
+@b0083a09
+El veí porta una gerra de cervesa. En Sennu treu dos bols. La fita, aquesta vegada, la claven entre tots dos.
+The neighbour brings a jar of beer. Sennu gets out two bowls. This time they set the boundary stone together.
+
+@e9b75e92
+Tomba de Menna (TT69), amb mesuradors de camps. Llibre dels Morts, 125. Que es mesurés des dels colossos és una invenció del joc.
+Tomb of Menna (TT69), with field surveyors. Book of the Dead, 125. Measuring from the colossi is an invention of the game.
+
+@a167aaad
+La part de cadascú
+To each their share
+
+@f94ae5c6
+Una parella se separa, i ningú no vol el tamboret coix.
+A couple is splitting up, and nobody wants the wobbly stool.
+
+@9a6d5c31
+«La Merit fa de testimoni en un divorci i vol algú de fora, que no sigui cosí de cap dels dos. En aquest carrer això és difícil».
+“Merit is a witness at a divorce and wants an outsider, someone who isn't a cousin of either of them. In this street that's hard.”
+
+@2b289c0c
+«Ella va portar el llit, la caixa i un mirall. Ell va portar una estora i molta xerrameca. Junts van comprar un ase, quan estaven bé. Farem les coses com cal: el que és teu, teu; i el de tots dos es reparteix».
+“She brought the bed, the chest and a mirror. He brought a mat and a lot of talk. Together they bought a donkey, when things were good. Let's do this properly: what's yours is yours, and what belongs to both gets shared.”
+
+@711f0c72
+Parla amb la Merit al carrer dels de fora.
+Talk to Merit in the outsiders' street.
+
+@1a6961bb
+Ella va aportar llit, caixa i mirall. Ell, una estora. Junts: un ase.
+She brought bed, chest and mirror. He, a mat. Together: a donkey.
+
+@cde29794
+Qui es queda el llit?
+Who keeps the bed?
+
+@190715dc
+Ella: el va portar en casar-se
+She does: she brought it when they married
+
+@2778d293
+Ell: és l'home de la casa
+He does: he's the man of the house
+
+@6830aec9
+El tribunal
+The court
+
+@6b874185
+El que cadascú porta continua sent seu, i s'apunta per si de cas.
+What each one brings is still theirs, and it's written down just in case.
+
+@dacce21e
+Qui el va portar?
+Who brought it?
+
+@6100aa93
+Del que han guanyat junts, el corrent és que a la dona li toqui…
+Of what they earned together, the woman usually gets…
+
+@a8f7919c
+Dos terços per a ell i un per a ella. No és a mitges, però és seu, i ho pot deixar en herència a qui vulgui.
+Two thirds for him and one for her. It isn't half, but it's hers, and she can leave it to whoever she likes.
+
+@5b024cd4
+Ni res, ni tot.
+Neither nothing nor everything.
+
+@8f52f60a
+Després, pot ella tornar a casar-se?
+Afterwards, can she marry again?
+
+@743ceb36
+Sí, tots dos poden
+Yes, they both can
+
+@587ac350
+No, mai
+No, never
+
+@65e9067c
+Només amb permís del temple
+Only with the temple's permission
+
+@a95ecc59
+La fórmula és clara: «Pots anar a casa d'un altre marit».
+The formula is clear: “You may go to the house of another husband.”
+
+@0157b336
+Aquí el matrimoni no és cosa de sacerdots.
+Marriage isn't a matter for priests here.
+
+@7c684474
+L'ase es queda al mig del carrer mentre tots dos discuteixen. Al final el compra la Merit, i es reparteixen el gra: dos pilons per a ell, un per a ella. L'ase se'n va amb la Merit sense mirar enrere.
+The donkey stands in the middle of the street while the two of them argue. In the end Merit buys it, and they share the grain: two piles for him, one for her. The donkey goes off with Merit without looking back.
+
+@92b37fe2
+Acompanya el repartiment, al mateix carrer.
+Follow the sharing-out, in the same street.
+
+@f3731bf4
+L'ase
+The donkey
+
+@5ff18743
+El tamboret coix te'l quedes tu. Amb un tros de teula a sota, ni es nota.
+You keep the wobbly stool. With a bit of tile under it, you'd never know.
+
+@495e669a
+Els contractes amb aquestes fórmules són majoritàriament posteriors; per a Deir el-Medina, J. Toivari-Viitala, Women at Deir el-Medina (2001).
+Most contracts with these formulas are later; for Deir el-Medina, J. Toivari-Viitala, Women at Deir el-Medina (2001).
+
+@5eea34ff
+El rei que falta
+The missing king
+
+@7afe95d9
+Als murs hi ha noms esborrats. Algú s'hi ha escarrassat molt.
+There are erased names on the walls. Someone went to a lot of trouble.
+
+@d499622b
+«L'Userhat, l'arxiver, m'ha dictat una pregunta i després m'ha fet trencar la tauleta. No sé què busca. M'ha fet por preguntar-l'hi».
+“Userhat, the archivist, dictated a question to me and then made me break the tablet. I don't know what he's after. I was afraid to ask.”
+
+@a84c536c
+«A les llistes, després d'un rei ve el següent. Bé. Però jo sumo els anys dels monuments i no em surten: en falten més de trenta. Mira tu els murs. Mira on no hi ha res».
+“In the lists, after one king comes the next. Fine. But I add up the years on the monuments and they don't work out: more than thirty are missing. You look at the walls. Look where there's nothing.”
+
+@a4710dd8
+Parla amb l'Userhat, al costat del temple de Hatshepsut.
+Talk to Userhat, beside the temple of Hatshepsut.
+
+@7c6dbd72
+Busca buits als murs.
+Look for gaps on the walls.
+
+@5d7f2480
+Una figura picada
+A figure chiselled out
+
+@359dab46
+Al voltant tot és intacte, i al mig queda la forma d'una persona. Han picat la figura de Hatshepsut, però no el cel que la cobria.
+All around, everything is intact, and in the middle is the outline of a person. They've chiselled out the figure of Hatshepsut, but not the sky that covered her.
+
+@193db126
+Hatshepsut: la seva figura, picada.
+Hatshepsut: her figure, chiselled out.
+
+@c3288aa9
+El nom d'Amon, tornat a gravar
+The name of Amun, carved again
+
+@5bc00feb
+La paraula «Amon» és més enfonsada que la resta: algú la va esborrar i un altre la va tallar de nou al damunt.
+The word “Amun” is sunk deeper than the rest: someone erased it and someone else carved it again on top.
+
+@f1a3a2db
+Luxor: el nom d'Amon, esborrat i refet.
+Luxor: the name of Amun, erased and redone.
+
+@28b9a9a8
+La llista dels avantpassats
+The list of the ancestors
+
+@b72b1829
+En una sala, Tutmosis va fer gravar seixanta-un reis que el van precedir. Ella no hi és.
+In one room Thutmose had sixty-one kings who came before him carved on the wall. She isn't there.
+
+@29f1e276
+Tutmosis III: a la seva llista no hi ha Hatshepsut.
+Thutmose III: Hatshepsut isn't on his list.
+
+@fbadf794
+Qui va fer esborrar el nom d'Amon per tot Egipte, fa un segle?
+Who had the name of Amun erased all over Egypt, a century ago?
+
+@2c3a1b3a
+Akhenaton, el rei que només volia el déu Aton
+Akhenaten, the king who wanted only the god Aten
+
+@c85aa04e
+Els hitites
+The Hittites
+
+@37cb0002
+Un terratrèmol
+An earthquake
+
+@8300b302
+Aquí ja ningú no diu el seu nom. Als papers del regnat se li diu «l'enemic d'Akhetaton».
+Nobody here says his name any more. In the documents of this reign he's called “the enemy of Akhetaten”.
+
+@b13b494a
+Va ser un rei. Un que no surt a cap llista.
+He was a king. One who isn't on any list.
+
+@13257954
+Per a un egipci, què se li fa a algú en esborrar-li el nom?
+To an Egyptian, what do you do to someone by erasing their name?
+
+@a962a9fa
+Se li treu l'altra vida
+You take away their afterlife
+
+@93a68fff
+Se'l perdona
+You forgive them
+
+@bd109ad9
+Res d'important
+Nothing important
+
+@4f9526be
+Sense nom no se'l pot cridar ni fer-li ofrenes. És el pitjor càstig que hi ha.
+Without a name they can't be called or given offerings. It's the worst punishment there is.
+
+@38c6d68c
+Recorda el que diuen els embalsamadors.
+Remember what the embalmers say.
+
+@1be578ca
+Ordena aquests reis, del més antic al més recent.
+Put these kings in order, from the oldest to the most recent.
+
+@5d5d6d7f
+Tutmosis III, tot sol
+Thutmose III, on his own
+
+@073ccf62
+=
+=
+
+@b0e8916c
+Akhenaton, el que ningú no anomena
+Akhenaten, the one nobody names
+
+@5cb72c20
+=
+=
+
+@8e463f87
+Ramsès II
+Ramesses II
+
+@c2ed9bf2
+Aquí hi ha els anys que li faltaven a l'Userhat. Et mira, fa que sí i no ho apunta.
+There are the years Userhat was missing. He looks at you, nods and doesn't write it down.
+
+@61bcb986
+Els colossos són d'Amenhotep III, el pare del rei que ningú no anomena. Seti és el pare de Ramsès.
+The colossi are Amenhotep III's, the father of the king nobody names. Seti is Ramesses' father.
+
+@5de7c2f4
+L'Userhat trenca també la segona tauleta. «Ara ho sabem dos», diu. Els qui van esborrar el nom no podien saber que un dia es tornaria a llegir.
+Userhat breaks the second tablet too. “Now two of us know,” he says. Those who erased the name couldn't know that one day it would be read again.
+
+@cc17b4a0
+Inscripció de Mes (tomba a Saqqara, regnat de Ramsès II), on apareix «l'enemic d'Akhetaton». Llista de Karnak, avui al Louvre.
+Inscription of Mes (tomb at Saqqara, reign of Ramesses II), where “the enemy of Akhetaten” appears. Karnak list, now in the Louvre.
+
+@42392b5c
+Les dotze portes de la nit
+The twelve gates of the night
+
+@888dcee8
+En Djedi s'ha perdut a mig conte, i el sol hi és a dins.
+Djedi has got lost halfway through a story, and the sun is inside it.
+
+@4af4f3f3
+«En Djedi explicava com creua el sol la nit i s'ha quedat en blanc a l'hora sisena. Els nens ploren: diuen que si no acaba el conte, demà no surt el sol».
+“Djedi was telling how the sun crosses the night and his mind went blank at the sixth hour. The children are crying: they say if he doesn't finish the story the sun won't rise tomorrow.”
+
+@fb90a744
+«La barca de Ra baixa per l'oest i entra al món de sota. Dotze hores, dotze portes, i a cada una un guardià que pregunta el nom. Fins aquí, bé. Però després el camí es recargola i… no me'n recordo. Pilota tu».
+“The boat of Re goes down in the west and enters the world below. Twelve hours, twelve gates, and at each one a guardian who asks for the name. So far, so good. But then the way twists and… I can't remember. You steer.”
+
+@2debdfc9
+Parla amb en Djedi al mercat.
+Talk to Djedi in the market.
+
+@b65ab1de
+Porta la barca del sol fins a la sortida, a trenc d'alba.
+Take the sun's boat to the way out, at dawn.
+
+@40624ecf
+La barca surt per l'altre costat. La serp Apofis s'ha quedat amb gana.
+The boat comes out on the other side. The serpent Apophis has gone hungry.
+
+@ec34cfe3
+Què li passa al sol durant la nit?
+What happens to the sun in the night?
+
+@140d9702
+Entra per l'oest, vell i cansat
+It enters in the west, old and tired
+
+@ae175933
+Els qui estiren la corda arrosseguen la barca per la sorra
+Those who pull the rope drag the boat over the sand
+
+@86f1fa66
+A mitjanit s'uneix amb el cos d'Osiris i recupera la força
+At midnight it joins with the body of Osiris and recovers its strength
+
+@eb0a0b36
+Els déus subjecten la serp Apofis
+The gods hold down the serpent Apophis
+
+@4bed99ac
+Surt per l'est en forma d'escarabat
+It comes out in the east in the form of a scarab
+
+@4bc13589
+Així està pintat a les tombes dels reis, perquè ells facin el mateix viatge.
+That's how it's painted in the kings' tombs, so that they make the same journey.
+
+@cbd92ae5
+La unió amb Osiris és just al centre de la nit. La serp ve després.
+The union with Osiris is right in the middle of the night. The serpent comes later.
+
+@a666e210
+Per què a trenc d'alba és un escarabat?
+Why is it a scarab at dawn?
+
+@8446d2f4
+Perquè el seu nom, kheper, sona com la paraula «arribar a ser»
+Because its name, kheper, sounds like the word for “to come into being”
+
+@e8877e46
+Perquè vola molt amunt
+Because it flies very high
+
+@ca604604
+Perquè és negre com la nit
+Because it's as black as the night
+
+@09677ed8
+Un joc de paraules, i també d'imatges: l'escarabat empeny la seva bola com algú empeny el sol.
+A play on words, and on images too: the scarab pushes its ball as someone pushes the sun.
+
+@38927661
+És cosa del so d'una paraula.
+It's to do with the sound of a word.
+
+@1e77669c
+Els nens se'n van tranquils. En Djedi mira a l'est, per si de cas. «Demà ho expliques tu».
+The children go off reassured. Djedi looks east, just in case. “Tomorrow you tell it.”
+
+@6f6cb39a
+Amduat, «el que hi ha al món de sota», pintat a la tomba de Tutmosis III. E. Hornung, The Ancient Egyptian Books of the Afterlife (1999). La gent corrent no veia aquests textos.
+Amduat, “what is in the world below”, painted in the tomb of Thutmose III. E. Hornung, The Ancient Egyptian Books of the Afterlife (1999). Ordinary people never saw these texts.
+
+@8eb6a3ac
+escriba de cartes i encàrrecs
+scribe of letters and errands
+
+@086690f6
+"<p>«La majoria no sap escriure, així que m'ho dicten a mi. I com que jo no puc ser a tot arreu, la meitat dels encàrrecs es queden en aquest cistell. Em dones un cop de mà?»</p><p class=\"sub\">Pots portar un encàrrec alhora. Es paga en gra. <b>Fets: "
+"<p>“Most people can't write, so they dictate to me. And as I can't be everywhere, half the errands end up in this basket. Will you give me a hand?”</p><p class=\"sub\">You can carry one errand at a time. Pay is in grain. <b>Done: "
+
+@1a85f72b
+"</b>, pas "
+"</b>, step "
+
+@dd8d5f79
+. <button class="miQuit" style="font:inherit;margin-left:8px">Deixar-ho</button></p>
+. <button class="miQuit" style="font:inherit;margin-left:8px">Give it up</button></p>
+
+@ab04e92f
+=
+=
+
+@36c9ed14
+=
+=
+
+@439ea7ad
+=
+=
+
+@fb49ee77
+=
+=
+
+@d84dd9af
+escriba de cartes
+letter scribe
+
+@cf79cf7f
+<p>«Fas cara d'anar buscant algú. Doncs busca'l, que els meus encàrrecs no corren pressa».</p>
+<p>“You look like you're searching for someone. Go and find them, then: my errands can wait.”</p>
+
+@1c0791f8
+El cistell dels encàrrecs
+The errand basket
+
+@647ab8f4
+</span><br>Torna a parlar amb en Qenna, al mercat, quan vulguis continuar.
+</span><br>Talk to Qenna again, in the market, when you want to go on.
+
+@2188447d
+Continua amb en Qenna, al mercat.
+Carry on with Qenna, in the market.
+
+@b9069475
+I tu per què vas marxar de la teva terra? Jo t'explico el meu si tu m'expliques el teu.
+And why did you leave your country? I'll tell you my story if you tell me yours.
+
+@250ca454
+Què es menja a la teva terra un dia de festa?
+What do people eat on a feast day where you come from?
+
+@d5cecece
+A la teva terra, una dona pot tenir una casa seva?
+In your country, can a woman have a house of her own?
+
+@59e73f45
+On preguen els vostres, i qui hi pot entrar?
+Where do your people pray, and who can go in?
+
+@971f0b70
+Qui aprèn a llegir a la teva terra? Tothom?
+Who learns to read in your country? Everyone?
+
+@e9bb986d
+Què feu vosaltres amb els morts?
+What do your people do with the dead?
+
+@2b8599dc
+Si a la teva terra un treballador no cobra, què fa?
+If a worker doesn't get paid in your country, what does he do?
+
+@4963fa77
+Què es canta a la teva terra quan s'acomiada algú?
+What do people sing in your country when they say goodbye to someone?
+
+@2549965e
+»</p><p><textarea id="trA" maxlength="400" rows="3" style="width:100%;font:inherit;padding:6px" placeholder="Escriu el que vulguis: es guarda al teu diari, a «La teva vida»"></textarea></p>
+”</p><p><textarea id="trA" maxlength="400" rows="3" style="width:100%;font:inherit;padding:6px" placeholder="Write whatever you like: it's kept in your journal, under “Your life”"></textarea></p>
+
+@566fb1d9
+Explicar-l'hi
+Tell them
+
+@48072a41
+" t'escolta fins al final. «Mira't tu. Mai no se m'hauria acudit que es pogués fer d'una altra manera».</p>"
+" listens to you to the end. “Well, well. It would never have occurred to me that it could be done any other way.”</p>"
+
+@3751ef69
+M'estimo més no parlar-ne
+I'd rather not talk about it
+
+@79d006d9
+<p>«Com vulguis».</p>
+<p>“As you like.”</p>
+
+@d805f158
+"Arribes de "
+"You arrive from "
+
+@c097b89a
+L'arribada
+The arrival
+
+@f59a1669
+Els tractes
+The deals
+
+@aeeaf045
+La feina
+The work
+
+@f27a4c49
+El que has après
+What you learned
+
+@0b507484
+=
+=
+
+@bc946073
+Les festes
+The festivals
+
+@64ac38d8
+Els déus
+The gods
+
+@1b6ed0dd
+El viatge de tornada
+The journey home
+
+@813dc5d4
+La taula de sempre
+The usual table
+
+@fc4cea19
+=
+=
+
+@968066d0
+=
+=
+
+@b75a7819
+", que aquí anomenen "
+", known here as "
+
+@503f615d
+=
+=
+
+@363e1c8c
+<p>El vent del nord ja no et serveix: aquesta vegada és el corrent el que t'emporta
+<p>The north wind is no use to you now: this time it's the current that carries you
+
+@a7932997
+, fins que la barca fa la volta a la cataracta i continua a rem cap al sud
+, until the boat rounds the cataract and goes on south under oars
+
+@3757c8dd
+". Al cap d'unes setmanes "
+". After a few weeks "
+
+@d0278e72
+. Tothom vol saber si és veritat això de les cases de pedra per als morts.</p><p>
+. Everyone wants to know if it's true about the stone houses for the dead.</p><p>
+
+@5bfd49e8
+"La casa l'has deixada a la Nebui, «per si tornes». "
+"You've left the house to Nebuy, “in case you come back”. "
+
+@6f66a7de
+"Expliques la festa: el déu que surt a passejar i la gent que li fa preguntes. No et creuen. "
+"You tell them about the festival: the god who goes out for a walk and the people who ask him questions. They don't believe you. "
+
+@23aaf462
+"Riuen quan dius que allà ningú no porta monedes; després caus que aquí tampoc. "
+"They laugh when you say nobody carries coins there; then it strikes you that nobody does here either. "
+
+@4d42c22b
+Durant un temps et continues vestint de lli, i els nens et diuen «
+For a while you go on dressing in linen, and the children call you “
+
+@df582cf8
+l'egipci
+the Egyptian
+
+@082e0a31
+l'egípcia
+the Egyptian
+
+@bd1824c6
+</p><p>Com Sinuhe, has tornat. Però ell tornava a un lloc que recordava, i tu en portes un altre a dins.</p>
+</p><p>Like Sinuhe, you've come back. But he was returning to a place he remembered, and you carry another one inside you.</p>
+
+@b83e97d1
+" es queda. Al registre del barri hi posa «"
+" stays. The neighbourhood register says “"
+
+@e9b1e03a
+"», i ja ningú no ho diu amb un somriure estrany. "
+"”, and nobody says it with a funny smile any more. "
+
+@c0e16eaf
+"Tens casa, porta i veïnes que opinen de les teves cortines. "
+"You have a house, a door and neighbours with opinions about your curtains. "
+
+@b48ac5fa
+"Encara dorms a casa d'altres, però ja saps a quina se sopa millor. "
+"You still sleep in other people's houses, but you know by now which one serves the best supper. "
+
+@5b6d28f5
+"Et guanyes el pa. "
+"You earn your bread. "
+
+@6b149c37
+"Saps a quina cantonada t'has de posar per veure passar la barca. "
+"You know which corner to stand on to see the boat go by. "
+
+@32fc6a81
+"</p><p>Molts estrangers van fer el mateix: hi ha noms sirians, nubis i de l'Egeu a les llistes dels tallers i dels temples, i al cap de dos o tres néts ja ningú no sap d'on va venir l'avi.</p><p>De vegades baixes al moll i preguntes si ha arribat cap vaixell de "
+"</p><p>Many foreigners did the same: there are Syrian, Nubian and Aegean names in the lists of the workshops and temples, and after two or three generations nobody knows where the grandfather came from.</p><p>Sometimes you go down to the quay and ask if a ship has come in from "
+
+@2fb36562
+. Només per preguntar
+. Just to ask
+
+@b3ae631c
+. I si algú vol saber com són les coses allà, tu l'hi expliques
+. And if anyone wants to know what things are like there, you tell them
+
+@491d6db4
+El retorn
+The return
+
+@df423b2b
+Una vida a Tebes
+A life in Thebes
+
+@bcfb8123
+<p style="text-align:center;margin:0 0 10px"><img alt="Un mur pintat a la manera egípcia amb les escenes de la teva vida a Tebes" src="
+<p style="text-align:center;margin:0 0 10px"><img alt="A wall painted in the Egyptian manner with scenes from your life in Thebes" src="
+
+@93085235
+=
+=
+
+@e64e2918
+<p class="sub">A les tombes egípcies es pintava el que un volia conservar per sempre: la feina, la taula, la família. Aquest mur només porta el que has viscut al joc. Sinuhe: Papir de Berlín 3022, cap al 1900 aC.</p>
+<p class="sub">In Egyptian tombs people painted what they wanted to keep for ever: work, food, family. This wall shows only what you've lived through in the game. Sinuhe: Papyrus Berlin 3022, around 1900 BC.</p>
+
+@b1115f30
+<p>Pots continuar a la ciutat tot el temps que vulguis.</p>
+<p>You can stay in the city as long as you like.</p>
+
+@753fbe37
+"<p>«Coneixes Sinuhe? Un egipci que se'n va anar a la meva terra. S'hi va casar, va tenir ramats, va guanyar en tot. I de vell va escriure al rei: “Què hi ha més gran que ser enterrat on vaig néixer?”. Li van contestar que tornés, i va tornar. Aquí tothom plora amb aquest final».</p><p>«Jo ploro per una altra cosa. Ningú no explica què van dir els fills que va deixar a Síria».</p><p>«El vaixell de "
+"<p>“Do you know Sinuhe? An Egyptian who went to my country. He married, had herds, won at everything. And as an old man he wrote to the king: ‘What is greater than to be buried where I was born?’ They told him to come back, and he did. Everyone here cries at that ending.”</p><p>“I cry at something else. Nobody tells what the children he left in Syria said.”</p><p>“The ship to "
+
+@5036db97
+" surt amb la lluna nova. Et guardo lloc?»</p><p class=\"sub\">Has après "
+" sails with the new moon. Shall I keep you a place?”</p><p class=\"sub\">You've learned "
+
+@68d0e952
+" lliçons i has treballat "
+" lessons and worked "
+
+@e90404b1
+" jornades. Decideixis el que decideixis, pots continuar jugant.</p>"
+" days. Whatever you decide, you can go on playing.</p>"
+
+@e70d482d
+"Tornar a "
+"Go back to "
+
+@3f48b55f
+Quedar-me a Tebes
+Stay in Thebes
+
+@16d468d8
+Encara no ho sé
+I don't know yet
+
+@40dc8df0
+<p>«Jo fa dotze anys que dic això mateix».</p>
+<p>“I've been saying the same thing for twelve years.”</p>
+
+@75029164
+Tornar a parlar-li de la teva terra
+Talk again about your country
+
+@4a5577de
+«I a la teva terra com és?»
+“And what's it like in your country?”
+
+@47a5d55b
+El mur de la teva vida a Tebes
+The wall of your life in Thebes
+
+@fe259aea
+He pensat a tornar a casa…
+I've been thinking of going home…
+
+@22617614
+"<div class=\"entry\"><span class=\"label\">Encàrrecs · "
+"<div class=\"entry\"><span class=\"label\">Errands · "
+
+@14734f7b
+</span><h3>El cistell d'en Qenna</h3><p>
+</span><h3>Qenna's basket</h3><p>
+
+@36383094
+En marxa: <b>
+Under way: <b>
+
+@d5a12754
+En Qenna, l'escriba de cartes, guarda al mercat els encàrrecs de la gent.
+Qenna, the letter scribe, keeps people's errands in the market.
+
+@a00a7158
+"<div class=\"entry\"><span class=\"label\">La teva terra · "
+"<div class=\"entry\"><span class=\"label\">Your country · "
+
+@062bc82c
+</span><h3>«I a la teva terra com és?»</h3>
+</span><h3>“And what's it like in your country?”</h3>
+
+@534eda11
+=
+=
+
+@b89e8dfd
+=
+=
+
+@14365595
+<p>Hi ha vuit persones que t'ho preguntaran, si abans les escoltes una mica.</p>
+<p>There are eight people who will ask you, if you listen to them for a while first.</p>
+
+@03ee633a
+<div class="entry"><span class="label">El retorn</span><h3>
+<div class="entry"><span class="label">The return</span><h3>
+
+@6edd5d76
+Vas decidir tornar
+You decided to go back
+
+@d1202438
+Vas decidir quedar-te
+You decided to stay
+
+@1fd6e9a6
+Tornar o quedar-se
+Go back or stay
+
+@a9561437
+<button class="linkbtn" id="trVer">Veure el mur de la teva vida a Tebes</button>
+<button class="linkbtn" id="trVer">See the wall of your life in Thebes</button>
+
+@f6f30d78
+Ja ho pots decidir: parla amb l'Abdi, al costat del moll.
+You can decide now: talk to Abdi, by the quay.
+
+@9a4a6d70
+Amb vuit nusos desfets del cordill, dotze lliçons o casa pròpia, l'Abdi et preguntarà si vols tornar.
+With eight knots of the cord undone, twelve lessons or a house of your own, Abdi will ask if you want to go back.
+
+@729d876d
+=
+=
+
+@e2624971
+<span class="label">El vaixell de la teva terra</span><br>Ja coneixes bé Tebes. Quan vulguis, parla amb l'Abdi, al moll: cal decidir si tornes o et quedes.
+<span class="label">The ship to your country</span><br>You know Thebes well now. Whenever you like, talk to Abdi, on the quay: it's time to decide whether to go back or stay.
+
+@cc509fa7
+Un esclat de pedra amb un dibuix a tinta: un gat dret, amb gaiato i farcell, guia unes oques
+A flake of stone with an ink drawing: a cat standing up, with a crook and a bundle, herding some geese
+
+@d69999bb
+Un esclat petit: el mateix gat, amb un traç més jove, i una sola oca que es gira a mirar-lo
+A small flake: the same cat, in a younger hand, and a single goose turning round to look at it
+
+@b3b0d465
+Una pedra amb quatre orelles gravades i, a sota, un gat petit assegut
+A stone with four ears carved on it and, beneath them, a small seated cat
+
+@55fb89fd
+Un esclat: el gat toca una arpa i tres oques l'escolten
+A flake: the cat plays a harp and three geese listen
+
+@1a0088f8
+L'últim esclat: un gat amb gaiato, un gat que toca l'arpa i un gat petit amb un pinzell; darrere, una oca
+The last flake: a cat with a crook, a cat playing the harp and a small cat with a brush; behind them, a goose
+
+@57a69683
+=
+=
+
+@2bb6c3b7
+=
+=
+
+@067c235b
+=
+=
+
+@b432353e
+Una noia amb tinta als dits
+A girl with ink on her fingers
+
+@de3b542f
+Penamon
+Penamun
+
+@200d3e68
+Ajudant de l'escriba
+The scribe's assistant
+
+@e255e943
+El gat i les oques
+The cat and the geese
+
+@4e69ad78
+Tenies pocs anys quan el teu pare es va embarcar cap a Egipte. «Quan tingui una casa, us faré venir». La teva mare va morir aviat i et va criar la teva àvia. Però cada any, amb els primers vaixells, arribava per a tu un esclat de pedra blanca amb un dibuix: sempre el mateix gat, sempre les mateixes oques. Fa sis anys van deixar d'arribar. La teva àvia et va posar l'últim a la mà: «Ves-hi i pregunta-li per què».
+You were very small when your father took ship for Egypt. “When I have a house, I'll send for you.” Your mother died early and your grandmother brought you up. But every year, with the first ships, a flake of white stone with a drawing came for you: always the same cat, always the same geese. Six years ago they stopped coming. Your grandmother put the last one in your hand: “Go and ask him why.”
+
+@7a47a755
+Ensenya el dibuix a l'Abdi, l'intèrpret, al costat del moll
+Show the drawing to Abdi, the interpreter, by the quay
+
+@9c9107d7
+[[gato]]Treus l'esclat del farcell. Et cap al palmell. A la vora hi ha una taca vermella: l'empremta d'un dit.
+[[gato]]You take the flake out of your bundle. It fits in your palm. On the edge there is a red stain: a fingerprint.
+
+@461f2fbc
+De {T}? Has fet molt de camí per ensenyar-me un gat. Deixa'm veure… Ja. Porta les oques a pasturar amb gaiato i tot. Això no ho fa un escriba en hores de feina.
+From {T}? You've come a long way to show me a cat. Let me see… Ha. He takes the geese out to graze, crook and all. No scribe does this in working hours.
+
+@9ca1e48a
+Mira la pedra, no el dibuix. En aquesta riba només hi ha fang: hi veus cap roca? La calcària blanca ve de davant, de la muntanya. Allà n'hi ha tanta que la gent hi escriu a sobre. El papir és car; un esclat no costa res.
+Look at the stone, not the drawing. On this bank there is only mud: do you see any rock? White limestone comes from over there, from the mountain. There's so much of it there that people write on it. Papyrus is expensive; a flake costs nothing.
+
+@460b4773
+Digues, a veure si ho has entès: per què fan servir esclats de pedra?
+Tell me, let's see if you've got it: why do they use flakes of stone?
+
+@77ddcb9f
+Perquè són per terra i no costen res, i el papir és car
+Because they lie on the ground and cost nothing, and papyrus is expensive
+
+@7580715e
+Perquè el rei prohibeix escriure en papir
+Because the king forbids writing on papyrus
+
+@847553d8
+Perquè la pedra blanca és sagrada
+Because white stone is sacred
+
+@e4904387
+Això mateix. Comptes, encàrrecs, llistes, esborranys… i gats.
+That's it. Sums, messages, lists, rough drafts… and cats.
+
+@57382907
+Més senzill. Pensa en el que costa cada cosa.
+Simpler than that. Think about what each thing costs.
+
+@1d3ad667
+Com es diu el teu pare? … No em sona. Però això no vol dir res: aquí als de fora ens canvien el nom tan bon punt baixem del vaixell. Pregunta a la Tamit, la fornera. Per la seva parada hi passa tothom, i ella no oblida cap cara. Ni cap deute.
+What's your father's name? … Doesn't ring a bell. But that means nothing: here they change our names, us outsiders, the moment we step off the ship. Ask Tamit, the baker. Everyone passes her stall, and she never forgets a face. Or a debt.
+
+@8b8e8311
+Pregunta a la Tamit, la fornera, al mercat
+Ask Tamit, the baker, at the market
+
+@451af23e
+Amb les mans netes, que és farina. Què em portes? Una pedra? … Ai.
+Clean hands, mind, this is flour. What have you brought me? A stone? … Oh.
+
+@2f72a4db
+Deixa la massa. Es neteja els dits un per un abans de tocar l'esclat.
+She puts down the dough. She wipes her fingers one by one before touching the flake.
+
+@ef4e71d0
+Aquest gat el conec. Fa vint anys va venir un home amb una mà al davant i l'altra al darrere. No tenia res per canviar. Així que em va pintar un gat a la paret del forn, i jo li vaig donar pa. L'endemà va tornar i hi va posar una oca. Va menjar un mes sencer d'aquella paret.
+I know this cat. Twenty years ago a man came here with nothing but the clothes on his back. He had nothing to trade. So he painted me a cat on the oven wall, and I gave him bread. He came back the next day and added a goose. He ate for a whole month off that wall.
+
+@9473131e
+Saps què és, això?
+Do you know what that is?
+
+@13e17fd0
+Un tracte: un dibuix a canvi de pa
+A deal: a drawing in exchange for bread
+
+@cdc00bba
+Un robatori
+A theft
+
+@ffa3618b
+Un impost
+A tax
+
+@877dad62
+Un tracte, i dels bons. Aquí no cal que les dues coses siguin de menjar. Només cal que tots dos diguin que està bé.
+A deal, and a good one. Here the two things don't both have to be food. All it takes is for both people to say it's fair.
+
+@914459c4
+No, criatura. Ell va donar una cosa, jo en vaig donar una altra, i tots dos vam quedar contents.
+No, child. He gave one thing, I gave another, and we were both happy.
+
+@9d0653a6
+La paret va caure en una crescuda. Vaig plorar, no et pensis. Parlava com parles tu, menjant-se les mateixes lletres. Vivia al carrer dels de fora, a la cambra de dalt de la Merit, la teixidora.
+The wall came down in a flood. I cried, you know. He talked the way you do, swallowing the same letters. He lived in the outsiders' street, in the upstairs room at Merit's, the weaver.
+
+@94eb17f7
+Llegeix l'estela del mercat de la riba
+Read the stele at the riverside market
+
+@6643fbbe
+Mentre llegeixes, notes que algú et mira. Al costat d'una pila de cistells hi ha una noia d'uns tretze anys. Té els dits tacats de negre. No et mira a tu: mira l'esclat.
+As you read, you feel someone watching you. Next to a pile of baskets there is a girl of about thirteen. Her fingers are stained black. She isn't looking at you: she's looking at the flake.
+
+@98cf8157
+Saludar-la amb la mà
+Wave to her
+
+@6239bb85
+Fa un pas enrere. Després, molt de pressa, aixeca la mà també. I desapareix entre els ases.
+She takes a step back. Then, very quickly, she raises her hand too. And she vanishes among the donkeys.
+
+@de90200c
+Fer com si no l'haguessis vista
+Pretend you haven't seen her
+
+@ab415e48
+Comptes fins a deu i et gires. Ja no hi és. A terra hi ha una petita empremta de tinta.
+You count to ten and turn round. She's gone. On the ground there is a small ink footprint.
+
+@1b6b686a
+El gat ja té una història a Tebes: va pagar un mes de pa. El teu pare va viure al carrer dels de fora. I algú més ha reconegut el dibuix.
+The cat already has a story in Thebes: it paid for a month of bread. Your father lived in the outsiders' street. And someone else has recognised the drawing.
+
+@00ca0ef0
+A l'Egipte del Regne Nou no hi ha moneda. Es canvien coses i feina, i la gent en compara el valor en deben de coure o en gra. Els apunts de cada dia es fan en òstraca: trossos de ceràmica o esclats de calcària.
+In New Kingdom Egypt there is no coinage. People exchange goods and work, and compare their value in deben of copper or in grain. Everyday notes are written on ostraca: pieces of pottery or flakes of limestone.
+
+@e747fdba
+J. J. Janssen, Commodity Prices from the Ramessid Period (1975). A Deir el-Medina han aparegut milers d'òstraca. Alguns porten animals que fan coses de persones; n'hi ha un amb un gat que cuida oques (Museu del Caire, d'un segle després d'aquesta història). La família d'aquesta història és inventada.
+J. J. Janssen, Commodity Prices from the Ramessid Period (1975). Thousands of ostraca have been found at Deir el-Medina. Some show animals doing what people do; there is one with a cat herding geese (Cairo Museum, from a century after this story). The family in this story is invented.
+
+@f984d466
+La cambra de dalt
+The upstairs room
+
+@b068624c
+Al carrer dels de fora se senten cinc llengües abans d'arribar a la cantonada. Aquí va viure el teu pare el primer any. Les cases són estretes i altes, i a l'estiu tothom dorm al terrat.
+In the outsiders' street you hear five languages before you reach the corner. Your father spent his first year here. The houses are narrow and tall, and in summer everyone sleeps on the roof.
+
+@a06b8dd6
+Parla amb la Merit, la teixidora, al carrer dels de fora
+Talk to Merit, the weaver, in the outsiders' street
+
+@eb578d53
+El del gat? I tant que me'n recordo! Va trencar dos tamborets. Els va arreglar, i van quedar millor que abans. Passa, passa.
+The one with the cat? Of course I remember! He broke two stools. He mended them, and they came out better than before. Come in, come in.
+
+@1db7a46b
+Dormia a dalt. Al principi no parlava. Dibuixava a tot arreu: a la paret, als atuells, al meu teler. Un dia li vaig dir: «A l'altra banda del riu paguen per això, ruc».
+He slept upstairs. At first he didn't speak. He drew on everything: the wall, the pots, my loom. One day I told him: “Across the river they pay for that, silly.”
+
+@c67d80e9
+Li vaig llogar la cambra amb un contracte com cal i tres testimonis. Qui et penses que el va signar per part meva?
+I let the room to him with a proper contract and three witnesses. Who do you think made it on my side?
+
+@114b16eb
+Ella mateixa: la casa és seva
+She did herself: the house is hers
+
+@ba8db345
+El seu marit
+Her husband
+
+@826060ca
+El seu fill gran
+Her eldest son
+
+@8a3a95c7
+Jo, és clar. La casa me la va deixar la meva mare. Aquí una dona hereta, compra, ven i va a judici sense demanar permís a ningú. A la teva terra no?
+Me, of course. My mother left me the house. Here a woman inherits, buys, sells and goes to court without asking anyone's leave. Not where you come from?
+
+@c3f3c0a8
+El meu marit? Què hi pinta, el meu marit? La casa és meva.
+My husband? What's it got to do with my husband? The house is mine.
+
+@3e0fa107
+Se'n va anar l'any 11, quan el van agafar de peó a l'altra banda. Em va pagar fins a l'última mesura de gra. I va deixar això, «per si un dia ve algú preguntant per mi».
+He left in year 11, when they took him on as a labourer on the other side. He paid me to the last measure of grain. And he left this, “in case one day someone comes asking for me”.
+
+@f4aba811
+Baixa un cistellet lligat amb una corda. A dins hi ha un pinzell de jonc amb la punta mossegada, una pastilla d'ocre vermell i un parell de sandàlies d'infant, molt petites. Són de {T}. Són teves.
+She brings down a little basket tied with string. Inside are a rush brush with a chewed tip, a cake of red ochre and a pair of child's sandals, very small. They are from {T}. They are yours.
+
+@f20acaca
+Llegeix l'estela del carrer dels de fora
+Read the stele in the outsiders' street
+
+@f97dd6cd
+Sents una rialla ofegada. Darrere l'estela, la noia del mercat t'estava copiant la cara amb un carbó, i li ha sortit el nas enorme.
+You hear a stifled laugh. Behind the stele, the girl from the market was copying your face with a piece of charcoal, and the nose has come out enormous.
+
+@907e24f9
+Aquesta és la Iset. Porta lli els dies de mercat. És bona nena, però té més secrets que un sacerdot.
+That's Iset. She brings linen on market days. She's a good girl, but she has more secrets than a priest.
+
+@4ec4f2fc
+Acosta't a la noia dels dits tacats
+Go up to the girl with the stained fingers
+
+@4eae2ce8
+Qui t'ha donat aquest gat?
+Who gave you that cat?
+
+@cb6cf8f6
+«El meu pare. L'estic buscant».
+“My father. I'm looking for him.”
+
+@42b821a2
+Obre la boca i la torna a tancar. Li ha marxat el color de la cara.
+She opens her mouth and closes it again. The colour has gone from her face.
+
+@83305d7d
+«I a tu què t'importa?»
+“What's it to you?”
+
+@5f53fa88
+M'importa. Està mal feta l'oca del darrere. Ell sempre feia malament la del darrere.
+It matters to me. The goose at the back is wrong. He always got the back one wrong.
+
+@70908e80
+Es tapa la boca amb la mà. Ha dit massa.
+She covers her mouth with her hand. She has said too much.
+
+@efeff896
+Jo no sé res. Me n'he d'anar. De debò que no sé res!
+I don't know anything. I have to go. I really don't know anything!
+
+@26a9796f
+[[nuevo]]Arrenca a córrer i li cau alguna cosa. Un esclat. El mateix gat, però amb un traç més jove, i la tinta encara taca.
+[[nuevo]]She runs off and drops something. A flake. The same cat, but in a younger hand, and the ink still comes off on your fingers.
+
+@081285dd
+«Encara taca», penses. Fa sis anys que no arriba cap dibuix. Però algú ha pintat aquest gat avui.
+“It's still wet,” you think. No drawing has come for six years. But someone painted this cat today.
+
+@b9f045cb
+Tens el pinzell del teu pare i les teves pròpies sandàlies d'infant: mai no et va oblidar. I tens un gat acabat de pintar. Qui el va fer va aprendre d'ell.
+You have your father's brush and your own childhood sandals: he never forgot you. And you have a freshly painted cat. Whoever made it learned from him.
+
+@de8309f0
+Les egípcies podien tenir béns propis, heretar-los, vendre'ls i fer contractes, i acudir a un tribunal sense tutor. Era un dret poc comú a l'antiguitat. Tot i així, els càrrecs i gairebé tots els oficis d'escriba eren d'homes. A Tebes hi vivien molts estrangers, i sovint prenien un nom egipci.
+Egyptian women could own property, inherit it, sell it and make contracts, and go to court without a guardian. That was an unusual right in Antiquity. Even so, offices and almost all scribal jobs were held by men. Many foreigners lived in Thebes, and they often took an Egyptian name.
+
+@ed6f8f54
+=
+=
+
+@8d29d4ff
+El que deia el revers
+What the back said
+
+@b0d083aa
+Has mirat mil vegades el gat. Mai no t'havies aturat a la part del darrere de l'esclat: unes ratlles, unes taques. Et pensaves que era brutícia. La Merit les ha vistes i ha dit: «Això és lletra. Però jo només sé llegir el preu del lli».
+You have looked at the cat a thousand times. You had never paid attention to the back of the flake: a few lines, a few smudges. You thought they were dirt. Merit has seen them and said: “That's writing. But all I can read is the price of linen.”
+
+@6f273e58
+Busca en Hori, el barquer del pas, al sud del moll
+Find Hori, the ferryman, south of the quay
+
+@562a31b8
+Pas a l'Occident. Viu o…? Viu. Bé. Busques algú que llegeixi? A l'escola de l'altra banda, al costat dels temples. El mestre es diu Nakht. Crida, però no mossega.
+Crossing to the West. Alive, or…? Alive. Good. Looking for someone who can read? Try the school on the other side, by the temples. The teacher is called Nakht. He shouts, but he doesn't bite.
+
+@9d0cf356
+Un home que dibuixava gats? Creuava cada deu dies, a la festa. Es quedava dret a proa, mirant riu avall. Jo pensava: aquest compta els vaixells. Ara veig que comptava una altra cosa.
+A man who drew cats? He used to cross every ten days, on the day off. He'd stand in the bow, looking downriver. I used to think: he's counting the ships. Now I see he was counting something else.
+
+@6a656340
+Creua el riu i parla amb en Nakht, el mestre d'escribes, al costat del Ramesseum
+Cross the river and talk to Nakht, the scribes' teacher, by the Ramesseum
+
+@6be0cbae
+Silenci allà al fons! … Què és això? Un gat? M'interromps per un…? Espera. Gira'l.
+Quiet at the back! … What's this? A cat? You interrupt me for a…? Wait. Turn it over.
+
+@71a64442
+S'acosta la pedra als ulls. Els alumnes aprofiten per barallar-se.
+He holds the stone up to his eyes. The pupils seize the chance to scuffle.
+
+@b6171d7c
+No és brutícia, és lletra corrent, de la que s'escriu de pressa. Els signes amb ocells i ulls són per als murs. Per a un encàrrec es fa servir això.
+It's not dirt, it's everyday writing, the kind you write fast. The signs with birds and eyes are for walls. For a message, you use this.
+
+@13c52bee
+A veure si escoltes: en què es diferencien les dues escriptures?
+Let's see if you're listening: what is the difference between the two scripts?
+
+@8c8f419a
+Una és per als murs i l'altra, més ràpida, per al dia a dia
+One is for walls and the other, which is faster, for every day
+
+@3ee5c118
+Una és d'homes i l'altra de dones
+One is for men and the other for women
+
+@414ecb47
+Una és egípcia i l'altra estrangera
+One is Egyptian and the other foreign
+
+@41adbfb7
+Bé. És la mateixa llengua amb dos vestits: el de festa i el de treballar.
+Good. It's the same language in two sets of clothes: its best and its working ones.
+
+@bf4c7068
+No. Pensa: pintaries un falcó amb totes les plomes per apuntar tres pans?
+No. Think: would you paint a falcon with all its feathers to note down three loaves?
+
+@542ea0f2
+Llegeixo: «Any 24, segon mes de la collita, dia 6. Fet per l'escriba dels contorns Pashed. Per {al meu fill/a la meva filla}. Que estigui bé. Que estigui viu».
+I read: “Year 24, second month of the harvest, day 6. Made by the draughtsman Pashed. For {my son/my daughter}. May you be well. May you be alive.”
+
+@ab2a1cc6
+T'has d'asseure. Any 24: fa sis anys. «Que estigui viu». Ho havia escrit a totes, i ningú a casa teva no ho sabia llegir.
+You have to sit down. Year 24: six years ago. “May you be alive.” He had written it on every one, and nobody in your house could read it.
+
+@8b787c4c
+L'«escriba dels contorns» és qui traça les figures a les parets. I Pashed és nom d'aquí: una cosa així com «el salvat». Li devien posar quan va arribar. Només hi ha un lloc on treballin aquests dibuixants: el poble de la vall petita, darrere d'aquell turó.
+A “scribe of outlines”, a draughtsman, is the one who traces the figures on the walls. And Pashed is a name from here: something like “the saved one”. They must have given it to him when he arrived. There is only one place where those draughtsmen work: the village in the small valley, behind that hill.
+
+@ee31411a
+Entra per la porta del poble dels artesans i llegeix-ne l'estela
+Go in through the gate of the artisans' village and read its stele
+
+@96b62489
+Un sol carrer, cases enganxades, una porta al nord. Nens, ases, olor de pa. En un llindar hi ha un gat de debò: prim, ratllat, amb cara de pocs amics. Et mira com si arribessis tard.
+A single street, houses wall to wall, one gate to the north. Children, donkeys, the smell of bread. On a doorstep there is a real cat: thin, striped, unfriendly-looking. It stares at you as if you were late.
+
+@6d444beb
+Gratar-li el cap
+Scratch its head
+
+@0ff8aa4d
+Es deixa. I després et mossega, sense prémer. Porta una taca d'ocre a l'orella: algú l'ha fet servir de model.
+It lets you. And then it bites you, not hard. It has a smudge of ochre on its ear: someone has been using it as a model.
+
+@8b7553ca
+Dir-li bon dia
+Say good morning to it
+
+@148a7688
+Badalla. Porta una taca d'ocre a l'orella: algú l'ha fet servir de model.
+It yawns. It has a smudge of ochre on its ear: someone has been using it as a model.
+
+@3780ee01
+El teu pare té per fi un nom: Pashed, «el salvat», escriba dels contorns. Tots els esclats deien el mateix pel darrere, i ningú no us ho havia llegit.
+At last your father has a name: Pashed, “the saved one”, scribe of outlines. All the flakes said the same thing on the back, and nobody had ever read it to you.
+
+@154b79dd
+Els jeroglífics es feien servir en monuments i textos sagrats. Per a les coses de cada dia s'escrivia en hieràtic, una lletra ràpida que en deriva. En llegia molt poca gent. Els dibuixants de Deir el-Medina es deien sesh qed, «escribes dels contorns», i gairebé tots sabien llegir.
+Hieroglyphs were used on monuments and in sacred texts. Everyday matters were written in hieratic, a rapid script derived from them. Very few people could read. The draughtsmen of Deir el-Medina were called sesh qed, “scribes of outlines”, and almost all of them could read.
+
+@03232b3f
+El Pashed d'aquesta història és inventat; a Deir el-Medina hi va viure de debò un Pashed, i la seva tomba (TT3) està pintada. La carta real que inspira la història és la del dibuixant Pay al seu fill (òstracon Berlín P 11247).
+The Pashed of this story is invented; a real Pashed did live at Deir el-Medina, and his tomb (TT3) is painted. The real letter that inspired the story is the one from the draughtsman Pay to his son (ostracon Berlin P 11247).
+
+@c0767005
+El poble d'una sola porta
+The village with a single gate
+
+@7564c9aa
+Aquí viuen els que fan les tombes dels reis: picapedrers, escultors, dibuixants i les seves famílies. El rei els paga en gra i els envia aigua, peix i roba. A canvi treballen al Gran Lloc. En un poble tan petit tothom ho sap tot. Per això estranya tant que ningú no vulgui parlar.
+Here live the people who make the kings' tombs: stonecutters, sculptors, draughtsmen and their families. The king pays them in grain and sends them water, fish and clothing. In return they work in the Great Place. In so small a village everyone knows everything. That's why it's so strange that nobody wants to talk.
+
+@2d32b427
+Pregunta per Pashed a en Ramose, l'escriba de la Tomba
+Ask Ramose, the scribe of the Tomb, about Pashed
+
+@b893d3c3
+Pashed. … Aquest nom ja no és a la meva llista.
+Pashed. … That name is no longer on my list.
+
+@67298b85
+Ho diu sense alçar la vista. Però ha deixat d'escriure.
+He says it without looking up. But he has stopped writing.
+
+@f559689d
+Va entrar de peó l'any 11. Un estranger. Molia colors. El mestre el va veure dibuixar en un esclat durant el descans, i al cap de dos anys traçava reis a la paret. Tenia la millor mà del costat esquerre.
+He started as a labourer in year 11. A foreigner. He ground colours. The master saw him drawing on a flake during the break, and two years later he was tracing kings on the wall. He had the best hand on the left side.
+
+@478cadf2
+L'any 26 va faltar quatre dies seguits. El cinquè se n'havia anat, amb la nena. Jo apunto les faltes i els motius: un està malalt, a un altre l'ha picat un escorpí, un altre fa cervesa per a una festa. A la línia de Pashed no hi vaig posar res.
+In year 26 he was absent four days in a row. On the fifth he had gone, with the girl. I write down absences and the reasons: one is ill, another has been stung by a scorpion, another is brewing beer for a festival. On Pashed's line I put nothing.
+
+@4b7067b1
+La colla treballa en dues meitats. Saps per què les anomenem «esquerra» i «dreta»?
+The gang works in two halves. Do you know why we call them “left” and “right”?
+
+@39645e09
+Com en un vaixell: cada meitat treballa al seu costat de la tomba
+As on a ship: each half works on its own side of the tomb
+
+@609ef8b8
+Perquè uns són esquerrans
+Because some are left-handed
+
+@14a81357
+Per la riba del riu on van néixer
+After the bank of the river where they were born
+
+@6a3303d1
+Com els remers, sí. A la colla se'n diu «la tripulació».
+Like rowers, yes. The gang is called “the crew”.
+
+@533d8cea
+No. Pensa en remers asseguts als dos costats d'un vaixell.
+No. Think of rowers sitting on either side of a ship.
+
+@4de93970
+No et puc dir res més. Hi ha un assumpte… un assumpte de coure. Pregunta a qui vulguis, però no m'ho preguntis a mi.
+I can't tell you any more. There's a matter… a matter of copper. Ask whoever you like, but don't ask me.
+
+@cefd8714
+Entra a la casa de l'artesà i llegeix-ne l'estela
+Go into the artisan's house and read its stele
+
+@d5ec4133
+La sala, el banc de tovots, l'escala al terrat. En una paret, a l'altura del teu genoll, hi ha un gat pintat. I un altre una mica més amunt. I un altre.
+The main room, the mud-brick bench, the stairs to the roof. On one wall, at the height of your knee, there is a painted cat. And another a little higher up. And another.
+
+@5166a95d
+Són marques, com les que es fan per veure quant creix algú. Al costat de cadascuna hi ha un signe que ja coneixes: el tron. Amb ell s'escriu el nom d'Iset.
+They are marks, like the ones people make to see how much someone is growing. Next to each is a sign you already know: the throne. It is used to write the name of Iset.
+
+@e5ae0c23
+«Amb la nena», ha dit en Ramose. El teu pare va tenir aquí una altra família. I tu tens una germana.
+“With the girl,” said Ramose. Your father had another family here. And you have a sister.
+
+@24d94366
+Una germana. Que corre com una llebre, dibuixa nassos enormes i sap perfectament qui ets.
+A sister. Who runs like a hare, draws enormous noses and knows perfectly well who you are.
+
+@d9868e75
+Vint anys enviant gats, i ni una paraula d'això. Respires fondo. Potser sí que ho deia, pel darrere d'algun esclat, i ningú no ho va saber llegir.
+Twenty years of sending cats, and not a word about this. You take a deep breath. Perhaps he did say it, on the back of some flake, and nobody could read it.
+
+@285a3934
+Parla amb la Nodjmet, «la que sap»
+Talk to Nodjmet, “the one who knows”
+
+@8c0f2640
+Has trigat. No, no soc endevina: tens el seu front.
+You took your time. No, I'm no fortune-teller: you have his forehead.
+
+@858b2028
+La seva dona era teixidora. Reia molt. Se'ns va morir fa sis anys, amb les febres de l'estiu. Aquell mateix any ell va començar a ensopegar amb els graons.
+His wife was a weaver. She laughed a lot. We lost her six years ago, to the summer fevers. That same year he began to trip on the steps.
+
+@ec74ff37
+Després va faltar un cisell. El coure és del rei, ho entens? Es pesa quan es lliura i es pesa quan es torna. Van dir que l'havia agafat en Pashed. I ell no va dir ni que sí ni que no. Es va quedar callat. Aquí, callar sona molt fort.
+Then a chisel went missing. The copper belongs to the king, you understand? It's weighed when it goes out and weighed when it comes back. They said Pashed had taken it. And he said neither yes nor no. He kept silent. Here, silence is very loud.
+
+@7ff91df3
+Jo no crec que l'agafés. Però el que jo cregui no pesa a la balança. Ves a veure el mestre d'obres del Ramesseum: per les seves mans passa tot el coure d'aquesta riba.
+I don't believe he took it. But what I believe doesn't weigh on the scales. Go and see the master builder at the Ramesseum: all the copper on this bank passes through his hands.
+
+@f507f819
+Tens una germana, la Iset. La seva mare va morir, i el teu pare va marxar del poble amb una acusació a sobre: un cisell de coure que no va aparèixer. No es va defensar. Per què?
+You have a sister, Iset. Her mother died, and your father left the village under an accusation: a copper chisel that never turned up. He didn't defend himself. Why?
+
+@727393e5
+Deir el-Medina és el poble més ben conegut de l'Egipte antic. Els artesans treballaven en dos equips, «esquerra» i «dreta», i un escriba apuntava cada dia qui faltava. Es conserva una d'aquestes llistes, de l'any 40 de Ramsès II, amb els motius: malaltia, picada d'escorpí, fer cervesa, embalsamar un parent.
+Deir el-Medina is the best-known village of ancient Egypt. The artisans worked in two teams, “left” and “right”, and a scribe noted down every day who was absent. One of those lists survives, from year 40 of Ramesses II, with the reasons: illness, a scorpion sting, brewing beer, embalming a relative.
+
+@b167c653
+Òstracon Museu Britànic EA 5634. Ramose és històric: va ser escriba de la Tomba des de l'any 5 de Ramsès II.
+Ostracon British Museum EA 5634. Ramose is historical: he was scribe of the Tomb from year 5 of Ramesses II.
+
+@97802454
+El pes del coure
+The weight of copper
+
+@dfbdabdb
+Un cisell de coure pesa com un grapat de cebes i val més que un llit. El rei els presta i l'escriba els compta: tants en surten, tants en tornen. Si en falta un, algú respon. L'any 26 va respondre el teu pare.
+A copper chisel weighs as much as a handful of onions and is worth more than a bed. The king lends them and the scribe counts them: so many go out, so many come back. If one is missing, someone answers for it. In year 26 it was your father.
+
+@ada3c968
+Pregunta pels cisells a en Minmose, mestre d'obres, al Ramesseum
+Ask Minmose, the master builder, about the chisels at the Ramesseum
+
+@d2958f90
+No t'hi repengis. Cisells? El coure és tou: un bon picapedrer n'esmussa un en un matí. Quan ja no es poden esmolar més, tornen aquí, es fonen i en surten de nous.
+Don't lean on that. Chisels? Copper is soft: a good stonecutter blunts one in a morning. When they can't be sharpened any more, they come back here, get melted down and new ones come out.
+
+@a2c471e9
+Però compte. Mai no se'n fon un de sol: se n'ajunten dos o tres de gastats i en surt un de gran, o dos de petits, segons el que calgui.
+But mind. We never melt just one: we put two or three worn ones together and out comes one big one, or two small ones, depending on what's needed.
+
+@47b9e0cd
+Llavors, si vull saber si falta coure, què he de mirar?
+So if I want to know whether copper is missing, what should I look at?
+
+@a9857861
+El pes, no el nombre de cisells
+The weight, not the number of chisels
+
+@73e78d13
+El nombre de cisells, no el pes
+The number of chisels, not the weight
+
+@b01c3962
+El color del metall
+The colour of the metal
+
+@1440b4ec
+El pes! El nombre canvia cada vegada que s'encén el forn. El pes, gairebé gens: el foc només se'n menja una mica.
+The weight! The number changes every time the furnace is lit. The weight hardly at all: the fire eats only a pinch.
+
+@c27dface
+Pensa-hi. N'entren tres de gastats i en surt un de gran. Hi falta res?
+Think. Three worn ones go in and one big one comes out. Is anything missing?
+
+@65dfe8bc
+L'any 26? El que és meu està en ordre. Però la còpia bona la té el despatx del visir, a l'altra riba. Pregunta per en Nebamun. Porta menjar.
+Year 26? My side is in order. But the good copy is in the vizier's office, on the other bank. Ask for Nebamun. Take food.
+
+@f4161017
+Creua a la Ciutat i parla amb en Nebamun, l'escriba del despatx del visir
+Cross to the City and talk to Nebamun, the scribe of the vizier's office
+
+@35216f7d
+Nebamun
+Nebamun
+
+@86dbdf51
+Any 26, any 26… Aquí hi ha el 25, aquí el 27, i aquí el meu esmorzar. Ahà!
+Year 26, year 26… Here's 25, here's 27, and here's my lunch. Aha!
+
+@acd97ad6
+«Costat esquerre. Surten dos cisells: un de quatre deben i un altre de tres. En torna un». Falta un cisell. Signat: Penamon, ajudant de l'escriba.
+“Left side. Two chisels go out: one of four deben and one of three. One comes back.” One chisel missing. Signed: Penamun, the scribe's assistant.
+
+@b21171cd
+Mires la línia de sota. Hi ha un número que en Penamon va apuntar i que ningú no va tornar a llegir: el pes del cisell que va tornar.
+You look at the line below. There is a number that Penamun wrote down and nobody read again: the weight of the chisel that came back.
+
+@6020aa28
+Hi posa «set deben». En van sortir un de quatre i un altre de tres. Què vol dir?
+It says “seven deben”. One of four and one of three went out. What does that mean?
+
+@1bf32975
+Que tots dos es van fondre junts: no falta gens de coure
+That the two were melted together: no copper is missing
+
+@71467eb2
+Que falta un cisell de set deben
+That a seven-deben chisel is missing
+
+@4f8533bf
+Que algú va robar tres deben
+That someone stole three deben
+
+@dbe836f8
+Quatre i tres, set… Per la ploma de Maat. No hi faltava cap cisell. Eren tots dos, en un!
+Four and three, seven… By the feather of Maat. No chisel was missing. It was both of them, in one!
+
+@d6b1de9e
+Suma el que va sortir i compara-ho amb el que va tornar.
+Add up what went out and compare it with what came back.
+
+@dfacd65e
+Quatre anys que això és al meu prestatge, i ningú no ha fet la suma. Emporta't una còpia. Però jo no puc netejar un nom des d'aquí: això pertoca al tribunal del poble.
+Four years this has been on my shelf, and nobody has done the sum. Take a copy. But I can't clear a name from here: that's for the village court.
+
+@75d2703c
+Llegeix l'estela de la Ciutat, camí del moll
+Read the stele of the City, on the way to the quay
+
+@55896b26
+A la paret del davant, molt avall, algú ha pintat un gat. Està aturat davant d'una casa, amb una pota alçada, com si anés a trucar a la porta.
+On the wall opposite, very low down, someone has painted a cat. It stands in front of a house with one paw raised, as if about to knock at the door.
+
+@d79e68f7
+Saps de qui és la casa. És la d'en Khonsumes, el metge.
+You know whose house it is. It belongs to Khonsumose, the physician.
+
+@ebe109e5
+La Iset no vol parlar amb tu. Però t'està deixant molles de pa.
+Iset doesn't want to talk to you. But she is leaving you a trail of breadcrumbs.
+
+@096d3143
+El teu pare no va agafar res. Dos cisells gastats es van fondre en un de set deben, i l'ajudant va comptar peces en lloc de pesar coure. Tens la prova. Falta la persona.
+Your father took nothing. Two worn chisels were melted into one of seven deben, and the assistant counted pieces instead of weighing copper. You have the proof. The person is still missing.
+
+@8f270860
+Les eines de coure eren de l'Estat. Es pesaven en lliurar-les i en tornar-les amb pedres de pes guardades pels escribes, i les gastades es fonien. Un deben de coure eren uns 91 grams. També es comptaven els blens dels llums.
+Copper tools belonged to the state. They were weighed when handed out and when returned, using stone weights kept by the scribes, and worn ones were melted down. One deben of copper was about 91 grams. Lamp wicks were counted too.
+
+@5d06a8bd
+J. Černý, A Community of Workmen at Thebes in the Ramesside Period (1973). El cas del cisell és inventat. Hi va haver plets semblants: a l'òstracon Nash 1 s'acusa una dona de quedar-se una eina de coure (finals del segle XIII a.C.).
+J. Černý, A Community of Workmen at Thebes in the Ramesside Period (1973). The case of the chisel is invented. There were similar lawsuits: in ostracon Nash 1 a woman is accused of keeping a copper tool (late 13th century BC).
+
+@452c2d9b
+Medicina i creences
+Medicine and beliefs
+
+@53ca3cb2
+Foscor en ple dia
+Darkness by day
+
+@6a645f3c
+El teu pare ensopegava amb els graons. Va faltar quatre dies. No es va defensar quan el van acusar. I un gat pintat en una paret t'assenyala la porta d'un metge.
+Your father tripped on the steps. He was absent for four days. He didn't defend himself when they accused him. And a cat painted on a wall points you to a physician's door.
+
+@eaf10e31
+Pregunta a en Khonsumes, el metge, a la Ciutat
+Ask Khonsumose, the physician, in the City
+
+@f2f42a4a
+Un dibuixant de l'oest, sí. Va venir l'any 25 amb una nena que li donava la mà. Vaig pensar que la malalta era ella. Fins que vaig veure que era ella qui el guiava a ell.
+A draughtsman from the west, yes. He came in year 25 with a little girl holding his hand. I thought she was the one who was ill. Until I saw that she was guiding him.
+
+@66219417
+Li vaig dir que mirés el llum. Em va preguntar: «Quin?».
+I told him to look at the lamp. He asked me: “Which one?”
+
+@2cccb336
+Li vaig posar el que mana el llibre: mel, ocre, pintura negra de la bona per a les parpelles. Alleuja. Però el que ell tenia és del que en dic: «una malaltia amb què no puc fer res». La pols de la pedra, el fum dels llums, catorze anys sota terra… No és el primer.
+I gave him what the book prescribes: honey, ochre, good black paint for the eyelids. It soothes. But what he had is the kind of which I say: “an ailment with which nothing can be done”. The stone dust, the lamp smoke, fourteen years underground… He isn't the first.
+
+@cf1a82db
+Per què creus que no ho va explicar a ningú?
+Why do you think he told nobody?
+
+@d0830181
+Perquè un dibuixant que no hi veu perd l'ofici, i molta gent ho pren per un càstig dels déus
+Because a draughtsman who can't see loses his trade, and many people take it for a punishment from the gods
+
+@34937052
+Perquè els metges ho prohibeixen
+Because physicians forbid it
+
+@8ff4ab51
+Perquè no li feia mal
+Because it didn't hurt
+
+@45648051
+Això penso jo també. I s'ho va creure. Em va dir: «Alguna cosa dec haver fet». Jo li vaig contestar que els ulls es gasten, com les sandàlies. No em va fer cas.
+That's what I think too. And he believed it. He told me: “I must have done something.” I answered that eyes wear out, like sandals. He took no notice.
+
+@d2fc96d7
+Pensa de què vivia. I què en diria la gent.
+Think about how he made his living. And what people would say.
+
+@e0546c9b
+Em va preguntar on resaven els que no poden passar de la porta del temple. Li vaig dir que a l'esquena de Karnak.
+He asked me where people pray who can't go beyond the temple gate. I told him: at the back of Karnak.
+
+@a5c20d04
+Ves a l'esquena del temple de Karnak, on Amon escolta, i llegeix-ne l'estela
+Go to the back of the temple of Karnak, where Amun listens, and read its stele
+
+@67aad92e
+La gent hi deixa pedres amb orelles gravades, perquè el déu hi senti millor. N'hi ha dotzenes. Una et talla la respiració.
+People leave stones here with ears carved on them, so that the god will hear better. There are dozens. One takes your breath away.
+
+@3042cb6b
+[[orejas]]Quatre orelles i, a sota, un gat petit. Les línies tremolen. No està dibuixat: està gravat a les palpentes, amb els dits seguint el solc.
+[[orejas]]Four ears and, beneath them, a small cat. The lines tremble. It isn't drawn: it was carved by touch, with fingers following the groove.
+
+@45b528fb
+A sota hi posa, amb lletra de nena: «Amon, tu que escoltes el qui calla: em fas veure la foscor en ple dia. Il·lumina'm, perquè et pugui veure».
+Beneath it says, in a girl's handwriting: “Amun, you who listen to the silent: you make me see darkness by day. Give me light, that I may see you.”
+
+@16b7feaf
+Deixar el teu esclat al costat del seu un moment
+Leave your flake next to his for a moment
+
+@d455b40d
+Els poses junts. El gat que hi veia i el gat que ja no hi veia. Després reculls el teu: encara el necessitaràs.
+You put them side by side. The cat that could see and the cat that no longer could. Then you pick yours up: you are still going to need it.
+
+@279f9ca7
+Passar el dit pel solc del gat
+Run your finger along the groove of the cat
+
+@c0ce2830
+El segueixes a poc a poc, amb els ulls tancats. Així és com ho va fer ell.
+You follow it slowly, with your eyes closed. That is how he did it.
+
+@696d6028
+Parla amb en Bakenkhonsu, el segon servidor d'Amon
+Talk to Bakenkhonsu, the second servant of Amun
+
+@b59718d8
+Ah, el cec de les orelles. Venia cada matí, aquest hivern ha fet quatre anys. No demanava veure-hi. Demanava perdó, i no sabia dir de què.
+Ah, the blind man of the ears. He came every morning; four years ago this winter. He didn't ask to see. He asked for forgiveness, and couldn't say for what.
+
+@05b1a76f
+Un dia es va posar a cantar baixet, pensant que estava sol. Aquí un mai no està sol. Li vaig dir: «Els déus t'han tancat una porta. No t'hi asseguis al davant». I el vaig enviar a Luxor, amb les cantores.
+One day he began to sing softly, thinking he was alone. Here one is never alone. I told him: “The gods have closed a door to you. Don't sit down in front of it.” And I sent him to Luxor, to the singers.
+
+@ca9a3c6b
+No em miris així. No sé si un déu castiga un home traient-li els ulls. Sé que aquell home necessitava que algú li digués que ja havia pagat.
+Don't look at me like that. I don't know whether a god punishes a man by taking his eyes. I know that man needed someone to tell him he had already paid.
+
+@350fad93
+Ara ho entens. No va deixar d'enviar-te dibuixos perquè t'oblidés: va deixar de veure-hi. I va callar al poble perquè creia merèixer el que li passava.
+Now you understand. He didn't stop sending you drawings because he forgot you: he stopped seeing. And he kept silent in the village because he believed he deserved what was happening to him.
+
+@6a0db3d0
+Els dibuixants treballaven a la llum de llums d'oli, entre pols de calcària, i les malalties dels ulls eren corrents. Cap a aquesta època apareixen esteles en què algú demana perdó a un déu. En una, Neferabu, de Deir el-Medina, diu que el déu Ptah li va fer «veure la foscor de dia». Avui sabem que la ceguesa no és un càstig; aleshores molta gent la vivia així.
+Draughtsmen worked by lamplight, amid limestone dust, and eye diseases were common. Around this time stelae appear in which someone asks a god for forgiveness. In one, Neferabu, from Deir el-Medina, says the god Ptah made him “see darkness by day”. Today we know that blindness is not a punishment; at the time many people experienced it that way.
+
+@8b7df611
+Estela de Neferabu (Museu Britànic EA 589). Carta de Pay, dibuixant, al seu fill: li demana mel per als ulls, ocre i kohl, i li diu que busca la seva vista i no la troba (òstracon Berlín P 11247).
+Stela of Neferabu (British Museum EA 589). Letter from Pay, a draughtsman, to his son: he asks him for honey for his eyes, ochre and kohl, and tells him that he looks for his sight and cannot find it (ostracon Berlin P 11247).
+
+@2f570981
+La pau escrita en plata
+The peace written on silver
+
+@062938d7
+Fa vint-i-cinc anys, Ramsès i el rei d'Hatti van lluitar a Cadeix. Fa nou anys van signar la pau, i el tractat es va gravar en plata. Què té a veure un tractat entre reis amb un dibuixant cec? Més del que sembla.
+Twenty-five years ago, Ramesses and the king of Hatti fought at Kadesh. Nine years ago they made peace, and the treaty was engraved on silver. What does a treaty between kings have to do with a blind draughtsman? More than you'd think.
+
+@4128c46f
+Llegeix l'estela de la batalla de Cadeix, al piló de Luxor
+Read the stele about the battle of Kadesh, at the pylon of Luxor
+
+@92c3951f
+A la paret, el rei és enorme i venç ell sol. Un vell amb una cicatriu al braç mira amb tu.
+On the wall, the king is enormous and wins all by himself. An old man with a scar on his arm looks on beside you.
+
+@ac7a92cc
+Un veterà
+A veteran
+
+@e02467fe
+Jo hi era. A mi no m'han pintat. Allò no ho va guanyar ningú: a la nit vam comptar els que hi faltaven, ells els seus i nosaltres els nostres.
+I was there. They didn't paint me. Nobody won that: at night we counted who was missing, they theirs and we ours.
+
+@7daef918
+La pau m'agrada més. Però la pau no queda bé en una paret.
+I like peace better. But peace doesn't look good on a wall.
+
+@74bd7663
+Parla amb la Henuttaui, la cantora d'Amon, a Luxor
+Talk to Henuttawy, the singer of Amun, at Luxor
+
+@b88c17c2
+Pashed? El vaig tenir aquí tres hiverns. Va arribar sense saber agafar una arpa, i amb unes mans… Les mans d'algú que s'ha passat la vida fent línies. Tocava com si dibuixés.
+Pashed? I had him here three winters. He came not knowing how to hold a harp, and with such hands… The hands of someone who has spent his life drawing lines. He played as if he were drawing.
+
+@e7041b0a
+[[arpa]]T'ensenya un esclat que guarda a la caixa del sistre. El traç és el de la Iset.
+[[arpa]]She shows you a flake she keeps in the box with her sistrum. The hand is Iset's.
+
+@8bdf22be
+Ara canta als banquets de les famílies, al costat de les tombes. Molts arpistes són cecs; la gent diu que hi senten millor. No sé si és veritat. Sé que ell sent venir la nena abans que jo.
+Now he sings at family banquets, by the tombs. Many harpists are blind; people say they hear better. I don't know if it's true. I know he hears the girl coming before I do.
+
+@9302c1ad
+Serà a la festa de la Vall, a l'altra riba. Però no anirà al poble. Li he dit mil vegades que parli amb ells. Diu que un acusat que fuig no pot tornar.
+He'll be at the Festival of the Valley, on the other bank. But he won't go to the village. I've told him a thousand times to talk to them. He says an accused man who runs away can't go back.
+
+@19e60206
+«Tinc la prova que no va agafar res»
+“I have proof that he took nothing”
+
+@fde3419c
+Llavors no me la donis a mi. Dona-la a ells, i davant de tothom. Un nom s'embruta en públic, i es neteja en públic.
+Then don't give it to me. Give it to them, and in front of everyone. A name is dirtied in public, and it's cleaned in public.
+
+@b21d52b4
+«I si no em vol veure?»
+“What if he doesn't want to see me?”
+
+@2cc6a6df
+Cada nit, quan acaba, pregunta si ha arribat cap vaixell de {T}. Cada nit, {N}.
+Every night, when he finishes, he asks whether any ship has come from {T}. Every night, {N}.
+
+@51c31d50
+Torna al moll i pregunta a l'Abdi pel tractat amb Hatti
+Go back to the quay and ask Abdi about the treaty with Hatti
+
+@5fe1e814
+El tractat? I tant que el conec! Vaig traduir per a un dels enviats. Bé: li vaig buscar allotjament.
+The treaty? Of course I know it! I translated for one of the envoys. Well: I found him lodgings.
+
+@78fe8571
+Els dos reis es prometen pau per sempre i ajuda si ataquen l'altre. I després hi ha una part que em sé de memòria. Els qui van fugir d'un país a l'altre seran retornats. Però escolta: «que no se'ls acusi de la seva falta, que no es destrueixi casa seva, ni la seva dona ni els seus fills; que no se'ls faci mal als ulls, ni a les orelles, ni a la boca, ni a les cames».
+The two kings promise each other peace for ever and help if the other is attacked. And then there's a part I know by heart. Those who fled from one country to the other shall be sent back. But listen: “let their fault not be charged against them, let their house not be destroyed, nor their wife nor their children; let no harm be done to their eyes, or their ears, or their mouth, or their legs.”
+
+@2f0bebb4
+Què van fer els reis amb els qui havien fugit?
+What did the kings do about those who had fled?
+
+@178b9ef7
+Van prometre que podrien tornar sense càstig
+They promised they could return without punishment
+
+@4eb60849
+Els van declarar enemics per sempre
+They declared them enemies for ever
+
+@ca8eefc5
+Se'n van oblidar
+They forgot about them
+
+@72a34ec3
+Tornar sense càstig! Ho van escriure en una tauleta de plata, amb els déus dels dos països per testimonis.
+Return without punishment! They wrote it on a silver tablet, with the gods of both countries as witnesses.
+
+@c56fc57f
+No, no. Escolta una altra vegada l'última part: ulls, orelles, boca, cames…
+No, no. Listen to the last part again: eyes, ears, mouth, legs…
+
+@ceb94461
+Si dos reis que s'han fet la guerra poden perdonar el qui fuig, dic jo que un poble de setanta cases també podrà. Digues-los-ho així. Digues-ho a poc a poc i amb cara seriosa.
+If two kings who have been at war can forgive a man who runs away, I'd say a village of seventy houses can too. Tell them so. Say it slowly and with a straight face.
+
+@3b668424
+El teu pare és arpista. Cantarà a la festa de la Vall. No torna al poble perquè creu que un fugitiu no pot tornar. Li demostraràs que sí.
+Your father is a harpist. He will sing at the Festival of the Valley. He won't return to the village because he believes a fugitive can't go back. You are going to show him that he can.
+
+@61d91c56
+El tractat entre Ramsès II i Hattusili III (any 21, cap al 1259 a.C.) és l'acord de pau més antic del qual es conserven les versions de les dues parts: en jeroglífics a Karnak i al Ramesseum, i en accadi en tauletes de Hattusa. Una de les clàusules protegeix els fugitius retornats: ni ells, ni la família, ni la casa no patiran cap dany.
+The treaty between Ramesses II and Hattusili III (year 21, around 1259 BC) is the oldest peace agreement for which both sides' versions survive: in hieroglyphs at Karnak and the Ramesseum, and in Akkadian on tablets from Hattusa. One of its clauses protects returned fugitives: neither they, nor their family, nor their house shall suffer harm.
+
+@0f5ffe2d
+K. A. Kitchen, Pharaoh Triumphant (1982). Cadeix va ser l'any 5 (cap al 1274 a.C.) i va acabar sense un vencedor clar. Els arpistes cecs apareixen en moltes tombes; no sabem si tots ho eren de debò.
+K. A. Kitchen, Pharaoh Triumphant (1982). Kadesh was in year 5 (around 1274 BC) and ended without a clear winner. Blind harpists appear in many tombs; we don't know whether all of them really were blind.
+
+@f23b11b5
+Davant del poble
+Before the village
+
+@a6882ba9
+El tribunal de Deir el-Medina es reuneix en un dia de festa, al carrer o a la porta de la capella. No hi ha jutges d'ofici: són el capatàs, l'escriba i els veïns més respectats. Avui hi ha un assumpte vell. El portes tu.
+The court of Deir el-Medina meets on a day off, in the street or at the chapel door. There are no professional judges: they are the foreman, the scribe and the most respected neighbours. Today there is an old matter. You are the one bringing it.
+
+@6018dc59
+Demana a en Ramose que reuneixi el tribunal del poble
+Ask Ramose to summon the village court
+
+@6822c524
+El cisell de l'any 26? Això està tancat.
+The chisel of year 26? That's closed.
+
+@792ccea8
+… No. No està tancat. Vaig deixar la línia en blanc perquè la mà no em volia. Seu aquí. Els vaig a cridar.
+… No. It isn't closed. I left the line blank because my hand wouldn't write it. Sit there. I'm going to call them.
+
+@f1e47af8
+Surt gent de totes les portes. La Nodjmet porta un tamboret i el posa a primera fila. Un home de cabells grisos es queda dret, al fons. És en Penamon.
+People come out of every door. Nodjmet brings a stool and puts it in the front row. A grey-haired man remains standing at the back. It's Penamun.
+
+@66ad8c3c
+Aquí parla qui vol, home o dona, d'aquí o de fora. Qui acusa? Ningú. Qui defensa en Pashed? {Aquest/Aquesta}, que diu ser {el seu fill/la seva filla}.
+Here anyone may speak, man or woman, from here or from elsewhere. Who accuses? Nobody. Who defends Pashed? {This man/This woman}, who claims to be {his son/his daughter}.
+
+@56c0ccf4
+T'escoltem. Què és el primer que vols ensenyar?
+We're listening. What do you want to show first?
+
+@ae52abe8
+La còpia del registre: van sortir quatre i tres deben, i en van tornar set
+The copy of the record: four and three deben went out, and seven came back
+
+@86978228
+L'esclat amb el gat
+The flake with the cat
+
+@a77feeea
+El tractat del rei amb Hatti
+The king's treaty with Hatti
+
+@c77c289d
+Quatre i tres, set. … Que algú porti la balança. Ara mateix.
+Four and three, seven. … Someone bring the scales. Right now.
+
+@ef9cc3fd
+És bonic, però no prova res. Què diu el coure?
+It's lovely, but it proves nothing. What does the copper say?
+
+@0e8f9f56
+Porten el cisell gran. El posen en un plat; a l'altre, les pedres de pes. La balança es queda quieta, i ningú no respira. Set.
+They bring the big chisel. They put it on one pan; on the other, the stone weights. The scales come to rest, and nobody breathes. Seven.
+
+@55b3fbb9
+Parla amb en Penamon
+Talk to Penamun
+
+@83829257
+Vaig comptar peces. En van sortir dues, en va tornar una. Ho vaig apuntar així. Al cap de pocs dies, quan ell ja se n'havia anat, vaig tornar a mirar el pes i me'n vaig adonar.
+I counted pieces. Two went out, one came back. I wrote it down like that. A few days later, when he had already gone, I looked at the weight again and realised.
+
+@9fe39727
+No vaig dir res. Cada mes que passava era més difícil dir-ho. Tinc quatre fills. Fa quatre anys que veig aquella línia en blanc.
+I said nothing. Every month that went by it was harder to say. I have four children. For four years I've been seeing that blank line.
+
+@63708976
+«Ho podies haver dit»
+“You could have said so”
+
+@8ca83e8b
+Sí. Cada dia. … Cada dia.
+Yes. Every day. … Every day.
+
+@f855e007
+«Gràcies per dir-ho ara»
+“Thank you for saying it now”
+
+@e0a65cfc
+Es tapa la cara amb les mans. La Nodjmet, sense dir res, li acosta el tamboret.
+He covers his face with his hands. Nodjmet, without a word, pushes the stool towards him.
+
+@12a43d96
+En Penamon jurarà pel rei, davant de tothom, que es va equivocar, i ho dirà al carrer en veu alta. I donarà a en Pashed el gra dels mesos que va perdre. Us sembla just?
+Penamun shall swear by the king, before everyone, that he made a mistake, and he shall say it aloud in the street. And he shall give Pashed the grain for the months he lost. Does that seem fair to you?
+
+@5d03f5ee
+Un murmuri llarg. És un sí.
+A long murmur. It's a yes.
+
+@7ac2045d
+El poble vol que també parli el déu: ves a les tombes dels artesans i llegeix-ne l'estela
+The village wants the god to speak too: go to the artisans' tombs and read their stele
+
+@649c766c
+Treuen de la capella la imatge d'Amenhotep, el rei que fa gairebé tres segles va fundar el poble, segons expliquen. Vuit homes la porten a les espatlles.
+They bring out of the chapel the image of Amenhotep, the king who founded the village almost three centuries ago, so they say. Eight men carry it on their shoulders.
+
+@f29da248
+Senyor nostre: és innocent en Pashed?
+Our lord: is Pashed innocent?
+
+@047c4371
+La imatge es queda quieta. Després tots vuit fan un pas endavant, i un altre. Tots alhora. El déu diu que sí.
+The image stays still. Then the eight take one step forward, and another. All together. The god says yes.
+
+@c83e70ba
+I tu què creus que ha passat, aquí?
+And what do you think happened there?
+
+@2712f0da
+Que tot el poble volia dir que sí, i ho ha dit amb els peus del déu
+That the whole village wanted to say yes, and said it with the god's feet
+
+@03fe1f75
+Que l'estàtua camina sola
+That the statue walks by itself
+
+@93810da4
+Que algú ha fet trampa
+That someone cheated
+
+@e7541416
+Mira-te-la, que llesta és la gent de fora. Sigui el déu o siguem nosaltres, a partir d'avui ningú no podrà dir el contrari.
+Well, well, how clever outsiders are. Whether it was the god or us, from today nobody can say otherwise.
+
+@be4255da
+Mmm. Mira les cares dels qui la porten.
+Hmm. Look at the faces of the men carrying it.
+
+@94b3c6be
+Any 30. Pashed, escriba dels contorns. Motiu de la falta: «Se l'ha cridat perquè torni». … Ja està. Ja no hi ha cap línia en blanc.
+Year 30. Pashed, scribe of outlines. Reason for absence: “He has been called back.” … There. There are no blank lines left.
+
+@22773912
+El nom del teu pare està net, al registre i al carrer. En Penamon ha dit la veritat quatre anys tard. Només queda dir-l'hi a ell.
+Your father's name is clear, in the record and in the street. Penamun has told the truth four years late. All that's left is to tell him.
+
+@b3a1491f
+A Deir el-Medina jutjava els plets un tribunal de veïns, la qenbet, i les dones podien acusar, defensar-se i testificar. Es jurava «per la vida del rei». Quan no hi havia acord, es preguntava a l'oracle d'Amenhotep I: la imatge avançava o reculava a les espatlles dels seus portadors.
+At Deir el-Medina lawsuits were judged by a court of neighbours, the qenbet, and women could accuse, defend themselves and testify. Oaths were sworn “by the life of the king”. When there was no agreement, they consulted the oracle of Amenhotep I: the image moved forward or back on its bearers' shoulders.
+
+@c77f5ce4
+A. G. McDowell, Jurisdiction in the Workmen's Community of Deir el-Medîna (1990). Els càstigs reals podien ser durs: cops, multes del doble o el triple. En aquest cas inventat s'ha preferit una reparació.
+A. G. McDowell, Jurisdiction in the Workmen's Community of Deir el-Medîna (1990). Real punishments could be harsh: beatings, fines of double or triple the value. In this invented case we have preferred reparation.
+
+@bb465c75
+Religió i mites
+Religion and myths
+
+@facbd63a
+Fes un dia feliç
+Make a happy day
+
+@6881908e
+És la nit de la Bella Festa de la Vall. Amon ha creuat el riu per visitar els temples de l'oest, i les famílies pugen a les tombes amb pa, flors i llums. Se sopa amb els qui ja no hi són. Des de l'altra riba sembla que les estrelles hagin baixat a la muntanya.
+It is the night of the Beautiful Festival of the Valley. Amun has crossed the river to visit the temples of the west, and families climb up to the tombs with bread, flowers and lamps. People dine with those who are no longer here. From the other bank it looks as if the stars had come down to the mountain.
+
+@47baef6b
+Pregunta a l'Ipi, l'embalsamador, pel camí de les tombes
+Ask Ipi, the embalmer, the way to the tombs
+
+@ffb2d3c1
+Avui no faig olor de resina: faig olor de lotus. És festa. Puges a les cases d'eternitat? És per allà, on hi ha els llums.
+Today I don't smell of resin: I smell of lotus. It's a holiday. Are you going up to the houses of eternity? It's that way, where the lamps are.
+
+@278c120c
+Que si no fa pena? Una mica. Però mira: els morts necessiten dues coses. Que algú els posi un pa de tant en tant, i que algú digui el seu nom. La resta són benes.
+Isn't it sad, you say? A little. But look: the dead need two things. That someone puts out some bread for them now and then, and that someone says their name. The rest is bandages.
+
+@df3c9fb0
+Per això escrivim el nom a tot arreu. Saps què passa si s'esborra?
+That's why we write the name everywhere. Do you know what happens if it's erased?
+
+@caf03f2e
+Que aquella persona torna a morir, perquè ningú no la pot cridar
+That person dies again, because nobody can call them
+
+@ff11cc37
+Que cal pagar una multa
+You have to pay a fine
+
+@b8edadee
+Això mateix. Així que has fet més que netejar un compte de coure. Has tornat el nom a un home. Vinga, puja.
+That's it. So you've done more than settle an account of copper. You've given a man back his name. Go on, up you go.
+
+@37d9affb
+Pensa en el que has fet tu aquesta setmana, preguntant per un nom.
+Think about what you've been doing this week, asking after a name.
+
+@19a0ffa3
+Puja a les cases d'eternitat, al vessant, de nit
+Climb up to the houses of eternity, on the hillside, at night
+
+@b193e818
+Llums per tot el vessant. Olor de pa, de ceba, de flors d'aigua. Nens que corren entre les estores. I per sobre de les veus, una arpa.
+Lamps all over the hillside. The smell of bread, onions, water flowers. Children running between the mats. And above the voices, a harp.
+
+@acdcb57d
+L'arpista
+The harpist
+
+@c5800266
+Fes un dia feliç. Posa't mirra al cap, vesteix-te de lli fi. Segueix el teu cor mentre visquis.
+Make a happy day. Put myrrh on your head, dress in fine linen. Follow your heart as long as you live.
+
+@f1f13bef
+Els que van fer cases, ja no hi són les seves cases. He sentit les paraules dels savis, i els seus murs han caigut. Ningú no torna d'allà per explicar-nos com estan.
+Those who built houses, their houses are no more. I have heard the words of the wise, and their walls have fallen. Nobody comes back from there to tell us how they are.
+
+@2c6368ab
+Així que fes un dia feliç, i no te'n cansis. Mira: ningú no s'enduu el que és seu. Mira: ningú que se'n va anar no ha tornat.
+So make a happy day, and do not weary of it. Look: nobody takes his goods with him. Look: nobody who left has come back.
+
+@2d37b8b2
+«Ningú que se'n va anar no ha tornat». La veu se li trenca just aquí. Sempre en aquest vers, et dirà després la Iset.
+“Nobody who left has come back.” His voice breaks right there. Always at that line, Iset will tell you later.
+
+@d9123583
+Parla amb la Iset
+Talk to Iset
+
+@b8536bae
+Tu em vas saludar el primer dia. Gairebé t'ho dic aleshores.
+You waved to me on the first day. I almost told you then.
+
+@dc454127
+Has trigat. Et vaig deixar un gat a cada cantonada.
+You took your time. I left you a cat on every corner.
+
+@6c2e84cf
+Em va fer jurar que no diria a ningú on és. Jo no he dit res. He dibuixat. Dibuixar no és dir.
+He made me swear I wouldn't tell anyone where he is. I haven't told anything. I've drawn. Drawing isn't telling.
+
+@f76a5fbc
+Em parlava de tu, saps? Cada nit. «Molt lluny d'aquí tens {un germà/una germana}. A aquestes hores deu dormir». Jo et tenia una ràbia… i em moria de ganes de conèixer-te.
+He used to talk to me about you, you know? Every night. “Far away from here you have {a brother/a sister}. At this hour they'll be asleep.” I was so angry with you… and I was dying to meet you.
+
+@c5ad6d59
+Li expliques el del cisell, el de la balança, el del déu que va fer un pas endavant. La Iset prem els llavis i mira al cel perquè no li caigui res dels ulls.
+You tell her about the chisel, about the scales, about the god who took a step forward. Iset presses her lips together and looks up at the sky so that nothing falls from her eyes.
+
+@e01a16c6
+Ves-hi. Jo vinc al darrere. No li diguis qui ets. Ell ho sabrà. Sap les coses amb les mans.
+Go. I'll be right behind. Don't tell him who you are. He'll know. He knows things with his hands.
+
+@c60f06b7
+Acosta't a l'arpista
+Go up to the harpist
+
+@d2bdea57
+És un home de cabells blancs. Té els ulls oberts i quiets. Les mans descansen a les cordes.
+He is a white-haired man. His eyes are open and still. His hands rest on the strings.
+
+@051999ff
+Una altra cançó? Aquesta nit convida el déu.
+Another song? Tonight the god is paying.
+
+@9e28c48f
+No et surt la veu. Li poses l'esclat al palmell.
+Your voice won't come. You put the flake in his palm.
+
+@a5d78caf
+[[gato]]El reconeix per la vora. Passa el polze per la cua del gat, pel gaiato, per l'oca del darrere, la que sempre li sortia malament. La mà comença a tremolar.
+[[gato]]He recognises it by the edge. He runs his thumb along the cat's tail, the crook, the goose at the back, the one he always got wrong. His hand begins to tremble.
+
+@d8a99e91
+Aquest és l'últim que vaig fer veient-hi. Qui te l'ha…? D'on…?
+This is the last one I made when I could see. Who gave…? Where did…?
+
+@69d45161
+I tu, en la llengua de {T}, dius l'única paraula que cal: «Pare».
+And you, in the language of {T}, say the only word that is needed: “Father.”
+
+@3bbfb648
+No diu res més durant molta estona. Et busca la cara amb els dits: el front, les celles, la barbeta. T'està dibuixant.
+He says nothing more for a long while. He searches for your face with his fingers: the forehead, the eyebrows, the chin. He is drawing you.
+
+@4512d54d
+«Per què no em vas avisar?»
+“Why didn't you let me know?”
+
+@09cd5f4b
+Per a què volies un pare que no hi veu? Vaig pensar: que em recordi fent gats. Vaig ser un ximple. Es pot ser cec de moltes maneres.
+What would you want with a father who can't see? I thought: let them remember me making cats. I was a fool. There are many ways of being blind.
+
+@de4f8403
+No dir res
+Say nothing
+
+@847a5033
+Com has crescut. Perdona'm. T'havia d'haver vist créixer, i et vaig enviar gats.
+How you've grown. Forgive me. I should have watched you grow up, and I sent you cats.
+
+@997e8d5d
+La Iset s'asseu a l'altre costat. «Pare, no t'ho creuràs», diu. «Dos cisells en fan un». I ell, per primera vegada en quatre anys, es posa a riure en veu alta.
+Iset sits down on the other side. “Father, you won't believe it,” she says. “Two chisels make one.” And he, for the first time in four years, laughs out loud.
+
+@cd3cf0e7
+Has trobat el teu pare. És cec, toca l'arpa i té una filla que dibuixa com ell. Sopeu tots tres a la mateixa estora, amb un plat de més per a les que hi falten: la teva mare i la de la Iset.
+You have found your father. He is blind, plays the harp and has a daughter who draws like him. The three of you dine on the same mat, with an extra dish for the ones who are missing: your mother and Iset's.
+
+@19297405
+A la Bella Festa de la Vall, Amon creuava a la riba oest i les famílies sopaven al costat de les seves tombes. En algunes s'hi van copiar «cants de l'arpista», que conviden a gaudir de la vida perquè ningú no torna del més enllà per explicar-ho. Altres cants, en canvi, defensen que l'altra vida és la bona: els egipcis també discutien d'això.
+At the Beautiful Festival of the Valley, Amun crossed to the west bank and families dined by their tombs. In some of these, “harpers' songs” were copied, inviting people to enjoy life because nobody comes back from the beyond to tell of it. Other songs, on the other hand, maintain that the next life is the good one: Egyptians argued about this too.
+
+@b2748cd3
+El cant està resumit del Cant d'Intef (Papir Harris 500, còpia d'època ramèssida). M. Lichtheim, Ancient Egyptian Literature I (1973). A l'any del joc no cal que sigui aquesta data: la Història té el seu propi calendari.
+The song is summarised from the Song of Intef (Papyrus Harris 500, a Ramesside copy). M. Lichtheim, Ancient Egyptian Literature I (1973). It doesn't have to be this date in the game's year: the Story has its own calendar.
+
+@e0cc7662
+Una línia rere una altra
+One line after another
+
+@0a81353b
+Es fa de dia. En Pashed vol tornar al poble, i hi vol entrar per la porta, de dia, amb tu a un costat i la Iset a l'altre. Té una cosa pendent, diu: una paret a mitges.
+Dawn breaks. Pashed wants to go back to the village, and he wants to go in by the gate, in daylight, with you on one side and Iset on the other. He has something to finish, he says: a half-done wall.
+
+@1eae1c37
+Acompanya el teu pare al poble: parla-hi al costat de la casa de l'artesà
+Go with your father to the village: talk to him by the artisan's house
+
+@16a81175
+El carrer és ple. Ningú no diu res. Llavors una molinera vella comença a picar de mans, i els aplaudiments corren de porta en porta. El gat prim se li refrega a les cames com si hagués marxat ahir.
+The street is full. Nobody says a word. Then an old woman who grinds grain begins to clap, and the clapping runs from door to door. The thin cat rubs against his legs as if he had left yesterday.
+
+@f3d83862
+Aquí hi ha una paret que vaig deixar a mitges. Hi ha la figura quadriculada, en vermell. Jo ja no la veig. Però me la sé. La Iset hi posarà la mà, i tu comptaràs els quadres.
+Here's a wall I left half done. The figure is there on its grid, in red. I can't see it any more. But I know it by heart. Iset will lend her hand, and you will count the squares.
+
+@0e21a83d
+Una figura dreta: de la planta del peu al naixement dels cabells, quants quadres?
+A standing figure: from the sole of the foot to the hairline, how many squares?
+
+@06a90f5f
+Els que hi càpiguen
+As many as fit
+
+@0e278b10
+Divuit. Sempre divuit, sigui un rei o un aiguader. Per això el puc dibuixar sense veure'l: els números no necessiten llum.
+Eighteen. Always eighteen, whether it's a king or a water carrier. That's why I can draw it without seeing it: numbers don't need light.
+
+@74bad7d8
+No, no. És la primera cosa que s'aprèn aquí. Més de deu, i sempre els mateixos.
+No, no. It's the first thing you learn here. More than ten, and always the same number.
+
+@2a91c319
+Genoll al sis. Espatlles al setze. Ara una línia, sense aixecar la mà. Tremola? No importa. Al darrere en ve una altra.
+Knee at six. Shoulders at sixteen. Now one line, without lifting your hand. Is it trembling? Never mind. There's another one after it.
+
+@37bf325b
+Mira què ha dibuixat la Iset
+Look at what Iset has drawn
+
+@af693675
+[[fin]]No és un rei. A la cantonada de la paret, on ningú no ho veurà, la Iset ha dibuixat tres gats. Un acaba d'arribar de viatge. Un altre toca l'arpa. El petit porta un pinzell.
+[[fin]]It isn't a king. In the corner of the wall, where nobody will see it, Iset has drawn three cats. One has just arrived from a journey. Another plays the harp. The small one carries a brush.
+
+@801d0f0a
+L'oca també soc jo. No em decidia.
+The goose is me too. I couldn't make up my mind.
+
+@6223440b
+Està bé? Digueu-me la veritat.
+Is it good? Tell me the truth.
+
+@6484ca7e
+«Està bé. Menys l'oca del darrere»
+“It's good. Except the goose at the back”
+
+@ea96b7d8
+Sempre la del darrere! Ve de família.
+Always the back one! It runs in the family.
+
+@d29e5b17
+«És el millor de tots»
+“It's the best of them all”
+
+@2a2c9193
+Això m'ho dius perquè no hi veig. … Digues-m'ho una altra vegada.
+You're only saying that because I can't see. … Say it again.
+
+@ca8229a8
+I ara què, {N}? El vaixell de {T} surt amb la lluna nova. L'Abdi ha preguntat si guarda un lloc. O dos. O tres.
+And now what, {N}? The ship to {T} leaves with the new moon. Abdi has asked whether to keep one place. Or two. Or three.
+
+@5c03234d
+Baixa al moll i parla amb l'Abdi: cal decidir
+Go down to the quay and talk to Abdi: it's time to decide
+
+@c315a100
+El vent del nord empeny cap amunt i el corrent porta cap avall. Aquest riu està fet per anar i per tornar. El que no fa és decidir per tu.
+The north wind pushes you up and the current carries you down. This river is made for going and for coming back. What it won't do is decide for you.
+
+@40364afc
+Vaig voler tornar moltes vegades. Després vaig voler que vinguessis. Fes el que vulguis tu, i no el que jo no vaig saber fer.
+Many times I wanted to go back. Then I wanted you to come. Do what you want, and not what I didn't know how to do.
+
+@d11410dd
+Què li dic, al capità?
+What do I tell the captain?
+
+@9ddfd1f6
+«Tornem tots tres a {T}»
+“The three of us are going back to {T}”
+
+@3d055877
+Tres llocs, doncs, i una arpa. L'arpa paga mig.
+Three places, then, and a harp. The harp pays half.
+
+@798bd4d0
+A {T} hi ha gats?
+Are there cats in {T}?
+
+@45cca709
+Hi ha de tot. Hi ha fins i tot una àvia amb moltes coses per dir-me.
+There's everything. There's even a grandmother with a lot to say to me.
+
+@7a34338a
+«Jo torno. Però vindré cada any»
+“I'm going back. But I'll return every year”
+
+@a106e970
+Llavors els dibuixos els envies tu.
+Then you send the drawings.
+
+@3684448c
+I jo et corregeixo les oques.
+And I'll correct your geese.
+
+@470e24aa
+«Em quedo a Tebes»
+“I'm staying in Thebes”
+
+@d17b9647
+Ja! Un altre per al carrer dels de fora. Escriu a la teva àvia. Aquesta vegada, que l'hi llegeixi algú.
+Ha! Another one for the outsiders' street. Write to your grandmother. This time, make sure someone reads it to her.
+
+@c4d66cf6
+La cambra de dalt de la Merit és lliure. Ja ho he preguntat.
+Merit's upstairs room is free. I've already asked.
+
+@af79020e
+Vint anys, un riu i una suma que ningú no va fer. El teu pare va començar dibuixant un gat per pagar un pa, i aquell gat t'ha portat fins aquí.
+Twenty years, a river and a sum nobody did. Your father began by drawing a cat to pay for a loaf, and that cat has brought you here.
+
+@deca3242
+Els artistes egipcis encaixaven les figures en una quadrícula: divuit quadres des de la planta del peu fins al naixement dels cabells. El dibuix es feia en equip: esbós en vermell, correcció en negre, talla i color. Gairebé mai no se signava; tot i així, als esclats del poble hi treu el nas la mà de cadascú.
+Egyptian artists fitted figures into a grid: eighteen squares from the sole of the foot to the hairline. Drawing was teamwork: a sketch in red, corrections in black, carving and colour. It was hardly ever signed; even so, on the flakes from the village you can glimpse each person's hand.
+
+@2d077b0b
+G. Robins, Proportion and Style in Ancient Egyptian Art (1994). Es coneixen els noms de molts dibuixants de Deir el-Medina, però poques vegades se sap qui va pintar cada paret.
+G. Robins, Proportion and Style in Ancient Egyptian Art (1994). We know the names of many draughtsmen from Deir el-Medina, but we rarely know who painted each wall.
+
+@618f99ab
+Us embarqueu tots tres. A {T}, la teva àvia mira en Pashed una bona estona, li clava una bufetada molt fluixa i després no el deixa anar en tota la tarda. La Iset aprèn la llengua en un mes i dibuixa tot el poble amb el nas enorme.
+The three of you set sail. In {T}, your grandmother looks at Pashed for a good while, gives him a very gentle slap and then doesn't let go of him all afternoon. Iset learns the language in a month and draws the whole town with enormous noses.
+
+@5d6dff20
+Te'n vas amb la lluna nova, i tornes l'any següent, i l'altre. Entre viatge i viatge, el vaixell porta esclats en les dues direccions. Pel darrere, amb lletra cada vegada millor, sempre hi posa el mateix: «Que estigui bé. Que estigui {viu/viva}».
+You leave with the new moon, and you come back the following year, and the next. Between journeys, the ship carries flakes in both directions. On the back, in ever better handwriting, they always say the same: “May you be well. May you be alive.”
+
+@5bf3a0a5
+Et quedes. Al registre del carrer dels de fora hi ha un nom nou, {E}. La teva àvia rep un esclat amb quatre gats i, pel darrere, una carta llarga. Aquesta vegada l'Abdi ha pagat un mariner que sap llegir.
+You stay. In the register of the outsiders' street there is a new name, {E}. Your grandmother receives a flake with four cats and, on the back, a long letter. This time Abdi has paid a sailor who can read.
+
+@c5645357
+=
+=
+
+@77691744
+</p><p>Has recorregut Tebes sencera buscant una persona: el mercat i l'escola, el taller i el tribunal, els temples i les tombes. L'ha feta gent que gairebé mai no surt als murs: forneres, barquers, teixidores, dibuixants.</p><p class="sub">La carta de Pay al seu fill existeix. Hi demana mel per als ulls i li recorda que és el seu pare. No sabem si el fill va contestar.</p>
+</p><p>You have travelled all over Thebes looking for one person: the market and the school, the workshop and the court, the temples and the tombs. The city was made by people who hardly ever appear on the walls: bakers, ferrymen, weavers, draughtsmen.</p><p class="sub">Pay's letter to his son exists. In it he asks for honey for his eyes and reminds him that he is his father. We don't know whether the son answered.</p>
+
+@3110f13c
+<span class="n">1</span><span>Seguir a la ciutat</span>
+<span class="n">1</span><span>Stay in the city</span>
+
+@7690be42
++5 mesures de gra
++5 measures of grain
+
+@419849a8
+<b>Història acabada</b><br><span class="sub">La ciutat continua oberta. A la portada, «Lliure» comença una vida pròpia.</span>
+<b>Story finished</b><br><span class="sub">The city is still open. On the start screen, “Free” begins a life of your own.</span>
+
+@0d305349
+<br><span class="sub">G: anar-hi · J: capítols</span>
+<br><span class="sub">G: go there · J: chapters</span>
+
+@5f68346c
+Creues el riu a la barca d'en Hori
+You cross the river in Hori's boat
+
+@1bda8572
+Un traginer et deixa pujar al seu ase
+A donkey driver lets you ride his donkey
+
+@f7cf6e11
+I després, una estona a peu.
+And then a while on foot.
+
+@545e1998
+Hi arribes en un moment.
+You are there in no time.

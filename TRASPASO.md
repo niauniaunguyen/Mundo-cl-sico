@@ -3355,6 +3355,15 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v565 (30/12) — Las rocas de la Acrópolis, la Prómacos y la Historia de Tebas en catalán e inglés
+
+Los dos fallos gráficos salieron de la foto que mandó el usuario desde el mini-PC.
+
+- **Tablones oscuros sobre el borde de la Acrópolis.** Eran los escarpes escaneados (233, `v21RockMesh`): asomaban por encima del borde y, desde arriba, se veían por detrás, que es la cara abierta. En nivel bajo, a más de 80 m, además se cambiaban por cajas torcidas (311). Ahora `v21Below` baja cada escarpe hasta el punto más alto del suelo que tiene alrededor (181 de 1.811 en Atenas), y la versión lejana de las rocas (`material.userData.roca`, puesto en 206) conserva su forma: `cb3Grid`, 117-214 triángulos. `?cb3g=0` vuelve a la caja.
+- **La Atenea Prómacos perdía el cuerpo** a unos 60 m cuando el juego iba justo: 365 acorta la distancia de las figuras y la trama de 342 borraba su copia fundida. Las figuras a escala mayor de 1,5 ya no se desvanecen (la misma regla de 340).
+- **Traducción de Tebas:** barrios y estelas (288t, 289t), la Historia entera (304t) y los encargos (305t, 306t): 991 textos más. **Falta:** dioses y esferas (300t, 301t), biblioteca (302t), 307t-311t, viajes (312t-317t), 318t-321t y Modo Clase (429t).
+- **Medida del mini-PC (Acrópolis, un minuto):** normal 25,0; acuarela 23,3; acuarela ligera 23,4. Se hizo con dos pestañas de Nóstos abiertas: hay que repetirla con una.
+
 ## v564 (30/12) — Tebas: tres fallos que encontró GitHub en la v561
 
 - **Jay, el cantero de las orejas** (318t), estaba dentro de una casa de Deir el-Medina y no se podía llegar a él: ahora trabaja fuera, junto a la puerta del pueblo.

@@ -26,9 +26,9 @@ function g10Err(e){if(!G10.err)G10.err=String(e&&e.message||e).slice(0,140);}
 const G10F={u0:{value:1e6},u1:{value:1e6+1}};
 {const f=ffMat;ffMat=function(){const m=f.apply(this,arguments);if(!m.userData.g10){m.userData.g10=1;
   m.onBeforeCompile=sh=>{sh.uniforms.uF0=G10F.u0;sh.uniforms.uF1=G10F.u1;
-    sh.vertexShader='varying vec3 vG10W;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvG10W=(modelMatrix*vec4(transformed,1.0)).xyz;');
-    sh.fragmentShader='uniform float uF0,uF1;varying vec3 vG10W;\n'+sh.fragmentShader.replace('void main() {','void main() {\n{float d=length(vG10W.xz-cameraPosition.xz);float k=clamp((d-uF0)/(uF1-uF0),0.0,1.0);'+
-      'vec2 q=mod(floor(gl_FragCoord.xy),4.0);float b=(mod(q.x+q.y*2.0,4.0)*4.0+mod(q.x*2.0+q.y,4.0)+0.5)/16.0;if(k>b)discard;}');};
+    sh.vertexShader='varying float vG10S;varying vec3 vG10W;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvG10W=(modelMatrix*vec4(transformed,1.0)).xyz;vG10S=length(modelMatrix[1].xyz);');   /* v565: las estatuas grandes (la Prómacos) no se desvanecen: 340 no las aparta nunca */
+    sh.fragmentShader='uniform float uF0,uF1;varying float vG10S;varying vec3 vG10W;\n'+sh.fragmentShader.replace('void main() {','void main() {\n{float d=length(vG10W.xz-cameraPosition.xz);float k=clamp((d-uF0)/(uF1-uF0),0.0,1.0);'+
+      'vec2 q=mod(floor(gl_FragCoord.xy),4.0);float b=(mod(q.x+q.y*2.0,4.0)*4.0+mod(q.x*2.0+q.y,4.0)+0.5)/16.0;if(k>b&&vG10S<=1.5)discard;}');};
   m.customProgramCacheKey=()=>'g10fade';m.needsUpdate=true;}return m;};}
 gfHook('342_trama',function(){try{const D=flDist();G10F.u1.value=D-1;G10F.u0.value=D-13;}catch(e){}});
 // ---------------------------------------------------------------- G2 + G6: mapa de edad y de suciedad de cada zona

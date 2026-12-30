@@ -48,6 +48,12 @@ const CB3_PX=new Map();
 function cb3Tall(G){if(!G.boundingBox)G.computeBoundingBox();const b=G.boundingBox;return (b.max.y-b.min.y)>1.2*Math.max(b.max.x-b.min.x,b.max.z-b.min.z);}
 // casas y piezas anchas: una caja de su tamaño (12 triángulos)
 function cb3Box(G){if(!G.boundingBox)G.computeBoundingBox();const b=G.boundingBox,g=new THREE.BoxGeometry(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z).translate((b.max.x+b.min.x)/2,(b.max.y+b.min.y)/2,(b.max.z+b.min.z)/2).toNonIndexed();const R=new THREE.BufferGeometry();R.setAttribute('position',g.attributes.position);R.setAttribute('normal',g.attributes.normal);return R;}
+// (v565) las rocas escaneadas (206, 218), giradas de cualquier manera, salían de lejos como cajones torcidos sobre el borde de la Acrópolis.
+// Su versión sencilla junta los vértices en una rejilla de 6 × 6 × 6: conserva la forma con menos de 400 triángulos. ?cb3g=0 vuelve a la caja.
+function cb3Grid(G){if(/[?&]cb3g=0/.test(location.search))return null;if(!G.boundingBox)G.computeBoundingBox();const b=G.boundingBox,P=G.attributes.position,I=G.index,N=6,m=b.min,s=[b.max.x-m.x||1,b.max.y-m.y||1,b.max.z-m.z||1],C=new Map(),id=new Int32Array(P.count);
+  for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),q=(v,o,w)=>Math.min(N-1,Math.floor((v-o)/w*N)),k=q(x,m.x,s[0])*N*N+q(y,m.y,s[1])*N+q(z,m.z,s[2]);let e=C.get(k);if(!e)C.set(k,e=[0,0,0,0]);e[0]+=x;e[1]+=y;e[2]+=z;e[3]++;id[i]=k;}
+  const T=new Set(),pos=[],n=I?I.count:P.count,g=i=>id[I?I.getX(i):i];for(let i=0;i+2<n;i+=3){const a=g(i),c=g(i+1),d=g(i+2);if(a===c||c===d||a===d)continue;const k=[a,c,d].sort((u,v)=>u-v).join();if(T.has(k))continue;T.add(k);for(const h of[a,c,d]){const e=C.get(h);pos.push(e[0]/e[3],e[1]/e[3],e[2]/e[3]);}}
+  if(T.size<12||T.size>400)return null;const R=new THREE.BufferGeometry();R.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));R.computeVertexNormals();return R;}
 // (16/12, P3: los grumos negros de las laderas de la Acrópolis) la caja o silueta no tiene coordenadas de textura: con el material de la
 // pieza completa, el relieve (normalMap/bumpMap) calcula la normal con las derivadas de esas coordenadas (todas 0) y sale inválida: negro.
 // La versión sencilla lleva una copia del material sin relieve y sin textura, con el color medio de la textura (una por material).
@@ -56,7 +62,7 @@ const CB3_LM=new Map();
 function cb3Avg(t){try{const im=t&&t.image;if(!im||!(im.width>0))return null;const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(im,0,0,1,1);
   const d=x.getImageData(0,0,1,1).data;return new THREE.Color(d[0]/255,d[1]/255,d[2]/255);}catch(e){return null;}}
 function cb3LowMat(m){if(!m||Array.isArray(m))return m;const tp=m.userData&&m.userData.tpScale!==undefined;if(!m.normalMap&&!m.bumpMap&&(!m.map||tp))return m;
-  let L=CB3_LM.get(m);if(L)return L;L=m.clone();L.normalMap=null;L.bumpMap=null;if(!tp&&L.map){const a=cb3Avg(L.map);if(a&&L.color)L.color.multiply(a);L.map=null;}
+  let L=CB3_LM.get(m);if(L)return L;L=m.clone();L.normalMap=null;L.bumpMap=null;if(m.userData&&m.userData.roca)L.side=THREE.DoubleSide;if(!tp&&L.map){const a=cb3Avg(L.map);if(a&&L.color)L.color.multiply(a);L.map=null;}
   L.userData=Object.assign({},m.userData,{cb3lowMat:1});CB3_LM.set(m,L);return L;}
 function cb3Heavy(c){const im=c.im,G=im.geometry;if(!im.isInstancedMesh||im.userData.veg||im.userData.cb3s||!im.userData.chunk||im.count<1)return false;const t=(G.index?G.index.count:G.attributes.position.count)/3;return t>=2500;}
 function cb3Split(c){const im=c.im;im.userData.cb3s=1;const n=im.count,src=new Float32Array(im.instanceMatrix.array.subarray(0,n*16));
@@ -65,7 +71,7 @@ function cb3Split(c){const im=c.im;im.userData.cb3s=1;const n=im.count,src=new F
     // (16/12, P3) con textura o relieve: la versión simplificada de 354 (conserva las coordenadas de textura y la forma); si no hay, caja o silueta
     // (19/12, informe 29) con 1/10 de su tamaño salían 800-1.600 triángulos por copia (antes, cajas de 12): +300 mil en las afueras.
     // Estas copias están a más de 40-80 m: basta 1/4 (?cb3d=10 vuelve a lo de antes). Si no simplifica, la caja con el color medio.
-    let d=null;if(tx&&typeof hlDec==='function'){try{const dv=+((location.search.match(/[?&]cb3d=(\d+)/)||[])[1])||4;d=hlDec(im.geometry,dv);if(d&&(d.index?d.index.count:d.attributes.position.count)/3>(dv>=10?1e9:400))d=null;}catch(e){d=null;}}
+    let d=m0&&m0.userData&&m0.userData.roca?cb3Grid(im.geometry):null;if(!d&&tx&&typeof hlDec==='function'){try{const dv=+((location.search.match(/[?&]cb3d=(\d+)/)||[])[1])||4;d=hlDec(im.geometry,dv);if(d&&(d.index?d.index.count:d.attributes.position.count)/3>(dv>=10?1e9:400))d=null;}catch(e){d=null;}}
     base=d||(cb3Tall(im.geometry)?cb3Proxy(im.geometry):cb3Box(im.geometry));CB3_PX.set(im.geometry.attributes.position,base);}
   const lg=new THREE.BufferGeometry();for(const k in base.attributes)lg.setAttribute(k,base.attributes[k]);if(base.index)lg.setIndex(base.index);lg.boundingSphere=im.geometry.boundingSphere;
   const low=new THREE.InstancedMesh(lg,(base.attributes.uv?im.material:cb3LowMat(im.material)),n);low.count=0;low.castShadow=false;low.receiveShadow=false;low.frustumCulled=true;low.matrixAutoUpdate=false;low.userData.noSeal=1;low.userData.noCull=1;low.userData.cb3low=1;
