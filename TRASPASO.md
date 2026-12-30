@@ -3355,6 +3355,17 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v559 (30/12) — Tebas: aprender a hablar (propuesta 2)
+
+Módulo nuevo `fuente/tebas/319t_aprender_a_hablar.js`; se guarda en `state.tv.leng`.
+
+- En lo que dice la gente **entre comillas** salen hasta tres palabras en egipcio (61 en `LK`). Se aprenden al acertarlas (se pulsan y se elige entre tres) o solas, a la cuarta vez que se oyen. En la calle, una por frase, y a veces una fórmula entera.
+- Nunca en preguntas, instrucciones, lo narrado, la Historia, la lectura fácil ni el modo Clase, ni con Abdi. Fuera también en Nubia y en Biblos.
+- Con cuatro palabras se puede decir algo a la gente: el adjetivo detrás y, si la palabra es femenina, con *-t*.
+- Se quita en el diario, en «Tu vida» («Entenderlo todo»). Artículo «¿Cómo sonaba el egipcio?».
+- Funciona sobre el texto ya traducido: cada palabra lleva sus formas en español, inglés y catalán.
+- Técnica: `lkAplica()` corre justo antes de `twStart` (064), para que el texto que se escribe solo no lo pise.
+
 ## v558 (30/12) — Tebas: los que escuchan (propuestas 16 y 18)
 
 Módulo nuevo `fuente/tebas/318t_los_que_escuchan.js`; se guarda en `state.tv.oi`.

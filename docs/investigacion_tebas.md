@@ -81,7 +81,7 @@ Esfuerzo: ● pequeño, ●● medio, ●●● grande. Riesgo: posibilidad de e
 
 **1. El calendario de cada mañana.** ✅ *Hecha (v530).* Al despertar, el día es bueno, malo o a medias, con su porqué mítico: «hoy hicieron las paces Horus y Seth». Cambia lo que hace la gente: en un día malo hay menos barcos, nadie canta y se venden más amuletos. No castiga a quien juega. *Por qué:* convierte los mitos en vida diaria. *Fuente:* Erman 351-352; papiros Sallier IV y El Cairo 86637. ●● · riesgo bajo.
 
-**2. Aprender a hablar.** Al llegar solo se entienden palabras sueltas: parte del diálogo sale en egipcio y se va aclarando con unas cincuenta palabras que se aprenden usándolas. Habrá un ajuste para quitarlo. *Por qué:* es lo que más diferencia ser extranjero de ser turista, y hoy no existe. *Fuente:* Any. La pronunciación es convencional, y se avisa. ●●● · riesgo medio: no puede estorbar la lectura.
+**2. Aprender a hablar.** ✅ *Hecha (v559).* Al llegar solo se entienden palabras sueltas: parte del diálogo sale en egipcio y se va aclarando con unas cincuenta palabras que se aprenden usándolas. Habrá un ajuste para quitarlo. *Por qué:* es lo que más diferencia ser extranjero de ser turista, y hoy no existe. *Fuente:* Any. La pronunciación es convencional, y se avisa. ●●● · riesgo medio: no puede estorbar la lectura.
 
 **3. Cartas que van y vuelven.** ✅ *Hecha (v530).* Escribir a tu tierra o a gente del sur con las fórmulas reales, dárselas a un barquero y recibir respuesta días después, con encargos y noticias. *Por qué:* es la mejor fuente sobre la gente corriente y ya hay un escribiente de cartas en la calle. *Fuente:* Wente. ●● · bajo.
 
