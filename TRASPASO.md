@@ -3355,6 +3355,16 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v547 (2026-12-30): objetos que abren caminos (tanda 2 de los objetos)
+Módulo nuevo `525_objetos_que_abren_caminos.js` (Atenas y Roma). Prefijo `abr`, objeto `ABR`, `state.abr={a:{abiertos},f:{hallazgos}}`, `?abr=0`.
+- **Ocho rincones cerrados por modo** (`ABR_T`), cada uno con su manera de abrirse: `cuerda` (gancho, trepar y bajar), `zarza` (antorcha), `brasero` (tres a la vez, 45 s), `palanca` (al compás del balanceo), `fuego` (dos tragos del odre) y `honda` (tres blancos que sueltan una escala). Dentro, un hallazgo con su nota histórica. Los rincones son inventados y se dice; las notas llevan su fuente.
+- **Objetos nuevos:** cuerda con gancho y palanca (se compran con la bolsa; la honda también). La cuerda es la misma que la mejora de 520: comprarla da también lo de trepar más alto.
+- Las señales y la tecla R son las de 524 (`usoMira` ampliado). Con la honda, si se mira cerca de un blanco, la piedra sale con el tiro calculado.
+- Lista «Rincones cerrados» en el menú de Retos, con «Señalar el más cercano».
+- Se montan al acercarse a 140 m: la huella del mundo no cambia. `abrFuera` quita una pared llevándosela lejos (la rejilla de colisiones no sabe borrar). Los sitios se midieron estando cerca, porque las callejuelas se construyen al llegar.
+- Prueba: `abrVe(id)`, `abrReport()`. Un guion abre los 16, entra y recoge el hallazgo. Sin probar por una persona ni en el móvil. Textos solo en castellano. Tebas, en la tanda 4.
+- **Encontrado y sin tocar (anterior):** manchas negras en el cielo al mirar al norte desde la Acrópolis (salen también con `?abr=0`).
+
 ## v546 (2026-12-29): objetos que se usan (tanda 1 de los objetos)
 Módulo nuevo `524_objetos_que_se_usan.js` (Atenas y Roma). Prefijo `uso`, objeto `USO`, `state.uso`, `?uso=0`. La tanda 6 de diversión (acción en la Historia) queda aplazada: la Historia se va a rehacer.
 - **Señales de luz** donde sirve cada objeto (haz, halo e icono; seis como mucho, cuatro en equipos modestos). Lo que no llevas sale tenue y dice qué es. Ajustes: todas / solo lo que llevo / ninguna. Los sitios los reúne `usoMira()` cada 0,8 s.
