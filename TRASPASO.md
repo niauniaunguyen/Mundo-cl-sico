@@ -3355,6 +3355,23 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v561 (30/12) — Tebas: Opet y el Valle, de principio a fin (propuesta 19)
+
+`fuente/tebas/321t_fiestas_de_principio_a_fin.js`; se guarda en `state.tv.fd` (por año de reinado) y las lámparas en `fd.lz`.
+
+- **Opet:** por la mañana, tirar de la cuerda de la gran barca al ritmo del tambor (ocho tirones, sin fallo posible) y repartir el pan por cabezas; desde las 13 h, esperar ante la puerta de Luxor hasta que sale el rey (`fdRey`, un grupo que solo existe en ese momento).
+- **El Valle:** de 8 a 14 h, cruzar con el dios desde el embarcadero de Karnak; desde las 18 h, junto a las tumbas de los nobles, cenar con una familia y encender una lámpara por alguien. Las de otros años siguen ahí. Se puede esperar al amanecer.
+- La escena de las tumbas de noche es `tsNoche()` (la de la Historia), prestada: no toca `TSX.g`.
+- Prueba nueva: `node herramientas/pruebas/tebas.js nuevos` (v559 a v561).
+
+## v560 (30/12) — Tebas: El rey sin trono y Diez años después (propuestas 15 y 17)
+
+`fuente/tebas/320t_el_rey_sin_trono.js`, con el motor de los encargos (303, 305t). `req` en un encargo: solo sale si se cumple.
+
+- **El rey sin trono** (`rt_1` a `rt_5`): Uri, en la calle de los de fuera, es Urhi-Teshub, el rey de Hatti destronado. Cinco capítulos encadenados: quién es, dos versiones de su caída, el tratado, lo que vale un rey y un final que no se sabe. Las fuentes separan dato y ficción en cada capítulo.
+- **Diez años después** (`dz`): epílogo en el año 40, al acabar la Historia. Mientras dura, el calendario dice año 40 (`calNow`). Incluye la lista de faltas del Museo Británico EA 5634, citada de memoria.
+- Personas que solo están a veces: `apDef(...)`, con una condición; aparecen y se van solas (`apTick`).
+
 ## v559 (30/12) — Tebas: aprender a hablar (propuesta 2)
 
 Módulo nuevo `fuente/tebas/319t_aprender_a_hablar.js`; se guarda en `state.tv.leng`.
