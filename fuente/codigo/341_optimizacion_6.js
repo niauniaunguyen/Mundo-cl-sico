@@ -30,7 +30,7 @@ const OP6ON=!(typeof location!=='undefined'&&/[?&]op6=0/.test(location.search));
 const OP6={fuse:0,fuseGeo:0,mid:0,frz:0,grp:0,pieces:0,meshes:0,mats:0,compMs:0,frzAll:0,frzMs:0,freed:0,gpu:'',isfHit:0,isfMiss:0,err:null};
 function op6Err(e){if(!OP6.err)OP6.err=String(e&&e.message||e).slice(0,140);}
 // ---------------------------------------------------------------- O1 + O3: figuras de una malla
-const FF={farD:70,mat:null,geo:new Map(),cols:new Map(),list:[],t:0,i:0,near:{bajo:22,medio:30,alto:45},v:new THREE.Vector3(),c:new THREE.Color()};
+const FF={farD:70,mat:null,geo:new Map(),cols:new Map(),list:[],t:0,i:0,near:{bajo:10,medio:30,alto:45},v:new THREE.Vector3(),c:new THREE.Color()};
 function ffMat(){return FF.mat||(FF.mat=new THREE.MeshLambertMaterial({vertexColors:true}));}
 function ffNear(){try{return FF.near[k9Tier()]||45;}catch(e){return 45;}}
 function ffC(h){let c=FF.cols.get(h);if(!c){c=new THREE.Color(h);FF.cols.set(h,c);}return c;}
@@ -171,7 +171,7 @@ function op6Start(){OP6S.done=true;
   try{const t0=performance.now();for(const o of scene.children){if(k11Dyn(o))continue;const S0=K11F.roots.get(o);if(S0&&(S0.fz||S0.h!==S0.h))continue;const h=k11Hash(o);if(S0&&Math.abs(S0.h-h)>1e-6)continue;if(h!==h){K11F.roots.set(o,{h:NaN,n:-1e9,fz:0});continue;}
       o.updateMatrixWorld(true);k11Set(o,false);K11F.roots.set(o,{h,n:3,fz:1});K11.frz++;OP6.frzAll++;}OP6.frzMs=Math.round(performance.now()-t0);}catch(e){op6Err(e);}
   // sombreadores: los de lo que hay a la vista, compilados ahora y no al aparecer cada cosa
-  try{const t0=performance.now();renderer.compile(scene,camera);OP6.compMs=Math.round(performance.now()-t0);}catch(e){op6Err(e);}}
+  try{const t0=performance.now();compEscena();OP6.compMs=Math.round(performance.now()-t0);}catch(e){op6Err(e);}}
 gfHook('341_arranque',function(dt){if(!OP6ON||OP6S.done||typeof state==='undefined'||!state||ui!=='play')return;OP6S.t+=dt;if(OP6S.t>4)op6Start();});
 // ---------------------------------------------------------------- O5: la consulta de paso de las personas, guardada por casillas
 const ISF={m:new Map(),t:0};

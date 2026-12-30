@@ -47,19 +47,22 @@ function sealFootprints(){
   });
   return n;
 }
+// (v567) sin un conjunto nuevo en cada vuelta (cada obstáculo lleva el número de la última consulta) y sin repetir la vuelta si nada empujó: el resultado es el mismo
+let RESN=0;
 function resolve(p,rad){
   for(let it=0;it<3;it++){
-    const i0=Math.floor(p.x/CELL),j0=Math.floor(p.z/CELL);const seen=new Set();
+    const i0=Math.floor(p.x/CELL),j0=Math.floor(p.z/CELL),N=++RESN;let mov=false;
     for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++){
       const arr=cgrid.get(ck(i,j));if(!arr)continue;
-      for(const o of arr){if(seen.has(o))continue;seen.add(o);
+      for(const o of arr){if(o._rn===N)continue;o._rn=N;
         let cx,cz,lim;
         if(o.s){const dx=o.x2-o.x1,dz=o.z2-o.z1,L=dx*dx+dz*dz;let t=L?((p.x-o.x1)*dx+(p.z-o.z1)*dz)/L:0;t=clamp(t,0,1);cx=o.x1+dx*t;cz=o.z1+dz*t;lim=rad+o.t;}
         else{cx=o.x;cz=o.z;lim=rad+o.r;}
         const ex=p.x-cx,ez=p.z-cz,d2=ex*ex+ez*ez;
-        if(d2<lim*lim){const d=Math.sqrt(d2)||1e-4,k=(lim-d)/d;p.x+=ex*k;p.z+=ez*k;}
+        if(d2<lim*lim){const d=Math.sqrt(d2)||1e-4,k=(lim-d)/d;p.x+=ex*k;p.z+=ez*k;mov=true;}
       }
     }
+    if(!mov)return;
   }
 }
 

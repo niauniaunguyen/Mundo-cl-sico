@@ -50,15 +50,20 @@ function grCell(i,j){const k=i+','+j;let r=GR.cache.get(k);if(r!==undefined)retu
     const n=fbm(x*0.035+11,z*0.035-7),d=Math.max(0,Math.min(1,(n-(green?0.3:0.42))*3.2))*(1-sl*1.4)*fm;if(d<=0.05)break;r={d,green};}while(false);
   if(GR.cache.size>90000)GR.cache.clear();GR.cache.set(k,r);return r;}
 function grTick(){if(!GR.on||!state||ui==='start')return;if(!GR.mesh)grInit();const P=player;GR.u.uP.value.set(P.x,P.feet,P.z);
-  const hide=P.feet>(P.x>8000?400:300)||(typeof EPI!=='undefined'&&EPI.cur);GR.mesh.visible=!hide;if(hide)return;
-  if(Math.hypot(P.x-GR.cx,P.z-GR.cz)<4.5)return;GR.cx=P.x;GR.cz=P.z;
+  const hide=P.feet>(P.x>8000?400:300)||P.feet-terrainH(P.x,P.z)>70||(typeof EPI!=='undefined'&&EPI.cur);GR.mesh.visible=!hide;if(hide)return;
+  if(GR.job&&GR.cx<1e8){grPaso();return;}
+  if(Math.hypot(P.x-GR.cx,P.z-GR.cz)<4.5)return;const lejos=!GR.hecha||Math.hypot(P.x-GR.cx,P.z-GR.cz)>30;GR.cx=P.x;GR.cz=P.z;GR.job=grHaz({x:P.x,z:P.z});if(lejos){GR.hecha=1;while(GR.job)grPaso();}}
+// (v567) se recoloca a trozos de 2 ms: las matrices se escriben y solo al final se suben de una vez, así que nunca se ve a medias
+function grPaso(){const t0=performance.now();for(;;){let r;try{r=GR.job.next();}catch(e){GR.job=null;return;}if(r.done){GR.job=null;return;}if(performance.now()-t0>2)return;}}
+function* grHaz(P){
   const C=GR.C,R=GR.R,i0=Math.floor((P.x-R)/C),i1=Math.floor((P.x+R)/C),j0=Math.floor((P.z-R)/C),j1=Math.floor((P.z+R)/C),m=new THREE.Matrix4(),q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),sc=new THREE.Vector3(),p=new THREE.Vector3(),col=new THREE.Color();
   const palG=grPal(true).map(c=>new THREE.Color(c)),palD=grPal(false).map(c=>new THREE.Color(c));let n=0;
-  for(let i=i0;i<=i1&&n<GR.max;i++)for(let j=j0;j<=j1&&n<GR.max;j++){const c=grCell(i,j);if(!c)continue;const cxx=(i+0.5)*C,czz=(j+0.5)*C,dd=Math.hypot(cxx-P.x,czz-P.z);if(dd>R)continue;
+  for(let i=i0;i<=i1&&n<GR.max;i++)for(let j=j0;j<=j1&&n<GR.max;j++){if((j&7)===0)yield;const c=grCell(i,j);if(!c)continue;const cxx=(i+0.5)*C,czz=(j+0.5)*C,dd=Math.hypot(cxx-P.x,czz-P.z);if(dd>R)continue;
     const k=Math.round(c.d*8);for(let s=0;s<k&&n<GR.max;s++){const x=(i+hash(i*7+s,j*3))*C,z=(j+hash(i*3,j*7+s))*C,d=Math.hypot(x-P.x,z-P.z);if(d>R)continue;
       const fade=Math.min(1,(R-d)/7),sz=(0.55+hash(i+s*11,j)*0.5)*(0.7+c.d*0.4)*fade;if(sz<0.08)continue;
       q.setFromAxisAngle(up,hash(i,j+s*13)*TAU);sc.set(sz,sz*(0.8+hash(j,i+s)*0.5),sz);p.set(x,terrainH(x,z)-0.03,z);m.compose(p,q,sc);GR.mesh.setMatrixAt(n,m);
       const pal=c.green?palG:palD;col.copy(pal[Math.floor(hash(i+s,j*5)*3)]).offsetHSL((hash(x,z)-0.5)*0.03,0,(hash(z,x)-0.5)*0.08);GR.mesh.setColorAt(n,col);n++;}}
+  yield* grgHaz(P);
   GR.mesh.count=n;GR.mesh.instanceMatrix.needsUpdate=true;GR.mesh.instanceColor.needsUpdate=true;}
 // al cambiar de estación, recolorear
 {let lastMo=-1;const f=uxTick;uxTick=function(dt){f(dt);try{let mo=-1;try{mo=calNow().mo;}catch(e){}if(mo!==lastMo){lastMo=mo;GR.cx=1e9;}grTick();}catch(e){}};}
@@ -72,13 +77,15 @@ function grgInit(){const R=GR.R,C=GR.C,n=Math.ceil(R*2/C)+3;GRG.n=n;const g=new 
   m.onBeforeCompile=sh=>{sh.vertexShader='attribute float aA;varying float vA;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvA=aA;');
     sh.fragmentShader='varying float vA;\n'+sh.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.a*=vA;\n#include <tonemapping_fragment>');};
   m.customProgramCacheKey=()=>'sueloHierba1';GRG.mesh=new THREE.Mesh(g,m);GRG.mesh.frustumCulled=false;GRG.mesh.receiveShadow=true;GRG.mesh.renderOrder=1;GRG.mesh.userData.noCull=true;GRG.mesh.userData.veg=true;scene.add(GRG.mesh);}
-function grgBuild(){if(!GRG.mesh)grgInit();const P=player,C=GR.C,n=GRG.n,R=GR.R,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C),h=Math.floor(n/2),col=new THREE.Color();
+function* grgHaz(P){if(!GRG.mesh)grgInit();const C=GR.C,n=GRG.n,R=GR.R,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C),h=Math.floor(n/2),col=new THREE.Color();
   let mo=3;try{mo=calNow().mo;}catch(e){}const sum=mo>=5&&mo<=8;const cG=new THREE.Color(sum?'#6a7a38':'#46682a'),cD=new THREE.Color(sum?'#94844a':'#62723a');
   const d=(i,j)=>{const c=grCell(i,j);return c?c.d:0;};
-  for(let a=0;a<n;a++)for(let b=0;b<n;b++){const i=ci-h+a,j=cj-h+b,x=i*C,z=j*C,k=b*n+a;   // vértice en la esquina (i,j) de la rejilla de la hierba
+  for(let a=0;a<n;a++,yield)for(let b=0;b<n;b++){const i=ci-h+a,j=cj-h+b,x=i*C,z=j*C,k=b*n+a;   // vértice en la esquina (i,j) de la rejilla de la hierba
     let s=0,gr=0;for(let u=-1;u<=0;u++)for(let v=-1;v<=0;v++){const c=grCell(i+u,j+v);if(c){s+=c.d;if(c.green)gr++;}}
     s+=0.5*(d(i-2,j-1)+d(i+1,j-1)+d(i-1,j-2)+d(i-1,j+1));s/=6;
     const dist=Math.hypot(x-P.x,z-P.z),fade=Math.max(0,Math.min(1,(R-dist)/8));
     GRG.p.setXYZ(k,x,terrainH(x,z)+0.1,z);GRG.a.setX(k,Math.min(0.82,s*1.05)*fade);col.copy(gr>=2?cG:cD);GRG.c.setXYZ(k,col.r,col.g,col.b);}
-  GRG.p.needsUpdate=true;GRG.a.needsUpdate=true;GRG.c.needsUpdate=true;GRG.mesh.geometry.computeVertexNormals();}
-{const f=grTick;grTick=function(){const ox=GR.cx,oz=GR.cz;f();if(!GR.mesh)return;if(GRG.mesh)GRG.mesh.visible=GR.mesh.visible;if(GR.mesh.visible&&(GR.cx!==ox||GR.cz!==oz))grgBuild();};}
+  grgBuild();}
+// el remate (504 lo amplía para teñir el suelo de cada destino)
+function grgBuild(){GRG.p.needsUpdate=true;GRG.a.needsUpdate=true;GRG.c.needsUpdate=true;GRG.mesh.geometry.computeVertexNormals();}
+{const f=grTick;grTick=function(){f();if(GR.mesh&&GRG.mesh)GRG.mesh.visible=GR.mesh.visible;};}

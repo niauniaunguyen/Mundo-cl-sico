@@ -23,6 +23,7 @@ try{const gl=renderer.getContext();PSC.gl=gl;PSC.ext=gl.getExtension('KHR_parall
   const gp=gl.getProgramParameter;PSC.gp=gp;
   gl.getProgramParameter=function(p,n){if(PSC.arm&&n===35718&&PSC.ext&&gp.call(this,p,0x91B1)===false){PSC.cut++;PSC.lastCut=p;throw PSC.tok;}return gp.apply(this,arguments);};}
 catch(e){pscErr(e);}
+SVE.ok=true;   // 357b ya puede usar lo de arriba
 // la clave de una combinación: material y lo que cambia el programa según la pieza
 function pscKey(o,m){return m.uuid+(o.isInstancedMesh?'i':'')+(o.isSkinnedMesh?'s':'')+(o.isPoints?'p':'')+(o.isLine?'l':'')+(o.isSprite?'S':'')+
   (o.geometry&&o.geometry.attributes&&o.geometry.attributes.color?'c':'')+(o.instanceColor?'C':'')+(o.receiveShadow?'r':'');}
@@ -59,6 +60,6 @@ gfHook('420_compilar_en_paralelo',function(){if(PSC.off||typeof state==='undefin
   while(performance.now()-t0<bud){const o=PSC.near.length?PSC.near.pop():(calm||PSC.pend.length<4)&&PSC.far.length?PSC.far.pop():null;if(!o)break;
     if(!o.parent)continue;pscOne(o);}
 }catch(e){pscErr(e);}});
-function pscReport(){const r='Sombreadores en paralelo (N5+N6): '+(PSC.off?'no':'sí')+' · extensión KHR_parallel_shader_compile '+(PSC.ext?'sí':'no')+' · vueltas a la escena '+PSC.pass+
+function pscReport(){const r=sveReport()+' · Sombreadores en paralelo (N5+N6): '+(PSC.off?'no':'sí')+' · extensión KHR_parallel_shader_compile '+(PSC.ext?'sí':'no')+' · vueltas a la escena '+PSC.pass+
   ' · '+PSC.n+' programas preparados de antemano ('+Math.round(PSC.ms)+' ms de trabajo en total, el más lento '+Math.round(PSC.max)+' ms) · '+PSC.cut+' esperas evitadas'+
   (PSC.done?' · en segundo plano tardaron de media '+Math.round(PSC.waitMs/PSC.done)+' ms (el más lento '+Math.round(PSC.waitMax)+')':'')+' · pendientes '+PSC.pend.length+' · cola '+PSC.near.length+' cerca, '+PSC.far.length+' lejos'+(PSC.err?' · error: '+PSC.err:'');return r;}

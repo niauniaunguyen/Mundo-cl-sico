@@ -6,11 +6,11 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 |---|---:|---|
 | `000_color_calibrado.js` | 12 | COLOR CALIBRADO (experimental, se activa en Esc → Partida) |
 | `000_inicio.js` | 63 | idioma (es / ca / en)<br>utilidades |
-| `000_planificador.js` | 22 | PLANIFICADOR Y GANCHOS (O1, O2 · 5/12) |
+| `000_planificador.js` | 24 | PLANIFICADOR Y GANCHOS (O1, O2 · 5/12) |
 | `000b_decodificador_meshopt.js` | 200 | DECODIFICADOR MESHOPT (27/11) |
 | `001_letras.js` | 4 | (inicio del código) |
 | `001_terreno.js` | 150 | terreno |
-| `002_colisiones.js` | 66 | colisiones |
+| `002_colisiones.js` | 69 | colisiones |
 | `002_teclado.js` | 23 | EL TECLADO (v516): un solo oyente y una lista de acciones por niveles |
 | `003_escena.js` | 90 | escena |
 | `004_sonido_sintesis_sin_archivos.js` | 65 | sonido (síntesis, sin archivos) |
@@ -164,7 +164,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `153_taller_templo.js` | 47 | APRENDER HACIENDO (2): el taller del templo — señalar las piezas para repararlo |
 | `154_pruebas_aula.js` | 33 | PROBAR CON ALUMNOS: dónde se atascan, encuesta breve e informe, y menos texto al empezar |
 | `155_vegetacion.js` | 28 | VEGETACIÓN MEJOR: consejos de arte de entornos aplicados |
-| `156_hierba.js` | 85 | HIERBA DE VERDAD: briznas instanciadas alrededor del jugador |
+| `156_hierba.js` | 92 | HIERBA DE VERDAD: briznas instanciadas alrededor del jugador |
 | `157_llegada.js` | 117 | LA LLEGADA: los primeros minutos con un guía, sin carteles de instrucciones |
 | `158_honra.js` | 45 | LA HONRA (timḗ / dignitas): el hilo que une todo lo que haces |
 | `159_personas.js` | 61 | PERSONAS MÁS CUIDADAS: cabeza, pelo, brazos con manos y ropa suavizada |
@@ -189,7 +189,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `178_competir.js` | 65 | COMPETIR: juegos atléticos, debates y teatro |
 | `179_coleccionar.js` | 76 | COLECCIONAR Y DESCUBRIR: monedas, el cuaderno de viaje y un perro |
 | `180_aula_y_grupo.js` | 70 | AULA Y GRUPO: modo examen, concurso en línea y accesibilidad ampliada |
-| `181_materiales.js` | 89 | MATERIALES: variación, desgaste, brillo y visor de modelos |
+| `181_materiales.js` | 95 | MATERIALES: variación, desgaste, brillo y visor de modelos |
 | `182_relieves_y_detalle.js` | 101 | RELIEVES DE LOS TEMPLOS Y DETALLE SEGÚN LA DISTANCIA |
 | `183_ropa_y_figura.js` | 64 | ROPA CON CAÍDA Y FIGURA MÁS NATURAL |
 | `184_personajes_blender.js` | 94 | PERSONAJES HECHOS EN BLENDER (primera prueba en el juego: Atenas) |
@@ -240,7 +240,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `230_jugabilidad_5.js` | 100 | JUGABILIDAD (5): música, trofeos, acertijos, compañía, giros y sesión de clase (22/11) |
 | `231_graficos_4.js` | 136 | GRÁFICOS (4): las diez propuestas del 22/11 |
 | `232_lo_que_faltaba.js` | 68 | LO QUE FALTABA (22/11): aves de Blender, casa habitada y color calibrado |
-| `233_correcciones_video_21_11_b.js` | 94 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11), SEGUNDA PARTE: el mundo y la gente |
+| `233_correcciones_video_21_11_b.js` | 96 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11), SEGUNDA PARTE: el mundo y la gente |
 | `234_propuestas_p7_p10.js` | 112 | PROPUESTAS P7-P10 (22/11): arquitectura de detalle (2), procesiones, talleres de fuentes y la Atenas romana |
 | `235_jugabilidad_6.js` | 119 | JUGABILIDAD (6): diez propuestas más (22/11) |
 | `236_graficos_5.js` | 102 | GRÁFICOS (5): cielo de noche, aves según la estación, luz baja, sombrillas, grafitos y pétalos |
@@ -266,7 +266,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `256_graficos_6.js` | 70 | GRÁFICOS (6): cinco propuestas (24/11) |
 | `257_jugabilidad_7.js` | 197 | JUGABILIDAD (7): comercio, tablero, casa, teatro y perro (27/11) |
 | `258_equipos_modestos.js` | 20 | EQUIPOS MODESTOS (prueba del 25/11: Chromebook del instituto) |
-| `259_optimizacion.js` | 152 | OPTIMIZACIÓN: diez propuestas (27/11) |
+| `259_optimizacion.js` | 154 | OPTIMIZACIÓN: diez propuestas (27/11) |
 | `260_jugabilidad_8.js` | 125 | JUGABILIDAD (8): diez actividades (27/11) |
 | `261_graficos_7.js` | 126 | GRÁFICOS (7): diez propuestas (27/11) |
 | `262_parejas_de_repaso.js` | 98 | PAREJAS DE REPASO (27/11) |
@@ -300,7 +300,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `290_talos_hefesto.js` | 127 | DÉDALO, EL TALLER DE HEFESTO Y EL NUEVO TALOS (modo Atenas) (28/11) |
 | `291_optimizacion_4.js` | 103 | OPTIMIZACIÓN 4: DETALLE POR DISTANCIA Y GRUPOS INSTANCIADOS (29/11) |
 | `292_destinos_bajo_demanda.js` | 72 | DESTINOS E INTERIORES: LO LEJANO NO OCUPA LA TARJETA GRÁFICA (29/11) |
-| `293_oclusion.js` | 110 | LO TAPADO NO SE DIBUJA (descarte por oclusión, 29/11) |
+| `293_oclusion.js` | 112 | LO TAPADO NO SE DIBUJA (descarte por oclusión, 29/11) |
 | `294_vuelo_ligero.js` | 41 | EL VUELO DE ENTRADA, MÁS LIGERO (29/11) |
 | `295_inframundo_completo.js` | 334 | EL INFRAMUNDO COMPLETO (29/11) |
 | `296_vida_en_los_barrios.js` | 212 | VIDA EN LOS BARRIOS (29/11) |
@@ -346,7 +346,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `336_umbrales.js` | 98 | UMBRALES (5/12): la puerta que se abre y la ciudad que se apaga mientras estás dentro |
 | `337_game_feel_6.js` | 160 | GAME FEEL 6 (5/12): moverse, que el mundo responda, recompensas, sonido y cámara, gestos |
 | `338_game_feel_7.js` | 106 | GAME FEEL 7 (5/12): diez mejoras más |
-| `339_personas_8.js` | 177 | PERSONAS 8: diez mejoras de las figuras de Blender (5/12) |
+| `339_personas_8.js` | 181 | PERSONAS 8: diez mejoras de las figuras de Blender (5/12) |
 | `340_figuras_lejanas.js` | 23 | FIGURAS LEJANAS (5/12, segunda prueba del mini-PC con Intel N100) |
 | `341_optimizacion_6.js` | 198 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
 | `342_graficos_10.js` | 126 | GRÁFICOS 10 (5/12): diez mejoras |
@@ -365,11 +365,12 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `355_referencia_del_ordenador.js` | 21 | PLAN DE 30 FPS · MEDIR BIEN (9/12): ¿IBA EL ORDENADOR IGUAL DE RÁPIDO? |
 | `356_terreno_por_niveles.js` | 87 | PLAN DE 30 FPS · FASE 3 ADELANTADA (10/12): EL TERRENO, MÁS SENCILLO LEJOS |
 | `357_personas_a_media_distancia.js` | 49 | PLAN DE 30 FPS · FASE 2 (10/12): LAS PERSONAS A MEDIA DISTANCIA, MÁS SENCILLAS |
+| `357b_sin_esperar_a_la_grafica.js` | 43 | (v567, informe 30) SIN ESPERAR A LA TARJETA AL DIBUJAR |
 | `358_piezas_sueltas_lejanas.js` | 30 | PLAN DE 30 FPS · FASE 1 (10/12): LAS PIEZAS SUELTAS LEJANAS |
 | `359_desglose_del_fotograma.js` | 244 | PLAN DE 30 FPS · FASE 2 (8/12): EN QUÉ SE VA EL FOTOGRAMA |
 | `360_congelar_antes.js` | 39 | PLAN DE 30 FPS · FASE 2 (12/12): CONGELAR LO QUIETO ANTES |
 | `361_interfaz_ligera.js` | 22 | PLAN DE 30 FPS · FASE 2: INTERFAZ LIGERA |
-| `362_escena_por_casillas.js` | 60 | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
+| `362_escena_por_casillas.js` | 72 | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
 | `363_ciudad_horneada.js` | 21 | PLAN DE 30 FPS · FASE 2: LA CIUDAD HORNEADA |
 | `364_niebla_ajustable.js` | 20 | PLAN DE 30 FPS: LA NIEBLA, AJUSTABLE |
 | `365_menos_trabajo_lejano.js` | 40 | PLAN DE 20 FPS (9/12): MENOS TRABAJO EN LO LEJANO Y EN LO QUE NO SE NOTA |
@@ -387,7 +388,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `376_envolturas_medidas.js` | 16 | INFORME 23 · 2: CADA ENVOLTURA DEL DIBUJO, MEDIDA POR SEPARADO |
 | `377_materiales_compartidos.js` | 49 | INFORME 23 · 4: LOS MATERIALES IGUALES, COMPARTIDOS |
 | `378_ganchos_por_turnos.js` | 24 | INFORME 23 · 6: LAS TAREAS DEL BUCLE QUE NO HACEN FALTA EN CADA IMAGEN, POR TURNOS |
-| `379_sombreadores_antes.js` | 28 | INFORME 23 · 8: LOS SOMBREADORES, PREPARADOS ANTES DE HACER FALTA |
+| `379_sombreadores_antes.js` | 29 | INFORME 23 · 8: LOS SOMBREADORES, PREPARADOS ANTES DE HACER FALTA |
 | `380_lamparas_cercanas.js` | 32 | INFORME 23 · 9: SOLO LAS LÁMPARAS MÁS CERCANAS DAN LUZ DE VERDAD |
 | `381_material_propio_de_las_copias.js` | 35 | MIENTRAS SE CARGA EL MINI PC (13/12): CADA GRUPO DE COPIAS CON SU MATERIAL |
 | `382_fusion_lejana.js` | 65 | PLAN «COMO SKYRIM» · FASE 2 (13/12): LA FUSIÓN TAMBIÉN EN LO LEJANO |
@@ -429,7 +430,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `417_dibujos_internos_directos.js` | 14 | INFORME 28: DIBUJOS INTERNOS DIRECTOS A THREE.JS |
 | `418_dibujo_multiple.js` | 138 | IDEAS DE JUEGOS (15/12) · N1: DIBUJO MÚLTIPLE DE LAS CASILLAS FUNDIDAS |
 | `419_quietud_escalonada.js` | 27 | IDEAS DE JUEGOS (15/12) · N4: QUIETUD ESCALONADA AL RECOLOCAR |
-| `420_compilar_en_paralelo.js` | 65 | IDEAS DE JUEGOS (15/12) · N5 + N6: SOMBREADORES DE TODA LA ESCENA, EN PARALELO Y SIN ESPERAR |
+| `420_compilar_en_paralelo.js` | 66 | IDEAS DE JUEGOS (15/12) · N5 + N6: SOMBREADORES DE TODA LA ESCENA, EN PARALELO Y SIN ESPERAR |
 | `421_destino_antes_de_llegar.js` | 19 | IDEAS DE JUEGOS (15/12) · N7: EL DESTINO SE PREPARA DETRÁS DE LA PANTALLA DEL VIAJE |
 | `422_imagenes_sin_basura.js` | 22 | IDEAS DE JUEGOS (15/12) · N9: IMÁGENES SIN BASURA |
 | `423_grupos_sin_nada_que_dibujar.js` | 29 | IDEAS DE JUEGOS (15/12) · N3: LISTAS DE DIBUJO PREPARADAS (FUERA LOS GRUPOS SIN NADA QUE DIBUJAR) |
@@ -537,7 +538,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `526_combinar_y_reaccionar.js` | 183 | COMBINAR Y REACCIONAR (v548; tanda 3 de los objetos)  ·  ?cmb=0 lo apaga |
 | `529_la_llegada.js` | 118 | LA LLEGADA (v551; análisis del 30/12, medida 1)  ·  ?llg=0 lo apaga |
 | `530_el_cordel.js` | 89 | EL CORDEL DE DOCE NUDOS (v552; análisis del 30/12, medidas 2 y 3)  ·  ?cor=0 lo apaga |
-| `531_hombros_y_calles.js` | 72 | LA IMAGEN DE CERCA (v554; análisis del 30/12, medida 5)  ·  ?img5=0 lo apaga |
+| `531_hombros_y_calles.js` | 75 | LA IMAGEN DE CERCA (v554; análisis del 30/12, medida 5)  ·  ?img5=0 lo apaga |
 | `532_prueba_con_gente.js` | 35 | PRUEBA CON GENTE (v554; análisis del 30/12, medida 4)  ·  solo con ?prueba=1 |
 | `533_imagen_pareja.js` | 113 | LA IMAGEN PAREJA (v555; las ocho propuestas de «la imagen es irregular»)  ·  ?img6=0 lo apaga |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |

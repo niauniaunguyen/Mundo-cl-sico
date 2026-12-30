@@ -112,20 +112,22 @@ if(typeof bpBytes==='function'){const f=bpBytes;bpBytes=async function(id){const
 // En r128 las texturas no tienen userData: lo que se sabe de cada una va en O5T {v: versión vista, o: la imagen grande si es un lienzo}.
 // Si alguien vuelve a pintar un lienzo ya reducido, se le devuelve el suyo y no se toca más.
 const O5T=new WeakMap();
-function o5Shrink(){if(!(typeof K8!=='undefined'&&k8On()))return;const seen=new Set();let n=0;
-  scene.traverse(o=>{if(!o.material)return;for(const m of(Array.isArray(o.material)?o.material:[o.material]))for(const k of['map','normalMap','roughnessMap','aoMap','emissiveMap']){const t=m[k];if(!t||seen.has(t))continue;seen.add(t);const im=t.image;let u=O5T.get(t);if(u&&u.fin){if(u.o&&u.v!==t.version){t.image=u.o;u.o=null;t.needsUpdate=true;}continue;}
+const O5J={};
+function o5Shrink(){if(!(typeof K8!=='undefined'&&k8On()))return;if(!O5J.L)O5J.seen=new Set();O5J.on=true;const seen=O5J.seen;let n=0;
+  const fin=escTrozos(O5J,o=>{if(!o.material)return;for(const m of(Array.isArray(o.material)?o.material:[o.material]))for(const k of['map','normalMap','roughnessMap','aoMap','emissiveMap']){const t=m[k];if(!t||seen.has(t))continue;seen.add(t);const im=t.image;let u=O5T.get(t);if(u&&u.fin){if(u.o&&u.v!==t.version){t.image=u.o;u.o=null;t.needsUpdate=true;}continue;}
     if(!im||t.isDataTexture||t.isVideoTexture||t.isCompressedTexture||!im.width||im.width*im.height<=1024*1024)continue;if(!u){O5T.set(t,{v:t.version});continue;}if(u.v!==t.version){u.v=t.version;continue;}
-    try{const c=document.createElement('canvas');c.width=Math.max(1,im.width>>1);c.height=Math.max(1,im.height>>1);c.getContext('2d').drawImage(im,0,0,c.width,c.height);t.image=c;t.needsUpdate=true;u.v=t.version;u.o=t.isCanvasTexture?im:null;u.fin=1;n++;}catch(e){u.fin=1;}}});
+    try{const c=document.createElement('canvas');c.width=Math.max(1,im.width>>1);c.height=Math.max(1,im.height>>1);c.getContext('2d').drawImage(im,0,0,c.width,c.height);t.image=c;t.needsUpdate=true;u.v=t.version;u.o=t.isCanvasTexture?im:null;u.fin=1;n++;}catch(e){u.fin=1;}}},1);if(fin){O5J.on=false;O5J.seen=null;}
   O9.shrunk=(O9.shrunk||0)+n;}
 // ---------------------------------------------------------------- O7 materiales
+const O7J={};
 const O7={done:false,map:new Map(),t:0};
 function o7Lambert(m){if(O7.map.has(m))return O7.map.get(m);if(!m.isMeshStandardMaterial||m.onBeforeCompile!==_oBC){O7.map.set(m,m);return m;}
   const n=new THREE.MeshLambertMaterial({color:m.color.clone(),map:m.map,emissive:m.emissive?m.emissive.clone():undefined,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest,side:m.side,vertexColors:m.vertexColors,skinning:m.skinning,fog:m.fog,depthWrite:m.depthWrite});
   n.name=m.name;n.userData.o7=m;O7.map.set(m,n);return n;}
 function o7Tick(dt){O7.t+=dt;if(ui!=='play')return;
-  if(!O7.done&&O7.t>3){O7.done=true;try{renderer.compile(scene,camera);}catch(e){}}
-  if(!(typeof K8!=='undefined'&&k8On())||O7.t<5)return;O7.t=3.01;
-  scene.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;const n=o7Lambert(o.material);if(n!==o.material)o.material=n;});
+  if(!O7.done&&O7.t>3){O7.done=true;try{compEscena();}catch(e){}}
+  if(!(typeof K8!=='undefined'&&k8On())||O7.t<5)return;
+  if(!escTrozos(O7J,o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;const n=o7Lambert(o.material);if(n!==o.material)o.material=n;},1.2))return;O7.t=3.01;   // (v567) a trozos: antes, los doce mil objetos de una vez cada dos segundos
   O7.map.forEach((b,a)=>{if(a!==b){b.color.copy(a.color);b.opacity=a.opacity;b.visible=a.visible;}});}   // K9: sin arreglo por entrada
 // ---------------------------------------------------------------- O8 sombras
 const O8={f:0};
@@ -148,4 +150,4 @@ function o10Tick(){if(!O10.on||typeof walkers==='undefined')return;const ground=
     const cx=e.cx+(e.o.position.x-e.px),cz=e.cz+(e.o.position.z-e.pz),d=Math.hypot(cx-px,cz-pz);e.occ=d>70&&o10Blocked(px,pz,cx,cz)&&Math.abs((e.o.position.y||0)-py)<5;}}
 // ---------------------------------------------------------------- bucle
 gfHook('259_optimizacion:147',function(dt){try{if(!state||ui==='start')return;impTick(dt);o3Tick();instTick(dt);o7Tick(dt);o8Tick();
-  O9.t+=dt;if(O9.t>0.25){O9.t=0;o10Tick();O9.s5=(O9.s5||0)+1;if(O9.s5%40===0)o5Shrink();}}catch(e){if(!O9.err){O9.err=1;console.warn('o9',e);}}});
+  O9.t+=dt;if(O9.t>0.25){O9.t=0;o10Tick();O9.s5=(O9.s5||0)+1;if(O9.s5%40===0)O5J.on=true;}if(O5J.on)o5Shrink();}catch(e){if(!O9.err){O9.err=1;console.warn('o9',e);}}});

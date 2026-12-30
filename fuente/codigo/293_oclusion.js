@@ -56,12 +56,14 @@ function oqReg(){let n=0,seen=0;const t0=performance.now();
   return n;}
 // lo que se mueve deja de tratarse (se le devuelve el dibujo)
 function oqCellCheck(C){const t0=C.items.length;let w=0;
-  for(const it of C.items){const t=it.top;if(!it.chunk&&(Math.abs(t.position.x-it.px)>0.01||Math.abs(t.position.y-it.py)>0.01||Math.abs(t.position.z-it.pz)>0.01||Math.abs(t.rotation.y-it.ry)>1e-4||(it.sig!==undefined&&Math.abs(oqSig(it.meshes)-it.sig)>0.05))){for(const m of it.meshes)lySet(m,2,false);OQ.items--;OQ.moved=(OQ.moved||0)+1;continue;}C.items[w++]=it;}
+  for(const it of C.items){const t=it.top;if(!it.chunk&&(Math.abs(t.position.x-it.px)>0.01||Math.abs(t.position.y-it.py)>0.01||Math.abs(t.position.z-it.pz)>0.01||Math.abs(t.rotation.y-it.ry)>1e-4||(it.sig!==undefined&&Math.abs(oqSig(it.meshes)-it.sig)>0.05))){for(const m of it.meshes)lySet(m,2,false);OQ.items--;OQ.moved=(OQ.moved||0)+1;if(it.o.__oqh)it.o.__oqh=0;continue;}C.items[w++]=it;}
   if(t0!==w){C.dirty=true;C.items.length=w;C.box.makeEmpty();for(const it of C.items)C.box.union(it.box);C.bv=(C.bv||0)+1;if(C.blk)C.blk.d=1;}}
 // lo que se mueve deja de tratarse: las celdas ocultas se revisan en cada imagen, el resto poco a poco
 function oqMovedCheck(){for(const C of OQ.hidL)oqCellCheck(C);const L=OQ.cl;if(!L.length)return;for(let c=0;c<120;c++){if(OQ.ti>=L.length)OQ.ti=0;oqCellCheck(L[OQ.ti++]);}}
-function oqShow(C){if(!C.hid)return;C.hid=false;C.neg=0;OQ.hidC--;OQ.hidL.delete(C);for(const it of C.items)for(const m of it.meshes)lySet(m,2,false);}
-function oqHide(C){if(C.hid)return;oqCellCheck(C);if(!C.items.length)return;C.hid=true;OQ.hidC++;OQ.hidL.add(C);for(const it of C.items)for(const m of it.meshes)lySet(m,2,true);}
+function oqShow(C){if(!C.hid)return;C.hid=false;C.neg=0;OQ.hidC--;OQ.hidL.delete(C);for(const it of C.items){if(it.o.__oqh)it.o.__oqh=0;for(const m of it.meshes)lySet(m,2,false);}}
+function oqHide(C){if(C.hid)return;oqCellCheck(C);if(!C.items.length)return;C.hid=true;OQ.hidC++;OQ.hidL.add(C);for(const it of C.items){for(const m of it.meshes)lySet(m,2,true);oqEntero(it);}}
+// (v567) si todo lo que se dibuja de un grupo suelto está tapado, 362 no baja a él (se apunta cuántos hijos tenía: si cambia, vuelve a mirarse)
+function oqEntero(it){const o=it.o;if(o.parent!==scene)return;if(it.ent===undefined||it.entN!==o.children.length){const S=new Set(it.meshes);let k=true;o.traverse(c=>{if(k&&(c.isMesh||c.isSprite||c.isPoints||c.isLine||c.isLight||c.isBone)&&!S.has(c))k=false;});it.ent=k;it.entN=o.children.length;}if(it.ent)o.__oqh=o.children.length+1;}
 function oqRegAll(){OQ.all=1;for(let i=0;i<3000;i++){const n0=OQ.items;oqReg();if(OQ.items===n0&&i>200)break;}OQ.all=0;return OQ.items;}   // para las pruebas
 function oqAll(on){OQ.on=on;if(!on)for(const C of OQ.cl)oqShow(C);}
 // la figura que se pregunta por cada celda: las cajas de cada grupo que contiene (más ajustado que una caja para toda la celda)

@@ -19,6 +19,7 @@ function pcsTick(){if(!pcsOn()||typeof camera==='undefined')return;const ch=scen
     o.traverseVisible(c=>{if(PCS.q.length>=12||!c.isMesh&&!c.isPoints&&!c.isLine&&!c.isSprite)return;const M=c.material;if(Array.isArray(M)?M.some(pcsNew):pcsNew(M))PCS.q.push(c);});}
   // compilar una
   if(++PCS.f%PCS.k||!PCS.q.length)return;const c=PCS.q.shift();const M=c.material;if(!c.parent||!(Array.isArray(M)?M.some(pcsNew):pcsNew(M)))return;
+  if(typeof PSC!=='undefined'&&PSC.ext&&!PSC.off&&typeof pscOne==='function'){pscOne(c);PCS.n++;return;}   // (v567) sin esperar a que termine
   const T=PCS.tmp,t0=performance.now(),p0=(renderer.info.programs||[]).length;
   try{T.fog=scene.fog;T.environment=scene.environment||null;T.children=pcsLights().concat([c]);renderer.compile(T,camera);}catch(e){if(!PCS.err)PCS.err=String(e&&e.message||e).slice(0,120);}
   finally{T.children=[];}

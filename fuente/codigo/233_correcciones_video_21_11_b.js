@@ -53,27 +53,28 @@ function v21Court(){let up=0;const soc=[],M=new THREE.Matrix4(),Q=new THREE.Quat
 function v21Sky(){if(V21B.done.sky||typeof SKY==='undefined')return;const F=SKY.fragmentShader,k='a*=smoothstep(-0.02,0.1,vp.y);';if(F.indexOf(k)<0)return;V21B.done.sky=1;
   SKY.fragmentShader=F.replace(k,k+'a*=1.0-smoothstep(0.8,0.95,vp.y);');SKY.needsUpdate=true;}
 // ---- D3: escarpes dentro de las ciudades y árboles en pendientes imposibles
-function v21CityCliffs(){const c=typeof g4Center==='function'?g4Center():{x:0,z:0},R=MODE==='roma'?1300:820,L=[],M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),V=new THREE.Vector3(),E=new THREE.Euler();
-  for(let x=c.x-R;x<c.x+R&&L.length<700;x+=7)for(let z=c.z-R;z<c.z+R&&L.length<700;z+=7){if(Math.hypot(x-c.x,z-c.z)>R)continue;const s=v21Slope(x,z);if(s<0.75)continue;
+function* v21CityCliffs(){const c=typeof g4Center==='function'?g4Center():{x:0,z:0},R=MODE==='roma'?1300:820,L=[],M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),V=new THREE.Vector3(),E=new THREE.Euler();
+  for(let x=c.x-R;x<c.x+R&&L.length<700;x+=7,yield)for(let z=c.z-R;z<c.z+R&&L.length<700;z+=7){if(Math.hypot(x-c.x,z-c.z)>R)continue;const s=v21Slope(x,z);if(s<0.75)continue;
     const j=g4R(x,z);if(j<0.35)continue;try{if(!isFree(x,z,1.5)||!isFree(x,z,2+j*2.5))continue;if(g4NearRoad(x,z))continue;}catch(e){}
     const a=Math.atan2(terrainH(x+2,z)-terrainH(x-2,z),terrainH(x,z+2)-terrainH(x,z-2));E.set(0,a+Math.PI,0);Q.setFromEuler(E);const sc=4+j*5;S.set(sc,sc*1.2,sc*0.8);M.compose(V.set(x,terrainH(x,z)-sc*0.35,z),Q,S);
     L.push({m:M.clone(),c:new THREE.Color().setHSL(MODE==='roma'?0.08:0.09,MODE==='roma'?0.22:0.12,0.5+j*0.12)});}
   return L;}
-function v21Trees(){if(V21B.done.trees)return;V21B.done.trees=1;const M=new THREE.Matrix4(),P=new THREE.Vector3(),Z=new THREE.Matrix4().makeScale(0,0,0);let n=0;
-  for(const c of CHUNKS){const im=c.im;if(!im.userData.veg)continue;let ch=false;for(let i=0;i<im.count;i++){im.getMatrixAt(i,M);P.setFromMatrixPosition(M);if(M.elements[0]===0&&M.elements[5]===0)continue;
+// (v567) estos retoques del principio van a trozos de 3 ms por imagen (V21B.job): de una vez eran cerca de un segundo parado al empezar a jugar
+function* v21Trees(){if(V21B.done.trees)return;V21B.done.trees=1;const M=new THREE.Matrix4(),P=new THREE.Vector3(),Z=new THREE.Matrix4().makeScale(0,0,0);let n=0;
+  for(const c of CHUNKS){const im=c.im;if(!im.userData.veg)continue;let ch=false;for(let i=0;i<im.count;i++){if((i&63)===63)yield;im.getMatrixAt(i,M);P.setFromMatrixPosition(M);if(M.elements[0]===0&&M.elements[5]===0)continue;
       if(v21Slope(P.x,P.z)>1.15){im.setMatrixAt(i,Z);ch=true;n++;}}if(ch)im.instanceMatrix.needsUpdate=true;}V21B.trees=n;}
 // ---- D4: rocas escaneadas para lo nuevo (escarpes, laderas, cuevas)
 // (v565) la roca no asoma por encima del borde del escarpe: desde arriba (la explanada de la Acrópolis) se veía por detrás, y son láminas
 // escaneadas, abiertas por esa cara: parecían tablones y esquirlas negras. Se baja hasta el punto más alto del suelo que tiene alrededor.
 function v21Below(G,P,S){if(!G.boundingBox)G.computeBoundingBox();let h=-1e9;for(let a=0;a<8;a++)for(const r of[5,11])h=Math.max(h,terrainH(P.x+Math.cos(a*0.785)*r,P.z+Math.sin(a*0.785)*r));
   const top=P.y+G.boundingBox.max.y*S.y;if(top>h-0.2){P.y-=top-h+0.2;V21B.low=(V21B.low||0)+1;}}
-function v21RockMesh(items,names,isCliff){if(!items.length||!RK.tpl)return 0;const N=names.filter(k=>RK.tpl[k]);if(!N.length)return 0;const per={};
+function* v21RockMesh(items,names,isCliff){if(!items.length||!RK.tpl)return 0;const N=names.filter(k=>RK.tpl[k]);if(!N.length)return 0;const per={};
   const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3();
-  items.forEach((it,i)=>{const k=N[i%N.length],T=RK.tpl[k];it.m.decompose(P,Q,S);const k2=1/(T.max||1);S.multiplyScalar(k2*(isCliff?1.6:1.4));if(isCliff)v21Below(T.g,P,S);M.compose(P,Q,S);(per[k]||(per[k]=[])).push({m:M.clone(),c:it.c||new THREE.Color().setHSL(MODE==='roma'?0.08:0.09,MODE==='roma'?0.2:0.1,0.62+hash(P.x,P.z)*0.12)});   /* sin color, la instancia salía negra (23/11) */});
-  for(const k in per)chunked(RK.tpl[k].g,RK.tpl[k].m,per[k],{shadow:true,receive:true});return items.length;}
-function v21Rocks(){if(V21B.done.rocks)return;if(typeof RK==='undefined')return;if(!RK.tpl){try{rkLoad();}catch(e){}return;}V21B.done.rocks=1;
-  const cl=(typeof G4!=='undefined'&&G4.cliffL)||[],rk=(typeof G4!=='undefined'&&G4.rockL)||[],city=v21CityCliffs();
-  V21B.rocks={laderas:v21RockMesh(rk,RK_PENA.concat(RK_PIEDRA),false),escarpes:v21RockMesh(cl.concat(city),RK_CLIFF.concat(RK_PARED),true),ciudad:city.length};
+  let i=-1;for(const it of items){i++;if((i&15)===15)yield;const k=N[i%N.length],T=RK.tpl[k];it.m.decompose(P,Q,S);const k2=1/(T.max||1);S.multiplyScalar(k2*(isCliff?1.6:1.4));if(isCliff)v21Below(T.g,P,S);M.compose(P,Q,S);(per[k]||(per[k]=[])).push({m:M.clone(),c:it.c||new THREE.Color().setHSL(MODE==='roma'?0.08:0.09,MODE==='roma'?0.2:0.1,0.62+hash(P.x,P.z)*0.12)});   /* sin color, la instancia salía negra (23/11) */}
+  for(const k in per){chunked(RK.tpl[k].g,RK.tpl[k].m,per[k],{shadow:true,receive:true});yield;}return items.length;}
+function* v21Rocks(){if(V21B.done.rocks)return;if(typeof RK==='undefined')return;if(!RK.tpl){try{rkLoad();}catch(e){}return;}V21B.done.rocks=1;
+  const cl=(typeof G4!=='undefined'&&G4.cliffL)||[],rk=(typeof G4!=='undefined'&&G4.rockL)||[],city=yield* v21CityCliffs();
+  V21B.rocks={laderas:yield* v21RockMesh(rk,RK_PENA.concat(RK_PIEDRA),false),escarpes:yield* v21RockMesh(cl.concat(city),RK_CLIFF.concat(RK_PARED),true),ciudad:city.length};
   for(const d of V21B.cave)v21CaveSwap(d);}
 {const f=int2Door;int2Door=function(o){const r=f.apply(this,arguments);try{if(o&&o.cave&&o.g){V21B.cave.push(o);if(V21B.done.rocks)v21CaveSwap(o);}}catch(e){}return r;};}
 function v21CaveSwap(o){if(o.v21||!RK.tpl||!o.g)return;o.v21=1;const g=o.g;for(const ch of g.children.slice())if(ch.isMesh&&ch.geometry&&ch.geometry.type==='DodecahedronGeometry')g.remove(ch);
@@ -84,7 +85,8 @@ function v21CaveSwap(o){if(o.v21||!RK.tpl||!o.g)return;o.v21=1;const g=o.g;for(c
 {const f=bpKind;bpKind=function(c){if(c&&c.scale&&c.scale<0.6&&c.scale>=0.36&&!c.statue&&!c.stKind){const r=f(Object.assign({},c,{scale:0.6}));if(r)return r;}return f(c);};}
 {const f=bpMake;bpMake=function(k,c){const g=f.apply(this,arguments);try{if(g&&c&&c.scale&&c.scale<0.45&&c.scale>=0.36){g.scale.multiplyScalar(c.scale/0.45);g.userData.young=1;try{BP_YOUNG.add(g);}catch(e){}}}catch(e){}return g;};}
 // ---- arranque
-gfHook('233_correcciones_video_2:83',function(dt){try{if(state&&ui==='play'){V21B.t=(V21B.t||0)+dt;if(V21B.t>1.5){V21B.t=0;v21Sky();if(typeof G4!=='undefined'&&G4.built){v21Houses();v21Trees();v21Rocks();if(V21B.ch.some(h=>!h.ok))v21Court();}}}}catch(e){console.warn('v21b',e);}});
+gfHook('233_correcciones_video_2:83',function(dt){try{if(V21B.job){const t0=performance.now();try{do{if(V21B.job.next().done){V21B.job=null;break;}}while(performance.now()-t0<3);}catch(e){V21B.job=null;console.warn('v21b',e);}return;}
+  if(state&&ui==='play'){V21B.t=(V21B.t||0)+dt;if(V21B.t>1.5){V21B.t=0;v21Sky();if(typeof G4!=='undefined'&&G4.built){v21Houses();if(!V21B.done.trees||!V21B.done.rocks)V21B.job=(function*(){yield* v21Trees();yield* v21Rocks();})();if(V21B.ch.some(h=>!h.ok))v21Court();}}}}catch(e){console.warn('v21b',e);}});
 // ---- D3 (Roma): el Clivus Capitolinus, la cuesta del Foro al Capitolio. Chocaba con la esquina del podio del templo de Saturno y,
 // pasado el templo, el suelo allanado del Foro cortaba la rampa y dejaba una pared de 14 m («medio camino, medio pared»).
 // El primer tramo pasa ahora junto al podio (por el sur) y la rampa manda sobre el allanado en todo su recorrido.

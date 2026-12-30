@@ -94,4 +94,4 @@ function k9ReportOpen(){const t=k9Report();try{navigator.clipboard.writeText(t);
   k9Bench(dt);k9LiteRes(dt);
   K9.t+=dt;if(K9.t>2){K9.t=0;k9Apply(false);k9LiteScan();}}catch(e){if(!K9.err){K9.err=1;console.warn('k9',e);}}return r;};}
 // 9. todos los sombreadores de la escena, compilados de una vez a los 3 s (en vez de un tirón cada vez que aparece uno nuevo)
-{const f=gfTick;let t=0;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'&&!K9.comp){t+=dt;if(t>3){K9.comp=1;renderer.compile(scene,camera);}}}catch(e){}return r;};}
+{const f=gfTick;let t=0;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'&&!K9.comp){t+=dt;if(t>3){K9.comp=1;compEscena();}}}catch(e){}return r;};}

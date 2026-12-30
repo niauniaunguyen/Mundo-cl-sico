@@ -14,7 +14,7 @@ gfHook('394_precalentar',function(){if(PCL.off)return;try{const now=performance.
   PCL.on=pclCalm()||now<PCL.jump;if(!PCL.on)return;PCL.frames++;
   if(typeof FF!=='undefined')FF.per=60;
   if(typeof MG6!=='undefined'&&MG6.q.length&&typeof mg6Zona==='function'&&mg6Zona())mglWork(PCL.mg);
-  else if(PCL.comp&&(typeof MG6==='undefined'||!MG6.q.length)){PCL.comp=0;const t0=performance.now();renderer.compile(scene,camera);PCL.compMs=Math.round(performance.now()-t0);PCL.nComp++;}
+  else if(PCL.comp&&(typeof MG6==='undefined'||!MG6.q.length)){PCL.comp=0;const t0=performance.now();compEscena();PCL.compMs=Math.round(performance.now()-t0);PCL.nComp++;}
 }catch(e){if(!PCL.err)PCL.err=String(e&&e.message||e).slice(0,120);}});
 function pclReport(){return 'Precalentar: '+(PCL.off?'no':'sí')+' · saltos '+PCL.jumps+' · imágenes con más tiempo '+PCL.frames+' · sombreadores compilados de una vez '+PCL.nComp+' ('+PCL.compMs+' ms la última)'+(PCL.err?' · error: '+PCL.err:'');}
 function wlodReport(){try{return 'Paseantes (J7-J8): media distancia a medio ritmo '+(WLOD.j7?'sí (desde '+Math.round(Math.sqrt(WLOD.mid2))+' m)':'no')+' · paso fijo a '+WLOD.hz+' por segundo con interpolación '+(WLOD.j8?'sí':'no');}catch(e){return '';}}

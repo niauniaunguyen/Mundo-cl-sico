@@ -19,3 +19,5 @@ function gfHook(name,fn){GFH.L.push({name,fn,tot:0,n:0,err:0});if(!GFH.inst&&typ
 function gfHooksRun(dt){const P=GFH.prof;GFH.frames++;for(const H of GFH.L){const t0=P?performance.now():0;try{H.fn(dt);}catch(e){if(!H.err++)console.warn('gancho '+H.name,e);}if(P){H.tot+=performance.now()-t0;H.n++;}}}
 function gfHookReport(){if(!GFH.prof){GFH.prof=true;return 'Ganchos: '+GFH.L.length+' registrados; medición activada, vuelve a pedir el informe en unos segundos.';}
   return 'Ganchos: '+GFH.L.length+' · '+GFH.L.slice().sort((a,b)=>b.tot-a.tot).slice(0,10).map(H=>H.name+' '+(H.n?(H.tot/H.n).toFixed(3):'-')+' ms'+(H.err?' ✗'+H.err:'')).join(' · ');}
+// (v567) recorrer toda la escena a trozos: cada llamada avanza ms milisegundos y devuelve true cuando ha pasado por todo. T guarda por dónde va.
+function escTrozos(T,fn,ms){const L=T.L||(T.i=0,T.L=scene.children.slice()),t0=performance.now();while(T.i<L.length){const o=L[T.i++];if(o.parent===scene)o.traverse(fn);if((T.i&15)===0&&performance.now()-t0>ms)return false;}T.L=null;return true;}

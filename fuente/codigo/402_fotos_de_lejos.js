@@ -78,7 +78,7 @@ gfHook('402_fotos_de_lejos',function(dt){try{
   // el sol se ha movido: fotos nuevas
   FDL.tv+=dt;if(FDL.tv>2){FDL.tv=0;try{const s=FDL.v.copy(sun.position).sub(sun.target.position).normalize();if(FDL.sd.lengthSq()===0||s.angleTo(FDL.sd)>0.17){FDL.sd.copy(s);for(const E of FDL.ent.values())if(E.baked&&FDL.q.indexOf(E)<0)FDL.q.push(E);}}catch(e){}}
   // una pieza por imagen
-  if(FDL.q.length){const E=FDL.q.shift();if(FDL.ent.get(E.o)===E&&E.o.parent){fdlLights();const was=E.baked;fdlBake(E);if(!was)lySet(E.o,16,true);}}
+  if(FDL.q.length){const E=FDL.q.shift();if(FDL.ent.get(E.o)===E&&E.o.parent){fdlLights();if(!svePieza(FDL.bs,FDL.cam,E.o))FDL.q.push(E);else{const was=E.baked;fdlBake(E);if(!was)lySet(E.o,16,true);}}}
   FDL.t+=dt;if(FDL.t>0.5){FDL.t=0;fdlCheck();fdlScan();}
   fdlDraw();
 }catch(e){if(!FDL.err)FDL.err=String(e&&e.message||e).slice(0,120);FDL.off=true;try{fdlDropAll();}catch(x){}}});

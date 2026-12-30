@@ -35,16 +35,17 @@ function imcTex(){if(IMC_TX)return IMC_TX;const c=document.createElement('canvas
   for(let i=0;i<900;i++){const a=r()*TAU,d=Math.pow(r(),0.7)*104,s=3+r()*15*(1-d/125),k=0.1*(1-d/118);x.fillStyle='rgba(74,56,34,'+k.toFixed(3)+')';x.beginPath();x.ellipse(128+Math.cos(a)*d,128+Math.sin(a)*d,s,s*(0.4+r()*0.5),r()*3,0,TAU);x.fill();}
   for(let i=0;i<150;i++){const a=r()*TAU,d=r()*108;x.fillStyle=r()<0.5?'rgba(235,218,180,.35)':'rgba(60,46,30,.4)';x.beginPath();x.arc(128+Math.cos(a)*d,128+Math.sin(a)*d,0.6+r()*1.5,0,TAU);x.fill();}
   const t=new THREE.CanvasTexture(c);t.anisotropy=4;return IMC_TX=t;}
-function imcMonta(S){const[id,cx,cz,R]=S,r=imcR(Math.abs(Math.round(cx*3+cz*7))+1),g=new THREE.Group();let n=0;
+// (v567) por trozos: el informe del mini-PC daba casi medio segundo de una vez al acercarse a un sitio
+function* imcMonta(S){const[id,cx,cz,R]=S,r=imcR(Math.abs(Math.round(cx*3+cz*7))+1),g=new THREE.Group();let n=0;
   // manchas pegadas al suelo (siguen el terreno con una rejilla de 4 x 4)
   const pos=[],uv=[],ix=[];const man=(x,z,w,l,a)=>{const N=4,b=pos.length/3,ys=[];for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){const u=i/N-0.5,v=j/N-0.5,X=x+Math.cos(a)*u*w+Math.sin(a)*v*l,Z=z-Math.sin(a)*u*w+Math.cos(a)*v*l,y=floorAt(X,Z);ys.push(y);pos.push(X,y+0.035,Z);uv.push(i/N,j/N);}
       if(Math.max(...ys)-Math.min(...ys)>1.1){pos.length=b*3;uv.length=b*2;return;}for(let i=0;i<N;i++)for(let j=0;j<N;j++){const q=b+i*(N+1)+j;ix.push(q,q+1,q+N+1,q+1,q+N+2,q+N+1);}n++;};
-  for(let i=0;i<26;i++){const a=r()*TAU,d=Math.sqrt(r())*R,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;if(isFree(x,z,0.4))man(x,z,2.5+r()*4.5,2+r()*4,r()*3);}
+  for(let i=0;i<26;i++){const a=r()*TAU,d=Math.sqrt(r())*R,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;if(isFree(x,z,0.4))man(x,z,2.5+r()*4.5,2+r()*4,r()*3);yield;}
   if(ix.length){const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G.setIndex(ix);G.computeVertexNormals();
     const m=new THREE.Mesh(G,new THREE.MeshLambertMaterial({map:imcTex(),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.renderOrder=1;m.receiveShadow=true;g.add(m);}
   // piedras, matas y tiestos: junto a los muros sobre todo (donde un paso más allá ya no se puede andar)
   const it={pi:[],ma:[],ti:[]},M=new THREE.Matrix4(),E=new THREE.Euler(),q=new THREE.Quaternion(),p=new THREE.Vector3(),s=new THREE.Vector3();
-  for(let i=0;i<560&&it.pi.length+it.ma.length<190;i++){const a=r()*TAU,d=Math.sqrt(r())*R,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;if(d<2.5||!isFree(x,z,0.3))continue;const b=r()*TAU,mu=[0,1.57,3.14,4.71].some(k=>!isFree(x+Math.cos(b+k)*0.9,z+Math.sin(b+k)*0.9,0.25));if(!mu&&r()>0.2)continue;
+  for(let i=0;i<560&&it.pi.length+it.ma.length<190;i++){if((i&3)===3)yield;const a=r()*TAU,d=Math.sqrt(r())*R,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;if(d<2.5||!isFree(x,z,0.3))continue;const b=r()*TAU,mu=[0,1.57,3.14,4.71].some(k=>!isFree(x+Math.cos(b+k)*0.9,z+Math.sin(b+k)*0.9,0.25));if(!mu&&r()>0.2)continue;
     const y=floorAt(x,z),k=r(),t=k<(MODE==='tebas'?0.72:0.5)?'pi':k<0.93?'ma':'ti',e=t==='pi'?0.03+r()*r()*0.13:t==='ma'?0.16+r()*0.24:0.06+r()*0.06;
     p.set(x,y+(t==='pi'?e*0.25:0),z);q.setFromEuler(E.set(t==='ma'?0:r()*3,r()*6,t==='ma'?0:r()*3));s.set(e*(1+r()*0.6),e*(t==='pi'?0.65:1),e);it[t].push([M.compose(p,q,s).clone(),r()]);}
   const mata=()=>{const P=[],N=11,rr=imcR(3);for(let i=0;i<N;i++){const a=i/N*TAU+rr(),l=0.55+rr()*0.5,w=0.08,o=0.3+rr()*0.4,c=Math.cos(a),d=Math.sin(a);P.push(-d*w,0,c*w,d*w,0,-c*w,c*o,l,d*o,d*w,0,-c*w,-d*w,0,c*w,c*o,l,d*o);}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));const nn=[];for(let i=0;i<P.length/3;i++)nn.push(0,1,0);G.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3));return G;};
@@ -66,6 +67,8 @@ function imcMat(tex,esc){const m=new THREE.MeshLambertMaterial({color:'#ffffff'}
     sh.fragmentShader='uniform sampler2D imT;varying vec3 imP;varying vec3 imN;\n'+sh.fragmentShader.replace('#include <map_fragment>','vec3 imA=abs(imN);float imU=dot(imP.xz,normalize(vec2(imN.z,-imN.x)+vec2(1e-5)));vec4 imC=imA.y>0.7?texture2D(imT,imP.xz*'+esc.toFixed(3)+'):texture2D(imT,vec2(imU*'+esc.toFixed(3)+',imP.y*'+(esc*2).toFixed(3)+'));diffuseColor.rgb*=pow(imC.rgb,vec3(0.85));');};
   m.customProgramCacheKey=()=>'imc'+esc;return m;}
 if(IMC.on&&typeof buildWalls==='function'&&MODE!=='tebas'){const f=buildWalls;buildWalls=function(){const n0=scene.children.length,r=f.apply(this,arguments);try{const L=scene.children.slice(n0).filter(o=>o.isInstancedMesh);if(L.length>=3&&MODE!=='roma'){const pi=imcMat(imcMuro('pi'),0.16),ad=imcMat(imcMuro('ad'),0.16);L[0].material=pi;L[1].material=ad;L[2].material=ad;}}catch(e){imcErr('muralla',e);}return r;};}
-if(IMC.on){let t=0;gfHook('531_hombros_y_calles',function(dt){if(!state||ui==='start')return;t+=dt;if(t<0.7)return;t=0;try{if(!IMC.S.length||IMC.M!==MODE){IMC.M=MODE;IMC.S=imcSitios();}
-  for(const S of IMC.S){const d=Math.hypot(S[1]-player.x,S[2]-player.z);if(!S.g){if(d<140&&!(ACX.act&&S[0]!=='inicio')){S.g=imcMonta(S);return;}}else S.g.visible=d<200;}}catch(e){imcErr('suelo',e);}});}
+if(IMC.on){let t=0;gfHook('531_hombros_y_calles',function(dt){if(!state||ui==='start')return;
+  if(IMC.job){try{const t0=performance.now();do{const q=IMC.job.next();if(q.done){IMC.jS.g=q.value;IMC.job=null;break;}}while(performance.now()-t0<1.5);}catch(e){IMC.job=null;IMC.jS.g=new THREE.Group();imcErr('suelo',e);}return;}
+  t+=dt;if(t<0.7)return;t=0;try{if(!IMC.S.length||IMC.M!==MODE){IMC.M=MODE;IMC.S=imcSitios();}
+  for(const S of IMC.S){const d=Math.hypot(S[1]-player.x,S[2]-player.z);if(!S.g){if(d<140&&!(ACX.act&&S[0]!=='inicio')){IMC.jS=S;IMC.job=imcMonta(S);return;}}else S.g.visible=d<200;}}catch(e){imcErr('suelo',e);}});}
 function imcReport(){return 'Imagen de cerca: '+(IMC.on?(IMC.h?'hombros sí':'hombros no')+' · sitios '+IMC.S.filter(s=>s.g).map(s=>s[0]).join(',')+' · '+IMC.n+' piezas'+(IMC.err?' · error: '+IMC.err:''):'apagada (?img5=0)');}

@@ -3355,6 +3355,16 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v567 (30/12) — Fluidez al moverse, sin parones al compilar y acuarela más fina
+Con el informe 30 del mini-PC (nivel bajo, limitado por el procesador):
+- **Parones** (buceo 4,5 s, Egina 5,4 s): módulo nuevo `357b_sin_esperar_a_la_grafica.js` (prefijo SVE, `?sve=0`). Lo que pide un sombreador que la tarjeta aún no ha terminado no se dibuja todavía, o sigue con el anterior; máximo 6 s. El cielo y el terreno esperan si no tienen ninguno. Necesita KHR_parallel_shader_compile. **Ojo**: tras cortar a three.js a mitad hay que poner `__version=-1` en las propiedades del material; si no, no vuelve a pedir el sombreador (todo negro). Para probarlo sin una tarjeta lenta: simular 1,2 s por programa parcheando `getProgramParameter`.
+- `compEscena()` sustituye a los cuatro `renderer.compile(scene,camera)` (259, 274, 341, 394): lo hace la cola de 420. 402 (fotos de lejos) y 339 (hojas de figuras) esperan por turnos; 339 hace una postura por imagen y reutiliza la máscara.
+- **Moverse**: el trabajo de golpe pasa a trozos por imagen: 531 (montar los hombros), 259 (repasos de toda la escena), 181 (horneado y repaso de materiales), 156 (hierba; escondida a más de 70 m de altura), 233 (árboles y rocas del principio). 002 `resolve` sin crear conjuntos (mismo resultado).
+- **Lo que recorre three.js**: 362 aparta a la gente fuera de la vista (esfera por persona) y los grupos que 293 ya sabe tapados (`__oqh`). `?mr=0` lo apaga.
+- **Gente**: en el nivel bajo, las figuras de piezas pasan a una sola malla desde 10 m (antes 22).
+- **Acuarela** (515): la anchura de la línea se multiplicaba por la escala en vez de dividirse; a baja resolución salía casi el triple de gruesa y tapaba a la gente. Si un píxel ya es más ancho que el trazo pedido, se aclara la tinta.
+- Medido a la vez con v566, misma máquina y nivel bajo: trabajo por imagen corriendo 64,9 → 57,4 ms y en Pegaso 61,3 → 46,9; peor imagen 980 → 389 y 971 → 542. Falta medirlo en el mini-PC. La meta de 250 llamadas en el Ágora **no** se ha alcanzado.
+
 ## v566 (30/12) — El suelo negro con manchas claras
 
 Salió en otra foto del usuario, volando a 250 m durante la prueba de rendimiento. `x3Wet` (217) seca el suelo según las horas desde la última lluvia (`X3.wetH`). Si el reloj volvía atrás (la prueba cambia la hora; también al cargar otra partida), salía un número negativo, la humedad pasaba de 1 y el terreno se multiplicaba por casi cero: negro, con los charcos como manchas claras. Ahora, si la última lluvia queda en el futuro, el suelo se da por seco. No cambia los FPS: el sombreado hace el mismo trabajo.

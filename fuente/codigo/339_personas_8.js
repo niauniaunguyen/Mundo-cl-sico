@@ -154,23 +154,27 @@ if(typeof impTick==='function'){const f=impTick;impTick=function(dt){try{if(type
       if(d>=D0&&d<D&&!w.home&&!w.occ&&g.visible&&g.userData.bp1&&IMB.tex[g.userData.bp.kind]){const k=(d-D0)/4;w.imp=true;w.imbF=k;g.userData.p8F=1-k;n++;}
       else{w.imbF=1;if(g.userData.p8F!==undefined&&g.userData.p8F!==1)g.userData.p8F=1;}}P8.fadeN=n;}}catch(e){}return f.apply(this,arguments);};}
 // ---------- 10 b. hojas de figura lejana para las variantes, renderizadas aquí a partir de su modelo
-function p8Bake(v){const base=PJV_BASE[v];if(!BP1.tpl[v]||P8.bake[v])return false;P8.bake[v]='…';
-  let g=null,rt=null;const old={rt:renderer.getRenderTarget(),ac:renderer.autoClear,cc:renderer.getClearColor(new THREE.Color()).clone(),ca:renderer.getClearAlpha()};
+// (v567) una postura por imagen (16 dibujos pequeños) y no las siete de una vez: eran 150-250 ms de tirón por cada tipo de persona, justo al empezar
+function p8Bake(v){const G=p8BakeG(v);for(;;){const r=G.next();if(r.done)return r.value;}}
+function* p8BakeG(v){const base=PJV_BASE[v];if(!BP1.tpl[v]||P8.bake[v])return false;P8.bake[v]='…';
+  let g=null,rt=null,old=null;const pon=()=>{old={rt:renderer.getRenderTarget(),ac:renderer.autoClear,cc:renderer.getClearColor(new THREE.Color()).clone(),ca:renderer.getClearAlpha()};renderer.autoClear=false;renderer.setClearColor(0x000000,0);},
+    quita=()=>{if(!old)return;renderer.setRenderTarget(old.rt);renderer.autoClear=old.ac;renderer.setClearColor(old.cc,old.ca);old=null;};pon();
   try{BP1.on++;try{g=bp1Make(v,{});}finally{BP1.on--;}if(!g)return false;const me=g.userData.bp1.me,B=g.userData.bp,base0=me.material;
     const col=p8Clone(base0);const f0=col.onBeforeCompile;col.onBeforeCompile=function(sh,r){f0.call(this,sh,r);sh.fragmentShader=sh.fragmentShader.replace('#include <encodings_fragment>','#include <encodings_fragment>\ngl_FragColor.rgb=pow(max(gl_FragColor.rgb,0.0),vec3(0.4545));');};col.customProgramCacheKey=()=>'bp1p8bake';
-    const msk=new THREE.MeshBasicMaterial({skinning:true,vertexColors:true});msk.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=vec3(vColor.r>0.75?1.0:(vColor.r>0.25?0.6:0.0));');};msk.customProgramCacheKey=()=>'p8mask';
+    const msk=P8.msk||(P8.msk=new THREE.MeshBasicMaterial({skinning:true,vertexColors:true}));msk.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=vec3(vColor.r>0.75?1.0:(vColor.r>0.25?0.6:0.0));');};msk.customProgramCacheKey=()=>'p8mask';
     const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xffffff,0.62));const dl=new THREE.DirectionalLight(0xfff4e6,0.72);dl.position.set(0.4,1,0.7);sc.add(dl);sc.add(g);
     const cw=64,ch=128;rt=new THREE.WebGLRenderTarget(cw*16,ch*7,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,generateMipmaps:false});
-    const cam=new THREE.OrthographicCamera(-0.5,0.5,1,-1,0.1,10);renderer.autoClear=false;renderer.setClearColor(0x000000,0);rt.scissorTest=true;
+    const cam=new THREE.OrthographicCamera(-0.5,0.5,1,-1,0.1,10);rt.scissorTest=true;
+    for(const t of[msk,col]){me.material=t;const W=sveEspera(sc,cam);while(!W.next().done){quita();yield;pon();}}
     rt.viewport.set(0,0,cw*16,ch*7);rt.scissor.set(0,0,cw*16,ch*7);renderer.setRenderTarget(rt);renderer.clear(true,true,true);
-    for(let row=0;row<7;row++){if(row<6){B.walk.setEffectiveWeight(1);B.idle.setEffectiveWeight(0);B.walk.time=row/6*B.walk.getClip().duration;}else{B.walk.setEffectiveWeight(0);B.idle.setEffectiveWeight(1);B.idle.time=0;}B.mix.update(0);g.updateMatrixWorld(true);
+    for(let row=0;row<7;row++){if(row){quita();yield;pon();}if(row<6){B.walk.setEffectiveWeight(1);B.idle.setEffectiveWeight(0);B.walk.time=row/6*B.walk.getClip().duration;}else{B.walk.setEffectiveWeight(0);B.idle.setEffectiveWeight(1);B.idle.time=0;}B.mix.update(0);g.updateMatrixWorld(true);
       for(let ai=0;ai<8;ai++){const th=-ai*Math.PI/4;cam.position.set(Math.sin(th)*3,0.95,Math.cos(th)*3);cam.lookAt(0,0.95,0);cam.updateMatrixWorld();
         for(const pass of[0,1]){me.material=pass?msk:col;const x=(ai+pass*8)*cw,y=(6-row)*ch;rt.viewport.set(x,y,cw,ch);rt.scissor.set(x,y,cw,ch);renderer.setRenderTarget(rt);renderer.clear(true,true,true);renderer.render(sc,cam);}}}
     rt.scissorTest=false;rt.texture.generateMipmaps=true;rt.texture.minFilter=THREE.LinearMipmapLinearFilter;rt.viewport.set(0,0,cw*16,ch*7);renderer.setRenderTarget(rt);renderer.render(new THREE.Scene(),cam);
-    me.material=base0;col.dispose();msk.dispose();sc.remove(g);
+    me.material=base0;if(P8.colV)col.dispose();else P8.colV=col;   /* la máscara y el primero se guardan: así los demás tipos no vuelven a compilar lo mismo */sc.remove(g);
     IMB.tex[v]=rt.texture;if(IMB.mesh[v])IMB.mesh[v].material.uniforms.map.value=rt.texture;P8.bake[v]=rt;return true;
   }catch(e){P8.bake[v]='error';if(!P8.err++)console.warn('p8 bake',e);try{if(rt)rt.dispose();}catch(_){}return false;}
-  finally{renderer.setRenderTarget(old.rt);renderer.autoClear=old.ac;renderer.setClearColor(old.cc,old.ca);}}
-let P8_BT=0;gfHook('339_personas_8:bake',function(dt){P8_BT+=dt;if(P8_BT<2)return;P8_BT=0;try{if(!state||ui==='start'||typeof PJV==='undefined'||!PJV[MODE])return;for(const b in PJV[MODE])for(const[v]of PJV[MODE][b]){if(!P8.bake[v]&&BP1.tpl[v]&&IMB.tex[PJV_BASE[v]]){p8Bake(v);return;}}}catch(e){}});
+  finally{quita();}}
+let P8_BT=0;gfHook('339_personas_8:bake',function(dt){if(P8.job){try{if(P8.job.next().done)P8.job=null;}catch(e){P8.job=null;}return;}P8_BT+=dt;if(P8_BT<2)return;P8_BT=0;try{if(!state||ui==='start'||typeof PJV==='undefined'||!PJV[MODE])return;for(const b in PJV[MODE])for(const[v]of PJV[MODE][b]){if(!P8.bake[v]&&BP1.tpl[v]&&IMB.tex[PJV_BASE[v]]){P8.job=p8BakeG(v);return;}}}catch(e){}});
 function p8Report(){const b=Object.keys(P8.bake).filter(k=>P8.bake[k]&&P8.bake[k].isWebGLRenderTarget);
   return 'Personas 8: '+P8.reg+' figuras · niños '+P8.kids+' (cambiadas '+P8.swap+') · objetos '+Object.entries(P8.acc).map(([k,n])=>k+' '+n).join(', ')+' · clavus '+P8_CLAV.size+' · miradas '+P8.glance.length+(PVV.talk?' + quien habla':'')+' · pies '+P8.ik+' · fundido '+P8.fadeN+' · hojas lejanas '+(b.join(', ')||'-');}

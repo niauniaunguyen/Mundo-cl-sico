@@ -49,7 +49,7 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     ' else{dn+=clamp((L(k0)-L(h)-.025)*2.2,0.,.30)*(1.-smoothstep(25.,120.,z));dn+=.34*m1*(1.-.6*far)+.20*m2+.11*bd;dn=max(dn*(1.-.12*far),.26*far)+far*(1.-no)*clamp((.80-l)*1.7,0.,.45);ink=mix(ink,vec3(.42,.55,.74),far*.40);}',
     ' vec3 o=pp*mix(vec3(1.),ink,clamp(dn*1.2,0.,1.))*(1.-.15*dn*g);o=mix(o,pp*ink*.5,clamp(dn-.74,0.,1.));',
     // la tinta: gruesa cerca, fina lejos, firme siempre; dentro de las figuras, un trazo más suave donde cambia el color
-    ' float w=max(1.,mix(2.1,1.05,smoothstep(5.,80.,z))*e*px.y*R.y),t=.5*(lin(u+.5*px,w,.030,iz(u+.5*px))+lin(u-.5*px,w,.030,iz(u-.5*px)));t=min(1.,t*1.35)*(.88+.24*texture2D(tN,s/300.).b)*(1.-.22*far);',
+    ' float w0=mix(2.1,1.05,smoothstep(5.,80.,z))*e/(px.y*R.y),w=max(1.,w0),t=.5*(lin(u+.5*px,w,.030,iz(u+.5*px))+lin(u-.5*px,w,.030,iz(u-.5*px)));t=min(1.,t*1.35)*(.88+.24*texture2D(tN,s/300.).b)*(1.-.22*far)*mix(1.,min(1.,w0),.55);',   // (v567) si ni un píxel es tan fino como pide el trazo, se aclara la tinta en vez de engordar la línea
     ' if(!sky)t=max(t,smoothstep(.45,1.,bd)*.34*(1.-smoothstep(8.,40.,z)));t*=mh(u,w);o=mix(o,mix(vec3(.17,.105,.085),vec3(.07,.07,.13),no),clamp(t,0.,.96));',
     ' vec2 b=min(v,1.-v)*R/e;float br=smoothstep(2.,20.,min(b.x,b.y)+26.*(texture2D(tN,s/520.).r-.5));gl_FragColor=vec4(mix(pp,o,br),1.);}'].join('\n')},o));
   // ---- los tres pases de la ligera. El final sale del mismo texto que el completo: solo cambian de dónde se leen la línea y los ruidos
@@ -70,7 +70,7 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     c('vec2 j=(texture2D(tN,s/420.).ba-.5)*3.2*e/R,u=v+j;','vec4 n4=texture2D(tN,s/420.);vec2 j=(n4.ba-.5)*3.2*e/R,u=v+j;vec2 a4=.62*px,b4=vec2(a4.x,-a4.y),In=.25*(texture2D(tI,u+a4).rg+texture2D(tI,u-a4).rg+texture2D(tI,u+b4).rg+texture2D(tI,u-b4).rg);');
     c('t*=mh(u,w);','');f=f.replace(/float mh\(.*\n/,'');
     f=f.replace(/ vec3 K2=.*?float bd=[^;]*;/,' float bd=In.g;');
-    f=f.replace(/ float w=max\(1\..*?t=min\(1\.,t\*1\.35\)/,' float t=smoothstep(.20,.62,In.r)*mix(1.,.74,smoothstep(20.,140.,z))');
+    f=f.replace(/ float w0=mix.*?t=min\(1\.,t\*1\.35\)/,' float w0=mix(2.1,1.05,smoothstep(5.,80.,z))*e/(px.y*R.y),t=smoothstep(.20,.62,In.r)*mix(1.,.74,smoothstep(20.,140.,z))');
     c('texture2D(tN,s/300.).b','n4.b');c('texture2D(tN,s/520.).r','n4.r');
     EAQ.mg=new THREE.ShaderMaterial(Object.assign({uniforms:Object.assign({tI:{value:null}},U),fragmentShader:f},o));}
   const mk=m=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m),s=new THREE.Scene();q.frustumCulled=false;s.add(q);return s;};EAQ.sk=mk(EAQ.mk);EAQ.sf=mk(EAQ.mf);EAQ.sl=mk(EAQ.ml);EAQ.si=mk(EAQ.mi);EAQ.sg=mk(EAQ.mg);EAQ.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);}

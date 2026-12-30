@@ -12,8 +12,10 @@ const MFX={hTex:null,hB:new THREE.Vector4(0,0,1,0),cx:1e9,cz:1e9,u:null,done:new
 const MFX_LOW=(typeof isTouch!=='undefined'&&isTouch)||(typeof ACC!=='undefined'&&ACC.lite);
 function mfxU(){if(MFX.u)return MFX.u;MFX.u={uHgt:{value:null},uHgtB:{value:MFX.hB},uSunD:{value:LIGHTDIR},uSunC:{value:new THREE.Color(1,1,1)},uSkyC:{value:new THREE.Color(0.7,0.8,0.9)},uWet:{value:0},uAge:{value:null},uAgeB:{value:new THREE.Vector4(0,0,1,0)}};return MFX.u;}   // uAge, uAgeB: edad y suciedad de cada zona (342)
 // mapa de alturas del terreno alrededor del jugador (para saber a qué altura del suelo está cada punto de un muro)
-function mfxBake(cx,cz){const N=192,S=960,d=new Float32Array(N*N*4),x0=cx-S/2,z0=cz-S/2;
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){let h=0;try{h=terrainH(x0+(i+0.5)*S/N,z0+(j+0.5)*S/N);}catch(e){}d[(j*N+i)*4]=h;}
+// (v567) al ir por el mundo se rehace a trozos (mfxTick): de una vez eran 37.000 alturas, un tirón de más de 200 ms en el mini-PC
+function mfxBake(cx,cz){const G=mfxBakeG(cx,cz);while(!G.next().done);}
+function* mfxBakeG(cx,cz){const N=192,S=960,d=new Float32Array(N*N*4),x0=cx-S/2,z0=cz-S/2;
+  for(let j=0;j<N;j++,yield)for(let i=0;i<N;i++){let h=0;try{h=terrainH(x0+(i+0.5)*S/N,z0+(j+0.5)*S/N);}catch(e){}d[(j*N+i)*4]=h;}
   const lin=renderer.extensions.get('OES_texture_float_linear');
   const t=new THREE.DataTexture(d,N,N,THREE.RGBAFormat,THREE.FloatType);t.magFilter=t.minFilter=lin?THREE.LinearFilter:THREE.NearestFilter;t.needsUpdate=true;
   if(MFX.hTex)MFX.hTex.dispose();MFX.hTex=t;mfxU().uHgt.value=t;MFX.hB.set(x0,z0,S,1);MFX.cx=cx;MFX.cz=cz;}
@@ -57,13 +59,17 @@ function mfxKind(m){if(!m||m.userData.mfx||!(m.type==='MeshLambertMaterial'||m.t
   if(m===M.bronze||m===M.gold||m===matCache['#8a6a3a']||m===matCache['#d9a93a']||m===matCache['#d8a040'])return 'k';return null;}
 // superficies grandes que seguían de color liso: tejas y sillares
 function mfxPlain(){const L=[['#934830',PTEX.tile,3],['#d9cfbd',PTEX.stone,3.2]];for(const [hex,tex,s] of L){const m=matCache[hex];if(m&&!m.map&&m.onBeforeCompile===THREE.Material.prototype.onBeforeCompile)triplanar(m,tex,s);}}
-function mfxScan(){if(!MFX.on)return;mfxPlain();let n=0;scene.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(MFX.done.has(m))continue;if(o.isInstancedMesh&&o.instanceColor&&o.userData.chunk)m.userData.mfxIC=1;MFX.done.add(m);const k=mfxKind(m);if(k){mfx(m,k);n++;}}});return n;}
+const MFX_SJ={};
+function mfxUno(o){if(!MFX.on||!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(MFX.done.has(m))continue;if(o.isInstancedMesh&&o.instanceColor&&o.userData.chunk)m.userData.mfxIC=1;MFX.done.add(m);const k=mfxKind(m);if(k){mfx(m,k);MFX.nu=(MFX.nu||0)+1;}}}
+function mfxScan(){if(!MFX.on)return;mfxPlain();MFX.nu=0;scene.traverse(mfxUno);return MFX.nu;}
 function mfxSetup(){try{mfxBake(player.x,player.z);MFX.n=mfxScan();}catch(e){console.warn('mfx',e);}}
-function mfxTick(dt){if(!MFX.u)return;MFX.t=(MFX.t||0)-dt;if(MFX.t>0)return;MFX.t=1;
-  if(Math.hypot(player.x-MFX.cx,player.z-MFX.cz)>260)mfxBake(player.x,player.z);
+function mfxTick(dt){if(!MFX.u)return;if(MFX.job){const t0=performance.now();do{if(MFX.job.next().done){MFX.job=null;break;}}while(performance.now()-t0<1.5);}
+  if(MFX.sj&&escTrozos(MFX_SJ,mfxUno,1))MFX.sj=false;
+  MFX.t=(MFX.t||0)-dt;if(MFX.t>0)return;MFX.t=1;
+  if(Math.hypot(player.x-MFX.cx,player.z-MFX.cz)>260&&!MFX.job)MFX.job=mfxBakeG(player.x,player.z);
   const U=MFX.u;U.uSunC.value.copy(sun.color).multiplyScalar(sun.intensity);U.uSkyC.value.copy(hemi.color).multiplyScalar(hemi.intensity);
   let wet=0;try{wet=Math.min(1,WXS.rain||0);}catch(e){}U.uWet.value+=(wet-U.uWet.value)*0.2;
-  MFX.s=(MFX.s||0)+1;if(MFX.s%8===0)mfxScan();}   // lo que se construye después (mapas lejanos, interiores) también lo recibe
+  MFX.s=(MFX.s||0)+1;if(MFX.s%8===0){mfxPlain();MFX.sj=true;}}   // lo que se construye después (mapas lejanos, interiores) también lo recibe
 {const f=uxTick;uxTick=function(dt){f(dt);try{mfxTick(dt);}catch(e){}};}
 
 // ---------------------------------------------------------------- visor de modelos (propuesta 11)
