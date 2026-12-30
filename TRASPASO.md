@@ -3355,6 +3355,11 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v564 (30/12) — Tebas: tres fallos que encontró GitHub en la v561
+
+- **Jay, el cantero de las orejas** (318t), estaba dentro de una casa de Deir el-Medina y no se podía llegar a él: ahora trabaja fuera, junto a la puerta del pueblo.
+- **La cuenta de los dieciocho recados** (305t, 306t) incluía la primera parte de «El rey sin trono»: el diario decía «18 de 19». Las historias sueltas llevan ahora `aparte:1`: siguen en el cesto, pero no cuentan. La prueba `tebas.js encargos` las aparta igual.
+
 ## v563 (30/12) — Tebas empieza a hablar catalán e inglés
 
 `fuente/i18n/63_tebas.txt`: unos 1.100 textos de la portada, la época, el mapa, la vida diaria (295t), los oficios y primeros pasos (296t), las fiestas (297t), los objetos y escondites (527t), los diez personajes con lección y la gente de la calle (290t). También los letreros comunes que seguían en español (014 y 019: «más», días de fiesta, objetivo del forastero).

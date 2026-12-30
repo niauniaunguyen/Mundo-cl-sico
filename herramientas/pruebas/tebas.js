@@ -98,7 +98,7 @@ async function historia(){delete process.env.HTMLF;const p=await P.open('?modo=t
   ve(!p.errs.length,'historia: sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
 async function encargos(){delete process.env.HTMLF;const p=await P.open('?modo=tebas#debug');try{await listo(p);}catch(e){ve(false,'encargos: no arranca. '+p.errs.join(' · '));await p.browser_.close();return;}
   await p.evaluate(()=>{__d.renderer.render=()=>{};});await p.click('#go');await p.waitForSelector('#pjName');await p.evaluate(()=>{document.getElementById('pjOrig').value='chipre';document.querySelectorAll('#dOpts button')[1].click();[...document.querySelectorAll('#dOpts button')].pop().click();});
-  const N=await p.evaluate(()=>__d.ev(`(()=>{state.day=5;clock.h=10;ui='play';return MI.L.filter(miOk).map(m=>m.id)})()`)),mal3=[],T=[];
+  const N=await p.evaluate(()=>__d.ev(`(()=>{state.day=5;clock.h=10;ui='play';return MI.L.filter(m=>miOk(m)&&!m.aparte).map(m=>m.id)})()`)),mal3=[],T=[];
   for(const id of N){const m0=await p.evaluate(id=>__d.ev(`(()=>{const g=tvHay('grano');miBoard();const b=document.querySelector('.miGo[data-id="${id}"]');if(!b)return 'no está en el cesto';b.click();return g})()`.replace('${id}',id)),id);if(typeof m0==='string'){mal3.push(id+' '+m0);continue;}
     for(let i=0;i<70;i++){const k=await p.evaluate(()=>__d.ev(`(()=>{const o=document.getElementById('miBox'),m=miAct();if(!m)return 'fin';const s=miStep(),z=miz();if(o){const t=o.innerText,b=[...o.querySelectorAll('button')],pul=q=>{const x=b.find(q);if(x)x.click();return x;};
       if(pul(x=>/^(Seguir|Vale|Entendido|Continuar|Siguiente|Empezar|De acuerdo)/.test(x.textContent.trim())))return t;

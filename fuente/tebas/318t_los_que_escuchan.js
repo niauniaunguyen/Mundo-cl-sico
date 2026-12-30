@@ -57,7 +57,7 @@ function oiMonta(I){
   {const d=TM_GOD.find(q=>q.id==='amon'),p=tmLlano(d.x+3.4,d.z-0.4,1.6),y=floorAt(p[0],p[1]),g=grp(p[0],y,p[1],0),C=['#3f74a8','#4f8a5c','#c8502f','#d8a838'];box(3,0.32,0.9,lam('#d8bf8c'),0,0.16,0,g);box(3,0.32,0.45,lam('#d8bf8c'),0,0.48,-0.22,g);addBox(p[0],p[1],3,0.9,0);
    for(let i=0;i<9;i++){const s=oiPiedra(1+(i*7)%3,C[i%4],0.82);s.position.set(-1.2+(i%5)*0.6,i<5?0.64:0.32,i<5?-0.2:0.2);s.rotation.set(-0.1,(i%3-1)*0.14,0);g.add(s);}
    OI.ore={x:p[0],z:p[1],y};OI.oreO=egxObj(p[0],p[1]+1.3,y,oiOrejas,'El lugar de la oreja','piedras de la gente',2.6);}
-  OI.jay=tvPersona(I,[-968,298],{chiton:'#e2d4b2',skin:'#a06c44',short:true},'Jay','talla piedras pequeñas',oiJay);TV_GENTE.push(OI.jay);
+  OI.jay=tvPersona(I,[-973,230],{chiton:'#e2d4b2',skin:'#a06c44',short:true},'Jay','talla piedras pequeñas',oiJay);TV_GENTE.push(OI.jay);
   // los paños de Hathor, colgados de una cuerda
   {const d=TM_GOD.find(q=>q.id==='hathor'),p=tmLlano(d.x+4.6,d.z,2),y=floorAt(p[0],p[1]),g=grp(p[0],y,p[1],0),pa=lam('#7a5230');for(const s of[-1,1]){box(0.1,2.1,0.1,pa,s*2.1,1.05,0,g);addCirc(p[0]+s*2.1,p[1],0.15);}box(4.2,0.04,0.04,lam('#c8b48a'),0,1.98,0,g);
    for(let i=0;i<4;i++){const m=oiPano(i%3);m.position.set(-1.62+i*0.82,1.6,0.02);g.add(m);}OI.pan={x:p[0]+1.66,y:y+1.6,z:p[1]+0.02};
