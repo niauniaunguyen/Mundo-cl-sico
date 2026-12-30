@@ -30,7 +30,7 @@ const abre=async d=>{const p=await P.open('?modo='+MODO+'#debug',{init:[d=>{if(!
   const clic=t=>p.evaluate(t=>{const b=[...document.querySelectorAll('#dOpts button')].find(b=>b.innerText.includes(t));if(b)b.click();return !!b;},t);
   ok('«Volver a una copia»',await clic('Volver a una copia'));await W(200);if(process.env.SALIDA)await p.screenshot({path:process.env.SALIDA+'_copias.png',timeout:90000});
   const nav=p.waitForNavigation({timeout:60000});ok('elige la de Historia',await clic('Historia ·'));await nav;await jugando(p);await W(1500);
-  ok('entra sola en Historia, en su capítulo',await p.evaluate(()=>!!(__d.state.story&&__d.state.story.ch===2)));ok('la partida Libre sigue igual',await p.evaluate(k=>JSON.parse(localStorage[k]).obols,K)===777);
+  ok('entra sola en Historia, en su capítulo',await p.evaluate(()=>!!(__d.state.story&&__d.state.story.ch===2)));{const L=await p.evaluate(k=>{const s=JSON.parse(localStorage[k]);return{obols:s.obols,lecciones:s.lessons,lugares:s.places,dia:s.day,historia:!!s.story};},K);ok('la partida Libre sigue igual',L.obols===777,L);}
  }else{
   p=await abre({[K]:buena(2)});await p.evaluate(()=>__d.startGame());await W(5000);
   const a=await p.evaluate(()=>{const P=__d.QA().player;P.x+=9;return [P.x,P.z];});ok('(la prueba mueve a quien juega)',a[0]!==-490||a[1]!==-410);
