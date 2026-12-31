@@ -56,8 +56,10 @@ function mfConstruye(){const I=MF_I,X=x=>I.x+x,Z=z=>I.z+z,K=tbKit(I),st=tbMat('s
    calz=(pts,w)=>{for(let i=0;i+1<pts.length;i++){const[a,b]=[pts[i],pts[i+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),an=Math.atan2(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/8);for(let k=0;k<n;k++){const t=(k+0.5)/n,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;K.addB(tbMat('stone','#ddd0b0'),x,K.Y(x,z)+0.1,z,w,0.6,8.5,an);}}},
    mast=(x,z,w,d,h)=>{if(!isFree(X(x),Z(z),Math.max(w,d)/2+1))return;K.addB(st,x,K.Y(x,z)+h/2-0.4,z,w,h,d);K.addB(st,x,K.Y(x,z)+h-0.2,z,w+0.5,0.5,d+0.5);K.addB(tbMat('stone','#4a3a2a'),x+w/2+0.05,K.Y(x,z)+1.1,z,0.2,2.2,1.2);addBox(X(x),Z(z),w,d,0);};
   // ---- Guiza: tres pirámides, sus templos (ya sin techo), las calzadas y las mastabas
+  const nPir=scene.children.length;
   egPyramid(X(-240),Z(-640),230,146.6);egPyramid(X(-470),Z(-370),215,143.5);egPyramid(X(-640),Z(-160),105,65.5);
   for(const z of[-720,-672,-624])egPyramid(X(-88),Z(z),46,29);for(const x of[-690,-645,-600])egPyramid(X(x),Z(-82),34,22);
+  for(let i=nPir;i<scene.children.length;i++)scene.children[i].userData.noCull=1;   // (v578) las pirámides se ven desde toda Menfis también en el nivel bajo
   bx(rel,-108,-585,30,4,34);bx(st,-344,-370,30,5,44);bx(st,-572,-160,26,4,30);calz([[-326,-352],[-250,-330],[-150,-306]],7);calz([[-556,-160],[-440,-190],[-300,-212]],6);
   bx(tbMat('gran'),-126,-298,42,12,42);for(let i=0;i<3;i++)for(let j=0;j<5;j++)mast(-52+i*26,-720+j*28,19,11,5.2);for(let i=0;i<3;i++)for(let j=0;j<6;j++)mast(-400-i*27,-740+j*28,19,11,5.2);
   // bloques sacados del templo de Jafra, con rodillos y cuerdas
@@ -67,7 +69,7 @@ function mfConstruye(){const I=MF_I,X=x=>I.x+x,Z=z=>I.z+z,K=tbKit(I),st=tbMat('s
   for(const[a,b,c,d]of[[-172,-384,-60,-384],[-172,-384,-172,-318]])K.wall(a,b,c,d,1.4,3.2,mud);bx(mud,-66,-408,16,5,20);bx(tbMat('stone','#f4ead2'),-60,-396,1,2.6,0.4);
   for(let i=0;i<7;i++)tebCaja(rr(1.4,2.4),0.8,rr(1,1.6),X(-100+i*6),Z(-322+rr(-2,2)),K.Y(-100+i*6,-322),R()*3,'#dccba4');
   // ---- Saqqara: la pirámide de escalones, su muro, la tumba de los toros y otras más pequeñas y viejas
-  egStepPyramid(X(MF_REY[0]),Z(MF_REY[1]));K.encl(-432,240,-272,420,3,8,tbMat('stone','#efe4c8'),{e:[[372,382]],n:[],s:[],w:[]});for(let i=0;i<6;i++)for(const s of[-1,1])K.col(-283-i*4.4,377+s*3.4,0.55,5.4,false);
+  const nEsc=scene.children.length; egStepPyramid(X(MF_REY[0]),Z(MF_REY[1]));for(let i=nEsc;i<scene.children.length;i++)scene.children[i].userData.noCull=1;K.encl(-432,240,-272,420,3,8,tbMat('stone','#efe4c8'),{e:[[372,382]],n:[],s:[],w:[]});for(let i=0;i<6;i++)for(const s of[-1,1])K.col(-283-i*4.4,377+s*3.4,0.55,5.4,false);
   bx(st,-290,300,12,5,16);egPyramid(X(-470),Z(455),67,38);egPyramid(X(-300),Z(500),58,34);for(let i=0;i<9;i++)mast(-500+(i%3)*30,150+Math.floor(i/3)*24,19,11,4.6);for(let i=0;i<6;i++)mast(-190+(i%2)*28,235+Math.floor(i/2)*26,16,10,4.4);
   bx(st,-540,330,16,4,10);K.addB(tbMat('stone','#2a2018'),-531.9,K.Y(-532,330)+1.3,330,0.2,2.6,2.2);for(let i=0;i<5;i++)K.ram(-520+i*9,322,Math.PI);
   // ---- el templo de Ptah: recinto de adobe blanqueado, la sala del oeste (Petrie) y los colosos

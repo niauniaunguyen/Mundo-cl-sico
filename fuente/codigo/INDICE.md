@@ -348,7 +348,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `338_game_feel_7.js` | 106 | GAME FEEL 7 (5/12): diez mejoras más |
 | `339_personas_8.js` | 181 | PERSONAS 8: diez mejoras de las figuras de Blender (5/12) |
 | `340_figuras_lejanas.js` | 23 | FIGURAS LEJANAS (5/12, segunda prueba del mini-PC con Intel N100) |
-| `341_optimizacion_6.js` | 216 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
+| `341_optimizacion_6.js` | 221 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
 | `342_graficos_10.js` | 126 | GRÁFICOS 10 (5/12): diez mejoras |
 | `343_jugabilidad_11.js` | 211 | JUGABILIDAD 11 (5/12): nueve oficios y retos |
 | `344_personajes_9_datos.js` | 4 | PERSONAJES 9: fichas de las 20 caras nuevas (generado por herramientas/blender/caras_nuevas.py) |

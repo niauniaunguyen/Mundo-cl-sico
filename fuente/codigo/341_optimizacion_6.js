@@ -49,16 +49,21 @@ function ffColor(t,G,i,out){const ca=t.vertexColors?G.attributes.color:null,pm=t
     if(o.bare==='chest'){if(y>1.02){c=ffC(o.skin||'#c99a74');tex=1;}else c=ffC(o.drape||('#'+t.color.getHexString()));}
     if(o.border){const bh=y-(o.by||0.05);if((bh>0.03&&bh<0.085)||(bh>0.11&&bh<0.125))c=ffC(o.border);}}
   out.copy(c).multiplyScalar(tex);if(ca){out.r*=ca.getX(i);out.g*=ca.getY(i);out.b*=ca.getZ(i);}return out;}
+// (v578) la ropa egipcia (009, 'kilt' y 'tir') no pinta la tela por encima del pecho o la cintura: esos triángulos no entran en la copia (sin
+// esto, de lejos, quien llevaba el torso desnudo salía con una túnica blanca)
+function ffCorta(t,G){const pm=t.userData&&t.userData.pm,b=pm&&pm.kind==='cloth'&&pm.o&&pm.o.bare;if(b!=='kilt'&&b!=='tir')return null;const P=G.attributes.position;
+  return (i,j,k)=>{const y=(P.getY(i)+P.getY(j)+P.getY(k))/3;if(b==='kilt')return y>1.035;const x=Math.abs(P.getX(i)+P.getX(j)+P.getX(k))/3;return y>1.33&&!(x>0.062&&x<0.108&&y<1.52);};}
 function ffMerge(parts,mats){let nv=0,ni=0;for(const m of parts){const A=m.geometry.attributes.position;nv+=A.count;ni+=m.geometry.index?m.geometry.index.count:A.count;}
   const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),col=new Float32Array(nv*3),idx=nv>65535?new Uint32Array(ni):new Uint16Array(ni),v=FF.v,C=FF.c,nm=new THREE.Matrix3();let o=0,q=0;
   parts.forEach((m,pi)=>{const G=m.geometry,PA=G.attributes.position,NA=G.attributes.normal,n=PA.count,M=mats[pi];nm.getNormalMatrix(M);
     for(let i=0;i<n;i++){const k=(o+i)*3;v.fromBufferAttribute(PA,i).applyMatrix4(M);pos[k]=v.x;pos[k+1]=v.y;pos[k+2]=v.z;
       v.fromBufferAttribute(NA,i).applyMatrix3(nm).normalize();nor[k]=v.x;nor[k+1]=v.y;nor[k+2]=v.z;ffColor(m.material,G,i,C);col[k]=C.r;col[k+1]=C.g;col[k+2]=C.b;}
-    const q0=q;if(G.index){const I=G.index.array;for(let k=0;k<I.length;k++)idx[q++]=I[k]+o;}else for(let i=0;i<n;i++)idx[q++]=o+i;
+    const q0=q,no=ffCorta(m.material,G);if(no){const I=G.index?G.index.array:null,N=I?I.length:n;for(let k=0;k<N;k+=3){const a=I?I[k]:k,b=I?I[k+1]:k+1,c=I?I[k+2]:k+2;if(!no(a,b,c)){idx[q++]=a+o;idx[q++]=b+o;idx[q++]=c+o;}}}
+    else if(G.index){const I=G.index.array;for(let k=0;k<I.length;k++)idx[q++]=I[k]+o;}else for(let i=0;i<n;i++)idx[q++]=o+i;
     if(M.determinant()<0)for(let t=q0;t<q;t+=3){const a=idx[t+1];idx[t+1]=idx[t+2];idx[t+2]=a;}
     o+=n;});
   const NG=new THREE.BufferGeometry();NG.setAttribute('position',new THREE.BufferAttribute(pos,3));NG.setAttribute('normal',new THREE.BufferAttribute(nor,3));NG.setAttribute('color',new THREE.BufferAttribute(col,3));
-  NG.setIndex(new THREE.BufferAttribute(idx,1));NG.computeBoundingSphere();return NG;}
+  NG.setIndex(new THREE.BufferAttribute(q<ni?idx.slice(0,q):idx,1));NG.computeBoundingSphere();return NG;}
 function ffBuild(g,keepLegs){const parts=ffParts(g,keepLegs);if(parts.length<3)return null;
   g.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(g.matrixWorld).invert();
   const mats=parts.map(m=>new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld));

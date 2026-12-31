@@ -22,7 +22,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?cb3m=0` |  | `311_chromebook_3.js:35` | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
 | `?cb3u=0` |  | `311_chromebook_3.js:86` | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
 | `?mt=0` |  | `320_memoria.js:10` | MEMORIA (4/12): los destinos, fundidos en pocas mallas |
-| `?cd=0` | sí | `341_optimizacion_6.js:150` | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
+| `?cd=0` | sí | `341_optimizacion_6.js:155` | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
 | `?op6=0` |  | `341_optimizacion_6.js:29` | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
 | `?avi=0` |  | `351_aves_en_una_malla.js:10` | PLAN DE 30 FPS · FASE 1.3: LAS AVES EN UNA MALLA (6/12) |
 | `?stf=0` |  | `352_estatuas_fundidas.js:9` | PLAN DE 30 FPS · FASE 1 (6/12): ESTATUAS LEJANAS FUNDIDAS Y ANTORCHAS DE DÍA |

@@ -3355,6 +3355,13 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v578 (31/12) — Tebas también tiene modo ligero (sin sombras)
+Pedido: apagar en Tebas las sombras del modo ligero (pendiente de la v577). La causa era más honda: `ACC` salía vacío de `000z_huecos.js`.
+- **Los ajustes del equipo se leen en Tebas (`fuente/tebas/099t_ajustes.js`, ?aj=0):** modo ligero, nivel, tamaño y fuente del texto, contraste. `accApply`, `accSave`, `accGpuWeak`… se copian del 099 (línea «copiar» de `modulos.txt`). Con el modo ligero no hay sombras y funcionan 360, 362, 390, 399 y `UNA`. Mercado de la orilla, sin pantalla: 635 → 245 llamadas, 476 → 234 ms por imagen.
+- **Edificios que faltaban al viajar en nivel bajo (fallo anterior):** 274 sacaba lo lejano de la escena una vez, y `cullTick` (113), que lo devuelve, no estaba en el paquete. Pasaba también antes en equipos lentos, porque 274 mide la velocidad a los 15 s y baja el nivel. Ahora `cullTick` se copia; en nivel alto no se saca nada, como siempre. Las pirámides de Menfis llevan `noCull`: se ven siempre.
+- **La copia lejana de las figuras (341, `ffCorta`)** no conocía la ropa egipcia de la v555 ('kilt' y 'tir'): de lejos, el torso desnudo salía con una túnica blanca.
+- Visto con fotos en ligero: mercado, Karnak, Deir el-Medina, la orilla oeste, Menfis, Abidos, Asuán, Nubia y Biblos. Tebas sigue sin menú de accesibilidad: los ajustes se cambian desde Atenas o Roma.
+
 ## v577 (31/12) — Salvar al procesador, tanda 2: ordenar el dibujo
 Medido sin pantalla, nivel bajo, estación 0 de la prueba (Ágora) y Foro. Cada cambio con su interruptor; todos con `?nuevo=0`.
 - **Las casillas fundidas ya no se deshacen (259, `instFundido`, ?ic=0).** Hacia el minuto y medio, `instBuild` agrupaba piezas que 341 ya tenía fundidas: las quitaba de su grupo, la casilla entera se deshacía y quedaba vetada un minuto. Ágora: 325 → 499 llamadas; ahora se queda en 306-334.

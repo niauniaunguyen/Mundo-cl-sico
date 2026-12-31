@@ -18,11 +18,12 @@
 # ---- Egipto
 059 060 283 285 286 287
 # ---- funciones sueltas que se copian de su módulo
-copiar: hz wz dz fz fxz ovz hbz eduz cuzZ place npcStep qz qLv v2Spd godsDone mgBtn mgHash mgGroup mgEligible cullRegister cullSkip CULL
+copiar: hz wz dz fz fxz ovz hbz eduz cuzZ place npcStep qz qLv v2Spd godsDone mgBtn mgHash mgGroup mgEligible cullRegister cullSkip cullTick CULL
 # ---- el motor de las esferas de sueño (038), sin sus episodios griegos y romanos
 copiar: EPI epiDone buildSpheres freeSpot updateSpheres openSphere stageKit makeBeast walkLegs walkTo epiFlash sfxThunder epiStart epiBeat epiTick _v3a epiEnd epiKey glowSprite fireSprite armUp
 # ---- fase 5: los encargos (el motor de 303, con sus ventanas) y la Historia (el motor de 044, sin sus capítulos griegos y romanos)
 303
+copiar: ACC_SIZES accSize accApply accSave accGpuName accGpuWeak
 copiar: jmDlg eduOverlay mgBar hmBeacon plXZ
 copiar: storyOn stAnchor spawnActor clearActors curChapter curStoryStep stepAnchor storyTarget storyStatus storyMarkers storyResume storyCard storyHook storySignMatch storyT storyTick storyFire playScene storyNext
 copiar: personPose personKnees personShort SIT_STONES sitStone sitLow
