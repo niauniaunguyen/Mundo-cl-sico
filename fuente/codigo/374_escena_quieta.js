@@ -27,6 +27,15 @@ const ESQ={off:/[?&](mw|nuevo)=0/.test(location.search),mm:!/[?&](mm|nuevo)=0/.t
       self.matrixWorldNeedsUpdate=false;self.__pv=pa===null?0:pa.__wv;self.__pp=pa;self.__wv=(self.__wv|0)+1;ESQ.nw++;t=true;}
     return t;}
   window.esqSelf=esqSelf;
+  // (v577) preguntar dónde está algo no es moverlo. getWorldPosition y compañía llaman a updateWorldMatrix, que en three.js rehace la matriz de todos
+  // los padres y los deja marcados como cambiados: en la imagen siguiente se rehacía el grupo entero. En el Ágora, 2.489 matrices por imagen de un
+  // solo grupo (48 puestos con su gente) porque se pregunta por los pies de una persona. Ahora solo se marca lo que de verdad ha cambiado. ?wq=0 lo quita.
+  const W0=P0&&THREE.Object3D.prototype.updateWorldMatrix;ESQ.wmOff=/[?&](wq|nuevo)=0/.test(location.search);
+  THREE.Object3D.prototype.updateWorldMatrix=function(up,down){if(ESQ.off||ESQ.wmOff)return W0.call(this,up,down);
+    const pa=this.parent;if(up===true&&pa!==null)pa.updateWorldMatrix(true,false);
+    if(esqSelf(this,false))this.matrixWorldNeedsUpdate=true;   // cambió (él o su padre): la imagen siguiente baja a sus hijos, como antes
+    else if(!this.matrixAutoUpdate){if(pa===null)this.matrixWorld.copy(this.matrix);else this.matrixWorld.multiplyMatrices(pa.matrixWorld,this.matrix);}   // matriz puesta a mano
+    if(down===true){const ch=this.children;for(let i=0,n=ch.length;i<n;i++)ch[i].updateWorldMatrix(false,true);}};
   // la escena no se mueve nunca: si se rehiciera su matriz en cada imagen (como hace three.js), arrastraría a todos sus hijos
   if(scene.updateMatrixWorld){const f=scene.updateMatrixWorld;scene.updateMatrixWorld=function(t){scene.matrixAutoUpdate=!!ESQ.off;return f.apply(this,arguments);};}}
 // ---------------------------------------------------------------- (2) la fusión por casillas, también con piezas de varios materiales

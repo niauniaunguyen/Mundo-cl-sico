@@ -24,11 +24,11 @@ const MDW={off:/[?&](md|nuevo)=0/.test(location.search),P:new Map(),src:new Map(
 // y los decorados), aquí las texturas del mismo tamaño, repetición y codificación van como hojas de una sola textura (WebGL2:
 // sampler2DArray) y cada vértice lleva el número de su hoja; la transformación de la textura (repetición, desplazamiento) se aplica a
 // las coordenadas al copiarlas. Así comparten material, programa y depósito. ?ta=0 (o ?nuevo=0) lo apaga.
-function mdwTAok(m){const t=m.material;if(!MDW.ta||!renderer.capabilities.isWebGL2||t.type!=='MeshLambertMaterial'||!t.map||!t.vertexColors)return false;
+function mdwTAok(m){const t=m.material;if(!MDW.ta||!renderer.capabilities.isWebGL2||t.type!=='MeshLambertMaterial'||!t.map||(MDWJ.off&&!t.vertexColors))return false;
   if(t.alphaMap||t.lightMap||t.aoMap||t.emissiveMap||t.specularMap||t.envMap||t.alphaTest>0||t.opacity<1||t.flatShading||t.wireframe)return false;
-  if(t.emissive&&t.emissive.getHex()!==0)return false;if(t.color&&t.color.getHex()!==0xffffff)return false;if(t.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile)return false;
+  if(t.emissive&&t.emissive.getHex()!==0)return false;if(MDWJ.off&&t.color&&t.color.getHex()!==0xffffff)return false;if(t.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile)return false;
   const x=t.map,i=x.image;if(x.isCompressedTexture||x.isDataTexture||x.isVideoTexture||x.isCubeTexture||!i||!(i.width>0)||!(i.height>0)||i.width>1024||i.height>1024||i.complete===false)return false;
-  const A=m.geometry.attributes;return !!(A.uv&&A.color);}
+  const A=m.geometry.attributes;return !!(A.uv&&(A.color||(!MDWJ.off&&!t.vertexColors)));}
 function mdwTAkey(m){const t=m.material,x=t.map,i=x.image;return i.width+'x'+i.height+'|'+x.wrapS+','+x.wrapT+'|'+x.encoding+'|'+t.side+'|'+x.magFilter+','+x.minFilter;}
 function mdwTAgroup(m){const k=mdwTAkey(m);let T=MDW.TA.get(k);if(T)return T;const x=m.material.map,w=x.image.width,h=x.image.height;
   T={key:k,w,h,L:new Map(),n:0,cap:4,data:new Uint8Array(w*h*4*4),tex:null,mat:null,cv:null};
@@ -49,6 +49,28 @@ function mdwTAlayer(T,x){let l=T.L.get(x);if(l!==undefined)return l;const w=T.w,
   const o=T.n*w*h*4,row=w*4;
   if(x.flipY!==false)for(let y=0;y<h;y++)T.data.set(px.subarray((h-1-y)*row,(h-y)*row),o+y*row);else T.data.set(px,o);
   T.tex.needsUpdate=true;l=T.n++;T.L.set(x,l);MDW.taN++;return l;}
+// ---------------------------------------------------------------- (v577) MENOS DEPÓSITOS: el color va en los vértices y las sombras apagadas no separan
+// En el Ágora (nivel bajo) quedaban 49 depósitos. Muchos solo se distinguían por el color del material (enlucidos y piedras con la misma textura,
+// lonas lisas) o por dar o recibir sombra, con las sombras apagadas. Ahora:
+//  · el color del material se multiplica en el color de cada vértice, y los de igual sombreador, textura y caras van juntos;
+//  · «da sombra» no separa nunca (el pase de sombras ya mira pieza a pieza); «la recibe» solo si las sombras están encendidas;
+//  · si a una malla le cambian el color, sale y vuelve a entrar. ?jd=0 (o ?nuevo=0) lo deja como antes.
+const MDWJ={off:/[?&](jd|nuevo)=0/.test(location.search),mats:new Map(),sh:false,n:0};
+const _mdwC=new THREE.Color(1,1,1);
+// '' = no se puede juntar por color; 'P…' = liso; 'T…' = textura repetida por la posición (036); 'A' = hojas (N2, también sin color por vértice)
+function mdwClase(m){if(MDWJ.off)return '';const t=m.material,A=m.geometry.attributes;
+  if(t.type!=='MeshLambertMaterial'||t.alphaMap||t.lightMap||t.aoMap||t.emissiveMap||t.specularMap||t.envMap||t.alphaTest>0||t.opacity<1||t.flatShading||t.wireframe||t.polygonOffset||!t.fog||t.depthWrite===false||t.depthTest===false||t.colorWrite===false||t.toneMapped===false)return '';
+  if(t.emissive&&t.emissive.getHex()!==0||t.vertexColors&&!A.color)return '';
+  const propio=t.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile;
+  if(!t.map)return propio?'':'P|'+t.side;
+  const u=t.userData||{};if(propio&&u.tpScale!==undefined&&!u.mfx&&!u.wind&&!u.lpdFar){return 'T|'+t.map.uuid+'|'+u.tpScale+'|'+t.side+'|'+t.customProgramCacheKey();}
+  return '';}
+function mdwMat(m,k){let M=MDWJ.mats.get(k);if(M)return M;const t=m.material;M=new THREE.MeshLambertMaterial({map:t.map||null,vertexColors:true,side:t.side});M.name='mdwColor';
+  if(k[0]==='T'){M.userData.tpScale=t.userData.tpScale;M.userData.cb3=1;M.onBeforeCompile=function(sh,r){t.onBeforeCompile.call(t,sh,r);};M.customProgramCacheKey=function(){return t.customProgramCacheKey()+'|vc';};M.__de=t;M.__dv=t.version;}
+  MDWJ.mats.set(k,M);return M;}
+function mdwColor(m){const t=m.material;return t.color?t.color:_mdwC;}
+// al encender las sombras: lo que se juntó sin mirar si las recibe, fuera; vuelve a entrar en su sitio
+function mdwSombras(){const on=!!renderer.shadowMap.enabled;if(on===MDWJ.sh)return;MDWJ.sh=on;if(!on||MDWJ.off)return;for(const P of [...MDW.P.values()])if(P.rx){for(const r of P.R.slice())mdwDrop(r);mdwRebuild(P);}}
 function mdwErr(e){if(!MDW.err)MDW.err=String(e&&e.message||e).slice(0,140);}
 // ¿sirve esta malla? fundida por casillas, en la escena, quieta, sin dibujo propio, con índice y atributos de los de siempre
 function mdwOk(m){if(!m.isMesh||m.isInstancedMesh||m.isSkinnedMesh||!m.userData||!m.userData.mg6||m.parent!==scene)return false;
@@ -58,9 +80,11 @@ function mdwOk(m){if(!m.isMesh||m.isInstancedMesh||m.isSkinnedMesh||!m.userData|
   if(G.morphAttributes&&Object.keys(G.morphAttributes).length)return false;
   if((LY.get(m)||0)!==0)return false;   // ya apartada por otro (p. ej. el fondo lejano, 404: bit 32)
   const e=m.matrixWorld.elements;for(let i=0;i<16;i++)if(e[i]!==(i%5===0?1:0))return false;return true;}
-function mdwKey(m){const A=m.geometry.attributes;return (mdwTAok(m)?'TA|'+mdwTAkey(m):m.material.uuid)+'|'+(A.uv?1:0)+(A.color?1:0)+(m.castShadow?1:0)+(m.receiveShadow?1:0);}
+function mdwKey(m){const A=m.geometry.attributes,ta=mdwTAok(m),k=ta?'':mdwClase(m);
+  if(MDWJ.off)return (ta?'TA|'+mdwTAkey(m):m.material.uuid)+'|'+(A.uv?1:0)+(A.color?1:0)+(m.castShadow?1:0)+(m.receiveShadow?1:0);
+  return (ta?'TA|'+mdwTAkey(m)+'|11':k?k+'|01':m.material.uuid+'|'+(A.uv?1:0)+(A.color?1:0))+'|'+(MDWJ.sh?(m.receiveShadow?1:0):'x');}
 // un depósito: búfer grande que crece al doble; trozos {m,i0,ni,v0,nv,s(esfera)}
-function mdwPool(m){const A=m.geometry.attributes,T=mdwTAok(m)?mdwTAgroup(m):null,P={key:mdwKey(m),mat:T?T.mat:m.material,ta:T,uv:!!A.uv,col:!!A.color,cs:m.castShadow,rs:m.receiveShadow,
+function mdwPool(m){const A=m.geometry.attributes,T=mdwTAok(m)?mdwTAgroup(m):null,cl=T?'':mdwClase(m),tin=!MDWJ.off&&!!(T||cl),P={key:mdwKey(m),mat:T?T.mat:cl?mdwMat(m,cl):m.material,ta:T,tin,rx:!MDWJ.off&&!MDWJ.sh,uv:T?true:cl?false:!!A.uv,col:tin||!!A.color,cs:m.castShadow,rs:m.receiveShadow,
     R:[],nv:0,ni:0,capV:0,capI:0,dead:0,mesh:null,G:null,dirty:null};
   MDW.P.set(P.key,P);return P;}
 function mdwAlloc(P,capV,capI){const G=new THREE.BufferGeometry(),old=P.G;
@@ -86,11 +110,14 @@ function mdwAdd(m){let P=MDW.P.get(mdwKey(m));if(!P)P=mdwPool(m);const G=m.geome
   B.position.array.set(A.position.array.subarray(0,nv*3),v0*3);mdwCopia(B.normal,A.normal,nv,3,v0);
   if(P.ta){const x=m.material.map,L=mdwTAlayer(P.ta,x);if(x.matrixAutoUpdate)x.updateMatrix();const e=x.matrix.elements,u=A.uv.array,U=B.uv.array;
     for(let i=0;i<nv;i++){const a=u[i*2],b=u[i*2+1];U[(v0+i)*2]=e[0]*a+e[3]*b+e[6];U[(v0+i)*2+1]=e[1]*a+e[4]*b+e[7];}B.layer.array.fill(L,v0,v0+nv);}
-  else if(P.uv)mdwCopia(B.uv,A.uv,nv,2,v0);if(P.col)mdwCopia(B.color,A.color,nv,3,v0);
+  else if(P.uv)mdwCopia(B.uv,A.uv,nv,2,v0);
+  if(P.tin){const c=mdwColor(m),D=B.color.array,a=v0*3,b=a+nv*3,vc=m.material.vertexColors&&A.color;if(vc)mdwCopia(B.color,A.color,nv,3,v0);if(!vc||c.r!==1||c.g!==1||c.b!==1)for(let i=a;i<b;i+=3){D[i]=(vc?D[i]:1)*c.r;D[i+1]=(vc?D[i+1]:1)*c.g;D[i+2]=(vc?D[i+2]:1)*c.b;}}
+  else if(P.col)mdwCopia(B.color,A.color,nv,3,v0);
+  if(m.castShadow&&!P.cs){P.cs=true;P.mesh.castShadow=true;}
   const X=P.G.index.array,S=G.index.array;for(let i=0;i<ni;i++)X[i0+i]=S[i]+v0;
   P.nv+=nv;P.ni+=ni;P.G.setDrawRange(0,P.ni);mdwMark(P,i0,i0+ni,v0,v0+nv);
   if(!G.boundingSphere)G.computeBoundingSphere();
-  const r={m,i0,ni,v0,nv,s:G.boundingSphere.clone(),P,mat0:m.material};P.R.push(r);MDW.src.set(m,r);
+  const r={m,i0,ni,v0,nv,s:G.boundingSphere.clone(),P,mat0:m.material,c0:P.tin?mdwColor(m).getHex():-1};P.R.push(r);MDW.src.set(m,r);
   lySet(m,64,true);try{G.dispose();}catch(e){}MDW.reg++;return true;}
 // subir solo lo nuevo (bufferSubData con updateRange)
 // (16/12, P3) si el tramo anterior aún no subió (el depósito no se dibujó entre dos altas: updateRange.count sigue sin volver a −1),
@@ -109,10 +136,12 @@ function mdwRebuild(P){const R=P.R.slice();for(const r of R){MDW.src.delete(r.m)
 function mdwAllOff(){for(const P of [...MDW.P.values()]){for(const r of P.R.slice())mdwDrop(r);if(P.mesh&&P.mesh.parent)P.mesh.parent.remove(P.mesh);if(P.G)try{P.G.dispose();}catch(e){}}MDW.P.clear();MDW.src.clear();}
 gfHook('418_dibujo_multiple',function(){try{
   if(MDW.off){if(MDW.P.size)mdwAllOff();return;}
+  mdwSombras();
   if(++MDW.f%10===1){
     // fuera las que ya no están (casilla deshecha) o ya no sirven
-    for(const [m,r] of [...MDW.src])if(m.parent!==scene||!m.userData.mg6||m.material!==r.mat0||(LY.get(m)||0)!==64)mdwDrop(r);
+    for(const [m,r] of [...MDW.src])if(m.parent!==scene||!m.userData.mg6||m.material!==r.mat0||(LY.get(m)||0)!==64||(r.c0>=0&&mdwColor(m).getHex()!==r.c0))mdwDrop(r);
     for(const P of [...MDW.P.values()])if(P.dead>4096&&P.dead>P.ni*0.5)mdwRebuild(P);
+    for(const M of MDWJ.mats.values())if(M.__de&&M.__dv!==M.__de.version){M.__dv=M.__de.version;M.needsUpdate=true;}   // su sombreador ha cambiado (311)
     // nuevas
     let k=0;const ch=scene.children;for(let i=0;i<ch.length&&k<60;i++){const m=ch[i];if(!m.userData||!m.userData.mg6||MDW.src.has(m))continue;if(mdwOk(m)){mdwAdd(m);k++;}}}
   for(const P of MDW.P.values())mdwFlush(P);}catch(e){mdwErr(e);}});
@@ -136,6 +165,6 @@ gfHook('418_dibujo_multiple',function(){try{
 const _mdwOb=new Int32Array(4096);
 function mdwOff(n){const O=MDW.O;for(let i=0;i<n;i++)_mdwOb[i]=O[i]*4;return _mdwOb;}
 function mdwReport(){let tr=0,nv=0,ni=0;for(const P of MDW.P.values()){tr+=P.R.length;nv+=P.nv;ni+=P.ni;}
-  const r='Dibujo múltiple (N1): '+(MDW.off?'no':'sí')+' · extensión WEBGL_multi_draw '+(MDW.ext?'sí':'no (bucle de llamadas)')+' · '+MDW.P.size+' depósitos con '+tr+' casillas fundidas ('+Math.round(nv/1000)+' mil vértices)'+
+  const r='Dibujo múltiple (N1): '+(MDW.off?'no':'sí')+' · extensión WEBGL_multi_draw '+(MDW.ext?'sí':'no (bucle de llamadas)')+' · '+MDW.P.size+' depósitos'+(MDWJ.off?' (sin juntar por color)':'')+' con '+tr+' casillas fundidas ('+Math.round(nv/1000)+' mil vértices)'+
     (MDW.draws?' · '+(MDW.ranges/MDW.draws).toFixed(1)+' trozos por llamada ('+MDW.draws+' llamadas, '+MDW.merged+' trozos unidos a su vecino)':'')+' · N2 texturas en capas: '+(MDW.ta&&renderer.capabilities.isWebGL2?MDW.TA.size+' texturas de hojas con '+MDW.taN+' hojas':'no')+' · altas '+MDW.reg+', bajas '+MDW.unreg+', rehechos '+MDW.rebuilt+(MDW.err?' · error: '+MDW.err:'');
   MDW.draws=MDW.ranges=MDW.merged=0;return r;}

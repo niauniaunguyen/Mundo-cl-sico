@@ -20,7 +20,7 @@ function piesCollect(){const A=[],seen=new Set(),add=g=>{if(g&&!seen.has(g)){see
   try{for(const w of walkers)add(w.g);}catch(e){}try{for(const n of npcObjs)add(n.g);}catch(e){}try{for(const g of BP.list)add(g);}catch(e){}PIES.list=A;}
 const PV1=new THREE.Vector3(),PV2=new THREE.Vector3();
 function piesFix(g,dt){const u=g.userData,root=piesRootOf(g),bp=root?piesBones(g):null;
-  if(bp&&root&&root.visible){g.updateMatrixWorld(true);bp.L.getWorldPosition(PV1);bp.R.getWorldPosition(PV2);const gs=g.scale.y||1,so=PIES.sole*(Math.abs(root.matrixWorld.elements[5])||gs);
+  if(bp&&root&&root.visible){if(typeof ESQ!=='undefined'&&!ESQ.off&&!ESQ.wmOff)g.updateMatrixWorld(false);/* (v577) solo lo que ha cambiado: antes se rehacía la persona entera, y otra vez al dibujar */else g.updateMatrixWorld(true);bp.L.getWorldPosition(PV1);bp.R.getWorldPosition(PV2);const gs=g.scale.y||1,so=PIES.sole*(Math.abs(root.matrixWorld.elements[5])||gs);
     const off=root.position.y*gs,gL=PV1.y-off-so-piesGround(PV1.x,PV1.z,PV1.y-off),gR=PV2.y-off-so-piesGround(PV2.x,PV2.z,PV2.y-off),gap=Math.min(gL,gR);
     PIES.stat.vis=(PIES.stat.vis||0)+1;if(!isFinite(gap)||Math.abs(gap)>1.4){u.piesT=0;PIES.stat.big++;}else u.piesT=Math.max(-0.6,Math.min(0.6,-gap))/gs;
     PIES.max=Math.max(PIES.max,Math.abs(gap));PIES.stat.bp++;return;}

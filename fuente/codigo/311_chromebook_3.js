@@ -84,9 +84,10 @@ function cb3SplitTick(){if(!cb3Low()||typeof CHUNKS==='undefined')return;const n
   // (19/12, informe 29) antes se reescribían y se subían a la gráfica todas las listas (~150) cada medio segundo, aunque nada cambiara:
   // ahora solo si la cámara se ha movido más de 3 m, si hay listas nuevas, y en cada lista solo si cambia qué copias van cerca
   const moved=CB3S.lx===undefined||(cx-CB3S.lx)**2+(cz-CB3S.lz)**2>9||CB3S.made!==m0||/[?&]cb3u=0/.test(location.search);
-  for(const E of CB3S.list){const im=E.im,low=E.low;low.visible=im.visible&&!!im.parent;}
-  if(!moved){CB3S.skip=(CB3S.skip||0)+1;return;}CB3S.lx=cx;CB3S.lz=cz;
-  for(const E of CB3S.list){const im=E.im,low=E.low;if(!low.visible&&E.sig!==undefined)continue;
+  let desp=false;   // (v577) lo que se acaba de encender se reparte aunque la cámara esté quieta: al llegar de un viaje, las columnas del Partenón se quedaban como bloques hasta andar 3 m
+  for(const E of CB3S.list){const im=E.im,low=E.low,v=im.visible&&!!im.parent;if(v&&!E.vis){desp=true;if(E.sig!==undefined)E.sig=null;}E.vis=v;low.visible=v;}
+  if(!moved&&!desp){CB3S.skip=(CB3S.skip||0)+1;return;}CB3S.lx=cx;CB3S.lz=cz;
+  for(const E of CB3S.list){const im=E.im,low=E.low;if(!low.visible&&E.sig!==undefined||!moved&&E.sig)continue;
     {let sg=0,na=0;const l2=E.lim*E.lim;for(let i=0;i<E.n;i++){const dx=E.xs[i]-cx,dz=E.zs[i]-cz;if(dx*dx+dz*dz<l2){na++;sg=(sg*31+i)|0;}}const sig=na+':'+sg;if(sig===E.sig&&im.count===na){CB3S.same=(CB3S.same||0)+1;continue;}E.sig=sig;}
     let a=0,b=0;const A=im.instanceMatrix.array,B=low.instanceMatrix.array,S=E.src,C=E.col,CA=C?im.instanceColor.array:null,CB=C?low.instanceColor.array:null,l2=E.lim*E.lim;
     for(let i=0;i<E.n;i++){const dx=E.xs[i]-cx,dz=E.zs[i]-cz;if(dx*dx+dz*dz<l2){A.set(S.subarray(i*16,i*16+16),a*16);if(C)CA.set(C.subarray(i*3,i*3+3),a*3);a++;}else{B.set(S.subarray(i*16,i*16+16),b*16);if(C)CB.set(C.subarray(i*3,i*3+3),b*3);b++;}}

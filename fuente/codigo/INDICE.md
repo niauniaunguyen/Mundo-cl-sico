@@ -226,7 +226,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `216_jugar_mas_3.js` | 157 | JUGAR MÁS (3): juegos de mesa, banquete, teatro, escribir, cartas, atletismo, cocina, |
 | `217_graficos_3.js` | 97 | GRÁFICOS (3): mar con rompientes, suelo mojado, caras que hablan, telas al viento, |
 | `218_correcciones_video_21_11.js` | 90 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11): personajes |
-| `219_prueba_de_rendimiento.js` | 238 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
+| `219_prueba_de_rendimiento.js` | 240 | PRUEBA DE RENDIMIENTO (pantalla de inicio, o Esc → Partida → Prueba de rendimiento) |
 | `220_cazar_fallos.js` | 111 | CAZAR FALLOS EN EL ORDENADOR DE QUIEN JUEGA (Esc → Partida → Cazar fallos) |
 | `221_variedad_de_personajes.js` | 56 | MÁS VARIEDAD EN LA GENTE (vídeo 21/11: «muchos parecen Lisias») |
 | `222_biomas.js` | 66 | BIOMAS POR REGIÓN (auditoría de identidad, 21/11) |
@@ -266,7 +266,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `256_graficos_6.js` | 70 | GRÁFICOS (6): cinco propuestas (24/11) |
 | `257_jugabilidad_7.js` | 197 | JUGABILIDAD (7): comercio, tablero, casa, teatro y perro (27/11) |
 | `258_equipos_modestos.js` | 20 | EQUIPOS MODESTOS (prueba del 25/11: Chromebook del instituto) |
-| `259_optimizacion.js` | 154 | OPTIMIZACIÓN: diez propuestas (27/11) |
+| `259_optimizacion.js` | 158 | OPTIMIZACIÓN: diez propuestas (27/11) |
 | `260_jugabilidad_8.js` | 125 | JUGABILIDAD (8): diez actividades (27/11) |
 | `261_graficos_7.js` | 126 | GRÁFICOS (7): diez propuestas (27/11) |
 | `262_parejas_de_repaso.js` | 98 | PAREJAS DE REPASO (27/11) |
@@ -318,7 +318,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `308_modelos_al_dia.js` | 54 | NADIE CON LA FIGURA ANTIGUA DE CERCA (29/11) |
 | `309_chromebook_2.js` | 90 | CHROMEBOOKS, SEGUNDA RONDA (29/11) |
 | `310_esparta_pausanias.js` | 60 | ESPARTA: LO QUE FALTABA, CON PAUSANIAS (29/11) |
-| `311_chromebook_3.js` | 96 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
+| `311_chromebook_3.js` | 97 | CHROMEBOOKS, TERCERA RONDA: MÁS IMÁGENES POR SEGUNDO (29/11) |
 | `312_mapas_fieles.js` | 166 | MAPAS FIELES: KIT Y PRIMERA TANDA (30/11)<br>PRIMERA TANDA: modo Atenas (386 a.C.) |
 | `313_mapas_fieles_2.js` | 74 | MAPAS FIELES: SEGUNDA TANDA (30/11, modo Atenas) |
 | `314_mapas_fieles_3.js` | 95 | MAPAS FIELES: TERCERA TANDA (30/11, modo Atenas) |
@@ -370,7 +370,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `359_desglose_del_fotograma.js` | 244 | PLAN DE 30 FPS · FASE 2 (8/12): EN QUÉ SE VA EL FOTOGRAMA |
 | `360_congelar_antes.js` | 39 | PLAN DE 30 FPS · FASE 2 (12/12): CONGELAR LO QUIETO ANTES |
 | `361_interfaz_ligera.js` | 22 | PLAN DE 30 FPS · FASE 2: INTERFAZ LIGERA |
-| `362_escena_por_casillas.js` | 72 | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
+| `362_escena_por_casillas.js` | 120 | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
 | `363_ciudad_horneada.js` | 21 | PLAN DE 30 FPS · FASE 2: LA CIUDAD HORNEADA |
 | `364_niebla_ajustable.js` | 20 | PLAN DE 30 FPS: LA NIEBLA, AJUSTABLE |
 | `365_menos_trabajo_lejano.js` | 40 | PLAN DE 20 FPS (9/12): MENOS TRABAJO EN LO LEJANO Y EN LO QUE NO SE NOTA |
@@ -383,7 +383,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `371_brujula_quieta.js` | 21 | PLAN DE 20 FPS · 7 (10/12): BRÚJULA QUIETA Y GENTE LIGERA ANTES |
 | `372_piezas_diminutas.js` | 78 | PLAN DE 20 FPS · 8 (10/12): PIEZAS DIMINUTAS FUERA Y PIEZAS REDONDAS LEJANAS MÁS SENCILLAS |
 | `373_gente_completa_solo_cerca.js` | 22 | PLAN DE 20 FPS · 9 (11/12): LA VERSIÓN COMPLETA DE LA GENTE, SOLO DE CERCA |
-| `374_escena_quieta.js` | 75 | PLAN DE 30 FPS · INFORME 22 (11/12): LA ESCENA QUIETA Y MENOS LLAMADAS EN EL ÁGORA |
+| `374_escena_quieta.js` | 84 | PLAN DE 30 FPS · INFORME 22 (11/12): LA ESCENA QUIETA Y MENOS LLAMADAS EN EL ÁGORA |
 | `375_citas_liricas_en_el_banquete.js` | 37 | CITAS LÍRICAS EN LOS BANQUETES (12/12) |
 | `376_envolturas_medidas.js` | 16 | INFORME 23 · 2: CADA ENVOLTURA DEL DIBUJO, MEDIDA POR SEPARADO |
 | `377_materiales_compartidos.js` | 49 | INFORME 23 · 4: LOS MATERIALES IGUALES, COMPARTIDOS |
@@ -428,7 +428,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `415_clase_grecia.js` | 376 | MODO CLASE · LECCIONES DE LA ÉPOCA DE ATENAS (386 a.C.) |
 | `416_clase_roma.js` | 195 | MODO CLASE · LECCIONES DE LA ÉPOCA DE ROMA (80 d.C.) |
 | `417_dibujos_internos_directos.js` | 14 | INFORME 28: DIBUJOS INTERNOS DIRECTOS A THREE.JS |
-| `418_dibujo_multiple.js` | 142 | IDEAS DE JUEGOS (15/12) · N1: DIBUJO MÚLTIPLE DE LAS CASILLAS FUNDIDAS |
+| `418_dibujo_multiple.js` | 171 | IDEAS DE JUEGOS (15/12) · N1: DIBUJO MÚLTIPLE DE LAS CASILLAS FUNDIDAS |
 | `419_quietud_escalonada.js` | 27 | IDEAS DE JUEGOS (15/12) · N4: QUIETUD ESCALONADA AL RECOLOCAR |
 | `420_compilar_en_paralelo.js` | 66 | IDEAS DE JUEGOS (15/12) · N5 + N6: SOMBREADORES DE TODA LA ESCENA, EN PARALELO Y SIN ESPERAR |
 | `421_destino_antes_de_llegar.js` | 19 | IDEAS DE JUEGOS (15/12) · N7: EL DESTINO SE PREPARA DETRÁS DE LA PANTALLA DEL VIAJE |

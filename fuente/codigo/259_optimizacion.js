@@ -83,11 +83,11 @@ function instLooseKey(o){if(!instMeshOk(o)||!instMatOk(o.material)||o.parent!==s
     if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;if(!bb||!isFinite(bb.min.x))return null;gk=g.type+':'+JSON.stringify(p,(k,v)=>typeof v==='number'?+v.toFixed(3):v)+':'+[bb.min.x+bb.max.x,bb.min.y+bb.max.y,bb.min.z+bb.max.z].map(v=>v.toFixed(2)).join(',');}
   return gk+'|'+o.material.uuid+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+Math.floor(o.position.x/120)+','+Math.floor(o.position.z/120);}
 function instLoose(){const ch=scene.children,now=performance.now();let k=0;
-  for(;k<2500&&ch.length;k++){INSL.i=(INSL.i+1)%ch.length;const o=ch[INSL.i];if(!o||!o.isMesh||o.isInstancedMesh||o.userData.instNo)continue;
+  for(;k<2500&&ch.length;k++){INSL.i=(INSL.i+1)%ch.length;const o=ch[INSL.i];if(!o||!o.isMesh||o.isInstancedMesh||o.userData.instNo||instFundido(o))continue;
     const e=o.matrixWorld.elements,h=e[12]*1.3+e[13]*2.1+e[14]*3.7+e[0]+e[5]*5+e[10]*7+e[2]*11+e[8]*13+(o.visible?17:0),S=INSL.st.get(o);
     if(!S||Math.abs(S.h-h)>1e-6){INSL.st.set(o,{h,t:now});continue;}if(now-S.t<8000||S.b)continue;const key=instLooseKey(o);if(!key){o.userData.instNo=1;INSL.st.delete(o);continue;}
     S.b=1;let L=INSL.b.get(key);if(!L)INSL.b.set(key,L=[]);L.push(o);}
-  for(const[key,L]of INSL.b){const A=L.filter(o=>o.parent===scene);if(A.length<6){if(A.length!==L.length)INSL.b.set(key,A);continue;}INSL.b.delete(key);instBuild(A,key[0]==='B',null);INSL.made++;}}
+  for(const[key,L]of INSL.b){const A=L.filter(o=>o.parent===scene&&!instFundido(o));if(A.length<L.length)for(const o of L)if(o.parent===scene&&!A.includes(o))INSL.st.delete(o);if(A.length<6){if(A.length!==L.length)INSL.b.set(key,A);continue;}INSL.b.delete(key);instBuild(A,key[0]==='B',null);INSL.made++;}}
 function instBuild(L,box,top){const o0=L[0];const geo=box?new THREE.BoxGeometry(1,1,1):o0.geometry.clone();const im=new THREE.InstancedMesh(geo,o0.material,L.length);
   im.castShadow=o0.castShadow;im.receiveShadow=o0.receiveShadow;im.userData.inst=1;const inv=top?new THREE.Matrix4().copy(top.matrixWorld).invert():null,m=new THREE.Matrix4(),S=new THREE.Matrix4(),pts=[],v=new THREE.Vector3();
   if(!box){geo.computeBoundingBox();}const gb=box?null:geo.boundingBox;
@@ -96,12 +96,16 @@ function instBuild(L,box,top){const o0=L[0];const geo=box?new THREE.BoxGeometry(
   geo.boundingSphere=new THREE.Sphere().setFromPoints(pts);geo.boundingBox=new THREE.Box3().setFromPoints(pts);
   for(const o of L){o.parent.remove(o);try{o.geometry.dispose();}catch(e){}}(top||scene).add(im);INST.meshes+=L.length;INST.saved+=L.length-1;return im;}
 const INSG={list:null,i:0,scan:0};
+// (v577) lo que 341 ya tiene fundido en una casilla no se toca: agrupar sus piezas aquí las quitaba de su grupo, la casilla entera se deshacía y
+// quedaba vetada un minuto. Hacia el minuto y medio, en el Ágora, 325 → 499 llamadas de dibujo. Si la casilla se deshace, el repaso siguiente lo recoge.
+const INSF={off:/[?&](ic|nuevo)=0/.test(location.search),n:0};
+function instFundido(o){if(INSF.off||typeof MG6==='undefined'||!MG6.claim.has(o))return false;INSF.n++;return true;}
 function instTick(dt){if(!INST.on||ui==='start')return;INST.t+=dt;if(INST.t<0.5)return;INST.t=0;try{instLoose();}catch(e){console.warn('instL',e);}
   const ch=scene.children;if(!INSG.list){INSG.list=[];INSG.scan=0;}
   if(!INSG.mv||(INSG.mvT=(INSG.mvT||0)+1)%20===0)INSG.mv=instMovers();
   if(INSG.scan<ch.length){const end=Math.min(ch.length,INSG.scan+3000);for(let i=INSG.scan;i<end;i++){const top=ch[i];if(top&&!top.isMesh&&!top.userData.instDone&&instGroupOk(top))INSG.list.push(top);}INSG.scan=end;}
   else if(INSG.list.length===0){INSG.scan=0;}
-  let work=0;for(let k=0;k<40&&INSG.list.length&&work<4000;k++){INSG.i=(INSG.i+1)%INSG.list.length;const top=INSG.list[INSG.i];if(!top||!top.parent||top.userData.instDone){INSG.list.splice(INSG.i,1);continue;}
+  let work=0;for(let k=0;k<40&&INSG.list.length&&work<4000;k++){INSG.i=(INSG.i+1)%INSG.list.length;const top=INSG.list[INSG.i];if(!top||!top.parent||top.userData.instDone||instFundido(top)){INSG.list.splice(INSG.i,1);continue;}
     let n=0;top.traverse(o=>{if(o.isMesh)n++;});work+=n;if(n<8){top.userData.instDone=1;INSG.list.splice(INSG.i,1);continue;}
     const h=mgHash(top),S=INST.seen.get(top);if(!S||Math.abs(S.h-h)>1e-6){INST.seen.set(top,{h,t:performance.now()});continue;}
     if(performance.now()-S.t<8000)continue;INST.seen.delete(top);top.userData.instDone=1;INSG.list.splice(INSG.i,1);try{instDo(top);}catch(e){console.warn('inst',e);}}

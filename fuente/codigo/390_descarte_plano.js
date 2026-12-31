@@ -30,7 +30,7 @@ function lplRebuild(){const O=LPL.O;O.length=0;let n=0;const Q=QSB.Q;LPL.rb++;
     if(c.__lpS===undefined){LPL.mk++;try{c.__lpS=lplSphere(c);}catch(e){c.__lpS=null;}}
     const s=c.__lpS;if(!s)continue;if(n>=4096)break;const j=n*4;LPL.A[j]=s.center.x;LPL.A[j+1]=s.center.y;LPL.A[j+2]=s.center.z;LPL.A[j+3]=s.radius;O.push(c);n++;}
   LPL.n=n;}
-{const R=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||cam!==camera||!lplOn())return R.apply(this,arguments);
+{const R=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||cam!==camera||UNA.on||!lplOn())return R.apply(this,arguments);/* UNA: 362 */
   const H=[];try{if(++LPL.f%30===1)lplRebuild();cam.updateMatrixWorld();LPL.M.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);LPL.F.setFromProjectionMatrix(LPL.M);
     const P=LPL.P,pl=LPL.F.planes;for(let k=0;k<6;k++){P[k*4]=pl[k].normal.x;P[k*4+1]=pl[k].normal.y;P[k*4+2]=pl[k].normal.z;P[k*4+3]=pl[k].constant;}
     const A=LPL.A,O=LPL.O,n=LPL.n,Q=QSB.Q;

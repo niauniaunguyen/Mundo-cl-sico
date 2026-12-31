@@ -18,11 +18,11 @@ function gvvTop(o){while(o&&o.parent&&o.parent!==scene)o=o.parent;return o&&o.pa
 if(typeof lySet==='function'){const f=lySet;lySet=function(m,bit,on){const r=f.apply(this,arguments);try{if(!on&&GVV.D.size){const t=gvvTop(m);if(t&&GVV.D.delete(t))GVV.woke++;}}catch(e){}return r;};}
 function gvvScan(){const ch=scene.children,n=ch.length;if(!n)return;const mask=camera.layers.mask;_gvvN=0;
   // los ya vacíos: cada 8 imágenes todos
-  if((GVV.f&7)===0)for(const c of GVV.D)if(c.parent!==scene||gvvLive(c,mask)){GVV.D.delete(c);}
+  if((GVV.f&7)===0)for(const c of GVV.D)if(c.parent!==scene||gvvLive(c,mask)){GVV.D.delete(c);if(c.__ux)unaVuelve(c);}
   // el resto, por turnos
   let k=0;while(k<GVV.per&&_gvvN<3000){GVV.i=(GVV.i+1)%n;k++;const c=ch[GVV.i];if(!c||!c.visible||GVV.D.has(c)||c.isLight||c.isCamera||!c.children.length)continue;
     if(!gvvLive(c,mask))GVV.D.add(c);}}
-{const R=renderer.render;renderer.render=function(sc,cam){if(GVV.off||sc!==scene||cam!==camera)return R.apply(this,arguments);
-  const H=[];try{GVV.f++;gvvScan();for(const c of GVV.D)if(c.visible&&c.parent===scene){c.visible=false;H.push(c);}GVV.hid+=H.length;GVV.objs++;}catch(e){if(!GVV.err)GVV.err=String(e&&e.message||e).slice(0,120);}
+{const R=renderer.render;renderer.render=function(sc,cam){if(sc===scene&&cam===camera)UNA.on=unaOn(sc,cam);if(GVV.off||sc!==scene||cam!==camera)return R.apply(this,arguments);
+  const H=[];try{GVV.f++;gvvScan();if(UNA.on)GVV.hid+=GVV.D.size;else for(const c of GVV.D)if(c.visible&&c.parent===scene){c.visible=false;H.push(c);}GVV.hid+=H.length;GVV.objs++;}catch(e){if(!GVV.err)GVV.err=String(e&&e.message||e).slice(0,120);}
   try{return R.apply(this,arguments);}finally{for(let i=0;i<H.length;i++)H[i].visible=true;}};}
 function gvvReport(){const r='Grupos sin nada que dibujar (N3): '+(GVV.off?'no':'sí')+' · ahora '+GVV.D.size+' grupos fuera del recorrido'+(GVV.objs?' (de media '+Math.round(GVV.hid/GVV.objs)+' por imagen)':'')+' · devueltos al momento '+GVV.woke+(GVV.err?' · error: '+GVV.err:'');GVV.hid=GVV.objs=0;return r;}

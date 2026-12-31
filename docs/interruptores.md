@@ -2,7 +2,7 @@
 
 Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dirección del juego (por ejemplo `atenas.html?modo=atenas&fl=0`). Los marcados con **nuevo** también se apagan todos a la vez con `?nuevo=0`, que deja el juego como antes de las optimizaciones de diciembre: es la primera prueba cuando algo se ve mal (así se localizaron las manchas negras de las colinas el 16/12).
 
-## Interruptores (184)
+## Interruptores (188)
 
 | Interruptor | Con ?nuevo=0 | Módulo | Qué es |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?wl=0` | sí | `043_bucle.js:22` | bucle |
 | `?prueba=1` |  | `154_pruebas_aula.js:5`, `532_prueba_con_gente.js:6` | PROBAR CON ALUMNOS: dónde se atascan, encuesta breve e informe, y menos texto al empezar |
 | `?g4j=0` |  | `231_graficos_4.js:141` | GRÁFICOS (4): las diez propuestas del 22/11 |
+| `?ic=0` | sí | `259_optimizacion.js:101` | OPTIMIZACIÓN: diez propuestas (27/11) |
 | `?rng=0` |  | `261_graficos_7.js:19`, `270_impostores_blender.js:17` | GRÁFICOS (7): diez propuestas (27/11) |
 | `?k11l=0` |  | `279_optimizacion_3.js:40` | OPTIMIZACIÓN SIN PERDER CALIDAD (28/11) |
 | `?frb=0` |  | `292_destinos_bajo_demanda.js:27` | DESTINOS E INTERIORES: LO LEJANO NO OCUPA LA TARJETA GRÁFICA (29/11) |
@@ -35,9 +36,10 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?fv=0` | sí | `360_congelar_antes.js:32` | PLAN DE 30 FPS · FASE 2 (12/12): CONGELAR LO QUIETO ANTES |
 | `?fz=0` | sí | `360_congelar_antes.js:9` | PLAN DE 30 FPS · FASE 2 (12/12): CONGELAR LO QUIETO ANTES |
 | `?ec=0` | sí | `362_escena_por_casillas.js:11` | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
-| `?ef=0` | sí | `362_escena_por_casillas.js:70` | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
-| `?ef=1` |  | `362_escena_por_casillas.js:69` | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
+| `?ef=0` | sí | `362_escena_por_casillas.js:118` | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
+| `?ef=1` |  | `362_escena_por_casillas.js:117` | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
 | `?mr=0` | sí | `362_escena_por_casillas.js:43` | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
+| `?un=0` | sí | `362_escena_por_casillas.js:57` | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
 | `?zf=0` | sí | `363_ciudad_horneada.js:15` | PLAN DE 30 FPS · FASE 2: LA CIUDAD HORNEADA |
 | `?pz=0` | sí | `365_menos_trabajo_lejano.js:14`, `365_menos_trabajo_lejano.js:15`, `365_menos_trabajo_lejano.js:16` … | PLAN DE 20 FPS (9/12): MENOS TRABAJO EN LO LEJANO Y EN LO QUE NO SE NOTA |
 | `?gm=0` | sí | `366_gente_mas_barata.js:11` | PLAN DE 20 FPS · 2 (9/12): LA GENTE, MÁS BARATA EN EL PROCESADOR |
@@ -55,6 +57,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?gc=0` | sí | `373_gente_completa_solo_cerca.js:10` | PLAN DE 20 FPS · 9 (11/12): LA VERSIÓN COMPLETA DE LA GENTE, SOLO DE CERCA |
 | `?mm=0` | sí | `374_escena_quieta.js:13` | PLAN DE 30 FPS · INFORME 22 (11/12): LA ESCENA QUIETA Y MENOS LLAMADAS EN EL ÁGORA |
 | `?mw=0` | sí | `374_escena_quieta.js:13` | PLAN DE 30 FPS · INFORME 22 (11/12): LA ESCENA QUIETA Y MENOS LLAMADAS EN EL ÁGORA |
+| `?wq=0` | sí | `374_escena_quieta.js:33` | PLAN DE 30 FPS · INFORME 22 (11/12): LA ESCENA QUIETA Y MENOS LLAMADAS EN EL ÁGORA |
 | `?mc=0` | sí | `377_materiales_compartidos.js:11` | INFORME 23 · 4: LOS MATERIALES IGUALES, COMPARTIDOS |
 | `?gt=0` | sí | `378_ganchos_por_turnos.js:15` | INFORME 23 · 6: LAS TAREAS DEL BUCLE QUE NO HACEN FALTA EN CADA IMAGEN, POR TURNOS |
 | `?pc=0` | sí | `379_sombreadores_antes.js:9`, `394_precalentar.js:10` | INFORME 23 · 8: LOS SOMBREADORES, PREPARADOS ANTES DE HACER FALTA |
@@ -98,6 +101,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?se=0` |  | `413_compilar_sin_esperar.js:11` | IDEAS DE JUEGOS (15/12) · M10: MENOS VARIANTES DE SOMBREADOR Y COMPILAR SIN ESPERAR |
 | `?se=1` |  | `413_compilar_sin_esperar.js:11` | IDEAS DE JUEGOS (15/12) · M10: MENOS VARIANTES DE SOMBREADOR Y COMPILAR SIN ESPERAR |
 | `?di=0` | sí | `417_dibujos_internos_directos.js:9` | INFORME 28: DIBUJOS INTERNOS DIRECTOS A THREE.JS |
+| `?jd=0` | sí | `418_dibujo_multiple.js:58` | IDEAS DE JUEGOS (15/12) · N1: DIBUJO MÚLTIPLE DE LAS CASILLAS FUNDIDAS |
 | `?md=0` | sí | `418_dibujo_multiple.js:17` | IDEAS DE JUEGOS (15/12) · N1: DIBUJO MÚLTIPLE DE LAS CASILLAS FUNDIDAS |
 | `?ta=0` | sí | `418_dibujo_multiple.js:20` | IDEAS DE JUEGOS (15/12) · N1: DIBUJO MÚLTIPLE DE LAS CASILLAS FUNDIDAS |
 | `?qe=0` | sí | `419_quietud_escalonada.js:9` | IDEAS DE JUEGOS (15/12) · N4: QUIETUD ESCALONADA AL RECOLOCAR |
@@ -201,10 +205,10 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 | `egxAct0` | 28 | 113_templos_por_dentro.js, 114_vida_2.js, 117_el_tabano.js, 118_el_perro.js, 119_el_silencio.js, 120_el_oscuro.js, 125_bosques_celebres.js, 132_oficios_del_campo.js, 139_laurion.js, 140_creta_kit.js, 149_atenea_minerva.j |
 | `buildIslandMesh` | 23 | 161_rendimiento.js, 222_biomas.js, 292_destinos_bajo_demanda.js, 467_neapolis_80.js, 468_brundisium_80.js, 469_tarentum_80.js, 470_paestum_80.js, 471_regium_80.js, 473_saepinum_80.js, 475_asculum_80.js, 476_ariminum_80.j |
 | `gmDo` | 20 | 212_graficos.js, 213_jugar_mas_2.js, 216_jugar_mas_3.js, 219_prueba_de_rendimiento.js, 220_cazar_fallos.js, 223_jugar_solo.js, 227_vuelo_de_entrada.js, 230_jugabilidad_5.js, 232_lo_que_faltaba.js, 235_jugabilidad_6.js, 3 |
-| `gmRight` | 15 | 134_tu_viaje_poco_a_poco.js, 138_paisaje_sonoro.js, 148_aprender.js, 158_honra.js, 166_repaso.js, 179_coleccionar.js, 180_aula_y_grupo.js, 202_figurillas_votivas.js, 276_metas.js, 514_sendero_del_licabeto.js, 515_acuarel |
+| `gmRight` | 16 | 134_tu_viaje_poco_a_poco.js, 138_paisaje_sonoro.js, 148_aprender.js, 158_honra.js, 166_repaso.js, 179_coleccionar.js, 180_aula_y_grupo.js, 202_figurillas_votivas.js, 276_metas.js, 514_sendero_del_licabeto.js, 515_acuarel |
 | `v2Spd` | 15 | 174_movimiento_dinamico.js, 202_figurillas_votivas.js, 254_catabasis.js, 329_albumes.js, 334_asociaciones.js, 337_game_feel_6.js, 338_game_feel_7.js, 439_game_feel_8.js, 440_game_feel_9.js, 442_ideas_adivinanzas_aduana.j |
+| `renderer.render` | 15 | 360_congelar_antes.js, 362_escena_por_casillas.js, 364_niebla_ajustable.js, 367_rotulos_en_una_hoja.js, 368_vegetacion_lejana.js, 369_casas_por_tipo.js, 370_gente_en_la_grafica.js, 390_descarte_plano.js, 398_calima.js, 4 |
 | `defineSimple` | 14 | 282_alejandria.js, 460_ostia_80.js, 469_tarentum_80.js, 471_regium_80.js, 474_caudium_80.js, 477_clitumno_80.js, 480_ciminia_80.js, 481_lunae_80.js, 482_padus_80.js, 483_ravenna_80.js, 484_aquileia_80.js, 485_mediolanum_ |
-| `renderer.render` | 14 | 360_congelar_antes.js, 362_escena_por_casillas.js, 364_niebla_ajustable.js, 367_rotulos_en_una_hoja.js, 368_vegetacion_lejana.js, 369_casas_por_tipo.js, 370_gente_en_la_grafica.js, 390_descarte_plano.js, 398_calima.js, 4 |
 | `destTrees` | 13 | 125_bosques_celebres.js, 222_biomas.js, 467_neapolis_80.js, 468_brundisium_80.js, 469_tarentum_80.js, 470_paestum_80.js, 471_regium_80.js, 473_saepinum_80.js, 475_asculum_80.js, 476_ariminum_80.js, 479_tarquinii_80.js, 5 |
 | `openDialog` | 13 | 131_personas_no_carteles.js, 151_diez_ideas.js, 154_pruebas_aula.js, 170_consecuencias.js, 211_jugar_mas.js, 229_jugabilidad_4.js, 235_jugabilidad_6.js, 322_personas_vivas.js, 335_dialogos_vivos.js, 430_accesibilidad_y_c |
 | `atCands` | 11 | 127_mirar_con_atencion_3.js, 133_modo_atencion.js, 137_sentarse_y_sombra.js, 146_atencion_mas.js, 173_arreglos_video.js, 197_estatuas_a_la_vista.js, 214_graficos_2.js, 218_correcciones_video_21_11.js, 248_ariadna.js, 504 |
@@ -228,4 +232,4 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 | `pdRender` | 5 | 169_curriculo.js, 180_aula_y_grupo.js, 343_jugabilidad_11.js, 428_clase_docente.js, 510_episodio_50_minutos.js |
 | `jump` | 5 | 174_movimiento_dinamico.js, 253_desbloqueos_heroe.js, 337_game_feel_6.js, 523_pruebas_estrella.js, 525_objetos_que_abren_caminos.js |
 
-Total: 1068 envolturas sobre 528 funciones.
+Total: 1075 envolturas sobre 530 funciones.

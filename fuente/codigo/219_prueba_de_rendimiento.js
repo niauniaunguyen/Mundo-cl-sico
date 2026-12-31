@@ -78,6 +78,8 @@ function rndAlt(){const R=[];
   // control: no cambia nada; si sale «ayuda» o «empeora», el método o el equipo engañan (mide el ruido de la propia prueba)
   R.push(['0 · Control: no cambia nada (lo que varía solo)',()=>{},()=>{}]);
   // todo lo de las v426-v427 que se puede apagar en marcha, a la vez: la respuesta más clara a «¿han servido?»
+  // v577 (Salvar al procesador, tanda 2)
+  if(typeof UNA!=='undefined'&&!UNA.off)R.push(['Tanda 2 del procesador (v577) apagada: cuatro capas en vez de una lista y matrices como antes',()=>{UNA.off=true;ESQ.wmOff=true;},()=>{UNA.off=false;ESQ.wmOff=false;}]);
   R.push(['Todo lo nuevo de las v426-v427 apagado a la vez (1, 3, 4, 6, 7, 11)',()=>{try{CPT.noSplit=1;}catch(e){}try{ECZ.inFoff=1;}catch(e){}try{mshAB(true);}catch(e){}try{GTN.off=true;}catch(e){}try{TN.xOff=1;}catch(e){}try{MDC.off=true;}catch(e){}},
     ()=>{try{delete CPT.noSplit;}catch(e){}try{ECZ.inFoff=ECZ.inF0;}catch(e){}try{mshAB(false);}catch(e){}try{GTN.off=false;}catch(e){}try{delete TN.xOff;}catch(e){}try{MDC.off=false;}catch(e){}}]);
   if(typeof CPT!=='undefined')R.push(['1 · Casas y muros: todas las copias con el modelo completo (como antes)',()=>{CPT.noSplit=1;},()=>{delete CPT.noSplit;}]);

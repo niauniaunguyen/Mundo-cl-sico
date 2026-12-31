@@ -3355,6 +3355,17 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v577 (31/12) — Salvar al procesador, tanda 2: ordenar el dibujo
+Medido sin pantalla, nivel bajo, estación 0 de la prueba (Ágora) y Foro. Cada cambio con su interruptor; todos con `?nuevo=0`.
+- **Las casillas fundidas ya no se deshacen (259, `instFundido`, ?ic=0).** Hacia el minuto y medio, `instBuild` agrupaba piezas que 341 ya tenía fundidas: las quitaba de su grupo, la casilla entera se deshacía y quedaba vetada un minuto. Ágora: 325 → 499 llamadas; ahora se queda en 306-334.
+- **Punto 12 · Preguntar dónde está algo no es moverlo (374, `updateWorldMatrix`, ?wq=0).** `getWorldPosition` rehacía y marcaba como movido todo el grupo del padre: 2.489 matrices por imagen de un solo grupo (48 puestos). Los pies (228) ya no fuerzan la persona entera. Matrices del mundo rehechas por imagen: ~8.600 → ~2.800 en el Ágora, ~4.400 → ~2.500 en el Foro.
+- **Puntos 13 y 14 · Menos depósitos (418, `MDWJ`, ?jd=0).** El color del material va en los vértices; «da sombra» no separa y «la recibe» solo con sombras encendidas. 49 → 22 depósitos en Atenas, 48 → 20 en Roma. Listas instanciadas con cero copias, fuera (358).
+- **Puntos 9 y 11 · Una sola lista (362, `UNA`, ?un=0).** Sustituye el trabajo de 360, 362, 390 y 423 en cada imagen y deja fuera lo fundido o vacío. Ojo: 367 y 369 meten sus listas en la escena solo durante el dibujo (`unaNuevo` mira las últimas 400). Dibuja las mismas piezas que las cuatro capas (comparado pieza a pieza en 7 sitios y 12 giros). 0,9-1,6 ms menos por imagen en el contenedor.
+- **Punto 10: no se ha tocado.** Las 57 capas de `uxTick` cuestan 0,08 ms en total; el resto es trabajo que ya va por turnos.
+- **Corregido (311):** al llegar a un sitio y quedarse quieto, las columnas del Partenón podían seguir como bloques hasta andar 3 m.
+- Prueba de rendimiento: fila «Tanda 2 del procesador (v577) apagada» (una lista y matrices).
+- **Pendiente, sin tocar:** en Tebas `accApply` es una función vacía (099 no entra en su paquete): el modo ligero no apaga las sombras y con ellas se paran 360, 362, 390, 399 y `UNA`.
+
 ## v576 (31/12) — Grabadora de capturas, y la acuarela ya no enciende las sombras en el modo ligero
 **Grabadora (537_grabadora.js).** Para buscar fallos visuales jugando: hace una foto cada 3, 5 o 10 s si la vista ha cambiado, y otra cuando nota algo raro (un tirón de más de 350 ms, una imagen casi lisa, los avisos de «Cazar fallos» de 220).
 - Dónde: Esc › Partida › «Grabadora de capturas»; en Tebas, al pie del diario (J). F8 = foto con nota (con una ventana abierta, foto sin nota); Mayús+F8 = ráfaga de seis.
