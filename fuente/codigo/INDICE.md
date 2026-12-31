@@ -21,7 +21,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `009_personas.js` | 167 | personas |
 | `010_contenido.js` | 929 | CONTENIDO |
 | `011_construccion_del_mundo.js` | 841 | construcción del mundo<br>caminos: Grecia e Italia recorribles a pie |
-| `012_escenarios_cuadrados.js` | 237 | ESCENARIOS CUADRADOS |
+| `012_escenarios_cuadrados.js` | 239 | ESCENARIOS CUADRADOS |
 | `013_destinos_nuevos_grecia_italia_hispania.js` | 492 | destinos nuevos (Grecia, Italia, Hispania): piezas comunes<br>estado y guardado<br>jugador |
 | `014_hud.js` | 152 | HUD |
 | `015_dialogo.js` | 224 | diálogo |
@@ -45,7 +45,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `033_escuelas_y_clases_atenas_y.js` | 212 | escuelas y clases (Atenas y Roma) |
 | `034_atenas.js` | 74 | ATENAS: decoración de la polis (siglo IV a.C.) |
 | `035_esparta_386_a_c_y.js` | 406 | ESPARTA (386 a.C.) y MICENAS (en ruinas desde el 468 a.C.) |
-| `036_acabado.js` | 126 | acabado: texturas procedurales y luz |
+| `036_acabado.js` | 127 | acabado: texturas procedurales y luz |
 | `037_la_escuela_de_atenas_de.js` | 97 | «La escuela de Atenas» de Rafael: biblioteca, sueño en la Academia y diálogo libre con Platón |
 | `038_esferas_de_sueno.js` | 1747 | esferas de sueño: momentos míticos |
 | `039_tu_casa_atenas.js` | 356 | tu casa (Atenas): casa con patio y andrón, donde se puede contratar a un sofista |
@@ -215,7 +215,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `205_hermes_y_el_caduceo.js` | 177 | HERMES (MERCURIO): DIEZ ENCARGOS Y EL CADUCEO |
 | `206_rocas_escaneadas.js` | 59 | ROCAS ESCANEADAS (Poly Haven, CC0) |
 | `207_sol_real.js` | 43 | EL SOL DE VERDAD |
-| `208_portal_de_las_leyendas.js` | 209 | EL PORTAL DE LAS LEYENDAS (prototipo: la Hidra de Lerna) |
+| `208_portal_de_las_leyendas.js` | 211 | EL PORTAL DE LAS LEYENDAS (prototipo: la Hidra de Lerna) |
 | `209_suelo_escaneado.js` | 17 | SUELO ESCANEADO (Poly Haven, CC0) |
 | `210_mas_leyendas.js` | 203 | MÁS LEYENDAS, ESCUDO Y CRÓTALOS (portal de las leyendas, 208) |
 | `211_jugar_mas.js` | 127 | JUGAR MÁS: encargos del día, fama, imprevistos del camino, memoria, regateo, |
@@ -525,7 +525,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `512_creditos.js` | 9 | CRÉDITOS Y LICENCIAS (27/12) |
 | `513_tebas_candado.js` | 20 | TEBAS, LA TERCERA ÉPOCA: SU TARJETA Y SU CANDADO |
 | `514_sendero_del_licabeto.js` | 266 | EL SENDERO DEL LICABETO (v538): UN CAMINO PARA CORRER, SALTAR Y ESQUIVAR |
-| `515_acuarela.js` | 130 | ESTILO DE DIBUJO (29/12, prueba): CUADERNO EN ACUARELA CON CONTORNO FIRME |
+| `515_acuarela.js` | 154 | ESTILO DE DIBUJO (29/12, prueba): CUADERNO EN ACUARELA CON CONTORNO FIRME |
 | `516_dos_ritmos_y_accion.js` | 94 | DOS RITMOS Y LA BASE DE LA ACCIÓN (v541; propuesta 14 de diversión) |
 | `517_encuentros_en_marcha.js` | 131 | ENCUENTROS EN MARCHA (v541; propuesta 3 de diversión) |
 | `518_ritmo_y_retos.js` | 112 | CORRER CON RITMO Y RETOS CON MEDALLA (v541; propuestas 1, 4 y 12 de diversión) |

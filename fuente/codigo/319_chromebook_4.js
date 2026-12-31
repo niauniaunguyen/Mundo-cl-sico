@@ -38,7 +38,7 @@ function cb4Report(){return 'Chromebook 4: '+CB4.far+' trozos acercados, '+CB4.h
 // 8. el descarte por distancia saca y mete objetos de una vez: antes cada salida buscaba el objeto entre 9.000 (picos de 100 ms)
 cullEval=function(){const X=camera.position.x,Z=camera.position.z;let w=0;const rem=new Set(),add=[];
   for(const e of CULL.reg){if(e.gone)continue;const o=e.o;if(!e.out&&o.parent!==scene){e.gone=true;CULL.idx.delete(o);continue;}CULL.reg[w++]=e;
-    const cx=e.cx+(o.position.x-e.px),cz=e.cz+(o.position.z-e.pz),want=Math.hypot(cx-X,cz-Z)-e.r<e.lim&&!e.occ;
+    const cx=e.cx+(o.position.x-e.px),cz=e.cz+(o.position.z-e.pz),dC=Math.hypot(cx-X,cz-Z),want=dC-e.r<e.lim&&!(e.occ&&dC>60);
     if(want&&e.out){add.push(o);e.out=false;CULL.out--;}else if(!want&&!e.out){rem.add(o);e.out=true;CULL.out++;}}
   CULL.reg.length=w;
   if(rem.size){const ch=scene.children;let j=0;for(let i=0;i<ch.length;i++){const o=ch[i];if(rem.has(o)){o.parent=null;o.dispatchEvent({type:'removed'});}else ch[j++]=o;}ch.length=j;CB4.rem+=rem.size;}

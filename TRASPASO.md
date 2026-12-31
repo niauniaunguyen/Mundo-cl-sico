@@ -3355,6 +3355,19 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v580 (31/12) — La acuarela, repasada a fondo
+Pedido: una mejora sustancial, porque «no se nota pulida una vez la pruebas durante un rato». Todo en `515_acuarela.js` salvo lo indicado. Los dos estilos (completa y ligera) comparten ahora los mismos pases: manchas (`mk`/`ml`), tinta (`mi`) y papel (`mf`).
+- **El cielo se pintaba como si fuera suelo** cuando el nivel del equipo acorta la distancia de dibujo (se reconocía por «más de 2.600 m» y con 2.000 no llega): churretes verticales y casi todo blanco. Ahora se reconoce por la profundidad; aguada que se carga hacia lo alto, nubes de papel sin pintar, atardeceres rosados y **estrellas** de noche.
+- **Lo que tiembla va pegado a la dirección en que se mira, no a la pantalla:** al girar la cabeza, la línea y las nubes ya no nadan.
+- **Tinta:** se calcula en su pase y se sube borrosa y afilada (no en escalera), color sepia, más fina y clara a lo lejos. Suelo contra suelo (borde de camino, orilla) no lleva línea.
+- **Manchas:** Kuwahara de ocho sectores redondos (la ligera, cuatro con pesos): fuera los cuadraditos. La completa usa también las texturas sencillas (`uLi`): el grano de cerca parecía una foto debajo.
+- **Color:** sombras azules y violetas en vez de negras, con tope a lo lejos (**fallo 8 de la grabación: las manchas negras de las colinas**); verdes de tierra y no lima; los grises, con tinta neutra (quedaban en blanco); pigmento posado en los bordes y charcos secos en suelos y paredes lisas.
+- **Noche:** papel azul menos saturado y cálido donde da la luz de una lámpara.
+- **Desconchones** de las paredes, menos y más claros con la acuarela (036). **Leyendas** con acuarela, más luz (208); la variante «a oscuras» usa la paleta de noche (antes, gris y lavada). **Puntos sueltos** (polvo, hojas), redondos en los tres estilos. El «!» de los encargos se lee.
+- **Fallo aparte (113, 319):** lo «tapado» (259) se creía aunque estuviera a tres metros: al llegar de un salto faltaban puestos enteros unos segundos. Ahora solo cuenta a más de 60 m.
+- Caminos: donde el suelo hace un quiebro, el tramo se parte en cuatro (`quiebros`, 012).
+- Visto con fotos en Atenas, Roma y Tebas, de día, al atardecer y de noche. La velocidad en una tarjeta de verdad está sin medir.
+
 ## v579 (31/12) — Los 15 fallos de la primera grabación en el PC potente
 Pedido: corregir los 15 de la lista sacada de `capturas_nostos_atenas.html` (172 capturas, acuarela, nivel bajo).
 - **1 · Sombras y llamadas.** (a) `sgdDyn` (412) daba por móviles cientos de piezas quietas (las que 387 deja a medio contar) y las repintaba en cada imagen: ahora compara sitio, forma y copias. Mégara 1.280 → 387; al salir de un portal 566 → 165. El salto a 1.250 llamadas de la grabación no se pudo repetir sin pantalla. (b) El ajuste automático de calidad (189) estaba muerto desde la v276: su contador había quedado dentro de un comentario. Vive otra vez, con dos medidas malas seguidas para bajar, 20 s de espera al empezar y veto de 3 min si un escalón recién subido no aguanta.

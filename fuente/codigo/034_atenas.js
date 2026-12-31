@@ -11,7 +11,7 @@ function bronzeFig(x,y,z,a,look,s){const br=lam('#7d6a3e'),sk=lam('#8f7646');con
 // calles de grava con desagüe de piedra a un lado (dentro de las murallas)
 function athensRoadsDecor(){
   const road=[],ruv=[],drn=[],duv=[],q=(arr,uvs,a,b,c,d,ta,tb,tc,td)=>{arr.push(...a,...b,...c,...a,...c,...d);uvs.push(...ta,...tb,...tc,...ta,...tc,...td);};
-  for(const r of ROADS){const p=r.pts;if(p.some(v=>v[0]>8000))continue;const pts=[];for(let i=0;i<p.length-1;i++){const L=Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]),n=Math.max(1,Math.ceil(L/2));for(let k=0;k<n;k++)pts.push([lerp(p[i][0],p[i+1][0],k/n),lerp(p[i][1],p[i+1][1],k/n)]);}pts.push(p[p.length-1]);
+  for(const r of ROADS){const p=r.pts;if(p.some(v=>v[0]>8000))continue;let pts=[];for(let i=0;i<p.length-1;i++){const L=Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]),n=Math.max(1,Math.ceil(L/2));for(let k=0;k<n;k++)pts.push([lerp(p[i][0],p[i+1][0],k/n),lerp(p[i][1],p[i+1][1],k/n)]);}pts.push(p[p.length-1]);pts=quiebros(pts);
     let s=0,prev=null;const w=r.w/2;
     for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l,[x,z]=pts[i];if(i)s+=Math.hypot(x-pts[i-1][0],z-pts[i-1][1]);
       const P=(o,y)=>[x+nx*o,sueloMalla(x+nx*o,z+nz*o)+y,z+nz*o],ok=terrainH(x,z)>-0.5&&!inCavea(x,z),city=insideWalls(x,z);

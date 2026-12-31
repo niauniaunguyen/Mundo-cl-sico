@@ -196,13 +196,15 @@ function leyMdlPose(H,b,c1,tip,t,P,R){const M=H.mdl,T=LEY.tpl,pos=M.nk.geometry.
 // apagada y fría, niebla gris y relámpagos de vez en cuando (con su trueno). Solo dentro de la leyenda.
 function leyStormSky(){if(LEY.skyLoading||typeof bpBytes!=='function')return;LEY.skyLoading=1;
   bpBytes('imgtm').then(buf=>{if(!buf)return;const url=URL.createObjectURL(new Blob([buf],{type:'image/jpeg'})),im=new Image();
-    im.onload=()=>{const tx=new THREE.Texture(im);tx.needsUpdate=true;const m=new THREE.MeshBasicMaterial({map:tx,side:THREE.BackSide,fog:false});
+    im.onload=()=>{const tx=new THREE.Texture(im);tx.needsUpdate=true;const m=new THREE.MeshBasicMaterial({map:tx,side:THREE.BackSide,fog:false,depthWrite:false});
       const sp=new THREE.Mesh(new THREE.SphereGeometry(900,48,24),m);sp.frustumCulled=false;LEY.sky=sp;if(LEY.R)LEY.R.g.add(sp);};im.src=url;}).catch(e=>console.warn('cielo',e));}
 function leyStormLight(dt){const inH=INT2.in&&LEY_ROOMS.includes(INT2.in.o.room);if(!inH)return;if(!LEY.sky&&!LEY.skyLoading)leyStormSky();
   if(LEY.sky&&INT2.in.R&&LEY.sky.parent!==INT2.in.R.g)INT2.in.R.g.add(LEY.sky);
   LEY.flT=(LEY.flT===undefined?6:LEY.flT)-(dt||0);if(LEY.flT<=0){LEY.flT=7+Math.random()*10;LEY.flash=1;setTimeout(()=>{try{if(typeof sfxThunder==='function'&&INT2.in)sfxThunder();}catch(e){}},600+Math.random()*1400);}
   const f=LEY.flash>0?Math.max(0,LEY.flash)*(0.6+0.4*Math.sin(LEY.flash*40)):0;if(LEY.flash>0)LEY.flash-=(dt||0)*3.2;
   sun.intensity=0.5+1.2*f;sun.color.set('#b9c3d6');hemi.intensity=0.5+1.1*f;hemi.color.set('#8c97aa');hemi.groundColor.set('#3a3529');
-  scene.fog.color.set('#4b4d53');STARS.material.opacity=0;if(LEY.sky)skyMesh.visible=false;if(LEY.sky)LEY.sky.material.color.setScalar(1+1.6*f);}
+  scene.fog.color.set('#4b4d53');
+  if(typeof EAQ!=='undefined'&&EAQ.on){sun.intensity=0.95+1.2*f;sun.color.set('#e8dcc2');hemi.intensity=0.85+0.9*f;hemi.color.set('#a9b3bf');hemi.groundColor.set('#5a5040');scene.fog.color.set('#8d959b');}   // (v580) en acuarela, la tormenta va en el cielo: con aquella luz, árboles y suelo quedaban sin color
+  STARS.material.opacity=0;if(LEY.sky)skyMesh.visible=false;if(LEY.sky)LEY.sky.material.color.setScalar(1+1.6*f);}
 {const f=updateSky;updateSky=function(){const r=f.apply(this,arguments);try{leyStormLight(0);}catch(e){}return r;};}
 {const f=uxTick;uxTick=function(dt){f(dt);try{leyStormLight(Math.min(0.1,dt||0));}catch(e){}};}
