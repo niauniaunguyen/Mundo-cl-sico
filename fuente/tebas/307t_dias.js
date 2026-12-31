@@ -37,7 +37,7 @@ const TD=[
   si:'Los repites por la calle hasta que te salen seguidos: Osiris, Horus el Mayor, Seth, Isis, Neftis. Un niño te corrige el orden una vez, y ya no se te olvida.',no:'No te los aprendes. Los oyes tantas veces, por todas las esquinas, que te los acabas sabiendo igual.',src:TD_B}];
 const tdK=e=>e.c+'-'+e.d,tdBl=e=>Math.min(5,Math.ceil(e.d/6)),TD_V=v=>v===1?'bueno':v?'a medias':'malo';
 function tdHoy(d){const k=tvCal(d||(state&&state.day)||1),L=TD.filter(e=>e.c===k.c&&tdBl(e)===k.d);return L.length?L[k.y%L.length]:null;}
-const tdFecha=e=>e.d>30?'al final del año':'día '+e.d+' del '+TEB_ORD[e.c%4]+' mes de '+TEB_EST[Math.floor(e.c/4)].e;
+const tdFecha=e=>e.d>30?'al final del año':'día {N} del '.replace('{N}',e.d)+TEB_ORD[e.c%4]+TEB_EST[Math.floor(e.c/4)].em;
 function tdz(){const v=tvz();if(!v.dias||typeof v.dias!=='object')v.dias={};return v.dias;}   // 1 visto; 2 se hizo caso; 3 no
 function tdMalo(d){const e=tdHoy(d);return !!e&&e.v===0;}
 function tdDlg(){const e=tdHoy(),z=tdz(),G='𓇳';

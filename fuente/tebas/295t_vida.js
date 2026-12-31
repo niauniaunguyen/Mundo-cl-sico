@@ -30,14 +30,14 @@ const TV_COSAS={
  kohl:['tarrito de kohl','tarritos de kohl',10,'r','Polvo negro para los ojos. Lo usan mujeres y hombres; protege del sol y, dicen, de las enfermedades.'],
  collar:['collar de cuentas','collares de cuentas',40,'r','Ancho, de cuentas de fayenza azul y verde. Se lleva en las fiestas.'],
  amuleto:['ojo de Horus','ojos de Horus',10,'r','El uedyat, «el que está sano». Protege a quien lo lleva.'],
- estera:['estera','esteras',5,'m','De juncos. Se duerme en ella y se enrolla por la mañana.'],
- cabezal:['reposacabezas','reposacabezas',8,'m','De madera, para dormir con el cuello en alto. Con un paño encima es más cómodo de lo que parece.'],
- taburete:['taburete','taburetes',20,'m','Con asiento de juncos trenzados.'],
- arcon:['arcón','arcones',30,'m','Para la ropa. En las casas no hay armarios.'],
- cama:['cama','camas',150,'m','De madera, con el fondo de cuerda trenzada. En muchas casas no hay ninguna.'],
+ estera:['estera '.trim(),'esteras '.trim(),5,'m','De juncos. Se duerme en ella y se enrolla por la mañana.'],
+ cabezal:['reposacabezas '.trim(),'reposacabezas '.trim(),8,'m','De madera, para dormir con el cuello en alto. Con un paño encima es más cómodo de lo que parece.'],
+ taburete:['taburete '.trim(),'taburetes '.trim(),20,'m','Con asiento de juncos trenzados.'],
+ arcon:['arcón','arcones '.trim(),30,'m','Para la ropa. En las casas no hay armarios.'],
+ cama:['cama '.trim(),'camas '.trim(),150,'m','De madera, con el fondo de cuerda trenzada. En muchas casas no hay ninguna.'],
  bes:['imagen de Bes','imágenes de Bes',12,'m','El dios enano, con melena y la lengua fuera. Espanta a los malos espíritus y a las serpientes.'],
  lampara:['lámpara','lámparas',3,'m','Un cuenco con aceite y una mecha de lino. A la mecha le echan sal para que no haga humo.']};
-const tvN=(k,n)=>n+' '+TV_COSAS[k][n===1?0:1],tvHay=k=>tvz().c[k]||0,tvF=k=>/^(medida|cesta|jarra|jarrita|ristra|pieza|caja|ropa|estera|cama|imagen|lámpara)( |$)/.test(TV_COSAS[k][0]),tvUn=k=>(tvF(k)?'una ':'un ')+TV_COSAS[k][0];
+const tvN=(k,n)=>n+' '+TV_COSAS[k][n===1?0:1],tvHay=k=>tvz().c[k]||0,tvF=k=>/^(medida|cesta|jarra|jarrita|ristra|pieza|caja|ropa|estera|cama|imagen|lámpara|mesura|cistella|gerra|gerreta|enfilall|peça|caixa|pinta|roba|estora|imatge|llàntia)( |$)/.test(TV_COSAS[k][0]),tvUn=k=>(tvF(k)?'una ':'un ')+TV_COSAS[k][0];
 function tvDa(k,n){const c=tvz().c;c[k]=(c[k]||0)+n;if(c[k]<=0)delete c[k];}
 const tvValor=()=>Object.entries(tvz().c).reduce((s,[k,n])=>s+(TV_COSAS[k]&&'gc'.includes(TV_COSAS[k][3])?TV_COSAS[k][2]*n:0),0);
 const tvLista=o=>Object.entries(o).map(([k,n])=>tvN(k,n)).join(', ').replace(/, ([^,]*)$/,' y $1');
@@ -91,7 +91,7 @@ function tvDlg(gl,name,sub,html,btns){const add=casaOpen(gl,name,sub);$('dBody')
 // Se pone encima de la estera lo que se ofrece hasta llegar al valor pedido. Lo que sobra vuelve en grano.
 function tvTrueque(q){const v=tvz(),of={},L=Object.keys(v.c).filter(k=>TV_COSAS[k]&&!q.no?.(k)&&'gcm'.includes(TV_COSAS[k][3])),sum=()=>Object.entries(of).reduce((s,[k,n])=>s+n*TV_COSAS[k][2],0);
   const pinta=()=>{const s=sum(),falta=q.precio-s,todo=q.parte&&s>0;
-    tvDlg(q.gl,q.who,q.sub,'<p>'+q.txt+'</p><p>Pide el valor de <b>'+tvD(q.precio)+'</b>. ¿Qué pones en la estera?</p>'+(L.length?'<table class="tvT">'+L.map(k=>'<tr><td>'+tvN(k,v.c[k])+'<br><span class="sub">'+tvD(TV_COSAS[k][2])+' cada '+(tvF(k)?'una':'uno')+'</span></td><td><button type="button" data-tvm="'+k+'" aria-label="Quitar '+TV_COSAS[k][0]+'"'+(of[k]?'':' disabled')+'>−</button> <b>'+(of[k]||0)+'</b> <button type="button" data-tvp="'+k+'" aria-label="Poner '+TV_COSAS[k][0]+'"'+((of[k]||0)<v.c[k]?'':' disabled')+'>+</button></td></tr>').join('')+'</table>':'<p>No te queda nada que ofrecer. Trabaja un día: aquí se paga con grano, pan y cerveza.</p>')+
+    tvDlg(q.gl,q.who,q.sub,'<p>'+q.txt+'</p><p>Pide el valor de <b>'+tvD(q.precio)+'</b>. ¿Qué pones en la estera?</p>'+(L.length?'<table class="tvT">'+L.map(k=>'<tr><td>'+tvN(k,v.c[k])+'<br><span class="sub">'+tvD(TV_COSAS[k][2])+(tvF(k)?' cada una':' cada uno')+'</span></td><td><button type="button" data-tvm="'+k+'" aria-label="Quitar '+TV_COSAS[k][0]+'"'+(of[k]?'':' disabled')+'>−</button> <b>'+(of[k]||0)+'</b> <button type="button" data-tvp="'+k+'" aria-label="Poner '+TV_COSAS[k][0]+'"'+((of[k]||0)<v.c[k]?'':' disabled')+'>+</button></td></tr>').join('')+'</table>':'<p>No te queda nada que ofrecer. Trabaja un día: aquí se paga con grano, pan y cerveza.</p>')+
      '<div class="tvB"><i style="width:'+Math.min(100,s/q.precio*100)+'%"></i></div><p class="sub">Ofreces '+tvD(s)+(falta>0?'. Faltan '+tvD(falta):falta<0?'. Sobran '+tvD(-falta)+(-falta>=5?': te devuelve '+tvN('grano',Math.floor(-falta/5)):''):'. Trato justo')+'.</p>',
      [(falta<=0||todo)&&[falta<=0?'Cerrar el trato':'Entregar esto a cuenta',()=>{for(const k in of)tvDa(k,-of[k]);const d=Math.floor(Math.max(0,s-q.precio)/5);if(d)tvDa('grano',d);v.trq++;save();sfxCoin();q.ok(Math.min(s,q.precio));updateStats();save();},'quiz'],['Dejarlo',q.back||closeDialog]]);
     $('dBody').querySelectorAll('[data-tvp],[data-tvm]').forEach(b=>b.onclick=()=>{const k=b.dataset.tvp||b.dataset.tvm;of[k]=clamp((of[k]||0)+(b.dataset.tvp?1:-1),0,v.c[k]);const id=b.dataset.tvp?'tvp':'tvm';pinta();setTimeout(()=>{const z=$('dBody').querySelector('[data-'+id+'="'+k+'"]');z&&z.focus({preventScroll:true});},40);});};

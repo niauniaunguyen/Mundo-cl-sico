@@ -1,0 +1,447 @@
+" de "
+" de "
+" of "
+
+", de "
+", de "
+", from "
+
+" a "
+" a "
+" to "
+
+" en "
+" a "
+" in "
+
+" con "
+" amb "
+" with "
+
+" por "
+" per "
+" for "
+
+" para "
+" per a "
+" for "
+
+" hasta "
+" fins a "
+" to "
+
+" vez"
+" vegada"
+" time"
+
+" veces"
+" vegades"
+" times"
+
+" pasos"
+" passes"
+" paces"
+
+" minuto"
+" minut"
+" minute"
+
+" minutos"
+" minuts"
+" minutes"
+
+" persona"
+" persona"
+" person"
+
+" personas"
+" persones"
+" people"
+
+" lugar"
+" lloc"
+" place"
+
+" lugares"
+" llocs"
+" places"
+
+" mito"
+" mite"
+" myth"
+
+" mitos"
+" mites"
+" myths"
+
+" lecciones"
+" lliçons"
+" lessons"
+
+" sestercio"
+" sesterci"
+" sesterce"
+
+" sestercios."
+" sestercis."
+" sesterces."
+
+" óbolo"
+" òbol"
+" obol"
+
+" denario"
+" denari"
+" denarius"
+
+" piezas"
+" peces"
+" pieces"
+
+" puntos"
+" punts"
+" points"
+
+" orbes"
+" orbes"
+" orbs"
+
+" pendientes"
+" pendents"
+" pending"
+
+" fichas"
+" fitxes"
+" tokens"
+
+" recados"
+" encàrrecs"
+" errands"
+
+" testigo"
+" testimoni"
+" witness"
+
+" dedo"
+" dit"
+" finger"
+
+" dedos"
+" dits"
+" fingers"
+
+" cabras"
+" cabres"
+" goats"
+
+" cabras. "
+" cabres. "
+" goats. "
+
+" gallinas, "
+" gallines, "
+" hens, "
+
+" reconocidas"
+" reconegudes"
+" recognised"
+
+" reconocidos"
+" reconeguts"
+" recognised"
+
+" pisa "
+" trepitja "
+" sets foot in "
+
+" deben"
+" deben"
+" deben"
+
+"una "
+"una "
+"a "
+
+"un "
+"un "
+"a "
+
+"Dos "
+"Dues "
+"Two "
+
+"de "
+"de "
+"from "
+
+"jornada "
+"jornada "
+"stage "
+
+" odre"
+" bot"
+" waterskin"
+
+" odres"
+" bots"
+" waterskins"
+
+" odres: "
+" bots: "
+" waterskins: "
+
+" vuelta"
+" volta"
+" turn"
+
+" vueltas"
+" voltes"
+" turns"
+
+, y sobra un odre
+, i en sobra un bot
+, with one skin to spare
+
+", y sobran "
+", i en sobren "
+", with this many skins to spare: "
+
+" tragos"
+" glops"
+" sips"
+
+" Quedan "
+" En queden "
+" Left: "
+
+" Queda uno"
+" En queda un"
+" One left"
+
+" cada una"
+" cadascuna"
+" each"
+
+" cada uno"
+" cadascun"
+" each"
+
+(ajet)
+(akhet)
+(Akhet)
+
+(peret)
+(peret)
+(Peret)
+
+(shemu)
+(xemu)
+(Shemu)
+
+" mes de ajet"
+" mes d'akhet"
+" month of Akhet"
+
+" mes de peret"
+" mes de peret"
+" month of Peret"
+
+" mes de shemu"
+" mes de xemu"
+" month of Shemu"
+
+"día {N} del "
+"dia {N} del "
+"day {N} of the "
+
+"estera "
+"estora "
+"mat "
+
+"esteras "
+"estores "
+"mats "
+
+"reposacabezas "
+"reposacaps "
+"headrest "
+
+"taburete "
+"tamboret "
+"stool "
+
+"taburetes "
+"tamborets "
+"stools "
+
+"arcones "
+"baguls "
+"chests "
+
+"cama "
+"llit "
+"bed "
+
+"camas "
+"llits "
+"beds "
+
+unas olas de agua
+unes onades d'aigua
+waves of water
+
+un buey
+un bou
+an ox
+
+una cabeza
+un cap
+a head
+
+una serpiente
+una serp
+a snake
+
+un arco
+un arc
+a bow
+
+un rincón
+un racó
+a corner
+
+una puerta
+una porta
+a door
+
+un brazo
+un braç
+an arm
+
+un bastón curvo
+un bastó corbat
+a curved stick
+
+un gancho
+un ganxo
+a hook
+
+una persona que grita
+una persona que crida
+a person shouting
+
+"El primer signo es "
+"El primer signe és "
+"The first sign is "
+
+"El segundo signo es "
+"El segon signe és "
+"The second sign is "
+
+"El tercer signo es "
+"El tercer signe és "
+"The third sign is "
+
+"El cuarto signo es "
+"El quart signe és "
+"The fourth sign is "
+
+Señora
+Senyora
+Lady
+
+orejas azules
+orelles blaves
+blue ears
+
+orejas verdes
+orelles verdes
+green ears
+
+orejas rojas
+orelles vermelles
+red ears
+
+"<p>Desenvuelve un trapo. Son "
+"<p>Desembolica un drap. Són "
+"<p>He unwraps a cloth. They're "
+
+" de 11\">"
+" de 11\">"
+" of 11\">"
+
+" de 18"
+" de 18"
+" of 18"
+
+" de 2"
+" de 2"
+" of 2"
+
+" de 2."
+" de 2."
+" of 2."
+
+" de 3"
+" de 3"
+" of 3"
+
+" de 3\">"
+" de 3\">"
+" of 3\">"
+
+" de 3)"
+" de 3)"
+" of 3)"
+
+" de 3)."
+" de 3)."
+" of 3)."
+
+" de 3."
+" de 3."
+" of 3."
+
+" de 3. "
+" de 3. "
+" of 3. "
+
+" de 4 · "
+" de 4 · "
+" of 4 · "
+
+" de 4."
+" de 4."
+" of 4."
+
+" de 4: "
+" de 4: "
+" of 4: "
+
+" de 5 ("
+" de 5 ("
+" of 5 ("
+
+" de 5. "
+" de 5. "
+" of 5. "
+
+" de 5…"
+" de 5…"
+" of 5…"
+
+" de 6"
+" de 6"
+" of 6"
+
+" de 6)"
+" de 6)"
+" of 6)"
+
+" de 6."
+" de 6."
+" of 6."
+
+" de 9."
+" de 9."
+" of 9."

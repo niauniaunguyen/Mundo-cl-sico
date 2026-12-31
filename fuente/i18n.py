@@ -248,11 +248,14 @@ IDLIKE_PRE = re.compile(r'(\b(?:id|cat|kind|tab|mode|state|ui|need|carry|look|ro
 IDLIKE_POST = re.compile(r'\s*(===|!==|==|!=)')
 
 
+NO_ID = {'primer', 'segundo', 'tercer', 'cuarto'}   # ordinales en listas: siempre texto, nunca identificadores
+
+
 def idlike(code, nd):
     """Una palabra suelta en minúsculas junto a un id:, una comparación o al principio de una lista es un identificador
     interno (id de lugar, estado…) y no se traduce aunque coincida con un término del diccionario."""
     v = nd['v'] if nd['t'] == 's' else None
-    if v is None or not re.fullmatch(r'[a-z0-9_\-]+', v): return False
+    if v is None or v in NO_ID or not re.fullmatch(r'[a-z0-9_\-]+', v): return False
     return bool(IDLIKE_PRE.search(code[max(0, nd['s'] - 30):nd['s']]) or IDLIKE_POST.match(code[nd['e']:nd['e'] + 5]))
 
 

@@ -5,13 +5,13 @@
 // salida de Sirio). Los años se cuentan por el reinado, y en el Imperio Nuevo cambian el día de la subida al trono: Ramsés II, el 27 del
 // tercer mes de shemu.
 // En el juego un mes son SEASON_DAYS días. «mo» es el mes natural (0 = enero), que mueve el sol (207); la partida empieza en julio, con el río subiendo.
-const TEB_EST=[{id:'ver',e:'ajet',n:'la inundación',t:'El Nilo sale de su cauce y cubre los campos. Quien los trabaja tiene ahora tiempo para las obras del rey y para las fiestas.',fol:'#f4e6b0',ter:'#ecc88e'},
- {id:'pri',e:'peret',n:'la siembra',t:'El río se retira y deja la tierra negra y mojada. Hay que sembrar antes de que se seque.',fol:'#ffffff',ter:'#dcc59c'},
- {id:'oto',e:'shemu',n:'la cosecha',t:'El grano está maduro. Con la siega llegan también los escribas a medir los campos y a cobrar el impuesto.',fol:'#f0d080',ter:'#f0ca8a'}];
+const TEB_EST=[{id:'ver',e:'ajet',ev:'(ajet)',em:' mes de ajet',n:'la inundación',t:'El Nilo sale de su cauce y cubre los campos. Quien los trabaja tiene ahora tiempo para las obras del rey y para las fiestas.',fol:'#f4e6b0',ter:'#ecc88e'},
+ {id:'pri',e:'peret',ev:'(peret)',em:' mes de peret',n:'la siembra',t:'El río se retira y deja la tierra negra y mojada. Hay que sembrar antes de que se seque.',fol:'#ffffff',ter:'#dcc59c'},
+ {id:'oto',e:'shemu',ev:'(shemu)',em:' mes de shemu',n:'la cosecha',t:'El grano está maduro. Con la siega llegan también los escribas a medir los campos y a cobrar el impuesto.',fol:'#f0d080',ter:'#f0ca8a'}];
 const TEB_ORD=['primer','segundo','tercer','cuarto'];
 TEB_I.lat=25.7;
 calNow=function(d){d=d||(state&&state.day)||1;const m=6+Math.floor((d-1)/SEASON_DAYS),mo=m%12,c=(mo+6)%12,s=TEB_EST[Math.floor(c/4)];   // c: mes civil, 0 = 1.º de ajet
-  return{mo,mes:TEB_ORD[c%4]+' mes de '+s.n+' ('+s.e+')',season:s,year:30+Math.floor((m-5)/12)};};
+  return{mo,mes:TEB_ORD[c%4]+' mes de '+s.n+' '+s.ev,season:s,year:30+Math.floor((m-5)/12)};};
 todayEvent=function(){return null;};
 hourLabel=function(){const h=clock.h,n=h<SOL.rise-1.2?'noche cerrada':h<SOL.rise+0.4?'amanecer':h<11?'mañana':h<13.5?'mediodía':h<SOL.set-1.2?'tarde':h<SOL.set+0.6?'atardecer':'noche';
   return 'día '+((state&&state.day)||1)+' · '+n+' · ~'+Math.floor(h)+' h';};
@@ -19,7 +19,7 @@ regionName=function(){return 'Tebas';};
 hudTitleTick=function(){if(!state)return;const c=calNow(),k=c.season.e+c.year;if(k===hudKey)return;hudKey=k;
   const p=c.season.n;$('hudTitle').textContent='Tebas · '+p+' del año '+c.year+' de Ramsés II';applySeason(c.season);hudPeek(7);};
 seasonTick=function(){hudTitleTick();const nw=performance.now();if(nw-seasonT<1000||!state)return;seasonT=nw;const c=calNow();if(!state.horas)state.horas={s:c.season.e};
-  if(state.horas.s!==c.season.e){state.horas.s=c.season.e;save();toast('<span class="label">Empieza '+c.season.n+' ('+c.season.e+')</span><br>'+c.season.t);}};
+  if(state.horas.s!==c.season.e){state.horas.s=c.season.e;save();toast('<span class="label">Empieza '+c.season.n+' '+c.season.ev+'</span><br>'+c.season.t);}};
 // ---- el tiempo: en Tebas casi nunca llueve (hay años enteros sin una gota). Sol, calor, el viento del norte y alguna bruma del río en invierno
 wxPick=function(){const mo=calNow().mo,h=clock.h,W=mo>=10||mo<=1?{sol:8,nubes:1,viento:2,niebla:1}:mo>=2&&mo<=4?{sol:6,viento:3,calor:1.5}:{sol:5,calor:5,viento:2};
   if(!(h>=4&&h<=8))delete W.niebla;let t=0;for(const k in W)t+=W[k];let r=Math.random()*t;for(const k in W){r-=W[k];if(r<=0)return k;}return 'sol';};

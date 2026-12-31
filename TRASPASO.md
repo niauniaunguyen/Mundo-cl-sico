@@ -3355,6 +3355,13 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v574 (31/12) — Tebas entera en catalán e inglés: Nubia, Biblos y el Modo Clase
+Traducidos 316t, 317t y 429t (unos 1.430 textos en 63_tebas.txt). El modo Tebas ya no tiene textos largos pendientes.
+- **Palabras de enlace** (65_enlaces.txt): « de », « veces», « pasos», « sestercios», «de 3»… Van con sus espacios, entre comillas, y sirven a los tres modos («3 of 10» en vez de «3 de 10»).
+- Etimologías del Modo Clase adaptadas a cada lengua: la clase de «adobe» pregunta por «tova» en catalán; «faraó» llega «fins al català»; en inglés, «Downing Street» en vez de «Moncloa».
+- 317t: `BB_LET` guarda ya el nombre con artículo («una casa»), porque antes el texto era clave de un objeto y al traducirlo se rompía. 286t: `TEB_EST` tiene `ev` y `em` para mostrar la estación;
+  `e` sigue siendo la clave. 295t: `'cama '.trim()` en `TV_COSAS`, porque i18n.py no toca una palabra suelta en minúscula tras `[`. i18n.py: `NO_ID`, palabras que siempre son texto (primer, segundo…).
+
 ## v573 (31/12) — Tebas en catalán e inglés: la vida, las fiestas, Menfis, Abidos, Asuán y el rey sin trono
 Traducidos 302t, 309t-315t, 318t-321t y 151t: unos 2.800 textos en 63_tebas.txt. Quedan 316t (Nubia), 317t (Biblos) y 429t (Modo Clase).
 - **Palabras sueltas**: `herramientas/i18n_por_archivo.py` se saltaba los literales de una sola palabra con mayúscula, así que «Irse», «Aceptar», «Misiones»… y los nombres
