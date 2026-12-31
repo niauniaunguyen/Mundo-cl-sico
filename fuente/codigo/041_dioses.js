@@ -127,7 +127,9 @@ const godObjs=[];
 const HALO_TEX=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,240,200,0.55)');g.addColorStop(0.35,'rgba(255,220,150,0.22)');g.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
 if(!state.gods||!Array.isArray(state.gods.met))state.gods={met:[],q:{}};
 function outsideSpot(x,z){for(let i=0;i<40&&insideWalls(x,z,-14);i++){const a=Math.atan2(z-WALLC.z,x-WALLC.x);x+=Math.cos(a)*8;z+=Math.sin(a)*8;}
-  const h=INNER.size/2-45;x=clamp(x,INNER.x-h,INNER.x+h);z=clamp(z,INNER.z-h,INNER.z+h);return findFree(x,z,1.4);}   // dentro de la zona por la que se puede andar
+  const h=INNER.size/2-45;x=clamp(x,INNER.x-h,INNER.x+h);z=clamp(z,INNER.z-h,INNER.z+h);
+  for(let i=0;i<24&&[0,1,2,3,4].some(k=>riverWater(x+(k===1?4:k===2?-4:0),z+(k===3?4:k===4?-4:0))!==null);i++){z-=4;}   // (v579) Deméter salía de pie dentro del Erídano
+  return findFree(x,z,1.4);}   // dentro de la zona por la que se puede andar
 // en Roma: fuera de la ciudad, en la campiña por la que se puede andar y nunca en el río
 function romaGodSpot(x,z){const h=INNER.size/2-45;x=clamp(x,INNER.x-h,INNER.x+h);z=clamp(z,INNER.z-h,INNER.z+h);
   for(let i=0;i<30&&(romaInUrbs(x,z)||romaRiverDist(x,z)<romaRiverW(z)+14);i++)x+=x<romaRiverX(z)?-8:8;

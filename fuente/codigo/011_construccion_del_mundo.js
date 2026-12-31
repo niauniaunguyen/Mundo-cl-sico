@@ -468,7 +468,8 @@ function buildKerameikos(){
   // Puerta Sagrada con el arroyo Erídano
   {const a2=Math.atan2(SG.ox,SG.oz);for(const s of[-1,1]){const p=gatePt(SG,0,s*9),gy=terrainH(p[0],p[1])-2;const t=box(7,14,7,tm,p[0],gy+7,p[1]);t.rotation.y=a2;addCirc(p[0],p[1],4.2);}
    // el cauce del Erídano cruza la muralla por la Puerta Sagrada, perpendicular a ella
-   const p=gatePt(SG,28,-2.5),g=grp(p[0],terrainH(p[0],p[1])+0.08,p[1],a2),w=new THREE.Mesh(new THREE.PlaneGeometry(3,72),new THREE.MeshPhongMaterial({color:'#2f6a85',shininess:80}));w.rotation.x=-Math.PI/2;g.add(w);}
+   // (v579) hasta donde empieza el río excavado, pegado al suelo: era una lámina de 72 m a una sola altura, que volaba sobre la cuesta
+   const er=(GRIV.paths.er||[]).slice(1,7),w=new THREE.Mesh(cintaSuelo([gatePt(SG,-9,-2.5),gatePt(SG,5,-2.5),...er],2.6,0.06),new THREE.MeshPhongMaterial({color:'#3f7f8c',shininess:80,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,side:THREE.DoubleSide}));w.receiveShadow=true;w.userData.drape=w.userData.nSuelo=true;scene.add(w);}
   // Pompeion (c. 400): patio porticado donde se prepara la procesión
   {const c=gatePt(D,-75,-38),gy=minGround(c[0],c[1],22,50,ang),g=grp(c[0],gy,c[1],ang);
    for(const s of[-1,1]){box(0.8,5,50,M.stone,s*11,2.5,0,g);wseg(c[0],c[1],ang,s*11,-25,s*11,25);}

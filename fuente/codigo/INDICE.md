@@ -20,8 +20,8 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `008_edificios.js` | 140 | edificios |
 | `009_personas.js` | 167 | personas |
 | `010_contenido.js` | 929 | CONTENIDO |
-| `011_construccion_del_mundo.js` | 840 | construcción del mundo<br>caminos: Grecia e Italia recorribles a pie |
-| `012_escenarios_cuadrados.js` | 222 | ESCENARIOS CUADRADOS |
+| `011_construccion_del_mundo.js` | 841 | construcción del mundo<br>caminos: Grecia e Italia recorribles a pie |
+| `012_escenarios_cuadrados.js` | 237 | ESCENARIOS CUADRADOS |
 | `013_destinos_nuevos_grecia_italia_hispania.js` | 492 | destinos nuevos (Grecia, Italia, Hispania): piezas comunes<br>estado y guardado<br>jugador |
 | `014_hud.js` | 152 | HUD |
 | `015_dialogo.js` | 224 | diálogo |
@@ -50,7 +50,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `038_esferas_de_sueno.js` | 1747 | esferas de sueño: momentos míticos |
 | `039_tu_casa_atenas.js` | 356 | tu casa (Atenas): casa con patio y andrón, donde se puede contratar a un sofista |
 | `040_caballo.js` | 356 | caballo |
-| `041_dioses.js` | 193 | dioses |
+| `041_dioses.js` | 195 | dioses |
 | `042_entrada.js` | 90 | entrada<br>interacción |
 | `043_bucle.js` | 120 | bucle<br>arranque |
 | `044_modo_historia.js` | 417 | MODO HISTORIA |
@@ -98,7 +98,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `086_el_anfiteatro_flavio_por_dentro.js` | 105 | EL ANFITEATRO FLAVIO POR DENTRO: muros, deambulatorios, vomitoria y el acceso del espectador<br>MODO FOTO: oculta la interfaz, zoom y foto con pie (lugar, coordenadas y día) para guardar<br>ILUMINACIÓN REALZADA (opcional, para ordenadores potentes) |
 | `087_la_barra_de_objetos_como.js` | 81 | LA BARRA DE OBJETOS (como el inventario rápido de Minecraft) |
 | `088_los_espiritus.js` | 47 | LOS ESPÍRITUS: Lares, Genio, Manes y Lemures (Roma); Agathós Daímon, Hécate y las Keres (Atenas) |
-| `089_mejoras_visuales_2.js` | 51 | MEJORAS VISUALES 2: luna con fases, lejanía según la hora, ventanas encendidas, incienso, |
+| `089_mejoras_visuales_2.js` | 53 | MEJORAS VISUALES 2: luna con fases, lejanía según la hora, ventanas encendidas, incienso, |
 | `090_el_tiempo.js` | 120 | EL TIEMPO: sol, nubes, niebla, viento, lluvia, tormenta, calor y nieve, según la estación |
 | `091_para_que_sirven_los_objetos.js` | 114 | PARA QUÉ SIRVEN LOS OBJETOS: antorchas que se gastan, ladrones nocturnos, limosna, guías, vino en el odre,<br>TEJADOS Y CORNISAS: posarse sobre los edificios |
 | `092_ayuda_sin_llevar_de_la.js` | 88 | AYUDA SIN LLEVAR DE LA MANO (modo libre)<br>TREPAR: las laderas empinadas se suben despacio, apoyando las manos, en vez de chocar con ellas |
@@ -131,7 +131,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `119_el_silencio.js` | 85 | EL SILENCIO: la sombra de Pitágoras en Crotona (modo Atenas) |
 | `120_el_oscuro.js` | 155 | EL OSCURO: la sombra de Heráclito en Éfeso (modo Atenas)<br>AVISOS QUE SE ABREN: la tecla Y (o tocar el aviso) lleva a su entrada del Diario o del Códice<br>LA CURIA JULIA POR DENTRO: el altar y la estatua de la Victoria (Augusto, 29 a.C.) |
 | `121_menu_de_esc.js` | 42 | MENÚ DE ESC: la derecha ordenada (consultar · en el camino · Ajustes · Partida · Ayuda) |
-| `122_vida_en_el_campo_y.js` | 86 | VIDA EN EL CAMPO Y LOS CAMINOS (barata: solo alrededor del jugador, pocas llamadas de dibujo) |
+| `122_vida_en_el_campo_y.js` | 92 | VIDA EN EL CAMPO Y LOS CAMINOS (barata: solo alrededor del jugador, pocas llamadas de dibujo) |
 | `123_bosques.js` | 78 | BOSQUES: cada uno con sus especies, densos (manchas trazadas con ruido) y con su mito, culto o particularidad |
 | `124_fauna_salvaje.js` | 54 | FAUNA SALVAJE: ciervos, corzos, gamos, jabalíes, osos, lobos, zorros y liebres, según el bosque, la hora y la  |
 | `125_bosques_celebres.js` | 58 | BOSQUES CÉLEBRES: Colono (Atenas), el Averno (Cumas), el bosque de Massilia, Dafne (Antioquía) y Teutoburgo (d |
@@ -196,7 +196,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `185_relieve.js` | 77 | RELIEVE DE LOS DESTINOS: MÁS DETALLE Y SIN PAREDES IMPOSIBLES |
 | `186_caras_cuerpos_y_estatuas.js` | 183 | CARAS DISTINTAS, CUERPOS DISTINTOS Y ESTATUAS PINTADAS |
 | `188_relieve_real.js` | 65 | RELIEVE REAL DE TODOS LOS DESTINOS |
-| `189_calidad_automatica.js` | 43 | CALIDAD AUTOMÁTICA SEGÚN EL ORDENADOR (P2) |
+| `189_calidad_automatica.js` | 48 | CALIDAD AUTOMÁTICA SEGÚN EL ORDENADOR (P2) |
 | `190_entonces_y_ahora.js` | 58 | ENTONCES Y AHORA (P4) |
 | `191_lectura_facil.js` | 18 | LECTURA FÁCIL (P5) |
 | `192_talleres_de_fuentes.js` | 64 | TALLERES DE FUENTES (P9) |
@@ -238,12 +238,12 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `228_pies_al_suelo.js` | 48 | PIES AL SUELO (22/11) |
 | `229_jugabilidad_4.js` | 160 | JUGABILIDAD (4): diario de misiones, calendario, discursos y cargos (22/11) |
 | `230_jugabilidad_5.js` | 100 | JUGABILIDAD (5): música, trofeos, acertijos, compañía, giros y sesión de clase (22/11) |
-| `231_graficos_4.js` | 149 | GRÁFICOS (4): las diez propuestas del 22/11 |
+| `231_graficos_4.js` | 153 | GRÁFICOS (4): las diez propuestas del 22/11 |
 | `232_lo_que_faltaba.js` | 68 | LO QUE FALTABA (22/11): aves de Blender, casa habitada y color calibrado |
 | `233_correcciones_video_21_11_b.js` | 99 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11), SEGUNDA PARTE: el mundo y la gente |
 | `234_propuestas_p7_p10.js` | 112 | PROPUESTAS P7-P10 (22/11): arquitectura de detalle (2), procesiones, talleres de fuentes y la Atenas romana |
 | `235_jugabilidad_6.js` | 119 | JUGABILIDAD (6): diez propuestas más (22/11) |
-| `236_graficos_5.js` | 102 | GRÁFICOS (5): cielo de noche, aves según la estación, luz baja, sombrillas, grafitos y pétalos |
+| `236_graficos_5.js` | 105 | GRÁFICOS (5): cielo de noche, aves según la estación, luz baja, sombrillas, grafitos y pétalos |
 | `237_diomedes.js` | 107 | DIOMEDES EN EL PORTAL DE LAS LEYENDAS (210) |
 | `238_fases.js` | 36 | LAS FASES DEL JUEGO (acordadas el 22/11; ver fuente/FASES.md) |
 | `239_archivo_suelto.js` | 13 | JUGAR DESDE EL ARCHIVO SUELTO (Nóstos.html, con doble clic) |
@@ -257,7 +257,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `247_plumas_guardadas.js` | 47 | PLUMAS DE ÍCARO GUARDADAS (vídeo 23/11, opción 2: «criaturas que las protegen») |
 | `248_ariadna.js` | 22 | ARIADNA (vídeo 23/11: «me gustaría que se pudiera hablar con Ariadna; el modo atención no dice quién es») |
 | `249_criaturas_blender.js` | 53 | CRIATURAS DE LOS PORTALES, HECHAS EN BLENDER (23/11) |
-| `250_trabajos_de_heracles.js` | 161 | LOS DEMÁS TRABAJOS DE HERACLES EN LOS PORTALES DE LEYENDA (23/11) |
+| `250_trabajos_de_heracles.js` | 176 | LOS DEMÁS TRABAJOS DE HERACLES EN LOS PORTALES DE LEYENDA (23/11) |
 | `251_bestiario_leyendas.js` | 341 | BESTIARIO: 37 PORTALES DE LEYENDA MÁS (23/11: «hazlos todos», hasta llegar a 50 criaturas) |
 | `252_premios_leyendas.js` | 88 | PREMIOS DE LOS PORTALES DE LEYENDA (23/11) |
 | `253_desbloqueos_heroe.js` | 71 | LO QUE SE DESBLOQUEA CON LAS LEYENDAS (23/11: «aplícalos todos») |
@@ -275,13 +275,13 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `265_templos_y_calles.js` | 64 | TEMPLOS Y CALLES (27/11) |
 | `266_mejoras_en_todos_los_mapas.js` | 112 | MEJORAS EN TODOS LOS MAPAS (27/11) |
 | `267_vida_en_las_ciudades.js` | 168 | VIDA EN LAS CIUDADES (27/11) |
-| `268_figuras_blender_en_escenas.js` | 52 | FIGURAS DE BLENDER EN LAS ESCENAS (27/11) |
+| `268_figuras_blender_en_escenas.js` | 53 | FIGURAS DE BLENDER EN LAS ESCENAS (27/11) |
 | `269_figuras_optimizadas.js` | 57 | FIGURAS DE BLENDER OPTIMIZADAS (27/11) |
 | `270_impostores_blender.js` | 27 | FIGURAS LEJANAS SACADAS DE BLENDER (27/11) |
 | `271_jugabilidad_9.js` | 113 | JUGABILIDAD (9): diez propuestas (28/11) |
 | `272_graficos_8.js` | 105 | MÁS MODELOS DE BLENDER Y DETALLES DE LA CIUDAD (27/11) |
 | `273_montanas.js` | 82 | MONTAÑAS MÁS REALES SIN CASTIGAR A LOS EQUIPOS MODESTOS (27/11) |
-| `274_optimizacion_chromebook.js` | 98 | OPTIMIZACIÓN PARA CHROMEBOOKS Y MINI-PC (28/11) |
+| `274_optimizacion_chromebook.js` | 108 | OPTIMIZACIÓN PARA CHROMEBOOKS Y MINI-PC (28/11) |
 | `275_inframundo_2.js` | 64 | EL INFRAMUNDO, MÁS CREÍBLE (28/11) |
 | `276_metas.js` | 138 | METAS: QUE EL JUGADOR SEPA QUÉ PUEDE CONSEGUIR, Y QUIERA CONSEGUIRLO (28/11) |
 | `277_homero_y_quios.js` | 26 | HOMERO Y QUÍOS: LO QUE TE DICEN POR SER QUIOTA (28/11) |
@@ -352,7 +352,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `342_graficos_10.js` | 126 | GRÁFICOS 10 (5/12): diez mejoras |
 | `343_jugabilidad_11.js` | 211 | JUGABILIDAD 11 (5/12): nueve oficios y retos |
 | `344_personajes_9_datos.js` | 4 | PERSONAJES 9: fichas de las 20 caras nuevas (generado por herramientas/blender/caras_nuevas.py) |
-| `345_personajes_9.js` | 362 | PERSONAJES 9: terracota viva (6/12) |
+| `345_personajes_9.js` | 363 | PERSONAJES 9: terracota viva (6/12) |
 | `346_personajes_10.js` | 182 | PERSONAJES 10: lo que faltaba de «terracota viva» (6/12) |
 | `347_menos_llamadas.js` | 66 | MENOS LLAMADAS DE DIBUJO (quinta prueba del mini-PC, 6/12) |
 | `348_prueba_de_mecanicas.js` | 66 | PRUEBA DE RENDIMIENTO: MECÁNICAS (pedido del 6/12, tras el sexto informe del mini-PC) |
@@ -405,7 +405,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `392_presupuesto_por_importancia.js` | 72 | IDEAS DE JUEGOS (13/12) · J6: UN PRESUPUESTO DE TIEMPO PARA LAS TAREAS DE FONDO |
 | `393_trabajo_troceado.js` | 42 | IDEAS DE JUEGOS (13/12) · J9: EL TRABAJO PESADO, TROCEADO POR TIEMPO |
 | `394_precalentar.js` | 21 | IDEAS DE JUEGOS (13/12) · PCL: PRECALENTAR AL LLEGAR Y EN LOS MENÚS |
-| `396_ritmo_estable.js` | 37 | IDEAS DE JUEGOS (14/12) · K8: RITMO ESTABLE PARA QUE EL EQUIPO NO SE CALIENTE |
+| `396_ritmo_estable.js` | 40 | IDEAS DE JUEGOS (14/12) · K8: RITMO ESTABLE PARA QUE EL EQUIPO NO SE CALIENTE |
 | `397_orden_segun_quien_frena.js` | 20 | IDEAS DE JUEGOS (14/12) · K7: ORDEN DE DIBUJO SEGÚN QUIÉN FRENA |
 | `398_calima.js` | 23 | IDEAS DE JUEGOS (14/12) · K5: CALIMA CON LÍMITE DE DIBUJO (SOLO EN EL NIVEL BAJO) |
 | `399_lista_reutilizada.js` | 38 | IDEAS DE JUEGOS (14/12) · K2: LA LISTA DE DIBUJO SE REUTILIZA |
@@ -422,7 +422,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `410_mallas_ligeras.js` | 70 | (inicio del código) |
 | `410a_meshopt_para_trabajador.js` | 485 | MESHOPTIMIZER PARA EL TRABAJADOR (v436, M4 y M6) |
 | `411_luces_por_distancia.js` | 26 | (inicio del código) |
-| `412_sombras_guardadas.js` | 55 | (inicio del código) |
+| `412_sombras_guardadas.js` | 60 | (inicio del código) |
 | `413_compilar_sin_esperar.js` | 15 | IDEAS DE JUEGOS (15/12) · M10: MENOS VARIANTES DE SOMBREADOR Y COMPILAR SIN ESPERAR |
 | `414_modo_clase.js` | 164 | MODO CLASE (15/12): LECCIONES SUELTAS PARA EL AULA |
 | `415_clase_grecia.js` | 376 | MODO CLASE · LECCIONES DE LA ÉPOCA DE ATENAS (386 a.C.) |
@@ -514,7 +514,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `501_viajes_calculados.js` | 183 | VIAJES CALCULADOS (24/12)  ·  ?via=0 lo apaga  ·  prefijo via |
 | `502_manos_a_la_obra.js` | 294 | MANOS A LA OBRA (24/12): TRABAJOS QUE SE HACEN CON LAS MANOS  ·  ?mno=0 lo apaga |
 | `503_noches_legibles.js` | 84 | PROPUESTA 7 (24/12): NOCHES LEGIBLES |
-| `504_paisajes_propios.js` | 234 | PROPUESTA 7 (24/12), SEGUNDA MITAD: CADA REGIÓN, SU PAISAJE |
+| `504_paisajes_propios.js` | 235 | PROPUESTA 7 (24/12), SEGUNDA MITAD: CADA REGIÓN, SU PAISAJE |
 | `505_sonidos_de_verdad.js` | 144 | 505 · QUE SE OIGA CADA LUGAR (v508) |
 | `506_las_tablas_quemadas.js` | 242 | LAS TABLAS QUEMADAS (24/12): EL GRAN MISTERIO (propuesta 3, modo Roma)  ·  ?gmi=0 lo apaga |
 | `507_treinta_con_memoria.js` | 323 | PROPUESTA 4: TREINTA PERSONAJES CON MEMORIA (24/12)  ·  ?prm=0 lo apaga |

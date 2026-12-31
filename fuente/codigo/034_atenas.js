@@ -11,15 +11,15 @@ function bronzeFig(x,y,z,a,look,s){const br=lam('#7d6a3e'),sk=lam('#8f7646');con
 // calles de grava con desagüe de piedra a un lado (dentro de las murallas)
 function athensRoadsDecor(){
   const road=[],ruv=[],drn=[],duv=[],q=(arr,uvs,a,b,c,d,ta,tb,tc,td)=>{arr.push(...a,...b,...c,...a,...c,...d);uvs.push(...ta,...tb,...tc,...ta,...tc,...td);};
-  for(const r of ROADS){const p=r.pts;if(p.some(v=>v[0]>8000))continue;const pts=[];for(let i=0;i<p.length-1;i++){const L=Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]),n=Math.max(1,Math.ceil(L/3));for(let k=0;k<n;k++)pts.push([lerp(p[i][0],p[i+1][0],k/n),lerp(p[i][1],p[i+1][1],k/n)]);}pts.push(p[p.length-1]);
+  for(const r of ROADS){const p=r.pts;if(p.some(v=>v[0]>8000))continue;const pts=[];for(let i=0;i<p.length-1;i++){const L=Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]),n=Math.max(1,Math.ceil(L/2));for(let k=0;k<n;k++)pts.push([lerp(p[i][0],p[i+1][0],k/n),lerp(p[i][1],p[i+1][1],k/n)]);}pts.push(p[p.length-1]);
     let s=0,prev=null;const w=r.w/2;
     for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l,[x,z]=pts[i];if(i)s+=Math.hypot(x-pts[i-1][0],z-pts[i-1][1]);
-      const P=(o,y)=>[x+nx*o,terrainH(x+nx*o,z+nz*o)+y,z+nz*o],ok=terrainH(x,z)>-0.5&&!inCavea(x,z),city=insideWalls(x,z);
-      const cur={ok,city,s,L:P(-w,0.1),R:P(w,0.1),d0:P(w,0.07),d1:P(w+0.8,0.07)};
-      if(prev&&prev.ok&&ok){const u0=prev.s/4,u1=s/4,v=r.w/4;q(road,ruv,prev.L,prev.R,cur.R,cur.L,[u0,0],[u0,v],[u1,v],[u1,0]);
+      const P=(o,y)=>[x+nx*o,sueloMalla(x+nx*o,z+nz*o)+y,z+nz*o],ok=terrainH(x,z)>-0.5&&!inCavea(x,z),city=insideWalls(x,z);
+      const cur={ok,city,s,L:P(-w,0.1),M:P(0,0.1),R:P(w,0.1),d0:P(w,0.07),d1:P(w+0.8,0.07)};
+      if(prev&&prev.ok&&ok){const u0=prev.s/4,u1=s/4,v=r.w/4;q(road,ruv,prev.L,prev.M,cur.M,cur.L,[u0,0],[u0,v/2],[u1,v/2],[u1,0]);q(road,ruv,prev.M,prev.R,cur.R,cur.M,[u0,v/2],[u0,v],[u1,v],[u1,v/2]);
         if(prev.city&&city)q(drn,duv,prev.d0,prev.d1,cur.d1,cur.d0,[u0*2,0],[u0*2,1],[u1*2,1],[u1*2,0]);}
       prev=cur;}}
-  const mk=(pos,uv,tex)=>{if(!pos.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();const m=DMAT(tex);m.side=THREE.DoubleSide;const me=new THREE.Mesh(g,m);me.receiveShadow=true;me.userData.drape=true;scene.add(me);};
+  const mk=(pos,uv,tex)=>{if(!pos.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(normSuelo(pos),3));const m=DMAT(tex);m.side=THREE.DoubleSide;const me=new THREE.Mesh(g,m);me.receiveShadow=true;me.userData.drape=me.userData.nSuelo=true;scene.add(me);};
   mk(road,ruv,'gravel');mk(drn,duv,'drain');
 }
 function athensDecor(){

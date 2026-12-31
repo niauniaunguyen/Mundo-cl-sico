@@ -203,7 +203,8 @@ function p9Reg(g,w){const U=g.userData,P=U.p8;if(!P||U.p9||!U.bp1)return;const m
   Q.face=fi;Q.str=st;const C=fi>=0?P9_ALL[fi]:null;if(strong)PJ9.st.faceN++;if(kid)PJ9.st.kid++;
   if(C&&strong){Q.skin=Q.skin||C.sk;Q.hair=Q.hair||C.pelo;Q.fid=C.id;}
   // barba: 0 la del modelo, 1 afeitado, 2 larga, 3 bigote
-  let beard=0;const bk=P8_BEARD.has(kind);if(bk&&!kid){if(C&&strong){beard=C.barba===0?1:C.barba===2?2:C.barba===3?3:0;}else if(ro&&H('sh')<0.75)beard=1;}if(beard===1)PJ9.st.shave++;
+  let beard=0;const bk=P8_BEARD.has(kind);if(bk&&!kid){if(C&&strong){beard=C.barba===0?1:C.barba===2?2:C.barba===3?3:0;}else if(ro&&H('sh')<0.75)beard=1;}else if(bk)beard=1;   // los niños, sin barba
+  if(beard===1)PJ9.st.shave++;
   // edad, cicatrices, gesto
   const age=kid?0:old?0.75+H('a')*0.25:Math.max(0,(H('a')-0.35)*0.7)+(C&&C.old?C.old*0.4:0);
   const rough=/obrero|esclavo|servus|hoplita|legionario/.test(kind);let scar=0;if(!kid&&(rough?H('sc')<0.28:H('sc')<0.05)){scar=1+Math.floor(H('st')*4);PJ9.st.scar++;}if(Q.fid==='pugil')scar=3;

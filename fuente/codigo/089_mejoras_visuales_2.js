@@ -10,14 +10,16 @@ const updateSky0=updateSky;updateSky=function(){updateSky0();try{
   if(!ov&&scene.fog){const day=DAYF,h=clock.h,dawn=Math.max(0,1-Math.abs(h-6.6)/1.4),dusk=Math.max(0,1-Math.abs(h-18.4)/1.5);
     scene.fog.near=lerp(150,260,day)-dawn*90-dusk*40;scene.fog.far=lerp(1250,2400,day)-dawn*700-dusk*350;
     if(dusk>0)scene.fog.color.lerp(_c1.set('#e0a86e'),dusk*0.35);if(dawn>0)scene.fog.color.lerp(_c1.set('#c9c4cf'),dawn*0.4);}
-  if(VIS.winMat){const night=clamp(1-DAYF*1.6,0,1);VIS.winMat.opacity=night*0.95;VIS.win.visible=night>0.02;}}catch(e){}};
+  if(VIS.winMat){const night=clamp(1-DAYF*1.6,0,1);VIS.winMat.opacity=night*0.95;VIS.win.visible=night>0.02&&!visNoc();}}catch(e){}};
+// (v579) con las noches legibles (503) ya hay ventanas en su sitio: estas, que además se ponían a 5,6 m en casas de una planta, sobran
+function visNoc(){try{return !!NOC.on;}catch(e){return false;}}
 // ventanas con luz de lucerna: dos o tres por casa, en sus fachadas
 function visWindows(){const hs=footprints.filter(f=>f.house&&f.w>3&&f.d>3);if(!hs.length)return;const per=3,N=hs.length*per;
   const c=document.createElement('canvas');c.width=32;c.height=48;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,48);g.addColorStop(0,'#ffcf7a');g.addColorStop(1,'#ff9a3a');x.fillStyle=g;x.fillRect(0,0,32,48);x.fillStyle='rgba(60,30,10,.85)';x.fillRect(14,0,4,48);x.fillRect(0,22,32,3);
   const m=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:0,depthWrite:false,fog:true}),im=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.75,1.05),m,N),d=new THREE.Object3D(),R=mulberry32(4242);let k=0;
   for(const f of hs){const a=f.a||0;for(let i=0;i<per;i++){if(R()<0.35)continue;const side=Math.floor(R()*4),u=(R()-0.5)*0.7;let lx,lz,nx,nz;
       if(side===0){lx=u*f.w;lz=f.d/2+0.06;nx=0;nz=1;}else if(side===1){lx=u*f.w;lz=-f.d/2-0.06;nx=0;nz=-1;}else if(side===2){lx=f.w/2+0.06;lz=u*f.d;nx=1;nz=0;}else{lx=-f.w/2-0.06;lz=u*f.d;nx=-1;nz=0;}
-      const p=toW(lx,lz,f.x,f.z,a),wn=toW(nx,nz,0,0,a),gy=terrainH(p[0],p[1]);if(!isFinite(gy))continue;d.position.set(p[0],gy+(R()<0.5?2.4:5.6),p[1]);d.rotation.set(0,Math.atan2(wn[0],wn[1]),0);d.updateMatrix();im.setMatrixAt(k++,d.matrix);}}
+      const p=toW(lx,lz,f.x,f.z,a),wn=toW(nx,nz,0,0,a),gy=terrainH(p[0],p[1]);if(!isFinite(gy))continue;d.position.set(p[0],gy+(R()<0.5||!(f.h>7||(!f.h&&MODE==='roma'&&f.x<8000))?2.4:5.6),p[1]);d.rotation.set(0,Math.atan2(wn[0],wn[1]),0);d.updateMatrix();im.setMatrixAt(k++,d.matrix);}}
   im.count=k;im.instanceMatrix.needsUpdate=true;im.frustumCulled=false;im.renderOrder=2;scene.add(im);VIS.win=im;VIS.winMat=m;}
 // incienso en los altares cercanos (lararios, altares de las encrucijadas, la Hécate)
 function visSetup(){try{visWindows();}catch(e){console.warn('visWindows',e);}

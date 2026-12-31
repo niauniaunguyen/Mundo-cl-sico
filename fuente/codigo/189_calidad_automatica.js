@@ -17,10 +17,13 @@ function aqApply(){const b=aqBase(),L=AQ.lvl,k=L>=2?1:L===1?0.6:0.35;
   try{const sh=L>=1&&b.sh;if(renderer.shadowMap.enabled!==sh){renderer.shadowMap.enabled=sh;scene.traverse(o=>{if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>x.needsUpdate=true);}});}}catch(e){}
   try{renderer.setPixelRatio(AQ.pr);}catch(e){}}
 function aqStep(fps){AQ.log.push(Math.round(fps));if(AQ.log.length>20)AQ.log.shift();
-  if(fps<30){AQ.good=0;
+  // (v579) sin vaivenes: para bajar hacen falta dos medidas malas seguidas, y si un escalón recién subido no aguanta no se vuelve a subir en 3 minutos
+  // (cambiar las sombras obliga a rehacer los sombreadores: un tirón cada pocos segundos sería peor que verse un poco menos bien)
+  if(fps>=30)AQ.bad=0;const now=performance.now();
+  if(fps<30){AQ.good=0;if((AQ.bad=(AQ.bad||0)+1)<2)return '';AQ.bad=0;if(AQ.subio&&now-AQ.subio<40000)AQ.veto=now+180000;AQ.subio=0;
     if(AQ.pr>0.6+1e-3){AQ.pr=Math.max(0.6,+(AQ.pr*0.85).toFixed(3));aqApply();return 'pr-';}
     if(AQ.lvl>0){AQ.lvl--;aqApply();return 'lvl-';}return '';}
-  if(fps>55){if(++AQ.good<2)return '';AQ.good=0;
+  if(fps>55){if(++AQ.good<2||now<(AQ.veto||0))return '';AQ.good=0;AQ.subio=now;
     if(AQ.lvl<2){AQ.lvl++;aqApply();return 'lvl+';}
     if(AQ.pr<AQ.prMax-1e-3){AQ.pr=Math.min(AQ.prMax,+(AQ.pr/0.85).toFixed(3));aqApply();return 'pr+';}}
   else AQ.good=0;return '';}
@@ -28,7 +31,9 @@ function aqStep(fps){AQ.log.push(Math.round(fps));if(AQ.log.length>20)AQ.log.shi
   if(typeof ACC!=='undefined'&&(ACC.lite||ACC.noAuto)){AQ.last=now;return;}   // el modo ligero manual y la opción desactivada mandan
   if(typeof ui==='undefined'||ui!=='play'||document.hidden||typeof renderer==='undefined'){AQ.last=now;return;}
   if(!AQ.started){AQ.started=1;AQ.prMax=AQ.pr=renderer.getPixelRatio();aqBase();try{FPSW.asked=true;}catch(e){}}   // sustituye al encendido de golpe del modo ligero
-  const dt=(now-(AQ.last||now))/1000;AQ.last=now;if(dt<=0||dt>5)return;   // hasta 5 s por imagen: en un ordenador muy lento también hay que medir (al volver de otra pestaña el salto es mayor)AQ.t+=dt;AQ.n++;
+  const dt=(now-(AQ.last||now))/1000;AQ.last=now;if(dt<=0||dt>5)return;AQ.vis=(AQ.vis||0)+dt;if(AQ.vis<20)return;   // los primeros 20 s el mundo aún se está cargando
+     // hasta 5 s por imagen: en un ordenador muy lento también hay que medir (al volver de otra pestaña el salto es mayor)
+  AQ.t+=dt;AQ.n++;   // (v579) esta línea quedó dentro del comentario en la v276 y el ajuste automático no medía nunca
   if(AQ.t>=4){const fps=AQ.n/AQ.t;AQ.t=0;AQ.n=0;aqStep(fps);}})(0);
 // opción en Accesibilidad
 {const f=accMenu;accMenu=function(){f.apply(this,arguments);try{const box=$('accBox');if(!box||box.querySelector('[data-k="noAuto"]'))return;const ref=box.querySelector('input[data-k="lite"]');if(!ref)return;

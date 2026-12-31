@@ -36,7 +36,10 @@ function g5Flocks(){G5.mur={p:g5Pts(420,0.9,0x1a1612,{op:0}),c:new THREE.Vector3
 function g5Crane(){if(!aOK())return;const t=AUD.ctx.currentTime,o=AUD.ctx.createOscillator(),g=envGain(t,0.035,0.02,0.35,AUD.master);o.type='sawtooth';o.frequency.setValueAtTime(720,t);o.frequency.linearRampToValueAtTime(560,t+0.3);o.connect(g);o.start(t);o.stop(t+0.4);}
 // ---- V7 gorriones (en el suelo: los tejados de los modelos no tienen una superficie medible para posarlos)
 let G5_SPG=null,G5_SPM=null;
-function g5Sparrow(x,y,z){if(!G5_SPG){G5_SPG=new THREE.SphereGeometry(0.07,6,4);G5_SPG.scale(1.4,1,1);G5_SPM=new THREE.MeshLambertMaterial({color:0x7a5a3c});}const m=new THREE.Mesh(G5_SPG,G5_SPM);m.position.set(x,y,z);m.rotation.y=Math.random()*TAU;scene.add(m);return {m,x,y,z,fly:0,vx:0,vy:0,vz:0,hop:Math.random()*3};}
+// (v579) cuerpo, cabeza, pico y cola: antes era solo una bolita marrón
+function g5Gorrion(){const T=(x,y,z,rz,sx,sy,sz)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,0,rz)),new THREE.Vector3(sx,sy,sz)),b=new THREE.SphereGeometry(0.05,7,5),c=new THREE.ConeGeometry(0.011,0.03,4),q=new THREE.BoxGeometry(0.075,0.008,0.028);
+  return mergeGeos([[b,T(0,0,0,0.3,1.35,0.95,0.9)],[b,T(0.062,0.048,0,0,0.66,0.64,0.62)],[c,T(0.105,0.046,0,-Math.PI/2,1,1,1)],[q,T(-0.09,-0.004,0,-0.25,1,1,1)]]);}
+function g5Sparrow(x,y,z){if(!G5_SPG){G5_SPG=g5Gorrion();G5_SPM=new THREE.MeshLambertMaterial({color:0x7a5a3c});}const m=new THREE.Mesh(G5_SPG,G5_SPM);m.position.set(x,y,z);m.rotation.y=Math.random()*TAU;scene.add(m);return {m,x,y,z,fly:0,vx:0,vy:0,vz:0,hop:Math.random()*3};}
 function g5Sparrows(){for(const s of G5.sp)scene.remove(s.m);G5.sp=[];let n=0;
   for(let k=0;k<40&&n<5;k++){const t=Math.random()*TAU,r=10+Math.random()*25,x=player.x+Math.cos(t)*r,z=player.z+Math.sin(t)*r;if(!isFree(x,z,1.2))continue;const y0=floorAt(x,z);if(y0<-0.5||Math.abs(y0-player.feet)>6)continue;n++;
     const m=3+Math.floor(Math.random()*4);for(let i=0;i<m;i++){const px=x+(Math.random()-0.5)*2.2,pz=z+(Math.random()-0.5)*2.2;if(isFree(px,pz,0.2))G5.sp.push(g5Sparrow(px,floorAt(px,pz)+0.07,pz));}}}

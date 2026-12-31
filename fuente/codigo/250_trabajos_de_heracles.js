@@ -17,9 +17,24 @@
 // (Los establos de Augías y el cinturón de Hipólita no tienen criatura: no tienen portal.)
 const HER12={};
 // ---- escenarios
+// (v579) el bosque de alrededor: antes, conos lisos sobre un suelo vacío. Robles de copa redonda (abetos en la nieve del Erimanto), matas, hierba y lomas al fondo
+function herCopa(abeto){const L=[],b=new THREE.SphereGeometry(1,8,6),M=(x,y,z,s,t)=>new THREE.Matrix4().makeScale(s,t||s,s).setPosition(x,y,z);
+  if(abeto)for(let i=0;i<4;i++)L.push([new THREE.ConeGeometry(1.7-i*0.36,1.9-i*0.2,8),new THREE.Matrix4().makeRotationY(i).setPosition(0,1.7+i*1.05,0)]);
+  else for(const q of[[0,3.7,0,1.5,1.25],[1.1,3.1,0.3,1.05],[-1,3.2,-0.4,1.1],[0.2,3,-1.1,1],[-0.2,3,1.1,0.95]])L.push([b,M(...q)]);
+  const g=mergeGeos(L),P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),k=1+0.07*Math.sin(x*7+z*5)*Math.cos(y*6);P.setXYZ(i,x*k,y,z*k);}return g;}
+function herBosque(R,opt){const g=R.g,r=mulberry32((opt.seed||5)*31+opt.trees),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color(),base=new THREE.Color(opt.treeC||'#3e5232').offsetHSL(0,0.04,0.07);
+  const pon=(G,m,n,f)=>{const im=new THREE.InstancedMesh(G,m,n);for(let i=0;i<n;i++){const[x,y,z,k,h]=f(i);M.compose(p.set(x,y,z),Q.setFromAxisAngle(Y,r()*TAU),s.set(k,h||k,k));im.setMatrixAt(i,M);im.setColorAt(i,c);}im.frustumCulled=false;im.userData.noCull=im.userData.noInst=true;g.add(im);return im;};
+  const T=[];for(let i=0;i<opt.trees;i++){const a=i/opt.trees*TAU+r()*0.5,d=LEY_RA+4+r()*18;T.push([Math.cos(a)*d,0,Math.sin(a)*d,0.95+r()*0.7,1+r()*0.75]);}
+  const tr=new THREE.CylinderGeometry(0.16,0.27,3,7);tr.translate(0,1.5,0);const W=new THREE.MeshLambertMaterial({color:0xffffff});
+  pon(tr,W,T.length,i=>{c.set('#5f4a36').offsetHSL(0,0,r()*0.05);return T[i];}).castShadow=true;pon(herCopa(opt.snow),W,T.length,i=>{c.copy(base).offsetHSL((r()-0.5)*0.04,0,(r()-0.5)*0.08);return T[i];}).castShadow=true;
+  pon(g4Mata(),W,22,()=>{c.copy(base).offsetHSL(0.02,0,(r()-0.3)*0.1);const a=r()*TAU,d=LEY_RA+1.5+r()*14,k=0.6+r()*0.8;return[Math.cos(a)*d,0,Math.sin(a)*d,k,k*0.8];});
+  if(!opt.snow){const P=[];for(let i=0;i<7;i++){const a=i*0.9,x=Math.cos(a),z=Math.sin(a),l=0.3+(i%3)*0.09;P.push(-z*0.02,0,x*0.02,z*0.02,0,-x*0.02,x*0.13,l,z*0.13);}
+    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(P.map((v,i)=>i%3===1?1:0),3));
+    pon(G,hierbaMat({color:0xffffff}),260,()=>{c.set('#8f9a52').offsetHSL((r()-0.5)*0.05,0,(r()-0.5)*0.12);const a=r()*TAU,d=4+Math.sqrt(r())*28;return[Math.cos(a)*d,0,Math.sin(a)*d,0.8+r()*0.8];});}
+  pon(new THREE.SphereGeometry(1,12,6,0,TAU,0,Math.PI/2),W,13,i=>{c.set(opt.snow?'#dfe5e8':opt.treeC||'#5a6440').lerp(new THREE.Color('#9aa38c'),0.45);const a=i/13*TAU;return[Math.cos(a)*61,-0.5,Math.sin(a)*61,17+r()*7,8+r()*9];});}
 function herArena(room,c1,c2,opt){const R=legArena(room,c1,c2);const g=R.g;opt=opt||{};
-  if(opt.rocks)legRocks(R,opt.rocks,LEY_RA+2,LEY_RA+14,opt.rockC||'#8d8476',opt.seed||5);
-  if(opt.trees){const m=lam(opt.treeC||'#3e5232');for(let i=0;i<opt.trees;i++){const a=Math.random()*TAU,r=LEY_RA+4+Math.random()*16,h=5+Math.random()*4,t=new THREE.Mesh(new THREE.ConeGeometry(1.4+Math.random(),h,7),m);t.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r);t.castShadow=true;g.add(t);}}
+  if(opt.rocks||opt.trees)legRocks(R,opt.rocks||7,LEY_RA+2,LEY_RA+14,opt.rockC||'#8d8476',opt.seed||5);
+  if(opt.trees)herBosque(R,opt);
   if(opt.sea){const s=new THREE.Mesh(new THREE.CircleGeometry(60,40,Math.PI*0.1,Math.PI*0.8),new THREE.MeshPhongMaterial({color:'#2f5f78',shininess:80}));s.rotation.x=-Math.PI/2;s.rotation.z=Math.PI;s.position.set(0,0.03,-LEY_RA-3);g.add(s);}
   if(opt.snow){const m=lam('#f2f4f6');for(let i=0;i<40;i++){const a=Math.random()*TAU,r=LEY_RA+1+Math.random()*12,s=1+Math.random()*3,k=new THREE.Mesh(new THREE.SphereGeometry(s,8,6),m);k.scale.y=0.35;k.position.set(Math.cos(a)*r,0,Math.sin(a)*r);g.add(k);}}
   if(opt.dark){for(let i=0;i<10;i++){const a=i/10*TAU,f=new THREE.Sprite(new THREE.SpriteMaterial({map:TORCH_TEX,color:'#6a8aff',transparent:true,opacity:0.5,blending:THREE.AdditiveBlending,depthWrite:false}));f.scale.set(1.4,2.2,1);f.position.set(Math.cos(a)*(LEY_RA+2),1.2,Math.sin(a)*(LEY_RA+2));g.add(f);}}

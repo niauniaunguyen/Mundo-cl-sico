@@ -47,13 +47,28 @@ function defineGates(){
       if(sl&&(f==='atenas'||ISLANDS.find(q=>q.id===f).land)&&Math.hypot(gx-sl.x,gz-sl.z)<1){ox=sl.ox;oz=sl.oz;ol=1;}
       GATES_W.push({from:f,to:t,x:gx,z:gz,ox:ox/ol,oz:oz/ol,br,path});}}
 }
+// ---- (v579) caminos pegados al suelo que se ve
+// La malla del terreno de cerca tiene casillas de 5 m: entre sus vértices el suelo dibujado no es terrainH. Los caminos se apoyan en la malla
+// (misma diagonal que PlaneGeometry), en tramos de 2 m con un punto en el centro: antes eran losas de hasta 12 m que volaban sobre las orillas.
+function sueloMalla(x,z){if(x>8000)return terrainH(x,z);const S=INNER.size/2,u=(x-INNER.x+S)/5,v=(z-INNER.z+S)/5,i=Math.floor(u),j=Math.floor(v);if(i<0||j<0||i>=INNER.size/5||j>=INNER.size/5)return terrainH(x,z);
+  const h=(a,b)=>terrainH(INNER.x-S+a*5,INNER.z-S+b*5),s=u-i,t=v-j,B=h(i,j+1),D=h(i+1,j);if(s+t<1){const A=h(i,j);return A+s*(D-A)+t*(B-A);}const C=h(i+1,j+1);return C+(1-s)*(B-C)+(1-t)*(D-C);}
+// la luz del camino, la del terreno: con la normal de cada losa, un tramo salía más oscuro que sus vecinos
+function normSuelo(P){const N=new Float32Array(P.length);for(let i=0;i<P.length;i+=3){const x=P[i],z=P[i+2],a=terrainH(x-2.5,z)-terrainH(x+2.5,z),b=terrainH(x,z-2.5)-terrainH(x,z+2.5),l=Math.hypot(a,5,b);N[i]=a/l;N[i+1]=5/l;N[i+2]=b/l;}return N;}
+function cintaSuelo(P,w,lift,punta){const Q=[],S=[0];for(let i=0;i<P.length-1;i++){const L=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]),n=Math.max(1,Math.ceil(L/2));for(let k=0;k<n;k++)Q.push([lerp(P[i][0],P[i+1][0],k/n),lerp(P[i][1],P[i+1][1],k/n)]);}Q.push(P[P.length-1]);
+  for(let i=1;i<Q.length;i++)S.push(S[i-1]+Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]));const T=S[S.length-1],pos=[],ix=[];
+  for(let i=0;i<Q.length;i++){const a=Q[Math.max(0,i-1)],b=Q[Math.min(Q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=punta?Math.min(1,0.25+S[i]/punta):1,nx=-(b[1]-a[1])/l*w/2*k,nz=(b[0]-a[0])/l*w/2*k;   // el arranque, en punta: que no empiece de golpe
+    for(const s of[1,0,-1]){const x=Q[i][0]+nx*s,z=Q[i][1]+nz*s;pos.push(x,sueloMalla(x,z)+lift,z);}if(i){const c=i*3;ix.push(c-3,c+1,c-2,c-3,c,c+1,c-2,c+2,c-1,c-2,c+1,c+2);}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(normSuelo(pos),3));g.setIndex(ix);return g;}
+// ¿cae en un camino de los que llevan a una puerta o a otro sitio del mapa? Las matas, la hierba y las flores no crecen en él. (Los de ROADS los mira roadDist)
+const CAM_FR=[],CAM_G={n:-1,g:new Map()};
+function enCamino(x,z,m){if(CAM_G.n!==CAM_FR.length+GATES_W.length*1e4){CAM_G.n=CAM_FR.length+GATES_W.length*1e4;CAM_G.g.clear();const F=CAM_FR.slice();for(const q of GATES_W)if(q.path)for(let i=0;i<q.path.length-1;i++)F.push([...q.path[i],...q.path[i+1],2.2]);
+    for(const f of F){const L=Math.hypot(f[2]-f[0],f[3]-f[1]),n=Math.ceil(L/4)||1,v=new Set();for(let k=0;k<=n;k++)for(const a of[-1,0,1])for(const b of[-1,0,1])v.add((Math.floor(lerp(f[0],f[2],k/n)/8)+a)+','+(Math.floor(lerp(f[1],f[3],k/n)/8)+b));for(const k of v){let l=CAM_G.g.get(k);if(!l)CAM_G.g.set(k,l=[]);l.push(f);}}}
+  const l=CAM_G.g.get(Math.floor(x/8)+','+Math.floor(z/8));if(!l)return false;for(const f of l){const dx=f[2]-f[0],dz=f[3]-f[1],t=clamp(((x-f[0])*dx+(z-f[1])*dz)/(dx*dx+dz*dz||1),0,1);if(Math.hypot(x-f[0]-dx*t,z-f[1]-dz*t)<f[4]+(m||0))return true;}return false;}
 // después del terreno: el camino de tierra, dos mojones y un letrero en cada puerta
 function buildGates(){
   const dirt=new THREE.MeshLambertMaterial({color:'#a8957a',polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),st=MODE==='roma'?TRAV_STONE():M.limestone;
   for(const g of GATES_W){
-    if(g.path){const pos=[],P=g.path;for(let i=0;i<P.length-1;i++){const[a,b]=[P[i],P[i+1]],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l*2.2,nz=dx/l*2.2,
-        q=(x,z)=>[x,terrainH(x,z)+0.07,z],A=q(a[0]+nx,a[1]+nz),Bv=q(a[0]-nx,a[1]-nz),C=q(b[0]-nx,b[1]-nz),D=q(b[0]+nx,b[1]+nz);pos.push(...A,...Bv,...C,...A,...C,...D);}
-      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.computeVertexNormals();const m=new THREE.Mesh(geo,dirt);m.material.side=THREE.DoubleSide;m.receiveShadow=true;m.userData.drape=true;scene.add(m);}
+    if(g.path){const geo=cintaSuelo(g.path,4.4,0.09,6),m=new THREE.Mesh(geo,dirt);m.material.side=THREE.DoubleSide;m.receiveShadow=true;m.userData.drape=m.userData.nSuelo=true;scene.add(m);}
     const a=Math.atan2(g.ox,g.oz),gy=terrainH(g.x,g.z),grpG=grp(g.x,gy,g.z,a);
     // puerta ancha y alta (vídeo de Roma): dos pilares de 7 m a 10 m uno de otro y un dintel, para pasar a pie, a caballo o volando
     for(const s of[-1,1]){box(1.2,7.2,1.2,st,s*5,3.4,0,grpG);box(1.6,0.5,1.6,st,s*5,7.05,0,grpG);const p=toW(s*5,0,g.x,g.z,a);addBox(p[0],p[1],1.2,1.2,a);}
@@ -69,7 +84,7 @@ function gateClearWalls(){const m=new THREE.Matrix4(),v=new THREE.Vector3(),Z=ne
     for(const g of GATES_W){const dx=v.x-g.x,dz=v.z-g.z;if(Math.abs(dx)>40||Math.abs(dz)>40)continue;const along=-(dx*g.ox+dz*g.oz),side=Math.abs(dx*g.oz-dz*g.ox);if(Math.abs(along)<30&&side<8){im.setMatrixAt(i,Z);c=true;break;}}}
     if(c)im.instanceMatrix.needsUpdate=true;}}
 // franja que sigue el relieve (caminos, cañadas, lindes): una losa plana larga queda enterrada o flotando
-function drapeStrip(x0,z0,x1,z1,w,mat,lift){const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.ceil(L/4)),nx=-(z1-z0)/L*w/2,nz=(x1-x0)/L*w/2,pos=[],y=(x,z)=>terrainH(x,z)+Math.max(w>8?0.4:0.22,lift||0);   // las franjas anchas, un poco más altas: en Cartago la hierba y el camino parpadeaban
+function drapeStrip(x0,z0,x1,z1,w,mat,lift){if(w<9)CAM_FR.push([x0,z0,x1,z1,w/2]);const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.ceil(L/4)),nx=-(z1-z0)/L*w/2,nz=(x1-x0)/L*w/2,pos=[],y=(x,z)=>terrainH(x,z)+Math.max(w>8?0.4:0.22,lift||0);   // las franjas anchas, un poco más altas: en Cartago la hierba y el camino parpadeaban
   const P=[];for(let i=0;i<=n;i++){const x=lerp(x0,x1,i/n),z=lerp(z0,z1,i/n);P.push([x+nx,y(x+nx,z+nz),z+nz,x-nx,y(x-nx,z-nz),z-nz]);}
   for(let i=0;i<n;i++){const a=P[i],b=P[i+1];if(Math.max(Math.abs(a[1]-a[4]),Math.abs(b[1]-b[4]),Math.abs(a[1]-b[1]),Math.abs(a[4]-b[4]))>Math.max(2.5,w*0.35))continue;   // en las laderas muy empinadas no se pinta
   pos.push(a[0],a[1],a[2],b[0],b[1],b[2],a[3],a[4],a[5],a[3],a[4],a[5],b[0],b[1],b[2],b[3],b[4],b[5]);}

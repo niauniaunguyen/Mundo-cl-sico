@@ -32,6 +32,10 @@ function* g4Slopes(){if(typeof TERR_MATS==='undefined')return;let n=0;const T=[]
   C.needsUpdate=true;n++;yield;}return n;}
 // celdas de 5 m pegadas a un camino (se calcula una vez)
 function g4NearRoad(x,z){if(!G4.rg){G4.rg=new Set();try{for(const r of ROADS){const p=r.pts;for(let i=0;i<p.length-1;i++){const ax=p[i][0],az=p[i][1],bx=p[i+1][0],bz=p[i+1][1],L=Math.hypot(bx-ax,bz-az);for(let t=0;t<=L;t+=2.5){const px=ax+(bx-ax)*t/L,pz=az+(bz-az)*t/L;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)G4.rg.add(Math.floor(px/5+a)+','+Math.floor(pz/5+b));}}}}catch(e){}}return G4.rg.has(Math.floor(x/5)+','+Math.floor(z/5));}
+// (v579) la mata: media bola con bultos y luz suave. La de veinte caras, de cerca, parecía un bloque verde tallado
+function g4Mata(){const g=new THREE.SphereGeometry(0.9,8,4,0,TAU,0,Math.PI*0.62),P=g.attributes.position,N=g.attributes.normal,v=new THREE.Vector3();
+  for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);const pie=v.y<-0.2;if(pie){const l=Math.hypot(v.x,v.z)||1;v.set(v.x/l*0.84,-1.1,v.z/l*0.84);}const a=Math.atan2(v.z,v.x),k=1+0.17*Math.sin(a*3+v.y*4)+0.1*Math.sin(a*2+1.3);P.setXYZ(i,v.x*k,pie?v.y:v.y*(1+0.14*Math.sin(a*3+2)*(1-Math.abs(v.y))),v.z*k);if(pie)v.y=-0.25;v.normalize();v.y+=0.25;v.normalize();N.setXYZ(i,v.x,v.y,v.z);}
+  return g;}
 // ---- V1b: matorral, olivos y caliza en las laderas
 function* g4Veg(){if(G4.done.veg||typeof chunked!=='function'||typeof terrainH!=='function')return;G4.done.veg=1;const c=g4Center(),R0=MODE==='roma'?1300:820,R1=R0+1000,M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),V=new THREE.Vector3(),E=new THREE.Euler();
   const shrub=[],olive=[],rock=[],cliff=[];const slope=(x,z)=>{const a=terrainH(x+2,z)-terrainH(x-2,z),b=terrainH(x,z+2)-terrainH(x,z-2);return Math.hypot(a,b)/4;};
@@ -45,7 +49,7 @@ function* g4Veg(){if(G4.done.veg||typeof chunked!=='function'||typeof terrainH!=
   if(MODE!=='roma'&&typeof ACRO!=='undefined'){for(let i=0;i<260;i++){if((i&31)===31)yield;const a=i/260*TAU,j=g4R(i,7),rx=ACRO.rx*(1.02+j*0.18),rz=ACRO.rz*(1.02+j*0.18),x=ACRO.x+Math.cos(a)*rx,z=ACRO.z+Math.sin(a)*rz,y=terrainH(x,z);
       E.set(j*2,a,j);Q.setFromEuler(E);const sc=3+j*5;S.set(sc,sc*1.6,sc*0.9);M.compose(V.set(x,y-sc*0.4,z),Q,S);cliff.push({m:M.clone(),c:new THREE.Color().setHSL(0.09,0.14,0.5+j*0.12)});}}
   const mS=IMF.on&&typeof whiteRole==='function'?whiteRole('foliage'):new THREE.MeshLambertMaterial({color:0xffffff}),mR=new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true});
-  yield;if(shrub.length)chunked(new THREE.IcosahedronGeometry(0.9,0),mS,shrub,{veg:true,shadow:false});yield;
+  yield;if(shrub.length)chunked(g4Mata(),mS,shrub,{veg:true,shadow:false});yield;
   G4.rockL=rock;G4.cliffL=cliff;   // las rocas se ponen con los modelos escaneados (233), no con poliedros
   if(olive.length){const tg=new THREE.CylinderGeometry(0.12,0.2,2.2,5);tg.translate(0,1.1,0);const cg=new THREE.IcosahedronGeometry(1.5,0);cg.scale(1.3,0.8,1.3);cg.translate(0,2.7,0);
     chunked(tg,new THREE.MeshLambertMaterial({color:'#5b4a38'}),olive,{veg:true});chunked(cg,new THREE.MeshLambertMaterial({color:'#7d8a62'}),olive,{veg:true});}

@@ -3355,6 +3355,19 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v579 (31/12) — Los 15 fallos de la primera grabación en el PC potente
+Pedido: corregir los 15 de la lista sacada de `capturas_nostos_atenas.html` (172 capturas, acuarela, nivel bajo).
+- **1 · Sombras y llamadas.** (a) `sgdDyn` (412) daba por móviles cientos de piezas quietas (las que 387 deja a medio contar) y las repintaba en cada imagen: ahora compara sitio, forma y copias. Mégara 1.280 → 387; al salir de un portal 566 → 165. El salto a 1.250 llamadas de la grabación no se pudo repetir sin pantalla. (b) El ajuste automático de calidad (189) estaba muerto desde la v276: su contador había quedado dentro de un comentario. Vive otra vez, con dos medidas malas seguidas para bajar, 20 s de espera al empezar y veto de 3 min si un escalón recién subido no aguanta.
+- **2 · Ventanas flotantes.** `VIS.win` (089) ponía la mitad a 5,6 m en casas de una planta y convivía con las de 503: ya no se ve si NOC está encendido, y la altura mira la casa.
+- **3, 4, 13 · Lámina del Erídano, losa y tramo mal unido.** Los caminos se apoyan en la malla del terreno que se ve (`sueloMalla`, casillas de 5 m), en tramos de 2 m con punto central y la luz del terreno (`cintaSuelo`, `normSuelo`, 012). El Erídano llega hasta el río excavado.
+- **5 · Leyendas de Heracles:** `herBosque` (250): robles o abetos, matas, hierba y lomas en vez de conos (jabalí, yeguas, cierva, Ladón, Cromión, Calidón y la Cólquide).
+- **6 · Niños sin barba:** figura del joven (en Roma, la togada de los niños libres) y barba 1 = afeitado en 345.
+- **7 · Deméter** sale del arroyo (`outsideSpot` mira `riverWater`). **9 · Caminos sin matas, hierba ni flores** (`enCamino`: `GATES_W` y las cintas de `drapeStrip`).
+- **10, 11, 12 · Matas redondeadas** (231, 504), gorriones con cabeza, pico y cola (236), flores de cinco pétalos (122).
+- **14 · `regionName()`** dentro de un interior da el nombre del interior, no «Tu casa».
+- **15 · Tope de 30 y nivel del equipo.** El tope (396) pide dos medidas malas y se prueba a quitar a los 8, 15, 30 y 60 s. El nivel (274) se mide a los 25 s con la mediana y sin tope, y se repasa cada 90 s hasta tres veces: sube o baja un escalón; lo elegido a mano no se toca.
+- **8 · Manchas negras en las colinas:** van con el repaso de la acuarela (v580).
+
 ## v578 (31/12) — Tebas también tiene modo ligero (sin sombras)
 Pedido: apagar en Tebas las sombras del modo ligero (pendiente de la v577). La causa era más honda: `ACC` salía vacío de `000z_huecos.js`.
 - **Los ajustes del equipo se leen en Tebas (`fuente/tebas/099t_ajustes.js`, ?aj=0):** modo ligero, nivel, tamaño y fuente del texto, contraste. `accApply`, `accSave`, `accGpuWeak`… se copian del 099 (línea «copiar» de `modulos.txt`). Con el modo ligero no hay sombras y funcionan 360, 362, 390, 399 y `UNA`. Mercado de la orilla, sin pantalla: 635 → 245 llamadas, 476 → 234 ms por imagen.

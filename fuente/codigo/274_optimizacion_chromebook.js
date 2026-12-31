@@ -34,11 +34,21 @@ function k9Split(m,seg,nb){try{const g=m.geometry,idx=g.index,P=g.attributes.pos
   m.userData.k9split=1;K9.splits.push(m);}catch(e){console.warn('k9 split',e);}}
 if(typeof buildTerrain==='function'){const f=buildTerrain;buildTerrain=function(size,seg,cx,cz,inner){const a=[...arguments];if(!inner&&k9Lite())a[1]=Math.round(seg*0.6);
   const m=f.apply(this,a);if(m&&m.geometry)k9Split(m,a[1],inner?4:3);return m;};}
-// ---------- 29. nivel del equipo: la primera vez se mide (5 s de juego, tras 10 s para que se asiente) y se guarda
-function k9Bench(dt){if(K9.bench==='done'||k9Lite())return;try{if(ACC.tier){K9.bench='done';return;}}catch(e){return;}
-  K9.tierT+=dt;if(K9.tierT<10)return;if(!K9.bench)K9.bench={t:0,n:0,t0:performance.now()};K9.bench.n++;K9.bench.t=(performance.now()-K9.bench.t0)/1000;if(K9.bench.t<5)return;   // con el reloj real: el del juego se frena en los equipos lentos y daba más imágenes de las que había
-  const fps=K9.bench.n/K9.bench.t,tier=fps<25?'bajo':fps<45?'medio':'alto';K9.bench='done';try{ACC.tier=tier;ACC.tierFps=Math.round(fps);accSave();}catch(e){}k9Apply(true);
-  if(tier!=='alto')toast('<span class="label">Calidad ajustada a tu equipo</span><br>Nivel '+tier+' ('+Math.round(fps)+' imágenes/s). Lo puedes cambiar en el menú › Accesibilidad.');}
+// ---------- 29. nivel del equipo: se mide jugando (5 s) y se guarda. (v579) Antes se medía una sola vez, a los 10 s de empezar, con
+// el mundo aún cargando y a veces con el tope de 30 puesto: un equipo potente quedaba en «bajo» para siempre. Ahora: a los 25 s de juego
+// seguido, sin tope y con la mediana (un tirón suelto no cuenta); y luego se repasa cada 90 s, hasta tres veces por partida: sube un
+// escalón si va sobrado y baja si no llega. Lo elegido a mano no se toca, y un nivel que no aguantó no se vuelve a probar.
+const K9_ESC=['bajo','medio','alto'];
+function k9Bench(dt){if(K9.bench==='done'||k9Lite())return;try{if(ACC.tierSet||(ACC.tier&&!ACC.tierFps)){K9.bench='done';return;}}catch(e){return;}
+  let quieto=true;try{quieto=ui==='play'&&!document.hidden&&!INT2.in&&!INT2.busy;}catch(e){}
+  if(!quieto){K9.mid=false;K9.bench=null;K9.tierT=Math.min(K9.tierT,15);return;}
+  const nuevo=!ACC.tier||ACC.tierV!==2;K9.tierT+=dt;if(K9.tierT<(nuevo?25:90))return;
+  const now=performance.now();if(!K9.bench){K9.bench={t0:now,u:now,iv:[]};K9.mid=true;return;}
+  K9.bench.iv.push(now-K9.bench.u);K9.bench.u=now;if(now-K9.bench.t0<5000)return;   // con el reloj real: el del juego se frena en los equipos lentos
+  const L=K9.bench.iv.sort((a,b)=>a-b),fps=1000/Math.max(1,L[L.length>>1]),i=K9_ESC.indexOf(ACC.tier);K9.mid=false;K9.bench=null;K9.tierT=0;K9.vez=(K9.vez||0)+1;if(K9.vez>=3)K9.bench='done';
+  let tier=ACC.tier;if(nuevo)tier=fps<25?'bajo':fps<45?'medio':'alto';else if(fps>=50&&i<2&&ACC.tierNo!==K9_ESC[i+1])tier=K9_ESC[i+1];else if(fps<27&&i>0){ACC.tierNo=tier;tier=K9_ESC[i-1];}
+  const cambia=tier!==ACC.tier;try{ACC.tier=tier;ACC.tierV=2;ACC.tierFps=Math.round(fps);accSave();}catch(e){}if(!cambia)return;k9Apply(true);
+  if(tier!=='alto'||!nuevo)toast('<span class="label">Calidad ajustada a tu equipo</span><br>Nivel '+tier+' ('+Math.round(fps)+' imágenes/s). Lo puedes cambiar en el menú › Accesibilidad.');}
 // ---------- 8 y 13. lo que depende del nivel
 function k9Apply(force){const T=k9Tier(),lite=k9Lite();const F=T==='bajo'?0.5:T==='medio'?0.75:1;
   if(F!==K9.culF||force){K9.culF=F;try{for(const e of CULL.reg){if(e.lim0===undefined)e.lim0=e.lim;e.lim=e.lim0*F;}cullEval();}catch(e){}}

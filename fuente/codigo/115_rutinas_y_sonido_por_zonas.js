@@ -96,7 +96,7 @@ const GD_RC=['#a39b8c','#b3a993','#8f887b','#c2b59a','#9a8f80'].map(c=>new THREE
 function gdCell(i,j){const k=i+','+j;let r=GD.cache.get(k);if(r!==undefined)return r;r=null;const C=GD.C,x=(i+hash(i,j*7+3))*C,z=(j+hash(i*5+1,j))*C;
   do{const t=terrainH(x,z);if(t<1.2)break;const w=riverWater(x,z);if(w!==null&&w>t-0.3)break;
     let green,desert=false;if(x>8000){const I=islandOf(x);if(!I)break;green=!!I.green;desert=!!I.desert;}else{if(MODE==='roma'?romaInUrbs(x,z):insideWalls(x,z))break;green=MODE==='roma';}
-    if(!isFree(x,z,0.9))break;
+    if(!isFree(x,z,0.9)||enCamino(x,z,0.9))break;
     const sl=(Math.abs(terrainH(x+1.2,z)-terrainH(x-1.2,z))+Math.abs(terrainH(x,z+1.2)-terrainH(x,z-1.2)))/4.8,rocky=sl>0.32||fbm(x*0.02+5,z*0.02)>0.66,u=hash(i*3+7,j*11+5);
     if(x<8000&&!rocky&&u<0.9&&roadDist(x,z)<3.5)break;
     if(rocky?u<0.55:u<0.06){r={k:1,x,z,t,s:rocky?0.3+hash(i,j+9)*0.9:0.15+hash(i,j+9)*0.3,c:GD_RC[Math.floor(hash(i+2,j)*5)]};break;}

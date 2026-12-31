@@ -36,6 +36,7 @@ let HIST=new Set();
 let HM={F:null,o:null,ents:[],tgt:null,t:0,timer:null,run:null,ready:false,cad:false,cadT:0};
 let HORSE_NPC=()=>undefined;
 let INT2={ppl:[],doors:[],rooms:{},in:null,busy:false,t:0,msgT:0,auraTex:null,ready:false};
+let INT2_ZN={};
 let INTRO={el:null,poll:null,step:0};
 let JM={t:0,evT:120,greetT:0,ui:null,open:false};
 let KNOS={x:0,z:0,y:800,on:false,thread:null,tp:[],slain:false,mino:null,maze:null,won:false};

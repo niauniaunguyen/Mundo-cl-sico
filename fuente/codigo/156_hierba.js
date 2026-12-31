@@ -45,7 +45,7 @@ function grCell(i,j){const k=i+','+j;let r=GR.cache.get(k);if(r!==undefined)retu
     let green=false;if(x>8000){const I=islandOf(x);if(!I||I.desert)break;if(GR_URB.length&&GR_URB.some(q=>x>q[0]&&x<q[2]&&z>q[1]&&z<q[3]))break;green=!!I.green;}else{if(MODE==='roma'?romaInUrbs(x,z):insideWalls(x,z))break;green=MODE==='roma';}
     if(x<8000&&roadDist(x,z)<2.8)break;
     const sl=(Math.abs(terrainH(x+1,z)-terrainH(x-1,z))+Math.abs(terrainH(x,z+1)-terrainH(x,z-1)))/4;if(sl>0.45)break;
-    if(!isFree(x,z,0.7))break;
+    if(!isFree(x,z,0.7)||enCamino(x,z,0.3))break;
     let fm=1;if(typeof fieldAt==='function'){const ft=fieldAt(x,z);fm=[1,0,0.75,0,0.25,0.6][ft]||1;}if(fm<=0)break;
     const n=fbm(x*0.035+11,z*0.035-7),d=Math.max(0,Math.min(1,(n-(green?0.3:0.42))*3.2))*(1-sl*1.4)*fm;if(d<=0.05)break;r={d,green};}while(false);
   if(GR.cache.size>90000)GR.cache.clear();GR.cache.set(k,r);return r;}

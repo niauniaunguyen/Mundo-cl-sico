@@ -2,9 +2,10 @@
 // Las personas de las escenas de la ciudad (267), de las parejas de repaso (262, 266) y de las actividades (260) eran figuras sencillas
 // por piezas. Ahora son las figuras de Blender (184), con sus animaciones: quieto, hablar, sentado, agachado, coger, empujar, andar,
 // correr, antorcha, bailar, solemne. Cada una toca la que corresponde a su escena. Si el modelo aún no ha cargado, se usa la sencilla.
-// Los niños son la figura de trabajador a escala 0,62 (no hay modelo infantil todavía).
+// Los niños son la figura del joven afeitado (en Roma, la del togado) a escala 0,62 (no hay modelo infantil todavía).
 const BPF={list:[],t:0,n:0};
-function bpfKind(c){c=c||{};const ro=MODE==='roma';if(c.female)return ro?'romana':'mujer';if(c.spear||c.helmet||c.soldier)return ro?'legionario':'hoplita';
+function bpfKind(c){c=c||{};const ro=MODE==='roma';if(c.scale&&c.scale<0.8&&!c.female&&MODE!=='tebas'){const k=ro?'togado':'joven';if(BP.tpl&&BP.tpl[k])return k;}   // (v579) los niños, con las figuras sin barba; en Roma, con la toga de los niños libres
+  if(c.female)return ro?'romana':'mujer';if(c.spear||c.helmet||c.soldier)return ro?'legionario':'hoplita';
   if(c.toga)return'togado';if(c.short||c.noHimation||c.exomis||(c.scale&&c.scale<0.8))return ro?'tunicado':'obrero';return ro?'togado':'ciudadano';}
 function bpfMake(c,clip,speed){if(typeof bpMake!=='function'||typeof BP==='undefined'||!BP.tpl)return null;const k=bpfKind(c);if(!BP.tpl[k])return null;
   let g=null;try{g=bpMake(k,c);}catch(e){return null;}if(!g)return null;const B=g.userData.bp;g.userData.bpf={B,kind:k,cur:null};g.userData.noBlender=1;

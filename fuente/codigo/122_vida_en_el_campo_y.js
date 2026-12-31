@@ -9,9 +9,15 @@ const N2_COL={pri:[['#c8302a',3],['#f2efe4',2],['#8a5ab0',1],['#e8c838',1]],ver:
 const N2_DEN={pri:1,ver:0.45,oto:0.3,inv:0.2};
 function n2Out(x,z){if(x>8000)return !!islandOf(x);return MODE==='roma'?!romaInUrbs(x,z):!insideWalls(x,z);}
 function n2Day(){return clock.h>7&&clock.h<18.5&&!(WXS.rain>0.3)&&!(WXS.snow>0.3);}
+// (v579) una flor de verdad: tallo fino con dos hojas y cinco pétalos abiertos en copa. Antes era un palo con una pieza de seis lados encima: parecía un clavo
+function n2Flor(){const g=P=>{const G=new THREE.BufferGeometry(),n=[];for(let i=0;i<P.length;i+=3)n.push(0,1,0);G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));return G;};
+  const s=[],h=[];for(let i=0;i<3;i++){const a=i*2.094,b=a+2.094,r=0.006;s.push(Math.cos(a)*r,0,Math.sin(a)*r,Math.cos(b)*r,0,Math.sin(b)*r,0.012,0.3,0);}
+  for(const[a,y,l]of[[0.6,0.03,0.15],[3.4,0.07,0.12]]){const c=Math.cos(a),d=Math.sin(a);s.push(0,y,0,c*l*0.55-d*0.018,y+0.07,d*l*0.55+c*0.018,c*l,y+0.09,d*l,0,y,0,c*l,y+0.09,d*l,c*l*0.55+d*0.018,y+0.07,d*l*0.55-c*0.018);}
+  for(let i=0;i<5;i++){const a=i*1.2566,c=Math.cos(a),d=Math.sin(a),p=(r,w,y)=>[0.012+c*r-d*w,y,d*r+c*w],O=[0.012,0.3,0],A=p(0.05,0.034,0.325),B=p(0.05,-0.034,0.325),C=p(0.078,0.016,0.335),D=p(0.078,-0.016,0.335);h.push(...O,...A,...B,...A,...C,...B,...B,...C,...D);}
+  return {st:g(s),hd:g(h)};}
 function n2Init(){const NF=isTouch?900:1800;
-  const st=new THREE.CylinderGeometry(0.007,0.011,0.3,4,1,true);st.translate(0,0.15,0);const hd=new THREE.IcosahedronGeometry(0.055,0);hd.scale(1,0.55,1);hd.translate(0,0.31,0);
-  const sm=new THREE.MeshLambertMaterial({color:'#5d7a3a'}),hm=new THREE.MeshLambertMaterial({color:0xffffff});n2Sway(sm,0.28,'n2f');n2Sway(hm,0.28,'n2f');
+  const{st,hd}=n2Flor();
+  const sm=hierbaMat({color:'#6f8f42'}),hm=hierbaMat({color:0xffffff});n2Sway(sm,0.28,'n2f');n2Sway(hm,0.28,'n2f');
   NAT2.st=new THREE.InstancedMesh(st,sm,NF);NAT2.fl=new THREE.InstancedMesh(hd,hm,NF);
   NAT2.fl.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(NF*3),3);
   for(const im of[NAT2.st,NAT2.fl]){im.count=0;im.frustumCulled=false;im.userData.noCull=true;scene.add(im);}
@@ -33,7 +39,7 @@ function n2Init(){const NF=isTouch?900:1800;
 // colocar las flores (y buscar piedras para las lagartijas) cuando el jugador se ha movido
 const N2C=new Map();
 function n2Cell(i,j,x,z,u){const k=MODE+':'+i+','+j;if(N2C.has(k))return N2C.get(k);let r=null;
-  do{const t=terrainH(x,z);if(t<1.2)break;if(!n2Out(x,z))break;const w=riverWater(x,z);if(w!==null&&w>t-0.3)break;const rd=x<8000?roadDist(x,z):9;if(rd<=2.6)break;const verge=rd<7;if(!verge&&u>0.2)break;if(!isFree(x,z,0.6))break;r={x,z,t,verge};}while(false);
+  do{const t=terrainH(x,z);if(t<1.2)break;if(!n2Out(x,z))break;const w=riverWater(x,z);if(w!==null&&w>t-0.3)break;const rd=x<8000?roadDist(x,z):9;if(rd<=2.6)break;const verge=rd<7;if(!verge&&u>0.2)break;if(!isFree(x,z,0.6)||enCamino(x,z,0.9))break;r={x,z,t,verge};}while(false);
   if(N2C.size>40000)N2C.clear();N2C.set(k,r);return r;}
 function n2Place(sid){const P=player,C=3,R=isTouch?30:40,pal=N2_COL[sid],den=N2_DEN[sid],m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),p=new THREE.Vector3(),col=new THREE.Color();
   const tot=pal.reduce((a,b)=>a+b[1],0),MX=NAT2.fl.instanceMatrix.count;let n=0;NAT2.pts.length=0;

@@ -13,11 +13,16 @@ const SGD={off:/[?&](sg|nuevo)=0/.test(location.search),G:8,T:1.0,Q:45,cache:nul
 function sgdOn(){if(SGD.off)return false;try{return renderer.capabilities.isWebGL2&&renderer.shadowMap.enabled&&renderer.shadowMap.type!==THREE.VSMShadowMap;}catch(e){return false;}}
 function sgdRT(w,h){const R=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat});R.texture.generateMipmaps=false;return R;}
 // lo que se mueve: se baja por las ramas que 387 ve cambiar
+// (v579) 387 deja la cuenta a medias en muchas piezas sueltas (se quedan en 1 o 2): contaban como móviles y se repintaban todas en cada
+// imagen (cerca de mil, al salir de un interior). Antes de dar algo por móvil se compara su sitio, su forma y sus copias con la última vez.
+function sgdSe(o){let s=0,n=0;const w=q=>{if(n++>40)return;const e=q.matrixWorld.elements;s+=e[12]*1.31+e[13]*2.17+e[14]*3.7+e[0]*11+e[2]*17+e[5]*23+e[10]*29+(q.visible?n:0);
+    if(q.instanceMatrix)s+=q.instanceMatrix.version*7+q.count*13;const g=q.geometry;if(g&&g.attributes&&g.attributes.position)s+=(g.attributes.position.version||0)*5;for(const c of q.children)w(c);};w(o);return n>40?NaN:s;}
+function sgdMueve(o){if(o.isSkinnedMesh||o.morphTargetInfluences)return true;const s=sgdSe(o),t=performance.now(),k=o.__sg;if(!k){o.__sg=[s,t];return true;}if(!(Math.abs(s-k[0])<1e-4)){k[0]=s;k[1]=t;return true;}return t-k[1]<1500;}
 function sgdDyn(out){const Q=SGD.Q;const walk=(o,d)=>{if(!o.visible)return;if(o.userData.legs!==undefined||o.userData.bp!==undefined||o.userData.bpf!==undefined){out.push(o);return;}const q=o.__qs;
     if(q!==undefined&&q>=Q)return;                         // quieto
     if(d<6&&o.children.length&&o.children.some(c=>c.__qs!==undefined)){for(const c of o.children)walk(c,d+1);return;}
     if(q===undefined&&d>0)return;                           // 387 no lo sigue: cuenta como quieto (su padre lo cubre)
-    out.push(o);};
+    if(sgdMueve(o))out.push(o);};
   for(const c of scene.children){if(!c.visible||c.isLight)continue;const S=(typeof K11F!=='undefined')?K11F.roots.get(c):null;if(S&&S.fz&&!c.matrixWorldNeedsUpdate)continue;walk(c,0);}
   return out;}
 function sgdMerge(){if(SGD.q)return;const m=new THREE.ShaderMaterial({uniforms:{tA:{value:null},tB:{value:null}},depthTest:false,depthWrite:false,
