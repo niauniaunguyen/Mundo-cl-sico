@@ -3355,6 +3355,24 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v570 (31/12) — El Ágora y el Partenón, más ligeros: las casillas fundidas ya no se deshacen solas
+
+Paso 4 del plan tras la prueba de rendimiento. Nivel bajo, 45 s después de llegar, contenedor sin pantalla (no el mini-PC): **Ágora 630 → 338-382 llamadas (según la gente)
+de dibujo**. La meta de 250 no se alcanza en el Ágora: lo que queda es sobre todo gente (~150) y zonas fundidas (42). En el Partenón ya se cumplía.
+
+- **Causa** (anterior a v569): el descarte (113, 319) saca de la escena los grupos tapados o lejanos, y `mg6Valid` (341) lo tomaba por «fuera» y
+  deshacía la casilla entera; de 84 casillas quedaban 9-14 y todo volvía a dibujarse pieza a pieza. Ahora `mg6Fuera(g)` distingue «apartado» de
+  «quitado»; si todos los grupos están apartados se aparta la casilla (`mg6Asoma`, lySet 16); lo que se oculta a ratos sale de su casilla
+  (`mg6Aparta`) sin veto de un minuto. `?cd=0` = como antes.
+- **Sitio de verdad de cada grupo** (`mg6Sitio`, `mg6Cerca`, 341 y 382): muchos grupos están en (0, 0) con coordenadas del mundo en las piezas; por su
+  posición, el suelo y los puestos del Ágora iban a una casilla LEJANA (383, sin texturas ni cosas pequeñas) estando encima. Se usa el centro y el
+  radio que mide 113. Lo de más de 120 m de radio no se funde de cerca.
+- **Blanco quemado** (418, fallo anterior): al rehacer un depósito se copiaban en bytes (0-255) los colores que 410 ya había comprimido; postes y toldos
+  salían blancos al cabo de un rato. `mdwCopia` los convierte.
+- **534_lo_diminuto** (nuevo): `dimAdd(m)` + `dimTick`: botones, fíbulas y patas que miden menos de 1,1 px de radio no se dibujan (lySet 32, `?dm=0`).
+  `qaUna`: los animales de Quaternius, de cinco mallas a una con el color en los vértices.
+- Grecas de los templos con un solo material (265), piezas fundibles de hasta 6.500 vértices en el nivel bajo (368), mitad de humo a más de 90 m (013).
+
 ## v569 (30/12) — El parón del principio y el trabajo fijo de cada imagen (pasos 2 y 3 del informe 30)
 - **El parón de 4,4 s** era `g4Build` (231): colores de las laderas, matorral, casas y suelo de una vez en la primera imagen de juego. Ahora son
   generadores (`G4.job`, `g4Obra(ms)`, gancho `231_obra`): 24 ms por imagen en la portada, 5 jugando, 12 en diálogos. `G4.built` se pone al

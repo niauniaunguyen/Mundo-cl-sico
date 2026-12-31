@@ -54,7 +54,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `updateStats` | `014_hud.js` | 5 | `077`:78 · `199`:35 · `229`:55 · `276`:101 · `530`:75 |
 | `wxSpeed` | `090_el_tiempo.js` | 5 | `091`:31 · `097`:69 · `298`:66 · `520`:28 · `526`:76 |
 | `applyFlats` | `001_terreno.js` | 4 | `146`:60 · `185`:64 · `508`:13 · `900`:367 |
-| `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:184 · `396`:34 · `400`:49 |
+| `aqStep` | `189_calidad_automatica.js` | 4 | `331`:46 · `341`:202 · `396`:34 · `400`:49 |
 | `bpTick` | `184_personajes_blender.js` | 4 | `214`:119 · `217`:33 · `370`:53 · `405`:11 |
 | `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:33 · `273`:55 · `274`:35 · `900`:388 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:61 · `225`:221 · `232`:17 · `243`:17 |
@@ -97,7 +97,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `heldModel` | `201_objeto_en_la_mano.js` | 3 | `205`:164 · `349`:60 · `524`:108 |
 | `honParts` | `158_honra.js` | 3 | `276`:32 · `280`:247 · `281`:65 |
 | `int2Leave` | `204_puertas_a_interiores.js` | 3 | `254`:138 · `290`:94 · `336`:95 |
-| `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 3 | `341`:178 · `481`:65 · `514`:47 |
+| `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 3 | `341`:196 · `481`:65 · `514`:47 |
 | `jpBuild2` | `324_inscripciones_y_atletismo.js` | 3 | `332`:178 · `334`:188 · `343`:205 |
 | `leyTick` | `208_portal_de_las_leyendas.js` | 3 | `210`:103 · `237`:74 · `280`:225 |
 | `mgPay` | `177_oficios.js` | 3 | `179`:39 · `211`:47 · `213`:108 |

@@ -24,10 +24,10 @@ function qaHost(g,sp,o){try{const q=QA.SP[sp];if(!g||!q||g.userData.qa)return;g.
 {const f=animalGLB;animalGLB=function(prefix,g,coat,mane){const r=f.apply(this,arguments);qaHost(g,String(prefix).replace(/^A_/,''),{tint:coat,src:'glb'});return r;};}
 {const f=makeBeast;makeBeast=function(kind,parent,x,z,r){const b=f.apply(this,arguments);if(kind!=='caballo')qaHost(b,kind,{src:'beast'});return b;};}
 {const f=animal;animal=function(sp,o){const A=f.apply(this,arguments);try{qaHost(A.g,(o&&o.model)||sp,{src:'animal:'+sp});}catch(e){}return A;};}
-function qaMake(g){const H=g.userData.qa,T=QA.tpl&&QA.tpl[H.q];if(!T)return null;const root=bpClone(T.scene);
+function qaMake(g){const H=g.userData.qa,T=QA.tpl&&QA.tpl[H.q];if(!T)return null;if(!T.una){T.una=1;try{qaUna(T.scene);}catch(e){console.warn('animales',e);}}const root=bpClone(T.scene);
   // la caja de una malla con esqueleto no sigue a los huesos: three la daría por fuera de la vista; y el material, como el resto del juego
   root.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;o.castShadow=true;const m=o.material,k='qa'+m.uuid;if(!QA.mats)QA.mats=new Map();
-    if(!QA.mats.has(k))QA.mats.set(k,new THREE.MeshLambertMaterial({color:m.color,skinning:true}));o.material=QA.mats.get(k);});
+    if(!QA.mats.has(k))QA.mats.set(k,new THREE.MeshLambertMaterial({color:m.color,skinning:true,vertexColors:!!m.vertexColors}));o.material=QA.mats.get(k);});
   const ws=new THREE.Vector3();g.getWorldScale(ws);root.scale.multiplyScalar(H.s/(ws.x||1));   // tamaño real, sea cual sea la escala de la figura por piezas
   const mix=new THREE.AnimationMixer(root),A={};for(const a of T.anims){const k=a.name.split('|')[1];A[k]=mix.clipAction(a);A[k].play();A[k].setEffectiveWeight(0);}
   if(A.Idle)A.Idle.setEffectiveWeight(1);root.userData.qaMix={mix,A,t:Math.random()*5,eat:0};g.add(root);return root;}

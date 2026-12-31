@@ -75,14 +75,18 @@ function mdwAlloc(P,capV,capI){const G=new THREE.BufferGeometry(),old=P.G;
   else P.mesh.geometry=G;
   if(old)try{old.dispose();}catch(e){}}
 function mdwMark(P,a,b,vi,vj){const d=P.dirty||(P.dirty={v0:Infinity,v1:0,i0:Infinity,i1:0});d.v0=Math.min(d.v0,vi);d.v1=Math.max(d.v1,vj);d.i0=Math.min(d.i0,a);d.i1=Math.max(d.i1,b);}
+// (v570) 410 guarda en bytes los colores y normales de una malla fundida que lleva 8 s quieta. Si el depósito se rehacía después, se copiaban
+// los bytes tal cual (215 en vez de 0,84): postes, puestos y objetos pequeños salían de un blanco quemado al cabo de un rato.
+function mdwCopia(D,S,nv,k,v0){const s=S.array.subarray(0,nv*k);if(!S.normalized||S.array instanceof Float32Array){D.array.set(s,v0*k);return;}
+  const mx=S.array instanceof Uint8Array||S.array instanceof Uint8ClampedArray?255:S.array instanceof Int8Array?127:S.array instanceof Uint16Array?65535:32767,d=D.array,o=v0*k;for(let i=0;i<s.length;i++)d[o+i]=s[i]/mx;}
 function mdwAdd(m){let P=MDW.P.get(mdwKey(m));if(!P)P=mdwPool(m);const G=m.geometry,A=G.attributes,nv=A.position.count,ni=G.index.count;
   if(P.nv+nv>MDW.maxV)return false;
   if(!P.G||P.nv+nv>P.capV||P.ni+ni>P.capI){let cv=Math.max(P.capV||0,4096),ci=Math.max(P.capI||0,8192);while(cv<P.nv+nv)cv*=2;while(ci<P.ni+ni)ci*=2;mdwAlloc(P,cv,ci);}
   const B=P.G.attributes,v0=P.nv,i0=P.ni;
-  B.position.array.set(A.position.array.subarray(0,nv*3),v0*3);B.normal.array.set(A.normal.array.subarray(0,nv*3),v0*3);
+  B.position.array.set(A.position.array.subarray(0,nv*3),v0*3);mdwCopia(B.normal,A.normal,nv,3,v0);
   if(P.ta){const x=m.material.map,L=mdwTAlayer(P.ta,x);if(x.matrixAutoUpdate)x.updateMatrix();const e=x.matrix.elements,u=A.uv.array,U=B.uv.array;
     for(let i=0;i<nv;i++){const a=u[i*2],b=u[i*2+1];U[(v0+i)*2]=e[0]*a+e[3]*b+e[6];U[(v0+i)*2+1]=e[1]*a+e[4]*b+e[7];}B.layer.array.fill(L,v0,v0+nv);}
-  else if(P.uv)B.uv.array.set(A.uv.array.subarray(0,nv*2),v0*2);if(P.col)B.color.array.set(A.color.array.subarray(0,nv*3),v0*3);
+  else if(P.uv)mdwCopia(B.uv,A.uv,nv,2,v0);if(P.col)mdwCopia(B.color,A.color,nv,3,v0);
   const X=P.G.index.array,S=G.index.array;for(let i=0;i<ni;i++)X[i0+i]=S[i]+v0;
   P.nv+=nv;P.ni+=ni;P.G.setDrawRange(0,P.ni);mdwMark(P,i0,i0+ni,v0,v0+nv);
   if(!G.boundingSphere)G.computeBoundingSphere();

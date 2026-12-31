@@ -44,7 +44,7 @@ function p10Hang(me,bone,obj){if(!bone)return null;const g=PJ10.cur;obj.updateMa
   // de la figura (pose actual, casi la de reposo al registrarse) al hueso: inversa(hueso en el mundo) · figura en el mundo · pieza
   if(g){if(!PJ10.curOK){g.updateMatrixWorld(true);PJ10.curOK=1;}_p10M.copy(bone.matrixWorld).invert().multiply(g.matrixWorld).multiply(obj.matrix);}
   else{const sk=me.skeleton,i=sk.bones.indexOf(bone);if(i<0)return null;_p10M.copy(sk.boneInverses[i]).multiply(obj.matrix);}
-  _p10M.decompose(obj.position,obj.quaternion,obj.scale);obj.castShadow=false;obj.frustumCulled=false;obj.userData.noSeal=1;obj.userData.noCull=1;obj.userData.noInst=1;bone.add(obj);return obj;}
+  _p10M.decompose(obj.position,obj.quaternion,obj.scale);obj.castShadow=false;obj.frustumCulled=false;obj.userData.noSeal=1;obj.userData.noCull=1;obj.userData.noInst=1;bone.add(obj);return dimAdd(obj);}
 function p10Geo(pos,idx){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;}
 const P10G={};
 // cinta que sigue la superficie de delante (balteus)

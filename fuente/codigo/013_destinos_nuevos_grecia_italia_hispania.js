@@ -394,7 +394,7 @@ function updateSocial(dt,t){
   const h=clock.h,day=h>=7.5&&h<15,sac=h>=6&&h<9.5;
   const nearS=!SOCIAL.schoolAt||Math.hypot(player.x-SOCIAL.schoolAt[0],player.z-SOCIAL.schoolAt[1])<170;for(const k of SOCIAL.school)k.visible=day&&nearS;   // alumnos y pedagogos: de día y cerca
   for(const o of SOCIAL.sacrifice)o.visible=sac;
-  for(const s of SOCIAL.smoke){s.s.visible=sac||(h>=9.5&&h<10.5);if(s.s.visible){const f=(t*0.12+s.ph)%1;s.s.position.y=1.4+f*9;s.s.position.x=1+f*1.5;s.s.material.opacity=0.38*(1-f);s.s.scale.setScalar(0.7+f*3);}}
+  const smF=SOCIAL.sacG&&Math.hypot(SOCIAL.sacG.position.x-player.x,SOCIAL.sacG.position.z-player.z)>90;let smI=0;for(const s of SOCIAL.smoke){s.s.visible=(sac||(h>=9.5&&h<10.5))&&!(smF&&(smI++&1));if(s.s.visible){const f=(t*0.12+s.ph)%1;s.s.position.y=1.4+f*9;s.s.position.x=1+f*1.5;s.s.material.opacity=0.38*(1-f);s.s.scale.setScalar(0.7+f*3);}}
   const W=SOCIAL.wedding;if(!W)return;const on=h>=18&&h<20;
   if(on!==W.on){W.on=on;W.mem.forEach(m=>m.g.visible=on);if(on&&regionOf(player.x)==='atenas'&&ui==='play'&&Math.hypot(player.x-W.pts[0][0],player.z-W.pts[0][1])<300)toast('<span class="label">Cortejo nupcial</span><br>Al este del Eleusinion, una novia viaja en carro a su nueva casa entre antorchas.');}
   if(!on)return;const s0=(h-18)/2*W.L;

@@ -20,7 +20,7 @@ function gb8Load(){if(GB8.tpl||GB8.loading||typeof bpBytes!=='function')return;G
 function gb8Part(n){const T=GB8.tpl&&GB8.tpl[n];return T?T.clone(true):null;}
 function gb8Tint(o,hex,k){if(!hex)return;o.traverse(m=>{if(!m.isMesh)return;const key=m.material.uuid+hex;let M=GB8.mats.get(key);if(!M){M=m.material.clone();M.color=new THREE.Color(hex).lerp(new THREE.Color('#ffffff'),k);GB8.mats.set(key,M);}m.material=M;});}
 function gb8Model(key,tint,k){const B=gb8Part('CR_'+key+'_cuerpo');if(!B)return null;const g=new THREE.Group();g.add(B);B.position.set(0,0,0);const legs=[];
-  for(const n of['pDI','pDD','pTI','pTD']){const p=gb8Part('CR_'+key+'_'+n);if(!p)continue;const piv=new THREE.Group();piv.position.copy(p.position);p.position.set(0,0,0);piv.add(p);g.add(piv);legs.push(piv);}
+  for(const n of['pDI','pDD','pTI','pTD']){const p=gb8Part('CR_'+key+'_'+n);if(!p)continue;const piv=new THREE.Group();piv.position.copy(p.position);p.position.set(0,0,0);piv.add(p);g.add(piv);legs.push(piv);p.traverse(o=>{if(o.isMesh)dimAdd(o);});}
   gb8Tint(g,tint,k);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;}});return {g,legs,body:B};}
 const GB8_SP={hen:'gallina',rooster:'gallina',goat:'cabra',pig:'cerdo'};
 {const f=faunaAdd;faunaAdd=function(sp,x,z,o){const F=f.apply(this,arguments);if(F&&o&&o.c)F.c=o.c;return F;};}   // el color de cada animal, para teñir el modelo

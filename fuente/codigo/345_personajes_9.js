@@ -260,7 +260,7 @@ function p9Geo(k){if(P9G[k])return P9G[k];let g;
   else if(k==='taba'){g=new THREE.BoxGeometry(0.018,0.012,0.012);}
   return P9G[k]=g;}
 function p9Merge(L){const pos=[],nor=[];for(const g0 of L){const g=g0.index?g0.toNonIndexed():g0;pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));return g;}
-function p9Add(par,k,col,pos,rot){const m=new THREE.Mesh(p9Geo(k),p8Mat(col));m.position.set(...pos);if(rot)m.rotation.set(...rot);m.castShadow=false;m.frustumCulled=false;m.userData.noSeal=1;m.userData.noCull=1;m.userData.noInst=1;m.userData.p9=k;par.add(m);PJ9.acc[k]=(PJ9.acc[k]||0)+1;return m;}
+function p9Add(par,k,col,pos,rot){const m=new THREE.Mesh(p9Geo(k),p8Mat(col));m.position.set(...pos);if(rot)m.rotation.set(...rot);m.castShadow=false;m.frustumCulled=false;m.userData.noSeal=1;m.userData.noCull=1;m.userData.noInst=1;m.userData.p9=k;par.add(m);PJ9.acc[k]=(PJ9.acc[k]||0)+1;return dimAdd(m);}
 function p9Fest(){try{return typeof festOfDay==='function'&&!!festOfDay(state.day||1);}catch(e){return false;}}
 function p9Acc(g,P,Q,H){const B=P.B,Hd=B.head,C=B.chest,ro=MODE==='roma',k=Q.kind;if(!Hd)return;
   const hat=Hd.children.some(o=>o.userData&&(o.userData.p8==='sakkos'||o.userData.p8==='hidria'||o.userData.p8==='rizos'));

@@ -272,7 +272,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `262_parejas_de_repaso.js` | 98 | PAREJAS DE REPASO (27/11) |
 | `263_gatos_y_comadrejas.js` | 34 | GATOS Y COMADREJAS (27/11) |
 | `264_edificios_detallados.js` | 116 | EDIFICIOS DETALLADOS (27/11) |
-| `265_templos_y_calles.js` | 63 | TEMPLOS Y CALLES (27/11) |
+| `265_templos_y_calles.js` | 64 | TEMPLOS Y CALLES (27/11) |
 | `266_mejoras_en_todos_los_mapas.js` | 112 | MEJORAS EN TODOS LOS MAPAS (27/11) |
 | `267_vida_en_las_ciudades.js` | 168 | VIDA EN LAS CIUDADES (27/11) |
 | `268_figuras_blender_en_escenas.js` | 51 | FIGURAS DE BLENDER EN LAS ESCENAS (27/11) |
@@ -348,7 +348,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `338_game_feel_7.js` | 106 | GAME FEEL 7 (5/12): diez mejoras más |
 | `339_personas_8.js` | 181 | PERSONAS 8: diez mejoras de las figuras de Blender (5/12) |
 | `340_figuras_lejanas.js` | 23 | FIGURAS LEJANAS (5/12, segunda prueba del mini-PC con Intel N100) |
-| `341_optimizacion_6.js` | 198 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
+| `341_optimizacion_6.js` | 216 | OPTIMIZACIÓN 6 (5/12): diez propuestas, a partir de las pruebas del mini-PC (Intel N100) |
 | `342_graficos_10.js` | 126 | GRÁFICOS 10 (5/12): diez mejoras |
 | `343_jugabilidad_11.js` | 211 | JUGABILIDAD 11 (5/12): nueve oficios y retos |
 | `344_personajes_9_datos.js` | 4 | PERSONAJES 9: fichas de las 20 caras nuevas (generado por herramientas/blender/caras_nuevas.py) |
@@ -391,7 +391,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `379_sombreadores_antes.js` | 29 | INFORME 23 · 8: LOS SOMBREADORES, PREPARADOS ANTES DE HACER FALTA |
 | `380_lamparas_cercanas.js` | 32 | INFORME 23 · 9: SOLO LAS LÁMPARAS MÁS CERCANAS DAN LUZ DE VERDAD |
 | `381_material_propio_de_las_copias.js` | 35 | MIENTRAS SE CARGA EL MINI PC (13/12): CADA GRUPO DE COPIAS CON SU MATERIAL |
-| `382_fusion_lejana.js` | 65 | PLAN «COMO SKYRIM» · FASE 2 (13/12): LA FUSIÓN TAMBIÉN EN LO LEJANO |
+| `382_fusion_lejana.js` | 66 | PLAN «COMO SKYRIM» · FASE 2 (13/12): LA FUSIÓN TAMBIÉN EN LO LEJANO |
 | `383_version_lejana.js` | 70 | PLAN «COMO SKYRIM» · FASE 3 (13/12): VERSIÓN LEJANA DE CADA CASILLA |
 | `384_visibilidad_recordada.js` | 32 | PLAN «COMO SKYRIM» · FASE 4 (13/12): VISIBILIDAD RECORDADA |
 | `385_capas_por_turnos.js` | 20 | PLAN «COMO SKYRIM» · FASE 5 (13/12): CAPAS DEL DIBUJO SOLO CUANDO HACEN FALTA |
@@ -428,7 +428,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `415_clase_grecia.js` | 376 | MODO CLASE · LECCIONES DE LA ÉPOCA DE ATENAS (386 a.C.) |
 | `416_clase_roma.js` | 195 | MODO CLASE · LECCIONES DE LA ÉPOCA DE ROMA (80 d.C.) |
 | `417_dibujos_internos_directos.js` | 14 | INFORME 28: DIBUJOS INTERNOS DIRECTOS A THREE.JS |
-| `418_dibujo_multiple.js` | 138 | IDEAS DE JUEGOS (15/12) · N1: DIBUJO MÚLTIPLE DE LAS CASILLAS FUNDIDAS |
+| `418_dibujo_multiple.js` | 142 | IDEAS DE JUEGOS (15/12) · N1: DIBUJO MÚLTIPLE DE LAS CASILLAS FUNDIDAS |
 | `419_quietud_escalonada.js` | 27 | IDEAS DE JUEGOS (15/12) · N4: QUIETUD ESCALONADA AL RECOLOCAR |
 | `420_compilar_en_paralelo.js` | 66 | IDEAS DE JUEGOS (15/12) · N5 + N6: SOMBREADORES DE TODA LA ESCENA, EN PARALELO Y SIN ESPERAR |
 | `421_destino_antes_de_llegar.js` | 19 | IDEAS DE JUEGOS (15/12) · N7: EL DESTINO SE PREPARA DETRÁS DE LA PANTALLA DEL VIAJE |
@@ -541,5 +541,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `531_hombros_y_calles.js` | 75 | LA IMAGEN DE CERCA (v554; análisis del 30/12, medida 5)  ·  ?img5=0 lo apaga |
 | `532_prueba_con_gente.js` | 35 | PRUEBA CON GENTE (v554; análisis del 30/12, medida 4)  ·  solo con ?prueba=1 |
 | `533_imagen_pareja.js` | 113 | LA IMAGEN PAREJA (v555; las ocho propuestas de «la imagen es irregular»)  ·  ?img6=0 lo apaga |
+| `534_lo_diminuto.js` | 34 | (v570) LO DIMINUTO, SOLO DE CERCA · ANIMALES DE UNA PIEZA |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

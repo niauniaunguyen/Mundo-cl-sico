@@ -26,8 +26,9 @@ function tkMeander(){if(TK.meander)return TK.meander;const c=document.createElem
   for(let k=0;k<8;k++){const o=k*32;x.moveTo(o+2,28);x.lineTo(o+2,4);x.lineTo(o+26,4);x.lineTo(o+26,22);x.lineTo(o+10,22);x.lineTo(o+10,12);x.lineTo(o+18,12);x.lineTo(o+18,16);}x.stroke();
   x.fillStyle='#a8392b';x.fillRect(0,0,256,3);x.fillRect(0,29,256,3);const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;if(THREE.sRGBEncoding)t.encoding=THREE.sRGBEncoding;return TK.meander=t;}
 {const f=entablature;entablature=function(g,W,L,y,e,o){const r=f.apply(this,arguments);try{if(g&&W>4&&L>4&&e>0.6){const h=e*0.09,yy=y+e*0.86;
-  for(const[len,px,pz,ry]of[[W,0,L/2,0],[W,0,-L/2,Math.PI],[L,W/2,0,Math.PI/2],[L,-W/2,0,-Math.PI/2]]){const t=tkMeander().clone();t.needsUpdate=true;t.repeat.set(Math.max(1,Math.round(len/(h*8))),1);
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(len+0.12,h),new THREE.MeshLambertMaterial({map:t,polygonOffset:true,polygonOffsetFactor:-2}));const k=0.07;
+  for(const[len,px,pz,ry]of[[W,0,L/2,0],[W,0,-L/2,Math.PI],[L,W/2,0,Math.PI/2],[L,-W/2,0,-Math.PI/2]]){/* (v570) la repetición va en las coordenadas de la malla y no en una textura por lado: un solo material, y las bandas de todos los templos se pueden fundir */
+    const G=new THREE.PlaneGeometry(len+0.12,h),n=Math.max(1,Math.round(len/(h*8))),U=G.attributes.uv;for(let i=0;i<U.count;i++)U.setX(i,U.getX(i)*n);G.type='BufferGeometry';delete G.parameters;
+    const m=new THREE.Mesh(G,TK.bandM||(TK.bandM=new THREE.MeshLambertMaterial({map:tkMeander(),polygonOffset:true,polygonOffsetFactor:-2})));const k=0.07;
     m.position.set(px+Math.sin(ry)*k,yy,pz+Math.cos(ry)*k);m.rotation.y=ry;g.add(m);TK.band.push(m);}}}catch(err){}return r;};}
 // ---------------------------------------------------------------- cartel: los colores de los templos
 function tkColorInfo(){jmDlg('🎨','Los colores de los templos','Pintados, no blancos','<p>Los templos y las estatuas griegas estaban pintados: molduras con meandros y ovas, triglifos azul oscuro, fondos del friso y del frontón en azul o rojo, acróteras de colores y detalles dorados. El mármol blanco que vemos hoy es lo que quedó al perderse la pintura.</p>'+

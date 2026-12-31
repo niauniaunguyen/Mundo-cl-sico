@@ -36,21 +36,22 @@ mg6Tick=function(dt){let tier='alto';try{tier=k9Tier();}catch(e){}
   const want=!MGL.off;if(want!==MGL.shown)mglShow(want);
   // vigilar las casillas hechas (cada medio segundo)
   MG6.chk-=dt;if(MG6.chk<=0){MG6.chk=0.5;for(const C of [...MG6.cells.values()]){if(C.far||C.stf)continue;let far=false;
-      try{if(C.L){const c=mglCenter(C.key),d=Math.hypot(c[0]-player.x,c[1]-player.z);far=d<MG6.R-100||d>MGL.R+150||!mglOn();}else{const s=C.src[0];far=Math.hypot(s.x-player.x,s.z-player.z)>MG6.R+60;}}catch(e){}
-      if(far){mg6Undo(C,false);if(C.L)MGL.undone++;}else{const r=mg6Valid(C);if(r!==true){mg6Undo(C,r!=='fuera'&&r!=='movido');if(r==='movido')MG6.cx=null;}}}}
+      try{if(C.L){const c=mglCenter(C.key),d=Math.hypot(c[0]-player.x,c[1]-player.z);far=d<MG6.R-100||d>MGL.R+150||!mglOn()||(!MG6F.off&&mg6Cerca(C,MG6.R-100));}else{const s=mg6Sitio(C.src[0].g);far=Math.hypot(s.x-player.x,s.z-player.z)>MG6.R+60;}}catch(e){}
+      if(far){mg6Undo(C,false);if(C.L)MGL.undone++;}else{const r=mg6Valid(C);if(r!==true){mg6Undo(C,r!=='fuera'&&r!=='movido');if(r==='movido')MG6.cx=null;}else mg6Asoma(C);}}}
   if(!mg6Zona())return;
   MG6.t-=dt;if(MG6.t>0)return;MG6.t=MG6.q.length&&MG6.tq?MG6.tq:0.7;const S=MG6.S;if(!MG6.q.length){MG6.re-=0.7;if(MG6.re<=0){MG6.re=5;MG6.cx=null;}}
   if(MG6.cx===null||Math.hypot(player.x-MG6.cx,player.z-MG6.cz)>60){MG6.cx=player.x;MG6.cz=player.z;const R2=MG6.R*MG6.R,L=mglOn(),RL2=MGL.R*MGL.R,dl=(MG6.R-40)**2,byC=new Map();
-    for(const o of scene.children){if(!(o.isGroup||o.isMesh))continue;const d2=(o.position.x-player.x)**2+(o.position.z-player.z)**2;let k=null;
-      if(L&&d2>R2*0.25&&d2<=RL2){const kl='L'+Math.floor(o.position.x/MGL.S)+','+Math.floor(o.position.z/MGL.S);const c=mglCenter(kl);if((c[0]-player.x)**2+(c[1]-player.z)**2>dl){if(MG6.cells.has(kl)){if(MGX.off||MG6.claim.has(o)||!mg6Top(o))continue;let i=0;const k0=kl;let kk=kl;while(MG6.cells.has(kk)&&i<MGX.n)kk=k0+'+'+(++i);if(MG6.cells.has(kk))continue;k=kk;MGX.l++;}else k=kl;}}
-      if(k===null){if(d2>R2)continue;k=Math.floor(o.position.x/S)+','+Math.floor(o.position.z/S);if(MG6.cells.has(k)){if(!MG6.extra||MG6.claim.has(o)||(!MGX.off&&!mg6Top(o)))continue;let i=0,k0=k;const nx=MGX.off?3:MGX.n;while(MG6.cells.has(k)&&i<nx)k=k0+'+'+(++i);if(MG6.cells.has(k))continue;if(i>3)MGX.c++;}}
+    for(const o of scene.children){if(!(o.isGroup||o.isMesh))continue;const p=mg6Sitio(o),d2=(p.x-player.x)**2+(p.z-player.z)**2;let k=null;
+      if(L&&d2>R2*0.25&&d2<=RL2&&(!p.r||Math.sqrt(d2)-p.r>MG6.R-40)){const kl='L'+Math.floor(p.x/MGL.S)+','+Math.floor(p.z/MGL.S);const c=mglCenter(kl);if((c[0]-player.x)**2+(c[1]-player.z)**2>dl){if(MG6.cells.has(kl)){if(MGX.off||MG6.claim.has(o)||!mg6Top(o))continue;let i=0;const k0=kl;let kk=kl;while(MG6.cells.has(kk)&&i<MGX.n)kk=k0+'+'+(++i);if(MG6.cells.has(kk))continue;k=kk;MGX.l++;}else k=kl;}}
+      if(k===null){if(d2>R2||p.r>120)continue;   /* (v570) lo muy grande, suelto: fundido se dibujaría siempre entero */k=Math.floor(p.x/S)+','+Math.floor(p.z/S);if(MG6.cells.has(k)){if(!MG6.extra||MG6.claim.has(o)||(!MGX.off&&!mg6Top(o)))continue;let i=0,k0=k;const nx=MGX.off?3:MGX.n;while(MG6.cells.has(k)&&i<nx)k=k0+'+'+(++i);if(MG6.cells.has(k))continue;if(i>3)MGX.c++;}}
       let A=byC.get(k);if(!A)byC.set(k,A=[]);A.push(o);}
     MG6.q=[...byC.entries()].sort((a,b)=>mglKeyDist(b[0])-mglKeyDist(a[0]));}
   mglWork(5);};
 function mglWork(bud){const t0=performance.now();while(MG6.q.length&&performance.now()-t0<bud){const[k,A]=MG6.q.pop();if(MG6.cells.has(k))continue;const bt=MG6.bad.get(k);if(bt&&performance.now()-bt<60000)continue;
     try{const ok=A.filter(o=>mg6Top(o)&&!MG6.claim.has(o));if(ok.length){const tb=performance.now(),C=mg6Build(k,ok);
         if(C&&k[0]==='L'){C.L=1;MGL.built++;const ms=performance.now()-tb;MGL.ms+=ms;if(ms>MGL.maxMs)MGL.maxMs=ms;if(!MGL.shown){for(const M of C.M)M.visible=false;for(const m of C.pieces)lySet(m,4,false);}}
-        else if(!C&&MG6.extra)MG6.bad.set(k,performance.now());}}catch(e){op6Err(e);}}}
+        else if(!C&&MG6.extra)MG6.bad.set(k,performance.now()-(MG6F.off?0:48000));   /* (v570) no había qué fundir: otra vez en 12 s (al llegar, los grupos van entrando) */
+        }}catch(e){op6Err(e);}}}
 function mglReport(){let n=0,m=0,p=0;try{for(const C of MG6.cells.values())if(C.L){n++;m+=C.M.length;p+=C.pieces.length;}}catch(e){}
   return 'Fusión lejana: '+(mglOn()?(MGL.off?'escondida':'sí'):'no')+' · '+n+' casillas de '+MGL.S+' m entre '+(typeof MG6!=='undefined'?MG6.R:'?')+' y '+MGL.R+' m · '+p+' piezas en '+m+' mallas · hechas '+MGL.built+', deshechas '+MGL.undone+' · al hacerlas '+(MGL.built?Math.round(MGL.ms/MGL.built):0)+' ms de media, la más lenta '+Math.round(MGL.maxMs)+' ms';}
 

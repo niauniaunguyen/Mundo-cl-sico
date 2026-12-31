@@ -141,12 +141,30 @@ function mg6Build(key,groups){const B=new Map(),src=[];
   if(!made.length){for(const s of src)if(MG6.claim.get(s.g)===key)MG6.claim.delete(s.g);return null;}
   for(const M of made){scene.add(M);M.updateMatrixWorld(true);}for(const m of pieces)lySet(m,4,true);
   const C={key,M:made,pieces,src};MG6.cells.set(key,C);OP6.grp++;OP6.pieces+=pieces.length;OP6.meshes+=made.length;return C;}
-function mg6Undo(C,bad){for(const s of C.src)if(MG6.claim.get(s.g)===C.key)MG6.claim.delete(s.g);for(const M of C.M){if(M.parent)M.parent.remove(M);try{M.geometry.dispose();}catch(e){}}for(const m of C.pieces)lySet(m,4,false);
+function mg6Undo(C,bad){if(C.ap){C.ap=false;MG6F.n--;for(const M of C.M)lySet(M,16,false);}for(const s of C.src)if(MG6.claim.get(s.g)===C.key)MG6.claim.delete(s.g);for(const M of C.M){if(M.parent)M.parent.remove(M);try{M.geometry.dispose();}catch(e){}}for(const m of C.pieces)lySet(m,4,false);
   MG6.cells.delete(C.key);OP6.pieces-=C.pieces.length;OP6.meshes-=C.M.length;OP6.grp--;if(bad){MG6.bad.set(C.key,performance.now());OP6.undone=(OP6.undone||0)+1;}}
+// (v570) el descarte (113, 319) saca de la escena un grupo mientras lo tapa algo o queda lejos y lo devuelve luego. Eso deshacía la casilla
+// entera y todas las demás piezas volvían a dibujarse una a una: en el Ágora, de 84 casillas quedaban 9 a los 40 s de llegar, y se volvía a
+// empezar cada 5 s. Ahora la casilla sigue fundida; si TODOS sus grupos están apartados, se aparta también (lySet 16). Si el juego quita el
+// grupo de verdad (scene.remove), 113 lo da de baja y la casilla se deshace como siempre. ?cd=0 (o ?nuevo=0) lo deja como antes.
+const MG6F={off:/[?&](cd|nuevo)=0/.test(location.search),n:0};
+function mg6Fuera(g){if(MG6F.off||typeof CULL==='undefined'||g.parent)return false;const e=CULL.idx.get(g);return !!(e&&e.out&&!e.gone);}
+// lo que se oculta a ratos no vuelve a entrar en ninguna casilla, y la suya se rehace enseguida sin él (antes: un minuto entera sin fundir)
+function mg6Aparta(g,why){if(MG6F.off||!g)return why;MG6.mv.add(g);MG6F.ap=(MG6F.ap|0)+1;return 'movido';}
+function mg6Asoma(C){if(MG6F.off)return;let v=false;for(const s of C.src)if(s.nest||s.g.parent===scene){v=true;break;}if(!!C.ap===!v)return;C.ap=!v;MG6F.n+=v?-1:1;for(const M of C.M)lySet(M,16,!v);}
+// Muchos grupos están en el origen (0, 0) y llevan las coordenadas del mundo en sus piezas: contarlos por su posición los metía en casillas de
+// otro sitio, y el suelo y los puestos del Ágora quedaban en una casilla LEJANA (383: sin texturas ni cosas pequeñas) estando tú encima.
+// No se notaba porque el descarte la deshacía. Aquí, su centro y su radio de verdad (los que ya midió 113; si no, se miden una vez).
+const MG6P={o:new WeakMap(),b:new THREE.Box3(),s:new THREE.Sphere()};
+function mg6Sitio(o){const x=o.position.x,z=o.position.z;if(MG6F.off)return {x,z,r:0};const e=typeof CULL!=='undefined'&&CULL.idx.get(o);if(e&&e.px===x&&e.pz===z)return {x:e.cx,z:e.cz,r:e.r};
+  if(Math.abs(x)>1||Math.abs(z)>1)return {x,z,r:0};let p=MG6P.o.get(o);if(p)return p;p={x,z,r:0};
+  try{o.updateMatrixWorld(true);MG6P.b.setFromObject(o);if(!MG6P.b.isEmpty()){MG6P.b.getBoundingSphere(MG6P.s);p={x:MG6P.s.center.x,z:MG6P.s.center.z,r:MG6P.s.radius};MG6P.o.set(o,p);}}catch(err){}return p;}
+// ¿hay algo de la casilla a menos de R metros?
+function mg6Cerca(C,R){const L=C.sit||(C.sit=C.src.map(s=>mg6Sitio(s.g)));for(const p of L)if(Math.hypot(p.x-player.x,p.z-player.z)-p.r<R)return true;return false;}
 function mg6Valid(C){const W=OP6.why||(OP6.why={});const no=k=>{W[k]=(W[k]||0)+1;return k;};for(const s of C.src){const g=s.g;if(s.nest){/* plan 30 fps (6/12): figuras dentro de un grupo (estatuas de 352) */if(!g.parent||!ffOn(g)){no('fuera');return 'fuera';}
       for(let p=g;p&&p!==scene;p=p.parent)if(!p.visible)return no('oculto');const e=g.matrixWorld.elements;if(Math.abs(e[12]-s.wx)>0.01||Math.abs(e[13]-s.wy)>0.01||Math.abs(e[14]-s.wz)>0.01){MG6.mv.add(g);return no('movido');}continue;}
-    if(g.parent!==scene){no('fuera');return 'fuera';}/* sacado por el descarte por distancia (113): se rehará al volver */if(!g.visible)return no('oculto');if(g.position.x!==s.x||g.position.z!==s.z||g.rotation.y!==s.ry){MG6.mv.add(g);return no('movido');}}
-  for(const m of C.pieces){if(!m.visible)return no('pieza oculta');if(!m.parent)return no('pieza quitada');}return true;}
+    if(g.parent!==scene){if(mg6Fuera(g)){if(!g.visible)return mg6Aparta(g,no('oculto'));continue;}no('fuera');return 'fuera';}/* sacado por el descarte por distancia (113): se rehará al volver */if(!g.visible)return mg6Aparta(g,no('oculto'));if(g.position.x!==s.x||g.position.z!==s.z||g.rotation.y!==s.ry){MG6.mv.add(g);return no('movido');}}
+  for(const m of C.pieces){if(!m.visible){let g=m;while(g&&!C.src.some(s=>s.g===g))g=g.parent;return mg6Aparta(g,no('pieza oculta'));}if(!m.parent&&!mg6Fuera(m))return no('pieza quitada');}return true;}
 function mg6Tick(dt){let tier='alto';try{tier=k9Tier();}catch(e){}
   if(tier==='alto'){if(MG6.cells.size)for(const C of [...MG6.cells.values()])mg6Undo(C,false);return;}
   // vigilar las casillas hechas (cada medio segundo)
