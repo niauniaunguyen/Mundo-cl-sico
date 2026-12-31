@@ -36,7 +36,7 @@ function gpuMat(kind,rm,K){const key=kind;let E=GPU.mats&&GPU.mats.get(key);if(!
   m.onBeforeCompile=function(sh,r){if(ob)ob.call(this,sh,r);sh.uniforms.uGT={value:K.tex};sh.uniforms.uGW={value:GPU.FW};sh.uniforms.uGI={value:GPU.FI};
     let v=sh.vertexShader;const rep=(a,b)=>{if(v.indexOf(a)<0)throw new Error('falta '+a);v=v.replace(a,b);};
     rep('#include <skinbase_vertex>',GPU_VB);rep('#include <skinnormal_vertex>','objectNormal=normalize(mat3(gM)*objectNormal);');rep('#include <skinning_vertex>','transformed=(gM*vec4(transformed,1.0)).xyz;');
-    sh.vertexShader=GPU_VH+v;let f=sh.fragmentShader;const U='uniform vec3 uA;uniform vec3 uB;uniform vec3 uH;uniform vec3 uS;';
+    sh.vertexShader=GPU_VH+v;sh.vertexShader=sh.vertexShader.replace('uniform float uV;','\n#define uV aG0.w\n');let f=sh.fragmentShader;const U='uniform vec3 uA;uniform vec3 uB;uniform vec3 uH;uniform vec3 uS;';
     if(f.indexOf(U)>=0)f=f.replace(U,'varying vec3 vgA;varying vec3 vgB;varying vec3 vgH;varying vec3 vgS;\n#define uA vgA\n#define uB vgB\n#define uH vgH\n#define uS vgS\n');sh.fragmentShader=f;};
   m.customProgramCacheKey=()=>'gpu'+(ck?ck.call(rm):'');if(GPU.mats.get(key))try{GPU.mats.get(key).m.dispose();}catch(e){}GPU.mats.set(key,{rm,m,K});return m;}
 function gpuList(key,src,mat){let B=GPU.B.get(key);if(B&&B.src===src){if(B.M.material!==mat)B.M.material=mat;return B;}GPU.listNew=(GPU.listNew||0)+1;const cap=B?B.cap:32;return gpuMake(key,src,mat,cap);}
@@ -63,13 +63,14 @@ function gpuCol(u,k,d){const v=u&&u[k]&&u[k].value;if(!v)return d;return v.isCol
       const dx=wp.x-cx,dz=wp.z-cz,d2=dx*dx+dz*dz;if(d2<N*N||d2>D*D)continue;if(isF&&d2<GPU.FD*GPU.FD)continue;
       _gpuS.center.set(wp.x,wp.y+0.9,wp.z);if(!_gpuF.intersectsSphere(_gpuS))continue;
       const kind=Bp.kind;let K=GPU.K[kind];if(!K){if(baked>=1)continue;K=gpuBake(kind);baked++;}if(!K.ok)continue;
-      const low=BP1.low[kind]||U.full;if(!low)continue;let geo=low,band='a';if(d2>pd*pd&&typeof pmDec==='function'){const m=pmDec(low);if(m){geo=m;band='m';}}
-      const key=kind+'|'+band;let L=by.get(key);if(!L)by.set(key,L={geo,kind,K,rm:U.me.material,g:[]});L.g.push(g);if(nest||isF)GPU.l1++;}}
+      const low=BP1.low[kind]||U.full;if(!low)continue;let geo=low,band='a';const fs=typeof fsnOn==='function'&&fsnOn()&&U.me.material.userData.fs&&fsnGeo(kind,d2>pd*pd);if(fs){geo=fs;band=d2>pd*pd?'fm':'fa';}   /* 536 */
+      else if(d2>pd*pd&&typeof pmDec==='function'){const m=pmDec(low);if(m){geo=m;band='m';}}
+      const key=kind+'|'+band;let L=by.get(key);if(!L)by.set(key,L={geo,kind,fs,K,rm:U.me.material,g:[]});L.g.push(g);if(nest||isF)GPU.l1++;}}
     let n=0,calls=0;GPU.cur=[];
-    for(const[key,L]of by){const mat=gpuMat(L.kind,L.rm,L.K);if(mat.map!==L.rm.map)mat.map=L.rm.map;let B=gpuList(key,L.geo,mat);if(L.g.length>B.cap){let c=B.cap;while(c<L.g.length)c*=2;B=gpuMake(key,L.geo,mat,c);}
+    for(const[key,L]of by){const mat=gpuMat(L.kind+(L.fs?'|fs':''),L.rm,L.K);if(mat.map!==L.rm.map)mat.map=L.rm.map;let B=gpuList(key,L.geo,mat);if(L.g.length>B.cap){let c=B.cap;while(c<L.g.length)c*=2;B=gpuMake(key,L.geo,mat,c);}
       const a0=B.A.aG0.array,a1=B.A.aG1.array,a2=B.A.aG2.array,a3=B.A.aG3.array;
       L.g.forEach((g,i)=>{if(g.parent===scene)_gpuMx.compose(g.position,g.quaternion,g.scale);else _gpuMx.copy(g.matrixWorld);_gpuMx.toArray(B.M.instanceMatrix.array,i*16);const Bp=g.userData.bp,u=g.userData.bp1.me.material.userData;
-        const ph=((Bp.ph/TAU)%1+1)%1,amp=g.userData.bpf?0:Math.min(1,Math.max(0,Bp.amp||0)),it=((now+(Bp.t||0))/L.K.id)%1;a0[i*4]=ph;a0[i*4+1]=amp;a0[i*4+2]=it;a0[i*4+3]=0;
+        const ph=((Bp.ph/TAU)%1+1)%1,amp=g.userData.bpf?0:Math.min(1,Math.max(0,Bp.amp||0)),it=((now+(Bp.t||0))/L.K.id)%1;a0[i*4]=ph;a0[i*4+1]=amp;a0[i*4+2]=it;a0[i*4+3]=L.fs?u.uV.value:0;
         const A=gpuCol(u,'uA',[1,1,1]),Bc=gpuCol(u,'uB',[1,1,1]),H=gpuCol(u,'uH',[0.2,0.15,0.1]),S=gpuCol(u,'uS',[1,1,1]);
         a1[i*4]=A[0];a1[i*4+1]=A[1];a1[i*4+2]=A[2];a1[i*4+3]=Bc[0];a2[i*4]=Bc[1];a2[i*4+1]=Bc[2];a2[i*4+2]=H[0];a2[i*4+3]=H[1];a3[i*4]=H[2];a3[i*4+1]=S[0];a3[i*4+2]=S[1];a3[i*4+3]=S[2];
         g.visible=false;hid.push(g);GPU.cur.push(g);});

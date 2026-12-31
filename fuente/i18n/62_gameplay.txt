@@ -4873,3 +4873,27 @@ menu
 @6be45682
 " El cordill es queda lligat a la teva finestra, per si un dia."
 " The cord stays tied to your window, just in case, some day."
+
+Personas en la acuarela: dibujo sencillo
+Persones a l'aquarel·la: dibuix senzill
+People in watercolour: simple drawing
+
+Personas en la acuarela: con todo detalle
+Persones a l'aquarel·la: amb tot el detall
+People in watercolour: full detail
+
+Comparar la fluidez de los tres estilos (1 minuto)
+Comparar la fluïdesa dels tres estils (1 minut)
+Compare the smoothness of the three styles (1 minute)
+
+Estilo de dibujo (prueba): normal
+Estil de dibuix (prova): normal
+Drawing style (trial): normal
+
+Estilo de dibujo (prueba): acuarela
+Estil de dibuix (prova): aquarel·la
+Drawing style (trial): watercolour
+
+Estilo de dibujo (prueba): acuarela ligera
+Estil de dibuix (prova): aquarel·la lleugera
+Drawing style (trial): light watercolour

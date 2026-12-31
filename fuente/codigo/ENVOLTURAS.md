@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-550 funciones ampliadas, 1163 capas.
+550 funciones ampliadas, 1165 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -15,9 +15,9 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `egxAct0` | `060_egipto_2.js` | 28 | `113`:116 · `114`:118 · `117`:78 · `118`:73 · `119`:84 · `120`:100 · `120`:150 · `125`:37 · `132`:208 · `139`:49 · `140`:34 · `149`:352 · `150`:16 · `152`:70 · `153`:46 · `172`:100 · `175`:117 · `177`:88 · `178`:64 · `179`:72 · `204`:184 · `211`:87 · `299`:200 · `301`:93 · `303`:114 · `306`:113 · `349`:94 · `431`:28 |
 | `buildIslandMesh` | `012_escenarios_cuadrados.js` | 23 | `161`:18 · `222`:45 · `292`:15 · `467`:62 · `468`:52 · `469`:42 · `470`:61 · `471`:48 · `473`:41 · `475`:50 · `476`:54 · `479`:80 · `481`:40 · `482`:43 · `483`:43 · `484`:41 · `485`:32 · `486`:40 · `487`:46 · `488`:51 · `489`:52 · `499`:44 · `900`:407 |
 | `gmDo` | `068_menu_del_juego.js` | 22 | `099`:149 · `101`:73 · `212`:22 · `213`:123 · `216`:142 · `219`:237 · `220`:110 · `223`:18 · `227`:159 · `230`:96 · `232`:63 · `235`:114 · `350`:46 · `491`:54 · `492`:35 · `493`:34 · `495`:83 · `497`:115 · `498`:85 · `500`:123 · `506`:229 · `507`:304 |
+| `gmRight` | `121_menu_de_esc.js` | 15 | `134`:29 · `138`:40 · `148`:139 · `158`:40 · `166`:38 · `179`:73 · `180`:42 · `202`:74 · `276`:125 · `514`:258 · `515`:112 · `516`:35 · `518`:110 · `524`:241 · `536`:125 |
 | `v2Spd` | `114_vida_2.js` | 15 | `174`:23 · `202`:59 · `254`:140 · `329`:53 · `334`:174 · `337`:37 · `338`:63 · `439`:91 · `440`:54 · `442`:108 · `514`:244 · `518`:26 · `519`:166 · `520`:29 · `522`:161 |
 | `defineSimple` | `012_escenarios_cuadrados.js` | 14 | `282`:14 · `460`:18 · `469`:40 · `471`:46 · `474`:42 · `477`:54 · `480`:60 · `481`:56 · `482`:51 · `483`:49 · `484`:47 · `485`:37 · `486`:45 · `900`:410 |
-| `gmRight` | `121_menu_de_esc.js` | 14 | `134`:29 · `138`:40 · `148`:139 · `158`:40 · `166`:38 · `179`:73 · `180`:42 · `202`:74 · `276`:125 · `514`:258 · `515`:112 · `516`:35 · `518`:110 · `524`:241 |
 | `atCands` | `085_mirar_con_atencion.js` | 13 | `106`:201 · `126`:43 · `127`:121 · `133`:29 · `137`:46 · `146`:16 · `173`:21 · `197`:10 · `197`:16 · `214`:127 · `218`:49 · `248`:20 · `504`:227 |
 | `destTrees` | `013_destinos_nuevos_grecia_italia_hispania.js` | 13 | `125`:39 · `222`:53 · `467`:68 · `468`:66 · `469`:57 · `470`:78 · `471`:62 · `473`:54 · `475`:62 · `476`:67 · `479`:94 · `504`:104 · `900`:412 |
 | `openDialog` | `015_dialogo.js` | 13 | `131`:88 · `151`:63 · `154`:10 · `170`:28 · `170`:45 · `211`:46 · `229`:116 · `229`:154 · `235`:105 · `322`:33 · `335`:158 · `430`:73 · `507`:306 |
@@ -124,6 +124,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `atShow` | `085_mirar_con_atencion.js` | 2 | `100`:158 · `134`:26 |
 | `boatExit` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `105`:500 · `523`:232 |
 | `boatTick` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `105`:499 · `523`:231 |
+| `bp1Make` | `269_figuras_optimizadas.js` | 2 | `321`:20 · `536`:111 |
 | `buildAvatar` | `040_caballo.js` | 2 | `101`:52 · `900`:372 |
 | `buildDaedalus` | `047_dedalo_encerrado_en_su_propio.js` | 2 | `247`:42 · `900`:327 |
 | `buildGeoGR` | `052_las_nueve_musas_mnemosine_y.js` | 2 | `125`:11 · `900`:373 |
@@ -229,7 +230,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `birdMesh` | `052_las_nueve_musas_mnemosine_y.js` | 1 | `242`:22 |
 | `bp1Budget` | `269_figuras_optimizadas.js` | 1 | `321`:10 |
 | `bp1Convert` | `269_figuras_optimizadas.js` | 1 | `308`:53 |
-| `bp1Make` | `269_figuras_optimizadas.js` | 1 | `321`:20 |
 | `bpBytes` | `184_personajes_blender.js` | 1 | `259`:110 |
 | `bpCrowds` | `196_multitudes_con_modelos.js` | 1 | `196`:46 |
 | `bpLod` | `184_personajes_blender.js` | 1 | `245`:13 |

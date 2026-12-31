@@ -3355,6 +3355,15 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v572 (31/12) — Figuras sencillas para la acuarela
+Con «Estilo de dibujo: acuarela» (y la ligera), las personas de Blender de Atenas y Roma se dibujan con formas de cuento: 536_figuras_sencillas.js.
+- Geometría por tipo sacada de `BP1.low` (mismo esqueleto): cabeza ×1,28, ropa como envolvente lisa de su silueta (28×16), mangas propias, cara en la misma malla. ~3.600 triángulos de cerca y 460-890 de lejos (28 m en el nivel bajo). Se hace en trozos de 2 ms por imagen (`fsnObra`), 10-40 ms por tipo en el contenedor.
+- El cambio de malla y material se hace solo mientras se dibuja (`fsnPon`/`fsnQuita` alrededor de renderer.render): 269, 279, 339, 346 y 357 siguen viendo la de siempre. 0,03-0,05 ms por imagen con 95-152 personas. 370 usa la misma figura (materiales con clave `|fs`; el número de variación va en `aG0.w`).
+- Colores de la persona (ropa, piel, pelo, cenefa, afeitado) y cara propia (`uV`). Togado y senex: la toga va sin marcar en el modelo, se fuerza del hombro izquierdo a los pies. Hoplita y legionario conservan su malla (`FSN.ent`).
+- Lo que se lleva en la cabeza crece con ella (`fsnCabeza`) y vuelve a su sitio al dejar la acuarela.
+- Ajustes › «Personas en la acuarela» (clave `nostos-figuras`), `?fs=0`. Traducido. Las figuras planas de lejos (270/339) y las de piezas (leyendas, Tebas) no cambian.
+- Ojo: `FS` ya lo usaban 066 y 238 (dentro de bloques); el objeto es `FSN`.
+
 ## v571 (31/12) — Salvar al procesador, tanda 1: el juego deja de trabajar cuando ya no queda nada por hacer
 
 Petición: 20 propuestas para aligerar el procesador; esta es la primera tanda (1-8), la de menor riesgo. **Se ve y se juega igual.**
