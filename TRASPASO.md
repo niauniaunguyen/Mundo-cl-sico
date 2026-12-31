@@ -3355,6 +3355,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v573 (31/12) — Tebas en catalán e inglés: la vida, las fiestas, Menfis, Abidos, Asuán y el rey sin trono
+Traducidos 302t, 309t-315t, 318t-321t y 151t: unos 2.800 textos en 63_tebas.txt. Quedan 316t (Nubia), 317t (Biblos) y 429t (Modo Clase).
+- **Palabras sueltas**: `herramientas/i18n_por_archivo.py` se saltaba los literales de una sola palabra con mayúscula, así que «Irse», «Aceptar», «Misiones»… y los nombres
+  de Tebas («Jaemuaset», «Panejsy») salían en español en todos los modos y no contaban como pendientes. Las 279 de la interfaz y nombres van en 64_palabras.txt; ahora la
+  herramienta las lista, y también los textos con estilos dentro («px;»), que escondía igual. Lo que sigue saliendo (nombres latinos y griegos, estrellas, plantas, meses) está por repasar.
+- Ojo: `idlike` (i18n.py) no traduce una palabra en minúscula tras `(`, `[` o `,`: por eso 313t escribe «' y medio'» y «'más alto'» enteros.
+- 318t: el pronombre de «Solo una raya…» también reconoce «the …» en inglés.
+
 ## v572 (31/12) — Figuras sencillas para la acuarela
 Con «Estilo de dibujo: acuarela» (y la ligera), las personas de Blender de Atenas y Roma se dibujan con formas de cuento: 536_figuras_sencillas.js.
 - Geometría por tipo sacada de `BP1.low` (mismo esqueleto): cabeza ×1,28, ropa como envolvente lisa de su silueta (28×16), mangas propias, cara en la misma malla. ~3.600 triángulos de cerca y 460-890 de lejos (28 m en el nivel bajo). Se hace en trozos de 2 ms por imagen (`fsnObra`), 10-40 ms por tipo en el contenedor.

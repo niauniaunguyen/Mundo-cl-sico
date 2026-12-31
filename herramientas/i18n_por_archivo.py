@@ -7,7 +7,7 @@ import i18n
 D, H = i18n.load_dicts()
 SK = set(re.findall(r'^(@[0-9a-f]{8})', (R / 'fuente/i18n/no_traducir.lst').read_text(encoding='utf-8'), re.M))
 def falta(k): return i18n.hkey(k) not in SK and not all(k in D[l] or i18n.hkey(k) in H[l] for l in i18n.LANGS)
-def texto(k): return bool(re.search(r'[a-záéíóúñ]{3,}', k)) and not re.search(r'function|gl_|vec[234]|uniform|varying|=>|var\(--|^\s*[a-z_]+\s*$|px;|^[a-zA-Z0-9_./#-]+$', k)
+def texto(k): return bool(re.search(r'[a-záéíóúñ]{3,}', k)) and not re.search(r'function|gl_|vec[234]|uniform|varying|=>|var\(--|^\s*[a-z_]+\s*$|^[a-z0-9_./#-]+$|^\s*[a-z]\w*\s*$', k) and not re.match(r'\s*[.#@a-z][^<«]*\{', k) and bool(re.search(r'[a-záéíóúñ]{3,}|[«¿¡]', re.sub(r'<[^>]*(>|$)|^[^<]*"\s*>', '', k)) or re.search(r'(?:aria-label|alt|title|placeholder)="[^"]*[a-z]{3}', k))
 want = sys.argv[1:]; seen = set(); tot = 0
 for f in sorted((R / 'fuente/codigo').glob('*.js')) + sorted((R / 'fuente/tebas').glob('*.js')):
     if want and not any(f.name.startswith(w) for w in want): continue
