@@ -124,3 +124,6 @@ for(const c of['#e8dfcc','#e6dcc6','#e3d8c2','#d9c7a8'])triplanar(lam(c),PTEX.pl
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 {const sm=2048;sun.shadow.mapSize.set(sm,sm);}   // 4096 costaba mucho en escritorio y apenas se notabaObject.assign(sun.shadow.camera,{left:-130,right:130,top:130,bottom:-130,far:700});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.5;
 
+// (v581) con la acuarela, el brillo del agua y del bronce baja: un arroyo mirado a contraluz era una tira de papel en blanco
+{const L=THREE.ShaderLib.phong,a='reflectedLight.directSpecular';if(L.fragmentShader.indexOf(a)>=0){L.uniforms.eaqS={value:{get x(){return typeof EAQ!=='undefined'&&EAQ&&EAQ.on?0.12:1;},y:0}};
+  L.fragmentShader='uniform vec2 eaqS;\n'+L.fragmentShader.replace(a,a+'*eaqS.x');}}

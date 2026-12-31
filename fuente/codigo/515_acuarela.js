@@ -43,7 +43,7 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     'void sec(vec2 g){vec3 m=vec3(0.),s=vec3(0.);for(int i=0;i<2;i++)for(int j=0;j<2;j++){vec3 c=texture2D(tC,v+g*(vec2(float(i),float(j))*1.5+.25)*px).rgb;m+=c;s+=c*c;}m/=4.;s=abs(s/4.-m*m);float e=s.r+s.g+s.b,w=1./(1.+pow(700.*e,3.));bs+=vec4(m*w,w);}',
     'void main(){bs=vec4(0.);sec(vec2(-1.,-1.));sec(vec2(1.,-1.));sec(vec2(-1.,1.));sec(vec2(1.,1.));gl_FragColor=vec4(bs.rgb/max(bs.w,1e-5),1.);}'].join('\n')},o));
   const U={tC:{value:null},tK:{value:null},tD:{value:null},tI:{value:null},tN:{value:EAQ.no},px:{value:new THREE.Vector2()},R:{value:new THREE.Vector2()},NF:{value:new THREE.Vector2()},
-    cP:{value:new THREE.Vector3()},cF:{value:new THREE.Vector3()},cX:{value:new THREE.Vector3()},cY:{value:new THREE.Vector3()},no:{value:0},e:{value:1}};
+    cP:{value:new THREE.Vector3()},cF:{value:new THREE.Vector3()},cX:{value:new THREE.Vector3()},cY:{value:new THREE.Vector3()},no:{value:0},e:{value:1},ga:{value:1},du:{value:0}};
   // ---- la tinta. 1/z es recto en cualquier plano: su segunda diferencia solo salta en siluetas y aristas
   EAQ.mi=new THREE.ShaderMaterial(Object.assign({uniforms:U,fragmentShader:[
     'uniform sampler2D tC,tD,tK;uniform vec2 px,R,NF;uniform vec3 cP,cF,cX,cY;uniform float e;varying vec2 v;',EAQ_G,
@@ -53,19 +53,23 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     // suelo contra suelo (el borde de un camino, una orilla): el escalón es de centímetros y los dos lados son llanos; ahí no hay línea, solo cambia el color
     ' if(o>.0&&z<140.){float h=al(v),ht=al(v+b),hd=al(v-b),t2=al(v+2.*b),d2=al(v-2.*b),zt=1./t,zd=1./d,s=2.*w*px.y*length(cY)*z,dz=abs(zt-zd);',
     '  float ll=step(abs(ht-t2),.3*s+.5*abs(zt-1./iz(v+2.*b)))*step(abs(hd-d2),.3*s+.5*abs(zd-1./iz(v-2.*b)))*step(max(max(abs(ht-h),abs(hd-h)),max(abs(al(v+a)-h),abs(al(v-a)-h))),.22+.25*dz)*step(dz,.55*z);o*=1.-ll*(1.-smoothstep(90.,140.,z));}',
+    // un tallo o una hoja más finos que el trazo: con línea a los dos lados quedaban en palo negro
+    ' o*=1.-.62*max(smoothstep(.02,.06,min(c-r,c-l)/c),smoothstep(.02,.06,min(c-t,c-d)/c));',
     ' float ow=max(1.3,w*.8);vec2 g=vec2(ow,0.)*px,h2=vec2(0.,ow)*px;o*=smoothstep(.6,.98,min(texture2D(tC,v).a,min(min(texture2D(tC,v+g).a,texture2D(tC,v-g).a),min(texture2D(tC,v+h2).a,texture2D(tC,v-h2).a))));',
     ' vec2 p=vec2(3.*e,0.)/R,q=vec2(0.,3.*e)/R;vec3 k0=texture2D(tK,v).rgb,A=texture2D(tK,v+p).rgb,B=texture2D(tK,v-p).rgb,C=texture2D(tK,v+q).rgb,D=texture2D(tK,v-q).rgb;',
     // el pigmento se posa en el borde de la mancha, por dentro: donde el centro es más oscuro que su alrededor
     ' gl_FragColor=vec4(o,smoothstep(.10,.46,length(A-B)+length(C-D)),clamp(L(A+B+C+D)*.25-L(k0),0.,.25)*4.,1.);}'].join('\n')},o));
   EAQ.mf=new THREE.ShaderMaterial(Object.assign({uniforms:U,fragmentShader:[
-    'uniform sampler2D tC,tK,tD,tN,tI;uniform vec2 px,R,NF;uniform vec3 cP,cF,cX,cY;uniform float no,e;varying vec2 v;',EAQ_G,
+    'uniform sampler2D tC,tK,tD,tN,tI;uniform vec2 px,R,NF;uniform vec3 cP,cF,cX,cY;uniform float no,e,ga,du;varying vec2 v;',EAQ_G,
+    // con poca luz (amanecer, atardecer, lluvia) el pintor no oscurece el papel: aclara los tonos y cambia los colores
+    'vec3 G(vec3 c,float g){float q=L(c);return min(vec3(1.),c*(1.-pow(1.-min(q,.99),g))/max(q,.003));}',
     'float S(float a,float b,float x){return 1.-smoothstep(a,b,x);}',
     'void main(){vec2 s=v*R/e;',   // e: píxeles por punto de 900 de alto; el papel mide lo mismo en cualquier pantalla
     ' vec3 D=cF+(v.x*2.-1.)*cX+(v.y*2.-1.)*cY,r=normalize(D);float a1=atan(r.z,r.x)*.15915494,a2=fract(a1);vec2 sp=vec2(fwidth(a1)<=fwidth(a2)+1e-5?a1:a2,asin(clamp(r.y,-1.,1.))*.15915494);',
     ' vec4 nj=texture2D(tN,sp*12.);vec2 u=v+(nj.ba-.5)*2.6*e/R;float dp=texture2D(tD,u).x,c=iz(u),z=1./c;bool sky=dp>.9999995;vec3 P=cP+D*z;',
     ' float far=sky?1.:smoothstep(60.,1100.,z),g=texture2D(tN,s/230.).g,g2=texture2D(tN,s/97.).g;',
-    ' vec3 k0=texture2D(tK,u).rgb,h=texture2D(tC,v).rgb,k=mix(h,k0,(smoothstep(2.2,9.,z)*.55+.45)*mix(1.,.72,smoothstep(40.,160.,z)));float l=L(k);k=max(vec3(0.),mix(vec3(l),k,mix(1.16+.34*far,.72,no)));',
-    ' float mx=max(k.r,max(k.g,k.b));vec3 hu=pow(clamp(k/max(mx,mix(.22,.08,no)),0.,1.),vec3(1.15));',
+    ' float gn=sky?1.:ga;vec3 nb=sky?vec3(0.):mix(vec3(.050,.042,.050),vec3(.022,.026,.038),no),k0=G(texture2D(tK,u).rgb,gn)+nb,h=G(texture2D(tC,v).rgb,gn)+nb,k=mix(h,k0,(smoothstep(2.2,9.,z)*.55+.45)*mix(1.,.72,smoothstep(40.,160.,z)));float l=L(k);k=max(vec3(0.),mix(vec3(l),k,mix(1.16+.34*far,.72,no)));',
+    ' float mx=max(k.r,max(k.g,k.b));vec3 hu=pow(clamp(k/max(mx,.08),0.,1.),vec3(1.15));',
     // los verdes, de tierra y savia: el verde lima de las praderas no existe en una caja de acuarelas
     ' hu=mix(hu,hu*vec3(.92,.86,.80)+vec3(.07,.02,.09),smoothstep(.02,.30,hu.g-max(hu.r*.96,hu.b)));hu=mix(hu,vec3(.80,.77,.50),.72*smoothstep(.22,.55,min(hu.r,hu.g)-hu.b)*smoothstep(-.10,.04,hu.g-hu.r));',
     // de noche, papel azul; donde llega una luz de aceite, el papel vuelve a ser cálido
@@ -73,7 +77,7 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     ' vec4 In=vec4(0.);{vec2 a4=.62*px,b4=vec2(a4.x,-a4.y);In=.25*(texture2D(tI,u+a4)+texture2D(tI,u-a4)+texture2D(tI,u+b4)+texture2D(tI,u-b4));}',
     ' if(sky){float n1=texture2D(tN,sp*vec2(6.,9.)).r,n2=texture2D(tN,sp*vec2(17.,23.)+.3).r,nb=n1*.7+n2*.3+.10*(nj.r-.5),up=smoothstep(-.02,.60,r.y);',
     // cielo: aguada mojada que se carga hacia lo alto, y nubes que son papel sin pintar, con la panza gris
-    '  float cl=smoothstep(.47,.66,nb)*smoothstep(.0,.10,r.y),pa=smoothstep(.40,.56,nb)*(1.-cl);vec3 bl=mix(vec3(.62,.78,.88),vec3(.30,.54,.80),up);float gr=(1.-smoothstep(.02,.16,mx-min(k.r,min(k.g,k.b))))*(1.-smoothstep(.60,.78,l));',
+    '  float cl=smoothstep(.47,.66,nb)*smoothstep(.0,.10,r.y),pa=smoothstep(.40,.56,nb)*(1.-cl);vec3 bl=mix(mix(vec3(.62,.78,.88),vec3(.30,.54,.80),up),mix(vec3(.97,.72,.52),vec3(.56,.56,.78),smoothstep(.0,.75,up)),du*.85);float gr=(1.-smoothstep(.02,.16,mx-min(k.r,min(k.g,k.b))))*(1.-smoothstep(.60,.78,l));',
     '  vec3 ik=mix(mix(bl,hu,.10+.66*smoothstep(.05,.26,k.r-k.b)),vec3(.66,.68,.74),gr*.7);float dd=(.20+.48*up+.16*(n2-.5))*(1.-.88*cl)+.10*pa;ik=mix(ik,vec3(.62,.62,.74),.5*pa*(1.-gr));',
     '  float st=no*smoothstep(.05,.30,l-L(k0)*.9+.5*max(0.,L(h)-L(k0)));vec3 ni=mix(vec3(.20,.25,.44),vec3(.34,.40,.58),(1.-up)*.8);float dn2=.80+.10*up-.12*cl+.10*(n2-.5);',
     '  o=pp*mix(vec3(1.),mix(ik,ni,no),clamp(mix(dd,dn2,no),0.,1.));o=mix(o,vec3(.98,.95,.84),clamp(max(st,no*smoothstep(.30,.75,L(h))),0.,1.));In.r*=.0;}',
@@ -82,12 +86,14 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     '  float dn=.15+.09*S(.82,.89,l2)*(1.-no)+.16*S(.61,.68,l2)+.18*S(.39,.46,l2)+.17*S(.16,.24,l2);',
     // y charcos de aguada que secaron con borde: el suelo y las paredes lisas dejan de ser un plano vacío
     '  {float q1=abs(m1-.03),q3=abs(m3-.05);dn+=(1.-.75*far)*(.09*smoothstep(.015,.04,m1)+.07*smoothstep(-.10,-.14,m1)+.07*smoothstep(.04,.07,m3)*(1.-smoothstep(30.,90.,z))+.08*S(.0,.022,q1)*(1.-smoothstep(50.,160.,z))+.055*S(.0,.02,q3)*(1.-smoothstep(20.,60.,z)));}',
-    '  vec3 ink=mix(hu,vec3(.42,.42,.60),.40*S(.10,.60,l2));ink=mix(ink,vec3(.52,.54,.62),(1.-no)*S(.03,.16,mx-min(k.r,min(k.g,k.b)))*S(.45,.86,l2)*.8);',   // la sombra es azul y violeta, no negra
+    '  vec3 ink=mix(hu*mix(vec3(1.),vec3(1.04,.90,.88),du*.7),mix(vec3(.42,.42,.60),vec3(.50,.38,.58),du),(.40+.16*S(.04,.26,l2)*(1.-no))*S(.10,.60,l2));ink=mix(ink,vec3(.52,.54,.62),(1.-no)*S(.03,.16,mx-min(k.r,min(k.g,k.b)))*S(.45,.86,l2)*.8);',   // la sombra es azul y violeta, no negra
     '  dn+=clamp((L(k0)-L(h)-.010)*2.7,0.,.30)*(1.-smoothstep(25.,120.,z))+.26*m1*(1.-.6*far)+.16*m2+(.10*In.g+.30*In.b)*(1.-.6*far);',
-    '  dn=min(max(dn,.24*far),mix(mix(.92,.80,no),.52,smoothstep(40.,420.,z)))+far*(1.-no)*clamp((.80-l)*.7,0.,.16);ink=mix(ink,mix(vec3(.46,.58,.74),vec3(.30,.36,.56),no),far*.46);',
-    '  dn*=1.-.26*(g2-.5)*(1.+dn);o=pp*mix(vec3(1.),ink,clamp(dn*1.16,0.,1.));o*=1.-.50*(1.-.75*no)*S(.03,.22,l2)*(1.-smoothstep(15.,220.,z))-.10*dn*g;o+=wl*vec3(.10,.05,.0)*(1.-dn);}',
+    '  dn=min(max(dn,.24*far),mix(mix(.84,.80,no),.52,smoothstep(40.,420.,z)))+far*(1.-no)*clamp((.80-l)*.7,0.,.16);ink=mix(ink,mix(vec3(.46,.58,.74),vec3(.30,.36,.56),no),far*.46);',
+    '  dn*=1.-.26*(g2-.5)*(1.+dn);o=pp*mix(vec3(1.),ink,clamp(dn*1.16,0.,1.));o*=1.-.30*(1.-.6*no)*S(.03,.18,l2)*(1.-smoothstep(15.,220.,z))-.10*dn*g;o+=wl*vec3(.10,.05,.0)*(1.-dn);}',
     // la tinta: sepia, con presión que varía, más clara cuanto más lejos
     ' float t=smoothstep(.20,.64,In.r)*(.72+.42*texture2D(tN,sp*5.+.37).r)*mix(.96,.45,smoothstep(15.,300.,z));if(!sky)t=max(t,smoothstep(.45,1.,In.g)*.26*(1.-smoothstep(8.,40.,z)));',
+    // donde todo es borde (matas, hierba, juncos) la tinta se apelmazaba en un erizo negro: ahí, medio trazo
+    ' {vec2 f1=5.*e/R,f2=vec2(f1.x,-f1.y);t*=1.-.72*smoothstep(.10,.42,min(min(texture2D(tI,u+f1).r,texture2D(tI,u-f1).r),min(texture2D(tI,u+f2).r,texture2D(tI,u-f2).r)));}',
     '  if(sky)t=max(t,(1.-no)*smoothstep(.12,.40,L(k0)-L(h)));',   // los letreros y señales que no dejan profundidad (el «!» de un encargo), también a tinta
     ' o=mix(o,mix(vec3(.20,.135,.105),vec3(.07,.075,.14),no),clamp(t,0.,.94));',
     // el margen: la aguada se acaba antes de llegar al borde del papel, como en un cuaderno
@@ -104,7 +110,10 @@ function eaqDraw(R,self,args){eaqInit();const v=renderer.getDrawingBufferSize(EA
   try{K.tC.value=EAQ.rt.texture;K.px.value.set(1/EAQ.rk.width,1/EAQ.rk.height);renderer.setRenderTarget(EAQ.rk);base.call(renderer,li?EAQ.sl:EAQ.sk,EAQ.cam);renderer.setRenderTarget(null);
     F.tC.value=EAQ.rt.texture;F.tK.value=EAQ.rk.texture;F.tD.value=EAQ.rt.depthTexture;F.px.value.set(1/w,1/h);F.R.value.copy(v);F.e.value=v.y/900;F.NF.value.set(camera.near,camera.far);
     {const m=camera.matrixWorld.elements,p=camera.projectionMatrix.elements,a=1/p[0],b=1/p[5],q=p[8]*a,t=p[9]*b;F.cP.value.set(m[12],m[13],m[14]);F.cX.value.set(m[0]*a,m[1]*a,m[2]*a);F.cY.value.set(m[4]*b,m[5]*b,m[6]*b);F.cF.value.set(-m[8]+m[0]*q+m[4]*t,-m[9]+m[1]*q+m[5]*t,-m[10]+m[2]*q+m[6]*t);}
-    {const f=scene.fog&&scene.fog.color,q=f?f.r*0.3+f.g*0.59+f.b*0.11:1,k=clamp((0.42-q)/0.3,0,1);let n=k*k*(3-2*k);try{if(INT2.in)n=scene.fog.far<60?Math.max(n,0.8):n*0.3;}catch(e){}F.no.value=n;}   // un interior o una leyenda con niebla gris no es de noche
+    {const f=scene.fog&&scene.fog.color,q=f?f.r*0.3+f.g*0.59+f.b*0.11:1,k=clamp((0.42-q)/0.3,0,1);let n=k*k*(3-2*k);try{if(INT2.in)n=scene.fog.far<60?Math.max(n,0.8):n*0.3;}catch(e){}F.no.value=n;
+     // luz que recibe un suelo llano: con la de mediodía, 1; con menos, ga aclara el dibujo. du: sol a ras del horizonte
+     const Y=c=>c.r*0.3+c.g*0.59+c.b*0.11,E=(hemi.intensity*Y(hemi.color)+sun.intensity*Y(sun.color)*Math.max(0,LIGHTDIR.y))*renderer.toneMappingExposure,fu=!INT2.in;
+     F.ga.value=fu?1+(clamp(Math.pow(1.5/Math.max(0.1,E),0.75),1,4)-1)*(1-n):1;F.du.value=fu?clamp(1-Math.abs(SUNDIR.y-0.03)/(SUNDIR.y<0.03?0.34:0.22),0,1)*(1-n):0;}   // un interior o una leyenda con niebla gris no es de noche
     renderer.setRenderTarget(EAQ.ri);F.tI.value=null;base.call(renderer,EAQ.si,EAQ.cam);renderer.setRenderTarget(null);F.tI.value=EAQ.ri.texture;
     base.call(renderer,EAQ.sf,EAQ.cam);}
   finally{renderer.setRenderTarget(null);I.autoReset=ar;renderer.autoClear=ac;}

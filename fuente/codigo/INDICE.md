@@ -18,7 +18,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `006_murallas_circuito_de_temistocles_reconstruido.js` | 96 | murallas (circuito de Temístocles, reconstruido por Conón)<br>malla del terreno<br>columnas instanciadas (dóricas y jónicas) |
 | `007_campos_del_atica_y_de.js` | 95 | campos del Ática y de la campiña romana<br>texturas pintadas (policromía) |
 | `008_edificios.js` | 140 | edificios |
-| `009_personas.js` | 167 | personas |
+| `009_personas.js` | 169 | personas |
 | `010_contenido.js` | 929 | CONTENIDO |
 | `011_construccion_del_mundo.js` | 841 | construcción del mundo<br>caminos: Grecia e Italia recorribles a pie |
 | `012_escenarios_cuadrados.js` | 239 | ESCENARIOS CUADRADOS |
@@ -45,7 +45,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `033_escuelas_y_clases_atenas_y.js` | 212 | escuelas y clases (Atenas y Roma) |
 | `034_atenas.js` | 74 | ATENAS: decoración de la polis (siglo IV a.C.) |
 | `035_esparta_386_a_c_y.js` | 406 | ESPARTA (386 a.C.) y MICENAS (en ruinas desde el 468 a.C.) |
-| `036_acabado.js` | 127 | acabado: texturas procedurales y luz |
+| `036_acabado.js` | 130 | acabado: texturas procedurales y luz |
 | `037_la_escuela_de_atenas_de.js` | 97 | «La escuela de Atenas» de Rafael: biblioteca, sueño en la Academia y diálogo libre con Platón |
 | `038_esferas_de_sueno.js` | 1747 | esferas de sueño: momentos míticos |
 | `039_tu_casa_atenas.js` | 356 | tu casa (Atenas): casa con patio y andrón, donde se puede contratar a un sofista |
@@ -211,7 +211,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `201_objeto_en_la_mano.js` | 58 | EL OBJETO ELEGIDO, EN LA MANO |
 | `202_figurillas_votivas.js` | 77 | FIGURILLAS VOTIVAS: coleccionar el favor de los dioses |
 | `203_arbustos_de_detalle.js` | 90 | ARBUSTOS DE DETALLE (matorral mediterráneo) |
-| `204_puertas_a_interiores.js` | 193 | PUERTAS CON AURA: los interiores de la ciudad |
+| `204_puertas_a_interiores.js` | 197 | PUERTAS CON AURA: los interiores de la ciudad |
 | `205_hermes_y_el_caduceo.js` | 177 | HERMES (MERCURIO): DIEZ ENCARGOS Y EL CADUCEO |
 | `206_rocas_escaneadas.js` | 59 | ROCAS ESCANEADAS (Poly Haven, CC0) |
 | `207_sol_real.js` | 43 | EL SOL DE VERDAD |
@@ -525,7 +525,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `512_creditos.js` | 9 | CRÉDITOS Y LICENCIAS (27/12) |
 | `513_tebas_candado.js` | 20 | TEBAS, LA TERCERA ÉPOCA: SU TARJETA Y SU CANDADO |
 | `514_sendero_del_licabeto.js` | 266 | EL SENDERO DEL LICABETO (v538): UN CAMINO PARA CORRER, SALTAR Y ESQUIVAR |
-| `515_acuarela.js` | 154 | ESTILO DE DIBUJO (29/12, prueba): CUADERNO EN ACUARELA CON CONTORNO FIRME |
+| `515_acuarela.js` | 163 | ESTILO DE DIBUJO (29/12, prueba): CUADERNO EN ACUARELA CON CONTORNO FIRME |
 | `516_dos_ritmos_y_accion.js` | 94 | DOS RITMOS Y LA BASE DE LA ACCIÓN (v541; propuesta 14 de diversión) |
 | `517_encuentros_en_marcha.js` | 131 | ENCUENTROS EN MARCHA (v541; propuesta 3 de diversión) |
 | `518_ritmo_y_retos.js` | 112 | CORRER CON RITMO Y RETOS CON MEDALLA (v541; propuestas 1, 4 y 12 de diversión) |

@@ -3355,6 +3355,17 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v581 (31/12) — La acuarela, rematada: atardeceres, viajes e interiores
+Repaso con fotos de una docena de destinos, los interiores y las tres ciudades, que en la v580 casi no se habían mirado. En `515_acuarela.js` salvo lo indicado.
+- **Con poca luz no se oscurece el papel** (`ga`): al amanecer, al atardecer o con lluvia, suelos y árboles salían casi negros bajo un cielo claro. Se calcula la luz que recibe un suelo llano (cielo + sol por su altura + exposición) y se aclara el dibujo hasta el tono de mediodía; de noche no actúa.
+- **Atardecer** (`du`): cielo melocotón y malva, sombras violetas.
+- **Sombras**: ya no hay negros; la sombra de un muro o de un callejón es gris violeta y deja ver el suelo.
+- **Tinta en matas, juncos y viñas**: donde todo es borde se queda en un cuarto del trazo, y los tallos más finos que la línea no llevan línea por los dos lados (eran palos y erizos negros).
+- **El «!» de los encargos** (009): signo más grande y contorno oscuro en los tres estilos; ahora deja profundidad (`AlwaysDepth`, se sigue viendo a través de todo) y la acuarela lo pinta y lo perfila en vez de tomarlo por cielo.
+- **Brillo del agua y del bronce** al 12 % con la acuarela (036, `eaqS`): el Erídano a contraluz era una tira de papel en blanco. La franja pálida de la colina junto al camino era un arroyo, con el mismo fallo.
+- **Fallo aparte, en los tres estilos (204):** el vano de la calle de las casas y del taller, visto desde dentro, daba a un vacío blanco. Ahora tiene dos hojas cerradas y dintel; se sale igual (andando hacia ella o con E).
+- Sin medir en una tarjeta de verdad: son cuatro lecturas más por píxel en el pase final y nada en los otros.
+
 ## v580 (31/12) — La acuarela, repasada a fondo
 Pedido: una mejora sustancial, porque «no se nota pulida una vez la pruebas durante un rato». Todo en `515_acuarela.js` salvo lo indicado. Los dos estilos (completa y ligera) comparten ahora los mismos pases: manchas (`mk`/`ml`), tinta (`mi`) y papel (`mf`).
 - **El cielo se pintaba como si fuera suelo** cuando el nivel del equipo acorta la distancia de dibujo (se reconocía por «más de 2.600 m» y con 2.000 no llega): churretes verticales y casi todo blanco. Ahora se reconoce por la profundidad; aguada que se carga hacia lo alto, nubes de papel sin pintar, atardeceres rosados y **estrellas** de noche.

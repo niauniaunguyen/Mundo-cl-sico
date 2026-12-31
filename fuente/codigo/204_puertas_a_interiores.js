@@ -65,7 +65,11 @@ function int2Room(room){if(INT2.rooms[room])return INT2.rooms[room];const R=int2
   const P=(cfg,x,z,a,y)=>{const p=makePerson(cfg);p.position.set(R.X+x,R.Y+(y||0),R.Z+z);p.rotation.y=a||0;scene.add(p);addCirc(R.X+x,R.Z+z,0.4);INT2.ppl.push(p);return p;};
   const lamp=(x,y,z)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(0.07,8,6),new THREE.MeshBasicMaterial({color:'#ffcf6a'}));s.position.set(x,y,z);g.add(s);
     const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:int2AuraTex(),color:'#ffb24a',transparent:true,opacity:0.6,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(0.8,1.2,1);sp.position.set(x,y+0.1,z);g.add(sp);};
-  const exit=(x,z,a)=>{R.exit={x:R.X+x,z:R.Z+z,a};const eg=grp(R.X+x,R.Y,R.Z+z,a);const A=int2Aura(eg,1.5,2.5,false);R.exitA=A;R.exitG=eg;
+  const exit=(x,z,a,hw,mw,dz)=>{
+    // (v581) el vano de la calle estaba abierto y detrás no hay ciudad: se veía un vacío blanco de suelo a techo. Dos hojas cerradas y el dintel
+    if(hw){const zz=z+(dz||0.4),wm=lam('#6b4527'),dk=lam('#3f2817');box(0.88,2.5,0.1,wm,x-0.45,1.25,zz,g);box(0.88,2.5,0.1,wm,x+0.45,1.25,zz,g);box(1.8,hw-2.5,0.3,mw,x,(hw+2.5)/2,zz,g);
+      for(const y of[0.5,1.25,2])box(1.76,0.09,0.13,dk,x,y,zz,g);for(const s of[-1,1])box(0.05,0.18,0.16,M.bronze||dk,x+s*0.13,1.12,zz,g);}
+    R.exit={x:R.X+x,z:R.Z+z,a};const eg=grp(R.X+x,R.Y,R.Z+z,a);const A=int2Aura(eg,1.5,2.5,false);R.exitA=A;R.exitG=eg;
     egxObj(R.X+x+Math.sin(a)*0.9,R.Z+z+Math.cos(a)*0.9,R.Y,()=>int2Leave(),'Salir a la calle','',2.2);};
   const T=(x,y,z,txt,c)=>{const s=labelSprite(txt,'',false);s.position.set(x,y,z);g.add(s);return s;};
   // suelo de alrededor (por si se mira por un hueco) y cielo tapado en las cuevas
@@ -92,7 +96,7 @@ function int2Room(room){if(INT2.rooms[room])return INT2.rooms[room];const R=int2
       int2Info(R,-2.5,-1.6,'El hogar','fuego, luz y comida','Ε','El hogar (hestía)','<p>Una sola sala hace de cocina, comedor y taller; el humo sale por las tejas. El hogar está consagrado a <b>Hestia</b>: al nacer un niño se le pasea alrededor del fuego para recibirlo en la familia (las Anfidromias).</p>');
       int2Info(R,2.6,0.6,'La escalera','al piso de arriba','Λ','El piso de arriba','<p>Muchas casas tienen un piso alto de adobe y madera. En el discurso de Lisias <i>Sobre el asesinato de Eratóstenes</i>, Eufileto cuenta que su casa tenía dos pisos y que, al nacer su hijo, él se mudó arriba y las mujeres bajaron, para no tener que bajar la escalera con el niño.</p><p class="sub">Lisias I 9–10 (hacia el 400 a.C.).</p>');
       int2Info(R,3.2,-1.6,'Las tinajas','la despensa','Π','Lo que se guarda','<p>Cebada, aceite, vino aguado, higos secos, aceitunas: la comida de todos los días. El trigo es más caro y gran parte llega por mar del mar Negro.</p>');}
-    exit(0,D/2-0.4,Math.PI);R.spawn=[0,D/2-2,Math.PI];}
+    exit(0,D/2-0.4,Math.PI,3.6,wl);R.spawn=[0,D/2-2,Math.PI];}
   else if(room==='taller'){const st=roleMat('stone'),wd=roleMat('wood');F(12,10,0,0,0,lam('#a0805a'));W(-6,-5,6,-5,3.2,lam('#b9a07a'));W(-6,-5,-6,5,3.2,lam('#b9a07a'));W(6,-5,6,5,3.2,lam('#b9a07a'));W(-6,5,-0.9,5,3.2,lam('#b9a07a'));W(0.9,5,6,5,3.2,lam('#b9a07a'));
     const k=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.4,2.2,14),lam('#8a5a3a'));k.position.set(-3.5,1.1,-2.5);g.add(k);addCirc(R.X-3.5,R.Z-2.5,1.4);lamp(-3.5,0.4,-1.3);
     const wh=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,0.08,16),wd);wh.position.set(1.5,0.55,-2);g.add(wh);box(0.6,0.5,0.6,wd,1.5,0.25,-2,g);
@@ -102,7 +106,7 @@ function int2Room(room){if(INT2.rooms[room])return INT2.rooms[room];const R=int2
     int2Info(R,-3.5,-0.8,'El horno','tres fuegos','Κ','El horno y sus tres fases','<p>El color negro y rojo de los vasos áticos sale del fuego, no de dos pinturas: primero se cuece con aire (todo rojo), luego se ahoga el horno con leña verde (todo negro) y al final se vuelve a abrir. El barniz fino se queda negro y la arcilla vuelve a ponerse roja.</p><p class="sub">Técnica reconstruida por los ceramistas modernos a partir de los vasos; en la hidria Caputi (hacia 470 a.C.) se ve a Atenea visitando un taller de pintores.</p>');
     int2Info(R,1.5,0,'El torno','a mano','Τ','El torno del alfarero','<p>Un aprendiz hace girar la rueda con la mano mientras el maestro levanta la pieza. Luego se pinta con un pincel finísimo. Los pintores a veces firman: «Eufronio me pintó» (Euphrónios égrapsen).</p><p class="sub">Eufronio trabajó hacia el 510–500 a.C.: aquí su taller es un homenaje (anacronismo).</p>');
     int2Info(R,0.2,-3.4,'Los vasos','listos para vender','Ψ','Para qué sirve cada vaso','<p>Ánfora (transportar), hidria (agua), crátera (mezclar vino y agua), kílix (beber), lécito (aceite para los muertos). Los vasos áticos se venden por todo el Mediterráneo: de Etruria a Crimea.</p>');
-    exit(0,4.6,Math.PI);R.spawn=[0,3,Math.PI];}
+    exit(0,4.6,Math.PI,3.2,lam('#b9a07a'));R.spawn=[0,3,Math.PI];}
   else if(room==='insula'){// abajo, la taberna (con su mostrador de dolia); un pasillo y la escalera; arriba, el piso alquilado (cenaculum)
     const pl=lam('#c88a5a'),wd=roleMat('wood'),fl=lam('#8a6a4a');F(9,7,0,0,0,lam('#9a8a7a'));W(-4.5,-3.5,4.5,-3.5,3.6,pl);W(-4.5,-3.5,-4.5,3.5,3.6,pl);W(-4.5,3.5,-0.9,3.5,3.6,pl);W(0.9,3.5,4.5,3.5,3.6,pl);W(4.5,-3.5,4.5,1.2,3.6,pl);W(4.5,2.8,4.5,3.5,3.6,pl);
     box(5,1,1,lam('#d8c9a8'),-1,0.5,-1,g);addSeg(R.X-3.5,R.Z-1,R.X+1.5,R.Z-1,0.5);for(let i=0;i<3;i++){const d=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.1,12),lam('#7a4a2a'));d.position.set(-2.6+i*1.4,1.0,-1);g.add(d);}
@@ -118,7 +122,7 @@ function int2Room(room){if(INT2.rooms[room])return INT2.rooms[room];const R=int2
     int2Info(R,-1,0.4,'El mostrador','vino caliente y comida','T','La taberna de la planta baja','<p>La planta baja de las ínsulas da a la calle con tiendas (tabernae): aquí se vende vino, garbanzos, salchichas. La mayoría de los romanos no cocina en casa —no hay cocina en los pisos ni se puede encender fuego sin riesgo—, así que se come fuera.</p><p class="sub">Las tabernas con dolia en el mostrador se conservan en Pompeya y Ostia.</p>');
     int2Info(R,5.9,4.2,'La escalera','al tercer piso','S','Subir cuesta, y cuesta','<p>Los pisos bajos son los caros; cuanto más arriba, más barato y peor: sin agua, con frío, y lejos de la calle si hay incendio. Augusto limitó la altura de las casas a 70 pies (unos 21 m) por los derrumbes.</p><p class="sub">Estrabón V 3,7; Juvenal, <i>Sátiras</i> III, se queja de casas que se caen y de incendios: «arriba, bajo las tejas, el último en enterarse es el que vive donde anidan las palomas» (paráfrasis).</p>');
     int2Info(R,4,Z2+2.5,'El cenáculo','el piso alquilado','C','Un piso en lo alto','<p>Dos habitaciones para toda una familia: un lecho, un arcón, un brasero de carbón (peligroso) y un orinal: el agua hay que subirla de la fuente del barrio y lo sucio se baja… o se tira por la ventana, aunque está multado.</p><p class="sub">El <i>Digesto</i> recoge la acción contra «lo que se arroja o se derrama» (de deiectis vel effusis) sobre los que pasan por la calle.</p>');
-    exit(0,3.2,Math.PI);R.spawn=[0,1.8,Math.PI];}
+    exit(0,3.2,Math.PI,3.6,pl,0.3);R.spawn=[0,1.8,Math.PI];}
   else if(room==='villa'){// atrio con impluvio, tablinum, peristilo con jardín y fuente, triclinio con pinturas
     const wr=lam('#b23a2e'),wy=lam('#d8b85a'),mb=roleMat('marble');F(16,26,0,0,0,mb);
     W(-8,-13,8,-13,4.2,wr);W(-8,-13,-8,13,4.2,wr);W(8,-13,8,13,4.2,wr);W(-8,13,-0.9,13,4.2,wr);W(0.9,13,8,13,4.2,wr);W(-8,1,-2,1,4.2,wy);W(2,1,8,1,4.2,wy);
@@ -134,7 +138,7 @@ function int2Room(room){if(INT2.rooms[room])return INT2.rooms[room];const R=int2
     int2Info(R,0,9.2,'El atrio','con su impluvio','A','El atrio y el impluvio','<p>Por el hueco del techo (compluvio) entra la luz y la lluvia, que cae al estanque (impluvio) y pasa a una cisterna. En el atrio el señor recibe cada mañana a sus clientes (la salutatio).</p><p class="sub">Vitruvio, <i>Sobre la arquitectura</i> VI 3–5.</p>');
     int2Info(R,0,-3.2,'El peristilo','jardín con pórticos','H','El peristilo','<p>Un jardín rodeado de columnas, con fuente y arriates: la parte privada de la casa. En Pompeya se han reconstruido los jardines a partir de los huecos de las raíces en la ceniza.</p><p class="sub">La casa de los Vetios de Pompeya (reformada después del 62 d.C.) es el modelo de este interior; sus dueños eran dos libertos ricos.</p>');
     int2Info(R,5,8,'El triclinio','tres lechos','Τ','El triclinio y las pinturas','<p>Tres lechos en forma de U alrededor de una mesa: nueve comensales como mucho. Las paredes, pintadas al fresco con paneles rojos, amarillos y negros y escenas mitológicas (el llamado «cuarto estilo»).</p>');
-    exit(0,12.6,Math.PI);R.spawn=[0,11,Math.PI];}
+    exit(0,12.6,Math.PI,4.2,wr);R.spawn=[0,11,Math.PI];}
   else if(room==='lupercal'||room==='cuevaPan'||room==='semnai'||room==='mundus'){// cuevas: paredes de roca irregulares, poca luz
     const rk=lam(room==='mundus'||room==='semnai'?'#4a4038':'#7a6e60'),Wc=room==='semnai'||room==='mundus'?14:11,D=room==='semnai'||room==='mundus'?18:12;F(Wc,D,0,0,0,lam('#5e5246'));
     for(let i=0;i<34;i++){const a=i/34*TAU,x=Math.cos(a)*Wc/2*1.05,z=Math.sin(a)*D/2*1.05;if(z>D/2-2&&Math.abs(x)<1.6)continue;const r=new THREE.Mesh(new THREE.DodecahedronGeometry(rr(1.6,2.6),0),rk);r.position.set(x,rr(0.5,2.6),z);r.rotation.set(rr(0,3),rr(0,3),0);g.add(r);}

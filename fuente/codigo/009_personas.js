@@ -160,7 +160,9 @@ function labelSprite(name,sub,fict){
 function markerSprite(){
   const c=document.createElement('canvas');c.width=64;c.height=64;const x=c.getContext('2d');
   x.fillStyle='#f0b45c';x.beginPath();x.moveTo(32,4);x.lineTo(56,32);x.lineTo(32,60);x.lineTo(8,32);x.closePath();x.fill();
-  x.fillStyle='#16100c';x.font='bold 30px Georgia';x.textAlign='center';x.fillText('!',32,43);
-  const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true,fog:false}));s.scale.set(0.5,0.5,1);s.renderOrder=11;return s;
+  x.fillStyle='#16100c';x.font='bold 40px Georgia';x.textAlign='center';x.fillText('!',32,46);
+  const t=new THREE.CanvasTexture(c);x.strokeStyle='#4a2c14';x.lineWidth=3;x.beginPath();x.moveTo(32,4);x.lineTo(56,32);x.lineTo(32,60);x.lineTo(8,32);x.closePath();x.stroke();
+  // (v581) se ve a través de todo, como antes, pero deja profundidad: así la acuarela lo pinta y lo perfila en vez de tomarlo por cielo
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthFunc:THREE.AlwaysDepth,depthWrite:true,alphaTest:0.4,transparent:true,fog:false}));s.scale.set(0.5,0.5,1);s.renderOrder=11;return s;
 }
 
