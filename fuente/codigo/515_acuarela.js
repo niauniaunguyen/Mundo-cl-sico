@@ -95,7 +95,13 @@ function eaqModo(){return !EAQ.on?'normal':EAQ.li?'ligera':'acuarela';}
 const EAQ_N={normal:'normal',acuarela:'acuarela',ligera:'acuarela ligera'};
 // lo que cambia al poner un estilo, sin avisos ni guardar nada (lo usan también las comparaciones)
 function eaqPon(m){EAQ.on=EAQ.ok&&m!=='normal';EAQ.li=EAQ.on&&m==='ligera';EAQ.err=null;if(!EAQ.on)eaqFree();eaqLi();}
-function eaqLi(){GFXU.uLi.value=EAQ.on&&EAQ.li?1:0;GFXU.uTi.value=EAQ.on?1:0;try{aqApply();}catch(e){}}
+// v576 (informe 31): el ajuste automático (189) solo se llama si es él quien manda. En el modo ligero, o antes de que empiece, aqApply
+// ponía su nivel de partida: con la acuarela guardada, el primer cambio de estilo encendía las sombras (y con ellas se apagaban el descarte
+// por casillas, la lista plana, las fotos de lejos y el fondo lejano). Ahora, en ese caso, solo se tocan los árboles de detalle.
+const EAQ_T={};
+{const f=aqBase;aqBase=function(){const n=!AQ.base,b=f.apply(this,arguments);if(n&&EAQ_T.R){b.tlR=EAQ_T.R;b.tlMax=EAQ_T.m;}return b;};}
+function eaqLi(){GFXU.uLi.value=EAQ.on&&EAQ.li?1:0;GFXU.uTi.value=EAQ.on?1:0;
+  try{if(AQ.started&&!ACC.lite)aqApply();else{if(!EAQ_T.R){EAQ_T.R=TLOD.R;EAQ_T.m=TLOD.max;}const k=EAQ.on&&EAQ.li?0.6:1;TLOD.R=EAQ_T.R*k;TLOD.max=Math.round(EAQ_T.m*k);}}catch(e){}}
 {const f=aqApply;aqApply=function(){const r=f.apply(this,arguments);try{if(EAQ.on&&EAQ.li){TLOD.R*=0.6;TLOD.max=Math.round(TLOD.max*0.6);}}catch(e){}return r;};}
 if(EAQ.on)eaqLi();
 function eaqSet(m){m=m===true?'acuarela':m||'normal';if(!EAQ.ok)m='normal';eaqPon(m);try{localStorage.setItem('nostos-estilo',m);}catch(e){}

@@ -525,7 +525,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `512_creditos.js` | 9 | CRÉDITOS Y LICENCIAS (27/12) |
 | `513_tebas_candado.js` | 20 | TEBAS, LA TERCERA ÉPOCA: SU TARJETA Y SU CANDADO |
 | `514_sendero_del_licabeto.js` | 266 | EL SENDERO DEL LICABETO (v538): UN CAMINO PARA CORRER, SALTAR Y ESQUIVAR |
-| `515_acuarela.js` | 124 | ESTILO DE DIBUJO (29/12, prueba): CUADERNO EN ACUARELA CON CONTORNO FIRME |
+| `515_acuarela.js` | 130 | ESTILO DE DIBUJO (29/12, prueba): CUADERNO EN ACUARELA CON CONTORNO FIRME |
 | `516_dos_ritmos_y_accion.js` | 94 | DOS RITMOS Y LA BASE DE LA ACCIÓN (v541; propuesta 14 de diversión) |
 | `517_encuentros_en_marcha.js` | 131 | ENCUENTROS EN MARCHA (v541; propuesta 3 de diversión) |
 | `518_ritmo_y_retos.js` | 112 | CORRER CON RITMO Y RETOS CON MEDALLA (v541; propuestas 1, 4 y 12 de diversión) |
@@ -545,5 +545,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `534_lo_diminuto.js` | 34 | (v570) LO DIMINUTO, SOLO DE CERCA · ANIMALES DE UNA PIEZA |
 | `535_vigilante.js` | 10 | (inicio del código) |
 | `536_figuras_sencillas.js` | 128 | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
+| `537_grabadora.js` | 76 | GRABADORA DE CAPTURAS (31/12): fotos solas mientras se juega, para buscar fallos visuales después |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

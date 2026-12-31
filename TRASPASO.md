@@ -3355,6 +3355,16 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v576 (31/12) — Grabadora de capturas, y la acuarela ya no enciende las sombras en el modo ligero
+**Grabadora (537_grabadora.js).** Para buscar fallos visuales jugando: hace una foto cada 3, 5 o 10 s si la vista ha cambiado, y otra cuando nota algo raro (un tirón de más de 350 ms, una imagen casi lisa, los avisos de «Cazar fallos» de 220).
+- Dónde: Esc › Partida › «Grabadora de capturas»; en Tebas, al pie del diario (J). F8 = foto con nota (con una ventana abierta, foto sin nota); Mayús+F8 = ráfaga de seis.
+- Dos formas: la pestaña entera (getDisplayMedia, con permiso; se ven rótulos y ventanas) o solo el mundo en 3D (copia del lienzo). Si el permiso se niega o se corta, sigue con el mundo.
+- Las fotos se guardan en IndexedDB (`nostos-grabadora`) y no salen del ordenador; tope de 20 MB, quitando primero las de rutina. Se para sola en la prueba de rendimiento. Se descarga `capturas_nostos_<modo>.html`.
+- Para leerlo: `python3 -I herramientas/leer_capturas.py capturas.html carpeta` → fotos, `raras/`, hojas de contactos y `registro.txt`. Textos en 66_grabadora.txt.
+**Sombras encendidas sin querer (informe 31).** `eaqLi` (515) llamaba a `aqApply` (189) también en el modo ligero. Con la acuarela guardada de otra partida, el nivel de partida de 189 se apuntaba con las sombras
+puestas, y el primer cambio de estilo (también la comparación de los tres estilos y la prueba de rendimiento) las encendía. Con sombras se apagan solos 360 (parte), 362, 369 (descarte), 390, 399, 402 y 404.
+Ahora 189 solo se llama si es él quien manda. **Los informes con la acuarela guardada anteriores a la v576 no sirven para comparar.**
+
 ## v575 (31/12) — La cronología de Roma, con sus fechas bien
 019_biblioteca.js añadía « a.C.» a todas las fechas de la cronología: vale para la de Atenas (solo números), pero las de Roma ya llevan la era. Salía «509 a.C. a.C.» y «80 d.C. a.C.».
 En Roma ya no se añade, el año 80 queda señalado como «ahora» y las quince fechas están traducidas (65_enlaces.txt).
