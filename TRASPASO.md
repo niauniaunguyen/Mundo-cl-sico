@@ -3355,6 +3355,10 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v575 (31/12) — La cronología de Roma, con sus fechas bien
+019_biblioteca.js añadía « a.C.» a todas las fechas de la cronología: vale para la de Atenas (solo números), pero las de Roma ya llevan la era. Salía «509 a.C. a.C.» y «80 d.C. a.C.».
+En Roma ya no se añade, el año 80 queda señalado como «ahora» y las quince fechas están traducidas (65_enlaces.txt).
+
 ## v574 (31/12) — Tebas entera en catalán e inglés: Nubia, Biblos y el Modo Clase
 Traducidos 316t, 317t y 429t (unos 1.430 textos en 63_tebas.txt). El modo Tebas ya no tiene textos largos pendientes.
 - **Palabras de enlace** (65_enlaces.txt): « de », « veces», « pasos», « sestercios», «de 3»… Van con sus espacios, entre comillas, y sirven a los tres modos («3 of 10» en vez de «3 de 10»).
