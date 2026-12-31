@@ -31,7 +31,7 @@ function aprShape(lx,lz,r){let v=r;const W=APR_W;
   // la quesería: un rellano en los pastos
   {const[cx,cz]=APR_C.cheese,d=Math.hypot(lx-cx,lz-cz);if(d<40){const top=r+150*tibSS(Math.min(1,(-cz-200)/280));v=lerp(Math.min(v,top),v,tibSS(Math.max(0,d-24)/16));}}
   return v;}
-if(APR80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='alpes'||MODE!=='roma')return r;const I=aprInit();if(!I)return r;
+if(APR80.on){const f=sqm0;SQM['alpes']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='alpes'||MODE!=='roma')return r;const I=aprInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=550)return r;const v=aprShape(lx,lz,r);return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 const APR_EAR=new THREE.Color('#a39478'),APR_ROCK=new THREE.Color('#8a8a86'),APR_SNOW=new THREE.Color('#f2f4f6');
 function aprCol(lx,lz,h,c){const W=APR_W;{const d=tibRR(lx,lz,(W.x0+W.x1)/2,(W.z0+W.z1)/2,(W.x1-W.x0)/2,(W.z1-W.z0)/2,4);if(d<6){c.lerp(APR_EAR,0.7*(1-tibSS(Math.max(0,d)/6)));return;}}

@@ -36,7 +36,7 @@ function vroShape(lx,lz,r){let v=r;const W=VRO_W,C=VRO_C;
   {const[ax,az]=C.arena,d=Math.hypot((lx-ax)/1.2,lz-az);if(d<90)v=lerp(W.y,v,tibSS(Math.max(0,d-70)/20));}
   {const[qx,qz]=C.quarry,d=tibRR(lx,lz,qx,qz,30,14,4);if(d<16){const fl=r+20;v=Math.min(v,lerp(fl,v,tibSS(Math.max(0,d)/16)));}}
   return v;}
-if(VRO80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='venetia'||MODE!=='roma')return r;const I=vroInit();if(!I)return r;
+if(VRO80.on){const f=sqm0;SQM['venetia']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='venetia'||MODE!=='roma')return r;const I=vroInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=560)return r;const v=vroShape(lx,lz,r);return m>500?lerp(v,r,tibSS((m-500)/60)):v;};}
 const VRO_EAR=new THREE.Color('#a8957a'),VRO_PINK=new THREE.Color('#c08a78'),VRO_VIN=new THREE.Color('#6f7f45');
 function vroCol(lx,lz,h,c){const W=VRO_W,C=VRO_C;{const d=tibRR(lx,lz,(W.x0+W.x1)/2,(W.z0+W.z1)/2,(W.x1-W.x0)/2,(W.z1-W.z0)/2,4);if(d<6){c.lerp(VRO_EAR,0.7*(1-tibSS(Math.max(0,d)/6)));return;}}

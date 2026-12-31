@@ -26,7 +26,7 @@ function tibShape(lx,lz,h){if(Math.max(Math.abs(lx),Math.abs(lz))>600)return h; 
   {const d=tibPolyD(lx,lz,TIB_GORGE);if(d<40){const w=1-tibSS((d-12)/26);hh=Math.min(hh,lerp(hh,TIB_REF+4.5,w));}}   // la garganta bajo la cascada
   {const d=ostSegD(lx,lz,[-165,142],[-6,138]);if(d<13){const t=Math.max(0,Math.min(1,(lx+165)/159)),rh=lerp(hp,TIB_PL,t),w=1-tibSS((d-5)/8);hh=lerp(hh,rh,w);}}   // la rampa de la Via Tiburtina
   return hh;}
-if(TIB80.on){const f=sqMount;sqMount=function(k,x,z,h){if(k==='tibur'&&MODE==='roma'){const I=TIB80.I||(TIB80.I=ISLANDS.find(i=>i.id==='tibur'));if(I)h=tibShape(x-I.x,z-I.z,h);}return f(k,x,z,h);};}
+if(TIB80.on){const f=sqm0;SQM['tibur']=function(k,x,z,h){if(k==='tibur'&&MODE==='roma'){const I=TIB80.I||(TIB80.I=ISLANDS.find(i=>i.id==='tibur'));if(I)h=tibShape(x-I.x,z-I.z,h);}return f(k,x,z,h);};}
 if(TIB80.on&&typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.tibur){const o=SIMPLE_RO.tibur;o.blobs=[];o.tx=95;o.tz=-15;o.tr=30;o.site=[195,-125,12];o.houses=-1;o.arr=[-360,10];}   // sin casas genéricas ni montes genéricos (el río de antes y el templo redondo duplicado se apagan en 109 y 315)
 OSTC.tra='#e3dccb';   // travertino
 

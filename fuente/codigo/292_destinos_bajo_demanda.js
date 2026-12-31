@@ -41,23 +41,26 @@ function frRelease(root,now){let n=0;const seen=new Set();
     const g=m.geometry;if(g&&!m.isSprite&&!seen.has(g)){seen.add(g);n+=frOne(g,root,now,false);}   // las figuras planas (sprites) comparten una sola forma
     const ms=Array.isArray(m.material)?m.material:[m.material];for(const mt of ms){if(!mt)continue;for(const k of FR_MAPS){const t=mt[k];if(t&&t.isTexture&&!seen.has(t)){seen.add(t);n+=frOne(t,root,now,true);}}}});
   FREE.freedAt.set(root,now);return n;}
-function frTick(){if(!FREE.on||typeof CULL==='undefined')return;const now=performance.now()/1000,t0=performance.now();let done=0;
+// (31/12) a trozos de 2 ms, cada 100 ms, hasta acabar la vuelta: de una vez eran 15 ms aquí cada 3 s, un tirón en un equipo modesto
+function frPaso(){if(!FREE.g){if(performance.now()-(FREE.gt||0)<3000)return;FREE.gt=performance.now();frIslBack();FREE.g=frTick();}
+  FREE.lim=performance.now()+2;let r;do r=FREE.g.next();while(!r.done&&performance.now()<FREE.lim);if(r.done)FREE.g=null;}
+function* frTick(){if(!FREE.on||typeof CULL==='undefined')return;const now=performance.now()/1000;let t0=performance.now(),done=0,k=0;
   // grupos que CULL tiene fuera de la escena
-  for(const e of CULL.reg){if(e.gone)continue;const o=e.o;
+  for(let i=0;i<CULL.reg.length;i++){if((++k&255)===0){yield;t0=performance.now();}const e=CULL.reg[i];if(!e||e.gone)continue;const o=e.o;
     if(!e.out){if(FREE.since.has(o)){FREE.since.delete(o);FREE.idle.delete(o);if(FREE.freedAt.has(o)){FREE.back++;FREE.freedAt.delete(o);}}continue;}
     let s=FREE.since.get(o);if(s===undefined){FREE.since.set(o,now);continue;}
     if(now-s<FREE.wait)continue;
     const fa=FREE.freedAt.get(o);if(fa!==undefined&&now-fa<FREE.wait*(FREE.idle.get(o)||1))continue;   // ya soltado hace poco: se revisa de vez en cuando (formas compartidas)
     const nr=frRelease(o,now);if(nr&&fa===undefined)FREE.groups++;else if(fa===undefined)FREE.freedAt.set(o,now);
     if(FREE.back0)FREE.idle.set(o,nr?1:Math.min(8,(FREE.idle.get(o)||1)*2));   // v453: si al repasarlo no había nada que soltar, se espera el doble (hasta 6 min); antes se recorría entero cada 45 s
-    if(++done>=120||performance.now()-t0>4)break;}
+    if(++done>=120)break;if(performance.now()-t0>2){yield;t0=performance.now();}}
   // piezas y grupos instanciados que el detalle por distancia (291) tiene apartados, y lo que está oculto en la escena
   const one=(o,out)=>{if(!out){if(FREE.since.has(o)){FREE.since.delete(o);if(FREE.freedAt.has(o)){FREE.back++;FREE.freedAt.delete(o);}}return;}
     const s=FREE.since.get(o);if(s===undefined){FREE.since.set(o,now);return;}if(now-s<FREE.wait)return;const fa=FREE.freedAt.get(o);if(fa!==undefined&&now-fa<FREE.wait*4)return;
     if(frRelease(o,now)&&fa===undefined)FREE.pieces++;};
-  try{const L=DC.list,n=Math.min(L.length,6000);for(let c=0;c<n;c++){if(FREE.di>=L.length)FREE.di=0;const e=L[FREE.di++];one(e.m,e.out);}
+  try{const L=DC.list,n=Math.min(L.length,6000);for(let c=0;c<n;c++){if((++k&255)===0)yield;if(FREE.di>=DC.list.length)FREE.di=0;const e=DC.list[FREE.di++];if(e)one(e.m,e.out);}
     for(const E of DC.im)one(E.im,E.out);}catch(e){}
-  for(const o of scene.children)if(o.isObject3D&&o!==skyMesh&&!o.isLight&&!o.isCamera)one(o,!o.visible);
+  for(const o of scene.children.slice()){if((++k&255)===0)yield;if(o.isObject3D&&o!==skyMesh&&!o.isLight&&!o.isCamera&&o.parent===scene)one(o,!o.visible);}
   // relieve de los destinos que no se ven (043 lo oculta a más de 2,2 km)
   try{for(const I of ISLANDS){const m=I.mesh;if(!m)continue;if(m.visible){FREE.since.delete(m);continue;}
     const s=FREE.since.get(m);if(s===undefined){FREE.since.set(m,now);continue;}if(now-s<FREE.wait||FREE.freedAt.has(m))continue;
@@ -65,7 +68,7 @@ function frTick(){if(!FREE.on||typeof CULL==='undefined')return;const now=perfor
   FREE.ms=FREE.ms*0.8+(performance.now()-t0)*0.2;}
 // el relieve que vuelve a verse se olvida de cuándo se soltó (si se vuelve a alejar, se suelta otra vez)
 function frIslBack(){try{for(const I of ISLANDS){const m=I.mesh;if(m&&m.visible&&FREE.freedAt.has(m)){FREE.freedAt.delete(m);FREE.back++;}}}catch(e){}}
-slowTick(()=>{if(typeof state==='undefined'||!state||typeof ui==='undefined'||ui==='start')return;try{frIslBack();frTick();}catch(e){if(!FREE.err){FREE.err=1;console.warn('free',e);}}},3000,'292_destinos_bajo_demand:67');
+slowTick(()=>{if(typeof state==='undefined'||!state||typeof ui==='undefined'||ui==='start')return;try{frPaso();}catch(e){FREE.g=null;if(!FREE.err){FREE.err=1;console.warn('free',e);}}},100,'292_destinos_bajo_demand:67');
 {const R=renderer.render.bind(renderer);renderer.render=function(sc,cam){if(sc===scene&&LZ.list.length){try{lzCheck();}catch(e){}}return R(sc,cam);};}
 function frReport(){const m=renderer.info.memory;return 'Soltado de la tarjeta: '+FREE.n+' formas y '+FREE.tex+' texturas ('+(FREE.bytes/1e6).toFixed(1)+' MB) de '+FREE.groups+' grupos, '+FREE.pieces+' piezas apartadas y '+FREE.isl+' relieves · vueltas a subir: '+FREE.back+' · compartidas: '+FREE.sh+
   ' · relieves sombreados al verlos: '+LZ.n+' ('+LZ.ms.toFixed(0)+' ms), pendientes '+LZ.list.length+' · ahora en la tarjeta: '+m.geometries+' formas, '+m.textures+' texturas';}

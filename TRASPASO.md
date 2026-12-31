@@ -3355,6 +3355,26 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v571 (31/12) — Salvar al procesador, tanda 1: el juego deja de trabajar cuando ya no queda nada por hacer
+
+Petición: 20 propuestas para aligerar el procesador; esta es la primera tanda (1-8), la de menor riesgo. **Se ve y se juega igual.**
+Medido en el contenedor, nivel bajo, sin moverse: los módulos por imagen pasan de 8,7 a 4,7 ms en el Ágora (a los 100 s) y de 8,7 a 4,9 ms en el Foro (110 s).
+A los 160 s, en el Ágora, de 6,1 a 4,7. Durante el primer minuto y medio cuestan lo mismo que antes, a propósito: se está fundiendo la ciudad, y eso ahorra
+dibujo. Es solo la parte de los módulos: no incluye el dibujo, que es para las tandas 2 y 3. Falta medirlo en el mini-PC.
+- **1. Minimapa (020)**: una consulta de altura por punto y el terreno ya pintado se guarda (`MAPT`); al cambiar caminos o casas solo se repinta lo de
+  encima. Primera vez 642 → 374 ms (Atenas), 606 → 218 (Roma); rehacerlo, 730 → 14 y 583 → 13. Misma imagen.
+- **2. Laderas, casas y matorral (231, 013, 001)**: no se hornean en un archivo (podría quedarse viejo si se mueve una casa): se calculan con la mitad de
+  cuentas. `isFree` mira primero los choques y aprovecha la altura que `floorAt` acaba de calcular (`FLT`): 70.000 puntos comparados, 0 distintos.
+- **3. Relieve (460b)**: `sqMount` va directo a su región (`SQM`) en vez de pasar por 30 envolturas. Ganancia medida, casi nula (el motor ya las unía).
+- **4 y 5. Módulos que duermen (392 `DRM`, `?rl=0`)**: 23 módulos con reloj propio corren una imagen de cada seis y reciben el tiempo acumulado; tres que solo
+  dependen de la cámara, una de cada tres si estás quieto. En 268, las figuras a más de 200 m se miran una vez cada 16 imágenes.
+- **6. Obras cuando no molestan (392 `CUH`, `?ch=0`)**: el cupo de las tareas de preparación era siempre de 5 ms y no se acababa nunca. Ahora 5 al llegar
+  y mientras las obras avancen (`cuhHecho`: fundir ahorra dibujo, no conviene retrasarlo), 2,5 andando y 1,2 cuando llevan 6 s sin nada nuevo (hacia el minuto y medio en el Ágora); lo gastado de más se debe. La obra de 231, 2 ms si te mueves.
+- **7. Picos troceados**: 292 (15 → 3 ms), 409 (10-17 → 3-4 ms, y si no hay nada que comprimir descansa 6 s), la búsqueda de paredes de 100 y la de laderas de 231.
+- **8. Vigilante (535 + `herramientas/pruebas/vigilante.js`)**: en cada subida cuenta consultas de altura, llamadas de dibujo, módulos despiertos y objetos por
+  imagen, y falla si pasan de su tope. Cuenta operaciones y no milisegundos, porque las máquinas de GitHub varían.
+- Los apartados 1, 2, 3 y 7 no llevan interruptor: dan exactamente el mismo resultado que antes.
+
 ## v570 (31/12) — El Ágora y el Partenón, más ligeros: las casillas fundidas ya no se deshacen solas
 
 Paso 4 del plan tras la prueba de rendimiento. Nivel bajo, 45 s después de llegar, contenedor sin pantalla (no el mini-PC): **Ágora 630 → 338-382 llamadas (según la gente)

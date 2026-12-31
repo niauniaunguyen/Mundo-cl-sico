@@ -27,7 +27,7 @@ function saePolyD(lx,lz){const P=SAE_WALL;let inside=false,m=1e9;for(let i=0,j=P
 function saeIn(lx,lz,w){return saePolyD(lx,lz)<-(w||6);}
 function saeT(lx,lz){return 23+0.025*lz+0.004*lx;}   // el llano de la ciudad, con una leve pendiente hacia el norte
 // el terreno: la ciudad, llana y algo inclinada; alrededor, el valle de siempre
-if(SAE80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='samnium'||MODE!=='roma')return r;const I=saeInit();if(!I)return r;
+if(SAE80.on){const f=sqm0;SQM['samnium']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='samnium'||MODE!=='roma')return r;const I=saeInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z;if(Math.abs(lx)>240||Math.abs(lz)>240)return r;const d=saePolyD(lx,lz),t=saeT(lx,lz);if(d<=4)return t;return d<40?lerp(t,r,tibSS((d-4)/36)):r;};}
 const SAE_EAR=new THREE.Color('#b3a684'),SAE_TRA=new THREE.Color('#8f9a62');
 function saeCol(lx,lz,h,c){const d=saePolyD(lx,lz);if(d<6)c.lerp(SAE_EAR,0.6*(1-tibSS(Math.max(0,d)/6)));else if(Math.abs(lz-saeTrZ(lx))<22)c.lerp(SAE_TRA,0.35);}

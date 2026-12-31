@@ -45,6 +45,7 @@ function bpfPairs(){try{const t=performance.now()/1000;for(const R of PRJ.on){if
 // ---------------------------------------------------------------- bucle: animación (más espaciada lejos) y limpieza
 const _bpfV=new THREE.Vector3();   // L9: un vector para todas (antes uno nuevo por figura y fotograma)
 gfHook('268_figuras_blender_en_e:46',function(dt){try{if(!state||ui==='start')return;BPF.n++;const cx=camera.position.x,cz=camera.position.z;
-  BPF.list=BPF.list.filter(g=>{if(!g.parent)return false;let p=g.parent;while(p&&p!==scene)p=p.parent;if(!p)return false;const F=g.userData.bpf;const v=_bpfV;g.getWorldPosition(v);const d2=(v.x-cx)**2+(v.z-cz)**2;
+  if((BPF.n&15)===0)for(const g of BPF.list)g.userData.bpf.lj=0;   // (31/12) las de más de 200 m ni se animan ni se miran más que una vez cada 16 imágenes
+  BPF.list=BPF.list.filter(g=>{if(g.userData.bpf.lj){g.userData.bpf.acc=(g.userData.bpf.acc||0)+dt;return true;}if(!g.parent)return false;let p=g.parent;while(p&&p!==scene)p=p.parent;if(!p)return false;const F=g.userData.bpf;const v=_bpfV;g.getWorldPosition(v);const d2=(v.x-cx)**2+(v.z-cz)**2;if(d2>40000)F.lj=1;
     F.acc=(F.acc||0)+dt;const every=d2<900?1:d2<3600?2:4;if(d2<160*160&&(BPF.n+(F.sl||(F.sl=1+Math.floor(Math.random()*5))))%every===0){F.B.mix.update(F.acc);F.acc=0;}return true;});
   BPF.t+=dt;if(BPF.t>1){BPF.t=0;bpfUpgrade();bpfPairs();}}catch(e){if(!BPF.err){BPF.err=1;console.warn('bpf',e);}}});

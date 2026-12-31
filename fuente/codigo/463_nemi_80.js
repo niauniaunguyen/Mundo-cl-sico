@@ -13,7 +13,7 @@ function nemShape(lx,lz,h){if(Math.max(Math.abs(lx),Math.abs(lz))>600)return h;l
   {const d=tibRR(lx,lz,NEM_T.x,-292,NEM_T.hx+4,30,3);if(d<14)hh=Math.max(hh,d<0?17:17-(17-h)*tibSS(d/14));}   // la ladera detrás del muro de los nichos
   {const d=tibRR(lx,lz,NEM_T.x,NEM_T.z,NEM_T.hx,NEM_T.hz,3);if(d<0)hh=NEM_T.y;else if(d<3)hh=lerp(NEM_T.y,hh,tibSS(d/3));}   // la terraza
   return hh;}
-if(NEM80.on){const f=sqMount;sqMount=function(k,x,z,h){if(k==='nemi'&&MODE==='roma'){const I=NEM80.I||(NEM80.I=ISLANDS.find(i=>i.id==='nemi'));if(I){if(!I._nemPads&&I.pads){I._nemPads=1;const T=NEM_T;for(let px=T.x-T.hx+16;px<=T.x+T.hx-16+0.1;px+=23)for(const pz of[T.z-T.hz+16,T.z,T.z+T.hz-16])I.pads.push({x:I.x+px,z:I.z+pz,r:16,h:T.y,bw:1});}   // solares que protegen la terraza del suavizado del relieve (185)
+if(NEM80.on){const f=sqm0;SQM['nemi']=function(k,x,z,h){if(k==='nemi'&&MODE==='roma'){const I=NEM80.I||(NEM80.I=ISLANDS.find(i=>i.id==='nemi'));if(I){if(!I._nemPads&&I.pads){I._nemPads=1;const T=NEM_T;for(let px=T.x-T.hx+16;px<=T.x+T.hx-16+0.1;px+=23)for(const pz of[T.z-T.hz+16,T.z,T.z+T.hz-16])I.pads.push({x:I.x+px,z:I.z+pz,r:16,h:T.y,bw:1});}   // solares que protegen la terraza del suavizado del relieve (185)
    h=nemShape(x-I.x,z-I.z,h);}}return f(k,x,z,h);};}
 if(NEM80.on&&typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.nemi){const o=SIMPLE_RO.nemi;o.rtemple=null;o.site=[-35,-223,20];o.houses=-1;}   // el templo lo pone 463 (y se apaga el de 317)
 

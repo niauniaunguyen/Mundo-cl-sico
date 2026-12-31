@@ -19,7 +19,7 @@ function silSS(t){return tibSS(Math.max(0,Math.min(1,t)));}
 // el arroyo: distancia al cauce y altura del lecho en ese punto
 function silRiv(lx,lz){let best=1e9,bh=0;for(let i=0;i<SIL_RIV.length-1;i++){const a=SIL_RIV[i],b=SIL_RIV[i+1],t=paeSegT(lx,lz,a,b),d=Math.hypot(lx-a[0]-(b[0]-a[0])*t,lz-a[1]-(b[1]-a[1])*t);
   if(d<best){best=d;bh=lerp(SIL_RIVH[i],SIL_RIVH[i+1],t);}}return[best,bh];}
-if(SIL80.on){const f=sqMount;sqMount=function(k,x,z,h){let r=f(k,x,z,h);if(k!=='sila'||MODE!=='roma')return r;const I=silInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
+if(SIL80.on){const f=sqm0;SQM['sila']=function(k,x,z,h){let r=f(k,x,z,h);if(k!=='sila'||MODE!=='roma')return r;const I=silInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
   if(m>=575)return r;let v=r;
   // las explanadas de los campamentos, al nivel de su centro
   for(const key in SIL_C){const[cx,cz,hx,hz]=SIL_C[key],d=tibRR(lx,lz,cx,cz,hx,hz,4);if(d<16){let c=SIL80.cache[key];if(c===undefined)c=SIL80.cache[key]=f(k,I.x+cx,I.z+cz,h);v=lerp(c,v,silSS(d/16));}}

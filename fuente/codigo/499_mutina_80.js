@@ -27,7 +27,7 @@ function mutShape(lx,lz,r){let v=r;const W=MUT_W;
   // la ciudad y su entorno, en un rellano llano
   {const d=tibRR(lx,lz,(W.x0+W.x1)/2,(W.z0+W.z1)/2,(W.x1-W.x0)/2+16,(W.z1-W.z0)/2+16,10);if(d<40)v=lerp(W.y,v,tibSS(Math.max(0,d)/40));}
   return v;}
-if(MUT80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='aemilia'||MODE!=='roma')return r;const I=mutInit();if(!I)return r;
+if(MUT80.on){const f=sqm0;SQM['aemilia']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='aemilia'||MODE!=='roma')return r;const I=mutInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=560)return r;const v=mutShape(lx,lz,r);return m>500?lerp(v,r,tibSS((m-500)/60)):v;};}
 const MUT_EAR=new THREE.Color('#a8957a'),MUT_MUD=new THREE.Color('#8e8a80'),MUT_LIM=new THREE.Color('#9c8a62'),MUT_CROP=[new THREE.Color('#b8a865'),new THREE.Color('#8f9a52'),new THREE.Color('#a8a070'),new THREE.Color('#c2b27a')];
 function mutCol(lx,lz,h,c){const W=MUT_W,C=MUT_C;{const d=tibRR(lx,lz,(W.x0+W.x1)/2,(W.z0+W.z1)/2,(W.x1-W.x0)/2,(W.z1-W.z0)/2,4);if(d<6){c.lerp(MUT_EAR,0.7*(1-tibSS(Math.max(0,d)/6)));return;}}

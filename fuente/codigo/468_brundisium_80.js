@@ -37,7 +37,7 @@ function bruRaw(lx,lz){
 function bruShape(lx,lz){let h=bruRaw(lx,lz);const C=BRU_C;
   for(const[cx,cz,hx,hz]of[[C.fo[0],C.fo[1],C.fo[2],C.fo[3]],[C.te[0],C.te[1],9,14],[C.dom[0],C.dom[1],14,12]]){const d=tibRR(lx,lz,cx,cz,hx,hz,3);if(d<8)h=lerp(bruRaw(cx,cz),h,tibSS(Math.max(0,d)/8));}
   return h;}
-if(BRU80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='apulia'||MODE!=='roma')return r;const I=bruInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
+if(BRU80.on){const f=sqm0;SQM['apulia']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='apulia'||MODE!=='roma')return r;const I=bruInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
   if(m>=575)return r;const v=bruShape(lx,lz);return m>515?lerp(v,r,tibSS((m-515)/60)):v;};}
 // colores: tierra pisada dentro de la muralla (también después de los biomas de 222, que repintan el suelo)
 const BRU_EAR=new THREE.Color('#b8a27a');

@@ -9,7 +9,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `000_planificador.js` | 24 | PLANIFICADOR Y GANCHOS (O1, O2 · 5/12) |
 | `000b_decodificador_meshopt.js` | 200 | DECODIFICADOR MESHOPT (27/11) |
 | `001_letras.js` | 4 | (inicio del código) |
-| `001_terreno.js` | 150 | terreno |
+| `001_terreno.js` | 151 | terreno |
 | `002_colisiones.js` | 69 | colisiones |
 | `002_teclado.js` | 23 | EL TECLADO (v516): un solo oyente y una lista de acciones por niveles |
 | `003_escena.js` | 90 | escena |
@@ -21,15 +21,15 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `009_personas.js` | 167 | personas |
 | `010_contenido.js` | 929 | CONTENIDO |
 | `011_construccion_del_mundo.js` | 840 | construcción del mundo<br>caminos: Grecia e Italia recorribles a pie |
-| `012_escenarios_cuadrados.js` | 221 | ESCENARIOS CUADRADOS |
-| `013_destinos_nuevos_grecia_italia_hispania.js` | 487 | destinos nuevos (Grecia, Italia, Hispania): piezas comunes<br>estado y guardado<br>jugador |
+| `012_escenarios_cuadrados.js` | 222 | ESCENARIOS CUADRADOS |
+| `013_destinos_nuevos_grecia_italia_hispania.js` | 492 | destinos nuevos (Grecia, Italia, Hispania): piezas comunes<br>estado y guardado<br>jugador |
 | `014_hud.js` | 152 | HUD |
 | `015_dialogo.js` | 224 | diálogo |
 | `016_viajes_en_barco.js` | 78 | viajes en barco |
 | `017_minijuego_de_navegacion.js` | 197 | minijuego de navegación: el sueño de Ulises (Odisea XII)<br>mitos en piedra |
 | `018_juicio_en_la_heliea.js` | 45 | juicio en la Heliea |
 | `019_biblioteca.js` | 91 | biblioteca<br>diario |
-| `020_plano.js` | 105 | plano |
+| `020_plano.js` | 113 | plano |
 | `021_el_mediterraneo_entero_boton_del.js` | 102 | el Mediterráneo entero (botón del plano) |
 | `022_roma_ano_80_d_c.js` | 619 | ROMA, AÑO 80 d.C.: contenido |
 | `023_roma.js` | 175 | ROMA: dioses fuera de la ciudad |
@@ -109,7 +109,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `097_el_zurron_y_los_objetos.js` | 104 | EL ZURRÓN Y LOS OBJETOS DEL VIAJE: casillas configurables, uso según el contexto y quince objetos nuevos |
 | `098_el_campo.js` | 83 | EL CAMPO: caza, pesca, recolección y herbario, fiestas rurales en su fecha, árboles sagrados y mojones, |
 | `099_para_aprender_y_ensenar.js` | 156 | PARA APRENDER Y ENSEÑAR: códice y logros, accesibilidad, panel del profesor, música antigua, |
-| `100_paredes_solidas_en_todos_los.js` | 158 | PAREDES SÓLIDAS EN TODOS LOS EDIFICIOS<br>CUÁNTOS ÉRAMOS: población de Atenas (386 a.C.) y de Roma (80 d.C.)<br>MIRAR CON ATENCIÓN: lo que el juego ha elegido brilla en azul claro |
+| `100_paredes_solidas_en_todos_los.js` | 161 | PAREDES SÓLIDAS EN TODOS LOS EDIFICIOS<br>CUÁNTOS ÉRAMOS: población de Atenas (386 a.C.) y de Roma (80 d.C.)<br>MIRAR CON ATENCIÓN: lo que el juego ha elegido brilla en azul claro |
 | `101_vestuario.js` | 75 | VESTUARIO: ropa, colores, pelo, coronas, calzado y anillos con sus reglas |
 | `102_ambientacion.js` | 125 | AMBIENTACIÓN: detalles pequeños y documentados que se ven o se oyen al pasar |
 | `103_mirar_con_atencion.js` | 50 | MIRAR CON ATENCIÓN: definición y brillo de todo lo interactivo |
@@ -238,7 +238,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `228_pies_al_suelo.js` | 48 | PIES AL SUELO (22/11) |
 | `229_jugabilidad_4.js` | 160 | JUGABILIDAD (4): diario de misiones, calendario, discursos y cargos (22/11) |
 | `230_jugabilidad_5.js` | 100 | JUGABILIDAD (5): música, trofeos, acertijos, compañía, giros y sesión de clase (22/11) |
-| `231_graficos_4.js` | 146 | GRÁFICOS (4): las diez propuestas del 22/11 |
+| `231_graficos_4.js` | 149 | GRÁFICOS (4): las diez propuestas del 22/11 |
 | `232_lo_que_faltaba.js` | 68 | LO QUE FALTABA (22/11): aves de Blender, casa habitada y color calibrado |
 | `233_correcciones_video_21_11_b.js` | 99 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11), SEGUNDA PARTE: el mundo y la gente |
 | `234_propuestas_p7_p10.js` | 112 | PROPUESTAS P7-P10 (22/11): arquitectura de detalle (2), procesiones, talleres de fuentes y la Atenas romana |
@@ -275,7 +275,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `265_templos_y_calles.js` | 64 | TEMPLOS Y CALLES (27/11) |
 | `266_mejoras_en_todos_los_mapas.js` | 112 | MEJORAS EN TODOS LOS MAPAS (27/11) |
 | `267_vida_en_las_ciudades.js` | 168 | VIDA EN LAS CIUDADES (27/11) |
-| `268_figuras_blender_en_escenas.js` | 51 | FIGURAS DE BLENDER EN LAS ESCENAS (27/11) |
+| `268_figuras_blender_en_escenas.js` | 52 | FIGURAS DE BLENDER EN LAS ESCENAS (27/11) |
 | `269_figuras_optimizadas.js` | 57 | FIGURAS DE BLENDER OPTIMIZADAS (27/11) |
 | `270_impostores_blender.js` | 27 | FIGURAS LEJANAS SACADAS DE BLENDER (27/11) |
 | `271_jugabilidad_9.js` | 113 | JUGABILIDAD (9): diez propuestas (28/11) |
@@ -299,7 +299,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `289_buceo_2.js` | 208 | EL BUCEO (2): LA RESPIRACIÓN, LA FAUNA, EL PORTAL, EL PALACIO DE POSEIDÓN Y LA ATLÁNTIDA (28/11) |
 | `290_talos_hefesto.js` | 127 | DÉDALO, EL TALLER DE HEFESTO Y EL NUEVO TALOS (modo Atenas) (28/11) |
 | `291_optimizacion_4.js` | 103 | OPTIMIZACIÓN 4: DETALLE POR DISTANCIA Y GRUPOS INSTANCIADOS (29/11) |
-| `292_destinos_bajo_demanda.js` | 72 | DESTINOS E INTERIORES: LO LEJANO NO OCUPA LA TARJETA GRÁFICA (29/11) |
+| `292_destinos_bajo_demanda.js` | 75 | DESTINOS E INTERIORES: LO LEJANO NO OCUPA LA TARJETA GRÁFICA (29/11) |
 | `293_oclusion.js` | 112 | LO TAPADO NO SE DIBUJA (descarte por oclusión, 29/11) |
 | `294_vuelo_ligero.js` | 41 | EL VUELO DE ENTRADA, MÁS LIGERO (29/11) |
 | `295_inframundo_completo.js` | 334 | EL INFRAMUNDO COMPLETO (29/11) |
@@ -402,7 +402,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `390_descarte_plano.js` | 43 | IDEAS DE JUEGOS (13/12) · J4: DESCARTE EN LISTA PLANA DE LOS GRUPOS QUIETOS |
 | `391_visibilidad_guardada.js` | 37 | IDEAS DE JUEGOS (13/12) · J5: LA VISIBILIDAD, PRECALCULADA Y GUARDADA |
 | `391b_visibilidad_semilla.js` | 4 | (inicio del código) |
-| `392_presupuesto_por_importancia.js` | 46 | IDEAS DE JUEGOS (13/12) · J6: UN PRESUPUESTO DE TIEMPO PARA LAS TAREAS DE FONDO |
+| `392_presupuesto_por_importancia.js` | 72 | IDEAS DE JUEGOS (13/12) · J6: UN PRESUPUESTO DE TIEMPO PARA LAS TAREAS DE FONDO |
 | `393_trabajo_troceado.js` | 42 | IDEAS DE JUEGOS (13/12) · J9: EL TRABAJO PESADO, TROCEADO POR TIEMPO |
 | `394_precalentar.js` | 21 | IDEAS DE JUEGOS (13/12) · PCL: PRECALENTAR AL LLEGAR Y EN LOS MENÚS |
 | `396_ritmo_estable.js` | 37 | IDEAS DE JUEGOS (14/12) · K8: RITMO ESTABLE PARA QUE EL EQUIPO NO SE CALIENTE |
@@ -418,7 +418,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `406_vida_lejana_de_los_animales.js` | 25 | (inicio del código) |
 | `407_voces_de_sonido.js` | 27 | (inicio del código) |
 | `408_bateria_y_calor.js` | 25 | (inicio del código) |
-| `409_texturas_comprimidas.js` | 80 | (inicio del código) |
+| `409_texturas_comprimidas.js` | 83 | (inicio del código) |
 | `410_mallas_ligeras.js` | 70 | (inicio del código) |
 | `410a_meshopt_para_trabajador.js` | 485 | MESHOPTIMIZER PARA EL TRABAJADOR (v436, M4 y M6) |
 | `411_luces_por_distancia.js` | 26 | (inicio del código) |
@@ -471,6 +471,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `458_optimizacion_u.js` | 95 | OPTIMIZACIÓN U (19/12): lo que quedaba de la revisión de la v453, medido antes de tocar |
 | `459_personajes_historicos_u.js` | 245 | PERSONAJES HISTÓRICOS U (19/12): diez más en cada modo |
 | `460_ostia_80.js` | 236 | OSTIA EN EL AÑO 80 d.C. (19/12)  ·  ?ost80=0 vuelve a la Ostia anterior |
+| `460b_relieve_directo.js` | 8 | SALVAR AL PROCESADOR (31/12) · 3: EL RELIEVE, SIN RODEOS |
 | `461_tibur_80.js` | 147 | TÍBUR EN EL AÑO 80 d.C. (20/12)  ·  ?tib80=0 vuelve al Tíbur anterior |
 | `462_praeneste_80.js` | 174 | PRENESTE EN EL AÑO 80 d.C. (20/12)  ·  ?pra80=0 vuelve a la Preneste anterior |
 | `463_nemi_80.js` | 94 | EL SANTUARIO DE DIANA EN NEMI, AÑO 80 d.C. (20/12)  ·  ?nem80=0 vuelve al Nemi anterior |
@@ -542,5 +543,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `532_prueba_con_gente.js` | 35 | PRUEBA CON GENTE (v554; análisis del 30/12, medida 4)  ·  solo con ?prueba=1 |
 | `533_imagen_pareja.js` | 113 | LA IMAGEN PAREJA (v555; las ocho propuestas de «la imagen es irregular»)  ·  ?img6=0 lo apaga |
 | `534_lo_diminuto.js` | 34 | (v570) LO DIMINUTO, SOLO DE CERCA · ANIMALES DE UNA PIEZA |
+| `535_vigilante.js` | 10 | (inicio del código) |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

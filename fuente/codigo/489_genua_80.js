@@ -38,7 +38,7 @@ function lguShape(lx,lz,r){let v=r;const T=LGU_T,O=LGU_OP;
   // el rellano de la aldea ligur
   {const[ax,az]=LGU_C.village,d=Math.hypot(lx-ax,lz-az);if(d<40){const top=r;v=lerp(top,v,tibSS(Math.max(0,d-22)/18));}}
   return v;}
-if(LGU80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='liguria'||MODE!=='roma')return r;const I=lguInit();if(!I)return r;
+if(LGU80.on){const f=sqm0;SQM['liguria']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='liguria'||MODE!=='roma')return r;const I=lguInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=530)return r;const v=lguShape(lx,lz,r);return m>470?lerp(v,r,tibSS((m-470)/60)):v;};}
 const LGU_EAR=new THREE.Color('#a39070'),LGU_ROCK=new THREE.Color('#8e8a80'),LGU_DARK=new THREE.Color('#4a6034');
 function lguCol(lx,lz,h,c){const T=LGU_T;{const d=tibRR(lx,lz,(T.x0+T.x1)/2,(T.z0+T.z1)/2,(T.x1-T.x0)/2,(T.z1-T.z0)/2,4);if(d<6){c.lerp(LGU_EAR,0.7*(1-tibSS(Math.max(0,d)/6)));return;}}

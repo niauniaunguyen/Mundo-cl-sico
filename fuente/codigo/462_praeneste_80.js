@@ -35,7 +35,7 @@ function praShape(lx,lz,h){if(Math.max(Math.abs(lx),Math.abs(lz))>600)return h;
   if(!(Math.hypot(lx,lz+80)<28&&lz<-79))hh=praPlat(lx,lz,-70,70,-130,-80,L.TOP,3,hh);else hh=Math.max(hh,L.C);   // lo alto, con el templo redondo (el hueco es el graderío)
   for(const[a,b,ha,hb,w]of PRA_RAMPS){const d=ostSegD(lx,lz,a,b);if(d<w/2+6){const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((lx-a[0])*dx+(lz-a[1])*dz)/(dx*dx+dz*dz))),rh=lerp(ha,hb,t),wt=1-tibSS((d-w/2)/6);hh=lerp(hh,rh,wt);}}
   return hh;}
-if(PRA80.on){const f=sqMount;sqMount=function(k,x,z,h){if(k==='praeneste'&&MODE==='roma'){const I=PRA80.I||(PRA80.I=ISLANDS.find(i=>i.id==='praeneste'));if(I)h=praShape(x-I.x,z-I.z,h);}return f(k,x,z,h);};}
+if(PRA80.on){const f=sqm0;SQM['praeneste']=function(k,x,z,h){if(k==='praeneste'&&MODE==='roma'){const I=PRA80.I||(PRA80.I=ISLANDS.find(i=>i.id==='praeneste'));if(I)h=praShape(x-I.x,z-I.z,h);}return f(k,x,z,h);};}
 if(PRA80.on&&typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.praeneste){const o=SIMPLE_RO.praeneste;o.blobs=[];o.tx=0;o.tz=74;o.tr=22;o.site=[0,-50,14];o.houses=-1;o.arr=[-380,160];}
 Object.assign(OSTC,{pol:'#b7b0a0',lim:'#dcd4c2',leaf:'#56763c',rose:'#c4688a',mos:'#3e8686'});
 

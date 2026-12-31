@@ -34,7 +34,7 @@ function cauGorge(lx,lz,v,edge){for(const G of CAU_GORGES){const P=G.p;let best=
       if(d<best){best=d;const ha=G.h[i]===null?cauPlain(a[0],a[1]):G.h[i]==='e'?edge(a):G.h[i],hb=G.h[i+1]===null?cauPlain(b[0],b[1]):G.h[i+1]==='e'?edge(b):G.h[i+1];fh=lerp(ha,hb,t);}}
     if(best<10)v=fh;else v=Math.min(v,fh+(best-10)*1.25);}
   return v;}
-if(CAU80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='caudium'||MODE!=='roma')return r;const I=cauInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
+if(CAU80.on){const f=sqm0;SQM['caudium']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='caudium'||MODE!=='roma')return r;const I=cauInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
   if(m>=550)return r;const edge=p=>{const key=p[0]+','+p[1];let c=CAU80.cache[key];if(c===undefined)c=CAU80.cache[key]=f(k,I.x+p[0],I.z+p[1],h);return c;};
   let v=cauBase(lx,lz);if(m>490)v=lerp(v,r,tibSS((m-490)/60));return cauGorge(lx,lz,v,edge);};}
 function cauShape(lx,lz){const I=cauInit();return I?terrainH(I.x+lx,I.z+lz):0;}

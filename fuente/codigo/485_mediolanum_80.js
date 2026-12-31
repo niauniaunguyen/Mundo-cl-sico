@@ -24,7 +24,7 @@ function mdnShape(lx,lz,r){let v=r;const W=MDN_W;
   // la llanura alrededor, suave: se rebajan los montículos que había dentro del radio de la ciudad
   {const m=Math.max(Math.abs(lx),Math.abs(lz));if(m<420&&v>W.y+6)v=lerp(W.y+6,v,tibSS(Math.max(0,m-300)/120));}
   return v;}
-if(MDN80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='mediolanum'||MODE!=='roma')return r;const I=mdnInit();if(!I)return r;
+if(MDN80.on){const f=sqm0;SQM['mediolanum']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='mediolanum'||MODE!=='roma')return r;const I=mdnInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=550)return r;const v=mdnShape(lx,lz,r);return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 const MDN_EAR=new THREE.Color('#a89474'),MDN_FLD=new THREE.Color('#b8a860');
 function mdnCol(lx,lz,h,c){const W=MDN_W;{const d=tibRR(lx,lz,(W.x0+W.x1)/2,(W.z0+W.z1)/2,(W.x1-W.x0)/2,(W.z1-W.z0)/2,4);if(d<6){c.lerp(MDN_EAR,0.7*(1-tibSS(Math.max(0,d)/6)));return;}}

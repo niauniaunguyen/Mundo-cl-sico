@@ -15,9 +15,11 @@ function seal2In(o,g){for(let p=o;p;p=p.parent)if(p===g)return true;return false
 // recoge las piezas candidatas: caja orientada en planta de cada malla o instancia
 // cen {x,z,R}: solo las piezas de esa zona (quinto informe del mini-PC: con toda la ciudad eran 16.564 piezas y la primera pasada
 // no terminaba en toda la prueba, 3-4 ms de cada fotograma). Las matrices ya están al día del último dibujo.
-function seal2Cands(cen){const out=new Map(),m=new THREE.Matrix4(),c=new THREE.Vector3(),ax=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],ext=[0,0,0],pv=new THREE.Vector3();
+// (31/12) a trozos: recorrer la escena entera era un tirón (37 ms en el mini-PC) cada vez que te alejabas 70 m. ya: lo que juntó el generador
+function seal2Cands(cen,ya){if(ya)return ya;const g=seal2CandsG(cen);let r;do r=g.next();while(!r.done);return r.value;}
+function* seal2CandsG(cen){const out=new Map(),m=new THREE.Matrix4(),c=new THREE.Vector3(),ax=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],ext=[0,0,0],pv=new THREE.Vector3();
   const R2=cen?cen.R*cen.R:0,far=(x,z,r)=>cen&&(x-cen.x)**2+(z-cen.z)**2>(cen.R+r)*(cen.R+r);
-  scene.traverse(o=>{if(!o.isMesh||!o.geometry||!o.geometry.attributes||!o.geometry.attributes.position||o.isSkinnedMesh)return;if(seal2Skip(o))return;
+  const mira=o=>{if(!o.isMesh||!o.geometry||!o.geometry.attributes||!o.geometry.attributes.position||o.isSkinnedMesh)return;if(seal2Skip(o))return;
     const mt=Array.isArray(o.material)?o.material[0]:o.material;if(!mt||(mt.transparent&&mt.opacity<0.9)||mt.isSpriteMaterial||mt.isPointsMaterial||mt.wireframe)return;
     const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;if(!isFinite(bb.min.x))return;
     if(cen&&!o.isInstancedMesh){const e=o.matrixWorld.elements;if(far(e[12],e[14],(g.boundingSphere?g.boundingSphere.radius:bb.max.distanceTo(bb.min))*Math.max(1,o.matrixWorld.getMaxScaleOnAxis())+80))return;}
@@ -28,7 +30,8 @@ function seal2Cands(cen){const out=new Map(),m=new THREE.Matrix4(),c=new THREE.V
       const w=hw(h1),d=hw(h2);if(d<0.08||w<0.25||w>70)return;if(d<3&&w<1.2&&w/d>2.2)return;   // puertas y tablas sueltas
       const gr=terrainH(c.x,c.z),fl=floorAt(c.x,c.z);if(!(Math.abs(y0-gr)<1.3||Math.abs(y0-fl)<1.3||(y0<gr&&y1>gr+1.6)))return;if(fl>y1-0.5)return;
       out.set(o.uuid+'#'+i,{o,i,mw:mw.clone(),x:c.x,z:c.z,y0,y1,w,d,v,h1,h2,ay:ax[v].y,a:Math.atan2(ax[h1].z,ax[h1].x)});};
-    if(o.isInstancedMesh){const A=o.instanceMatrix.array;for(let i=0;i<o.count;i++){if(cen){pv.set(A[i*16+12],A[i*16+13],A[i*16+14]).applyMatrix4(o.matrixWorld);if(far(pv.x,pv.z,80))continue;}o.getMatrixAt(i,m);one(m.clone().premultiply(o.matrixWorld),i);}}else one(o.matrixWorld,-1);});
+    if(o.isInstancedMesh){const A=o.instanceMatrix.array;for(let i=0;i<o.count;i++){if(cen){pv.set(A[i*16+12],A[i*16+13],A[i*16+14]).applyMatrix4(o.matrixWorld);if(far(pv.x,pv.z,80))continue;}o.getMatrixAt(i,m);one(m.clone().premultiply(o.matrixWorld),i);}}else one(o.matrixWorld,-1);};
+  const RT=scene.children.slice();for(let i=0;i<RT.length;i++){if((i&31)===31)yield;if(RT[i].parent===scene)RT[i].traverse(mira);}
   return out;}
 // ¿esta pieza ya frena al jugador? (su contorno tiene colisión o está encerrada por colisiones en todas direcciones)
 function seal2Covered(P){const ca=Math.cos(P.a),sa=Math.sin(P.a),W=(lx,lz)=>[P.x+lx*ca-lz*sa,P.z+lx*sa+lz*ca];let pts=[];
@@ -103,7 +106,7 @@ function seal2Tick(dt){if(!state)return;
     if((SEAL2.ck2=(SEAL2.ck2||0)+1)%3)return;const n=seal2Count();if(SEAL2.nch===undefined){SEAL2.nch=n;return;}
     if(Math.abs(n-SEAL2.nch)>=3&&performance.now()-(SEAL2.last||0)>30000){SEAL2.nch=n;SEAL2.done=false;SEAL2.t=0;SEAL2.last=performance.now();SEAL2.runs=(SEAL2.runs||1)+1;}return;}   // hay construcciones nuevas (un interior, un destino): otra pasada
   SEAL2.t+=dt;
-  if(!SEAL2.snap&&SEAL2.t>1){try{SEAL2.cen={x:player.x,z:player.z,R:SEAL2_R};SEAL2.snap=seal2Cands(SEAL2.cen);}catch(e){SEAL2.done=true;console.warn('seal2',e);}return;}
+  if(!SEAL2.snap&&SEAL2.t>1){try{if(!SEAL2.cg){SEAL2.cen={x:player.x,z:player.z,R:SEAL2_R};SEAL2.cg=seal2CandsG(SEAL2.cen);}const t0=performance.now(),b=ui==='play'?3:40;let r;do r=SEAL2.cg.next();while(!r.done&&performance.now()-t0<b);if(r.done){SEAL2.cg=null;SEAL2.snap=seal2Cands(SEAL2.cen,r.value);}}catch(e){SEAL2.cg=null;SEAL2.done=true;console.warn('seal2',e);}return;}
   if(SEAL2.snap&&SEAL2.t>2&&SEAL2.ms&&SEAL2.ms<=2&&ui==='play'&&((SEAL2.fr=(SEAL2.fr||0)+1)&1))return;   // equipos modestos (258): una imagen sí y otra no
   if(SEAL2.snap&&SEAL2.t>2){if(!SEAL2.job)SEAL2.job=seal2Job(SEAL2.snap);const t0=performance.now(),bud=SEAL2.ms||(ui==='play'||(typeof VUELO!=='undefined'&&VUELO.on)?(SEAL2.runs>1?2.5:6):40);let r;try{do{r=SEAL2.job.next();}while(!r.done&&performance.now()-t0<bud);}catch(e){console.warn('seal2',e);r={done:true};}
     if(r.done){SEAL2.done=true;SEAL2.job=null;SEAL2.snap=null;SEAL2.prof.clear();const n=seal2Count();SEAL2.nch=n;}}}

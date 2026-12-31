@@ -37,7 +37,7 @@ function regShape(lx,lz){let h=regRaw(lx,lz);const C=REG_C;
   for(const[cx,cz,hx,hz]of[[C.fo[0],C.fo[1],C.fo[2]+3,C.fo[3]+3],[C.te[0],C.te[1],10,14],[C.ba[0],C.ba[1],18,13],[C.gy[0],C.gy[1],28,21],[C.gt[0],C.gt[1],21,12],[C.arr[0],C.arr[1],16,16]]){
     const d=tibRR(lx,lz,cx,cz,hx,hz,3);if(d<8)h=lerp(regRaw(cx,cz),h,regSS(Math.max(0,d)/8));}
   return h;}
-if(REG80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='regium'||MODE!=='roma')return r;const I=regInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
+if(REG80.on){const f=sqm0;SQM['regium']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='regium'||MODE!=='roma')return r;const I=regInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
   if(m>=550)return r;const v=regShape(lx,lz);return m>490?lerp(v,r,regSS((m-490)/60)):v;};}
 // el destino sencillo de 012: fuera el monte, el templo y las casas genéricas; la llegada, en la plaza del puerto (antes caía en la playa)
 if(REG80.on&&typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.regium){const o=SIMPLE_RO.regium;o.blobs=[];o.tx=REG_C.fo[0];o.tz=REG_C.fo[1];o.tr=24;o.site=[REG_C.gt[0],REG_C.gt[1],20];o.rtemple=null;o.houses=-1;o.steles=[];o.arr=REG_C.arr.slice();}

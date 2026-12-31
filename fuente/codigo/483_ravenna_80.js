@@ -34,7 +34,7 @@ function rvShape(lx,lz,r){let v=2.5+0.3*Math.sin(lx/41)*Math.sin(lz/33);
   {const c=rvCoast(lz),d=lx-c;if(d>-45){let s;if(d<-12)s=2.5+3.4*Math.sin(Math.PI*(d+45)/33);else if(d<4)s=lerp(2.5,0.9,(d+12)/16);else s=lerp(0.9,-6,tibSS((d-4)/30));
     const dc=ostSegD(lx,lz,RV_CH[0],RV_CH[1]);v=dc<24?Math.min(v,s):s;}}
   return v;}
-if(RV80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='ravenna'||MODE!=='roma')return r;const I=rvInit();if(!I)return r;
+if(RV80.on){const f=sqm0;SQM['ravenna']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='ravenna'||MODE!=='roma')return r;const I=rvInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=550)return r;const v=rvShape(lx,lz,r);if(lx>rvCoast(lz)-10)return Math.min(v,lerp(v,r,tibSS((m-490)/60)));return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 const RV_EAR=new THREE.Color('#a89474'),RV_SAND=new THREE.Color('#d8c99a'),RV_MUD=new THREE.Color('#8a8a62');
 function rvCol(lx,lz,h,c){const d=lx-rvCoast(lz);if(d>-48){c.lerp(RV_SAND,tibSS((d+48)/14)*0.9);return;}

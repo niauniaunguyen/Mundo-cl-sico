@@ -20,7 +20,7 @@ const RUB_ROUTES={aemilia:[[-30,rubZA(-30)],[-524,126]],umbria:[[30,rubZA(30)],[
 function rubInit(){if(!RUB80.I)RUB80.I=ISLANDS.find(i=>i.id==='rubico');return RUB80.I;}
 function rubRivD(lx,lz){let m=1e9;for(let i=0;i<RUB_RIV.length-1;i++)m=Math.min(m,ostSegD(lx,lz,RUB_RIV[i],RUB_RIV[i+1]));return m;}
 // las cabezas del puente, a la altura del tablero (el llano, más 4 m)
-if(RUB80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='rubico'||MODE!=='roma')return r;const I=rubInit();if(!I)return r;
+if(RUB80.on){const f=sqm0;SQM['rubico']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='rubico'||MODE!=='roma')return r;const I=rubInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z;if(Math.abs(lx)>75||Math.abs(lz-106)>50)return r;
   if(RUB80.pad===null)RUB80.pad=f(k,I.x-45,I.z+rubZA(-45),h)+4;const y=RUB80.pad;let v=r;
   for(const ex of RUB_C.br){const cx=ex+Math.sign(ex)*5,d=tibRR(lx,lz,cx,rubZA(cx),5,4,2);if(d<30)v=lerp(y,v,tibSS(Math.max(0,d)/30));}

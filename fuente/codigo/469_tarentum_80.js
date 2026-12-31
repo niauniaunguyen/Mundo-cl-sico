@@ -31,7 +31,7 @@ function tarRaw(lx,lz){
 function tarShape(lx,lz){let h=tarRaw(lx,lz);const C=TAR_C;
   for(const[cx,cz,hx,hz]of[[C.ag[0],C.ag[1],C.ag[2],C.ag[3]],[C.tem[0],C.tem[1],14,26],[C.gym[0],C.gym[1],30,24],[C.the[0],C.the[1]-14,C.the[2]+4,30]]){const d=tibRR(lx,lz,cx,cz,hx,hz,3);if(d<8)h=lerp(tarRaw(cx,cz),h,tibSS(Math.max(0,d)/8));}
   return h;}
-if(TAR80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='tarentum'||MODE!=='roma')return r;const I=tarInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
+if(TAR80.on){const f=sqm0;SQM['tarentum']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='tarentum'||MODE!=='roma')return r;const I=tarInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
   if(m>=550)return r;const v=tarShape(lx,lz);return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 // el destino sencillo de 109: fuera los montes, el templo y las casas genéricas (se construyen aquí); el ágora y el templo, en su sitio
 if(TAR80.on&&typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.tarentum){const o=SIMPLE_RO.tarentum;o.blobs=[];o.tx=TAR_C.ag[0];o.tz=TAR_C.ag[1];o.tr=30;o.site=[TAR_C.tem[0],TAR_C.tem[1],20];o.houses=-1;o.temple=null;o.steles=[];}

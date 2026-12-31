@@ -65,7 +65,7 @@ function tqShape(lx,lz){let v=tqBase(lx,lz);
    v=tqFlat(v,lx,lz,TQ_BR1[0]-4,tqAurZ(TQ_BR1[0]),5,6,y1,16);v=tqFlat(v,lx,lz,TQ_BR1[1]+4,tqAurZ(TQ_BR1[1]),5,6,y1,16);
    v=tqFlat(v,lx,lz,TQ_BR2[0]-4,30,5,6,y2,18);v=tqFlat(v,lx,lz,TQ_BR2[1]+4,30,5,6,y2,18);}
   return v;}
-if(TQ80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='etruria'||MODE!=='roma')return r;const I=tqInit();if(!I)return r;
+if(TQ80.on){const f=sqm0;SQM['etruria']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='etruria'||MODE!=='roma')return r;const I=tqInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=550)return r;const v=tqShape(lx,lz);return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 const TQ_TUFC=new THREE.Color('#b48d5e'),TQ_EAR=new THREE.Color('#b9a582'),TQ_SAND=new THREE.Color('#dccba0');
 function tqCol(lx,lz,h,c){const pd=tqPolyD(lx,lz);

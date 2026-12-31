@@ -55,7 +55,7 @@ function cumShape(lx,lz,h0){
 function cumInitI(){const I=CUM80.I=ISLANDS.find(i=>i.id==='cumae');if(!I)return I;const ear=new THREE.Color('#b59d74'),f0=I.tint;
   I.tint=function(x,z,h,c){if(f0)f0(x,z,h,c);const d=tibRR(x-I.x,z-I.z,-220,-140,110,110,6);if(d<8)c.lerp(ear,0.75*(1-tibSS(Math.max(0,d)/8)));};   // suelo de tierra pisada dentro de la muralla
   try{GR_URB.push([I.x-330,I.z-250,I.x-110,I.z-30]);}catch(e){}return I;}
-if(CUM80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k==='cumae'&&MODE==='roma'){const I=CUM80.I||cumInitI();if(I)return cumShape(x-I.x,z-I.z,r);}return r;};}
+if(CUM80.on){const f=sqm0;SQM['cumae']=function(k,x,z,h){const r=f(k,x,z,h);if(k==='cumae'&&MODE==='roma'){const I=CUM80.I||cumInitI();if(I)return cumShape(x-I.x,z-I.z,r);}return r;};}
 if(CUM80.on&&typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.cumae){const o=SIMPLE_RO.cumae;o.blobs=[];o.tx=-205;o.tz=-130;o.tr=24;o.site=[-205,-112,10];o.houses=-1;o.temple=null;o.rtemple=null;o.arr=CUM_L.arr;}
 
 function cumSt(I,id,name,gr,text,lx,lz,src){try{mfStele(id,name,gr,text,lx,lz,I,src);CUM80.steles++;}catch(e){CUM80.err='estela '+id+': '+String(e.message||e).slice(0,80);}}

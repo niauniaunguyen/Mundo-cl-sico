@@ -7,17 +7,25 @@ function mapXY(x,z,W,H){return[(x-MB.x0)/(MB.x1-MB.x0)*W,(z-MB.z0)/(MB.z1-MB.z0)
 // (v569) el dibujo del plano (medio millón de consultas de altura) se puede hacer a trozos: el minimapa lo pide así y, mientras, enseña el
 // de antes o el fondo liso; el plano grande lo termina de una vez (lo que falte).
 function buildMapBase(W,H,step){const g=mapBaseG(W,H,step);let r;do r=g.next();while(!r.done);return r.value;}
-const MAPJ={};
+const MAPJ={},MAPT=new Map(),MAPF=[[0,0,0],[206,186,112],[128,146,84],[150,128,84],[196,176,108],[118,150,80]];
 function mapBaseJob(key,B,W,H,ms,step){let J=MAPJ[key];if(!J)J=MAPJ[key]={g:mapBaseG(W,H,step),B};const old=MB,t0=performance.now();MB=J.B;try{do{const r=J.g.next();if(r.done){delete MAPJ[key];return MAPC[key]=r.value;}}while(performance.now()-t0<ms);}catch(e){delete MAPJ[key];throw e;}finally{MB=old;}return null;}
 // avanza el plano que esté a medias (231, cada imagen)
 function mapBaseObra(ms){for(const k in MAPJ){try{mapBaseJob(k,null,900,760,ms);}catch(e){console.warn('plano',e);}return true;}return false;}
 function* mapBaseG(W,H,step){
-  step=step||2;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const img=x.createImageData(W,H);
-  for(let j=0;j<H;j+=step)for(let i=0;i<W;i+=step){if(!(i%128)&&(i||j))yield;const wx=MB.x0+i/W*(MB.x1-MB.x0),wz=MB.z0+j/H*(MB.z1-MB.z0);const h=terrainH(wx,wz);const hx=terrainH(wx+3,wz)-h,hz=terrainH(wx,wz+3)-h;const sh=clamp(1+(-hx-hz)*0.25,0.55,1.4);
-    let r,g,b;if(h<-0.5){r=58;g=110;b=135;}else{const t=clamp(h/60,0,1);r=lerp(176,140,t);g=lerp(160,128,t);b=lerp(112,104,t);if(wx<8000&&(MODE==='roma'?romaInUrbs(wx,wz):insideWalls(wx,wz))){r+=18;g+=10;}
-      else if(MODE==='atenas'&&wx<8000&&h>0.6){const ft=fieldAt(wx,wz);if(ft){const C=[0,[206,186,112],[128,146,84],[150,128,84],[196,176,108],[118,150,80]][ft]||[0,0,0];r=C[0];g=C[1];b=C[2];}}}   // campos: trigo, olivos, viñas, cebada, huertos
-    r*=sh;g*=sh;b*=sh;for(let dj=0;dj<step&&j+dj<H;dj++)for(let di=0;di<step&&i+di<W;di++){const k=((j+dj)*W+(i+di))*4;img.data[k]=r;img.data[k+1]=g;img.data[k+2]=b;img.data[k+3]=255;}}
-  x.putImageData(img,0,0);
+  step=step||2;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  // (Salvar al procesador, 1) el fondo (relieve y campos) se guarda: antes se rehacía entero cada vez que aparecía un edificio. Y cada punto
+  // hacía tres consultas de altura (la suya y dos para el sombreado); ahora una, y el sombreado sale de los puntos vecinos.
+  const tk=[MB.x0,MB.z0,MB.x1,MB.z1,W,H,step].join();let T=MAPT.get(tk);
+  if(!T){const nx=Math.ceil(W/step)+1,nz=Math.ceil(H/step)+1,Y=new Float32Array(nx*nz),dx=(MB.x1-MB.x0)*step/W,dz=(MB.z1-MB.z0)*step/H,x0=MB.x0,z0=MB.z0;
+    for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){if(!(i&127)&&(i||j))yield;Y[j*nx+i]=terrainH(x0+i*dx,z0+j*dz);}
+    const img=x.createImageData(W,H),D=img.data;
+    for(let j=0;j<H;j+=step)for(let i=0;i<W;i+=step){if(!(i%256)&&(i||j))yield;const wx=x0+i/W*(MB.x1-MB.x0),wz=z0+j/H*(MB.z1-MB.z0),q=(j/step|0)*nx+(i/step|0),h=Y[q],hx=(Y[q+1]-h)*3/dx,hz=(Y[q+nx]-h)*3/dz,sh=clamp(1+(-hx-hz)*0.25,0.55,1.4);
+      let r,g,b;if(h<-0.5){r=58;g=110;b=135;}else{const t=clamp(h/60,0,1);r=lerp(176,140,t);g=lerp(160,128,t);b=lerp(112,104,t);if(wx<8000&&(MODE==='roma'?romaInUrbs(wx,wz):insideWalls(wx,wz))){r+=18;g+=10;}
+        else if(MODE==='atenas'&&wx<8000&&h>0.6){const ft=fieldAt(wx,wz);if(ft){const C=MAPF[ft]||MAPF[0];r=C[0];g=C[1];b=C[2];}}}   // campos: trigo, olivos, viñas, cebada, huertos
+      r*=sh;g*=sh;b*=sh;for(let dj=0;dj<step&&j+dj<H;dj++)for(let di=0;di<step&&i+di<W;di++){const k=((j+dj)*W+(i+di))*4;D[k]=r;D[k+1]=g;D[k+2]=b;D[k+3]=255;}}
+    x.putImageData(img,0,0);T=document.createElement('canvas');T.width=W;T.height=H;T.getContext('2d').drawImage(c,0,0);
+    if(step<12&&W<=900){MAPT.set(tk,T);if(MAPT.size>4)MAPT.delete(MAPT.keys().next().value);}}
+  else x.drawImage(T,0,0);
   const P=(wx,wz)=>mapXY(wx,wz,W,H);
   x.strokeStyle='#e9dcc0';x.lineCap='round';
   for(const r of ROADS){x.lineWidth=Math.max(1.5,r.w*W/(MB.x1-MB.x0)*1.4);x.beginPath();r.pts.forEach((p,i)=>{const q=P(p[0],p[1]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);});x.stroke();}

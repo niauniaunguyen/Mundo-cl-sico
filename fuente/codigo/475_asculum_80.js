@@ -38,7 +38,7 @@ function ascShape(lx,lz,r){let v=r;const C=ASC_C;
   // los ríos, hundidos entre barrancos
   for(const P of[ASC_TR,ASC_CA]){const[d,hb]=ascRiv(lx,lz,P);if(d<80)v=Math.min(v,d<7?hb:hb+1.5+(d-7)*0.85);}
   return v;}
-if(ASC80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='picenum'||MODE!=='roma')return r;const I=ascInit();if(!I)return r;
+if(ASC80.on){const f=sqm0;SQM['picenum']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='picenum'||MODE!=='roma')return r;const I=ascInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=550)return r;const v=ascShape(lx,lz,r);return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 const ASC_EAR=new THREE.Color('#bdb090');
 function ascCol(lx,lz,h,c){const d=ascPolyD(lx,lz);if(d<6)c.lerp(ASC_EAR,0.6*(1-tibSS(Math.max(0,d)/6)));

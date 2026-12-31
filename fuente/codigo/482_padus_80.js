@@ -34,7 +34,7 @@ function poShape(lx,lz,r){let v=2.4+0.35*Math.sin(lx/37)*Math.sin(lz/29);
   // la costa: dunas, playa y mar
   {const c=poCoast(lz),d=lx-c;if(d>-45){if(d<-12)v=Math.max(v,2.4+3.8*Math.sin(Math.PI*(d+45)/33));else if(d<4)v=lerp(2.4,0.9,(d+12)/16);else v=lerp(0.9,-5,tibSS((d-4)/30));}}
   return v;}
-if(PO80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='padus'||MODE!=='roma')return r;const I=poInit();if(!I)return r;
+if(PO80.on){const f=sqm0;SQM['padus']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='padus'||MODE!=='roma')return r;const I=poInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=550)return r;const v=poShape(lx,lz,r);if(lx>poCoast(lz))return v;return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 // color: arena en playa y dunas, barro claro en la orilla de las lagunas
 const PO_SAND=new THREE.Color('#d8c99a'),PO_MUD=new THREE.Color('#8a8a62');

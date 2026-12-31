@@ -2,8 +2,9 @@
 // Cada mapa es un cuadrado: la ciudad de partida (con el Pireo o con Ostia y los montes) y cada destino. Más allá del borde se levantan
 // montes que no se pueden subir (o está el mar); cada vecino por tierra tiene un tramo del borde, en el lado que mira hacia él, y al
 // cruzarlo se viaja hasta allí (días y coste como antes), llegando por el lado opuesto. Por mar se sigue viajando desde el puerto.
+const RSQ=new Map();
 function regionSquare(k){if(k==='atenas')return{cx:INNER.x,cz:INNER.z,h:INNER.size/2};   // la ciudad: el cuadrado de su malla de terreno
-  const I=ISLANDS.find(q=>q.id===k);if(!I)return null;return{cx:I.x,cz:I.z,h:I.R*(I.land?1.25:1.4)};}
+  let I=RSQ.get(k);if(!I||ISLANDS[I._ri]!==I){const i=ISLANDS.findIndex(q=>q.id===k);if(i<0)return null;I=ISLANDS[i];I._ri=i;RSQ.set(k,I);}return{cx:I.x,cz:I.z,h:I.R*(I.land?1.25:1.4)};}   // RSQ: dónde está cada destino, sin recorrer la lista en cada consulta de altura
 function sqClamp(p){if(BOAT&&BOAT.on)return;const I=islandOf(p.x);if(!I)return;const S=regionSquare(I.id);if(!S||sqOut(S,player.x,player.z)>250||player.feet>600)return;   // lejos (Creta, sueños, cuevas) no se toca
   p.x=clamp(p.x,S.cx-S.h+20,S.cx+S.h-20);p.z=clamp(p.z,S.cz-S.h+20,S.cz+S.h-20);}
 function sqOut(S,x,z){return Math.max(Math.abs(x-S.cx),Math.abs(z-S.cz))-S.h;}   // >0: fuera del cuadrado

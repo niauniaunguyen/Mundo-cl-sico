@@ -41,7 +41,7 @@ function ariShape(lx,lz){const cl=ariCoast(lx);
   const C=ARI_C;v=ariFlat(v,lx,lz,C.br[0]+4,-40,5,6,7,14);v=ariFlat(v,lx,lz,C.br[1]-4,-40,5,6,7,22);
   v=ariFlat(v,lx,lz,C.ab[0]-3,-40,4,6,6.5,12);v=ariFlat(v,lx,lz,C.ab[1]+3,-40,4,6,6.5,20);
   return v;}
-if(ARI80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='umbria'||MODE!=='roma')return r;const I=ariInit();if(!I)return r;
+if(ARI80.on){const f=sqm0;SQM['umbria']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='umbria'||MODE!=='roma')return r;const I=ariInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=550)return r;const v=ariShape(lx,lz);return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 const ARI_EAR=new THREE.Color('#bba985'),ARI_SAND=new THREE.Color('#dccba0');
 function ariCol(lx,lz,h,c){const d=ariPolyD(lx,lz);if(d<6)c.lerp(ARI_EAR,0.6*(1-tibSS(Math.max(0,d)/6)));

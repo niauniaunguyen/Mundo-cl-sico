@@ -58,6 +58,9 @@ jobs:
         run: node herramientas/pruebas/solidez.js partidas "$M"
       - if: matrix.grupo == 'controles' && !cancelled()
         run: node herramientas/pruebas/solidez.js grafica "$M"
+      # el vigilante del procesador: que una versión nueva no dé más trabajo por imagen
+      - if: matrix.grupo == 'controles' && !cancelled()
+        run: node herramientas/pruebas/vigilante.js "$M"
       # la tercera época (paquete propio): candado de la portada y arranque; una vez basta
       - if: matrix.grupo == 'controles' && matrix.modo == 'roma' && !cancelled()
         run: node herramientas/pruebas/tebas.js

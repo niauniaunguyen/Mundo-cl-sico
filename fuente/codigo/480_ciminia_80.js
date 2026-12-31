@@ -41,7 +41,7 @@ function ciShape(lx,lz,r){let v=r;const q=ciQ(lx,lz);
   {const[a,b]=CI_RAMP,t=paeSegT(lx,lz,a,b),px=lerp(a[0],b[0],t),pz=lerp(a[1],b[1],t),d=Math.hypot(lx-px,lz-pz);
    if(d<13){const fl=ciGoFl(ciGoT(b[0],b[1])),tg=lerp(72,fl,tibSS(t)),w=1-tibSS(Math.max(0,d-4.5)/8.5);v=lerp(v,tg,w);}}
   return v;}
-if(CI80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='ciminia'||MODE!=='roma')return r;const I=ciInit();if(!I)return r;
+if(CI80.on){const f=sqm0;SQM['ciminia']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='ciminia'||MODE!=='roma')return r;const I=ciInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=550)return r;const v=ciShape(lx,lz,r);return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 // cambios en la definición del destino (093)
 if(CI80.on&&typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.ciminia){const o=SIMPLE_RO.ciminia;

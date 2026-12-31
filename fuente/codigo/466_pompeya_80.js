@@ -33,7 +33,7 @@ function pomShape(lx,lz,h0){
   // el mar al suroeste
   {const v=-0.59*lx+0.81*lz-541;if(v>-30)h=Math.min(h,lerp(h,-6,tibSS(Math.min(1,(v+30)/40))));}
   return h;}
-if(POM80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k==='pompeii'&&MODE==='roma'){const I=pomInit();if(I)return pomShape(x-I.x,z-I.z,r);}return r;};}
+if(POM80.on){const f=sqm0;SQM['pompeii']=function(k,x,z,h){const r=f(k,x,z,h);if(k==='pompeii'&&MODE==='roma'){const I=pomInit();if(I)return pomShape(x-I.x,z-I.z,r);}return r;};}
 if(POM80.on&&typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.pompeii){const o=SIMPLE_RO.pompeii;o.blobs=[];o.tx=-200;o.tz=60;o.tr=22;o.houses=-1;
   const ash=new THREE.Color('#9c8780'),pum=new THREE.Color('#bea69c');   // grises sin verde: el sombreador del terreno pinta hierba donde g > 0,93·r
   o.tint=function(x,z,h,c){const I=pomInit(),lx=I?x-I.x:0,lz=I?z-I.z:0;if(h<0.5)return;const k=lz>380&&lx>-60?0.75:1;c.lerp(hash(x*0.13,z*0.11)>0.5?ash:pum,k);};}

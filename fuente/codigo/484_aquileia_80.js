@@ -33,7 +33,7 @@ function aquShape(lx,lz,r){let v=r;const W=AQU_W;
   // el monte pedregoso de Pucino
   {const[cx,cz]=AQU_PUC.c,d=Math.hypot(lx-cx,lz-cz);if(d<110)v=Math.max(v,r+26*(1-tibSS(d/110)));}
   return v;}
-if(AQU80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='aquileia'||MODE!=='roma')return r;const I=aquInit();if(!I)return r;
+if(AQU80.on){const f=sqm0;SQM['aquileia']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='aquileia'||MODE!=='roma')return r;const I=aquInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=550)return r;const v=aquShape(lx,lz,r);return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 const AQU_EAR=new THREE.Color('#ac9878'),AQU_LIME=new THREE.Color('#bdb8a8');
 function aquCol(lx,lz,h,c){const W=AQU_W;{const d=tibRR(lx,lz,(W.x0+W.x1)/2,(W.z0+W.z1)/2,(W.x1-W.x0)/2,(W.z1-W.z0)/2,4);if(d<6){c.lerp(AQU_EAR,0.7*(1-tibSS(Math.max(0,d)/6)));return;}}

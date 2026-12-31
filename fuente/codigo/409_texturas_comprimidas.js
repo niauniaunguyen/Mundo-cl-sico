@@ -40,18 +40,21 @@ function txcWorker(){if(TXC.w)return TXC.w;const u=URL.createObjectURL(new Blob(
   TXC.w.onerror=e=>{TXC.err='trabajador: '+(e.message||'error');TXC.off=true;TXC.busy=false;};return TXC.w;}
 const _txcPow=n=>n>=32&&n<=2048&&(n&(n-1))===0;
 // ¿qué imágenes se pueden comprimir? las de «map» de materiales opacos, que no se usan en otra cosa
-function txcFind(){const use=new Map(),no=new Set();
-  scene.traverse(o=>{if(!o.material||!(o.isMesh)||o.isSkinnedMesh)return;for(const m of(Array.isArray(o.material)?o.material:[o.material])){if(!m)continue;
+// (31/12) a trozos: recorrer la escena entera cada 0,7 s eran de 10 a 17 ms de golpe. Y si no hay nada que comprimir, no se vuelve a mirar en 6 s
+function* txcFind(){const use=new Map(),no=new Set();
+  const mira=o=>{if(!o.material||!(o.isMesh)||o.isSkinnedMesh)return;for(const m of(Array.isArray(o.material)?o.material:[o.material])){if(!m)continue;
     for(const k of['map','alphaMap','normalMap','bumpMap','emissiveMap','aoMap','lightMap','roughnessMap','metalnessMap','specularMap','displacementMap']){const t=m[k];if(!t||!t.isTexture)continue;
       if(k!=='map'||m.transparent||m.alphaTest>0||m.type==='ShaderMaterial'||m.type==='RawShaderMaterial')no.add(t);else{let L=use.get(t);if(!L){L=new Set();use.set(t,L);}L.add(m);}}
-    if(m.uniforms)for(const k in m.uniforms){const v=m.uniforms[k]&&m.uniforms[k].value;if(v&&v.isTexture)no.add(v);}}});
+    if(m.uniforms)for(const k in m.uniforms){const v=m.uniforms[k]&&m.uniforms[k].value;if(v&&v.isTexture)no.add(v);}}};
+  const RT=scene.children.slice();for(let i=0;i<RT.length;i++){if((i&63)===63)yield;if(RT[i].parent===scene)RT[i].traverse(mira);}
   for(const[t,L]of use){if(no.has(t)||TXC.seen.has(t)||TXC.bad.has(t)||t.isCompressedTexture||t.isVideoTexture||t.isDataTexture||t.isCubeTexture||t.isRenderTargetTexture)continue;
     const im=t.image;if(!im||!_txcPow(im.width)||!_txcPow(im.height)||t.format!==THREE.RGBAFormat&&t.format!==THREE.RGBFormat)continue;
     if(im.width*im.height<65536||im.isConnected)continue;   // las pequeñas no compensan
     {const A=TXC.age.get(t);if(!A||A.v!==t.version){TXC.age.set(t,{v:t.version,t:performance.now()});continue;}if(performance.now()-A.t<15000)continue;}   // solo si lleva 15 s sin cambiar
     return [t,L];}
   return null;}
-function txcStart(){if(TXC.busy||!txcOk())return;const r=txcFind();if(!r)return;const[t,L]=r;TXC.seen.add(t);
+function txcStart(){if(TXC.busy||!txcOk()||performance.now()<(TXC.dor||0))return;if(!TXC.fg)TXC.fg=txcFind();const l0=performance.now();let g;do g=TXC.fg.next();while(!g.done&&performance.now()-l0<2);if(!g.done)return;TXC.fg=null;
+  const r=g.value;TXC.dor=performance.now()+(r?600:6000);if(!r)return;const[t,L]=r;if(t.version!==(TXC.age.get(t)||{}).v)return;TXC.seen.add(t);
   let px;const t0=performance.now();
   try{const im=t.image,c=TXC.cv||(TXC.cv=document.createElement('canvas'));c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.clearRect(0,0,c.width,c.height);x.drawImage(im,0,0);
     const D=x.getImageData(0,0,c.width,c.height);px=D.data;
@@ -74,6 +77,6 @@ function txcDone(d){const C=TXC.cur;TXC.cur=null;if(!C||d.id!==C.t.uuid)return;c
   setTimeout(()=>{try{t.dispose();}catch(e){}},3000);}
 // si la original cambia, se deshace
 function txcCheck(){for(let i=TXC.done.length-1;i>=0;i--){const D=TXC.done[i];if(D.t.version===D.v)continue;for(const m of D.L)if(m.map===D.ct)m.map=D.t;try{D.ct.dispose();}catch(e){}TXC.bad.add(D.t);TXC.done.splice(i,1);TXC.rev++;}}
-slowTick(()=>{if(TXC.off||typeof ui==='undefined'||ui==='start'||!state)return;try{txcCheck();txcStart();}catch(e){TXC.err=String(e&&e.message||e).slice(0,140);TXC.busy=false;}},700,'L4 texturas');
+slowTick(()=>{if(TXC.off||typeof ui==='undefined'||ui==='start'||!state)return;try{txcCheck();txcStart();}catch(e){TXC.err=String(e&&e.message||e).slice(0,140);TXC.busy=false;TXC.fg=null;}},100,'L4 texturas');
 addEventListener('pagehide',()=>{try{if(TXC.w)TXC.w.terminate();TXC.w=null;TXC.busy=false;}catch(e){}});
 function txcReport(){return 'L4 · texturas comprimidas: '+(TXC.off?'no':TXC.ext===false?'la gráfica no lo admite':TXC.n+' imágenes · memoria de vídeo '+(TXC.bytes0/1048576).toFixed(1)+' → '+(TXC.bytes1/1048576).toFixed(1)+' MB · '+Math.round(TXC.ms)+' ms en el bucle'+(TXC.rev?' · deshechas '+TXC.rev:''))+(TXC.err?' · error: '+TXC.err:'');}

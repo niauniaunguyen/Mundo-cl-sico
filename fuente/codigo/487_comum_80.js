@@ -32,7 +32,7 @@ function cmmShape(lx,lz,r){if(cmmLakeQ(lx,lz)<1.0)return r;let v=r;const W=CMM_W
   // el rellano de la villa «Comedia» y el de la fuente, a ras del agua
   for(const[cx,cz]of[CMM_C.com,CMM_C.fons]){const d=Math.hypot(lx-cx-6,lz-cz);if(d<40)v=lerp(2.6,v,tibSS(Math.max(0,d-14)/26));}
   return v;}
-if(CMM80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='transpadana'||MODE!=='roma')return r;const I=cmmInit();if(!I)return r;
+if(CMM80.on){const f=sqm0;SQM['transpadana']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='transpadana'||MODE!=='roma')return r;const I=cmmInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=560)return r;const v=cmmShape(lx,lz,r);return m>500?lerp(v,r,tibSS((m-500)/60)):v;};}
 const CMM_EAR=new THREE.Color('#a59478'),CMM_ROCK=new THREE.Color('#8a8a84'),CMM_GRN=new THREE.Color('#4e6a3a');
 function cmmCol(lx,lz,h,c){const W=CMM_W;{const d=tibRR(lx,lz,(W.x0+W.x1)/2,(W.z0+W.z1)/2,(W.x1-W.x0)/2,(W.z1-W.z0)/2,4);if(d<6){c.lerp(CMM_EAR,0.7*(1-tibSS(Math.max(0,d)/6)));return;}}

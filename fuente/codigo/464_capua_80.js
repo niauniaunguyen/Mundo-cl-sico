@@ -17,7 +17,7 @@ function capShape(lx,lz,h){if(Math.max(Math.abs(lx),Math.abs(lz))>600)return h;c
 function capInitI(){const I=CAP80.I=ISLANDS.find(i=>i.id==='capua');if(!I)return I;const W=CAP_W,ear=new THREE.Color('#b59d74'),f0=I.tint;
   I.tint=function(x,z,h,c){if(f0)f0(x,z,h,c);const d=tibRR(x-I.x,z-I.z,0,0,(W.x1-W.x0)/2,(W.z1-W.z0)/2,6);if(d<8)c.lerp(ear,0.75*(1-tibSS(Math.max(0,d)/8)));};   // suelo de tierra pisada dentro de la muralla
   try{GR_URB.push([I.x+W.x0,I.z+W.z0,I.x+W.x1,I.z+W.z1]);}catch(e){}return I;}
-if(CAP80.on){const f=sqMount;sqMount=function(k,x,z,h){if(k==='capua'&&MODE==='roma'){const I=CAP80.I||capInitI();if(I)h=capShape(x-I.x,z-I.z,h);}return f(k,x,z,h);};}
+if(CAP80.on){const f=sqm0;SQM['capua']=function(k,x,z,h){if(k==='capua'&&MODE==='roma'){const I=CAP80.I||capInitI();if(I)h=capShape(x-I.x,z-I.z,h);}return f(k,x,z,h);};}
 if(CAP80.on&&typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.capua){const o=SIMPLE_RO.capua;o.blobs=[];o.tx=0;o.tz=-15;o.tr=30;o.site=[0,-62,20];o.houses=-1;o.rtemple=null;}
 Object.assign(OSTC,{dirt:'#8a7552',field:'#b9a865',brz:'#9a6a3a'});
 

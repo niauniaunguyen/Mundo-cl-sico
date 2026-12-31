@@ -338,8 +338,13 @@ function placeNewNPCs(){
 
 
 // ------------------------------------------------------------ vida cotidiana: escuela, sacrificio, fuente, boda, mojones
-function isFree(x,z,r){const t0=terrainH(x,z);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const px=x+i*r,pz=z+j*r,p={x:px,z:pz};resolve(p,0.45);   // (5/12) la altura del centro, una vez y no nueve
-  if(Math.hypot(p.x-px,p.z-pz)>0.05)return false;const th=terrainH(px,pz);if(Math.abs(floorAt(px,pz)-th)>0.15)return false;if(Math.abs(th-t0)>1.6)return false;}return true;}
+// (31/12) mismo resultado, menos cuentas: primero los nueve choques (baratos, y casi todo lo que no está libre se descarta ahí) y luego las alturas;
+// floorAt deja apuntada la altura del terreno que acaba de calcular (FLT, 001) y no se vuelve a pedir
+function isFree(x,z,r){const p={x:0,z:0};
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const px=x+i*r,pz=z+j*r;p.x=px;p.z=pz;resolve(p,0.45);if(Math.hypot(p.x-px,p.z-pz)>0.05)return false;}
+  const t0=terrainH(x,z);
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const px=x+i*r,pz=z+j*r;FLT.x=NaN;const fl=floorAt(px,pz),th=FLT.x===px&&FLT.z===pz?FLT.h:terrainH(px,pz);
+    if(Math.abs(fl-th)>0.15)return false;if(Math.abs(th-t0)>1.6)return false;}return true;}
 function findFree(x,z,r){if(isFree(x,z,r))return[x,z];for(let d=3;d<90;d+=3)for(let k=0;k<Math.max(8,Math.round(d*1.2));k++){const a=k/Math.max(8,Math.round(d*1.2))*TAU,px=x+Math.cos(a)*d,pz=z+Math.sin(a)*d;if(isFree(px,pz,r))return[px,pz];}return[x,z];}
 function torchSprite(parent,y){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:TORCH_TEX,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));sp.position.set(0.38,y,0.15);sp.scale.set(1.3,1.7,1);parent.add(sp);
   const st=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.04,0.9,5),M.wood);st.position.set(0.38,y-0.5,0.15);parent.add(st);return sp;}

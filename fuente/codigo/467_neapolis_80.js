@@ -44,7 +44,7 @@ function neaShape(lx,lz,h0){const C=NEA_C;
   {const[mx,mz]=C.meg,d=Math.hypot(lx-mx,lz-mz);if(d<30)h=Math.max(h,d<15?6:lerp(6,-6,(d-15)/15));}
   return h;}
 function neaVes(lx,lz){const[vx,vz,R,T]=NEA_C.ves,r=Math.hypot(lx-vx,lz-vz);if(r>=R)return -99;if(r<50)return T-25*(1-r/50);return lerp(T,0,Math.pow((r-50)/(R-50),0.8));}
-if(NEA80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='campania'||MODE!=='roma')return r;const I=neaInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
+if(NEA80.on){const f=sqm0;SQM['campania']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='campania'||MODE!=='roma')return r;const I=neaInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
   let v=m<650?neaShape(lx,lz,h):r;   // el Vesubio, en la esquina sureste: más allá del borde empieza el mapa de Pompeya
 if(m>590)v=lerp(v,Math.max(v,r),tibSS(Math.min(1,(m-590)/60)));return Math.max(v,neaVes(lx,lz));};}
 // colores: tierra pisada dentro de la muralla y ceniza gris en el Vesubio (también después de los biomas de 222, que repintan el suelo)

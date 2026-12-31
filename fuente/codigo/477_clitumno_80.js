@@ -35,7 +35,7 @@ function cliShape(lx,lz,r){const P=CLI_P,F=cliF(lz);
   // las cabezas del puente, a la altura del tablero
   {const[a,b,z]=P.br,y=cliF(z)+3.5;v=cliFlat(v,lx,lz,a-5,z,5,4,y,18);v=cliFlat(v,lx,lz,b+5,z,5,4,y,18);}
   return v;}
-if(CLI80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='clitumno'||MODE!=='roma')return r;const I=cliInit();if(!I)return r;
+if(CLI80.on){const f=sqm0;SQM['clitumno']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='clitumno'||MODE!=='roma')return r;const I=cliInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=550)return r;const v=cliShape(lx,lz,r);return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 // cambios en la definición del destino (093): el templo en su sitio, sin estelas junto a la llegada (se rehacen aquí), sin casas sueltas
 if(CLI80.on&&typeof SIMPLE_RO!=='undefined'&&SIMPLE_RO.clitumno){const o=SIMPLE_RO.clitumno;

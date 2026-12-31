@@ -134,8 +134,9 @@ function plGrid(){PLGR.m.clear();PLGR.n=platforms.length;const S=PLGR.S;
   for(const p of platforms){const r=Math.hypot(p.hw,p.hd);const x0=Math.floor((p.cx-r)/S),x1=Math.floor((p.cx+r)/S),z0=Math.floor((p.cz-r)/S),z1=Math.floor((p.cz+r)/S);
     if((x1-x0+1)*(z1-z0+1)>400){let L=PLGR.m.get('big');if(!L)PLGR.m.set('big',L=[]);L.push(p);continue;}
     for(let i=x0;i<=x1;i++)for(let j=z0;j<=z1;j++){const k=i*100003+j;let L=PLGR.m.get(k);if(!L)PLGR.m.set(k,L=[]);L.push(p);}}}
+const FLT={x:NaN,z:NaN,h:0};   // el último terreno que ha calculado floorAt (lo aprovecha isFree)
 function floorAt(x,z){
-  let h=terrainH(x,z);
+  let h=terrainH(x,z);FLT.x=x;FLT.z=z;FLT.h=h;
   for(const C of CAVEAS){const y=caveaH(C,x,z);if(y!==null&&y>h)h=y;}
   if(PLGR.n!==platforms.length)plGrid();
   const L1=PLGR.m.get(Math.floor(x/PLGR.S)*100003+Math.floor(z/PLGR.S)),L2=PLGR.m.get('big');

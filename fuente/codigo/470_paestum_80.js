@@ -45,7 +45,7 @@ function paeShape(lx,lz){let h=paeRaw(lx,lz);const C=PAE_C;
   for(const[cx,cz,hx,hz]of[[C.fo[0],C.fo[1],C.fo[2]+4,C.fo[3]+4],[C.tp[0],C.tp[1],13,9],[C.com[0],C.com[1],11,11],[C.amp[0],C.amp[1],C.amp[2]+3,C.amp[3]+3],
     [C.h1[0],C.h1[1],16,32],[C.h2[0],C.h2[1],16,35],[C.ath[0],C.ath[1],11,24],[C.hereo[0],C.hereo[1]-8,14,34],[C.pool[0],C.pool[1],16,10]]){const d=tibRR(lx,lz,cx,cz,hx,hz,3);if(d<8)h=lerp(paeRaw(cx,cz),h,tibSS(Math.max(0,d)/8));}
   return h;}
-if(PAE80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='lucania'||MODE!=='roma')return r;const I=paeInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
+if(PAE80.on){const f=sqm0;SQM['lucania']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='lucania'||MODE!=='roma')return r;const I=paeInit();if(!I)return r;const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));
   if(m>=600)return r;const v=paeShape(lx,lz);return m>540?lerp(v,r,tibSS((m-540)/60)):v;};}
 // colores: tierra pisada dentro de la muralla; verde oscuro y pardo en la marisma (también después de los biomas de 222)
 const PAE_EAR=new THREE.Color('#bba57c'),PAE_MAR=new THREE.Color('#5d6b3e');

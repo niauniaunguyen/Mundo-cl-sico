@@ -22,7 +22,8 @@ const G4_ROCK=new THREE.Color('#b3a68e'),G4_SCRUB=new THREE.Color('#7b7d4c'),G4_
 // (v569) a trozos: el color de las laderas, el matorral y los detalles de las casas se hacían de una vez en la primera imagen de juego. En
 // un equipo modesto eran unos cuatro segundos parado (informe 30: la peor imagen, 4,4 s). Ahora son generadores: avanzan mientras se
 // lee la portada y, si no da tiempo, unos milisegundos por imagen (G4.job). ?g4j=0 lo hace de golpe, como antes.
-function* g4Slopes(){if(typeof TERR_MATS==='undefined')return;let n=0;const T=[];scene.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.userData.g4&&TERR_MATS.includes(o.material))T.push(o);});
+function* g4Slopes(){if(typeof TERR_MATS==='undefined')return;let n=0;const T=[],L=scene.children.slice();for(let i=0;i<L.length;i++){if((i&127)===127)yield;L[i].traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.userData.g4&&TERR_MATS.includes(o.material))T.push(o);});}   // (31/12) también el buscar, a trozos: eran 40 ms aquí, unos 200 en el mini-PC, cada 5 s
+ 
  for(const o of T){const g=o.geometry;if(g.userData.g4)continue;const P=g.attributes.position,N=g.attributes.normal,C=g.attributes.color;
   if(!P||!N||!C)continue;g.userData.g4=1;o.updateMatrixWorld();const e=o.matrixWorld.elements;
   for(let i=0;i<P.count;i++){if((i&511)===511)yield;const ny=N.getY(i);if(ny>0.985)continue;const x=P.getX(i)+e[12],z=P.getZ(i)+e[14],r=g4R(Math.floor(x/7),Math.floor(z/7));
@@ -139,7 +140,9 @@ function* g4Build(){if(G4.built)return;for(const [k,f] of [['laderas',g4Slopes],
 function g4Obra(ms){const t0=performance.now();while(G4.job){let r;try{r=G4.job.next();}catch(e){console.warn('g4',e);r={done:true};}if(r.done){G4.job=null;break;}if(performance.now()-t0>=ms)return false;}return true;}
 const G4_GO=/[?&]g4j=0/.test(location.search);
 gfHook('231_obra',function(){if(typeof ui==='undefined')return;const st=ui==='start';if(!G4.built&&!G4.job){if(st){const b=document.getElementById('go');if(G4_GO||!b||b.disabled)return;}G4.job=g4Build();}
-  if(!G4.job){if(st&&G4.built&&!G4.mapa&&!G4_GO&&V21B.pre&&!V21B.job){const k=regionOf(player.x);if(!MAPC[k])mapBaseJob(k,regionBounds(k),900,760,1);G4.mapa=1;}mapBaseObra(st?24:ui==='play'?5:12);}
-  if(G4.job)g4Obra(G4_GO?1e9:st?24:ui==='play'?5:12);});
+  if(!G4.job){if(st&&G4.built&&!G4.mapa&&!G4_GO&&V21B.pre&&!V21B.job){const k=regionOf(player.x);if(!MAPC[k])mapBaseJob(k,regionBounds(k),900,760,1);G4.mapa=1;}mapBaseObra(st?24:ui==='play'?g4Ms():12);}
+  if(G4.job)g4Obra(G4_GO?1e9:st?24:ui==='play'?g4Ms():12);});
+// (31/12) corriendo o a caballo, la obra casi se para; quieto, adelanta
+function g4Ms(){try{return CUH.off?5:performance.now()<CUH.mv?2:5;}catch(e){return 5;}}
 gfHook('231_graficos_4:134',function(dt){try{if(!state||ui==='start')return;G4.t+=dt;g4Res(dt);g4Pigeons(dt);g4Smoke(dt);
-  if(G4.t>0.5){G4.t=0;g4Crowd();g4Puddles(0.5);g4Grade();G4.t2=(G4.t2||0)+1;if(G4.t2%10===0){if(G4.built&&!G4.job)G4.job=g4Slopes();g4Poly();}}}catch(e){}});
+  if(G4.t>0.5){G4.t=0;g4Crowd();g4Puddles(0.5);g4Grade();G4.t2=(G4.t2||0)+1;if(G4.t2%20===0){if(G4.built&&!G4.job)G4.job=g4Slopes();g4Poly();}}}catch(e){}});

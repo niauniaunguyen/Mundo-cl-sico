@@ -30,7 +30,7 @@ function luShape(lx,lz,r,f,k,I,h){let v=luRidge(lx,lz,r);
     if(LU80.fl[q.k]==null)LU80.fl[q.k]=luRidge(cx,cz+q.d/2,f(k,I.x+cx,I.z+cz+q.d/2,h))+0.4;const fl=LU80.fl[q.k],d=tibRR(lx,lz,cx,cz,q.w/2,q.d/2,2);
     if(d<0)v=Math.min(v,fl);else if(d<10&&lz>cz)v=lerp(fl,v,tibSS(d/10));else if(d<6)v=Math.min(v,lerp(fl,v,tibSS(d/6)));}
   return v;}
-if(LU80.on){const f=sqMount;sqMount=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='lunae'||MODE!=='roma')return r;const I=luInit();if(!I)return r;
+if(LU80.on){const f=sqm0;SQM['lunae']=function(k,x,z,h){const r=f(k,x,z,h);if(k!=='lunae'||MODE!=='roma')return r;const I=luInit();if(!I)return r;
   const lx=x-I.x,lz=z-I.z,m=Math.max(Math.abs(lx),Math.abs(lz));if(m>=550)return r;const v=luShape(lx,lz,r,f,k,I,h);return m>490?lerp(v,r,tibSS((m-490)/60)):v;};}
 // las escombreras: lascas blancas que bajan por la ladera desde cada cantera
 const LU_WHITE=new THREE.Color('#ecebe6'),LU_ROCK=new THREE.Color('#d4d4cc');
