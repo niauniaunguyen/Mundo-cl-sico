@@ -24,6 +24,7 @@ function frame(now){
   requestAnimationFrame(frame);
   const dt=Math.min(0.05,(now-last)/1000)*(window.__spd||1);last=now;   /* __spd: velocidad del juego (223: jugar solo ×2) */const t=now/1000;
   if(ui==='sea'){seaTick(dt);return;}
+  if(ui!=='cartel'&&typeof CTL!=='undefined'&&CTL.on)ctlCierra();   // si otra parte del juego toma la pantalla, el cartel no se queda colgado encima
   if(ui==='cartel'&&!CTL.pide){if(NET.room)netTick(dt);return;}   // un cartel de suceso (538): el juego entero espera, con la última imagen detrás
   if(ui==='cartel')CTL.pide=false;
   crossT+=dt;if(crossT>0.1){crossT=0;placeCross();}   // el punto de mira vuelve al centro (y el cursor reaparece) fuera del juego

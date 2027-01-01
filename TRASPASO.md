@@ -3355,6 +3355,11 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v583 (01/01) — El cartel no se queda colgado, y el robot de misiones sabe contestarlo
+- CI en rojo con v582 (misiones de Atenas): en los viajes salía un cartel al azar, el robot ponía `ui='play'` a la fuerza con `CTL.on` todavía activo, y los diálogos siguientes de la misión caían dentro del cartel. Jugando no se conoce ningún camino que lleve a eso.
+- 043: si `ui` deja de ser `cartel` con el cartel abierto, se cierra solo (`ctlCierra`).
+- `misiones.js`: contesta los carteles con la última opción; `--sucesos` provoca uno al empezar cada misión, para probarlo sin depender del azar.
+
 ## v582 (01/01) — Los sucesos paran el juego y salen en un cartel
 Petición: que al saltar un suceso (bandidos, alguien que pide dinero…) se pare el juego y salga un cartel casi a pantalla completa con una imagen esquemática, la explicación y las opciones.
 - `538_carteles_de_sucesos.js` (`CTL`, `ctl*`; el prefijo `crt` es de Creta): el cartel y el pincel. `ctlCon(escena, fn)` hace que lo que `fn` abra con `vmS`, `qjSay` o `jmDlg` (y lo que abran sus botones) salga en el cartel. Estado `ui==='cartel'`: el bucle (043) no simula ni dibuja, así que la hora se detiene y el procesador descansa. Teclas en 042 → `ctlTecla` (números, flechas, E, Esc = última opción). 0,45 s de espera para que la tecla con que andabas no elija. Con la tarjeta de nivel abierta, el cartel espera. Al elegir, el mismo cartel cuenta qué pasó, con lo ganado y lo perdido.

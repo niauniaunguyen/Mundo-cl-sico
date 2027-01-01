@@ -52,7 +52,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `040_caballo.js` | 356 | caballo |
 | `041_dioses.js` | 195 | dioses |
 | `042_entrada.js` | 91 | entrada<br>interacción |
-| `043_bucle.js` | 122 | bucle<br>arranque |
+| `043_bucle.js` | 123 | bucle<br>arranque |
 | `044_modo_historia.js` | 417 | MODO HISTORIA |
 | `045_modo_libre_en_linea_hasta.js` | 52 | MODO LIBRE EN LÍNEA (hasta 15 jugadores, capacidad room) |
 | `046_el_caballo.js` | 59 | el caballo: se gana con un favor y crece recogiendo esferas doradas |
