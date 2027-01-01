@@ -43,6 +43,11 @@ for(const n of['bpSwap','bpPatrol','bpfMake']){try{const f=eval(n);if(typeof f!=
 function bp1Convert(max){let n=0;for(const g of BP.list){if(n>=max)break;const B=g.userData.bp;if(!B||g.userData.bp1||!BP1.tpl[B.kind]||g.userData.noBlender||g.userData.statue)continue;
   const nu=bp1Make(B.kind,g.userData.cfg||{});if(!nu)continue;const old=g.children[0],root=nu.children[0];root.visible=old.visible;g.remove(old);g.add(root);g.children.splice(g.children.indexOf(root),1);g.children.unshift(root);
   const NB=nu.userData.bp;NB.ph=B.ph;NB.amp=B.amp;g.userData.bp=NB;g.userData.bp1=nu.userData.bp1;n++;BP1.conv++;}return n;}
+// (v586) las de las escenas (268) que se hicieron antes de que llegara la versión de una malla: también pasan, con su postura y lo que llevan en los huesos
+function bp1Escenas(max){let n=0;if(typeof BPF==='undefined')return 0;for(const g of BPF.list){if(n>=max)break;const F=g.userData.bpf;if(!F||g.userData.bp1||!F.c||!BP1.tpl[F.kind]||g.userData.statue||!g.parent)continue;
+  const nu=bp1Make(F.kind,F.c);if(!nu)continue;const old=g.userData.bp.mix.getRoot(),root=nu.children[0],cur=F.cur&&F.cur.getClip().name.split('_').pop(),sp=F.cur?F.cur.timeScale:1;if(!old||old.parent!==g)continue;
+  const H={};root.traverse(o=>{if(o.isBone)H[o.name]=o;});const mv=[];old.traverse(o=>{if(o.isBone)for(const q of o.children)if(!q.isBone&&!q.isSkinnedMesh&&H[o.name])mv.push([H[o.name],q]);});for(const[b,q]of mv)b.add(q);
+  root.visible=old.visible;g.remove(old);g.add(root);const B=nu.userData.bp;g.userData.bp=F.B=B;g.userData.bp1=nu.userData.bp1;F.cur=null;bpfClip(g,cur||'quieto',sp);n++;BP1.conv++;}return n;}
 // nivel de detalle: geometría completa de cerca, aligerada de lejos; sombra solo de cerca
 const _bp1V=new THREE.Vector3();   // reutilizado: sin objetos nuevos en cada vuelta (menos trabajo para el recolector de memoria)
 function bp1Lod(){let nr=BP1.near;try{if(k9Tier()==='bajo')nr=Math.min(nr,10);}catch(e){}   /* plan 30 fps (7/12): en el nivel bajo, la completa solo a menos de 10 m (informe 10: ~50.000 triángulos por persona cercana) */
@@ -53,4 +58,4 @@ function bp1Lod(){let nr=BP1.near;try{if(k9Tier()==='bajo')nr=Math.min(nr,10);}c
 function bp1Budget(){const lite=typeof ACC!=='undefined'&&ACC.lite,touch=typeof isTouch!=='undefined'&&isTouch;const K=lite?30:touch?55:110,VR=lite?45:touch?60:75;
   BP.K=K;BP.VR=VR;try{if(typeof AQ!=='undefined'&&AQ.base){AQ.base.bpK=K;AQ.base.bpVR=VR;}}catch(e){}try{if(typeof IMP!=='undefined')IMP.D=Math.max(IMP.D,VR-5);}catch(e){}BP1.budget=1;}
 gfHook('269_figuras_optimizadas:54',function(dt){try{if(!state||ui==='start')return;if(typeof BP!=='undefined'&&BP.ready)bp1Load();
-  BP1.t=(BP1.t||0)+dt;if(BP1.t>0.35){BP1.t=0;if(Object.keys(BP1.tpl).length){if(!BP1.budget)bp1Budget();bp1Convert(6);}bp1Lod();}}catch(e){if(!BP1.err){BP1.err=1;console.warn('bp1',e);}}});
+  BP1.t=(BP1.t||0)+dt;if(BP1.t>0.35){BP1.t=0;if(Object.keys(BP1.tpl).length){if(!BP1.budget)bp1Budget();bp1Convert(6);bp1Escenas(3);}bp1Lod();}}catch(e){if(!BP1.err){BP1.err=1;console.warn('bp1',e);}}});

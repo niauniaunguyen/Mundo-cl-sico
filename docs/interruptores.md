@@ -2,7 +2,7 @@
 
 Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dirección del juego (por ejemplo `atenas.html?modo=atenas&fl=0`). Los marcados con **nuevo** también se apagan todos a la vez con `?nuevo=0`, que deja el juego como antes de las optimizaciones de diciembre: es la primera prueba cuando algo se ve mal (así se localizaron las manchas negras de las colinas el 16/12).
 
-## Interruptores (189)
+## Interruptores (190)
 
 | Interruptor | Con ?nuevo=0 | Módulo | Qué es |
 |---|---|---|---|
@@ -195,6 +195,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?dm=0` | sí | `534_lo_diminuto.js:7` | (v570) LO DIMINUTO, SOLO DE CERCA · ANIMALES DE UNA PIEZA |
 | `?fs=0` | sí | `536_figuras_sencillas.js:10` | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
 | `?ctl=0` |  | `538_carteles_de_sucesos.js:9` | CARTELES DE SUCESOS (v582)  ·  ?ctl=0 lo apaga |
+| `?cz=0` | sí | `541_caras_de_las_figuras_de_piezas.js:10` | LA CABEZA SENCILLA, TAMBIÉN EN LAS FIGURAS DE PIEZAS (v586, 1/1) |
 
 ## Funciones con más envolturas
 
@@ -207,8 +208,8 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 | `buildIslandMesh` | 23 | 161_rendimiento.js, 222_biomas.js, 292_destinos_bajo_demanda.js, 467_neapolis_80.js, 468_brundisium_80.js, 469_tarentum_80.js, 470_paestum_80.js, 471_regium_80.js, 473_saepinum_80.js, 475_asculum_80.js, 476_ariminum_80.j |
 | `gmDo` | 20 | 212_graficos.js, 213_jugar_mas_2.js, 216_jugar_mas_3.js, 219_prueba_de_rendimiento.js, 220_cazar_fallos.js, 223_jugar_solo.js, 227_vuelo_de_entrada.js, 230_jugabilidad_5.js, 232_lo_que_faltaba.js, 235_jugabilidad_6.js, 3 |
 | `gmRight` | 16 | 134_tu_viaje_poco_a_poco.js, 138_paisaje_sonoro.js, 148_aprender.js, 158_honra.js, 166_repaso.js, 179_coleccionar.js, 180_aula_y_grupo.js, 202_figurillas_votivas.js, 276_metas.js, 514_sendero_del_licabeto.js, 515_acuarel |
+| `renderer.render` | 16 | 360_congelar_antes.js, 362_escena_por_casillas.js, 364_niebla_ajustable.js, 367_rotulos_en_una_hoja.js, 368_vegetacion_lejana.js, 369_casas_por_tipo.js, 370_gente_en_la_grafica.js, 390_descarte_plano.js, 398_calima.js, 4 |
 | `v2Spd` | 15 | 174_movimiento_dinamico.js, 202_figurillas_votivas.js, 254_catabasis.js, 329_albumes.js, 334_asociaciones.js, 337_game_feel_6.js, 338_game_feel_7.js, 439_game_feel_8.js, 440_game_feel_9.js, 442_ideas_adivinanzas_aduana.j |
-| `renderer.render` | 15 | 360_congelar_antes.js, 362_escena_por_casillas.js, 364_niebla_ajustable.js, 367_rotulos_en_una_hoja.js, 368_vegetacion_lejana.js, 369_casas_por_tipo.js, 370_gente_en_la_grafica.js, 390_descarte_plano.js, 398_calima.js, 4 |
 | `defineSimple` | 14 | 282_alejandria.js, 460_ostia_80.js, 469_tarentum_80.js, 471_regium_80.js, 474_caudium_80.js, 477_clitumno_80.js, 480_ciminia_80.js, 481_lunae_80.js, 482_padus_80.js, 483_ravenna_80.js, 484_aquileia_80.js, 485_mediolanum_ |
 | `destTrees` | 13 | 125_bosques_celebres.js, 222_biomas.js, 467_neapolis_80.js, 468_brundisium_80.js, 469_tarentum_80.js, 470_paestum_80.js, 471_regium_80.js, 473_saepinum_80.js, 475_asculum_80.js, 476_ariminum_80.js, 479_tarquinii_80.js, 5 |
 | `openDialog` | 13 | 131_personas_no_carteles.js, 151_diez_ideas.js, 154_pruebas_aula.js, 170_consecuencias.js, 211_jugar_mas.js, 229_jugabilidad_4.js, 235_jugabilidad_6.js, 322_personas_vivas.js, 335_dialogos_vivos.js, 430_accesibilidad_y_c |
@@ -233,4 +234,4 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 | `pdRender` | 5 | 169_curriculo.js, 180_aula_y_grupo.js, 343_jugabilidad_11.js, 428_clase_docente.js, 510_episodio_50_minutos.js |
 | `jump` | 5 | 174_movimiento_dinamico.js, 253_desbloqueos_heroe.js, 337_game_feel_6.js, 523_pruebas_estrella.js, 525_objetos_que_abren_caminos.js |
 
-Total: 1082 envolturas sobre 534 funciones.
+Total: 1084 envolturas sobre 535 funciones.

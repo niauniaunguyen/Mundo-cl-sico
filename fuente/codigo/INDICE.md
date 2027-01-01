@@ -276,7 +276,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `266_mejoras_en_todos_los_mapas.js` | 112 | MEJORAS EN TODOS LOS MAPAS (27/11) |
 | `267_vida_en_las_ciudades.js` | 168 | VIDA EN LAS CIUDADES (27/11) |
 | `268_figuras_blender_en_escenas.js` | 53 | FIGURAS DE BLENDER EN LAS ESCENAS (27/11) |
-| `269_figuras_optimizadas.js` | 57 | FIGURAS DE BLENDER OPTIMIZADAS (27/11) |
+| `269_figuras_optimizadas.js` | 62 | FIGURAS DE BLENDER OPTIMIZADAS (27/11) |
 | `270_impostores_blender.js` | 27 | FIGURAS LEJANAS SACADAS DE BLENDER (27/11) |
 | `271_jugabilidad_9.js` | 113 | JUGABILIDAD (9): diez propuestas (28/11) |
 | `272_graficos_8.js` | 105 | MÁS MODELOS DE BLENDER Y DETALLES DE LA CIUDAD (27/11) |
@@ -544,9 +544,10 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `533_imagen_pareja.js` | 113 | LA IMAGEN PAREJA (v555; las ocho propuestas de «la imagen es irregular»)  ·  ?img6=0 lo apaga |
 | `534_lo_diminuto.js` | 34 | (v570) LO DIMINUTO, SOLO DE CERCA · ANIMALES DE UNA PIEZA |
 | `535_vigilante.js` | 10 | (inicio del código) |
-| `536_figuras_sencillas.js` | 128 | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
+| `536_figuras_sencillas.js` | 173 | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
 | `537_grabadora.js` | 76 | GRABADORA DE CAPTURAS (31/12): fotos solas mientras se juega, para buscar fallos visuales después |
 | `538_carteles_de_sucesos.js` | 185 | CARTELES DE SUCESOS (v582)  ·  ?ctl=0 lo apaga |
 | `539_escenas_y_sucesos.js` | 64 | CARTELES DE SUCESOS: LAS ESCENAS Y LOS SUCESOS QUE LOS USAN (v582) |
+| `541_caras_de_las_figuras_de_piezas.js` | 71 | LA CABEZA SENCILLA, TAMBIÉN EN LAS FIGURAS DE PIEZAS (v586, 1/1) |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

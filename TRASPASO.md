@@ -3355,6 +3355,15 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v586 (01/01) — Las caras de la acuarela: cabeza lisa con la cara pintada, para todas las personas
+- **Qué fallaba** (retratos a 1,3 m, de frente y de tres cuartos, de los 14 tipos): de perfil, ojos, cejas y boca sobresalían como bultos; asomaban restos de la cara del modelo de debajo (segunda boca, párpados, triángulos en el cuello), barba y pelo de pico, canas blancas como papel, hoplita y legionario sin cara dibujada.
+- **536**: la cabeza del modelo ya no se usa (salvo cascos). `fsnTesta` hace un óvalo liso con orejas, nariz, cuello, moño, pilos; pelo y barba son la misma superficie abultada (distancia al borde en color.g y color.b) y `fsCara` (sombreador) pinta ojos con párpado y brillo, cejas, mejillas, nariz, boca (con curva; se abre al hablar), ojeras en la gente mayor y cinta del pelo. Nada sobresale de perfil. Siguen el parpadeo, el habla y las cejas de los gestos (339).
+- **541 (nuevo, csz)**: la misma cabeza en las **figuras de piezas** (009): todo Tebas, dioses, niños, actores y figurantes. De cerca se cambia solo al dibujar (piezas antiguas ocultas, materiales gemelos con luz por escalones); de lejos entra una cabeza con el color en los vértices en la copia de 341/389 (envuelve `ffParts`). En Tebas, raya de kohl. No cambian estatuas ni máscaras. `?cz=0` lo apaga; informe `cszReport()`.
+- **269** `bp1Escenas`: las figuras de las escenas (268) hechas antes de cargar la versión de una malla se quedaban para siempre con el modelo de ~20 piezas (y sin figura sencilla); ahora pasan también, con su postura y lo que llevan en la mano.
+- A más de ~3 m los trazos de la cara engordan y se quita el brillo del ojo (`lj` en `fsCara`): si no, el pincel de la acuarela se los comía.
+- **Tebas** lleva ahora también 536 (sin tipos de Blender no hace nada más que prestar la cabeza).
+- Colores: la luz por escalones aclara, así que 541 pasa cada color por `cszLin` (piel morena, morena).
+
 ## v585 (01/01) — Lo que se veía en español jugando en inglés o catalán
 - **Traducidos unos 1.970 textos** a catalán e inglés (`69` a `75` en `fuente/i18n/`): sucesos del camino y del mercado, compañeros de viaje, vecinos, Pompeya, el tiempo, rutas de viaje, menú de Esc, primer cuarto de hora, gestos, periplo, rangos y pruebas del personaje, historias de las esferas, tesoros del este y hoja de la clase. También el nombre y el lema de los destinos (el cartel al entrar en la ciudad), la fecha, el tiempo que hace y las monedas de la cabecera.
 - **501**: la duración y el camino se componían con trozos sueltos («a day de navegación»). Ahora son frases enteras con huecos (`viaDur`, `viaText`), y el catalán contrae («pels camins», «al riu»). En español cambia solo «tranquila» → «casi sin riesgo».

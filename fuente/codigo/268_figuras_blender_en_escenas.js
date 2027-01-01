@@ -8,7 +8,7 @@ function bpfKind(c){c=c||{};const ro=MODE==='roma';if(c.scale&&c.scale<0.8&&!c.f
   if(c.female)return ro?'romana':'mujer';if(c.spear||c.helmet||c.soldier)return ro?'legionario':'hoplita';
   if(c.toga)return'togado';if(c.short||c.noHimation||c.exomis||(c.scale&&c.scale<0.8))return ro?'tunicado':'obrero';return ro?'togado':'ciudadano';}
 function bpfMake(c,clip,speed){if(typeof bpMake!=='function'||typeof BP==='undefined'||!BP.tpl)return null;const k=bpfKind(c);if(!BP.tpl[k])return null;
-  let g=null;try{g=bpMake(k,c);}catch(e){return null;}if(!g)return null;const B=g.userData.bp;g.userData.bpf={B,kind:k,cur:null};g.userData.noBlender=1;
+  let g=null;try{g=bpMake(k,c);}catch(e){return null;}if(!g)return null;const B=g.userData.bp;g.userData.bpf={B,kind:k,cur:null,c:c||{}};g.userData.noBlender=1;
   if(c&&c.scale)g.scale.setScalar(c.scale);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;}});
   bpfClip(g,clip||'quieto',speed);BPF.list.push(g);return g;}
 function bpfClip(g,clip,speed){const F=g&&g.userData.bpf;if(!F)return;const T=BP.tpl[F.kind],B=F.B;if(!T)return;const a=T.anims.find(x=>x.name.endsWith('_'+clip))||T.anims.find(x=>x.name.endsWith('_quieto'));if(!a)return;
