@@ -67,7 +67,7 @@ function miTick(){if(typeof state==='undefined'||!state||ui==='start')return;con
 gfHook('303_misiones_motor:65',function(dt){try{miTick();}catch(e){if(!MI.err){MI.err=String(e).slice(0,160);console.warn('misiones',e);}}});
 // ---------- las ventanas de los pasos
 function miOv(s,html){const m=miAct();const o=eduOverlay('miBox',m.t,(s.intro?'<p>'+s.intro+'</p>':'')+(s.notes?miNotes():'')+html+'<div id="miRes" style="margin-top:10px"></div><div id="miBtns"></div>');MI.ov=o;
-  const x=o.querySelector('.eduX');x.textContent='Más tarde';x.onclick=()=>{o.remove();ui='play';toast('<span class="label">'+m.t+'</span><br>Vuelve al tablón cuando quieras seguir (o pulsa la misión en la lista de misiones).');};return o;}
+  const x=o.querySelector('.eduX');x.textContent='Más tarde';x.onclick=()=>{o.remove();ui='play';toast('<span class="label">'+m.t+'</span><br>'+(m.mode==='prepirron'?'Habla con Prepirrón cuando quieras seguir.':'Vuelve al tablón cuando quieras seguir (o pulsa la misión en la lista de misiones).'));};return o;}
 function miDone(o,html){const r=o.querySelector('#miRes');r.innerHTML='<div style="padding:8px;border-radius:8px;background:rgba(120,170,90,.18)">'+html+'</div>';const b=o.querySelector('#miBtns');b.innerHTML='';b.appendChild(mgBtn('Seguir',()=>{o.remove();ui='play';miNext();}));try{sfxCoin();}catch(e){}}
 function miBad(o,html){const r=o.querySelector('#miRes');r.innerHTML='<div style="padding:8px;border-radius:8px;background:rgba(200,90,60,.18)">'+html+'</div>';}
 const MI_OV={

@@ -3355,6 +3355,13 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v591 (01/01) — Prepirrón, el que fue andando a la India (modo Atenas)
+- **Módulo nuevo `544_prepirron.js`** (prefijo `ppr`, `?ppr=0` lo quita). Personaje inventado y cómico junto al Altar de los Doce Dioses, con su cerda Galene. Guiño a Pirrón: en el 386 no han nacido ni él ni Alejandro, así que no los nombra (solo la nota de fuentes) y llama a los ascetas «gimnosocratitos».
+- **Cinco misiones** (`PPR_L`, motor de 303 con `mode:'prepirron'`: no salen en el tablón) que dan +20 de afinidad cada una: el cuenco vacío, montar, disparar y no mentir, el arte de no hacer nada, el elefante repartido, la conferencia del que no asegura nada. Entra en la ficha de amistades (`FRIENDS.prepirron`, `misiones:1`; `friendMenu` lo manda a `pprMenu`).
+- **Paso nuevo `quieto`**: n segundos de reloj sin andar ni girar la vista a menos de 9 m; al tercer fallo baja a 20 s. Se para con ventanas y con el cartel de nivel.
+- Al acabar: frases, pasear con Galene (te sigue) y sentarse a no hacer nada (+1 sophía al día). El elefante de barro se queda en el Ágora desde la cuarta.
+- Comprobado: las cinco misiones jugadas enteras por un robot hasta afinidad 100. Textos sin traducir (253, módulo 544).
+
 ## v590 (01/01) — La gente del campo trabaja también de cerca
 
 - **543 nuevo** (`TDC`, `?tc=0`): los brazos del modelo de Blender siguen a los de la figura sencilla de 132, con el mismo ritmo y los mismos sonidos. El leñador coge el hacha con las dos manos; los canteros sujetan el cincel con la izquierda. Resinero, pajarero, apicultor, altar y granja, con el gesto general. El cazador sigue con su paso.

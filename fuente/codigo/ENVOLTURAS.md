@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-561 funciones ampliadas, 1185 capas.
+562 funciones ampliadas, 1188 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -69,6 +69,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `metActions` | `276_metas.js` | 4 | `280`:263 · `332`:158 · `334`:183 · `343`:191 |
 | `personWalk` | `052_las_nueve_musas_mnemosine_y.js` | 4 | `129`:80 · `146`:162 · `184`:55 · `319`:36 |
 | `phShot` | `086_el_anfiteatro_flavio_por_dentro.js` | 4 | `211`:48 · `213`:113 · `230`:51 · `433`:80 |
+| `placeNPCs` | `011_construccion_del_mundo.js` | 4 | `447`:92 · `459`:240 · `544`:100 · `900`:398 |
 | `rtoMenu` | `518_ritmo_y_retos.js` | 4 | `520`:30 · `522`:164 · `523`:238 · `525`:196 |
 | `toggleTorch` | `040_caballo.js` | 4 | `090`:85 · `091`:8 · `491`:52 · `526`:124 |
 | `updateTorch` | `040_caballo.js` | 4 | `090`:89 · `201`:57 · `202`:63 · `524`:128 |
@@ -100,12 +101,12 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `jpBuild2` | `324_inscripciones_y_atletismo.js` | 3 | `332`:178 · `334`:188 · `343`:205 |
 | `leyTick` | `208_portal_de_las_leyendas.js` | 3 | `210`:103 · `237`:74 · `280`:225 |
 | `mgPay` | `177_oficios.js` | 3 | `179`:39 · `211`:47 · `213`:108 |
+| `miFinish` | `303_misiones_motor.js` | 3 | `493`:31 · `497`:112 · `544`:102 |
 | `newDay` | `014_hud.js` | 3 | `090`:110 · `202`:61 · `337`:126 |
 | `npbAnim` | `186_caras_cuerpos_y_estatuas.js` | 3 | `279`:64 · `308`:37 · `524`:127 |
 | `openMap` | `020_plano.js` | 3 | `154`:12 · `343`:139 · `430`:74 |
 | `phToggle` | `086_el_anfiteatro_flavio_por_dentro.js` | 3 | `089`:39 · `134`:25 · `211`:114 |
 | `placeModules` | `005_modelos_de_blender.js` | 3 | `264`:88 · `342`:112 · `504`:105 |
-| `placeNPCs` | `011_construccion_del_mundo.js` | 3 | `447`:92 · `459`:240 · `900`:398 |
 | `profeOpen` | `052_las_nueve_musas_mnemosine_y.js` | 3 | `162`:32 · `180`:41 · `513`:18 |
 | `qAdd` | `048_cualidades_del_personaje_y_amistades.js` | 3 | `337`:119 · `442`:106 · `454`:164 |
 | `qcSetup` | `082_canteras_y_pigmentos.js` | 3 | `349`:188 · `431`:32 · `900`:352 |
@@ -169,7 +170,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `lySet` | `291_optimizacion_4.js` | 2 | `362`:78 · `423`:18 |
 | `mfx` | `181_materiales.js` | 2 | `436`:16 · `457`:74 |
 | `mg6Build` | `341_optimizacion_6.js` | 2 | `383`:67 · `393`:33 |
-| `miFinish` | `303_misiones_motor.js` | 2 | `493`:31 · `497`:112 |
 | `moBeacon` | `226_momentos.js` | 2 | `235`:60 · `439`:64 |
 | `momento` | `226_momentos.js` | 2 | `235`:61 · `337`:121 |
 | `natAct` | `093_la_naturaleza_entre_las_ciudades.js` | 2 | `093`:227 · `097`:89 |
@@ -341,6 +341,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `fljSlice` | `404_fondo_lejano.js` | 1 | `424`:15 |
 | `fljVis` | `404_fondo_lejano.js` | 1 | `424`:14 |
 | `fpcDecide` | `396_ritmo_estable.js` | 1 | `408`:22 |
+| `friendMenu` | `048_cualidades_del_personaje_y_amistades.js` | 1 | `544`:101 |
 | `fxCuadTxt` | `053_forastero_a.js` | 1 | `192`:63 |
 | `fxJournal` | `053_forastero_a.js` | 1 | `083`:37 |
 | `fxRostral` | `173_arreglos_video.js` | 1 | `173`:38 |
