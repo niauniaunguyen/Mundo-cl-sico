@@ -4,13 +4,16 @@ module.exports=async(p,P,foto)=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),[I
  await p.evaluate(()=>{const s=__d.state,ro=/roma/.test(location.search);s.tut=1;s.pj={name:'Marco',g:'m',o:ro?'roma':'atenas'};});await p.evaluate(()=>__d.startGame());await W(3000);
  const L=await p.evaluate(()=>__d.QA().EGX_OBJS.map((o,i)=>[i,o.data.name,o.fijo,String(o.act)]).filter(q=>q[2]&&!/^(crx|lau):/.test(q[3])));
  console.log(L.length+' objetos colocados al construir');
- const cierra=()=>p.evaluate(()=>{for(let i=0;i<4;i++){const l=document.querySelector('#lvup:not([hidden]) button');if(l)l.click();document.querySelectorAll('.eduX').forEach(b=>b.click());const d=document.getElementById('dialog');if(!d.hidden){const b=document.querySelector('#dialog .x,#dX,#dClose');if(b)b.click();}}});
+ const cierra=()=>p.evaluate(()=>{for(let i=0;i<4;i++){const l=document.querySelector('#lvup:not([hidden]) button');if(l)l.click();document.querySelectorAll('.eduX').forEach(b=>b.click());const d=document.getElementById('dialog');if(!d.hidden){const b=document.querySelector('#dialog .x,#dX,#dClose');if(b)b.click();}}const c=document.getElementById('cartel');if(c&&!c.hidden){const b=c.querySelectorAll('#ctlO button');if(b.length)b[b.length-1].click();}});
  for(const[k,[i,nm]]of L.entries()){if(k%N!==I-1)continue;
   const pon=()=>p.evaluate(i=>{const Q=__d.QA(),A=__d.AUD3(),o=Q.EGX_OBJS[i];let b=null;for(let d=0.6;d<(o.r||2.6)-0.3&&!b;d+=0.5)for(let a=0;a<16&&!b;a++){const x=o.x+d*Math.cos(a*Math.PI/8),z=o.z+d*Math.sin(a*Math.PI/8);if(o.y!==undefined||A.isFree(x,z,0.35))b=[x,z];}
    const I=Q.islandOf(o.x),q=b||[o.x+1,o.z+1];Q.rndGo({x:q[0],z:q[1]},[0,0],{x:o.x,z:o.z});if(o.y!==undefined){const P=Q.player||__d.RFX().player;if(P)P.feet=o.y;}Q.clock.h=11;
    const pr=Q.PLACES&&Q.EGX_OBJS.filter(z=>z!==o&&Math.hypot(z.x-o.x,z.z-o.z)<8).map(z=>z.data.name);
    return{sitio:I?I.id:'dentro',libre:!!b,suelo:+Q.floorAt(o.x,o.z).toFixed(1),x:Math.round(o.x),z:Math.round(o.z),y:o.y,cerca:pr};},i);
   const r=await pon();await W(2500);await cierra();await pon();await W(700);await cierra();await W(200);
+  // el aviso puede tardar en una máquina lenta, y un suceso al azar (cartel, nivel) puede taparlo: se espera y, si no sale, se cierra lo que haya y se vuelve a poner
+  const av=ms=>p.waitForFunction(()=>{const e=document.getElementById('prompt');return e&&!e.hidden&&e.innerText.trim();},null,{timeout:ms,polling:150}).then(()=>true).catch(()=>false);
+  for(let n=0;n<4&&!await av(n?6000:3000);n++){const q=await p.evaluate(()=>[...document.querySelectorAll('#cartel,#dialog,#lvup')].filter(e=>!e.hidden).map(e=>e.id+': '+e.innerText.replace(/\s+/g,' ').slice(0,50)).join(' / '));console.log('  … '+nm+': sin aviso todavía'+(q?' · tapado por '+q:''));await cierra();await W(600);await cierra();await pon();await W(500);}
   const v=await p.evaluate(()=>{const e=document.getElementById('prompt');return e&&!e.hidden?e.innerText.replace(/\s+/g,' '):'';});
   if(process.env.SALIDA)await foto('obj'+i);
   const x0=await p.evaluate(()=>{const P=__d.QA().player||__d.RFX().player;return P?[P.x,P.z]:null;});await p.keyboard.press('e');await W(1300);
