@@ -113,7 +113,7 @@ function sw2Tick(dt){const sy=swSeaY(),inS=BOAT.sea&&SW.seg;sw2OrbTick(dt);if(ty
   // piratas: persiguen la barca
   if(SW2.pir&&inS){const P=SW2.pir,dx=player.x-P.x,dz=player.z-P.z,d=Math.hypot(dx,dz)||1;P.t-=dt;P.x+=dx/d*6.6*dt;P.z+=dz/d*6.6*dt;P.g.position.set(P.x,sy-0.2,P.z);P.g.rotation.y=Math.atan2(dx,dz);
     if(d<12&&ui==='play'){scene.remove(P.g);SW2.pir=null;const z=sw2z(),take=Math.min(state.obols,6);state.obols-=take;const lost=sw2Lost();updateStats();
-      vmS('☠','Piratas','te han alcanzado','<p>Los piratas abordan tu barca, se llevan '+take+' óbolos'+(lost?' y lo que llevabas':'')+' y se van riendo.'+lost+'</p><p>No es una aventura de libro: Isócrates, escribiendo hacia el 380 a.C., se queja de que los piratas dominan el mar (Panegírico 115), y en la guerra los capturados se vendían como esclavos. Por eso los mercantes viajaban en convoy, escoltados por trirremes.</p>',[vmBye]);}
+      ctlCon('piratas',()=>vmS('☠','Piratas','te han alcanzado','<p>Los piratas abordan tu barca, se llevan '+take+' óbolos'+(lost?' y lo que llevabas':'')+' y se van riendo.'+lost+'</p><p>No es una aventura de libro: Isócrates, escribiendo hacia el 380 a.C., se queja de que los piratas dominan el mar (Panegírico 115), y en la guerra los capturados se vendían como esclavos. Por eso los mercantes viajaban en convoy, escoltados por trirremes.</p>',[vmBye]));}
     else if(P.t<0||d>260){scene.remove(P.g);SW2.pir=null;toast('Has dejado atrás a los piratas. Esta vez.');}}
   // tormenta
   if(SW2.storm&&inS){const S=SW2.storm;S.t-=dt;const n=swIsleNear(player.x,player.z);if(n&&n.d<60)S.safe=true;

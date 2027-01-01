@@ -32,6 +32,7 @@ tecla('juego',10,'keydown',e=>{
   if(ui==='tour'){if(e.code==='Enter'||e.code==='Space'){e.preventDefault();const b=document.querySelector('#tourSea .nx');if(b)b.click();}return;}
   if(ui==='sea'){seaKey(e,true);return;}
   if(ui==='episode'){epiKey(e);return;}
+  if(ui==='cartel'){ctlTecla(e);return;}
   if(ui==='dialog'){const n=parseInt(e.key,10);if(n>=1&&n<=9){const b=$('dOpts').querySelectorAll('button')[n-1];if(b){b.click();e.preventDefault();}}if(e.code==='Escape'){closeDialog();}return;}
   if(ui==='journal'){if(e.code==='KeyJ'||e.code==='Escape')closeModals();return;}
   if(ui==='map'){if(e.code==='KeyM'||e.code==='Escape')closeModals();return;}

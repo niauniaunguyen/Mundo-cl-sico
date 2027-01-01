@@ -2,7 +2,7 @@
 
 Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dirección del juego (por ejemplo `atenas.html?modo=atenas&fl=0`). Los marcados con **nuevo** también se apagan todos a la vez con `?nuevo=0`, que deja el juego como antes de las optimizaciones de diciembre: es la primera prueba cuando algo se ve mal (así se localizaron las manchas negras de las colinas el 16/12).
 
-## Interruptores (188)
+## Interruptores (189)
 
 | Interruptor | Con ?nuevo=0 | Módulo | Qué es |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?wf=0` | sí | `043_bucle.js:22` | bucle |
 | `?wl=0` | sí | `043_bucle.js:22` | bucle |
 | `?prueba=1` |  | `154_pruebas_aula.js:5`, `532_prueba_con_gente.js:6` | PROBAR CON ALUMNOS: dónde se atascan, encuesta breve e informe, y menos texto al empezar |
-| `?g4j=0` |  | `231_graficos_4.js:141` | GRÁFICOS (4): las diez propuestas del 22/11 |
+| `?g4j=0` |  | `231_graficos_4.js:145` | GRÁFICOS (4): las diez propuestas del 22/11 |
 | `?ic=0` | sí | `259_optimizacion.js:101` | OPTIMIZACIÓN: diez propuestas (27/11) |
 | `?rng=0` |  | `261_graficos_7.js:19`, `270_impostores_blender.js:17` | GRÁFICOS (7): diez propuestas (27/11) |
 | `?k11l=0` |  | `279_optimizacion_3.js:40` | OPTIMIZACIÓN SIN PERDER CALIDAD (28/11) |
@@ -79,7 +79,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?pb=0` | sí | `392_presupuesto_por_importancia.js:14` | IDEAS DE JUEGOS (13/12) · J6: UN PRESUPUESTO DE TIEMPO PARA LAS TAREAS DE FONDO |
 | `?rl=0` | sí | `392_presupuesto_por_importancia.js:44` | IDEAS DE JUEGOS (13/12) · J6: UN PRESUPUESTO DE TIEMPO PARA LAS TAREAS DE FONDO |
 | `?tt=0` | sí | `393_trabajo_troceado.js:10` | IDEAS DE JUEGOS (13/12) · J9: EL TRABAJO PESADO, TROCEADO POR TIEMPO |
-| `?rc=0` | sí | `396_ritmo_estable.js:11` | IDEAS DE JUEGOS (14/12) · K8: RITMO ESTABLE PARA QUE EL EQUIPO NO SE CALIENTE |
+| `?rc=0` | sí | `396_ritmo_estable.js:13` | IDEAS DE JUEGOS (14/12) · K8: RITMO ESTABLE PARA QUE EL EQUIPO NO SE CALIENTE |
 | `?qf=0` | sí | `397_orden_segun_quien_frena.js:9` | IDEAS DE JUEGOS (14/12) · K7: ORDEN DE DIBUJO SEGÚN QUIÉN FRENA |
 | `?ca=0` | sí | `398_calima.js:9` | IDEAS DE JUEGOS (14/12) · K5: CALIMA CON LÍMITE DE DIBUJO (SOLO EN EL NIVEL BAJO) |
 | `?lr=0` | sí | `399_lista_reutilizada.js:12` | IDEAS DE JUEGOS (14/12) · K2: LA LISTA DE DIBUJO SE REUTILIZA |
@@ -194,6 +194,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?img5=0` |  | `531_hombros_y_calles.js:9` | LA IMAGEN DE CERCA (v554; análisis del 30/12, medida 5)  ·  ?img5=0 lo apaga |
 | `?dm=0` | sí | `534_lo_diminuto.js:7` | (v570) LO DIMINUTO, SOLO DE CERCA · ANIMALES DE UNA PIEZA |
 | `?fs=0` | sí | `536_figuras_sencillas.js:10` | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
+| `?ctl=0` |  | `538_carteles_de_sucesos.js:9` | CARTELES DE SUCESOS (v582)  ·  ?ctl=0 lo apaga |
 
 ## Funciones con más envolturas
 
@@ -232,4 +233,4 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 | `pdRender` | 5 | 169_curriculo.js, 180_aula_y_grupo.js, 343_jugabilidad_11.js, 428_clase_docente.js, 510_episodio_50_minutos.js |
 | `jump` | 5 | 174_movimiento_dinamico.js, 253_desbloqueos_heroe.js, 337_game_feel_6.js, 523_pruebas_estrella.js, 525_objetos_que_abren_caminos.js |
 
-Total: 1075 envolturas sobre 530 funciones.
+Total: 1082 envolturas sobre 534 funciones.

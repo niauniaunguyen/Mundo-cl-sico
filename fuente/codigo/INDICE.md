@@ -51,8 +51,8 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `039_tu_casa_atenas.js` | 356 | tu casa (Atenas): casa con patio y andrón, donde se puede contratar a un sofista |
 | `040_caballo.js` | 356 | caballo |
 | `041_dioses.js` | 195 | dioses |
-| `042_entrada.js` | 90 | entrada<br>interacción |
-| `043_bucle.js` | 120 | bucle<br>arranque |
+| `042_entrada.js` | 91 | entrada<br>interacción |
+| `043_bucle.js` | 122 | bucle<br>arranque |
 | `044_modo_historia.js` | 417 | MODO HISTORIA |
 | `045_modo_libre_en_linea_hasta.js` | 52 | MODO LIBRE EN LÍNEA (hasta 15 jugadores, capacidad room) |
 | `046_el_caballo.js` | 59 | el caballo: se gana con un favor y crece recogiendo esferas doradas |
@@ -104,11 +104,11 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `092_ayuda_sin_llevar_de_la.js` | 88 | AYUDA SIN LLEVAR DE LA MANO (modo libre)<br>TREPAR: las laderas empinadas se suben despacio, apoyando las manos, en vez de chocar con ellas |
 | `093_la_naturaleza_entre_las_ciudades.js` | 438 | LA NATURALEZA ENTRE LAS CIUDADES: montes, bosques, cuevas y fuentes con sus ninfas y su fauna<br>LA GUERRA EN EL HORIZONTE: lo que se comenta en la calle en el 386 a.C. y en el 80 d.C. |
 | `094_petteia_y_ludus_latrunculorum.js` | 81 | PETTÉIA Y LUDUS LATRUNCULORUM: el juego de tablero y las grandes batallas |
-| `095_los_caminos_mas_vivos.js` | 74 | LOS CAMINOS, MÁS VIVOS: tráfico, calzadas y rodadas, estaciones de postas, aduanas, tumbas que hablan, |
+| `095_los_caminos_mas_vivos.js` | 75 | LOS CAMINOS, MÁS VIVOS: tráfico, calzadas y rodadas, estaciones de postas, aduanas, tumbas que hablan, |
 | `096_la_ciudad_mas_viva.js` | 79 | LA CIUDAD, MÁS VIVA: oficios con minijuego, instituciones, grafitis, la noche de Roma, agua e higiene, cambist |
 | `097_el_zurron_y_los_objetos.js` | 104 | EL ZURRÓN Y LOS OBJETOS DEL VIAJE: casillas configurables, uso según el contexto y quince objetos nuevos |
 | `098_el_campo.js` | 83 | EL CAMPO: caza, pesca, recolección y herbario, fiestas rurales en su fecha, árboles sagrados y mojones, |
-| `099_para_aprender_y_ensenar.js` | 156 | PARA APRENDER Y ENSEÑAR: códice y logros, accesibilidad, panel del profesor, música antigua, |
+| `099_para_aprender_y_ensenar.js` | 158 | PARA APRENDER Y ENSEÑAR: códice y logros, accesibilidad, panel del profesor, música antigua, |
 | `100_paredes_solidas_en_todos_los.js` | 161 | PAREDES SÓLIDAS EN TODOS LOS EDIFICIOS<br>CUÁNTOS ÉRAMOS: población de Atenas (386 a.C.) y de Roma (80 d.C.)<br>MIRAR CON ATENCIÓN: lo que el juego ha elegido brilla en azul claro |
 | `101_vestuario.js` | 75 | VESTUARIO: ropa, colores, pelo, coronas, calzado y anillos con sus reglas |
 | `102_ambientacion.js` | 125 | AMBIENTACIÓN: detalles pequeños y documentados que se ven o se oyen al pasar |
@@ -508,7 +508,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `494_hilo_del_nostos.js` | 88 | INFORME «DE BIEN A EXCELENTE», MEDIDA 1: EL NÓSTOS COMO HILO (22/12)  ·  ?hn=0 lo apaga |
 | `495_mapa_del_saber.js` | 89 | INFORME «DE BIEN A EXCELENTE», MEDIDA 6: EL MAPA DEL SABER (22/12)  ·  ?msb=0 lo apaga |
 | `497_companero_de_viaje.js` | 119 | INFORME «DE BIEN A EXCELENTE», MEDIDA 7: EL COMPAÑERO DE VIAJE (22/12)  ·  ?cpn=0 lo apaga |
-| `498_viajes_con_decisiones.js` | 88 | INFORME «DE BIEN A EXCELENTE», MEDIDA 8: VIAJES CON DECISIONES (23/12)  ·  ?vjd=0 lo apaga |
+| `498_viajes_con_decisiones.js` | 89 | INFORME «DE BIEN A EXCELENTE», MEDIDA 8: VIAJES CON DECISIONES (23/12)  ·  ?vjd=0 lo apaga |
 | `499_mutina_80.js` | 177 | MUTINA (AEMILIA) EN EL AÑO 80 d.C. (23/12)  ·  ?mut80=0 vuelve al mapa anterior |
 | `500_una_sola_voz.js` | 127 | UNA SOLA VOZ EN PANTALLA (23/12)  ·  ?uv=0 lo apaga  ·  prefijo uv |
 | `501_viajes_calculados.js` | 183 | VIAJES CALCULADOS (24/12)  ·  ?via=0 lo apaga  ·  prefijo via |
@@ -546,5 +546,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `535_vigilante.js` | 10 | (inicio del código) |
 | `536_figuras_sencillas.js` | 128 | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
 | `537_grabadora.js` | 76 | GRABADORA DE CAPTURAS (31/12): fotos solas mientras se juega, para buscar fallos visuales después |
+| `538_carteles_de_sucesos.js` | 185 | CARTELES DE SUCESOS (v582)  ·  ?ctl=0 lo apaga |
+| `539_escenas_y_sucesos.js` | 64 | CARTELES DE SUCESOS: LAS ESCENAS Y LOS SUCESOS QUE LOS USAN (v582) |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

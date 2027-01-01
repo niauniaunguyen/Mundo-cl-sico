@@ -13,7 +13,7 @@
 //  J10 Leyendas en grupo: en el modo en línea, los orbes que reúnen los compañeros en la misma leyenda cuentan para todos.
 function jmz(){const s=state;if(!s.jm||typeof s.jm!=='object')s.jm={fama:0,mem:[],enc:null,regDay:0,fotos:{}};return s.jm;}
 const JM={t:0,evT:120,greetT:0,ui:null,open:false};
-function jmCoin(n){return n+' '+uxCoin(n);}
+function jmCoin(n){return n+(MODE==='roma'?(n===1?' sestercio':' sestercios'):(n===1?' óbolo':' óbolos'));}   // con el espacio delante: así están en el diccionario
 function jmDlg(glyph,name,title,html,opts){dlg={n:null};ui='dialog';releasePointer();$('dGlyph').textContent=glyph;setName(name,true);$('dTitle').textContent=title;$('dBody').innerHTML=html;
   const o=$('dOpts');o.innerHTML='';opts.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML='<span class="n">'+(i+1)+'</span><span>'+p[0]+'</span>';b.onclick=()=>{closeDialog();setTimeout(()=>{try{p[1]();}catch(e){console.warn(e);}},60);};o.appendChild(b);});$('dialog').hidden=false;}
 function jmSay(html){jmDlg('·','','',html,[['Seguir',()=>{}]]);}

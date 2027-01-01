@@ -1,0 +1,276 @@
+# Los carteles de sucesos (538, 539) y los sucesos de la ciudad que trae un vecino (099).
+media hora
+mitja hora
+half an hour
+
+1 hora
+1 hora
+1 hour
+
+" más tarde"
+" més tard"
+" later"
+
+" Opciones. "
+" Opcions. "
+" Options. "
+
+" Has perdido "
+" Has perdut "
+" You have lost "
+
+@95650e04
+" i ell ja corre carrer avall.</p><p class=\"sub\">"
+" and he is already running down the street.</p><p class=\"sub\">"
+
+Juvenal dirá que salir a cenar de noche en Roma sin haber hecho testamento es una imprudencia, y que solo los ricos, con antorchas y esclavos, van tranquilos (Sátiras III 268-301). Lleva siempre la antorcha.
+Juvenal dirà que sortir a sopar de nit a Roma sense haver fet testament és una imprudència, i que només els rics, amb torxes i esclaus, van tranquils (Sàtires III 268-301). Porta sempre la torxa.
+Juvenal will say that going out to dinner at night in Rome without having made a will is reckless, and that only the rich, with torches and slaves, walk easy (Satires III 268-301). Always carry your torch.
+
+En Atenas los llaman lopodýtai, «los que quitan el manto»: en Las aves de Aristófanes, a un personaje le roban el manto de noche, al volver de una fiesta (493-498). Lleva siempre la antorcha.
+A Atenes els diuen lopodýtai, «els que prenen el mantell»: a Els ocells d'Aristòfanes, a un personatge li roben el mantell de nit, tornant d'una festa (493-498). Porta sempre la torxa.
+In Athens they call them lopodýtai, “cloak-strippers”: in Aristophanes' Birds, a character has his cloak stolen at night on his way back from a party (493-498). Always carry your torch.
+
+Entre el gentío del mercado, la bolsa va mejor metida en un pliegue de la túnica, sobre el pecho.
+Entre la gentada del mercat, la bossa va millor ficada en un plec de la túnica, sobre el pit.
+In a market crowd, a purse is safer tucked into a fold of your tunic, against your chest.
+
+A los que cortan la bolsa entre el gentío los llaman balantiotómoi, «cortabolsas». Si se los coge en el acto, se los lleva ante los Once.
+Als que tallen la bossa entre la gentada els diuen balantiotómoi, «tallabosses». Si se'ls enxampa en l'acte, se'ls porta davant dels Onze.
+Those who cut purses in a crowd are called balantiotómoi, “purse-cutters”. If caught in the act, they are taken before the Eleven.
+
+Correr tras él <span class="sub">(si lo alcanzas, lo recuperas todo)</span>
+Córrer darrere seu <span class="sub">(si l'atrapes, ho recuperes tot)</span>
+Run after him <span class="sub">(if you catch him, you get it all back)</span>
+
+"Te ha quitado "
+"T'ha pres "
+"He has taken "
+
+Gritar «¡Al ladrón!» y que ayuden los vecinos
+Cridar «Al lladre!» i que ajudin els veïns
+Shout “Stop, thief!” and let the neighbours help
+
+<p>Se abren puertas y alguien le corta el paso. El ladrón suelta parte de lo robado y salta una tapia. No hay policía en la ciudad: el que grita y los que acuden son toda la ayuda que hay.</p>
+<p>S'obren portes i algú li talla el pas. El lladre deixa anar part del que ha robat i salta una tàpia. No hi ha policia a la ciutat: qui crida i els que hi acudeixen són tota l'ajuda que hi ha.</p>
+<p>Doors open and someone blocks his way. The thief drops part of what he took and jumps over a wall. There are no police in the city: whoever shouts and whoever comes running are all the help there is.</p>
+
+<p>Se abren algunas puertas, pero tarde: ya no se ve a nadie. No hay policía en la ciudad: el que grita y los que acuden son toda la ayuda que hay.</p>
+<p>S'obren algunes portes, però tard: ja no es veu ningú. No hi ha policia a la ciutat: qui crida i els que hi acudeixen són tota l'ajuda que hi ha.</p>
+<p>A few doors open, but too late: there is no one in sight. There are no police in the city: whoever shouts and whoever comes running are all the help there is.</p>
+
+Dejarlo ir
+Deixar-lo marxar
+Let him go
+
+<p>Lo ves perderse entre las casas. Una vecina te da agua y un consejo: «De noche, con luz. De día, con la mano en la bolsa».</p>
+<p>El veus perdre's entre les cases. Una veïna et dona aigua i un consell: «De nit, amb llum. De dia, amb la mà a la bossa».</p>
+<p>You watch him vanish among the houses. A neighbour gives you water and some advice: “At night, with a light. By day, with your hand on your purse.”</p>
+
+Bandidos en el camino
+Bandits al camí
+Bandits on the road
+
+@5ec075d5
+"<p>Dos homes amb bastons surten de darrere d'unes roques. Aleshores se senten cascos i veus: un grup de viatgers ve pel revolt. Els dos homes s'ho repensen i se'n van muntanya amunt.</p><p class=\"sub\">Avui has fet una ofrena: els del grup diuen que "
+"<p>Two men with staffs step out from behind some rocks. Then you hear hooves and voices: a group of travellers is coming round the bend. The two men think better of it and head up the hill.</p><p class=\"sub\">You made an offering today: the people in the group say that "
+
+los Lares de los caminos
+els Lars dels camins
+the Lares of the roads
+
+Hermes, que guarda a los viajeros,
+Hermes, que guarda els viatgers,
+Hermes, who watches over travellers,
+
+" te los ha mandado. Seguís juntos un trecho.</p>"
+" te'ls ha enviat. Seguiu junts un tros.</p>"
+" sent them your way. You walk on together for a while.</p>"
+
+@992e86d5
+<p>En un tram solitari, dos homes amb bastons et tallen el pas. «La bossa», diu el més alt. L'altre mira el camí, per si ve algú.</p><p class="sub">
+<p>On a lonely stretch, two men with staffs block your way. “The purse,” says the taller one. The other watches the road, in case someone comes.</p><p class="sub">
+
+Los latrones buscan los caminos poco vigilados. En Italia hay puestos de soldados contra ellos desde tiempos de Augusto (Suetonio lo contará en su Vida de Augusto, 32).
+Els latrones busquen els camins poc vigilats. A Itàlia hi ha llocs de soldats contra ells des del temps d'August (Suetoni ho explicarà a la seva Vida d'August, 32).
+Latrones look for poorly guarded roads. In Italy there have been soldiers' posts against them since the time of Augustus (Suetonius will tell of it in his Life of Augustus, 32).
+
+Atenas guarda sus fronteras, pero en los pasos de montaña cada uno se cuida solo. Cuentan que Teseo limpió de bandidos el camino del Istmo: lo cantó Baquílides.
+Atenes guarda les seves fronteres, però als passos de muntanya cadascú es cuida sol. Expliquen que Teseu va netejar de bandits el camí de l'Istme: ho va cantar Baquílides.
+Athens guards its borders, but in the mountain passes everyone looks after themselves. They say Theseus cleared the Isthmus road of bandits: Bacchylides sang of it.
+
+Darles lo que piden <span class="sub">(
+Donar-los el que demanen <span class="sub">(
+Give them what they ask for <span class="sub">(
+
+<p>Cuentan las monedas, te devuelven la bolsa vacía y se apartan. «Buen viaje», dice uno, y parece que lo dice en serio.</p><p class="sub">Viaja acompañado, a caballo, o haz una ofrenda antes de salir.</p>
+<p>Compten les monedes, et tornen la bossa buida i s'aparten. «Bon viatge», diu un, i sembla que ho diu de debò.</p><p class="sub">Viatja acompanyat, a cavall, o fes una ofrena abans de sortir.</p>
+<p>They count the coins, hand you back the empty purse and step aside. “Safe travels,” says one of them, and he seems to mean it.</p><p class="sub">Travel in company, or on horseback, or make an offering before you leave.</p>
+
+Enseñarles una bolsa pequeña y decir que no llevas más
+Ensenyar-los una bossa petita i dir que no en portes més
+Show them a small purse and say it is all you have
+
+@117b66f2
+<p>L'alt sospesa la bossa, es mira les teves sandàlies gastades i arronsa les espatlles. «Ni per a vi». Es queden això i et deixen passar.</p><p class="sub">
+<p>The tall one weighs the purse in his hand, looks at your worn sandals and shrugs. “Not even enough for wine.” They keep it and let you through.</p><p class="sub">
+
+Juvenal lo dirá mejor: el caminante con la bolsa vacía canta delante del ladrón (Sátiras X 22).
+Juvenal ho dirà millor: el caminant amb la bossa buida canta davant del lladre (Sàtires X 22).
+Juvenal will put it better: the traveller with an empty purse sings in front of the robber (Satires X 22).
+
+El resto lo llevabas cosido en el manto.
+La resta la portaves cosida al mantell.
+The rest was sewn into your cloak.
+
+<p>«¿Y eso que suena?» Te hacen sacudir el manto y caen las demás. Se lo llevan todo menos las sandalias.</p>
+<p>«I això que sona?» Et fan espolsar el mantell i cauen les altres. S'ho enduen tot menys les sandàlies.</p>
+<p>“And what's that jingling?” They make you shake out your cloak and the other coins fall. They take everything but your sandals.</p>
+
+Volver al último cruce y esperar a que pase más gente
+Tornar a l'última cruïlla i esperar que passi més gent
+Go back to the last crossroads and wait for more people
+
+<p>Te das la vuelta sin correr. En el cruce esperas a la sombra hasta que llega una recua de arrieros, y pasáis todos juntos por el mismo sitio. Ya no hay nadie.</p><p class="sub">Así se viajaba: quien podía esperaba a otros para hacer el camino.</p>
+<p>Fas mitja volta sense córrer. A la cruïlla esperes a l'ombra fins que arriba una rècua de traginers, i passeu tots junts pel mateix lloc. Ja no hi ha ningú.</p><p class="sub">Així es viatjava: qui podia esperava altres per fer el camí.</p>
+<p>You turn round without running. At the crossroads you wait in the shade until a mule train arrives, and you all go past the same spot together. There is no one there now.</p><p class="sub">That was how people travelled: those who could waited for others to share the road.</p>
+
+Una invitación
+Una invitació
+An invitation
+
+Un vecino te invita esta noche a un simposio: vino mezclado con agua, cantos y conversación sobre el amor. «Lleva una corona de flores».
+Un veí et convida aquesta nit a un simposi: vi barrejat amb aigua, cants i conversa sobre l'amor. «Porta una corona de flors».
+A neighbour invites you to a symposium tonight: wine mixed with water, songs and talk about love. “Wear a garland of flowers.”
+
+Aceptar la invitación
+Acceptar la invitació
+Accept the invitation
+
+Disculparte
+Disculpar-te
+Send your apologies
+
+Aceptas. Por la noche, los invitados se recuestan de dos en dos, uno de ellos decide cuánta agua lleva el vino, y la copa va pasando hacia la derecha.
+Acceptes. A la nit, els convidats s'ajeuen de dos en dos, un d'ells decideix quanta aigua porta el vi, i la copa va passant cap a la dreta.
+You accept. That night the guests recline in pairs, one of them decides how much water goes into the wine, and the cup is passed round to the right.
+
+Testigo
+Testimoni
+Witness
+
+Te piden que declares como testigo en un pleito por una deuda. En los tribunales atenienses, cada parte habla por sí misma, con un discurso a menudo escrito por un logógrafo como Lisias.
+Et demanen que declaris com a testimoni en un plet per un deute. Als tribunals atenesos, cada part parla per si mateixa, amb un discurs sovint escrit per un logògraf com Lísies.
+You are asked to appear as a witness in a lawsuit over a debt. In the Athenian courts each side speaks for itself, often with a speech written by a logographer such as Lysias.
+
+Declarar lo que viste
+Declarar el que vas veure
+Testify to what you saw
+
+Decir que no viste nada
+Dir que no vas veure res
+Say you saw nothing
+
+Subes a la tribuna y cuentas de viva voz lo que viste. El reloj de agua se para mientras hablan los testigos: su tiempo no le cuenta a quien los llama.
+Puges a la tribuna i expliques de viva veu el que vas veure. El rellotge d'aigua s'atura mentre parlen els testimonis: el seu temps no compta per a qui els crida.
+You step up to the platform and say aloud what you saw. The water clock is stopped while witnesses speak: their time does not count against the person who called them.
+
+Un barco con noticias
+Un vaixell amb notícies
+A ship with news
+
+Ha llegado un barco al Pireo: cuentan que en Sicilia Dionisio de Siracusa prepara otra guerra contra Cartago.
+Ha arribat un vaixell al Pireu: expliquen que a Sicília Dionís de Siracusa prepara una altra guerra contra Cartago.
+A ship has come into Piraeus: they say that in Sicily Dionysius of Syracuse is preparing another war against Carthage.
+
+Quedarte a escuchar al marinero
+Quedar-te a escoltar el mariner
+Stay and listen to the sailor
+
+Seguir con lo tuyo
+Continuar amb les teves coses
+Get on with your day
+
+El marinero no sabe cuándo empezará. A tu alrededor discuten: para unos, Dionisio es el hombre más poderoso de los griegos; para otros, un tirano.
+El mariner no sap quan començarà. Al teu voltant discuteixen: per a uns, Dionís és l'home més poderós dels grecs; per a d'altres, un tirà.
+The sailor does not know when it will begin. People around you argue: to some, Dionysius is the most powerful man among the Greeks; to others, a tyrant.
+
+Un préstamo
+Un préstec
+A loan
+
+Un vecino te pide 5 óbolos prestados hasta la próxima luna. Promete devolverlos con un óbolo de interés.
+Un veí et demana 5 òbols prestats fins a la propera lluna. Promet tornar-los amb un òbol d'interès.
+A neighbour asks to borrow 5 obols until the next moon. They promise to pay you back with one obol of interest.
+
+Un cliente de tu patrono te invita a cenar: tres lechos alrededor de la mesa, gustatio, cena y segundas mesas. «No llegues tarde, que empezamos a la hora nona».
+Un client del teu patró et convida a sopar: tres llits al voltant de la taula, gustatio, cena i segones taules. «No arribis tard, que comencem a l'hora nona».
+One of your patron's clients invites you to dinner: three couches around the table, gustatio, cena and second tables. “Don't be late, we start at the ninth hour.”
+
+Aceptas. Un esclavo te lava las manos, te señalan tu sitio y te recuestas sobre el codo izquierdo, como los demás. Antes de los huevos ya se habla de los juegos del anfiteatro.
+Acceptes. Un esclau et renta les mans, t'indiquen el teu lloc i t'ajeus sobre el colze esquerre, com els altres. Abans dels ous ja es parla dels jocs de l'amfiteatre.
+You accept. A slave washes your hands, you are shown your place and you recline on your left elbow like everyone else. Before the eggs arrive, people are already talking about the games in the amphitheatre.
+
+¡Fuego!
+Foc!
+Fire!
+
+Arde una ínsula de tu barrio. Los vigiles forman una cadena de cubos y piden manos: después del incendio de este año, todos tienen miedo.
+Crema una ínsula del teu barri. Els vigiles formen una cadena de galledes i demanen mans: després de l'incendi d'aquest any, tothom té por.
+An insula in your neighbourhood is on fire. The vigiles are forming a bucket chain and calling for hands: after this year's great fire, everyone is afraid.
+
+Ponerte en la cadena de cubos
+Posar-te a la cadena de galledes
+Join the bucket chain
+
+Apartarte para no estorbar
+Apartar-te per no fer nosa
+Step back to keep out of the way
+
+Los cubos pasan de mano en mano desde la fuente. Al caer la tarde el fuego está apagado, y todos oléis a humo.
+Les galledes passen de mà en mà des de la font. Al capvespre el foc està apagat, i tots feu olor de fum.
+Buckets pass from hand to hand from the fountain. By evening the fire is out, and you all smell of smoke.
+
+Te piden que firmes como testigo un testamento: siete testigos ponen su sello en las tablillas.
+Et demanen que signis com a testimoni un testament: set testimonis posen el seu segell a les tauletes.
+You are asked to witness a will: seven witnesses press their seals onto the tablets.
+
+Poner tu sello
+Posar el teu segell
+Press your seal
+
+Decir que no puedes
+Dir que no pots
+Say you cannot
+
+Aprietas el anillo sobre la cera. Con los siete sellos, el testamento queda cerrado hasta el día en que haga falta abrirlo.
+Prems l'anell sobre la cera. Amb els set segells, el testament queda tancat fins al dia que calgui obrir-lo.
+You press your ring into the wax. With its seven seals, the will stays closed until the day it has to be opened.
+
+Un vecino te pide 5 sestercios prestados hasta las próximas calendas. Promete devolverlos con interés.
+Un veí et demana 5 sestercis prestats fins a les properes calendes. Promet tornar-los amb interès.
+A neighbour asks to borrow 5 sesterces until the next Kalends. They promise to pay you back with interest.
+
+Te disculpas y sigues tu camino.
+Et disculpes i segueixes el teu camí.
+You make your excuses and go on your way.
+
+«No pasa nada», dice tu vecino. Pregunta en la puerta de al lado: entre vecinos se presta sin contrato y casi siempre vuelve.
+«No passa res», diu el teu veí. Pregunta a la porta del costat: entre veïns es presta sense contracte i gairebé sempre torna.
+“No harm done,” says your neighbour, and tries the next door: neighbours lend without a contract, and it nearly always comes back.
+
+Prestárselo <span class="sub">(
+Deixar-los-hi <span class="sub">(
+Lend it <span class="sub">(
+
+<p>Abres la bolsa y no llegas: no tienes tanto. Los dos os reís.</p>
+<p>Obres la bossa i no hi arribes: no en tens tants. Tots dos rieu.</p>
+<p>You open your purse and come up short: you don't have that much. You both laugh.</p>
+
+<p>Cuentas las monedas en la palma de su mano. Dentro de cinco días sabrás si vuelven.</p>
+<p>Comptes les monedes al palmell de la seva mà. D'aquí a cinc dies sabràs si tornen.</p>
+<p>You count the coins into the palm of their hand. In five days you will know whether they come back.</p>
+
+No prestarle nada
+No deixar-li res
+Lend nothing

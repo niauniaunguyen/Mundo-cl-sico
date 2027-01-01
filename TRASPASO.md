@@ -3355,6 +3355,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v582 (01/01) — Los sucesos paran el juego y salen en un cartel
+Petición: que al saltar un suceso (bandidos, alguien que pide dinero…) se pare el juego y salga un cartel casi a pantalla completa con una imagen esquemática, la explicación y las opciones.
+- `538_carteles_de_sucesos.js` (`CTL`, `ctl*`; el prefijo `crt` es de Creta): el cartel y el pincel. `ctlCon(escena, fn)` hace que lo que `fn` abra con `vmS`, `qjSay` o `jmDlg` (y lo que abran sus botones) salga en el cartel. Estado `ui==='cartel'`: el bucle (043) no simula ni dibuja, así que la hora se detiene y el procesador descansa. Teclas en 042 → `ctlTecla` (números, flechas, E, Esc = última opción). 0,45 s de espera para que la tecla con que andabas no elija. Con la tarjeta de nivel abierta, el cartel espera. Al elegir, el mismo cartel cuenta qué pasó, con lo ganado y lo perdido.
+- `539_escenas_y_sucesos.js`: 26 escenas dibujadas con código (`CTL_E`). Atenas, como cerámica de figuras rojas; Roma, como mosaico en blanco y negro (teselas). Cada una con su rótulo en griego o latín.
+- Pasan por el cartel: bandidos (095), ladrón de noche y carterista (091, 174), vecinos que llegan con algo (099), camino (211), viaje (332, 498), posadas (271), refugiados del Vesubio (437), piratas y encuentros del mar (106), primer rayo (090).
+- Decisiones nuevas: a los bandidos se les paga, se les enseña una bolsa pequeña o se vuelve al cruce a esperar compañía (antes solo un aviso y menos monedas); al ladrón se le persigue, se grita o se le deja ir (antes la persecución empezaba sola); los vecinos cuentan lo que pasa si aceptas (antes, «Hecho.»).
+- Sin tocar: conversaciones, oficios, Historia, encuentros en marcha (517). Tebas no tiene sucesos que abran ventana: no lleva los módulos. `?ctl=0` lo apaga. Traducción: `67_carteles.txt` (textos nuevos y los de 099); los de 211, 332 y 498 siguen en español.
+
 ## v581 (31/12) — La acuarela, rematada: atardeceres, viajes e interiores
 Repaso con fotos de una docena de destinos, los interiores y las tres ciudades, que en la v580 casi no se habían mirado. En `515_acuarela.js` salvo lo indicado.
 - **Con poca luz no se oscurece el papel** (`ga`): al amanecer, al atardecer o con lluvia, suelos y árboles salían casi negros bajo un cielo claro. Se calcula la luz que recibe un suelo llano (cielo + sol por su altura + exposición) y se aclara el dibujo hasta el tono de mediodía; de noche no actúa.

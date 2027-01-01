@@ -64,6 +64,7 @@ const VJD_EV={
    h:()=>vjdRo()?'Al caer la noche llegas a una posada junto a la calzada. Tiene mala fama: chinches, vino aguado y un posadero que cobra de más.':'Al caer la noche llegas a una posada del camino. El dueño cobra caro y la cama es un jergón de paja.',
    o:[['Pagar y dormir bajo techo ('+'1'+')',()=>{const n=Math.min(1,state.obols||0);state.obols-=n;return 'Pagas '+vjdMon(n)+'. Duermes mal, pero seco.';},'lo'],
       ['Dormir al raso, envuelto en el manto',()=>{return 'Duermes bajo las estrellas, junto al fuego de unos arrieros que te cuentan historias del camino.';},'ar']]}]};
+const VJD_ESC={temporal:'tempestad',nave:'piratas',calma:'calma',rio:'rio',paso:'bandidos',posada:'posada'};   // la escena del cartel (539)
 function vjdEvent(P){if(!P||ui!=='play')return;const ro=vjdRo(),L=VJD_EV[P.land?'tierra':'mar'];let E=L[Math.floor(Math.random()*L.length)];
   // si alguna preparación resuelve un incidente, ese tiene más probabilidad de salir: que se vea que preparar sirve
   const solved=L.filter(e=>e.pre(P));if(solved.length&&Math.random()<0.6)E=solved[Math.floor(Math.random()*solved.length)];
@@ -71,10 +72,10 @@ function vjdEvent(P){if(!P||ui!=='play')return;const ro=vjdRo(),L=VJD_EV[P.land?
   if(P.take==='regalo')tail='<p class="sub">Al llegar, entregas tu regalo a quien te acoge: '+(ro?'el hospitium queda sellado':'la xenía queda sellada')+'.</p>';
   if(pre){try{nlog('viaje_incidente',E.k+' · resuelto por la preparación');qAdd('lo',1,'Has preparado bien el viaje');}catch(e){}
     if(P.take==='regalo')try{qAdd('so',1,'Un buen huésped');}catch(e){}
-    jmDlg(E.g,'',E.t,'<p>'+pre+'</p>'+tail,[['Seguir',()=>{}]]);return;}
-  jmDlg(E.g,'',E.t,'<p>'+E.h()+'</p><p class="sub">'+vjdWhy(E,P)+'</p>',E.o.map(o=>[o[0],()=>{let r='';try{r=o[1]();if(o[2])qAdd(o[2],1,E.t);updateStats();save();nlog('viaje_incidente',E.k+' · '+o[0]);}catch(e){VJD.err=String(e).slice(0,80);}
+    ctlCon(VJD_ESC[E.k],()=>jmDlg(E.g,'',E.t,'<p>'+pre+'</p>'+tail,[['Seguir',()=>{}]]));return;}
+  ctlCon(VJD_ESC[E.k],()=>jmDlg(E.g,'',E.t,'<p>'+E.h()+'</p><p class="sub">'+vjdWhy(E,P)+'</p>',E.o.map(o=>[o[0],()=>{let r='';try{r=o[1]();if(o[2])qAdd(o[2],1,E.t);updateStats();save();nlog('viaje_incidente',E.k+' · '+o[0]);}catch(e){VJD.err=String(e).slice(0,80);}
     if(P.take==='regalo')try{qAdd('so',1,'Un buen huésped');}catch(e){}
-    jmSay('<p>'+r+'</p>'+tail);}]));}
+    jmSay('<p>'+r+'</p>'+tail);}])));}
 function vjdWhy(E,P){const m={temporal:'Si hubieras esperado medio día antes de zarpar, te lo habrías ahorrado.',nave:'Navegar con otras naves mercantes te habría protegido.',calma:'Con provisiones no dependerías del pan del patrón.',
   rio:'Esperar a que pasara la lluvia antes de salir te lo habría ahorrado.',paso:'Con una caravana nadie se habría atrevido.',posada:'Una carta de tu anfitrión abre muchas puertas.'};return m[E.k]||'';}
 if(VJD.on){
