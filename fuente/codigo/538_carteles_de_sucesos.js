@@ -178,7 +178,7 @@ let ctlGo=0;
 function ctlCon(esc,fn){if(!CTL.ok||CTL.on)return fn();const lv=$('lvup');if(lv&&!lv.hidden){setTimeout(()=>{if(ui==='play'||lv&&!lv.hidden)ctlCon(esc,fn);},500);return;}   // antes se cierra la tarjeta de nivel, que tapa todo y se queda el teclado
   CTL.esc=esc;ctlGo=1;try{return fn();}finally{ctlGo=0;}}
 if(CTL.ok){
-  {const f=vmS;vmS=function(g,name,sub,html,btns){if(ctlGo||CTL.on)return ctlSay(name,sub,html,btns,false);return f.apply(this,arguments);};}
+  if(MODE!=='tebas'){const f=vmS;vmS=function(g,name,sub,html,btns){if(ctlGo||CTL.on)return ctlSay(name,sub,html,btns,false);return f.apply(this,arguments);};}
   {const f=jmDlg;jmDlg=function(g,name,title,html,opts){if(ctlGo||CTL.on)return ctlSay(title||name,title?name:'',html,opts,true);return f.apply(this,arguments);};}
   {const f=closeDialog;closeDialog=function(){const r=f.apply(this,arguments);ctlCierra();return r;};}}
 function ctlReport(){return CTL.ok?'Carteles de sucesos: '+(Object.keys(CTL.log).map(k=>k+' ×'+CTL.log[k]).join(', ')||'ninguno todavía')+(CTL.ms?' · último dibujo '+CTL.ms+' ms':'')+(CTL.err?' · error: '+CTL.err:''):'Carteles de sucesos: apagados (?ctl=0)';}

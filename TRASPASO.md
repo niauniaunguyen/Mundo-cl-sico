@@ -3355,6 +3355,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v584 (01/01) — Los sucesos de Tebas, con cartel de papiro
+- **13 sucesos nuevos en la ciudad** (`fuente/tebas/539t_sucesos.js`): un ladrón, una mujer que pide pan, un vecino que pide grano prestado (lo devuelve a los tres días), una picadura de escorpión, una tormenta de arena, un fuego en un tejado, la leva para limpiar el canal, un banquete, un niño perdido, la oca de Amón, un poema de amor, hacer de testigo en la venta de un burro y un entierro. Dos o tres opciones cada uno, con su resultado y, en letra pequeña, lo que se sabe de verdad.
+- **En el río**: una racha de viento, dos soldados que quieren quedarse el barco (decreto de Horemheb) y el vado con el ternero y el cocodrilo; uno por viaje. El hipopótamo, que era un aviso, el banco de arena y la sirga salen también en cartel.
+- **El dibujo**: viñeta sobre papiro con cenefa de bloques, hecha con las mismas figuras de los muros (`tmFig`); quien juega va siempre de amarillo. Rótulo con jeroglíficos y su lectura. El cartel cuenta lo que cambia en la cesta, no monedas.
+- **Cuándo salen**: el primero a los 4 minutos de paseo, luego cada 5-8, dos al día como mucho y sin repetir hasta verlos todos. Nunca en misiones, Historia, Modo Clase, recados, viajes, montura o fiestas del rey. `?ctl=0` los quita.
+- El módulo común 538 entra en el paquete de Tebas. Traducido todo a catalán e inglés (`68_sucesos_tebas.txt`), y de paso « horas», que se quedaba en español en los carteles de Atenas y Roma.
+- Las citas (Libro de los muertos 6 y 125, Pahery, Chester Beatty I, decreto de Horemheb, EA 5634) son resúmenes hechos de memoria: no se ha vuelto a abrir la edición.
+
 ## v583 (01/01) — El cartel no se queda colgado, y el robot de misiones sabe contestarlo
 - CI en rojo con v582 (misiones de Atenas): en los viajes salía un cartel al azar, el robot ponía `ui='play'` a la fuerza con `CTL.on` todavía activo, y los diálogos siguientes de la misión caían dentro del cartel. Jugando no se conoce ningún camino que lleve a eso.
 - 043: si `ui` deja de ser `cartel` con el cartel abierto, se cierra solo (`ctlCierra`).
