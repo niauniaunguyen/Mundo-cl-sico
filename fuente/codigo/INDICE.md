@@ -238,7 +238,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `228_pies_al_suelo.js` | 48 | PIES AL SUELO (22/11) |
 | `229_jugabilidad_4.js` | 160 | JUGABILIDAD (4): diario de misiones, calendario, discursos y cargos (22/11) |
 | `230_jugabilidad_5.js` | 100 | JUGABILIDAD (5): música, trofeos, acertijos, compañía, giros y sesión de clase (22/11) |
-| `231_graficos_4.js` | 153 | GRÁFICOS (4): las diez propuestas del 22/11 |
+| `231_graficos_4.js` | 154 | GRÁFICOS (4): las diez propuestas del 22/11 |
 | `232_lo_que_faltaba.js` | 68 | LO QUE FALTABA (22/11): aves de Blender, casa habitada y color calibrado |
 | `233_correcciones_video_21_11_b.js` | 99 | CORRECCIONES DEL VÍDEO DE PRUEBA (21/11), SEGUNDA PARTE: el mundo y la gente |
 | `234_propuestas_p7_p10.js` | 112 | PROPUESTAS P7-P10 (22/11): arquitectura de detalle (2), procesiones, talleres de fuentes y la Atenas romana |
@@ -281,7 +281,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `271_jugabilidad_9.js` | 113 | JUGABILIDAD (9): diez propuestas (28/11) |
 | `272_graficos_8.js` | 105 | MÁS MODELOS DE BLENDER Y DETALLES DE LA CIUDAD (27/11) |
 | `273_montanas.js` | 82 | MONTAÑAS MÁS REALES SIN CASTIGAR A LOS EQUIPOS MODESTOS (27/11) |
-| `274_optimizacion_chromebook.js` | 108 | OPTIMIZACIÓN PARA CHROMEBOOKS Y MINI-PC (28/11) |
+| `274_optimizacion_chromebook.js` | 117 | OPTIMIZACIÓN PARA CHROMEBOOKS Y MINI-PC (28/11) |
 | `275_inframundo_2.js` | 64 | EL INFRAMUNDO, MÁS CREÍBLE (28/11) |
 | `276_metas.js` | 138 | METAS: QUE EL JUGADOR SEPA QUÉ PUEDE CONSEGUIR, Y QUIERA CONSEGUIRLO (28/11) |
 | `277_homero_y_quios.js` | 26 | HOMERO Y QUÍOS: LO QUE TE DICEN POR SER QUIOTA (28/11) |
@@ -373,15 +373,15 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `362_escena_por_casillas.js` | 120 | PLAN DE 30 FPS · FASE 2: LA ESCENA POR CASILLAS |
 | `363_ciudad_horneada.js` | 21 | PLAN DE 30 FPS · FASE 2: LA CIUDAD HORNEADA |
 | `364_niebla_ajustable.js` | 20 | PLAN DE 30 FPS: LA NIEBLA, AJUSTABLE |
-| `365_menos_trabajo_lejano.js` | 40 | PLAN DE 20 FPS (9/12): MENOS TRABAJO EN LO LEJANO Y EN LO QUE NO SE NOTA |
+| `365_menos_trabajo_lejano.js` | 42 | PLAN DE 20 FPS (9/12): MENOS TRABAJO EN LO LEJANO Y EN LO QUE NO SE NOTA |
 | `366_gente_mas_barata.js` | 18 | PLAN DE 20 FPS · 2 (9/12): LA GENTE, MÁS BARATA EN EL PROCESADOR |
 | `367_rotulos_en_una_hoja.js` | 44 | PLAN DE 20 FPS · 3 (9/12): LOS «RÓTULOS» (SPRITES) DIBUJADOS POR LOTES |
 | `368_material_unico.js` | 28 | PLAN DE 20 FPS · 4 (9/12): UN SOLO MATERIAL PARA LO DE COLOR LISO |
 | `368_vegetacion_lejana.js` | 85 | PLAN DE 30 FPS · INFORME 22 (11/12): LA VEGETACIÓN LEJANA, MÁS SENCILLA Y SOLO LA DEL ENCUADRE |
-| `369_casas_por_tipo.js` | 109 | PLAN DE 20 FPS · 5 (9/12): CASAS Y MUROS, UNA LISTA POR TIPO DE PIEZA |
+| `369_casas_por_tipo.js` | 114 | PLAN DE 20 FPS · 5 (9/12): CASAS Y MUROS, UNA LISTA POR TIPO DE PIEZA |
 | `370_gente_en_la_grafica.js` | 84 | PLAN DE 20 FPS · 6 (9/12): LA GENTE, ANIMADA EN LA TARJETA GRÁFICA |
 | `371_brujula_quieta.js` | 21 | PLAN DE 20 FPS · 7 (10/12): BRÚJULA QUIETA Y GENTE LIGERA ANTES |
-| `372_piezas_diminutas.js` | 78 | PLAN DE 20 FPS · 8 (10/12): PIEZAS DIMINUTAS FUERA Y PIEZAS REDONDAS LEJANAS MÁS SENCILLAS |
+| `372_piezas_diminutas.js` | 85 | PLAN DE 20 FPS · 8 (10/12): PIEZAS DIMINUTAS FUERA Y PIEZAS REDONDAS LEJANAS MÁS SENCILLAS |
 | `373_gente_completa_solo_cerca.js` | 22 | PLAN DE 20 FPS · 9 (11/12): LA VERSIÓN COMPLETA DE LA GENTE, SOLO DE CERCA |
 | `374_escena_quieta.js` | 84 | PLAN DE 30 FPS · INFORME 22 (11/12): LA ESCENA QUIETA Y MENOS LLAMADAS EN EL ÁGORA |
 | `375_citas_liricas_en_el_banquete.js` | 37 | CITAS LÍRICAS EN LOS BANQUETES (12/12) |
@@ -398,7 +398,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `386_modo_rendimiento_calidad.js` | 28 | PLAN «COMO SKYRIM» · FASE 6 (13/12): MODO RENDIMIENTO / CALIDAD |
 | `387_grupos_quietos.js` | 41 | INFORME 25 (13/12): LOS GRUPOS QUE LLEVAN RATO QUIETOS SE REVISAN MENOS |
 | `388_orden_por_sombreador.js` | 18 | IDEAS DE JUEGOS (13/12) · J1: LAS LLAMADAS, ORDENADAS POR SOMBREADOR |
-| `389_paso_en_la_grafica.js` | 89 | IDEAS DE JUEGOS (13/12) · J2: LAS FIGURAS DE PIEZAS, UNA MALLA QUE ANDA EN LA GRÁFICA |
+| `389_paso_en_la_grafica.js` | 92 | IDEAS DE JUEGOS (13/12) · J2: LAS FIGURAS DE PIEZAS, UNA MALLA QUE ANDA EN LA GRÁFICA |
 | `390_descarte_plano.js` | 43 | IDEAS DE JUEGOS (13/12) · J4: DESCARTE EN LISTA PLANA DE LOS GRUPOS QUIETOS |
 | `391_visibilidad_guardada.js` | 37 | IDEAS DE JUEGOS (13/12) · J5: LA VISIBILIDAD, PRECALCULADA Y GUARDADA |
 | `391b_visibilidad_semilla.js` | 4 | (inicio del código) |
@@ -544,10 +544,11 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `533_imagen_pareja.js` | 113 | LA IMAGEN PAREJA (v555; las ocho propuestas de «la imagen es irregular»)  ·  ?img6=0 lo apaga |
 | `534_lo_diminuto.js` | 34 | (v570) LO DIMINUTO, SOLO DE CERCA · ANIMALES DE UNA PIEZA |
 | `535_vigilante.js` | 10 | (inicio del código) |
-| `536_figuras_sencillas.js` | 173 | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
+| `536_figuras_sencillas.js` | 177 | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
 | `537_grabadora.js` | 76 | GRABADORA DE CAPTURAS (31/12): fotos solas mientras se juega, para buscar fallos visuales después |
 | `538_carteles_de_sucesos.js` | 185 | CARTELES DE SUCESOS (v582)  ·  ?ctl=0 lo apaga |
 | `539_escenas_y_sucesos.js` | 64 | CARTELES DE SUCESOS: LAS ESCENAS Y LOS SUCESOS QUE LOS USAN (v582) |
 | `541_caras_de_las_figuras_de_piezas.js` | 71 | LA CABEZA SENCILLA, TAMBIÉN EN LAS FIGURAS DE PIEZAS (v586, 1/1) |
+| `542_soltar_lo_retirado.js` | 51 | SOLTAR LO QUE YA NO VUELVE (v587) |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

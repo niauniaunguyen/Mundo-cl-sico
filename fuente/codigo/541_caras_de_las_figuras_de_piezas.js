@@ -48,8 +48,8 @@ function cszLista(){const cx=camera.position.x,cy=camera.position.y,cz=camera.po
   if(S.pel||S.casco||!S.pelo)S.qt=S.qt.filter(o=>o!==S.pelo);
   {const M=S.me.material.userData;cszLin(S.piel.color,M.uS.value);cszLin(S.cH,M.uH.value);}L.push(S);}
  CSZ.L=L;}
-function cszPon(){const now=performance.now();if(now>CSZ.t){CSZ.t=now+300;cszLista();}let n=0;const seg=now/1000;
- for(const S of CSZ.L){const g=S.g;S.sw=null;if(!g.parent||g.userData.ffMid||!S.hd.parent)continue;const gs=g.userData.gs,M=S.me.material.userData,s=(seg+S.uv*37)%(3.2+S.uv*2.5);M.uBk.value=s<0.13?0.92:0;M.uTalk.value=gs&&gs.mouth&&gs.mouth.visible?1:0;
+function cszPon(){const now=performance.now();if(now>CSZ.t){CSZ.t=now+300;cszLista();}fsnVista();let n=0;const seg=now/1000;
+ for(const S of CSZ.L){const g=S.g;S.sw=null;if(!g.parent||g.userData.ffMid||!S.hd.parent||!fsnSeVe(g,0.9))continue;const gs=g.userData.gs,M=S.me.material.userData,s=(seg+S.uv*37)%(3.2+S.uv*2.5);M.uBk.value=s<0.13?0.92:0;M.uTalk.value=gs&&gs.mouth&&gs.mouth.visible?1:0;
   if(gs&&gs.brows){M.uExp.value.set(Math.max(-0.006,Math.min(0.008,gs.brows.l.position.y-gs.brows.y0)),-(gs.brows.l.rotation.z-0.14)*0.8);}
   const w=S.sw=[];for(const o of S.qt)if(o.visible){o.visible=false;w.push(o);}S.mt=[];for(const o of S.pz){const t=cszTono(o.material);if(t){S.mt.push(o,o.material);o.material=t;}}S.me.visible=true;n++;}
  CSZ.n=n;}

@@ -57,21 +57,28 @@ renderer.render=function(sc,cam){const tier=(sc===scene&&cam===camera&&typeof CH
       if(!E.N||stale||(mv>step&&performance.now()-t0<4))E.tr=pdBuild(im,E,cp,K,dec);
       if(E.N.material!==im.material){E.N.material=im.material;if(E.F)E.F.material=im.material;}
       im.visible=false;hid.push(im);part++;tri0+=t*im.count;tri1+=E.tr||0;
-      for(const M of[E.N,E.F])if(M&&M.count>0){scene.add(M);used.push(M);}}
+      for(const M of[E.N,E.F])if(M&&M.count>0){escMete(M);used.push(M);}}
     PDZ.whole=whole;PDZ.part=part;PDZ.tri0=tri0;PDZ.tri1=tri1;
     // 3. las casas detalladas e intermedias de 264 (una malla instanciada por pieza, sin descarte por la vista): solo las que caen
     //    en el encuadre (con sombras, también las de menos de 40 m, cuya sombra puede entrar en la vista) y no diminutas.
     let et0=0,et1=0;if(typeof EDD!=='undefined'&&EDD.meshes.size){const sh=this.shadowMap&&this.shadowMap.enabled,_s=PDZ._s||(PDZ._s=new THREE.Sphere());
+      // (v587) antes se repartían y se volvían a subir todas en cada imagen, también con la cámara quieta. Ahora el reparto vale mientras la
+      // cámara no ande 3 m ni gire 7°: se hace con un encuadre 11° más ancho y cada pieza 3 m más gorda. El grupo que cambia, al momento.
+      const W=PDZ.W||(PDZ.W={m:new Float64Array(16),P:new THREE.Matrix4(),V:new THREE.Matrix4(),F:new THREE.Frustum(),k:0,K:0,px:0,sh:null,as:0}),me=cam.matrixWorld.elements,Cm=W.m;
+      if(!W.k||Math.hypot(me[12]-Cm[12],me[13]-Cm[13],me[14]-Cm[14])>3||me[8]*Cm[8]+me[9]*Cm[9]+me[10]*Cm[10]<0.9925||me[4]*Cm[4]+me[5]*Cm[5]+me[6]*Cm[6]<0.9925||Math.abs(W.K-K)>K*0.01||W.as!==cam.aspect||W.px!==PDZ.px||W.sh!==sh){
+        W.k++;W.K=K;W.px=PDZ.px;W.sh=sh;W.as=cam.aspect;for(let q=0;q<16;q++)Cm[q]=me[q];const g=Math.PI/180,tv0=Math.tan((cam.fov||60)*Math.PI/360),nr=cam.near||0.1,an=a=>Math.tan(Math.min(82*g,Math.atan(a)+11*g)),tv=an(tv0),th=an(tv0*(cam.aspect||1));
+        W.P.makePerspective(-nr*th,nr*th,nr*tv,-nr*tv,nr,cam.far||2000);W.V.multiplyMatrices(W.P,W.V.copy(cam.matrixWorld).invert());W.F.setFromProjectionMatrix(W.V);}
       for(const L of EDD.meshes.values())for(const e of L){const im=e.im;if(!im||!im.visible||!im.parent||im.count<1)continue;const G=im.geometry;if(!G.boundingSphere)G.computeBoundingSphere();
         const gr=G.boundingSphere.radius+G.boundingSphere.center.length(),t=pdTri(G),n=im.count,a=im.instanceMatrix.array;
         let E=PDZ.EC.get(im);if(!E||E.cap<n){E={cap:Math.max(16,n),M:pdMesh(im,G,Math.max(16,n))};E.M.frustumCulled=false;PDZ.EC.set(im,E);}
-        const M=E.M,MA=M.instanceMatrix.array,ca=im.instanceColor?im.instanceColor.array:null,MC=M.instanceColor?M.instanceColor.array:null;let k=0;
+        const M=E.M,MA=M.instanceMatrix.array,ca=im.instanceColor?im.instanceColor.array:null,MC=M.instanceColor?M.instanceColor.array:null;let k=0;const vi=im.instanceMatrix.version,vc=im.instanceColor?im.instanceColor.version:0;
+        if(E.wk===W.k&&E.vi===vi&&E.vc===vc&&E.n===n&&E.cs===im.castShadow&&E.G===G&&M.count===E.k){et0+=t*n;et1+=t*E.k;im.visible=false;hid.push(im);if(E.k){if(M.material!==im.material)M.material=im.material;escMete(M);used.push(M);}continue;}
         for(let i=0;i<n;i++){const o=i*16,sc=Math.hypot(a[o],a[o+1],a[o+2]);if(sc===0)continue;_s.center.set(a[o+12],a[o+13],a[o+14]);_s.radius=gr*Math.max(sc,Math.hypot(a[o+4],a[o+5],a[o+6]),Math.hypot(a[o+8],a[o+9],a[o+10]));
-          const d=cp.distanceTo(_s.center);if(!(sh&&im.castShadow&&d<40)){if(!_f.intersectsSphere(_s))continue;if(_s.radius*2*K<PDZ.px*d)continue;}
+          const d=cp.distanceTo(_s.center);if(!(sh&&im.castShadow&&d<43)){const r=_s.radius;_s.radius=r+3.2;if(!W.F.intersectsSphere(_s))continue;if(r*2*K<PDZ.px*(d-3.2))continue;}
           for(let q=0;q<16;q++)MA[k*16+q]=a[o+q];if(MC&&ca){MC[k*3]=ca[i*3];MC[k*3+1]=ca[i*3+1];MC[k*3+2]=ca[i*3+2];}k++;}
-        et0+=t*n;et1+=t*k;im.visible=false;hid.push(im);if(!k)continue;
-        M.count=k;M.instanceMatrix.needsUpdate=true;if(M.instanceColor)M.instanceColor.needsUpdate=true;if(M.material!==im.material)M.material=im.material;M.castShadow=im.castShadow;scene.add(M);used.push(M);}}
+        et0+=t*n;et1+=t*k;im.visible=false;hid.push(im);E.wk=W.k;E.vi=vi;E.vc=vc;E.n=n;E.cs=im.castShadow;E.G=G;E.k=k;M.count=k;PDZ.sub=(PDZ.sub||0)+1;if(!k)continue;
+        M.instanceMatrix.needsUpdate=true;if(M.instanceColor)M.instanceColor.needsUpdate=true;if(M.material!==im.material)M.material=im.material;M.castShadow=im.castShadow;escMete(M);used.push(M);}}
     PDZ.et0=et0;PDZ.et1=et1;
   }catch(e){if(!PDZ.err){PDZ.err=String(e&&e.message||e).slice(0,140);console.warn('pd',e);}for(const o of hid)o.visible=true;hid.length=0;for(const M of used)scene.remove(M);used.length=0;}
-  try{return R.apply(this,arguments);}finally{for(const o of hid)o.visible=true;for(const M of used)scene.remove(M);}};}
+  try{return R.apply(this,arguments);}finally{for(const o of hid)o.visible=true;escSaca(used);}};}
 function pdReport(){return 'Piezas diminutas: '+(pdOn()?'sí':'no')+' · '+PDZ.whole+' grupos enteros sin dibujar, '+PDZ.part+' grupos recortados · '+Math.round(PDZ.tri0/1000)+'k → '+Math.round(PDZ.tri1/1000)+'k triángulos en esos grupos · rehechos '+PDZ.reb+(PDZ.err?' · ERROR '+PDZ.err:'');}

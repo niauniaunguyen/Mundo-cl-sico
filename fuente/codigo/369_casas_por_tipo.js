@@ -66,6 +66,11 @@ function cptKey(im){let K=CPT.kc&&CPT.kc.get(im);const g=im.geometry,m=im.materi
   if(!K||K.g!==g||K.m!==m||K.cs!==im.castShadow||K.rs!==im.receiveShadow||K.ro!==im.renderOrder||K.ly!==im.layers.mask){
     if(!CPT.kc)CPT.kc=new WeakMap();K={g,m,cs:im.castShadow,rs:im.receiveShadow,ro:im.renderOrder,ly:im.layers.mask,k:cptId(g.attributes.position)+'|'+(g.index?cptId(g.index):0)+'|'+m.uuid+'|'+(im.castShadow?1:0)+(im.receiveShadow?1:0)+'|'+im.renderOrder+'|'+im.layers.mask};CPT.kc.set(im,K);}
   return K.k;}
+// (v587) lo que entra en la escena solo durante el dibujo (aquí y en 372): se añade al final y se corta al acabar. scene.remove buscaba cada
+// malla entre los 11.000-17.000 hijos de la escena, hasta 133 veces por imagen. Si alguien ha metido algo detrás, como siempre.
+function escMete(M){if(M.parent){scene.add(M);return;}M.parent=scene;scene.children.push(M);}
+function escSaca(L){const ch=scene.children,n=ch.length-L.length;let ok=n>=0;for(let i=0;ok&&i<L.length;i++)if(ch[n+i]!==L[i])ok=false;
+  if(ok){for(const M of L)M.parent=null;ch.length=n;}else for(const M of L)scene.remove(M);}
 {const R=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||cam!==camera||!cptOn()||typeof CHUNKS==='undefined')return R.apply(this,arguments);
   const hid=[],used=CPT.used;used.length=0;
   try{cam.updateMatrixWorld();_cptM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse.copy(cam.matrixWorld).invert());_cptF.setFromProjectionMatrix(_cptM);
@@ -91,7 +96,7 @@ function cptKey(im){let K=CPT.kc&&CPT.kc.get(im);const g=im.geometry,m=im.materi
       if(sp){if(mv||sig!==B.s||!B.near){cptSplit(B,L,Dd,Kp,cp,cull);B.s=sig;CPT.rebuilt++;}
         if(B.near.material!==src.material)B.near.material=src.material;if(B.far&&B.far.material!==src.material)B.far.material=src.material;
         for(const i of L){const im=CHUNKS[i].im;im.visible=false;hid.push(im);}
-        if(B.nn){scene.add(B.near);used.push(B.near);calls++;}if(B.hasFar&&B.nf){scene.add(B.far);used.push(B.far);calls++;}
+        if(B.nn){escMete(B.near);used.push(B.near);calls++;}if(B.hasFar&&B.nf){escMete(B.far);used.push(B.far);calls++;}
         copies+=B.n;st.near+=B.nn;st.far+=B.nf;st.out+=B.out;st.tiny+=B.tiny;st.t0+=B.t*B.n;st.t1+=B.t*B.nn+B.td*B.nf;continue;}
       let n=0,col=false;for(const i of L){const im=CHUNKS[i].im;n+=im.count;if(im.instanceColor)col=true;}
       B.col=col;const M=cptIm(B,n,src);
@@ -100,9 +105,9 @@ function cptKey(im){let K=CPT.kc&&CPT.kc.get(im);const g=im.geometry,m=im.materi
           if(CA){if(im.instanceColor)CA.set(im.instanceColor.array.subarray(0,c*3),o*3);else CA.fill(1,o*3,(o+c)*3);}o+=c;}
         M.count=n;(typeof gx7Rng==='function'&&gx7Rng(M.instanceMatrix,n*16));M.instanceMatrix.needsUpdate=true;if(CA){(typeof gx7Rng==='function'&&gx7Rng(M.instanceColor,n*3));M.instanceColor.needsUpdate=true;}B.s=sig;B.sig='ok';CPT.rebuilt++;}
       if(M.material!==src.material)M.material=src.material;
-      for(const i of L){const im=CHUNKS[i].im;im.visible=false;hid.push(im);}scene.add(M);used.push(M);calls++;copies+=n;}
+      for(const i of L){const im=CHUNKS[i].im;im.visible=false;hid.push(im);}escMete(M);used.push(M);calls++;copies+=n;}
     CPT.calls=calls;CPT.copies=copies;CPT.sp=split;
   }catch(e){if(!CPT.err)CPT.err=String(e&&e.message||e).slice(0,140);for(const o of hid)o.visible=true;hid.length=0;for(const M of used)scene.remove(M);used.length=0;}
-  try{return R.apply(this,arguments);}finally{for(const o of hid)o.visible=true;for(const M of used)scene.remove(M);}};}
+  try{return R.apply(this,arguments);}finally{for(const o of hid)o.visible=true;escSaca(used);}};}
 function cptReport(){const S=CPT.st;return 'Casas por tipo: '+(cptOn()?'sí':'no')+' · '+CPT.calls0+' listas visibles → '+CPT.calls+' llamadas ('+CPT.copies+' copias juntadas; rehechas '+CPT.rebuilt+')'+
   (CPT.sp?' · repartidas por copia: '+S.near+' completas, '+S.far+' sencillas (a más de '+(CPT.D[(()=>{try{return k9Tier();}catch(e){return 'medio';}})()]||CPT.D.medio)+' m), '+S.out+' fuera del encuadre, '+S.tiny+' de menos de un píxel · '+Math.round(S.t0/1000)+'k → '+Math.round(S.t1/1000)+'k triángulos · rehecho '+CPT.re+' veces':' · sin repartir por copia')+(CPT.err?' · ERROR '+CPT.err:'');}

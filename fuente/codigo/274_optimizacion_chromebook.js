@@ -68,10 +68,19 @@ function k9LiteRes(dt){if(!k9Lite())return;K9.acc+=dt;K9.n++;if(K9.acc<4)return;
   try{const cur=renderer.getPixelRatio();if(K9.prL===null)K9.prL=Math.min(cur,ACC.aula?0.75:cur);let pr=cur;if(fps<26)pr=Math.max(0.5,cur*0.9);else if(fps>40)pr=Math.min(K9.prL,cur/0.9);if(ACC.aula)pr=Math.min(pr,0.75);
     if(Math.abs(pr-cur)>0.01)renderer.setPixelRatio(pr);}catch(e){}}
 // ---------- 7 y 11. vegetación lejana más cerca según el nivel (bajo 60 %, medio 80 %) y, en el ligero, la mitad de las partículas
+// (v587) las nubes de puntos: antes se recorría la escena entera cada 2 s (un tirón de 10 a 30 ms). Ahora se mira 1 ms por imagen, y de cada
+// grupo de la escena solo si es nuevo, ha cambiado de tamaño o ha cambiado el modo ligero.
+const K9P={v:new WeakMap(),i:-1,lite:null};
+function k9Pts(lite){if(K9P.lite!==lite){K9P.lite=lite;K9P.v=new WeakMap();K9P.i=0;}if(K9P.i<0)K9P.i=0;}
+function k9PtsPaso(){if(K9P.i<0)return;const ch=scene.children,t0=performance.now(),lite=K9P.lite;let n=0;
+  while(K9P.i<ch.length){const c=ch[K9P.i++],u=c.userData;if((++n&31)===0&&performance.now()-t0>1)return;
+    if(!c.children.length&&!c.isPoints||u.legs||u.bp)continue;if(K9P.v.get(c)===c.children.length+1)continue;K9P.v.set(c,c.children.length+1);
+    c.traverse(o=>{if(!o.isPoints||!o.geometry||!o.geometry.attributes.position)return;const n=o.geometry.attributes.position.count;if(n<200)return;if(o.userData.k9n===undefined)o.userData.k9n=o.geometry.drawRange.count;
+      o.geometry.setDrawRange(0,lite?Math.ceil(n/2):o.userData.k9n);});}
+  K9P.i=-1;}
 function k9LiteScan(){const lite=k9Lite(),T=k9Tier(),vf=T==='bajo'?0.6:T==='medio'?0.8:1;
   try{for(const c of CHUNKS){if(!c.im||!c.im.userData.veg)continue;if(c.far0===undefined)c.far0=c.far;c.far=c.far0*vf;}}catch(e){}
-  try{scene.traverse(o=>{if(!o.isPoints||!o.geometry||!o.geometry.attributes.position)return;const n=o.geometry.attributes.position.count;if(n<200)return;if(o.userData.k9n===undefined)o.userData.k9n=o.geometry.drawRange.count;
-    o.geometry.setDrawRange(0,lite?Math.ceil(n/2):o.userData.k9n);});}catch(e){}
+  k9Pts(lite);
   try{if(typeof GB8!=='undefined'&&GB8.fx&&GB8.fx.pts)GB8.fx.pts.visible=!lite;}catch(e){}
   try{if(ACC.aula&&renderer.shadowMap.enabled){renderer.shadowMap.enabled=false;scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true);});K9.shd=1;}}catch(e){}
   // los trozos del terreno siguen el material de su malla, por si alguien lo cambia
@@ -102,6 +111,6 @@ function k9ReportOpen(){const t=k9Report();try{navigator.clipboard.writeText(t);
 // ---------- bucle
 {let t0=0,fn=0;const f=gfTick;gfTick=function(dt){const r=f.apply(this,arguments);try{if(!state||ui==='start')return r;const now=performance.now();if(!t0)t0=now;fn++;if(now-t0>=4000){K9.fps=fn*1000/(now-t0);t0=now;fn=0;}   // con el reloj real (el del juego se frena en los equipos lentos)
   k9Bench(dt);k9LiteRes(dt);
-  K9.t+=dt;if(K9.t>2){K9.t=0;k9Apply(false);k9LiteScan();}}catch(e){if(!K9.err){K9.err=1;console.warn('k9',e);}}return r;};}
+  k9PtsPaso();K9.t+=dt;if(K9.t>2){K9.t=0;k9Apply(false);k9LiteScan();}}catch(e){if(!K9.err){K9.err=1;console.warn('k9',e);}}return r;};}
 // 9. todos los sombreadores de la escena, compilados de una vez a los 3 s (en vez de un tirón cada vez que aparece uno nuevo)
 {const f=gfTick;let t=0;gfTick=function(dt){const r=f.apply(this,arguments);try{if(state&&ui!=='start'&&!K9.comp){t+=dt;if(t>3){K9.comp=1;compEscena();}}}catch(e){}return r;};}

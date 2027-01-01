@@ -3355,6 +3355,18 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v587 (01/01) — Lo que gastaba de más: siete arreglos de rendimiento
+
+Salen de la revisión del 31/12 (medida con el juego en marcha, solo procesador).
+
+- **Memoria que crecía al viajar** (módulo nuevo `542_soltar_lo_retirado.js`): no eran los destinos, eran las multitudes. Cada día de fiesta se hace otra (014, 194, 151) y la anterior seguía apuntada en una docena de listas. Ahora se borra de todas 8 s después de retirarla, si sigue fuera. **Nunca borrar de esas listas algo solo por estar fuera de la escena**: el descarte (113) y la gente lejana (401) lo sacan y lo devuelven. `?sol=0`.
+- **372, casas detalladas**: el reparto vale mientras la cámara no ande 3 m ni gire 7° (encuadre 11° más ancho). Antes se rehacía y se subía en cada imagen.
+- **369 y 372**: lo que entra en la escena solo durante el dibujo se pone y se quita por el final (`escMete`, `escSaca`), sin buscarlo entre miles.
+- **389/387**: lo escondido de cada persona no se recoloca; en cuanto se enciende, se pone al día en la misma imagen (`c.__ph`).
+- **365**: en el nivel medio, los paseantes a más de 200 m deciden cada 12 imágenes, como en el bajo.
+- **536 y 541**: el traje de la acuarela solo se pone a quien puede verse.
+- **274**: las nubes de puntos se buscan a razón de 1 ms por imagen. **231**: sin casas cerca, el humo las busca cada 5 s.
+
 ## v586 (01/01) — Las caras de la acuarela: cabeza lisa con la cara pintada, para todas las personas
 - **Qué fallaba** (retratos a 1,3 m, de frente y de tres cuartos, de los 14 tipos): de perfil, ojos, cejas y boca sobresalían como bultos; asomaban restos de la cara del modelo de debajo (segunda boca, párpados, triángulos en el cuello), barba y pelo de pico, canas blancas como papel, hoplita y legionario sin cara dibujada.
 - **536**: la cabeza del modelo ya no se usa (salvo cascos). `fsnTesta` hace un óvalo liso con orejas, nariz, cuello, moño, pilos; pelo y barba son la misma superficie abultada (distancia al borde en color.g y color.b) y `fsCara` (sombreador) pinta ojos con párpado y brillo, cejas, mejillas, nariz, boca (con curva; se abre al hablar), ojeras en la gente mayor y cinta del pelo. Nada sobresale de perfil. Siguen el parpadeo, el habla y las cejas de los gestos (339).

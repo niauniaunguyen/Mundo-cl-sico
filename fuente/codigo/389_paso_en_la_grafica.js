@@ -80,9 +80,12 @@ gfHook('389_paso',function(){if(!pwOn())return;try{
 function pwSkipSet(g){const u=g.userData,F=u.ff;if(!F||!u.ffMid)return null;if(F.skip)return F.skip;const ps=new Set(F.parts),S=new Set();
   const all=o=>{if(o.userData&&o.userData.ffProxy)return false;if(o.isMesh&&!ps.has(o))return false;for(const c of o.children)if(!all(c))return false;return o.isMesh?ps.has(o):o.children.length>0;};
   for(const c of g.children)if(all(c))S.add(c);return F.skip=S;}
+// (v587) lo escondido de una persona (el cuerpo de piezas que queda bajo el de Blender: 1.000 de 2.700 objetos por imagen en el Ágora) no se
+// recoloca. Al volver a verse se pone al día solo: 374 guarda con qué sitio de su padre se hizo cada pieza. c.__ph: cuántas hay escondidas.
+function pwOcultas(c){const ch=c.children;let n=0;for(let i=0;i<ch.length;i++)if(!ch[i].visible)n++;return n;}
 function pwPersonUpd(c){if(!pwOn())return c.updateMatrixWorld(false);
   let far=false;try{if(typeof PCZ!=='undefined'&&PCZ.D>0){const e=c.matrixWorld.elements,dx=e[12]-QSB.cx,dz=e[14]-QSB.cz;far=dx*dx+dz*dz>(PCZ.D+8)*(PCZ.D+8);}}catch(e){}
-  const S=far?null:pwSkipSet(c);if(!far&&!S)return c.updateMatrixWorld(false);
-  const t=esqSelf(c,false),ch=c.children;if(far&&!t){PWG.skipN+=ch.length;return;}if(far){for(let i=0;i<ch.length;i++)ch[i].updateMatrixWorld(t);return;}
-  for(let i=0;i<ch.length;i++){const k=ch[i];if(S.has(k)){PWG.skipN++;continue;}k.updateMatrixWorld(t);}}
+  const S=far?null:pwSkipSet(c);if(!far&&!S){const t=esqSelf(c,false),ch=c.children;let h=0;for(let i=0;i<ch.length;i++){const k=ch[i];if(!k.visible){h++;continue;}k.updateMatrixWorld(t);}c.__ph=h;return;}
+  const t=esqSelf(c,false),ch=c.children;if(far&&!t){PWG.skipN+=ch.length;return;}let h=0;if(far){for(let i=0;i<ch.length;i++){if(!ch[i].visible){h++;continue;}ch[i].updateMatrixWorld(t);}c.__ph=h;return;}
+  for(let i=0;i<ch.length;i++){const k=ch[i];if(!k.visible){h++;continue;}if(S.has(k)){PWG.skipN++;continue;}k.updateMatrixWorld(t);}c.__ph=h;}
 function pwReport(){return 'Paso en la gráfica: '+(pwOn()?'sí':'no')+' · '+PWG.n+' copias que andan ('+PWG.nf+' lejanas) · cambios parado/andando '+PWG.sw+' · lista de 341: '+PWG.lst+' figuras ('+(PWG.todo||0)+' sin copia al rehacerla) · piezas sin recolocar '+PWG.skipN+(PWG.err?' · error: '+PWG.err:'');}

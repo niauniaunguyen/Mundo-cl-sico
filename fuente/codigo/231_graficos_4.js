@@ -129,7 +129,8 @@ function g4Offer(){if(G4.done.offer||typeof PLACES==='undefined')return;G4.done.
 function g4Smoke(dt){if(!G4.sm){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(210,205,198,.7)');gr.addColorStop(1,'rgba(210,205,198,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);
     G4.smT=new THREE.CanvasTexture(c);G4.sm=[];G4.smH=[];}
   const h=clock.h,cook=(h>=10&&h<12)||(h>=17&&h<20),want=cook?28:10;
-  if(!G4.smH.length||G4.smK!==Math.round(player.x/80)+','+Math.round(player.z/80)){G4.smK=Math.round(player.x/80)+','+Math.round(player.z/80);G4.smH=[];
+  // (v587) sin casas cerca, se buscaban en cada imagen entre las diez mil huellas: ahora, cada 5 s
+  if((!G4.smH.length&&performance.now()-(G4.smT0||-1e9)>5000)||G4.smK!==Math.round(player.x/80)+','+Math.round(player.z/80)){G4.smT0=performance.now();G4.smK=Math.round(player.x/80)+','+Math.round(player.z/80);G4.smH=[];
     for(const f of footprints){if(!f.house)continue;if(Math.hypot(f.x-player.x,f.z-player.z)>220)continue;if(g4R(f.x,f.z)<0.82)continue;G4.smH.push({x:f.x+(g4R(f.z,f.x)-0.5)*f.w*0.5,z:f.z,y:floorAt(f.x,f.z)+4.2});if(G4.smH.length>=30)break;}}
   while(G4.sm.length<want&&G4.smH.length){const H=G4.smH[G4.sm.length%G4.smH.length],s=new THREE.Sprite(new THREE.SpriteMaterial({map:G4.smT,transparent:true,depthWrite:false,opacity:0}));s.userData={H,t:Math.random()*6};scene.add(s);G4.sm.push(s);}
   while(G4.sm.length>want){scene.remove(G4.sm.pop());}

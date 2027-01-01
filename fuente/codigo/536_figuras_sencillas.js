@@ -152,11 +152,15 @@ function fsnCol(me,m,o,kind,f){const u=o.userData,M=m.userData,sd=me.userData.fs
 function fsnCabeza(me,f,on){const h=me.userData.fsnH||(me.userData.fsnH=me.skeleton.bones.find(b=>b.name==='head'));if(!h||h.children.length===0)return;const by=f.hy0-f.ny,k=f.ent?1.12:FSN.HS;
  for(const c of h.children){if(c.isBone)continue;const u=c.userData;if(on){if(u.fs0)continue;u.fs0=[c.position.clone(),c.scale.clone()];c.position.set(c.position.x*k,by+(c.position.y-by)*f.HY,c.position.z*k);if(u.p8!=='hidria')c.scale.multiplyScalar(k);}else{if(!u.fs0)continue;c.position.copy(u.fs0[0]);c.scale.copy(u.fs0[1]);u.fs0=null;}if(!c.matrixAutoUpdate)c.updateMatrix();}}
 {const f=bp1Make;bp1Make=function(kind){const g=f.apply(this,arguments);if(g&&g.userData.bp1)g.userData.bp1.me.userData.fsnK=kind;return g;};}
-function fsnPon(){const now=performance.now(),nueva=now>FSN.t;if(nueva){FSN.t=now+300;FSN.L=pmMeshes().filter(m=>m.userData.fsnK);}let n=0;
- for(const me of FSN.L){const u=me.userData,G=fsnGeo(u.fsnK,me.geometry.userData.pmMid);if(!G)continue;const f=G.userData.fs,o=me.material;let m=u.fsnM;if(!m)m=u.fsnM=fsnMat(u.fsnK,G);
-  if(u.fsnO!==o||nueva&&u.fsnQ!==o.userData.uS9){u.fsnO=o;u.fsnQ=o.userData.uS9;fsnCol(me,m,o,u.fsnK,f);}if(o.map&&m.map!==o.map)m.map=o.map;if(nueva)fsnCabeza(me,f,true);
+// (v587) ¿puede verse? Solo a esas se les cambia el traje en cada imagen (las de la espalda no se dibujan). Con 4 m de margen por sus sombras.
+const _fvF=new THREE.Frustum(),_fvM=new THREE.Matrix4(),_fvS=new THREE.Sphere();
+function fsnVista(){camera.updateMatrixWorld();_fvF.setFromProjectionMatrix(_fvM.multiplyMatrices(camera.projectionMatrix,_fvM.copy(camera.matrixWorld).invert()));}
+function fsnSeVe(o,y){const e=o.matrixWorld.elements;_fvS.center.set(e[12],e[13]+(y||0),e[14]);_fvS.radius=sun.castShadow&&renderer.shadowMap.enabled?6:2.6;if(!_fvF.intersectsSphere(_fvS))return false;for(let p=o;p&&p!==scene;p=p.parent)if(!p.visible)return false;return true;}
+function fsnPon(){fsnVista();const now=performance.now(),nueva=now>FSN.t;if(nueva){FSN.t=now+300;FSN.L=pmMeshes().filter(m=>m.userData.fsnK);}let n=0;
+ for(const me of FSN.L){if(!fsnSeVe(me,0.9))continue;const u=me.userData,nv=u.fsnCt!==FSN.t,G=fsnGeo(u.fsnK,me.geometry.userData.pmMid);if(!G)continue;const f=G.userData.fs,o=me.material;let m=u.fsnM;if(!m)m=u.fsnM=fsnMat(u.fsnK,G);
+  u.fsnCt=FSN.t;if(u.fsnO!==o||nv&&u.fsnQ!==o.userData.uS9){u.fsnO=o;u.fsnQ=o.userData.uS9;fsnCol(me,m,o,u.fsnK,f);}if(o.map&&m.map!==o.map)m.map=o.map;if(nv)fsnCabeza(me,f,true);
   const M=m.userData,O=o.userData;M.uFade.value=O.uFade?O.uFade.value:1;M.uTalk.value=O.uTalk?O.uTalk.value:0;M.uExp.value.x=O.uExpr?O.uExpr.value.x*0.006:0;{const s=(now/1000+u.fsnS*37)%(3.2+u.fsnS*2.5);M.uBk.value=s<0.13?0.92:0;}
-  if(nueva||!u.fsnCs){const L=u.fsnCs=[];for(const b of me.skeleton.bones)for(const c of b.children)if(!c.isBone)c.traverse(q=>{if(q.isMesh&&!q.isSkinnedMesh&&q.material&&!Array.isArray(q.material))L.push(q);});}
+  if(nv||!u.fsnCs){const L=u.fsnCs=[];for(const b of me.skeleton.bones)for(const c of b.children)if(!c.isBone)c.traverse(q=>{if(q.isMesh&&!q.isSkinnedMesh&&q.material&&!Array.isArray(q.material))L.push(q);});}
   {const w=u.fsnCm=[];for(const q of u.fsnCs){let t;if(q.userData.p8==='rizos'){t=u.fsnRz||(u.fsnRz=new THREE.MeshToonMaterial({gradientMap:fsnGr()}));t.color.copy(M.uH.value);}else t=cszTono(q.material);if(t){w.push(q,q.material);q.material=t;}}}
   u.fsnG=me.geometry;u.fsnMo=o;me.geometry=G;me.material=m;n++;}
  return FSN.n=n;}

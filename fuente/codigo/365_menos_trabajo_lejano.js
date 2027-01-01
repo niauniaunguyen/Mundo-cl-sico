@@ -15,6 +15,8 @@ function pczOn(){let t='alto';try{t=k9Tier();}catch(e){}return !/[?&](pz|nuevo)=
 function pczLow(){let t='alto';try{t=k9Tier();}catch(e){}return t==='bajo'&&!/[?&](pz|nuevo)=0/.test(location.search);}
 function pczD(){if(/[?&](pz|nuevo)=0/.test(location.search))return 0;let v=0;try{v=+ACC.peopleD||0;}catch(e){}if(v<0)return 0;if(v>0)return v;
   let t='alto';try{t=k9Tier();}catch(e){}return t==='bajo'?70:0;}
+// (v587) en el nivel medio se ve a todos, pero los que andan a más de 200 m chocaban cada 3 imágenes: también cada 12 (entre medias siguen por estima)
+function pczMed(){let t='alto';try{t=k9Tier();}catch(e){}return t==='medio'&&!/[?&](pz|nuevo)=0/.test(location.search);}
 // 1) personas: IMP recortado (guardando el valor que pongan los demás módulos) y figuras quietas
 const PCZI={D:null,F:null,sD:null,sF:null};
 function pczImp(D){if(typeof IMP==='undefined')return;
@@ -30,7 +32,7 @@ WLOD.far=0;WLOD.nf=12;
 if(!/[?&](pz|nuevo)=0/.test(location.search)){try{OP6S.t=3.6;}catch(e){}}
 PCZ.ct=0;
 gfHook('365_menos_trabajo_lejano',function(dt){try{PCZ.ct++;
-  const D=pczD();PCZ.D=D;pczImp(D);WLOD.far=D>0?D*D:0;PCZ.half=pczLow()?1:0;
+  const D=pczD();PCZ.D=D;pczImp(D);WLOD.far=D>0?D*D:pczMed()?40000:0;PCZ.half=pczLow()?1:0;
   if(typeof state==='undefined'||!state||ui==='start'||typeof MEMF==='undefined')return;
   if(ui==='play')PCZ.t0+=dt;
   if(cb3Low()&&(PCZ.t0<40||ui!=='play')&&MEMF.t<2){MEMF.t=2;PCZ.memB++;}   // 320 funde un destino en la siguiente vuelta
