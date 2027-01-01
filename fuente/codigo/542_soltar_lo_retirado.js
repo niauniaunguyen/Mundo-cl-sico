@@ -7,7 +7,7 @@
 // sueltan sus formas de la tarjeta gráfica. Una multitud por vez. ?sol=0 (o ?nuevo=0) lo apaga. Prefijo slt, objeto SLT.
 const SLT={off:/[?&](sol|nuevo)=0/.test(location.search),q:[],n:0,ppl:0,err:null};
 function sltErr(e){if(!SLT.err){SLT.err=String(e&&e.message||e).slice(0,140);console.warn('soltar',e);}}
-function sltApunta(g){if(!SLT.off&&g&&g.isObject3D&&!SLT.q.some(e=>e.g===g))SLT.q.push({g,t:performance.now()});}
+function sltApunta(g){if(!SLT.off&&g&&g.isObject3D&&!SLT.q.some(e=>e.g===g)){g.userData.retirado=1;SLT.q.push({g,t:performance.now()});}}
 // borra de un arreglo sin cambiarlo por otro (hay quien guarda el arreglo)
 function sltQuita(L,f){let w=0;for(let i=0;i<L.length;i++){const e=L[i];if(!f(e))L[w++]=e;}const n=L.length-w;if(n)L.length=w;return n;}
 function sltSuelta(raiz){const S=new Set(),pend=[raiz];
@@ -37,7 +37,7 @@ function sltSuelta(raiz){const S=new Set(),pend=[raiz];
   try{frRelease(raiz,performance.now()/1000);}catch(e){}
   UNA.d=true;SLT.n++;return SLT.ppl-n0;}
 slowTick(()=>{if(!SLT.q.length||ui==='start')return;const e=SLT.q[0];if(performance.now()-e.t<8000)return;SLT.q.shift();
-  let r=e.g;while(r.parent)r=r.parent;if(r===scene)return;   // alguien lo ha vuelto a poner: se queda
+  let r=e.g;while(r.parent)r=r.parent;if(r===scene){delete e.g.userData.retirado;return;}   // alguien lo ha vuelto a poner: se queda
   try{sltSuelta(e.g);}catch(x){sltErr(x);}},1000,'542-soltar');
 // quién retira: la multitud del día, la procesión, la asamblea o el Senado, los actores de la Historia y las escenas
 if(!SLT.off){

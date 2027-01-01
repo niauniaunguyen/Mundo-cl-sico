@@ -65,8 +65,8 @@ renderer.render=function(sc,cam){const tier=(sc===scene&&cam===camera&&typeof CH
       // (v587) antes se repartían y se volvían a subir todas en cada imagen, también con la cámara quieta. Ahora el reparto vale mientras la
       // cámara no ande 3 m ni gire 7°: se hace con un encuadre 11° más ancho y cada pieza 3 m más gorda. El grupo que cambia, al momento.
       const W=PDZ.W||(PDZ.W={m:new Float64Array(16),P:new THREE.Matrix4(),V:new THREE.Matrix4(),F:new THREE.Frustum(),k:0,K:0,px:0,sh:null,as:0}),me=cam.matrixWorld.elements,Cm=W.m;
-      if(!W.k||Math.hypot(me[12]-Cm[12],me[13]-Cm[13],me[14]-Cm[14])>3||me[8]*Cm[8]+me[9]*Cm[9]+me[10]*Cm[10]<0.9925||me[4]*Cm[4]+me[5]*Cm[5]+me[6]*Cm[6]<0.9925||Math.abs(W.K-K)>K*0.01||W.as!==cam.aspect||W.px!==PDZ.px||W.sh!==sh){
-        W.k++;W.K=K;W.px=PDZ.px;W.sh=sh;W.as=cam.aspect;for(let q=0;q<16;q++)Cm[q]=me[q];const g=Math.PI/180,tv0=Math.tan((cam.fov||60)*Math.PI/360),nr=cam.near||0.1,an=a=>Math.tan(Math.min(82*g,Math.atan(a)+11*g)),tv=an(tv0),th=an(tv0*(cam.aspect||1));
+      if(!W.k||Math.hypot(me[12]-Cm[12],me[13]-Cm[13],me[14]-Cm[14])>3||me[8]*Cm[8]+me[9]*Cm[9]+me[10]*Cm[10]<0.9925||me[4]*Cm[4]+me[5]*Cm[5]+me[6]*Cm[6]<0.9925||Math.abs(W.K-K)>K*0.01||W.as!==cam.aspect||W.fr!==cam.far||W.px!==PDZ.px||W.sh!==sh){
+        W.k++;W.K=K;W.px=PDZ.px;W.sh=sh;W.as=cam.aspect;W.fr=cam.far;for(let q=0;q<16;q++)Cm[q]=me[q];const g=Math.PI/180,tv0=Math.tan((cam.fov||60)*Math.PI/360),nr=cam.near||0.1,an=a=>Math.tan(Math.min(82*g,Math.atan(a)+11*g)),tv=an(tv0),th=an(tv0*(cam.aspect||1));
         W.P.makePerspective(-nr*th,nr*th,nr*tv,-nr*tv,nr,cam.far||2000);W.V.multiplyMatrices(W.P,W.V.copy(cam.matrixWorld).invert());W.F.setFromProjectionMatrix(W.V);}
       for(const L of EDD.meshes.values())for(const e of L){const im=e.im;if(!im||!im.visible||!im.parent||im.count<1)continue;const G=im.geometry;if(!G.boundingSphere)G.computeBoundingSphere();
         const gr=G.boundingSphere.radius+G.boundingSphere.center.length(),t=pdTri(G),n=im.count,a=im.instanceMatrix.array;

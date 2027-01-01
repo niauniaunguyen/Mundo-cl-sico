@@ -155,7 +155,9 @@ function fsnCabeza(me,f,on){const h=me.userData.fsnH||(me.userData.fsnH=me.skele
 // (v587) ¿puede verse? Solo a esas se les cambia el traje en cada imagen (las de la espalda no se dibujan). Con 4 m de margen por sus sombras.
 const _fvF=new THREE.Frustum(),_fvM=new THREE.Matrix4(),_fvS=new THREE.Sphere();
 function fsnVista(){camera.updateMatrixWorld();_fvF.setFromProjectionMatrix(_fvM.multiplyMatrices(camera.projectionMatrix,_fvM.copy(camera.matrixWorld).invert()));}
-function fsnSeVe(o,y){const e=o.matrixWorld.elements;_fvS.center.set(e[12],e[13]+(y||0),e[14]);_fvS.radius=sun.castShadow&&renderer.shadowMap.enabled?6:2.6;if(!_fvF.intersectsSphere(_fvS))return false;for(let p=o;p&&p!==scene;p=p.parent)if(!p.visible)return false;return true;}
+// El sitio es el de la persona, no el de su malla: si estaba escondida, el de la malla aún es el de antes (389). Y las figuras grandes, a su tamaño.
+function fsnSeVe(o,y){let g=null;for(let p=o;p&&p!==scene;p=p.parent){if(!p.visible)return false;if(!g&&(p.userData.legs!==undefined||p.userData.bp!==undefined))g=p;}
+ const e=(g||o).matrixWorld.elements,k=Math.max(1,Math.hypot(e[4],e[5],e[6]));_fvS.center.set(e[12],e[13]+y*k,e[14]);_fvS.radius=(sun.castShadow&&renderer.shadowMap.enabled?6:2.6)*k;return _fvF.intersectsSphere(_fvS);}
 function fsnPon(){fsnVista();const now=performance.now(),nueva=now>FSN.t;if(nueva){FSN.t=now+300;FSN.L=pmMeshes().filter(m=>m.userData.fsnK);}let n=0;
  for(const me of FSN.L){if(!fsnSeVe(me,0.9))continue;const u=me.userData,nv=u.fsnCt!==FSN.t,G=fsnGeo(u.fsnK,me.geometry.userData.pmMid);if(!G)continue;const f=G.userData.fs,o=me.material;let m=u.fsnM;if(!m)m=u.fsnM=fsnMat(u.fsnK,G);
   u.fsnCt=FSN.t;if(u.fsnO!==o||nv&&u.fsnQ!==o.userData.uS9){u.fsnO=o;u.fsnQ=o.userData.uS9;fsnCol(me,m,o,u.fsnK,f);}if(o.map&&m.map!==o.map)m.map=o.map;if(nv)fsnCabeza(me,f,true);

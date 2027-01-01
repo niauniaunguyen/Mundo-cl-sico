@@ -80,7 +80,7 @@ function umSleep(){if(UM.hib||!INT2.in)return;const t0=performance.now(),R=INT2.
   for(const g of G)if(!used.has(g)&&g.isBufferGeometry){g.dispose();ng++;}
   for(const tx of T)if(!usedT.has(tx)&&!tx.isRenderTargetTexture&&!tx.isCompressedTexture&&!tx.isVideoTexture&&okImg(tx.image)){tx.dispose();tx.needsUpdate=true;nt++;}
   UM.hib={out,R,t:performance.now()};UM.stats={fuera:out.length,dentro:kept.length,formas:ng,texturas:nt,ms:Math.round(performance.now()-t0)};}
-function umWake(){const H=UM.hib;if(!H)return;UM.hib=null;const t0=performance.now();let n=0;for(const c of H.out){if(c.parent)continue;c.parent=scene;scene.children.push(c);n++;}
+function umWake(){const H=UM.hib;if(!H)return;UM.hib=null;const t0=performance.now();let n=0;for(const c of H.out){if(c.parent||c.userData.retirado)continue;/* (v588) la multitud que se retiró mientras tanto */c.parent=scene;scene.children.push(c);n++;}
   try{if(typeof CULL!=='undefined'&&CULL)CULL.jump=true;}catch(e){}UM.stats=Object.assign(UM.stats||{},{vueltos:n,msWake:Math.round(performance.now()-t0)});}
 slowTick(()=>{if(!UM.hib)return;const R=UM.hib.R;if(!INT2.in||INT2.in.R!==R||Math.hypot(player.x-R.X,player.z-R.Z)>600)umWake();},500,'umbral-guarda');
 // ---- el nuevo fundido de 204: misma firma, mismas tareas al final

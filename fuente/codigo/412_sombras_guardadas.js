@@ -8,7 +8,7 @@
 //  · Cada actualización: lo que se mueve se pinta en un mapa aparte y se junta con el guardado quedándose, en cada texel, con lo más
 //    cercano al sol: la sombra es la misma que si se pintara todo junto.
 // Si algo no cuadra (otra luz con sombra, falta WebGL2), se pinta como siempre. ?sg=0 lo quita. Prefijo sgd (MSG ya es el mensajero de 200).
-const SGD={off:/[?&](sg|nuevo)=0/.test(location.search),G:8,T:1.0,Q:45,cache:null,dyn:null,key:'',sd:new THREE.Vector3(),t:0,busy:false,
+const SGD={par:[],off:/[?&](sg|nuevo)=0/.test(location.search),G:8,T:1.0,Q:45,cache:null,dyn:null,key:'',sd:new THREE.Vector3(),t:0,busy:false,
   nS:0,nD:0,nF:0,dynN:0,box:new THREE.Object3D(),q:null,qs:null,qc:null,err:''};
 function sgdOn(){if(SGD.off)return false;try{return renderer.capabilities.isWebGL2&&renderer.shadowMap.enabled&&renderer.shadowMap.type!==THREE.VSMShadowMap;}catch(e){return false;}}
 function sgdRT(w,h){const R=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat});R.texture.generateMipmaps=false;return R;}
@@ -22,7 +22,7 @@ function sgdDyn(out){const Q=SGD.Q;const walk=(o,d)=>{if(!o.visible)return;if(o.
     if(q!==undefined&&q>=Q)return;                         // quieto
     if(d<6&&o.children.length&&o.children.some(c=>c.__qs!==undefined)){for(const c of o.children)walk(c,d+1);return;}
     if(q===undefined&&d>0)return;                           // 387 no lo sigue: cuenta como quieto (su padre lo cubre)
-    if(sgdMueve(o))out.push(o);};
+    if(sgdMueve(o))out.push(o);else if(o.__sgp===SGD.nS)SGD.par.push(o);};   // (v588) se ha parado, pero el mapa guardado se pintó sin él: sigue con lo que se mueve hasta que se repinte, o su sombra faltaría hasta un segundo
   for(const c of scene.children){if(!c.visible||c.isLight)continue;const S=(typeof K11F!=='undefined')?K11F.roots.get(c):null;if(S&&S.fz&&!c.matrixWorldNeedsUpdate)continue;walk(c,0);}
   return out;}
 function sgdMerge(){if(SGD.q)return;const m=new THREE.ShaderMaterial({uniforms:{tA:{value:null},tB:{value:null}},depthTest:false,depthWrite:false,
@@ -42,10 +42,10 @@ function sgdMerge(){if(SGD.q)return;const m=new THREE.ShaderMaterial({uniforms:{
       const sd=SGD.sd,dir=sun.position.clone().sub(tp).normalize(),now=performance.now()/1000,key=tp.x+'|'+tp.z+'|'+w;
       if(!SGD.cache||SGD.cache.width!==w||SGD.cache.height!==h){if(SGD.cache){SGD.cache.dispose();SGD.dyn.dispose();}SGD.cache=sgdRT(w,h);SGD.dyn=sgdRT(w,h);SGD.key='';}
       const stale=key!==SGD.key||dir.angleTo(sd)>0.0018||now-SGD.t>SGD.T;
-      const dyn=sgdDyn([]);SGD.dynN=dyn.length;
+      SGD.par=[];const dyn=sgdDyn([]);if(!stale)for(const o of SGD.par)dyn.push(o);SGD.dynN=dyn.length;
       if(stale){   // lo quieto, en el mapa guardado (lo que se mueve, escondido un momento)
         for(const o of dyn)o.visible=false;sh.map=SGD.cache;SM.autoUpdate=true;try{f(lights,sc,cam);}finally{sh.map=map;for(const o of dyn)o.visible=true;}
-        SGD.key=key;sd.copy(dir);SGD.t=now;SGD.nS++;}
+        SGD.key=key;sd.copy(dir);SGD.t=now;SGD.nS++;for(const o of dyn)o.__sgp=SGD.nS;}
       // lo que se mueve, en su mapa
       const bx=SGD.box;bx.children=dyn;sh.map=SGD.dyn;SM.autoUpdate=true;try{f(lights,bx,cam);}finally{sh.map=map;bx.children=[];}
       // juntar: en cada texel, lo más cercano al sol

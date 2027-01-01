@@ -398,7 +398,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `386_modo_rendimiento_calidad.js` | 28 | PLAN «COMO SKYRIM» · FASE 6 (13/12): MODO RENDIMIENTO / CALIDAD |
 | `387_grupos_quietos.js` | 41 | INFORME 25 (13/12): LOS GRUPOS QUE LLEVAN RATO QUIETOS SE REVISAN MENOS |
 | `388_orden_por_sombreador.js` | 18 | IDEAS DE JUEGOS (13/12) · J1: LAS LLAMADAS, ORDENADAS POR SOMBREADOR |
-| `389_paso_en_la_grafica.js` | 92 | IDEAS DE JUEGOS (13/12) · J2: LAS FIGURAS DE PIEZAS, UNA MALLA QUE ANDA EN LA GRÁFICA |
+| `389_paso_en_la_grafica.js` | 93 | IDEAS DE JUEGOS (13/12) · J2: LAS FIGURAS DE PIEZAS, UNA MALLA QUE ANDA EN LA GRÁFICA |
 | `390_descarte_plano.js` | 43 | IDEAS DE JUEGOS (13/12) · J4: DESCARTE EN LISTA PLANA DE LOS GRUPOS QUIETOS |
 | `391_visibilidad_guardada.js` | 37 | IDEAS DE JUEGOS (13/12) · J5: LA VISIBILIDAD, PRECALCULADA Y GUARDADA |
 | `391b_visibilidad_semilla.js` | 4 | (inicio del código) |
@@ -544,7 +544,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `533_imagen_pareja.js` | 113 | LA IMAGEN PAREJA (v555; las ocho propuestas de «la imagen es irregular»)  ·  ?img6=0 lo apaga |
 | `534_lo_diminuto.js` | 34 | (v570) LO DIMINUTO, SOLO DE CERCA · ANIMALES DE UNA PIEZA |
 | `535_vigilante.js` | 10 | (inicio del código) |
-| `536_figuras_sencillas.js` | 177 | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
+| `536_figuras_sencillas.js` | 179 | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
 | `537_grabadora.js` | 76 | GRABADORA DE CAPTURAS (31/12): fotos solas mientras se juega, para buscar fallos visuales después |
 | `538_carteles_de_sucesos.js` | 185 | CARTELES DE SUCESOS (v582)  ·  ?ctl=0 lo apaga |
 | `539_escenas_y_sucesos.js` | 64 | CARTELES DE SUCESOS: LAS ESCENAS Y LOS SUCESOS QUE LOS USAN (v582) |

@@ -3355,6 +3355,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v588 (01/01) — Repaso de la v587: cinco correcciones
+
+- **389/387**: al acercarse a alguien se apaga su cuerpo de piezas y se enciende el de Blender en la misma imagen, así que la *cuenta* de piezas escondidas no cambiaba y el cuerpo nuevo salía 1-3 imágenes en su sitio viejo (12 de 13 personas a más de 40 m). Ahora se compara *cuáles* están escondidas (0 de 13).
+- **536**: para saber si alguien puede verse se usa el sitio de la persona, no el de su malla (viejo si estaba escondida), y su tamaño.
+- **412, sombras guardadas**: lo que se para sigue pintándose con lo que se mueve hasta que se rehaga el mapa guardado. Antes su sombra podía faltar hasta un segundo; con las casas de 372, que ya no cambian en cada imagen, se habría notado más. Repintar el mapa al momento salía caro (7 veces por segundo en el Ágora).
+- **336/542**: una multitud retirada mientras se está en un interior ya no vuelve al salir (`userData.retirado`; el fallo era anterior).
+- **372**: el reparto también se rehace si cambia el alcance de la cámara.
+
 ## v587 (01/01) — Lo que gastaba de más: siete arreglos de rendimiento
 
 Salen de la revisión del 31/12 (medida con el juego en marcha, solo procesador).

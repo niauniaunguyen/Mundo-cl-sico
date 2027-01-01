@@ -15,7 +15,7 @@ const QSB={url:/[?&](qs|nuevo)=0/.test(location.search),off:false,Q:90,K:4,fr:0,
 // Y LA GENTE LEJANA: el 70 % de lo que se repasa en el Ágora son piezas de personas (piernas, brazos, cabeza…; ~45 por figura). En los
 // niveles bajo y medio, una persona a más de 40 m se recoloca 1 imagen de cada 2, a más de 80 m 1 de cada 3, y si queda detrás de la
 // cámara 1 de cada 4 (por turnos; a esa distancia el paso a saltos no se nota). ?qp=0 lo apaga.
-function qsbPerson(c,fr){const e=c.matrixWorld.elements,dx=e[12]-QSB.cx,dy=e[13]-QSB.cy,dz=e[14]-QSB.cz,d2=dx*dx+dy*dy+dz*dz;if(d2<1600)return false;if(c.__ph>0&&typeof pwOcultas==='function'&&pwOcultas(c)!==c.__ph)return false;   // algo escondido acaba de encenderse: en esta misma imagen
+function qsbPerson(c,fr){const e=c.matrixWorld.elements,dx=e[12]-QSB.cx,dy=e[13]-QSB.cy,dz=e[14]-QSB.cz,d2=dx*dx+dy*dy+dz*dz;if(d2<1600)return false;if(c.__ph&&typeof pwOcultas==='function'&&pwOcultas(c)!==c.__ph)return false;   // algo escondido acaba de encenderse: en esta misma imagen
   const n=(dx*QSB.fx+dy*QSB.fy+dz*QSB.fz<0)?4:d2>6400?3:2;if(c.__qp===undefined)c.__qp=(Math.random()*12)|0;if((fr+c.__qp)%n===0)return false;QSB.ps++;return true;}
 function qsbOne(c,fr,Q,K,i,t){
   if(!t&&QSB.pOn&&(c.userData.legs!==undefined||c.userData.bp!==undefined)&&!c.matrixWorldNeedsUpdate){if(qsbPerson(c,fr))return;QSB.pr++;if(typeof pwPersonUpd==='function')pwPersonUpd(c);else c.updateMatrixWorld(false);return;}
