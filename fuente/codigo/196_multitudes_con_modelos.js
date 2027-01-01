@@ -83,7 +83,11 @@ function bpConvRU(){if(typeof RU==='undefined'||!Object.keys(BP.tpl).length)retu
     if(g.userData.pose||Math.abs(g.rotation.x)>0.05||Math.hypot(g.position.x-P.x,g.position.z-P.z)>110)continue;
     const tools=[];(g.userData.arms||[]).forEach(a=>a&&a.traverse(o=>{if(o.userData&&o.userData.ruTool)tools.push(o);}));
     const n=bpConv(g,true);if(!n){g.userData.bpNo=1;continue;}V.p[i]=n;
-    let hand=null;n.traverse(o=>{if(o.isBone&&o.name==='hand.R')hand=o;});
-    if(hand)for(const t of tools){t.parent&&t.parent.remove(t);t.position.set(0,0.07,0);t.rotation.x+=Math.PI;hand.add(t);}}}}
+    // (v589) una copia en la mano del modelo; la de la figura sencilla se queda para cuando se ve de lejos. Antes el hueso no se encontraba
+    for(const t of tools){const d=Math.max(0.55,bpfFist(n)),c=t.clone();let hy=t.position.y+(t.parent?t.parent.position.y:0);c.position.set(0,hy-d,0);if(c.position.y<-0.15||c.position.y>0.4)c.position.y=0;c.rotation.copy(t.rotation);
+      if(bpfHand(n,c,'handR',1))RUHC.push({n,t,c});}}}
+  for(let i=RUHC.length-1;i>=0;i--){const e=RUHC[i];if(!e.n.parent){RUHC.splice(i,1);continue;}if(e.c.visible!==e.t.visible)e.c.visible=e.t.visible;}}   // en la granja, la vara sale solo en algunas faenas
+const RUHC=[],_ruF=new THREE.Vector3();
+function bpfFist(n){const h=bpfBone(n,'handR');if(!h)return 0;n.updateMatrixWorld(true);h.getWorldPosition(_ruF);return(_ruF.y-n.position.y)/(n.scale.y||1)-0.07;}
 {let t0=0;const f=uxTick;uxTick=function(dt){f(dt);const now=performance.now();if(now-t0<1500)return;t0=now;try{bpConvRU();}catch(e){}
   try{for(const g of BP.list){const c=g.userData.cfg;if(c&&c.carry&&!g.userData.prop)bpProp(g,c);}}catch(e){}};}   // la carga, en cuanto el modelo tiene esqueleto

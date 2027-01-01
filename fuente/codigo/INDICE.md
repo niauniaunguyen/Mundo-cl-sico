@@ -203,7 +203,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `193_entablamentos_de_detalle.js` | 48 | ENTABLAMENTOS DE DETALLE (P7, arquitectura de detalle, segunda parte) |
 | `194_procesiones.js` | 105 | PROCESIONES (P8, fiestas con multitudes que se mueven) |
 | `195_atenas_romana.js` | 67 | ATENAS ROMANA, AÑO 80 (P10, modo Roma) |
-| `196_multitudes_con_modelos.js` | 90 | MULTITUDES Y PROCESIONES CON LOS MODELOS DE BLENDER |
+| `196_multitudes_con_modelos.js` | 94 | MULTITUDES Y PROCESIONES CON LOS MODELOS DE BLENDER |
 | `197_estatuas_a_la_vista.js` | 18 | ESTATUAS EN «MIRAR CON ATENCIÓN» |
 | `198_animales_con_esqueleto.js` | 61 | ANIMALES CON ESQUELETO (Quaternius, CC0) |
 | `199_moneda_en_pantalla.js` | 39 | LA MONEDA EN PANTALLA |
@@ -275,7 +275,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `265_templos_y_calles.js` | 64 | TEMPLOS Y CALLES (27/11) |
 | `266_mejoras_en_todos_los_mapas.js` | 112 | MEJORAS EN TODOS LOS MAPAS (27/11) |
 | `267_vida_en_las_ciudades.js` | 168 | VIDA EN LAS CIUDADES (27/11) |
-| `268_figuras_blender_en_escenas.js` | 53 | FIGURAS DE BLENDER EN LAS ESCENAS (27/11) |
+| `268_figuras_blender_en_escenas.js` | 71 | FIGURAS DE BLENDER EN LAS ESCENAS (27/11) |
 | `269_figuras_optimizadas.js` | 62 | FIGURAS DE BLENDER OPTIMIZADAS (27/11) |
 | `270_impostores_blender.js` | 27 | FIGURAS LEJANAS SACADAS DE BLENDER (27/11) |
 | `271_jugabilidad_9.js` | 113 | JUGABILIDAD (9): diez propuestas (28/11) |

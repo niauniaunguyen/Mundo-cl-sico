@@ -3355,6 +3355,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v589 (01/01) — Las cosas, en la mano
+
+- **El fallo**: el cargador quita el punto de los nombres de hueso («hand.R» → «handR»), y 268 y 196 buscaban el nombre con punto: nada de lo que debía ir en la mano de las figuras de Blender aparecía.
+- **268 `bpfHand(g,mesh,hueso,cae)`**: encuentra el hueso con o sin punto y coloca la pieza en los ejes de la persona (mirando a +z) con la postura actual; desde ahí va con la mano. `bpfTool('martillo'|'antorcha'|'rueca')`.
+- Herrero: martillo con mango, yunque sobre tocón con el hierro al rojo, y golpea de verdad (`bpfGolpe`, al compás del sonido de 267). Hilandera del patio: rueca con su copo (lo que en el código era una vara). Niño del pedagogo: su tablilla.
+- Boda: la antorcha va en la izquierda, que es la que levanta la animación, con llama; el resplandor sale de la punta. 267 añadía dos puntos de luz en cada imagen (dejaban rastro hasta el repaso de cada segundo): ahora parte de `VC.lpN`.
+- **196, gente del campo** (leñador, cazador, pajarero, apicultor, canteros, granja): una copia de la herramienta va en la mano del modelo y la figura sencilla conserva la suya para cuando se ve de lejos; en la granja sigue saliendo solo en las faenas que la usan (`RUHC`).
+
 ## v588 (01/01) — Repaso de la v587: cinco correcciones
 
 - **389/387**: al acercarse a alguien se apaga su cuerpo de piezas y se enciende el de Blender en la misma imagen, así que la *cuenta* de piezas escondidas no cambiaba y el cuerpo nuevo salía 1-3 imágenes en su sitio viejo (12 de 13 personas a más de 40 m). Ahora se compara *cuáles* están escondidas (0 de 13).
