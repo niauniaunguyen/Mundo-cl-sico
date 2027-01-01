@@ -546,11 +546,14 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `535_vigilante.js` | 10 | (inicio del código) |
 | `536_figuras_sencillas.js` | 179 | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
 | `537_grabadora.js` | 76 | GRABADORA DE CAPTURAS (31/12): fotos solas mientras se juega, para buscar fallos visuales después |
-| `538_carteles_de_sucesos.js` | 185 | CARTELES DE SUCESOS (v582)  ·  ?ctl=0 lo apaga |
+| `538_carteles_de_sucesos.js` | 186 | CARTELES DE SUCESOS (v582)  ·  ?ctl=0 lo apaga |
 | `539_escenas_y_sucesos.js` | 64 | CARTELES DE SUCESOS: LAS ESCENAS Y LOS SUCESOS QUE LOS USAN (v582) |
 | `541_caras_de_las_figuras_de_piezas.js` | 71 | LA CABEZA SENCILLA, TAMBIÉN EN LAS FIGURAS DE PIEZAS (v586, 1/1) |
 | `542_soltar_lo_retirado.js` | 51 | SOLTAR LO QUE YA NO VUELVE (v587) |
 | `543_trabajos_del_campo.js` | 29 | (inicio del código) |
 | `544_prepirron.js` | 166 | PREPIRRÓN, EL QUE VOLVIÓ DE LA INDIA (01/01) · modo Atenas |
+| `545_cuevas.js` | 400 | CUEVAS (1): EL MOTOR (01/01) · los tres modos |
+| `546_cuevas_de_grecia.js` | 331 | CUEVAS (2): LAS VEINTE DE GRECIA (01/01) · modo Atenas, 386 a.C. |
+| `547_cuevas_de_roma.js` | 299 | CUEVAS (3): LAS VEINTE DE ROMA (01/01) · modo Roma, año 80 |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

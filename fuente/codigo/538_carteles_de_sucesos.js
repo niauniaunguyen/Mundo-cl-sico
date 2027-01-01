@@ -175,7 +175,8 @@ function ctlTecla(e){if(!CTL.on)return;const B=$('ctlO').querySelectorAll('butto
   if(/^(Arrow(Up|Down)|KeyW|KeyS)$/.test(e.code)&&B.length){e.preventDefault();const i=[...B].indexOf(document.activeElement),d=/Up|KeyW/.test(e.code)?-1:1;B[(i+d+B.length)%B.length].focus();return;}
   if(e.code==='KeyE'&&!e.repeat){const b=document.activeElement;if(b&&b.parentNode===$('ctlO')){e.preventDefault();b.click();}}}
 let ctlGo=0;
-function ctlCon(esc,fn){if(!CTL.ok||CTL.on)return fn();const lv=$('lvup');if(lv&&!lv.hidden){setTimeout(()=>{if(ui==='play'||lv&&!lv.hidden)ctlCon(esc,fn);},500);return;}   // antes se cierra la tarjeta de nivel, que tapa todo y se queda el teclado
+function ctlCon(esc,fn){if(typeof CVA!=='undefined'&&CVA.C)return;   /* (545) los sucesos de la ciudad no bajan a las cuevas */
+  if(!CTL.ok||CTL.on)return fn();const lv=$('lvup');if(lv&&!lv.hidden){setTimeout(()=>{if(ui==='play'||lv&&!lv.hidden)ctlCon(esc,fn);},500);return;}   // antes se cierra la tarjeta de nivel, que tapa todo y se queda el teclado
   CTL.esc=esc;ctlGo=1;try{return fn();}finally{ctlGo=0;}}
 if(CTL.ok){
   if(MODE!=='tebas'){const f=vmS;vmS=function(g,name,sub,html,btns){if(ctlGo||CTL.on)return ctlSay(name,sub,html,btns,false);return f.apply(this,arguments);};}

@@ -2,7 +2,7 @@
 
 Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dirección del juego (por ejemplo `atenas.html?modo=atenas&fl=0`). Los marcados con **nuevo** también se apagan todos a la vez con `?nuevo=0`, que deja el juego como antes de las optimizaciones de diciembre: es la primera prueba cuando algo se ve mal (así se localizaron las manchas negras de las colinas el 16/12).
 
-## Interruptores (192)
+## Interruptores (193)
 
 | Interruptor | Con ?nuevo=0 | Módulo | Qué es |
 |---|---|---|---|
@@ -198,6 +198,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?cz=0` | sí | `541_caras_de_las_figuras_de_piezas.js:10` | LA CABEZA SENCILLA, TAMBIÉN EN LAS FIGURAS DE PIEZAS (v586, 1/1) |
 | `?sol=0` | sí | `542_soltar_lo_retirado.js:8` | SOLTAR LO QUE YA NO VUELVE (v587) |
 | `?ppr=0` | sí | `544_prepirron.js:8` | PREPIRRÓN, EL QUE VOLVIÓ DE LA INDIA (01/01) · modo Atenas |
+| `?cva=0` | sí | `545_cuevas.js:11` | CUEVAS (1): EL MOTOR (01/01) · los tres modos |
 
 ## Funciones con más envolturas
 
@@ -227,13 +228,13 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 | `placeCamera` | 8 | 227_vuelo_de_entrada.js, 337_game_feel_6.js, 338_game_feel_7.js, 414_modo_clase.js, 439_game_feel_8.js, 440_game_feel_9.js, 502_manos_a_la_obra.js, 523_pruebas_estrella.js |
 | `interact` | 7 | 127_mirar_con_atencion_3.js, 168_saltar_muretes.js, 175_actividades_dinamicas.js, 248_ariadna.js, 271_jugabilidad_9.js, 338_game_feel_7.js, 497_companero_de_viaje.js |
 | `sail` | 7 | 151_diez_ideas.js, 257_jugabilidad_7.js, 260_jugabilidad_8.js, 271_jugabilidad_9.js, 421_destino_antes_de_llegar.js, 498_viajes_con_decisiones.js, 501_viajes_calculados.js |
+| `int2Room` | 7 | 206_rocas_escaneadas.js, 208_portal_de_las_leyendas.js, 210_mas_leyendas.js, 214_graficos_2.js, 217_graficos_3.js, 436_graficos_q.js, 545_cuevas.js |
+| `legStart` | 7 | 237_diomedes.js, 240_minotauro_y_portales.js, 253_desbloqueos_heroe.js, 254_catabasis.js, 280_leyendas_2.js, 290_talos_hefesto.js, 545_cuevas.js |
 | `pdData` | 6 | 166_repaso.js, 169_curriculo.js, 180_aula_y_grupo.js, 343_jugabilidad_11.js, 428_clase_docente.js, 510_episodio_50_minutos.js |
-| `int2Room` | 6 | 206_rocas_escaneadas.js, 208_portal_de_las_leyendas.js, 210_mas_leyendas.js, 214_graficos_2.js, 217_graficos_3.js, 436_graficos_q.js |
+| `int2Enter` | 6 | 210_mas_leyendas.js, 240_minotauro_y_portales.js, 253_desbloqueos_heroe.js, 254_catabasis.js, 336_umbrales.js, 545_cuevas.js |
 | `startGame` | 6 | 219_prueba_de_rendimiento.js, 227_vuelo_de_entrada.js, 491_interfaz_que_se_descubre.js, 511_partida_segura.js, 516_dos_ritmos_y_accion.js, 529_la_llegada.js |
-| `legStart` | 6 | 237_diomedes.js, 240_minotauro_y_portales.js, 253_desbloqueos_heroe.js, 254_catabasis.js, 280_leyendas_2.js, 290_talos_hefesto.js |
 | `toast` | 5 | 128_gestos.js, 173_arreglos_video.js, 200_el_mensajero.js, 226_momentos.js, 529_la_llegada.js |
 | `chunked` | 5 | 155_vegetacion.js, 182_relieves_y_detalle.js, 183_ropa_y_figura.js, 215_arboles_polyhaven.js |
 | `pdRender` | 5 | 169_curriculo.js, 180_aula_y_grupo.js, 343_jugabilidad_11.js, 428_clase_docente.js, 510_episodio_50_minutos.js |
-| `jump` | 5 | 174_movimiento_dinamico.js, 253_desbloqueos_heroe.js, 337_game_feel_6.js, 523_pruebas_estrella.js, 525_objetos_que_abren_caminos.js |
 
-Total: 1093 envolturas sobre 540 funciones.
+Total: 1100 envolturas sobre 542 funciones.

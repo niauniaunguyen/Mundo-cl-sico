@@ -3355,6 +3355,18 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v592 (01/01) — Cuevas: el motor y las cuarenta de Grecia y Roma
+
+- **Motor nuevo `545_cuevas.js`** (prefijo `cva`, `?cva=0` lo quita). Una cueva es una «habitación» de 204 (`room:'cva_<id>'`) en su sitio lejano: se construye al entrar (20-140 ms), 336 apaga la ciudad, y al salir se borra entera (`cvaLibera`). Mientras está dentro cambia `floorAt`, `resolve`, `isFree`, `drawMini` y `updateSky` y luego los devuelve. Sin cueva abierta, el gancho por imagen sale en la primera línea.
+- Cómo se escribe una: salas `N`, galerías `T`, laberintos con semilla `red`, piezas `P`, hallazgos `O`, criaturas `B`, puertas de piedra con pregunta u ofrenda `G`, leyendas `ley`, ensayo `ens`, sueño `sue`. La ayuda completa está en la cabecera del módulo. `cvaCheck(id)` comprueba que se llega andando a todo.
+- **Los datos van por modo (`CVA.A[modo]`)**: el modo se elige después de leer los módulos; un `if(MODE===…)` al cargar siempre ve «atenas».
+- **`546` (Grecia, 20) y `547` (Roma, 20).** Cada una dice si sus salas son reales, conocidas en parte o inventadas (`r`), qué se sabe hoy (`sabe`) y de dónde sale (`fu`). De las reales hay medidas y salas, no el contorno exacto: lo dice la ficha.
+- Las leyendas que viven en una cueva pasan dentro (`cvaMudaPortales` quita su portal de fuera; los premios las siguen contando): león, hidra, aves, Cerbero, catábasis, Equidna, Polifemo… y en Roma Caco, Cerbero, catábasis, Gerión y Escila. Se vuelve a la cueva, no a la calle.
+- Ensayo: `LEG.ensayo`, ocho orbes con una criatura a elegir, despacio o en serio; no se apunta.
+- Lámpara con aceite, hilo de Ariadna, plano que se dibuja (M), cuaderno de cuevas. Dentro no saltan incidentes de la ciudad (538) ni el consejo del pedagogo (092).
+- El Lupercal de 204 ya no es una sala suelta: su puerta lleva a la cueva nueva (`puerta:'lup'`).
+- Comprobado: las 40 con `cvaCheck`; por la puerta, en Nemea y el Averno: entrar, objeto, plano, ensayo, leyenda, sueño, vuelta a la cueva y salida. Textos sin traducir (545-547).
+
 ## v591 (01/01) — Prepirrón, el que fue andando a la India (modo Atenas)
 - **Módulo nuevo `544_prepirron.js`** (prefijo `ppr`, `?ppr=0` lo quita). Personaje inventado y cómico junto al Altar de los Doce Dioses, con su cerda Galene. Guiño a Pirrón: en el 386 no han nacido ni él ni Alejandro, así que no los nombra (solo la nota de fuentes) y llama a los ascetas «gimnosocratitos».
 - **Cinco misiones** (`PPR_L`, motor de 303 con `mode:'prepirron'`: no salen en el tablón) que dan +20 de afinidad cada una: el cuenco vacío, montar, disparar y no mentir, el arte de no hacer nada, el elefante repartido, la conferencia del que no asegura nada. Entra en la ficha de amistades (`FRIENDS.prepirron`, `misiones:1`; `friendMenu` lo manda a `pprMenu`).

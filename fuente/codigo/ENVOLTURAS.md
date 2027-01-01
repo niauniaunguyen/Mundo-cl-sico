@@ -7,7 +7,7 @@ Esta tabla dice, para cada función ampliada, dónde nace y qué módulos la amp
 Al llamar a la función se ejecuta primero la última capa, que llama a la anterior, y así hasta la original.
 `herramientas/pruebas/comprobar.js` falla si una capa apunta a algo que no es una función, y avisa si una capa no llama a la anterior.
 
-562 funciones ampliadas, 1188 capas.
+564 funciones ampliadas, 1195 capas.
 
 | Función | Nace en | Capas | Ampliada en |
 |---|---|---:|---|
@@ -31,12 +31,13 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `bpKind` | `184_personajes_blender.js` | 8 | `196`:16 · `196`:41 · `196`:69 · `218`:11 · `233`:87 · `308`:41 · `322`:14 · `339`:84 |
 | `placeCamera` | `040_caballo.js` | 8 | `227`:117 · `337`:153 · `338`:43 · `414`:121 · `439`:145 · `440`:98 · `502`:67 · `523`:234 |
 | `readSign` | `015_dialogo.js` | 8 | `190`:53 · `192`:57 · `202`:62 · `492`:32 · `493`:29 · `494`:80 · `495`:82 · `497`:111 |
+| `int2Room` | `204_puertas_a_interiores.js` | 7 | `206`:52 · `208`:27 · `210`:39 · `214`:29 · `217`:86 · `436`:40 · `545`:340 |
 | `interact` | `042_entrada.js` | 7 | `127`:138 · `168`:44 · `175`:64 · `248`:18 · `271`:20 · `338`:40 · `497`:110 |
+| `legStart` | `210_mas_leyendas.js` | 7 | `237`:92 · `240`:58 · `253`:32 · `254`:121 · `280`:195 · `290`:111 · `545`:368 |
 | `eduEntries` | `099_para_aprender_y_ensenar.js` | 6 | `100`:134 · `101`:71 · `102`:27 · `105`:504 · `106`:197 · `335`:183 |
 | `fareOf` | `016_viajes_en_barco.js` | 6 | `052`:509 · `090`:103 · `091`:52 · `097`:70 · `202`:60 · `235`:103 |
 | `gfTick` | `062_game_feel.js` | 6 | `000`:18 · `264`:115 · `274`:112 · `276`:137 · `280`:265 · `281`:76 |
-| `int2Room` | `204_puertas_a_interiores.js` | 6 | `206`:52 · `208`:27 · `210`:39 · `214`:29 · `217`:86 · `436`:40 |
-| `legStart` | `210_mas_leyendas.js` | 6 | `237`:92 · `240`:58 · `253`:32 · `254`:121 · `280`:195 · `290`:111 |
+| `int2Enter` | `204_puertas_a_interiores.js` | 6 | `210`:19 · `240`:34 · `253`:58 · `254`:136 · `336`:94 · `545`:341 |
 | `pdData` | `162_panel_docente.js` | 6 | `166`:46 · `169`:21 · `180`:28 · `343`:184 · `428`:104 · `510`:138 |
 | `startGame` | `899_empezar_y_carga.js` | 6 | `219`:231 · `227`:156 · `491`:51 · `511`:40 · `516`:34 · `529`:109 |
 | `toast` | `014_hud.js` | 6 | `120`:132 · `128`:68 · `173`:8 · `200`:37 · `226`:113 · `529`:102 |
@@ -45,8 +46,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `chunked` | `005_modelos_de_blender.js` | 5 | `155`:21 · `182`:51 · `182`:97 · `183`:58 · `215`:13 |
 | `drawCompass` | `014_hud.js` | 5 | `218`:27 · `225`:219 · `226`:110 · `361`:18 · `371`:16 |
 | `hogarAct` | `052_las_nueve_musas_mnemosine_y.js` | 5 | `252`:86 · `257`:120 · `271`:49 · `327`:17 · `328`:33 |
-| `int2Enter` | `204_puertas_a_interiores.js` | 5 | `210`:19 · `240`:34 · `253`:58 · `254`:136 · `336`:94 |
-| `jmDlg` | `211_jugar_mas.js` | 5 | `335`:104 · `520`:30 · `521`:138 · `525`:196 · `538`:182 |
+| `jmDlg` | `211_jugar_mas.js` | 5 | `335`:104 · `520`:30 · `521`:138 · `525`:196 · `538`:183 |
 | `jump` | `042_entrada.js` | 5 | `174`:35 · `253`:43 · `337`:33 · `523`:233 · `525`:193 |
 | `legWin` | `210_mas_leyendas.js` | 5 | `240`:71 · `253`:49 · `254`:127 · `280`:202 · `290`:93 |
 | `pdRender` | `162_panel_docente.js` | 5 | `169`:23 · `180`:29 · `343`:185 · `428`:108 · `510`:141 |
@@ -58,11 +58,12 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `bpTick` | `184_personajes_blender.js` | 4 | `214`:119 · `217`:33 · `370`:53 · `405`:11 |
 | `buildTerrain` | `006_murallas_circuito_de_temistocles_reconstruido.js` | 4 | `161`:33 · `273`:55 · `274`:35 · `900`:388 |
 | `chooseMode` | `900_creta_y_arranque.js` | 4 | `147`:61 · `225`:221 · `232`:17 · `243`:17 |
-| `closeDialog` | `015_dialogo.js` | 4 | `080`:145 · `322`:34 · `335`:186 · `538`:183 |
+| `closeDialog` | `015_dialogo.js` | 4 | `080`:145 · `322`:34 · `335`:186 · `538`:184 |
 | `epiEnd` | `038_esferas_de_sueno.js` | 4 | `331`:33 · `332`:133 · `334`:176 · `542`:48 |
 | `findFocus` | `042_entrada.js` | 4 | `218`:25 · `248`:16 · `338`:30 · `497`:106 |
 | `frame` | `043_bucle.js` | 4 | `219`:9 · `359`:22 · `396`:18 · `537`:36 |
 | `hbRender` | `087_la_barra_de_objetos_como.js` | 4 | `091`:57 · `097`:66 · `225`:217 · `450`:5 |
+| `int2Leave` | `204_puertas_a_interiores.js` | 4 | `254`:138 · `290`:94 · `336`:95 · `545`:358 |
 | `islandBase` | `011_construccion_del_mundo.js` | 4 | `188`:29 · `282`:25 · `283`:13 · `460`:14 |
 | `legHurt` | `210_mas_leyendas.js` | 4 | `253`:30 · `254`:123 · `280`:209 · `290`:110 |
 | `makePerson` | `009_personas.js` | 4 | `116`:318 · `184`:12 · `186`:81 · `341`:97 |
@@ -96,7 +97,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `hbBolsa` | `087_la_barra_de_objetos_como.js` | 3 | `097`:80 · `525`:61 · `526`:180 |
 | `heldModel` | `201_objeto_en_la_mano.js` | 3 | `205`:164 · `349`:60 · `524`:108 |
 | `honParts` | `158_honra.js` | 3 | `276`:32 · `280`:247 · `281`:65 |
-| `int2Leave` | `204_puertas_a_interiores.js` | 3 | `254`:138 · `290`:94 · `336`:95 |
 | `isFree` | `013_destinos_nuevos_grecia_italia_hispania.js` | 3 | `341`:201 · `481`:65 · `514`:47 |
 | `jpBuild2` | `324_inscripciones_y_atletismo.js` | 3 | `332`:178 · `334`:188 · `343`:205 |
 | `leyTick` | `208_portal_de_las_leyendas.js` | 3 | `210`:103 · `237`:74 · `280`:225 |
@@ -172,6 +172,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `mg6Build` | `341_optimizacion_6.js` | 2 | `383`:67 · `393`:33 |
 | `moBeacon` | `226_momentos.js` | 2 | `235`:60 · `439`:64 |
 | `momento` | `226_momentos.js` | 2 | `235`:61 · `337`:121 |
+| `mtPathAsk` | `092_ayuda_sin_llevar_de_la.js` | 2 | `514`:257 · `545`:386 |
 | `natAct` | `093_la_naturaleza_entre_las_ciudades.js` | 2 | `093`:227 · `097`:89 |
 | `natNote` | `326_naturalista.js` | 2 | `334`:175 · `337`:133 |
 | `natSetup` | `093_la_naturaleza_entre_las_ciudades.js` | 2 | `093`:228 · `900`:347 |
@@ -367,6 +368,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `gsApply` | `128_gestos.js` | 1 | `128`:108 |
 | `gsSet` | `128_gestos.js` | 1 | `128`:106 |
 | `hbAddCnt` | `097_el_zurron_y_los_objetos.js` | 1 | `338`:35 |
+| `hbNearWater` | `087_la_barra_de_objetos_como.js` | 1 | `545`:389 |
 | `hbUse` | `087_la_barra_de_objetos_como.js` | 1 | `524`:237 |
 | `hdAct` | `084_el_hades_griego.js` | 1 | `097`:96 |
 | `hdSetup` | `084_el_hades_griego.js` | 1 | `900`:341 |
@@ -439,7 +441,6 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `msgBtn` | `200_el_mensajero.js` | 1 | `225`:218 |
 | `msgPush` | `200_el_mensajero.js` | 1 | `500`:41 |
 | `mtGoal` | `092_ayuda_sin_llevar_de_la.js` | 1 | `530`:77 |
-| `mtPathAsk` | `092_ayuda_sin_llevar_de_la.js` | 1 | `514`:257 |
 | `mtSetup` | `092_ayuda_sin_llevar_de_la.js` | 1 | `900`:346 |
 | `natSpring` | `093_la_naturaleza_entre_las_ciudades.js` | 1 | `102`:84 |
 | `nbD` | `364_niebla_ajustable.js` | 1 | `386`:16 |
@@ -478,6 +479,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `popSetup` | `100_paredes_solidas_en_todos_los.js` | 1 | `900`:350 |
 | `poseDream` | `037_la_escuela_de_atenas_de.js` | 1 | `900`:402 |
 | `pplK` | `294_vuelo_ligero.js` | 1 | `309`:64 |
+| `premAll` | `252_premios_leyendas.js` | 1 | `545`:387 |
 | `prjList` | `262_parejas_de_repaso.js` | 1 | `266`:111 |
 | `prjTalk` | `262_parejas_de_repaso.js` | 1 | `271`:103 |
 | `procOff` | `194_procesiones.js` | 1 | `542`:45 |
@@ -550,7 +552,7 @@ Al llamar a la función se ejecuta primero la última capa, que llama a la anter
 | `visSwitch` | `384_visibilidad_recordada.js` | 1 | `391`:30 |
 | `vjdEvent` | `498_viajes_con_decisiones.js` | 1 | `501`:177 |
 | `vmFrum` | `081_vida_y_muerte.js` | 1 | `083`:80 |
-| `vmS` | `081_vida_y_muerte.js` | 1 | `538`:181 |
+| `vmS` | `081_vida_y_muerte.js` | 1 | `538`:182 |
 | `vmSetup` | `081_vida_y_muerte.js` | 1 | `900`:362 |
 | `vocSetup` | `078_vocabulario.js` | 1 | `900`:363 |
 | `vsbAsk` | `437_pompeya_en_italia.js` | 1 | `539`:49 |

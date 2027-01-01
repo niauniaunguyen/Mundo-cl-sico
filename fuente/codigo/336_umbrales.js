@@ -82,13 +82,13 @@ function umSleep(){if(UM.hib||!INT2.in)return;const t0=performance.now(),R=INT2.
   UM.hib={out,R,t:performance.now()};UM.stats={fuera:out.length,dentro:kept.length,formas:ng,texturas:nt,ms:Math.round(performance.now()-t0)};}
 function umWake(){const H=UM.hib;if(!H)return;UM.hib=null;const t0=performance.now();let n=0;for(const c of H.out){if(c.parent||c.userData.retirado)continue;/* (v588) la multitud que se retiró mientras tanto */c.parent=scene;scene.children.push(c);n++;}
   try{if(typeof CULL!=='undefined'&&CULL)CULL.jump=true;}catch(e){}UM.stats=Object.assign(UM.stats||{},{vueltos:n,msWake:Math.round(performance.now()-t0)});}
-slowTick(()=>{if(!UM.hib)return;const R=UM.hib.R;if(!INT2.in||INT2.in.R!==R||Math.hypot(player.x-R.X,player.z-R.Z)>600)umWake();},500,'umbral-guarda');
+slowTick(()=>{if(!UM.hib||UM.pausa)return;/* (545) de una cueva a su leyenda y vuelta, la ciudad sigue dormida */const R=UM.hib.R;if(!INT2.in||INT2.in.R!==R||Math.hypot(player.x-R.X,player.z-R.Z)>600)umWake();},500,'umbral-guarda');
 // ---- el nuevo fundido de 204: misma firma, mismas tareas al final
 {const old=int2Fade;int2Fade=function(txt,fn){if(!umOn())return old.apply(this,arguments);
   ui='voyage';try{if(MOUNT.riding)dismount();if(MOUNT.g){MOUNT.g.visible=false;MOUNT.st='away';}FLY.on=false;}catch(e){}
   const dir=UM.dir,kind=umKind(UM.o),red=!!GF.reduced,d=umShow(kind,dir,txt);sfxUmbral(red?'cueva':kind,dir);
   let done=false,opened=false;const finish=()=>{if(done)return;done=true;d.classList.add('out');setTimeout(()=>{d.remove();ui='play';INT2.busy=false;UM.skip=null;},560);};
-  const doSwap=()=>{try{if(dir==='out')umWake();fn();player.feet=floorAt(player.x,player.z);player.camY=player.feet+player.eye;player.vy=0;player.pitch=0;curZone=null;hudKey='';if(dir==='in')umSleep();}catch(e){console.warn('umbral',e);}};
+  const doSwap=()=>{try{if(dir==='out'&&!UM.pausa)umWake();fn();player.feet=floorAt(player.x,player.z);player.camY=player.feet+player.eye;player.vy=0;player.pitch=0;curZone=null;hudKey='';if(dir==='in')umSleep();}catch(e){console.warn('umbral',e);}};
   UM.skip=()=>{if(!opened)return;finish();};d.addEventListener('click',()=>UM.skip&&UM.skip());
   setTimeout(()=>{doSwap();opened=true;if(red){setTimeout(finish,250);return;}d.classList.add('open');setTimeout(()=>{d.classList.add('go');setTimeout(finish,850);},1050);},320);};}
 {const f=int2Enter;int2Enter=function(o){if(!(INT2.busy||INT2.in)){UM.o=o;UM.dir='in';}return f.apply(this,arguments);};}
