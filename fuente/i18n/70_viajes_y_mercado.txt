@@ -1,0 +1,1752 @@
+# Viajes con decisiones, mercado, teatro, banquete, juicios y acertijos (498, 332).
+Por tierra
+Per terra
+By land
+
+Por mar
+Per mar
+By sea
+
+<p><b>¿Cuándo sales?</b></p><p>
+<p><b>Quan surts?</b></p><p>
+<p><b>When do you leave?</b></p><p>
+
+El arriero mira el cielo: «Si llueve, los caminos de tierra se vuelven barro y los ríos crecen».
+El traginer mira el cel: «Si plou, els camins de terra es tornen fang i els rius creixen».
+The muleteer looks at the sky: “If it rains, dirt roads turn to mud and the rivers rise.”
+
+El patrón mira el cielo: «El viento está cambiando. Puedo zarpar ya, o esperar a mañana temprano».
+El patró mira el cel: «El vent està canviant. Puc salpar ja, o esperar demà d'hora».
+The skipper looks at the sky: “The wind is changing. I can sail now, or wait until early tomorrow.”
+
+Las calzadas romanas están empedradas, pero los caminos secundarios y los vados no.
+Les calçades romanes estan empedrades, però els camins secundaris i els guals no.
+Roman highways are paved, but side roads and fords are not.
+
+En Grecia casi todos los caminos son de tierra; con lluvia, los carros se atascan.
+A Grècia gairebé tots els camins són de terra; amb pluja, els carros s'encallen.
+In Greece almost all roads are dirt; when it rains, carts get stuck.
+
+Se navega de primavera a otoño; en invierno el mar está «cerrado» y casi nadie zarpa. Aun así, en primavera hay temporales.
+Es navega de primavera a tardor; a l'hivern el mar està «tancat» i gairebé ningú no salpa. Tot i així, a la primavera hi ha temporals.
+People sail from spring to autumn; in winter the sea is “closed” and hardly anyone sets out. Even so, there are storms in spring.
+
+Hesíodo ya aconsejaba navegar solo en buena estación (Trabajos y días 663-665), y siempre de día y cerca de la costa.
+Hesíode ja aconsellava navegar només a la bona estació (Treballs i dies 663-665), i sempre de dia i prop de la costa.
+Hesiod already advised sailing only in the good season (Works and Days 663-665), and always by day and close to shore.
+
+Salir ya
+Sortir ja
+Leave now
+
+Esperar a que mejore el tiempo (medio día)
+Esperar que millori el temps (mig dia)
+Wait for better weather (half a day)
+
+<span style="opacity:.75">Viajar sin preparar</span>
+<span style="opacity:.75">Viatjar sense preparar</span>
+<span style="opacity:.75">Travel unprepared</span>
+
+" · sin preparar"
+" · sense preparar"
+" · unprepared"
+
+<p><b>¿Qué llevas?</b> Solo te cabe una cosa más en el hatillo.</p>
+<p><b>Què portes?</b> Només et cap una cosa més al farcell.</p>
+<p><b>What do you take?</b> There's room for only one more thing in your bundle.</p>
+
+"Provisiones para el camino · "
+"Provisions per al camí · "
+"Provisions for the road · "
+
+"Un regalo para quien te acoja · "
+"Un regal per a qui t'aculli · "
+"A gift for your host · "
+
+entre huéspedes se intercambiaban regalos: así se sellaba el hospitium
+entre hostes s'intercanviaven regals: així se segellava l'hospitium
+guest and host exchanged gifts: that is how hospitium was sealed
+
+el regalo al huésped, el xénion, sellaba la amistad entre extranjeros
+el regal a l'hoste, el xénion, segellava l'amistat entre estrangers
+the guest-gift, the xénion, sealed friendship between strangers
+
+"Una carta de recomendación de "
+"Una carta de recomanació de "
+"A letter of introduction from "
+
+" <span class=\"sub\">(tu anfitrión; "
+" <span class=\"sub\">(el teu amfitrió; "
+" <span class=\"sub\">(your host; "
+
+Cicerón dedicó un libro entero de sus cartas a recomendar amigos (Cartas a los familiares XIII)
+Ciceró va dedicar un llibre sencer de les seves cartes a recomanar amics (Cartes als familiars XIII)
+Cicero devoted a whole book of his letters to recommending friends (Letters to Friends XIII)
+
+los extranjeros viajaban con cartas de sus huéspedes para ser bien recibidos
+els estrangers viatjaven amb cartes dels seus hostes per ser ben rebuts
+strangers travelled with letters from their guest-friends so as to be well received
+
+<span style="opacity:.6">Una carta de recomendación (necesitas un anfitrión: consíguelo con tu paisano)</span>
+<span style="opacity:.6">Una carta de recomanació (necessites un amfitrió: aconsegueix-lo amb el teu paisà)</span>
+<span style="opacity:.6">A letter of introduction (you need a host: get one through your fellow countryman)</span>
+
+Nada más
+Res més
+Nothing else
+
+<p><b>¿Con quién viajas?</b></p><p class="sub">
+<p><b>Amb qui viatges?</b></p><p class="sub">
+<p><b>Who do you travel with?</b></p><p class="sub">
+
+Los viajeros se juntaban en caravanas de mercaderes y arrieros: más lento, pero nadie se atreve con un grupo grande.
+Els viatgers s'ajuntaven en caravanes de mercaders i traginers: més lent, però ningú no s'atreveix amb un grup gran.
+Travellers joined caravans of merchants and muleteers: slower, but nobody dares attack a large group.
+
+Desde que Pompeyo limpió el mar de piratas (67 a.C.) se navega mucho más seguro, pero los barcos pequeños siguen yendo de puerto en puerto.
+Des que Pompeu va netejar el mar de pirates (67 a.C.) es navega molt més segur, però els vaixells petits continuen anant de port en port.
+Since Pompey cleared the sea of pirates (67 BC) sailing is much safer, but small boats still go from port to port.
+
+En el Egeo de este siglo sigue habiendo piratas: los mercantes grandes navegan juntos y con marineros armados.
+A l'Egeu d'aquest segle encara hi ha pirates: els mercants grans naveguen junts i amb mariners armats.
+There are still pirates in the Aegean this century: large merchantmen sail together with armed sailors.
+
+Solo, a tu paso
+Sol, al teu pas
+Alone, at your own pace
+
+En un barco pequeño, el primero que sale
+En un vaixell petit, el primer que surt
+In a small boat, the first one leaving
+
+Con una caravana (más lento)
+Amb una caravana (més lent)
+With a caravan (slower)
+
+En una nave mercante grande con otras (más lento)
+En una nau mercant gran amb d'altres (més lent)
+On a large merchantman with others (slower)
+
+Preparar el viaje
+Preparar el viatge
+Prepare the journey
+
+antes de ponerte en camino
+abans de posar-te en camí
+before setting out
+
+antes de zarpar
+abans de salpar
+before setting sail
+
+No tienes bastante para eso: viajas sin ello.
+No en tens prou per a això: viatges sense.
+You can't afford that: you travel without it.
+
+Como esperaste medio día, el temporal pasa antes de zarpar. Sales con el mar en calma y el patrón te mira con respeto: «Tú sabes de mar».
+Com que has esperat mig dia, el temporal passa abans de salpar. Surts amb el mar en calma i el patró et mira amb respecte: «Tu en saps, de mar».
+Because you waited half a day, the storm passes before you sail. You leave on a calm sea and the skipper looks at you with respect: “You know the sea.”
+
+A medio camino se levanta un viento del norte y el barco empieza a cabecear. El patrón propone refugiarse en una cala.
+A mig camí s'aixeca un vent del nord i el vaixell comença a capcinejar. El patró proposa refugiar-se en una cala.
+Halfway there a north wind gets up and the boat begins to pitch. The skipper suggests sheltering in a cove.
+
+Refugiarse en la cala (llegas más tarde)
+Refugiar-se a la cala (arribes més tard)
+Shelter in the cove (you arrive later)
+
+Pasáis la noche anclados en una cala. Al amanecer, el mar está en calma. Más vale llegar tarde que no llegar.
+Passeu la nit ancorats en una cala. A l'alba, el mar està en calma. Val més arribar tard que no arribar.
+You spend the night anchored in a cove. At dawn the sea is calm. Better late than never.
+
+Seguir adelante
+Seguir endavant
+Press on
+
+Llegáis empapados y mareados; las olas se llevan tus provisiones por la borda. Por suerte, nada más.
+Arribeu xops i marejats; les onades s'enduen les teves provisions per la borda. Per sort, res més.
+You arrive soaked and seasick; the waves sweep your provisions overboard. Luckily, nothing else.
+
+"Llegáis empapados; para aligerar el barco se tira carga al mar y te toca pagar tu parte: "
+"Arribeu xops; per alleugerir el vaixell es llença càrrega al mar i et toca pagar la teva part: "
+"You arrive soaked; cargo was thrown overboard to lighten the ship and you must pay your share: "
+
+Una nave sospechosa
+Una nau sospitosa
+A suspicious ship
+
+Una nave sin carga os sigue un rato, pero al ver que vais varios mercantes juntos, se aleja. Navegar en grupo era la mejor protección.
+Una nau sense càrrega us segueix una estona, però en veure que aneu uns quants mercants junts, s'allunya. Navegar en grup era la millor protecció.
+A ship with no cargo follows you for a while, but seeing several merchantmen together, it moves off. Sailing in a group was the best protection.
+
+Una nave ligera, sin carga, se acerca demasiado. El patrón recuerda que, aunque ya no hay grandes flotas piratas, algún ladrón de mar queda.
+Una nau lleugera, sense càrrega, s'acosta massa. El patró recorda que, tot i que ja no hi ha grans flotes pirates, algun lladre de mar en queda.
+A light ship with no cargo comes too close. The skipper recalls that, although the great pirate fleets are gone, a few sea robbers remain.
+
+Una nave ligera y rápida, sin carga, se acerca. El patrón palidece: piratas, seguramente de alguna isla.
+Una nau lleugera i ràpida, sense càrrega, s'acosta. El patró empal·lideix: pirates, segurament d'alguna illa.
+A light, fast ship with no cargo approaches. The skipper turns pale: pirates, probably from some island.
+
+Arrimarse a la costa y entrar en el puerto más cercano
+Arrambar-se a la costa i entrar al port més proper
+Hug the coast and make for the nearest port
+
+Os refugiáis bajo la protección de un puerto. La nave pasa de largo. Llegas tarde, pero con todo.
+Us refugieu sota la protecció d'un port. La nau passa de llarg. Arribes tard, però amb tot.
+You take shelter in a port. The ship passes by. You arrive late, but with everything you own.
+
+Ofrecerles algo para que os dejen en paz
+Oferir-los alguna cosa perquè us deixin en pau
+Offer them something to leave you alone
+
+"Pagáis "
+"Pagueu "
+"You pay "
+
+" y la nave se va. Un precio por llegar tranquilo; muchos viajeros hacían lo mismo."
+" i la nau se'n va. Un preu per arribar tranquil; molts viatgers feien el mateix."
+" and the ship leaves. The price of arriving in peace; many travellers did the same."
+
+Calma chicha
+Calma blanca
+Dead calm
+
+El viento se para dos días enteros. Mientras los demás pasan hambre, tú compartes tus provisiones: ahora todo el barco te conoce.
+El vent s'atura dos dies sencers. Mentre els altres passen gana, tu comparteixes les teves provisions: ara tot el vaixell et coneix.
+The wind drops for two whole days. While the others go hungry, you share your provisions: now the whole ship knows you.
+
+El viento se para por completo y el barco no avanza. Se acaba la comida y el patrón vende pan a precio de oro.
+El vent s'atura del tot i el vaixell no avança. S'acaba el menjar i el patró ven pa a preu d'or.
+The wind dies completely and the ship stands still. The food runs out and the skipper sells bread at the price of gold.
+
+Comprar pan caro (
+Comprar pa car (
+Buy expensive bread (
+
+" por un pan duro. Al tercer día vuelve el viento."
+" per un pa dur. Al tercer dia torna el vent."
+" for a stale loaf. On the third day the wind returns."
+
+Ayunar y esperar
+Dejunar i esperar
+Go hungry and wait
+
+Pasas hambre, pero llegas sin gastar. Los marineros te dan un trago de vino aguado por aguantar sin quejarte.
+Passes gana, però arribes sense gastar. Els mariners et donen un glop de vi aigualit per aguantar sense queixar-te.
+You go hungry, but arrive without spending. The sailors give you a swig of watered wine for bearing it without complaint.
+
+El río ha crecido
+El riu ha crescut
+The river has risen
+
+Como esperaste a que pasara la lluvia, el río ha bajado y el vado se cruza con el agua por las rodillas.
+Com que has esperat que passés la pluja, el riu ha baixat i el gual es travessa amb l'aigua fins als genolls.
+Because you waited for the rain to pass, the river has dropped and you ford it knee-deep.
+
+Ha llovido y el río baja crecido. El vado está cubierto; hay un barquero que cobra por cruzar.
+Ha plogut i el riu baixa crescut. El gual està cobert; hi ha un barquer que cobra per travessar.
+It has rained and the river is high. The ford is under water; a ferryman charges for the crossing.
+
+Pagar al barquero (
+Pagar el barquer (
+Pay the ferryman (
+
+"Cruzas en la barca por "
+"Travesses amb la barca per "
+"You cross in the boat for "
+
+. Los barqueros de los vados hacían su agosto con cada crecida.
+. Els barquers dels guals feien l'agost amb cada crescuda.
+. Ferrymen at the fords did a roaring trade with every flood.
+
+Esperar a que baje
+Esperar que baixi
+Wait for it to go down
+
+Esperas medio día en la orilla con otros viajeros. Al atardecer, el agua baja y cruzáis juntos.
+Esperes mig dia a la riba amb altres viatgers. Al vespre, l'aigua baixa i travesseu junts.
+You wait half a day on the bank with other travellers. At dusk the water drops and you cross together.
+
+Hombres en el paso
+Homes al pas
+Men at the pass
+
+En el paso del monte unos hombres miran la caravana desde las rocas, pero no se acercan: sois demasiados.
+Al pas de la muntanya uns homes miren la caravana des de les roques, però no s'acosten: sou massa.
+At the mountain pass some men watch the caravan from the rocks, but they don't come near: there are too many of you.
+
+En un paso estrecho, unos hombres cortan el camino y piden un «peaje» que nadie ha mandado cobrar.
+En un pas estret, uns homes tallen el camí i demanen un «peatge» que ningú no ha manat cobrar.
+In a narrow pass, some men block the road and demand a “toll” nobody has authorised.
+
+Pagar para pasar
+Pagar per passar
+Pay to pass
+
+. Lo cuentas en la siguiente posada y te dicen que pasa a menudo.
+. Ho expliques a la fonda següent i et diuen que passa sovint.
+. You mention it at the next inn and they tell you it happens often.
+
+Dar la vuelta y tomar el camino largo
+Fer la volta i agafar el camí llarg
+Turn back and take the long way
+
+Rodeas el monte por el camino del valle. Más largo, pero tranquilo.
+Voreges la muntanya pel camí de la vall. Més llarg, però tranquil.
+You go round the mountain by the valley road. Longer, but peaceful.
+
+La posada
+La fonda
+The inn
+
+En la posada enseñas la carta de tu anfitrión. El posadero lo conoce: te da la mejor cama y no te cobra.
+A la fonda ensenyes la carta del teu amfitrió. El fondista el coneix: et dona el millor llit i no et cobra.
+At the inn you show your host's letter. The innkeeper knows him: he gives you the best bed and charges nothing.
+
+Al caer la noche llegas a una posada junto a la calzada. Tiene mala fama: chinches, vino aguado y un posadero que cobra de más.
+Al vespre arribes a una fonda al costat de la calçada. Té mala fama: xinxes, vi aigualit i un fondista que cobra de més.
+At nightfall you reach an inn beside the highway. It has a bad name: bedbugs, watered wine and an innkeeper who overcharges.
+
+Al caer la noche llegas a una posada del camino. El dueño cobra caro y la cama es un jergón de paja.
+Al vespre arribes a una fonda del camí. L'amo cobra car i el llit és una màrfega de palla.
+At nightfall you reach a roadside inn. The owner charges a lot and the bed is a straw mattress.
+
+Pagar y dormir bajo techo (
+Pagar i dormir sota sostre (
+Pay and sleep indoors (
+
+. Duermes mal, pero seco.
+. Dorms malament, però sec.
+. You sleep badly, but dry.
+
+Dormir al raso, envuelto en el manto
+Dormir al ras, embolicat amb el mantell
+Sleep in the open, wrapped in your cloak
+
+Duermes bajo las estrellas, junto al fuego de unos arrieros que te cuentan historias del camino.
+Dorms sota les estrelles, vora el foc d'uns traginers que t'expliquen històries del camí.
+You sleep under the stars, by the fire of some muleteers who tell you stories of the road.
+
+"<p class=\"sub\">Al llegar, entregas tu regalo a quien te acoge: "
+"<p class=\"sub\">En arribar, dones el teu regal a qui t'acull: "
+"<p class=\"sub\">On arrival you give your gift to your host: "
+
+el hospitium queda sellado
+l'hospitium queda segellat
+hospitium is sealed
+
+la xenía queda sellada
+la xenía queda segellada
+xenía is sealed
+
+" · resuelto por la preparación"
+" · resolt per la preparació"
+" · settled by your preparation"
+
+Has preparado bien el viaje
+Has preparat bé el viatge
+You prepared the journey well
+
+Un buen huésped
+Un bon hoste
+A good guest
+
+Si hubieras esperado medio día antes de zarpar, te lo habrías ahorrado.
+Si haguessis esperat mig dia abans de salpar, t'ho hauries estalviat.
+Had you waited half a day before sailing, you'd have been spared this.
+
+Navegar con otras naves mercantes te habría protegido.
+Navegar amb altres naus mercants t'hauria protegit.
+Sailing with other merchantmen would have protected you.
+
+Con provisiones no dependerías del pan del patrón.
+Amb provisions no dependries del pa del patró.
+With provisions you wouldn't depend on the skipper's bread.
+
+Esperar a que pasara la lluvia antes de salir te lo habría ahorrado.
+Esperar que passés la pluja abans de sortir t'ho hauria estalviat.
+Waiting for the rain to pass before leaving would have spared you this.
+
+Con una caravana nadie se habría atrevido.
+Amb una caravana ningú no s'hauria atrevit.
+With a caravan nobody would have dared.
+
+Una carta de tu anfitrión abre muchas puertas.
+Una carta del teu amfitrió obre moltes portes.
+A letter from your host opens many doors.
+
+<span class="label">Preparar los viajes</span><br>
+<span class="label">Preparar els viatges</span><br>
+<span class="label">Prepare journeys</span><br>
+
+Desactivado: viajarás sin preparar.
+Desactivat: viatjaràs sense preparar.
+Off: you'll travel unprepared.
+
+Activado: antes de cada viaje decidirás cuándo salir, qué llevar y con quién ir.
+Activat: abans de cada viatge decidiràs quan sortir, què portar i amb qui anar.
+On: before each journey you'll decide when to leave, what to take and who to go with.
+
+"Preparar los viajes: "
+"Preparar els viatges: "
+"Prepare journeys: "
+
+Es orgulloso: no le gusta que le regateen mucho.
+És orgullós: no li agrada que li regategin gaire.
+He is proud: he doesn't like too much haggling.
+
+Sonríe demasiado y su balanza se inclina antes de poner nada encima.
+Somriu massa i la seva balança s'inclina abans de posar-hi res.
+He smiles too much and his scales tip before anything is put on them.
+
+Es amable y tiene ganas de charlar.
+És amable i té ganes de xerrar.
+He is friendly and keen to chat.
+
+<p>«Hoy ya no te vendo nada más. Vuelve mañana.»</p>
+<p>«Avui ja no et venc res més. Torna demà.»</p>
+<p>“I won't sell you anything else today. Come back tomorrow.”</p>
+
+En Roma los ediles vigilan los mercados y guardan los pesos y medidas oficiales.
+A Roma els edils vigilen els mercats i guarden els pesos i mesures oficials.
+In Rome the aediles watch over the markets and keep the official weights and measures.
+
+En Atenas hay inspectores del mercado (agoránomos) y de las medidas (metrónomos) elegidos por sorteo (Aristóteles, Constitución de los atenienses 51).
+A Atenes hi ha inspectors del mercat (agorànoms) i de les mesures (metrònoms) elegits per sorteig (Aristòtil, Constitució dels atenesos 51).
+In Athens there are market inspectors (agoranomoi) and inspectors of measures (metronomoi) chosen by lot (Aristotle, Constitution of the Athenians 51).
+
+Pagar lo que pide (
+Pagar el que demana (
+Pay what he asks (
+
+"Ofrecer "
+"Oferir "
+"Offer "
+
+Pedir que vuelva a pesar
+Demanar que torni a pesar
+Ask him to weigh it again
+
+Has visto la trampa
+Has vist el parany
+You spotted the trick
+
+<p>Le señalas la balanza. Se pone rojo, la endereza y dice que «se le había movido sola». Baja el precio.</p><p class="muted">
+<p>Li assenyales la balança. Es posa vermell, la redreça i diu que «se li havia mogut sola». Abaixa el preu.</p><p class="muted">
+<p>You point at the scales. He goes red, straightens them and says they “moved by themselves”. He lowers the price.</p><p class="muted">
+
+. Pide <b>
+. Demana <b>
+. He asks for <b>
+
+" Paciencia: "
+" Paciència: "
+" Patience: "
+
+"<span class=\"label\">Buen regateo</span><br>Te ahorras "
+"<span class=\"label\">Bon regateig</span><br>T'estalvies "
+"<span class=\"label\">Well haggled</span><br>You save "
+
+<p>«¡Basta! Con esa tacañería no hay trato. Vuelve mañana.»</p>
+<p>«Prou! Amb aquesta gasiveria no hi ha tracte. Torna demà.»</p>
+<p>“Enough! No deal with such stinginess. Come back tomorrow.”</p>
+
+Vaya…
+Vaja…
+Oh dear…
+
+? ¡Me arruinas!» Contraoferta:</p>
+? M'arruïnes!» Contraoferta:</p>
+? You're ruining me!” Counter-offer:</p>
+
+El mercader de ánforas
+El mercader d'àmfores
+The amphora merchant
+
+El alfarero
+El terrissaire
+The potter
+
+Una vasija al azar para tu álbum
+Un vas a l'atzar per al teu àlbum
+A random vase for your album
+
+Te llevas
+T'emportes
+You take away
+
+El vendedor de incienso
+El venedor d'encens
+The incense seller
+
+La vendedora de ofrendas
+La venedora d'ofrenes
+The offerings seller
+
+Un puñado de incienso y una torta de ofrenda (libum)
+Un grapat d'encens i una coca d'ofrena (libum)
+A handful of incense and an offering cake (libum)
+
+Una guirnalda y un pastel de miel para ofrecer (pélanos)
+Una garlanda i un pastís de mel per oferir (pélanos)
+A garland and a honey cake to offer (pélanos)
+
+"<span class=\"label\">Ofrendas</span><br>Llevas "
+"<span class=\"label\">Ofrenes</span><br>Portes "
+"<span class=\"label\">Offerings</span><br>You carry "
+
+. Sirven para los encargos de los dioses y para las fiestas.
+. Serveixen per als encàrrecs dels déus i per a les festes.
+. They are used for the gods' errands and for festivals.
+
+El corego (el ciudadano rico que paga el coro) te pregunta qué conviene presentar este año.
+El corega (el ciutadà ric que paga el cor) et pregunta què convé presentar enguany.
+The choregos (the rich citizen who pays for the chorus) asks you what to stage this year.
+
+Una tragedia nueva de un poeta joven
+Una tragèdia nova d'un poeta jove
+A new tragedy by a young poet
+
+Lo normal: el concurso es de obras nuevas.
+El normal: el concurs és d'obres noves.
+The usual thing: the contest is for new plays.
+
+Una tragedia antigua de Eurípides, que el público adora
+Una tragèdia antiga d'Eurípides, que el públic adora
+An old tragedy by Euripides, whom the audience adores
+
+Buena idea, y muy de este año: en el 386 a.C., por primera vez, los actores trágicos reponen un «drama antiguo» en las Dionisias (lo dicen las listas de vencedores grabadas en piedra, IG II² 2318).
+Bona idea, i molt d'aquest any: el 386 a.C., per primera vegada, els actors tràgics reposen un «drama antic» a les Dionísies (ho diuen les llistes de vencedors gravades en pedra, IG II² 2318).
+Good idea, and very much of this year: in 386 BC, for the first time, the tragic actors revive an “old drama” at the Dionysia (so say the lists of victors carved in stone, IG II² 2318).
+
+Una tragedia con muchos chistes para que la gente se ría
+Una tragèdia amb molts acudits perquè la gent rigui
+A tragedy with lots of jokes to make people laugh
+
+Mala idea: la risa es cosa de la comedia, que compite otro día.
+Mala idea: el riure és cosa de la comèdia, que competeix un altre dia.
+Bad idea: laughter belongs to comedy, which competes on another day.
+
+¿Cómo preparáis al coro?
+Com prepareu el cor?
+How do you prepare the chorus?
+
+Meses de ensayo con un buen maestro de coro, y el corego les paga la comida
+Mesos d'assaig amb un bon mestre de cor, i el corega els paga el menjar
+Months of rehearsal with a good chorus trainer, with the choregos paying for their food
+
+Así se hace: el corego mantiene a los coreutas mientras ensayan.
+Així es fa: el corega manté els coreutes mentre assagen.
+That's how it's done: the choregos supports the chorus members while they rehearse.
+
+Un buen flautista (aulós) y pocos ensayos
+Un bon flautista (aulós) i pocs assajos
+A good aulos player and few rehearsals
+
+La música ayuda, pero un coro que no baila a una se nota.
+La música ajuda, però un cor que no balla alhora es nota.
+Music helps, but a chorus that doesn't dance as one is noticed.
+
+Unos días de ensayo bastan
+Uns dies d'assaig són prou
+A few days' rehearsal is enough
+
+Se nota en la orquesta: el coro se pisa.
+Es nota a l'orquestra: el cor es trepitja.
+It shows in the orchestra: the chorus treads on its own toes.
+
+¿Y las máscaras y los vestidos?
+I les màscares i els vestits?
+And the masks and costumes?
+
+Lujosos: túnicas bordadas y máscaras nuevas
+Luxosos: túniques brodades i màscares noves
+Lavish: embroidered robes and new masks
+
+Los coregos presumían de lo que gastaban: un cliente de Lisias dice que pagó 3.000 dracmas por una tragedia (Lisias 21.1).
+Els coregues presumien del que gastaven: un client de Lísies diu que va pagar 3.000 dracmes per una tragèdia (Lísies 21.1).
+Choregoi boasted of what they spent: a client of Lysias says he paid 3,000 drachmas for a tragedy (Lysias 21.1).
+
+Los del año pasado, remendados
+Els de l'any passat, apedaçats
+Last year's, patched up
+
+Los jueces y el público lo ven.
+Els jutges i el públic ho veuen.
+The judges and the audience notice.
+
+Sencillos pero bien pintados
+Senzills però ben pintats
+Simple but well painted
+
+Correcto, sin más.
+Correcte, sense més.
+Fine, nothing more.
+
+El bailarín de pantomima te pregunta qué mito bailar hoy en el teatro de Marcelo.
+El ballarí de pantomima et pregunta quin mite ballar avui al teatre de Marcel.
+The pantomime dancer asks you which myth to dance today in the theatre of Marcellus.
+
+Dido abandonada por Eneas
+Dido abandonada per Eneas
+Dido abandoned by Aeneas
+
+Al público le encanta: Ovidio cuenta que hasta sus poemas se bailaban en el teatro (Tristes II 519-520).
+Al públic li encanta: Ovidi explica que fins i tot els seus poemes es ballaven al teatre (Tristes II 519-520).
+The audience loves it: Ovid says that even his own poems were danced in the theatre (Tristia II 519-520).
+
+Una historia nueva sin mito
+Una història nova sense mite
+A new story with no myth
+
+La pantomima baila mitos conocidos: el público quiere reconocer la historia.
+La pantomima balla mites coneguts: el públic vol reconèixer la història.
+Pantomime dances familiar myths: the audience wants to recognise the story.
+
+Las bacantes y Penteo
+Les bacants i Penteu
+The Bacchae and Pentheus
+
+Funciona, aunque es muy triste.
+Funciona, tot i que és molt trist.
+It works, though it is very sad.
+
+¿Cómo lo acompañáis?
+Com l'acompanyeu?
+What accompanies it?
+
+Un coro que canta la historia, flautas dobles (tibias) y el golpe del escabel
+Un cor que canta la història, flautes dobles (tibiae) i el cop de l'escabell
+A chorus singing the story, double pipes (tibiae) and the beat of the scabellum
+
+Así es la pantomima: el bailarín no habla; cantan el coro y la música marca el ritmo con el escabel (un pedal que suena al pisarlo).
+Així és la pantomima: el ballarí no parla; canten el cor i la música marca el ritme amb l'escabell (un pedal que sona en trepitjar-lo).
+That's pantomime: the dancer doesn't speak; the chorus sings and the scabellum (a clapper worked with the foot) marks the beat.
+
+Solo flautas
+Només flautes
+Pipes only
+
+Se queda corto.
+Es queda curt.
+It falls short.
+
+El bailarín habla y explica lo que pasa
+El ballarí parla i explica el que passa
+The dancer speaks and explains what's happening
+
+¡No! El pantomimo no habla: lo cuenta todo con las manos y el cuerpo.
+No! El pantomim no parla: ho explica tot amb les mans i el cos.
+No! The pantomime dancer never speaks: he tells it all with his hands and body.
+
+¿Cuántas máscaras lleva?
+Quantes màscares porta?
+How many masks does he have?
+
+Varias, con la boca cerrada: cambia de personaje cambiando de máscara
+Unes quantes, amb la boca tancada: canvia de personatge canviant de màscara
+Several, with closed mouths: he changes character by changing mask
+
+Correcto: un solo bailarín hace todos los papeles.
+Correcte: un sol ballarí fa tots els papers.
+Correct: a single dancer plays every part.
+
+Al público le extraña: el pantomimo siempre lleva máscara.
+Al públic li estranya: el pantomim sempre porta màscara.
+The audience is puzzled: the pantomime dancer always wears a mask.
+
+Una sola
+Una de sola
+Just one
+
+Puede valer, pero luce menos.
+Pot valer, però llueix menys.
+It can do, but it's less impressive.
+
+<p>Ya habéis actuado hoy. Vuelve otro día.</p>
+<p>Ja heu actuat avui. Torna un altre dia.</p>
+<p>You've already performed today. Come back another day.</p>
+
+Pantomima en el teatro de Marcelo
+Pantomima al teatre de Marcel
+Pantomime in the theatre of Marcellus
+
+Un coro para las Dionisias
+Un cor per a les Dionísies
+A chorus for the Dionysia
+
+"<p>Cada uno de los diez jueces (uno por tribu) escribe su voto en una tablilla; el arconte saca solo cinco de la urna y esas deciden. Así lo reconstruyen los historiadores a partir de Lisias 4.3 e Isócrates 17.33-34, que hablan de los jueces y de las urnas; ningún texto antiguo lo explica entero.</p><p>Votos sacados: "
+"<p>Cadascun dels deu jutges (un per tribu) escriu el seu vot en una tauleta; l'arcont en treu només cinc de l'urna i aquestes decideixen. Així ho reconstrueixen els historiadors a partir de Lísies 4.3 i Isòcrates 17.33-34, que parlen dels jutges i de les urnes; cap text antic no ho explica sencer.</p><p>Vots trets: "
+"<p>Each of the ten judges (one per tribe) writes his vote on a tablet; the archon draws only five from the urn and those decide. That is how historians reconstruct it from Lysias 4.3 and Isocrates 17.33-34, which speak of the judges and the urns; no ancient text explains it in full.</p><p>Votes drawn: "
+
+" de 5.</p><p class=\"muted\">Simplificado: en realidad competían tres poetas trágicos, y el premio era para el poeta y el corego.</p>"
+" de 5.</p><p class=\"muted\">Simplificat: en realitat competien tres poetes tràgics, i el premi era per al poeta i el corega.</p>"
+" of 5.</p><p class=\"muted\">Simplified: in reality three tragic poets competed, and the prize went to the poet and the choregos.</p>"
+
+"<p>El público decide con el aplauso: "
+"<p>El públic decideix amb l'aplaudiment: "
+"<p>The audience decides by applause: "
+
+" %.</p><p class=\"muted\">Los pantomimos famosos tenían seguidores que aplaudían en grupo (y a veces se peleaban con los del rival).</p>"
+" %.</p><p class=\"muted\">Els pantomims famosos tenien seguidors que aplaudien en grup (i de vegades es barallaven amb els del rival).</p>"
+" %.</p><p class=\"muted\">Famous pantomime dancers had fans who clapped in groups (and sometimes brawled with a rival's).</p>"
+
+¡Ovación!
+Ovació!
+Ovation!
+
+¡Vuestro coro gana!
+El vostre cor guanya!
+Your chorus wins!
+
+Una ovación en el teatro
+Una ovació al teatre
+An ovation in the theatre
+
+Una victoria en las Dionisias
+Una victòria a les Dionísies
+A victory at the Dionysia
+
+Has aprendido cómo se prepara un espectáculo
+Has après com es prepara un espectacle
+You've learned how a show is prepared
+
+¡Victoria!
+Victòria!
+Victory!
+
+<p>El banquete de hoy ya ha terminado. Vuelve otra noche.</p>
+<p>El banquet d'avui ja s'ha acabat. Torna una altra nit.</p>
+<p>Today's banquet is over. Come back another night.</p>
+
+Mitad y mitad, y que el maestro de la bebida decida
+Meitat i meitat, i que el mestre de la beguda decideixi
+Half and half, and let the master of drinking decide
+
+En Roma se echa a suertes con los dados quién será el «rey del banquete» y decide la mezcla (Horacio, Odas I 4.18).
+A Roma es tira a sorts amb els daus qui serà el «rei del banquet» i decideix la barreja (Horaci, Odes I 4.18).
+In Rome dice decide who will be “king of the feast” and choose the mixture (Horace, Odes I 4.18).
+
+Vino caliente con agua (calda)
+Vi calent amb aigua (calda)
+Hot wine and water (calda)
+
+Se bebe mucho en invierno.
+Se'n beu molt a l'hivern.
+Much drunk in winter.
+
+Vino puro, sin agua
+Vi pur, sense aigua
+Neat wine, no water
+
+El anfitrión arquea las cejas: beber sin mezclar es de bárbaros.
+L'amfitrió arqueja les celles: beure sense barrejar és de bàrbars.
+The host raises his eyebrows: drinking it unmixed is for barbarians.
+
+Tres partes de agua por una de vino
+Tres parts d'aigua per una de vi
+Three parts water to one of wine
+
+Lo que aconseja Hesíodo (Trabajos 596): una mezcla para conversar toda la noche.
+El que aconsella Hesíode (Treballs 596): una barreja per conversar tota la nit.
+What Hesiod advises (Works 596): a mixture for talking all night long.
+
+Dos de agua por una de vino
+Dues d'aigua per una de vi
+Two of water to one of wine
+
+Algo fuerte, pero aceptable.
+Una mica fort, però acceptable.
+Rather strong, but acceptable.
+
+Vino puro, «a la escita»
+Vi pur, «a l'escita»
+Neat wine, “Scythian style”
+
+¡Escándalo! Los griegos cuentan que los escitas beben el vino sin agua, y que así enloqueció el rey espartano Cleómenes (Heródoto VI 84).
+Escàndol! Els grecs expliquen que els escites beuen el vi sense aigua, i que així va embogir el rei espartà Cleòmenes (Heròdot VI 84).
+Scandal! The Greeks say the Scythians drink wine without water, and that this is how the Spartan king Cleomenes went mad (Herodotus VI 84).
+
+Pedir al poeta invitado que recite
+Demanar al poeta convidat que reciti
+Ask the guest poet to recite
+
+En Roma se lee y se recita en las cenas: el anfitrión está encantado.
+A Roma es llegeix i es recita als sopars: l'amfitrió està encantat.
+In Rome there are readings and recitals at dinner: the host is delighted.
+
+Hablar de las carreras del circo
+Parlar de les curses del circ
+Talk about the races at the circus
+
+Media mesa es de los Verdes y la otra de los Azules: se anima, quizá demasiado.
+Mitja taula és dels Verds i l'altra dels Blaus: s'anima, potser massa.
+Half the table supports the Greens and half the Blues: things liven up, perhaps too much.
+
+Burlarte del anfitrión
+Riure't de l'amfitrió
+Make fun of the host
+
+Silencio helado. No volverán a invitarte pronto.
+Silenci glaçat. No et tornaran a convidar aviat.
+Icy silence. You won't be invited back any time soon.
+
+Proponer un acertijo (grifo) al que pierda le toca beber
+Proposar una endevinalla (grif): al qui perdi li toca beure
+Set a riddle (griphos): whoever loses must drink
+
+Los acertijos son un juego clásico del banquete.
+Les endevinalles són un joc clàssic del banquet.
+Riddles are a classic symposium game.
+
+Hablar de la paz con el Rey de Persia
+Parlar de la pau amb el Rei de Pèrsia
+Talk about the peace with the King of Persia
+
+Es el tema del año (la paz del Rey, 387/386 a.C.), pero la discusión se calienta.
+És el tema de l'any (la pau del Rei, 387/386 a.C.), però la discussió s'escalfa.
+It is the topic of the year (the King's Peace, 387/386 BC), but the discussion gets heated.
+
+Contar chismes de un invitado ausente
+Explicar xafarderies d'un convidat absent
+Gossip about an absent guest
+
+El anfitrión cambia de tema con frialdad.
+L'amfitrió canvia de tema amb fredor.
+The host coldly changes the subject.
+
+Una cena en una casa noble
+Un sopar en una casa noble
+A dinner in a noble house
+
+Un banquete en Melite
+Un banquet a Mèlite
+A symposium in Melite
+
+Tu anfitrión te deja elegir cómo se mezcla el vino.
+El teu amfitrió et deixa triar com es barreja el vi.
+Your host lets you choose how the wine is mixed.
+
+Tu anfitrión te nombra simposiarca: tú decides cuánta agua lleva la crátera.
+El teu amfitrió et nomena simposiarca: tu decideixes quanta aigua porta la cratera.
+Your host names you symposiarch: you decide how much water goes into the krater.
+
+¿De qué hablas?
+De què parles?
+What do you talk about?
+
+bien elegido
+ben triat
+well chosen
+
+mala idea
+mala idea
+bad idea
+
+El anfitrión está contento
+L'amfitrió està content
+The host is pleased
+
+Has sido un buen invitado
+Has estat un bon convidat
+You've been a good guest
+
+Has conversado bien
+Has conversat bé
+You've conversed well
+
+Fin del banquete
+Fi del banquet
+The banquet ends
+
+«Vuelve cuando quieras.»
+«Torna quan vulguis.»
+“Come back whenever you like.”
+
+Una noche agradable.
+Una nit agradable.
+A pleasant evening.
+
+Te despiden con cortesía, y poco más.
+T'acomiaden amb cortesia, i poca cosa més.
+They see you off politely, and little more.
+
+"<p>Has conocido a "
+"<p>Has conegut "
+"<p>You've met "
+
+" (cuentan para tu álbum de Retratos).</p>"
+" (compten per al teu àlbum de Retrats).</p>"
+" (they count towards your Portraits album).</p>"
+
+<p class="muted">Las mujeres de la familia no asistían al banquete: solo hombres, y si había mujeres eran músicas o heteras.</p>
+<p class="muted">Les dones de la família no assistien al banquet: només homes, i si hi havia dones eren músiques o heteres.</p>
+<p class="muted">The women of the family did not attend the symposium: only men, and any women present were musicians or hetairai.</p>
+
+El inválido y su pensión (Lisias 24)
+L'invàlid i la seva pensió (Lísies 24)
+The disabled man and his pension (Lysias 24)
+
+Un artesano con una pierna mala cobra del Estado una pensión de un óbolo al día. Alguien lo acusa ante el Consejo: dice que monta a caballo, que tiene un taller con clientes y que no es pobre.
+Un artesà amb una cama dolenta cobra de l'Estat una pensió d'un òbol al dia. Algú l'acusa davant del Consell: diu que munta a cavall, que té un taller amb clients i que no és pobre.
+A craftsman with a bad leg receives a pension of one obol a day from the state. Someone accuses him before the Council: he says he rides horses, has a workshop with customers and is not poor.
+
+La acusación
+L'acusació
+The prosecution
+
+Si puede montar a caballo, puede trabajar. El dinero de la ciudad no es para quien no lo necesita.
+Si pot muntar a cavall, pot treballar. Els diners de la ciutat no són per a qui no els necessita.
+If he can ride, he can work. The city's money is not for those who don't need it.
+
+El acusado
+L'acusat
+The accused
+
+Monto a caballo porque no puedo andar lejos; si fuera rico iría en una silla de montar buena, no en caballos prestados. Mi oficio apenas me da para vivir.
+Munto a cavall perquè no puc caminar lluny; si fos ric aniria en una bona sella, no en cavalls deixats. El meu ofici a penes em dona per viure.
+I ride because I can't walk far; if I were rich I'd ride on a fine saddle, not on borrowed horses. My trade barely keeps me alive.
+
+No sabemos qué votó el Consejo; solo se conserva el discurso de defensa, escrito por Lisias para el acusado.
+No sabem què va votar el Consell; només es conserva el discurs de defensa, escrit per Lísies per a l'acusat.
+We don't know how the Council voted; only the defence speech survives, written by Lysias for the accused.
+
+¿Quién examinaba cada año a los inválidos que cobraban pensión?
+Qui examinava cada any els invàlids que cobraven pensió?
+Who examined the disabled pensioners each year?
+
+El arconte rey
+L'arcont rei
+The king archon
+
+La Asamblea a mano alzada
+L'Assemblea a mà alçada
+The Assembly by show of hands
+
+Lo dice Aristóteles, Constitución de los atenienses 49.4: el Consejo examina a los inválidos; para cobrar había que tener menos de tres minas.
+Ho diu Aristòtil, Constitució dels atenesos 49.4: el Consell examina els invàlids; per cobrar calia tenir menys de tres mines.
+Aristotle says so, Constitution of the Athenians 49.4: the Council examines the disabled; to be paid one had to own less than three minas.
+
+El tocón del olivo sagrado (Lisias 7)
+La soca de l'olivera sagrada (Lísies 7)
+The stump of the sacred olive (Lysias 7)
+
+Un propietario está acusado de haber arrancado de su finca el tocón de un olivo sagrado de Atenea (una morías), rodeado por un cercado. Es un delito contra la diosa.
+Un propietari està acusat d'haver arrencat de la seva finca la soca d'una olivera sagrada d'Atena (una morías), envoltada per una tanca. És un delicte contra la deessa.
+A landowner is accused of uprooting from his farm the stump of a sacred olive of Athena (a moria), which stood inside a fence. It is a crime against the goddess.
+
+Un testigo dice que lo vio arrancar el tocón y cargarlo en un carro.
+Un testimoni diu que el va veure arrencar la soca i carregar-la en un carro.
+A witness says he saw him uproot the stump and load it on a cart.
+
+Cuando compré la finca ya no había ni olivo ni tocón: los inspectores del Areópago la visitaban cada año y nunca dijeron nada. Mis esclavos pueden declarar, y el acusador no ha querido interrogarlos.
+Quan vaig comprar la finca ja no hi havia ni olivera ni soca: els inspectors de l'Areòpag la visitaven cada any i mai no van dir res. Els meus esclaus poden declarar, i l'acusador no ha volgut interrogar-los.
+When I bought the farm there was neither olive tree nor stump: the Areopagus' inspectors visited every year and never said anything. My slaves can testify, and the accuser has refused to question them.
+
+No sabemos el veredicto. El castigo podía ser el destierro y la confiscación de los bienes.
+No sabem el veredicte. El càstig podia ser el desterrament i la confiscació dels béns.
+We don't know the verdict. The penalty could be exile and confiscation of property.
+
+¿Qué tribunal juzgaba los delitos contra los olivos sagrados?
+Quin tribunal jutjava els delictes contra les oliveres sagrades?
+Which court tried crimes against the sacred olives?
+
+El Areópago
+L'Areòpag
+The Areopagus
+
+La Heliea
+L'Heliea
+The Heliaia
+
+Los Once
+Els Onze
+The Eleven
+
+El Areópago vigilaba los olivos sagrados (Lisias 7.22-25; Aristóteles, Constitución de los atenienses 60.2).
+L'Areòpag vigilava les oliveres sagrades (Lísies 7.22-25; Aristòtil, Constitució dels atenesos 60.2).
+The Areopagus watched over the sacred olives (Lysias 7.22-25; Aristotle, Constitution of the Athenians 60.2).
+
+El buey que rompió el carro
+El bou que va trencar el carro
+The ox that broke the cart
+
+El buey de Cayo se escapó y destrozó el carro de Lucio. Lucio pide que Cayo pague el daño. Cayo dice que el buey se espantó solo.
+El bou de Gai es va escapar i va destrossar el carro de Luci. Luci demana que Gai pagui el dany. Gai diu que el bou es va espantar tot sol.
+Gaius' ox got loose and smashed Lucius' cart. Lucius wants Gaius to pay for the damage. Gaius says the ox took fright by itself.
+
+Lucio
+Luci
+Lucius
+
+El animal es suyo, el daño es mío: que pague.
+L'animal és seu, el dany és meu: que pagui.
+The animal is his, the loss is mine: let him pay.
+
+Cayo
+Gai
+Gaius
+
+Yo no le hice nada: fue el buey. Que se quede el buey si quiere.
+Jo no li vaig fer res: va ser el bou. Que es quedi el bou si vol.
+I did nothing to him: it was the ox. Let him keep the ox if he likes.
+
+La ley de las Doce Tablas daba al dueño dos salidas: pagar el daño o entregar el animal (la «entrega noxal»). Cayo puede elegir.
+La llei de les Dotze Taules donava a l'amo dues sortides: pagar el dany o lliurar l'animal (el «lliurament noxal»). Gai pot triar.
+The law of the Twelve Tables gave the owner two ways out: pay for the damage or hand over the animal (“noxal surrender”). Gaius may choose.
+
+Según las Doce Tablas, ¿qué puede hacer el dueño de un animal que causa un daño?
+Segons les Dotze Taules, què pot fer l'amo d'un animal que causa un dany?
+According to the Twelve Tables, what may the owner of an animal that causes damage do?
+
+Pagar el daño o entregar el animal
+Pagar el dany o lliurar l'animal
+Pay for the damage or hand over the animal
+
+Nada: el animal no tiene culpa
+Res: l'animal no en té la culpa
+Nothing: the animal isn't to blame
+
+Ir a la cárcel
+Anar a la presó
+Go to prison
+
+Es la acción por «pauperies» (daño causado por un cuadrúpedo): Digesto 9.1.1, que cita las Doce Tablas.
+És l'acció per «pauperies» (dany causat per un quadrúpede): Digest 9.1.1, que cita les Dotze Taules.
+It is the action for “pauperies” (damage done by a four-footed animal): Digest 9.1.1, which cites the Twelve Tables.
+
+La linde entre dos fincas
+La partió entre dues finques
+The boundary between two farms
+
+Dos vecinos de la Sabina discuten dónde acaba cada finca. Uno ha arado la franja que hay entre los mojones.
+Dos veïns de la Sabina discuteixen on acaba cada finca. Un ha llaurat la franja que hi ha entre les fites.
+Two Sabine neighbours are arguing over where each farm ends. One has ploughed the strip between the boundary stones.
+
+El que aró
+El que va llaurar
+The one who ploughed
+
+La tierra estaba sin cultivar desde hace años: la he usado tanto tiempo que ya es mía.
+La terra estava sense conrear des de fa anys: l'he fet servir tant de temps que ja és meva.
+The land lay untilled for years: I've used it so long that it's mine now.
+
+El vecino
+El veí
+The neighbour
+
+Esa franja no es de nadie: es el camino que separa las fincas.
+Aquesta franja no és de ningú: és el camí que separa les finques.
+That strip belongs to nobody: it's the path that separates the farms.
+
+El juez nombra agrimensores para medir y fijar la linde (la «acción para regular los límites»).
+El jutge nomena agrimensors per mesurar i fixar la partió (l'«acció per regular els límits»).
+The judge appoints surveyors to measure and fix the boundary (the “action for regulating boundaries”).
+
+¿Cuánto mide la franja entre fincas que nadie puede hacer suya por el uso?
+Quant fa la franja entre finques que ningú no pot fer seva per l'ús?
+How wide is the strip between farms that nobody can acquire by use?
+
+Cinco pies
+Cinc peus
+Five feet
+
+Cincuenta pies
+Cinquanta peus
+Fifty feet
+
+Un pie
+Un peu
+One foot
+
+Cicerón, Sobre las leyes I 55: las Doce Tablas no permiten adquirir por el uso la franja de cinco pies entre fincas.
+Ciceró, Sobre les lleis I 55: les Dotze Taules no permeten adquirir per l'ús la franja de cinc peus entre finques.
+Cicero, On the Laws I 55: the Twelve Tables do not allow the five-foot strip between farms to be acquired by use.
+
+<p>¿Qué votas?</p>
+<p>Què votes?</p>
+<p>How do you vote?</p>
+
+A favor de la acusación
+A favor de l'acusació
+For the prosecution
+
+A favor del acusado
+A favor de l'acusat
+For the accused
+
+"<p>Has votado "
+"<p>Has votat "
+"<p>You voted "
+
+a favor del acusado
+a favor de l'acusat
+for the accused
+
+a favor de la acusación
+a favor de l'acusació
+for the prosecution
+
+"</p><p><b>Pregunta:</b> "
+"</p><p><b>Pregunta:</b> "
+"</p><p><b>Question:</b> "
+
+Conoces la ley
+Coneixes la llei
+You know the law
+
+Has razonado como un juez
+Has raonat com un jutge
+You've reasoned like a judge
+
+No exactamente
+No exactament
+Not exactly
+
+"A medio camino se levanta un viento del norte. El patrón "
+"A mig camí s'aixeca un vent del nord. El patró "
+"Halfway there a north wind gets up. The skipper "
+
+promete a Neptuno
+promet a Neptú
+promises Neptune
+
+promete a Poseidón
+promet a Posidó
+promises Poseidon
+
+" una ofrenda si llegáis a puerto. Hesíodo ya aconsejaba navegar solo en los cincuenta días después del solsticio de verano (Trabajos 663-665)."
+" una ofrena si arribeu a port. Hesíode ja aconsellava navegar només els cinquanta dies després del solstici d'estiu (Treballs 663-665)."
+" an offering if you reach port. Hesiod already advised sailing only in the fifty days after the summer solstice (Works 663-665)."
+
+Rezar con la tripulación
+Resar amb la tripulació
+Pray with the crew
+
+Has hecho un voto en el mar
+Has fet un vot al mar
+You made a vow at sea
+
+Llegáis empapados pero enteros.
+Arribeu xops però sencers.
+You arrive soaked but in one piece.
+
+Ayudar a achicar agua
+Ajudar a buidar aigua
+Help bail out water
+
+Has ayudado en la tormenta
+Has ajudat a la tempesta
+You helped in the storm
+
+Te duelen los brazos, pero el patrón te da las gracias.
+Et fan mal els braços, però el patró et dona les gràcies.
+Your arms ache, but the skipper thanks you.
+
+La aduana
+La duana
+Customs
+
+En el puerto, el recaudador del portorium (el impuesto de aduanas; en muchas provincias, el 2,5 %) revisa tu equipaje.
+Al port, el recaptador del portorium (l'impost de duanes; en moltes províncies, el 2,5 %) revisa el teu equipatge.
+At the port, the collector of the portorium (the customs duty; in many provinces, 2.5%) checks your luggage.
+
+En el puerto, los recaudadores de la pentecosté (el 2 % de las mercancías que entran y salen) revisan tu equipaje (Andócides 1.133).
+Al port, els recaptadors de la pentecosté (el 2 % de les mercaderies que entren i surten) revisen el teu equipatge (Andòcides 1.133).
+At the port, the collectors of the pentekoste (2% on goods coming in and out) check your luggage (Andocides 1.133).
+
+Declarar lo que llevas
+Declarar el que portes
+Declare what you carry
+
+"Pagas 1 "
+"Pagues 1 "
+"You pay 1 "
+
+" y sigues."
+" i continues."
+" and carry on."
+
+Decir que todo es para uso propio
+Dir que tot és per a ús propi
+Say it's all for personal use
+
+Conoces las aduanas
+Coneixes les duanes
+You know about customs
+
+Es verdad: el equipaje personal no paga. Te dejan pasar.
+És veritat: l'equipatge personal no paga. Et deixen passar.
+It's true: personal luggage pays nothing. They let you through.
+
+Un peregrino
+Un pelegrí
+A pilgrim
+
+Un peregrino va a cumplir una promesa a un santuario y te pide algo de comer.
+Un pelegrí va a complir una promesa a un santuari i et demana alguna cosa per menjar.
+A pilgrim is going to fulfil a vow at a sanctuary and asks you for something to eat.
+
+Compartir tu pan
+Compartir el teu pa
+Share your bread
+
+Has sido hospitalario
+Has estat hospitalari
+You've been hospitable
+
+"Te bendice en nombre de "
+"Et beneeix en nom de "
+"He blesses you in the name of "
+
+Júpiter Hospitalario
+Júpiter Hospitalari
+Jupiter Hospitalis
+
+Zeus Xenios
+Zeus Xenios
+Zeus Xenios
+
+, protector de los viajeros.
+, protector dels viatgers.
+, protector of travellers.
+
+Se queda mirándote.
+Es queda mirant-te.
+He stands there looking at you.
+
+El vendedor de mapas
+El venedor de mapes
+The map seller
+
+Un hombre te ofrece «el mapa del tesoro de un rey antiguo» por 5 monedas.
+Un home t'ofereix «el mapa del tresor d'un rei antic» per 5 monedes.
+A man offers you “the treasure map of an ancient king” for 5 coins.
+
+Es un trozo de papiro con garabatos. Te han timado.
+És un tros de papir amb gargots. T'han entabanat.
+It's a scrap of papyrus with scribbles. You've been swindled.
+
+Reírte y no comprar
+Riure i no comprar
+Laugh and don't buy
+
+No te dejas timar
+No et deixes entabanar
+You don't let yourself be swindled
+
+Se va a buscar a otro.
+Se'n va a buscar-ne un altre.
+He goes off to find someone else.
+
+Rumor de piratas
+Rumor de pirates
+Rumour of pirates
+
+En el muelle se cuenta que hay piratas en la costa de Cilicia. Pero desde Pompeyo (67 a.C.) el mar está mucho más tranquilo.
+Al moll s'explica que hi ha pirates a la costa de Cilícia. Però des de Pompeu (67 a.C.) el mar està molt més tranquil.
+On the quay they say there are pirates off the coast of Cilicia. But since Pompey (67 BC) the sea has been much quieter.
+
+En el muelle se dice que hay barcos piratas cerca de Egina. En estos años de guerra, Egina ataca a los barcos atenienses (Jenofonte, Helénicas V 1).
+Al moll es diu que hi ha vaixells pirates prop d'Egina. En aquests anys de guerra, Egina ataca els vaixells atenesos (Xenofont, Hel·lèniques V 1).
+On the quay they say there are pirate ships near Aegina. In these years of war, Aegina attacks Athenian ships (Xenophon, Hellenica V 1).
+
+Esperar al convoy de mañana
+Esperar el comboi de demà
+Wait for tomorrow's convoy
+
+Has sido prudente
+Has estat prudent
+You've been prudent
+
+Mejor ir con más barcos.
+Millor anar amb més vaixells.
+Better to go with more ships.
+
+Fiarte del patrón
+Refiar-te del patró
+Trust the skipper
+
+El patrón conoce la costa. No pasa nada.
+El patró coneix la costa. No passa res.
+The skipper knows the coast. Nothing happens.
+
+La mula coja
+La mula coixa
+The lame mule
+
+Tu mula de carga cojea: se le ha clavado una piedra en el casco.
+La teva mula de càrrega coixeja: se li ha clavat una pedra a la peülla.
+Your pack mule is limping: a stone has lodged in its hoof.
+
+Quitársela con cuidado
+Treure-la-hi amb cura
+Remove it gently
+
+Has cuidado a tu animal
+Has cuidat el teu animal
+You looked after your animal
+
+La mula sigue tan contenta.
+La mula continua tan contenta.
+The mule goes on quite happily.
+
+Alquilar otra (2 monedas)
+Llogar-ne una altra (2 monedes)
+Hire another (2 coins)
+
+Sigues con una mula nueva.
+Continues amb una mula nova.
+You go on with a new mule.
+
+Pasas la noche en una posada del camino. Horacio se queja de una así: agua mala, mosquitos, ranas y un posadero que casi quema la casa al asar unos tordos (Sátiras I 5).
+Passes la nit en una fonda del camí. Horaci es queixa d'una així: aigua dolenta, mosquits, granotes i un fondista que gairebé crema la casa en rostir uns tords (Sàtires I 5).
+You spend the night at a roadside inn. Horace complains of one like it: bad water, mosquitoes, frogs and an innkeeper who nearly burns the house down roasting thrushes (Satires I 5).
+
+Dormir igualmente
+Dormir igualment
+Sleep anyway
+
+Duermes poco, pero duermes.
+Dorms poc, però dorms.
+You sleep little, but you sleep.
+
+Charlar con los otros viajeros
+Xerrar amb els altres viatgers
+Chat with the other travellers
+
+Has escuchado historias del camino
+Has escoltat històries del camí
+You've heard stories of the road
+
+Te cuentan noticias de medio mundo.
+T'expliquen notícies de mig món.
+They tell you news from half the world.
+
+"<p>Ya has llevado tus ofrendas a "
+"<p>Ja has portat les teves ofrenes a "
+"<p>You've already taken your offerings to "
+
+. ¡Buena fiesta!</p>
+. Bona festa!</p>
+. Happy festival!</p>
+
+"</b>. Los fieles llevan ofrendas: te faltan "
+"</b>. Els fidels porten ofrenes: te'n falten "
+"</b>. The faithful bring offerings: you still need "
+
+". Las venden en el puesto de ofrendas del "
+". Les venen a la parada d'ofrenes del "
+". They are sold at the offerings stall of the "
+
+mercado (macellum)
+mercat (macellum)
+market (macellum)
+
+"Has celebrado "
+"Has celebrat "
+"You celebrated "
+
+"Ofrendas en "
+"Ofrenes a "
+"Offerings at "
+
+En la versión de Eurípides, ¿qué hace Orestes después del juicio?
+En la versió d'Eurípides, què fa Orestes després del judici?
+In Euripides' version, what does Orestes do after the trial?
+
+Va a la tierra de los tauros a por una estatua de Ártemis
+Va a la terra dels taures a buscar una estàtua d'Àrtemis
+He goes to the land of the Taurians for a statue of Artemis
+
+Se queda a vivir en Atenas, en paz
+Es queda a viure a Atenes, en pau
+He settles in Athens, in peace
+
+¿Quién es «Pitón» para Éforo?
+Qui és «Pitó» per a Èfor?
+Who is “Python” for Ephorus?
+
+Un hombre cruel al que llamaban Dragón
+Un home cruel a qui deien Drac
+A cruel man called Dragon
+
+Una serpiente gigante
+Una serp gegant
+A giant snake
+
+¿Qué piensa Pausanias del caballo de madera?
+Què pensa Pausànias del cavall de fusta?
+What does Pausanias think of the wooden horse?
+
+Que era una máquina para romper la muralla
+Que era una màquina per trencar la muralla
+That it was a machine for breaking the wall
+
+Que era un regalo de los dioses
+Que era un regal dels déus
+That it was a gift from the gods
+
+Según Paléfato, ¿qué eran los centauros?
+Segons Palèfat, què eren els centaures?
+According to Palaephatus, what were the centaurs?
+
+Jóvenes que aprendieron a montar a caballo
+Joves que van aprendre a muntar a cavall
+Young men who learned to ride horses
+
+Hijos de una nube
+Fills d'un núvol
+Sons of a cloud
+
+En la versión de Luciano, ¿cómo se llama el que se salva del diluvio?
+En la versió de Llucià, com es diu el qui se salva del diluvi?
+In Lucian's version, what is the name of the man who survives the flood?
+
+Deucalión, que sube animales al arca de dos en dos
+Deucalió, que puja animals a l'arca de dos en dos
+Deucalion, who takes animals into the ark two by two
+
+Noé, como en la Biblia
+Noè, com a la Bíblia
+Noah, as in the Bible
+
+Según Paléfato, ¿qué era la Hidra?
+Segons Palèfat, què era l'Hidra?
+According to Palaephatus, what was the Hydra?
+
+Una fortaleza defendida por cincuenta arqueros
+Una fortalesa defensada per cinquanta arquers
+A fortress defended by fifty archers
+
+Un monstruo de muchas cabezas
+Un monstre de molts caps
+A many-headed monster
+
+En la versión de Promatión, ¿quién engendra a los gemelos?
+En la versió de Promatió, qui engendra els bessons?
+In Promathion's version, who fathers the twins?
+
+Una aparición en el hogar del rey, unida a una esclava
+Una aparició a la llar del rei, unida a una esclava
+An apparition in the king's hearth, joined with a slave girl
+
+Marte, unido a Rea Silvia
+Mart, unit a Rea Sílvia
+Mars, joined with Rhea Silvia
+
+Para Propercio, ¿por qué traiciona Tarpeya a Roma?
+Per a Properci, per què traeix Tarpeia Roma?
+For Propertius, why does Tarpeia betray Rome?
+
+Por amor al rey enemigo, Tito Tacio
+Per amor al rei enemic, Titus Taci
+For love of the enemy king, Titus Tatius
+
+Por los brazaletes de oro de los sabinos
+Pels braçalets d'or dels sabins
+For the gold bracelets of the Sabines
+
+En Ovidio, ¿qué pidió la Sibila a Apolo?
+En Ovidi, què va demanar la Sibil·la a Apol·lo?
+In Ovid, what did the Sibyl ask Apollo for?
+
+Tantos años de vida como granos de polvo
+Tants anys de vida com grans de pols
+As many years of life as grains of dust
+
+Ser una diosa
+Ser una deessa
+To be a goddess
+
+¿Qué le pasa a Ana, la hermana de Dido, en los Fastos?
+Què li passa a Anna, la germana de Dido, als Fastos?
+What happens to Anna, Dido's sister, in the Fasti?
+
+Naufraga en el Lacio y se convierte en ninfa de un río
+Naufraga al Laci i es converteix en nimfa d'un riu
+She is shipwrecked in Latium and becomes the nymph of a river
+
+Muere en Cartago con Dido
+Mor a Cartago amb Dido
+She dies in Carthage with Dido
+
+¿Quién cuenta el rapto de Europa en Luciano?
+Qui explica el rapte d'Europa en Llucià?
+Who tells of the abduction of Europa in Lucian?
+
+Dos vientos que charlan
+Dos vents que xerren
+Two winds chatting
+
+Europa misma, ya en Creta
+La mateixa Europa, ja a Creta
+Europa herself, now in Crete
+
+Para los historiadores, ¿qué era Gerión?
+Per als historiadors, què era Gerió?
+For the historians, what was Geryon?
+
+Tres hermanos con tres ejércitos
+Tres germans amb tres exèrcits
+Three brothers with three armies
+
+Un gigante de tres cuerpos
+Un gegant de tres cossos
+A giant with three bodies
+
+Dos versiones de un mito
+Dues versions d'un mite
+Two versions of a myth
+
+<p>Acabas de soñar «
+<p>Acabes de somiar «
+<p>You have just dreamed “
+
+Distingues las versiones
+Distingeixes les versions
+You can tell the versions apart
+
+Comparas autores
+Compares autors
+You compare authors
+
+"¡Exacto! "
+"Exacte! "
+"Exactly! "
+
+"No: esa es la versión de antes. "
+"No: aquesta és la versió d'abans. "
+"No: that's the earlier version. "
+
+Un mismo mito cambia según quién lo cuenta y para qué. Comparar versiones es lo que hacen los historiadores (Heródoto ya lo hacía, II 112-120, con Helena en Egipto).</p>
+Un mateix mite canvia segons qui l'explica i per a què. Comparar versions és el que fan els historiadors (Heròdot ja ho feia, II 112-120, amb Helena a Egipte).</p>
+The same myth changes depending on who tells it and why. Comparing versions is what historians do (Herodotus already did it, II 112-120, with Helen in Egypt).</p>
+
+"<span class=\"label\">Encargo de "
+"<span class=\"label\">Encàrrec de "
+"<span class=\"label\">Errand from "
+
+</span><br>Estás en el sitio, pero no llevas ofrendas. Cómpralas en el puesto de ofrendas.
+</span><br>Ets al lloc, però no portes ofrenes. Compra'n a la parada d'ofrenes.
+</span><br>You're at the place, but you have no offerings. Buy some at the offerings stall.
+
+"Has cumplido el encargo de "
+"Has complert l'encàrrec de "
+"You've fulfilled the errand from "
+
+"</span><br>Dejas la ofrenda en "
+"</span><br>Deixes l'ofrena a "
+"</span><br>You leave the offering at "
+
+. Hoy cada pago que recibas lleva una moneda más.
+. Avui cada pagament que rebis porta una moneda més.
+. Today every payment you receive comes with one extra coin.
+
+Donde las muchachas llenan los cántaros con agua que mana de bocas de león.
+On les noies omplen els càntirs amb aigua que raja de boques de lleó.
+Where girls fill their jars with water flowing from lions' mouths.
+
+Donde un tridente dejó su marca en la roca y crece el olivo de la diosa.
+On un trident va deixar la seva marca a la roca i creix l'olivera de la deessa.
+Where a trident left its mark in the rock and the goddess's olive tree grows.
+
+Una piedra con ranuras donde cada ciudadano mete su ficha para que la suerte elija a los jueces.
+Una pedra amb ranures on cada ciutadà fica la seva fitxa perquè la sort triï els jutges.
+A stone with slots where each citizen puts his ticket so that chance may choose the jurors.
+
+El taller de un zapatero donde Sócrates venía a charlar.
+El taller d'un sabater on Sòcrates venia a xerrar.
+The workshop of a shoemaker where Socrates used to come and talk.
+
+Donde se acuñan las lechuzas de plata.
+On s'encunyen les òlibes de plata.
+Where the silver owls are struck.
+
+Una colina de roca donde se juzgaban los crímenes de sangre.
+Un turó de roca on es jutjaven els crims de sang.
+A rocky hill where homicides were tried.
+
+Una cueva de un dios con patas de cabra, bajo la Acrópolis.
+Una cova d'un déu amb potes de cabra, sota l'Acròpoli.
+A cave of a goat-footed god, below the Acropolis.
+
+Un pórtico con cuadros de la batalla de Maratón.
+Un pòrtic amb quadres de la batalla de Marató.
+A portico with paintings of the battle of Marathon.
+
+El templo del dios cojo que trabaja en la fragua, encima del Ágora.
+El temple del déu coix que treballa a la farga, damunt de l'Àgora.
+The temple of the lame god who works at the forge, above the Agora.
+
+Un hoyo en el Foro donde, según la leyenda, un jinete se lanzó para salvar a Roma.
+Un clot al Fòrum on, segons la llegenda, un genet es va llançar per salvar Roma.
+A pit in the Forum where, legend says, a horseman leapt in to save Rome.
+
+Una piedra negra en el suelo del Foro que marca un lugar muy antiguo y sagrado.
+Una pedra negra al terra del Fòrum que marca un lloc molt antic i sagrat.
+A black stone in the Forum pavement marking a very old and sacred place.
+
+La cueva donde la loba amamantó a los gemelos.
+La cova on la lloba va alletar els bessons.
+The cave where the she-wolf suckled the twins.
+
+El templo que guarda el tesoro del Estado (el erario).
+El temple que guarda el tresor de l'Estat (l'erari).
+The temple that keeps the state treasury (the aerarium).
+
+La tribuna adornada con espolones de barcos.
+La tribuna adornada amb esperons de vaixells.
+The platform adorned with ships' rams.
+
+Una tumba en forma de pirámide junto a la muralla.
+Una tomba en forma de piràmide al costat de la muralla.
+A pyramid-shaped tomb beside the wall.
+
+Una aguja de piedra traída de Egipto.
+Una agulla de pedra portada d'Egipte.
+A stone needle brought from Egypt.
+
+Una isla con forma de barco en medio del Tíber.
+Una illa en forma de vaixell al mig del Tíber.
+A ship-shaped island in the middle of the Tiber.
+
+"<p>Un tablón con pistas. Elige una y ve al sitio: cuando estés cerca, se resuelve sola. Recompensa: 2 "
+"<p>Un tauler amb pistes. Tria'n una i ves al lloc: quan siguis a prop, es resol sola. Recompensa: 2 "
+"<p>A board with clues. Choose one and go to the place: when you're near, it solves itself. Reward: 2 "
+
+".</p><p>Resueltos: "
+".</p><p>Resolts: "
+".</p><p>Solved: "
+
+"<p><b>Ahora buscas:</b> "
+"<p><b>Ara busques:</b> "
+"<p><b>Now looking for:</b> "
+
+<p>¡Los has resuelto todos!</p>
+<p>Els has resolt tots!</p>
+<p>You've solved them all!</p>
+
+Acertijos del explorador
+Endevinalles de l'explorador
+The explorer's riddles
+
+<span class="label">Acertijo</span><br>
+<span class="label">Endevinalla</span><br>
+<span class="label">Riddle</span><br>
+
+"Acertijo resuelto: "
+"Endevinalla resolta: "
+"Riddle solved: "
+
+Has resuelto un acertijo
+Has resolt una endevinalla
+You've solved a riddle
+
+"Encargo de "
+"Encàrrec de "
+"Errand from "
+
+"lleva una ofrenda a "
+"porta una ofrena a "
+"take an offering to "
+
++1 y su favor
++1 i el seu favor
++1 and their favour
+
+"lleva tres ofrendas a "
+"porta tres ofrenes a "
+"take three offerings to "
+
+Eusébeia
+Eusébeia
+Eusébeia
+
+Sueña otra versión de un mito
+Somia una altra versió d'un mite
+Dream another version of a myth
+
+" esferas ámbar esperan"
+" esferes ambre esperen"
+" amber spheres await"
+
+Resuelve un acertijo del explorador
+Resol una endevinalla de l'explorador
+Solve one of the explorer's riddles
+
+el tablón está junto al Miliario de Oro
+el tauler és al costat del Mil·liari d'Or
+the board is beside the Golden Milestone
+
+el tablón está junto a los Héroes Epónimos
+el tauler és al costat dels Herois Epònims
+the board is beside the Eponymous Heroes
+
+Completa un álbum del coleccionista
+Completa un àlbum del col·leccionista
+Complete one of the collector's albums
+
+"<span class=\"label\">Diario · "
+"<span class=\"label\">Diari · "
+"<span class=\"label\">Journal · "
+
+"</span><br>Aquí quedan "
+"</span><br>Aquí queden "
+"</span><br>Here there are "
+
+" de sueño por vivir"
+" de somni per viure"
+" of dreams left to live"
+
+" (alguna ámbar)"
+" (alguna ambre)"
+" (some amber)"
+
+Incienso y ofrendas
+Encens i ofrenes
+Incense and offerings
+
+Ofrendas
+Ofrenes
+Offerings
+
+regatea el precio
+regateja el preu
+haggle over the price
+
+El bailarín de pantomima
+El ballarí de pantomima
+The pantomime dancer
+
+El corego
+El corega
+The choregos
+
+prepara un espectáculo
+prepara un espectacle
+prepare a show
+
+Un anfitrión
+Un amfitrió
+A host
+
+te invita a cenar
+et convida a sopar
+invites you to dinner
+
+un juicio
+un judici
+a trial
+
+Tablón de acertijos
+Tauler d'endevinalles
+Riddle board
+
+acertijos del explorador
+endevinalles de l'explorador
+the explorer's riddles
+
+Ofrendas de la fiesta
+Ofrenes de la festa
+Festival offerings

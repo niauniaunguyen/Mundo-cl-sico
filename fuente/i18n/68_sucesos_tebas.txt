@@ -523,9 +523,9 @@ Read it first and suggest a change
 «Fa set dies que no veig la meva germana». Li dius que així està molt bé, que tregui això del bou. «Segur? Un bou és una cosa molt bona». Ho treu. Al cap d'una estona el veus travessar el carrer tot sol.
 “Seven days I have not seen my sister.” You tell him it's very good as it is, but to drop the bit about the ox. “Are you sure? An ox is a very fine thing.” He drops it. A while later you see him cross the street on his own.
 
-«Hace siete días que no veo a mi hermana, y la enfermedad ha entrado en mí»: así empieza un poema de verdad, del Papiro Chester Beatty I, que se copiará dentro de un siglo.
-«Fa set dies que no veig la meva germana, i la malaltia ha entrat en mi»: així comença un poema de debò, del Papir Chester Beatty I, que es copiarà d'aquí a un segle.
-“Seven days I have not seen my sister, and sickness has entered me”: so begins a real poem, from Papyrus Chester Beatty I, which will be copied a century from now.
+«Hace siete días que no veo a mi hermana, y la enfermedad ha entrado en mí»: así empieza la última estrofa de un poema de verdad, del Papiro Chester Beatty I, que se copiará dentro de un siglo.
+«Fa set dies que no veig la meva germana, i la malaltia ha entrat en mi»: així comença l'última estrofa d'un poema de debò, del Papir Chester Beatty I, que es copiarà d'aquí a un segle.
+“Seven days I have not seen my sister, and sickness has entered me”: so begins the last stanza of a real poem, from Papyrus Chester Beatty I, which will be copied a century from now.
 
 Decirle que vaya él
 Dir-li que hi vagi ell
@@ -679,9 +679,9 @@ You stopped an abuse with the law in hand
 «A la pedra gran, al costat de l'últim piló. Qui prengui el vaixell a algú que porta el que és seu…». No cal que acabis. El del peu a la borda el retira. «Era per preguntar». El vell pilot espera a ser lluny per riure.
 “On the big stone, beside the last pylon. Whoever takes the boat of a man carrying his own goods…” You don't need to finish. The one with his foot on the gunwale takes it away. “Just asking.” The old pilot waits until you're well away before he laughs.
 
-El rey Horemheb mandó grabar en Karnak un decreto contra los soldados y funcionarios que quitaban barcos, pieles o personas de servicio. El castigo era brutal: cortarles la nariz y mandarlos a una fortaleza de la frontera. Si hacía falta un castigo así, es que el abuso era corriente.
-El rei Horemheb va fer gravar a Karnak un decret contra els soldats i funcionaris que prenien vaixells, pells o persones de servei. El càstig era brutal: tallar-los el nas i enviar-los a una fortalesa de la frontera. Si calia un càstig així, és que l'abús era corrent.
-King Horemheb had a decree carved at Karnak against soldiers and officials who seized boats, hides or servants. The punishment was brutal: cutting off their noses and sending them to a border fortress. If a penalty like that was needed, the abuse must have been common.
+El rey Horemheb mandó grabar en Karnak un decreto contra los soldados y funcionarios que quitaban barcos, pieles o personas de servicio. Los castigos eran brutales: por un barco, cortar la nariz y mandar al culpable a una fortaleza de la frontera; por las pieles, cien golpes. Si hacían falta castigos así, es que el abuso era corriente.
+El rei Horemheb va fer gravar a Karnak un decret contra els soldats i funcionaris que prenien vaixells, pells o persones de servei. Els càstigs eren brutals: per un vaixell, tallar el nas i enviar el culpable a una fortalesa de la frontera; per les pells, cent cops. Si calien càstigs així, és que l'abús era corrent.
+King Horemheb had a decree carved at Karnak against soldiers and officials who seized boats, hides or servants. The punishments were brutal: for a boat, the culprit's nose was cut off and he was sent to a border fortress; for hides, a hundred blows. If penalties like those were needed, the abuse must have been common.
 
 Ofrecerles llevarlos un trecho
 Oferir-los portar-los un tros

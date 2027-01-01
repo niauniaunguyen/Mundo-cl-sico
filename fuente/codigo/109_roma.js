@@ -229,7 +229,7 @@ const R3_DESTS=[
  ['rhodus','Rodas','ASIA · RHODVS','La isla del Coloso caído y de la escuela de retórica.','unos diez días de navegación desde Ostia',24,{sea:true,coast:[0,-1],coastAt:0.3,net:'rho'}],
  ['antiochia','Antioquía','SYRIA · ANTIOCHIA','La tercera ciudad del imperio, con su calle de columnas y el bosque de Dafne.','unas tres semanas de navegación desde Ostia',30,{sea:true,coast:[-1,0],coastAt:0.4,net:'syr'}],
  ['hierosolyma','Jerusalén','IVDAEA · HIEROSOLYMA','Diez años después de su destrucción por Tito: ruinas, tres torres y un campamento.','en barco hasta Antioquía y unas dos semanas de camino',36,{net:'syr',ldays:'unas dos semanas de camino hacia el sur',lfare:10,H:20}],
- ['cyprus','Pafos','CYPRVS · PAPHOS','El santuario de la diosa nacida de la espuma y la isla del cobre.','unos dos semanas de navegación desde Ostia',26,{sea:true,coast:[0,1],coastAt:0.35,net:'cyp'}],
+ ['cyprus','Pafos','CYPRVS · PAPHOS','El santuario de la diosa nacida de la espuma y la isla del cobre.','unas dos semanas de navegación desde Ostia',26,{sea:true,coast:[0,1],coastAt:0.35,net:'cyp'}],
  ['melita','Melita','MELITA','La isla de la miel, de las telas finas y del naufragio de Pablo.','unos seis días de navegación desde Ostia',14,{sea:true,coast:[1,0],coastAt:0.3,net:'mel',R:380}],
  ['cyrene','Cirene','CRETA ET CYRENAICA · CYRENE','La colonia de Tera en África, que vivía del silfio, hoy extinguido.','unos ocho días de navegación desde Ostia',20,{sea:true,coast:[0,1],coastAt:0.35,net:'cyr',H:16}],
  ['olisipo','Olisipo','LVSITANIA · OLISIPO','La ciudad del Tajo, de las salazones y de las yeguas del viento.','unos doce días de navegación desde Ostia, por las Columnas de Hércules',28,{sea:true,coast:[0,1],coastAt:0.35,net:'hisp'}],

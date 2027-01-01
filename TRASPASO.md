@@ -3355,6 +3355,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v585 (01/01) — Lo que se veía en español jugando en inglés o catalán
+- **Traducidos unos 1.970 textos** a catalán e inglés (`69` a `75` en `fuente/i18n/`): sucesos del camino y del mercado, compañeros de viaje, vecinos, Pompeya, el tiempo, rutas de viaje, menú de Esc, primer cuarto de hora, gestos, periplo, rangos y pruebas del personaje, historias de las esferas, tesoros del este y hoja de la clase. También el nombre y el lema de los destinos (el cartel al entrar en la ciudad), la fecha, el tiempo que hace y las monedas de la cabecera.
+- **501**: la duración y el camino se componían con trozos sueltos («a day de navegación»). Ahora son frases enteras con huecos (`viaDur`, `viaText`), y el catalán contrae («pels camins», «al riu»). En español cambia solo «tranquila» → «casi sin riesgo».
+- **090**: el nombre del tiempo se escribe con mayúscula y `toLowerCase()` para traducirlo sin tocar la clave interna (`lluvia`, `tormenta`…).
+- **Citas de Tebas revisadas** (sustituye a la nota de v584). Leídas en edición: la tumba de Pahery (Tylor y Griffith 1894), Chester Beatty I (Simpson), el decreto de Horemheb (Breasted, AR III 51-56). Por fuentes secundarias: EA 5634 y Libro de los muertos 6 y 125. Corregido: el decreto castigaba el robo de un barco con cortar la nariz y el destierro a Tharu, y las pieles con cien golpes (Breasted añade cinco heridas); el poema es la última estrofa. Sin poder leer: KUB XXI 38, que sigue con su aviso «de memoria» en 320t, igual que la bibliografía de 429t.
+- Prueba en rojo de v584 (misiones-3 de Atenas): se colgó una vez hasta el límite de 30 min; relanzada sin cambiar nada, verde en 4 min. Causa no encontrada.
+- Quedan muchos textos de Atenas y Roma sin traducir, sobre todo diálogos largos: `python3 herramientas/i18n_por_archivo.py` da la lista (052, 049, 050, 048 y las lecciones 415-416, los mayores).
+
 ## v584 (01/01) — Los sucesos de Tebas, con cartel de papiro
 - **13 sucesos nuevos en la ciudad** (`fuente/tebas/539t_sucesos.js`): un ladrón, una mujer que pide pan, un vecino que pide grano prestado (lo devuelve a los tres días), una picadura de escorpión, una tormenta de arena, un fuego en un tejado, la leva para limpiar el canal, un banquete, un niño perdido, la oca de Amón, un poema de amor, hacer de testigo en la venta de un burro y un entierro. Dos o tres opciones cada uno, con su resultado y, en letra pequeña, lo que se sabe de verdad.
 - **En el río**: una racha de viento, dos soldados que quieren quedarse el barco (decreto de Horemheb) y el vado con el ternero y el cocodrilo; uno por viaje. El hipopótamo, que era un aviso, el banco de arena y la sirga salen también en cartel.

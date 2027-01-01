@@ -1,0 +1,561 @@
+# Nombre y lema de cada destino (el cartel que sale al entrar en una ciudad) y la fecha de la cabecera.
+
+@f4596f43
+La colònia espartana d'Itàlia, la més rica de la Magna Grècia, entre dos mars.
+Sparta's colony in Italy, the richest in Magna Graecia, between two seas.
+
+@7caad5ce
+El vell port de Cnossos i la cova d'Ilitia, la deessa que ajuda a néixer.
+The old harbour of Knossos and the cave of Eileithyia, the goddess who helps at birth.
+
+@038a9ec4
+Amnisos
+Amnisos
+
+@3a5d81c3
+Arcanes i el mont Juktas
+Archanes and Mount Juktas
+
+@8aeb52d5
+Vinyes al peu de la muntanya sagrada on, diuen, està enterrat Zeus.
+Vineyards at the foot of the sacred mountain where, they say, Zeus is buried.
+
+@1a8459a4
+La gran ciutat de la plana de la Messara, amb les seves lleis gravades en pedra.
+The great city of the Mesara plain, with its laws carved in stone.
+
+@70405d11
+Festos i Hàgia Tríada
+Phaistos and Hagia Triada
+
+@2560ea6c
+Les ruïnes del palau sobre el turó, davant del mont Ida.
+The ruins of the palace on the hill, facing Mount Ida.
+
+@53b83579
+Comos
+Kommos
+
+@1316eb69
+La platja on atracaven els vaixells de Festos, i un santuari amb un altar fenici.
+The beach where the ships of Phaistos landed, and a sanctuary with a Phoenician altar.
+
+@9c2585e9
+Les ruïnes d'un palau vora el mar, entre la plana i la muntanya.
+The ruins of a palace by the sea, between the plain and the mountain.
+
+@ff0a26b8
+L'altiplà de Lassithi
+The Lasithi plateau
+
+@eeead38f
+Una plana alta envoltada de muntanyes: la cova on va néixer Zeus i un poble refugi als cims.
+A high plain ringed by mountains: the cave where Zeus was born and a refuge village on the peaks.
+
+@38f64e63
+Dreros i Lató
+Dreros and Lato
+
+@a4f4ffee
+Ciutats dòriques de muntanya: aquí es va gravar la llei grega més antiga que coneixem.
+Dorian mountain cities: here the oldest Greek law we know of was carved.
+
+@6907aa41
+Gúrnia
+Gournia
+
+@15d891dd
+Un poble minoic sencer sota la terra, vora la badia de Mirabello.
+A whole Minoan town under the earth, by the Bay of Mirabello.
+
+@92e69e11
+Presos
+Praisos
+
+@f24bb7f5
+La ciutat dels eteocretencs, que conserven la llengua d'abans dels grecs.
+The city of the Eteocretans, who keep the language from before the Greeks.
+
+@e56efdd5
+Zakros i la vall dels Morts
+Zakros and the Valley of the Dead
+
+@91c375d3
+Una cala a l'extrem oriental de Creta, el palau oblidat i un barranc ple de tombes.
+A cove at the eastern tip of Crete, the forgotten palace and a ravine full of tombs.
+
+@cd91e48b
+Cidònia
+Cydonia
+
+@63d2795a
+La gran ciutat de l'oest de Creta, amb el seu port, els seus arquers i els seus gossos de caça.
+The great city of western Crete, with its harbour, its archers and its hunting dogs.
+
+@493ce0ab
+Les Muntanyes Blanques i la gorja
+The White Mountains and the gorge
+
+@19921235
+Una gorja de roca entre xiprers que baixa de les muntanyes fins al mar de Líbia.
+A rocky gorge among cypresses that runs down from the mountains to the Libyan Sea.
+
+@e0efb0f7
+Moclos i Pseira
+Mochlos and Pseira
+
+@510b1f87
+Illots i caletes de la badia de Mirabello: pobles minoics de pescadors, joiers i tintorers.
+Islets and coves of the Bay of Mirabello: Minoan villages of fishermen, jewellers and dyers.
+
+@cd7a08e6
+Lictos
+Lyttos
+
+@d798336a
+L'orgullosa ciutat dòrica de les muntanyes, que es diu colònia d'Esparta.
+The proud Dorian city in the hills, which calls itself a colony of Sparta.
+
+@4e2f60ad
+Ítanos i el palmerar
+Itanos and the palm grove
+
+@9c126f58
+El port de l'extrem nord-est de Creta i un bosc de palmeres vora el mar.
+The harbour at the north-eastern tip of Crete and a wood of palm trees by the sea.
+
+@d641e020
+Falasarna
+Phalasarna
+
+@6abe2f2c
+La ciutat de l'extrem oest de Creta, amb un port tancat entre muralles.
+The city at the western tip of Crete, with a harbour enclosed by walls.
+
+@f67a2e0d
+La ciutat de l'altiplà sobre la badia, on les Sirenes van perdre les ales.
+The city on the plateau above the bay, where the Sirens lost their wings.
+
+@3a168c1d
+Eleuterna
+Eleutherna
+
+@862640ab
+Una ciutat en una cresta entre dos barrancs, al peu de l'Ida, amb una necròpolis d'herois.
+A city on a ridge between two ravines, at the foot of Ida, with a cemetery of heroes.
+
+@59a9cfb9
+La ciutat santa d'Amon: Karnak, Luxor i les tombes dels reis a l'altra banda del riu.
+The holy city of Amun: Karnak, Luxor and the tombs of the kings across the river.
+
+@81935c7b
+El mercat dels grecs a Ibèria, al costat de la ciutat dels indigets.
+The Greeks' market in Iberia, next to the city of the Indiketes.
+
+@6b24e2a3
+La gran ciutat etrusca de la costa, amb el seu port de Pirgi i els seus túmuls.
+The great Etruscan city of the coast, with its port of Pyrgi and its tumuli.
+
+@b985da07
+La ciutat de l'estret, davant de Sicília, entre Escil·la i Caribdis.
+The city of the strait, facing Sicily, between Scylla and Charybdis.
+
+@0e32db9a
+La vella ciutat fenícia del temple d'Hèrcules, a la vora de l'Oceà.
+The old Phoenician city of the temple of Hercules, at the edge of the Ocean.
+
+@8e28669f
+La ciutat dels Barca, entre el mar i la llacuna, al costat de les mines de plata.
+The city of the Barcids, between the sea and the lagoon, next to the silver mines.
+
+@46ec8a93
+La capital de la Bètica, vora el Betis, entre oliveres: la pàtria dels Sèneca.
+The capital of Baetica, by the Baetis, among olive groves: the home of the Senecas.
+
+@b761479e
+Les mines d'or del nord-oest, on els romans esfondren muntanyes amb aigua.
+The gold mines of the north-west, where the Romans bring down mountains with water.
+
+@29fd2e29
+La ciutat grega de la Gàl·lia, fundada pels focis.
+The Greek city of Gaul, founded by the Phocaeans.
+
+@feeddc2d
+La colònia dels veterans d'Egipte, amb el seu temple i el seu aqüeducte.
+The colony of the veterans of Egypt, with its temple and its aqueduct.
+
+@7e844108
+La capital de les Tres Gàl·lies, a la confluència del Roine i l'Arar.
+The capital of the Three Gauls, where the Rhône and the Arar meet.
+
+@cdefd95e
+L'oppidum on Cèsar va vèncer Vercingètorix.
+The oppidum where Caesar defeated Vercingetorix.
+
+@2bd31cc2
+La capital d'Egipte: el Far, el Museu i la tomba d'Alexandre.
+The capital of Egypt: the Pharos, the Museum and the tomb of Alexander.
+
+@54a84ab6
+La ciutat del bou Apis i les piràmides: la gran visita dels viatgers romans.
+The city of the Apis bull and the pyramids: the great sight for Roman travellers.
+
+@4dece8dd
+Nemus Dianae · El llac de Nemi
+Nemus Dianae · Lake Nemi
+
+@2a69cf1a
+El llac rodó al bosc de Diana, vora la Via Àpia, passada Arícia.
+The round lake in Diana's wood, by the Appian Way, beyond Aricia.
+
+@8fc0dd4d
+La muntanya solitària d'Apol·lo Sorà, al nord de Roma, vora la Via Flamínia.
+The lonely mountain of Apollo Soranus, north of Rome, by the Via Flaminia.
+
+@aba5db60
+Les fonts del Clitumne, a l'Úmbria: aigua clara, un temple petit i bous blancs.
+The springs of the Clitumnus, in Umbria: clear water, a small temple and white oxen.
+
+@2d347d55
+El gran bosc d'avets i pins dels bruttis, d'on surt la millor pega.
+The great forest of firs and pines of the Bruttians, source of the best pitch.
+
+@02b12986
+El bosc temut d'Etrúria, vora el llac Ciminià.
+The dreaded forest of Etruria, by Lake Ciminius.
+
+@63147b96
+El congost on els samnites van humiliar un exèrcit romà.
+The defile where the Samnites humiliated a Roman army.
+
+@50ee6e01
+Les pedreres de Luna
+The quarries of Luna
+
+@c716d97e
+Les muntanyes de marbre blanc vora el port de Luna.
+The mountains of white marble by the port of Luna.
+
+@ed5fb7c6
+El delta del Po
+The Po delta
+
+@ad86a93f
+Les boques del Po, entre canyissars, pollancres i llacunes.
+The mouths of the Po, among reed beds, poplars and lagoons.
+
+@9eec14c8
+El rierol que va ser frontera d'Itàlia i que Cèsar va creuar el 49 a.C.
+The stream that was once the border of Italy and that Caesar crossed in 49 BC.
+
+@522d4765
+La ciutat grega més gran d'Occident: Arquimedes, la font d'Aretusa i les pedreres.
+The greatest Greek city of the West: Archimedes, the spring of Arethusa and the quarries.
+
+@2487749f
+El volcà de Vulcà i els Ciclops, sobre vinyes de cendra.
+The volcano of Vulcan and the Cyclopes, above vineyards of ash.
+
+@0d04d4e8
+La capital de Sardenya: blat, salines, flamencs i torres de pedra.
+The capital of Sardinia: wheat, salt pans, flamingos and stone towers.
+
+@aa07c5e7
+La vella Alàlia dels focis, vora l'estany de les ostres.
+The old Alalia of the Phocaeans, by the oyster lagoon.
+
+@6becb342
+El port de Roma, a la boca del Tíber: magatzems, vaixells i el gran far de Claudi.
+The port of Rome, at the mouth of the Tiber: warehouses, ships and the great lighthouse of Claudius.
+
+@3f0c07e2
+Les cascades de l'Ànio, el temple de la Sibil·la i les pedreres de travertí.
+The waterfalls of the Anio, the temple of the Sibyl and the travertine quarries.
+
+@c24b7ad8
+El santuari en terrasses de la Fortuna Primigènia i les seves sorts.
+The terraced sanctuary of Fortuna Primigenia and its lots.
+
+@482c8836
+La ciutat del luxe, dels perfums i dels gladiadors d'Espàrtac.
+The city of luxury, of perfumes and of Spartacus's gladiators.
+
+@3bbb5b63
+Cumes i Baies
+Cumae and Baiae
+
+@740db23e
+La cova de la Sibil·la, el llac Avern i les termes de Baies.
+The cave of the Sibyl, Lake Avernus and the baths of Baiae.
+
+@21af9926
+Pompeia sepultada
+Buried Pompeii
+
+@c22eae1c
+Un any després de l'erupció: una plana de cendra grisa sota el Vesuvi fumejant.
+A year after the eruption: a plain of grey ash beneath smoking Vesuvius.
+
+@3942d897
+La colònia d'Esparta, entre dos mars, amb les seves conquilles de porpra.
+The colony of Sparta, between two seas, with its purple shells.
+
+@d7571794
+Aquileia
+Aquileia
+
+@1882141c
+El gran mercat del nord-est: vi, ferro i l'ambre del nord.
+The great market of the north-east: wine, iron and amber from the north.
+
+@d1ed5fb0
+Ravenna
+Ravenna
+
+@bf19117e
+La base de la flota de l'Adriàtic, una ciutat sobre pilons entre llacunes.
+The base of the Adriatic fleet, a city on piles among lagoons.
+
+@5c2aca1b
+La ciutat dels ínsubres, al mig de la plana del Po.
+The city of the Insubres, in the middle of the Po plain.
+
+@552b3a5e
+Augusta Praetoria i els Alps
+Augusta Praetoria and the Alps
+
+@0227a95f
+La colònia d'August al peu dels passos dels Alps.
+Augustus's colony at the foot of the Alpine passes.
+
+@ec3021f1
+El turó dels temples dòrics, davant del mar d'Àfrica.
+The hill of the Doric temples, facing the African sea.
+
+@60552f04
+El temple sense acabar i el teatre dels èlims, que es deien troians.
+The unfinished temple and the theatre of the Elymians, who called themselves Trojans.
+
+@d7f97b15
+La capital d'Acaia, refundada per Cèsar, entre dos mars.
+The capital of Achaea, refounded by Caesar, between two seas.
+
+@09d50cc6
+La ciutat dels filòsofs, convertida en universitat de l'imperi.
+The city of the philosophers, now the university of the empire.
+
+@b22d8655
+L'illa d'Apol·lo, gairebé deserta després dels saquejos.
+Apollo's island, almost deserted after the sackings.
+
+@7760b048
+La capital d'Àsia i el temple d'Àrtemis, una de les set meravelles.
+The capital of Asia and the temple of Artemis, one of the seven wonders.
+
+@a3ad0138
+L'acròpolis del gran altar i de la biblioteca del pergamí.
+The acropolis of the great altar and of the parchment library.
+
+@7f0c196d
+L'illa del Colós caigut i de l'escola de retòrica.
+The island of the fallen Colossus and of the school of rhetoric.
+
+@215822bc
+La tercera ciutat de l'imperi, amb el seu carrer de columnes i el bosc de Dafne.
+The third city of the empire, with its colonnaded street and the grove of Daphne.
+
+@edb72033
+Jerusalem
+Jerusalem
+
+@495b707f
+Deu anys després de la seva destrucció per Titus: ruïnes, tres torres i un campament.
+Ten years after its destruction by Titus: ruins, three towers and a camp.
+
+@b129453d
+El santuari de la deessa nascuda de l'escuma i l'illa del coure.
+The sanctuary of the goddess born of the foam, and the island of copper.
+
+@79a01671
+L'illa de la mel, de les teles fines i del naufragi de Pau.
+The island of honey, of fine cloth and of Paul's shipwreck.
+
+@4efbe08a
+La colònia de Tera a l'Àfrica, que vivia del silfi, avui extingit.
+Thera's colony in Africa, which lived off silphium, now extinct.
+
+@1a502ebb
+La ciutat del Tajo, de les salaons i de les eugues del vent.
+The city of the Tagus, of salted fish and of the mares of the wind.
+
+@24cac0ae
+La ciutat del Tàmesi, reconstruïda després de l'incendi de Boudica.
+The city on the Thames, rebuilt after Boudica's fire.
+
+@9c6c4acc
+El campament d'Agrícola
+Agricola's camp
+
+@d6d8e89d
+L'any 80: l'exèrcit d'Agrícola avança cap al nord de Britània.
+The year 80: Agricola's army advances into the north of Britannia.
+
+@e0107c4a
+Colonia Agrippina
+Colonia Agrippina
+
+@f680cc97
+La colònia dels ubis a la riba del Rin, frontera amb la Germània lliure.
+The colony of the Ubii on the bank of the Rhine, on the border with free Germania.
+
+@bfee1487
+El gran campament del Rin, amb el monument de Drus.
+The great camp on the Rhine, with the monument of Drusus.
+
+@74cb9a1d
+El campament de la frontera del Danubi, a la ruta de l'ambre.
+The camp on the Danube frontier, on the Amber Road.
+
+@745cd38f
+La capital de Dalmàcia, en una badia entre illes.
+The capital of Dalmatia, in a bay among islands.
+
+@6cb87b42
+Cesarea de Mauritània
+Caesarea in Mauretania
+
+@af2d2c1f
+La capital del rei Juba i de la filla de Cleòpatra.
+The capital of King Juba and of Cleopatra's daughter.
+
+@945353b5
+La roca dels reis de Numídia, Massinissa i Jugurta.
+The rock of the kings of Numidia, Masinissa and Jugurtha.
+
+@63b20da9
+Els Alps Julians i Emona
+The Julian Alps and Emona
+
+@4b2e2b09
+El pas d'Ocra, entre Aquileia i el Danubi, per on diuen que va passar l'Argo.
+The Ocra pass, between Aquileia and the Danube, where they say the Argo went through.
+
+@5c65fed5
+Henna i el llac de Pergusa
+Henna and Lake Pergusa
+
+@403de00a
+El centre de Sicília, on Plutó va raptar Prosèrpina.
+The centre of Sicily, where Pluto carried off Proserpina.
+
+@cbef4073
+Les ruïnes de Selinunt
+The ruins of Selinus
+
+@06ea3483
+Una ciutat grega morta, entre api silvestre i pedreres abandonades.
+A dead Greek city, among wild celery and abandoned quarries.
+
+@9c12dc73
+El santuari dels Misteris, al camí de Corint a Atenes.
+The sanctuary of the Mysteries, on the road from Corinth to Athens.
+
+@3368fb99
+Esmirna
+Smyrna
+
+@ccc415db
+La ciutat que diu ser la pàtria d'Homer, entre Efes i Pèrgam.
+The city that claims to be Homer's birthplace, between Ephesus and Pergamum.
+
+@a2800186
+La ciutat de la porpra, unida a terra pel dic d'Alexandre.
+The city of purple, joined to the mainland by Alexander's causeway.
+
+@dfe6eaef
+El llac de Galilea
+The Sea of Galilee
+
+@699b5e00
+El llac dels pescadors, entre Tiberíades i Magdala.
+The lake of the fishermen, between Tiberias and Magdala.
+
+@106564f6
+Eburacum
+Eburacum
+
+@e2414542
+La fortalesa nova de la Legió IX, al país dels brigants.
+The new fortress of the Ninth Legion, in the land of the Brigantes.
+
+@d64eeba4
+La ciutat dels trèvers, amb el seu pont nou sobre el Mosel·la.
+The city of the Treveri, with its new bridge over the Moselle.
+
+@8efb933a
+La plana de Zama
+The plain of Zama
+
+@f8751d66
+El camp de la batalla en què Escipió va vèncer Anníbal.
+The battlefield where Scipio defeated Hannibal.
+
+@fa3157c6
+El bosc de Teutoburg
+The Teutoburg Forest
+
+@51ca40db
+El bosc més enllà del Rin on Armini va destruir les legions de Varus.
+The forest beyond the Rhine where Arminius destroyed the legions of Varus.
+
+@b5e35686
+Tebes i els Colossos de Mèmnon
+Thebes and the Colossi of Memnon
+
+@16ce6413
+Llogarets entre ruïnes gegants: Karnak, Luxor, el Colós que canta i les tombes dels reis.
+Villages among giant ruins: Karnak, Luxor, the singing Colossus and the tombs of the kings.
+
+la costa de los ligures
+la costa dels lígurs
+the coast of the Ligurians
+
+casi sin riesgo
+gairebé sense risc
+little risk
+
+La capital del Imperio: un millón de habitantes entre siete colinas y el Tíber.
+La capital de l'Imperi: un milió d'habitants entre set turons i el Tíber.
+The capital of the Empire: a million people between seven hills and the Tiber.
+
+La ciudad de Atenea, al pie de la Acrópolis, unida al Pireo por los Muros Largos.
+La ciutat d'Atena, al peu de l'Acròpolis, unida al Pireu pels Murs Llargs.
+The city of Athena, at the foot of the Acropolis, joined to the Piraeus by the Long Walls.
+
+{0} del año {1} d.C.
+{0} de l'any {1} d.C.
+{0} of AD {1}
+
+{0} del {1} a.C.
+{0} del {1} a.C.
+{0} of {1} BC
+
+óbolo
+òbol
+obol
+
+óbolos
+òbols
+obols
+
+sestercio
+sesterci
+sesterce
+
+sestercios
+sestercis
+sesterces
+
+" vigilia de la noche"
+" vigília de la nit"
+" watch of the night"

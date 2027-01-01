@@ -1,0 +1,1172 @@
+# Rutas de viaje, menú de Esc, primer cuarto de hora, gestos y periplo (501, 430, 337, 500, 121, 111, 106).
+el estrecho de Mesina
+l'estret de Messina
+the Strait of Messina
+
+el oeste de Sicilia
+l'oest de Sicília
+the west of Sicily
+
+las Columnas de Hércules
+les Columnes d'Hèrcules
+the Pillars of Hercules
+
+el estrecho entre Córcega y Cerdeña
+l'estret entre Còrsega i Sardenya
+the strait between Corsica and Sardinia
+
+el sur de Cerdeña
+el sud de Sardenya
+the south of Sardinia
+
+las Baleares
+les Balears
+the Balearic Islands
+
+el Océano
+l'Oceà
+the Ocean
+
+el canal de Britania
+el canal de Britània
+the British Channel
+
+el golfo de Corinto
+el golf de Corint
+the Gulf of Corinth
+
+el cabo Ténaro
+el cap Tènaron
+Cape Taenarum
+
+el cabo Malea
+el cap Malea
+Cape Malea
+
+el cabo Sunio
+el cap Súnion
+Cape Sounion
+
+las Cícladas
+les Cíclades
+the Cyclades
+
+el sur de Creta
+el sud de Creta
+the south of Crete
+
+el canal de Eubea
+el canal d'Eubea
+the Euboean channel
+
+el monte Atos
+el mont Atos
+Mount Athos
+
+el Helesponto
+l'Hel·lespont
+the Hellespont
+
+el Bósforo
+el Bòsfor
+the Bosporus
+
+Licia
+Lícia
+Lycia
+
+el Pirineo
+els Pirineus
+the Pyrenees
+
+las Termópilas
+les Termòpiles
+Thermopylae
+
+Cícico
+Cízic
+Cyzicus
+
+Laodicea de Siria
+Laodicea de Síria
+Laodicea in Syria
+
+el Nilo Medio
+el Nil Mitjà
+the Middle Nile
+
+Anfípolis
+Amfípolis
+Amphipolis
+
+la Tracia
+la Tràcia
+Thrace
+
+la Tesprotia
+la Tespròtia
+Thesprotia
+
+Hespérides
+Hespèrides
+Euesperides
+
+la Vía Ostiense
+la Via Ostiense
+the Via Ostiensis
+
+el Tíber
+el Tíber
+the Tiber
+
+la Vía Apia
+la Via Àpia
+the Appian Way
+
+la Vía Campana
+la Via Campana
+the Via Campana
+
+los caminos de Campania
+els camins de la Campània
+the roads of Campania
+
+la Vía Popilia
+la Via Popília
+the Via Popilia
+
+la costa de Lucania
+la costa de Lucània
+the coast of Lucania
+
+los montes de la Sila
+les muntanyes de la Sila
+the Sila mountains
+
+la costa del golfo de Tarento
+la costa del golf de Tàrent
+the coast of the Gulf of Tarentum
+
+la Vía Latina
+la Via Llatina
+the Via Latina
+
+los caminos del Samnio
+els camins del Samni
+the roads of Samnium
+
+la Vía Minucia
+la Via Minúcia
+the Via Minucia
+
+la Vía Tiburtina
+la Via Tiburtina
+the Via Tiburtina
+
+la Vía Valeria
+la Via Valèria
+the Via Valeria
+
+la Vía Prenestina
+la Via Prenestina
+the Via Praenestina
+
+la Vía Salaria
+la Via Salària
+the Via Salaria
+
+la costa del Adriático
+la costa de l'Adriàtic
+the Adriatic coast
+
+la Vía Flaminia
+la Via Flamínia
+the Via Flaminia
+
+la Vía Cassia
+la Via Càssia
+the Via Cassia
+
+los pasos del Apenino
+els passos dels Apenins
+the Apennine passes
+
+la Vía Aurelia
+la Via Aurèlia
+the Via Aurelia
+
+los caminos de Etruria
+els camins d'Etrúria
+the roads of Etruria
+
+la Vía Emilia
+la Via Emília
+the Via Aemilia
+
+la costa de Rávena
+la costa de Ravenna
+the coast of Ravenna
+
+la Vía Postumia
+la Via Postúmia
+the Via Postumia
+
+las calzadas de la Transpadana
+les calçades de la Transpadana
+the roads of Transpadana
+
+los pasos de los Alpes
+els passos dels Alps
+the Alpine passes
+
+la Vía Domicia
+la Via Domícia
+the Via Domitia
+
+el valle del Ródano
+la vall del Roine
+the Rhône valley
+
+la Vía Augusta
+la Via Augusta
+the Via Augusta
+
+las calzadas del Ebro
+les calçades de l'Ebre
+the Ebro roads
+
+las calzadas de la Meseta
+les calçades de la Meseta
+the roads of the Meseta
+
+las calzadas de Lusitania
+les calçades de Lusitània
+the roads of Lusitania
+
+la ruta del ámbar
+la ruta de l'ambre
+the Amber Road
+
+las calzadas de Agripa
+les calçades d'Agripa
+Agrippa's roads
+
+la calzada del Rin
+la calçada del Rin
+the Rhine road
+
+los bosques de Germania
+els boscos de Germània
+the forests of Germania
+
+las calzadas de Britania
+les calçades de Britània
+the roads of Britannia
+
+la costa de Dalmacia
+la costa de Dalmàcia
+the coast of Dalmatia
+
+la Vía Egnatia
+la Via Egnàcia
+the Via Egnatia
+
+los caminos de Grecia
+els camins de Grècia
+the roads of Greece
+
+las calzadas de Asia
+les calçades d'Àsia
+the roads of Asia
+
+las calzadas de Siria
+les calçades de Síria
+the roads of Syria
+
+el Nilo
+el Nil
+the Nile
+
+las calzadas de África
+les calçades d'Àfrica
+the roads of Africa
+
+los montes de Mauritania
+les muntanyes de Mauritània
+the mountains of Mauretania
+
+las calzadas de Sicilia
+les calçades de Sicília
+the roads of Sicily
+
+la costa de Mégara
+la costa de Mègara
+the coast of Megara
+
+el Citerón
+el Citeró
+Mount Cithaeron
+
+los caminos del Ática
+els camins de l'Àtica
+the roads of Attica
+
+los caminos de Beocia
+els camins de Beòcia
+the roads of Boeotia
+
+la Fócide
+la Fòcida
+Phocis
+
+el Pindo
+el Pindos
+the Pindus
+
+Etolia y Acarnania
+Etòlia i Acarnània
+Aetolia and Acarnania
+
+los caminos de la Argólide
+els camins de l'Argòlida
+the roads of the Argolid
+
+la costa de Acaya
+la costa d'Acaia
+the coast of Achaea
+
+los montes de Arcadia
+les muntanyes d'Arcàdia
+the mountains of Arcadia
+
+el Taigeto
+el Taíget
+Mount Taygetus
+
+la costa de Tracia
+la costa de Tràcia
+the coast of Thrace
+
+los caminos de Asia
+els camins d'Àsia
+the roads of Asia
+
+los caminos de Creta
+els camins de Creta
+the roads of Crete
+
+los montes de Creta
+les muntanyes de Creta
+the mountains of Crete
+
+los caminos de la Magna Grecia
+els camins de la Magna Grècia
+the roads of Magna Graecia
+
+la costa del Ponto
+la costa del Pont
+the coast of Pontus
+
+el bosque Ciminio
+el bosc Ciminià
+the Ciminian Forest
+
+el Soracte
+el Soracte
+Mount Soracte
+
+el delta del Po
+el delta del Po
+the Po delta
+
+la Sila
+la Sila
+the Sila
+
+Tebas de Egipto
+Tebes d'Egipte
+Thebes in Egypt
+
+medio día
+mig dia
+half a day
+
+un día y medio
+un dia i mig
+a day and a half
+
+un mes y medio
+un mes i mig
+a month and a half
+
+unos dos meses y medio
+uns dos mesos i mig
+about two and a half months
+
+más de tres meses
+més de tres mesos
+over three months
+
+un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce
+un|dos|tres|quatre|cinc|sis|set|vuit|nou|deu|onze|dotze
+one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve
+
+{0} días
+{0} dies
+{0} days
+
+dos semanas
+dues setmanes
+two weeks
+
+unas dos semanas
+unes dues setmanes
+about two weeks
+
+tres semanas
+tres setmanes
+three weeks
+
+unas tres semanas
+unes tres setmanes
+about three weeks
+
+un mes
+un mes
+a month
+
+alrededor de un mes
+al voltant d'un mes
+about a month
+
+cinco semanas
+cinc setmanes
+five weeks
+
+unas cinco semanas
+unes cinc setmanes
+about five weeks
+
+dos meses
+dos mesos
+two months
+
+unos dos meses
+uns dos mesos
+about two months
+
+dos meses y medio
+dos mesos i mig
+two and a half months
+
+tres meses
+tres mesos
+three months
+
+unos tres meses
+uns tres mesos
+about three months
+
+{0} de navegación, por {1}
+{0} de navegació, per {1}
+{0} by sea, via {1}
+
+{0} de navegación
+{0} de navegació
+{0} by sea
+
+{0} remontando {1}
+{0} remuntant {1}
+{0} up {1}
+
+{0} bajando por {1}
+{0} baixant per {1}
+{0} down {1}
+
+{0} de camino por {1}
+{0} de camí per {1}
+{0} on the road, by {1}
+
+{0} de camino
+{0} de camí
+{0} on the road
+
+{0} hasta {1} ({2})
+{0} fins a {1} ({2})
+{0} to {1} ({2})
+
+con algún riesgo
+amb algun risc
+some risk
+
+peligrosa: es invierno
+perillosa: és hivern
+dangerous: it is winter
+
+la más rápida
+la més ràpida
+the fastest
+
+la más barata
+la més barata
+the cheapest
+
+la más segura
+la més segura
+the safest
+
+Todo por tierra
+Tot per terra
+All by land
+
+Es invierno: el mar está «cerrado». Plinio dice que la primavera lo abre a los navegantes (II 122). Quien zarpa ahora va despacio y se arriesga.
+És hivern: el mar està «tancat». Plini diu que la primavera l'obre als navegants (II 122). Qui salpa ara va a poc a poc i s'arrisca.
+It is winter: the sea is “closed”. Pliny says that spring opens it to sailors (II 122). Whoever sails now goes slowly and takes a risk.
+
+Es invierno: Hesíodo solo aconseja el mar en la buena estación (Trabajos y días 663-665). Quien zarpa ahora va despacio y se arriesga.
+És hivern: Hesíode només aconsella el mar a la bona estació (Treballs i dies 663-665). Qui salpa ara va a poc a poc i s'arrisca.
+It is winter: Hesiod recommends the sea only in the good season (Works and Days 663-665). Whoever sails now goes slowly and takes a risk.
+
+Por mar se va más deprisa, pero manda el viento. Por las calzadas, un carruaje hace unas 27 millas al día.
+Per mar es va més de pressa, però mana el vent. Per les calçades, un carruatge fa unes 27 milles al dia.
+It is faster by sea, but the wind rules. On the highways, a carriage covers some 27 miles a day.
+
+De cabo en cabo, un barco hace unos cien kilómetros al día. A pie, Heródoto cuenta 150 estadios (V 53), unos 27.
+De cap en cap, un vaixell fa uns cent quilòmetres al dia. A peu, Heròdot compta 150 estadis (V 53), uns 27.
+From headland to headland, a ship covers about a hundred kilometres a day. On foot, Herodotus reckons 150 stades (V 53), about 27.
+
+¿Por dónde vas?
+Per on vas?
+Which way do you go?
+
+"\" style=\"width:100%;height:auto;border-radius:6px;display:block\" role=\"img\" aria-label=\"Mapa de las rutas\"></canvas><p class=\"sub\" style=\"margin:6px 0 0\">"
+"\" style=\"width:100%;height:auto;border-radius:6px;display:block\" role=\"img\" aria-label=\"Mapa de les rutes\"></canvas><p class=\"sub\" style=\"margin:6px 0 0\">"
+"\" style=\"width:100%;height:auto;border-radius:6px;display:block\" role=\"img\" aria-label=\"Map of the routes\"></canvas><p class=\"sub\" style=\"margin:6px 0 0\">"
+
+</p><p class="sub" style="margin:2px 0 0;opacity:.75"><span style="color:#e07a5a">━</span> por tierra · <span style="color:#8fc0d8">╍</span> por mar · <span style="color:#6fc0c8">━</span> por río</p>
+</p><p class="sub" style="margin:2px 0 0;opacity:.75"><span style="color:#e07a5a">━</span> per terra · <span style="color:#8fc0d8">╍</span> per mar · <span style="color:#6fc0c8">━</span> per riu</p>
+</p><p class="sub" style="margin:2px 0 0;opacity:.75"><span style="color:#e07a5a">━</span> by land · <span style="color:#8fc0d8">╍</span> by sea · <span style="color:#6fc0c8">━</span> by river</p>
+
+</span><span>Mejor me quedo</span>
+</span><span>Millor em quedo</span>
+</span><span>I'd rather stay</span>
+
+<span class="label">Buen viaje</span><br>Elegiste el camino más seguro y llegas sin ningún contratiempo.
+<span class="label">Bon viatge</span><br>Has triat el camí més segur i arribes sense cap contratemps.
+<span class="label">A good journey</span><br>You chose the safest way and arrive without mishap.
+
+Hablar y usar
+Parlar i fer servir
+Talk and use
+
+Mirar con atención
+Mirar amb atenció
+Look closely
+
+Pedir ayuda
+Demanar ajuda
+Ask for help
+
+Shift izq.
+Maj. esq.
+Left Shift
+
+Shift der.
+Maj. dr.
+Right Shift
+
+"\" style=\"margin-left:6px\">Cambiar</button></span></div>"
+"\" style=\"margin-left:6px\">Canviar</button></span></div>"
+"\" style=\"margin-left:6px\">Change</button></span></div>"
+
+Corres (Shift para andar)
+Corres (Maj. per caminar)
+You run (Shift to walk)
+
+Andas
+Camines
+You walk
+
+Lector de pantalla: anunciar cada diálogo entero y dónde estás
+Lector de pantalla: anunciar cada diàleg sencer i on ets
+Screen reader: announce each whole dialogue and where you are
+
+Correr sin mantener pulsado: Shift alterna andar y correr
+Córrer sense mantenir premut: Maj. alterna caminar i córrer
+Run without holding: Shift switches between walking and running
+
+Menos movimiento: sin balanceo de cámara ni efectos que se mueven
+Menys moviment: sense balanceig de càmera ni efectes que es mouen
+Less motion: no camera sway or moving effects
+
+<div style="padding:8px;border:1px solid #6a4a30;border-radius:8px;margin:6px 0"><b>Teclas</b> <span class="sub" style="opacity:.8">(pulsa «Cambiar» y luego la tecla nueva; Esc cancela)</span><div id="acc3K">
+<div style="padding:8px;border:1px solid #6a4a30;border-radius:8px;margin:6px 0"><b>Tecles</b> <span class="sub" style="opacity:.8">(prem «Canviar» i després la tecla nova; Esc cancel·la)</span><div id="acc3K">
+<div style="padding:8px;border:1px solid #6a4a30;border-radius:8px;margin:6px 0"><b>Keys</b> <span class="sub" style="opacity:.8">(press “Change” and then the new key; Esc cancels)</span><div id="acc3K">
+
+</div><button class="quiz" id="acc3R" style="margin-top:8px">Volver a las teclas de siempre</button></div>
+</div><button class="quiz" id="acc3R" style="margin-top:8px">Tornar a les tecles de sempre</button></div>
+</div><button class="quiz" id="acc3R" style="margin-top:8px">Restore the default keys</button></div>
+
+Pulsa una tecla…
+Prem una tecla…
+Press a key…
+
+"Estás en "
+"Ets a "
+"You are in "
+
+Muévete y mira alrededor
+Mou-te i mira al voltant
+Move and look around
+
+Habla con alguien (E o la mano)
+Parla amb algú (E o la mà)
+Talk to someone (E or the hand)
+
+Aprende tu primera lección
+Aprèn la teva primera lliçó
+Learn your first lesson
+
+Visita un lugar del Foro o lee una inscripción
+Visita un lloc del Fòrum o llegeix una inscripció
+Visit a place in the Forum or read an inscription
+
+Visita un lugar o lee una estela
+Visita un lloc o llegeix una estela
+Visit a place or read a stele
+
+Abre el plano (M) y mira adónde ir
+Obre el plànol (M) i mira on anar
+Open the map (M) and see where to go
+
+"<b style=\"color:#e8b06a\">Tu primer cuarto de hora · "
+"<b style=\"color:#e8b06a\">El teu primer quart d'hora · "
+"<b style=\"color:#e8b06a\">Your first quarter of an hour · "
+
+<br><span style="opacity:.6;font-size:.85em">(toca para plegar · G: pedir ayuda)</span>
+<br><span style="opacity:.6;font-size:.85em">(toca per plegar · G: demanar ajuda)</span>
+<br><span style="opacity:.6;font-size:.85em">(tap to fold · G: ask for help)</span>
+
+<span class="label">Tu primer cuarto de hora</span><br>
+<span class="label">El teu primer quart d'hora</span><br>
+<span class="label">Your first quarter of an hour</span><br>
+
+" lecciones, "
+" lliçons, "
+" lessons, "
+
+" lugares y "
+" llocs i "
+" places and "
+
+" conversaciones. A partir de ahora, el pedagogo solo habla si lo llamas (G)."
+" converses. A partir d'ara, el pedagog només parla si el crides (G)."
+" conversations. From now on, the pedagogue speaks only if you call him (G)."
+
+Tirar las tabas
+Tirar els astràgals
+Throw the knucklebones
+
+Hacer saltar un óstrakon
+Fer saltar un óstrakon
+Skim an óstrakon
+
+Hacer saltar un óstrakon (acércate al agua)
+Fer saltar un óstrakon (acosta't a l'aigua)
+Skim an óstrakon (go to the water)
+
+<b>Gestos</b>
+<b>Gestos</b>
+<b>Gestures</b>
+
+<small>tecla , para cerrar</small>
+<small>tecla , per tancar</small>
+<small>key , to close</small>
+
+Gestos (tecla ,)
+Gestos (tecla ,)
+Gestures (key ,)
+
+Saludas con la mano en alto. «¡Salve!», te contestan.
+Saludes amb la mà enlaire. «Salve!», et contesten.
+You wave. “Salve!”, they answer.
+
+Saludas con la mano en alto. «¡Khaîre!», te contestan.
+Saludes amb la mà enlaire. «Khaîre!», et contesten.
+You wave. “Khaîre!”, they answer.
+
+Saludas… pero no hay nadie cerca que te vea.
+Saludes… però no hi ha ningú a prop que et vegi.
+You wave… but nobody is near enough to see you.
+
+Te sientas a mirar pasar la vida. Muévete para levantarte.
+T'asseus a mirar passar la vida. Mou-te per aixecar-te.
+You sit and watch life go by. Move to get up.
+
+Los tali
+Els tali
+The tali
+
+Los astrágalos
+Els astràgals
+The astragaloi
+
+</div><p class="r" style="min-height:2.6em;margin:4px 0"></p><button type="button" class="again">Otra vez</button> <button type="button" class="x">Cerrar</button>
+</div><p class="r" style="min-height:2.6em;margin:4px 0"></p><button type="button" class="again">Una altra vegada</button> <button type="button" class="x">Tancar</button>
+</div><p class="r" style="min-height:2.6em;margin:4px 0"></p><button type="button" class="again">Again</button> <button type="button" class="x">Close</button>
+
+!</b> Las cuatro caras distintas: la mejor tirada.
+!</b> Les quatre cares diferents: la millor tirada.
+!</b> Four different faces: the best throw.
+
+El perro (kýon)
+El gos (kýon)
+The dog (kýon)
+
+</b>: todo unos, la peor tirada.
+</b>: tot uns, la pitjor tirada.
+</b>: all ones, the worst throw.
+
+"Suman "
+"Sumen "
+"They add up to "
+
+Casi: tres caras distintas.
+Gairebé: tres cares diferents.
+Almost: three different faces.
+
+Nada especial.
+Res d'especial.
+Nothing special.
+
+Augusto jugaba a los tali en las fiestas con su familia (Suetonio, Augusto 71).
+August jugava als tali a les festes amb la família (Suetoni, August 71).
+Augustus played tali with his family at festivals (Suetonius, Augustus 71).
+
+Caras: 1 (la del «perro»), 3, 4 y 6 (Pólux, Onomástico IX 99-100).
+Cares: 1 (la del «gos»), 3, 4 i 6 (Pòl·lux, Onomàstic IX 99-100).
+Faces: 1 (the “dog”), 3, 4 and 6 (Pollux, Onomasticon IX 99-100).
+
+Aquí no hay agua delante.
+Aquí no hi ha aigua al davant.
+There's no water in front of you here.
+
+Una testa que salta
+Un test que salta
+A skipping potsherd
+
+Epostrakismós
+Epostrakismós
+Epostrakismós
+
+</b><p style="margin:6px 0;opacity:.85">Pulsa Espacio o haz clic cuando la marca esté en el centro.</p><div class="gf6Meter"><i></i></div><p class="r" style="min-height:2.4em;margin:4px 0"></p>
+</b><p style="margin:6px 0;opacity:.85">Prem Espai o fes clic quan la marca sigui al centre.</p><div class="gf6Meter"><i></i></div><p class="r" style="min-height:2.4em;margin:4px 0"></p>
+</b><p style="margin:6px 0;opacity:.85">Press Space or click when the mark is in the centre.</p><div class="gf6Meter"><i></i></div><p class="r" style="min-height:2.4em;margin:4px 0"></p>
+
+Se hunde a la primera. ¡Plof!
+S'enfonsa a la primera. Plof!
+It sinks straight away. Plop!
+
+" Tu mejor marca de hoy."
+" La teva millor marca d'avui."
+" Your best today."
+
+Los niños de Ostia jugaban a ver quién hacía saltar más lejos una testa por el agua (Minucio Félix, Octavio 3).
+Els nens d'Òstia jugaven a veure qui feia saltar més lluny un test per l'aigua (Minuci Fèlix, Octavi 3).
+The boys of Ostia competed to see who could skim a potsherd furthest over the water (Minucius Felix, Octavius 3).
+
+Los niños griegos lo llamaban epostrakismós (Pólux, Onomástico IX 119).
+Els nens grecs en deien epostrakismós (Pòl·lux, Onomàstic IX 119).
+Greek children called it epostrakismós (Pollux, Onomasticon IX 119).
+
+" Récord: "
+" Rècord: "
+" Record: "
+
+☀ Buen día ×
+☀ Bon dia ×
+☀ Good day ×
+
+Cosas con sentido que has hecho hoy
+Coses amb sentit que has fet avui
+Meaningful things you've done today
+
+☀ ¡Buen día! ×
+☀ Bon dia! ×
+☀ Good day! ×
+
+" del naturalista"
+" del naturalista"
+" of the naturalist"
+
+"<b>Ayer, día "
+"<b>Ahir, dia "
+"<b>Yesterday, day "
+
+"¡Has completado: "
+"Has completat: "
+"You've completed: "
+
+" · faltan "
+" · en falten "
+" · still missing "
+
+"Pantalla: "
+"Pantalla: "
+"Screen: "
+
+todo a la vez
+tot alhora
+everything at once
+
+una sola voz
+una sola veu
+one voice at a time
+
+Volver al juego</button>
+Tornar al joc</button>
+Back to the game</button>
+
+<div class="sec">Consultar</div><div class="big">
+<div class="sec">Consultar</div><div class="big">
+<div class="sec">Look up</div><div class="big">
+
+Zurrón
+Sarró
+Bag
+
+pistas y controles
+pistes i controls
+hints and controls
+
+<div class="sec">En el camino</div><div class="grid">
+<div class="sec">En el camí</div><div class="grid">
+<div class="sec">On the road</div><div class="grid">
+
+Pasar unas horas
+Passar unes hores
+Pass a few hours
+
+Modo foto
+Mode foto
+Photo mode
+
+fotos y notas para descargar
+fotos i notes per descarregar
+photos and notes to download
+
+Tu perro
+El teu gos
+Your dog
+
+órdenes: siéntate, ven, busca
+ordres: seu, vine, busca
+commands: sit, come, fetch
+
+Comercio
+Comerç
+Trade
+
+las tablas quemadas
+les taules cremades
+the burnt tablets
+
+Gente que te recuerda
+Gent que et recorda
+People who remember you
+
+lo que aconsejaste y qué piensan de ti
+el que vas aconsellar i què pensen de tu
+what you advised and what they think of you
+
+sonido, imagen, idioma…
+so, imatge, idioma…
+sound, picture, language…
+
+guardar, cargar, época
+desar, carregar, època
+save, load, period
+
+Volver al menú</button><div class="sec">
+Tornar al menú</button><div class="sec">
+Back to the menu</button><div class="sec">
+
+"Balanceo de cámara: "
+"Balanceig de càmera: "
+"Camera sway: "
+
+Detalle gráfico
+Detall gràfic
+Graphics detail
+
+Accesibilidad (letra, voz, contraste)
+Accessibilitat (lletra, veu, contrast)
+Accessibility (text, voice, contrast)
+
+Controles del teclado
+Controls del teclat
+Keyboard controls
+
+ir a Atenas, 386 a.C.
+anar a Atenes, 386 a.C.
+go to Athens, 386 BC
+
+ir a Roma, 80 d.C.
+anar a Roma, 80 d.C.
+go to Rome, AD 80
+
+un mensaje cada vez, y nada encima de los diálogos
+un missatge cada vegada, i res damunt dels diàlegs
+one message at a time, and nothing over the dialogues
+
+decidir cuándo salir, qué llevar y con quién ir
+decidir quan sortir, què portar i amb qui anar
+decide when to leave, what to take and who to go with
+
+Compañero de viaje
+Company de viatge
+Travelling companion
+
+elegir, cambiar o despedir a quien te acompaña
+triar, canviar o acomiadar qui t'acompanya
+choose, change or dismiss your companion
+
+Mapa del saber
+Mapa del saber
+Map of knowledge
+
+lo que has leído, unido por temas y ciudades
+el que has llegit, unit per temes i ciutats
+what you've read, linked by topics and cities
+
+Registro de la partida
+Registre de la partida
+Game log
+
+para el docente: qué se ha leído, hecho y decidido (anónimo, CSV)
+per al docent: què s'ha llegit, fet i decidit (anònim, CSV)
+for the teacher: what has been read, done and decided (anonymous, CSV)
+
+Prueba de rendimiento
+Prova de rendiment
+Performance test
+
+mide los FPS en este ordenador y crea un informe
+mesura els FPS en aquest ordinador i crea un informe
+measures the FPS on this computer and creates a report
+
+Prueba de rendimiento completa
+Prova de rendiment completa
+Full performance test
+
+unos 25 min: más sitios y todos los destinos
+uns 25 min: més llocs i tots els destins
+about 25 min: more places and every destination
+
+Cazar fallos
+Caçar errors
+Bug hunting
+
+registro, aviso con F8, revisión de destinos, jugador automático
+registre, avís amb F8, revisió de destins, jugador automàtic
+log, report with F8, destination check, automatic player
+
+Jugar solo
+Jugar sol
+Play by itself
+
+el juego se juega en automático, a ×1 o ×2 (F7)
+el joc es juga en automàtic, a ×1 o ×2 (F7)
+the game plays itself, at ×1 or ×2 (F7)
+
+Sesión de clase
+Sessió de classe
+Class session
+
+15 o 30 minutos con un objetivo; al final, resumen y código para el docente
+15 o 30 minuts amb un objectiu; al final, resum i codi per al docent
+15 or 30 minutes with a goal; at the end, a summary and a code for the teacher
+
+Color calibrado (experimental)
+Color calibrat (experimental)
+Calibrated colour (experimental)
+
+activado: pulsa para volver al color de siempre
+activat: prem per tornar al color de sempre
+on: press to go back to the usual colour
+
+gestión del color correcta; el juego se recarga
+gestió del color correcta; el joc es recarrega
+correct colour management; the game reloads
+
+Modo explorador
+Mode explorador
+Explorer mode
+
+sin brújula ni minimapa
+sense brúixola ni minimapa
+no compass or minimap
+
+Señala y aprende
+Assenyala i aprèn
+Point and learn
+
+nombre antiguo de lo que miras
+nom antic del que mires
+ancient name of what you look at
+
+Introducción al entrar
+Introducció en entrar
+Introduction on entering
+
+desactivada: pulsa para volver a ver el vuelo del ave
+desactivada: prem per tornar a veure el vol de l'ocell
+off: press to see the bird's flight again
+
+activada: el vuelo del ave sobre la ciudad (pulsa para quitarla)
+activada: el vol de l'ocell sobre la ciutat (prem per treure-la)
+on: the bird's flight over the city (press to remove it)
+
+Pedir una pista al pedagogo
+Demanar una pista al pedagog
+Ask the pedagogue for a hint
+
+tecla G
+tecla G
+key G
+
+toca para cambiarlo
+toca per canviar-lo
+tap to change it
+
+Ver los controles del teclado
+Veure els controls del teclat
+See the keyboard controls
+
+"Esc para volver al menú · "
+"Esc per tornar al menú · "
+"Esc to go back to the menu · "
+
+Tab o Esc para cerrar
+Tab o Esc per tancar
+Tab or Esc to close
+
+<div class="curio"><p>Capítulos de la historia completados: <b>
+<div class="curio"><p>Capítols de la història completats: <b>
+<div class="curio"><p>Story chapters completed: <b>
+
+</b> · Mapas visitados: <b>
+</b> · Mapes visitats: <b>
+</b> · Maps visited: <b>
+
+</b> · Esferas de sueño: <b>
+</b> · Esferes de somni: <b>
+</b> · Dream spheres: <b>
+
+<h4 style="color:#f0c890">Hoja de la clase</h4><p style="opacity:.8">Pide a cada alumno su código de partida y pégalos aquí, uno por línea (puedes poner el nombre delante, separado por dos puntos). La tabla se calcula en este ordenador: no se envía nada a ningún sitio.</p>
+<h4 style="color:#f0c890">Full de la classe</h4><p style="opacity:.8">Demana a cada alumne el codi de partida i enganxa'ls aquí, un per línia (pots posar el nom al davant, separat per dos punts). La taula es calcula en aquest ordinador: no s'envia res enlloc.</p>
+<h4 style="color:#f0c890">Class sheet</h4><p style="opacity:.8">Ask each student for their game code and paste them here, one per line (you can put the name first, separated by a colon). The table is worked out on this computer: nothing is sent anywhere.</p>
+
+<textarea id="tClase" rows="5" style="width:100%;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px;padding:6px" placeholder="Ana: QW5hfFJ8MTJ8…"></textarea><p><button id="tTabla" class="b">Ver la tabla</button> <button id="tCSV" class="b">Descargar como hoja de cálculo (CSV)</button></p><div id="tOut"></div>
+<textarea id="tClase" rows="5" style="width:100%;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px;padding:6px" placeholder="Anna: QW5hfFJ8MTJ8…"></textarea><p><button id="tTabla" class="b">Veure la taula</button> <button id="tCSV" class="b">Descarregar com a full de càlcul (CSV)</button></p><div id="tOut"></div>
+<textarea id="tClase" rows="5" style="width:100%;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px;padding:6px" placeholder="Anna: QW5hfFJ8MTJ8…"></textarea><p><button id="tTabla" class="b">See the table</button> <button id="tCSV" class="b">Download as a spreadsheet (CSV)</button></p><div id="tOut"></div>
+
+Plantas
+Plantes
+Plants
+
+código no válido
+codi no vàlid
+invalid code
+
+Hoja guardada.
+Full desat.
+Sheet saved.
+
+Hay una versión nueva de Nóstos. Tu partida está guardada: recarga la página para jugar con la nueva. <button style="margin-left:8px;font:inherit;padding:4px 10px;border-radius:8px;border:1px solid #d9874a;background:rgba(217,135,74,.25);color:#f1e8d8;cursor:pointer">Recargar</button>
+Hi ha una versió nova de Nóstos. La teva partida està desada: recarrega la pàgina per jugar amb la nova. <button style="margin-left:8px;font:inherit;padding:4px 10px;border-radius:8px;border:1px solid #d9874a;background:rgba(217,135,74,.25);color:#f1e8d8;cursor:pointer">Recarregar</button>
+There is a new version of Nóstos. Your game is saved: reload the page to play the new one. <button style="margin-left:8px;font:inherit;padding:4px 10px;border-radius:8px;border:1px solid #d9874a;background:rgba(217,135,74,.25);color:#f1e8d8;cursor:pointer">Reload</button>
+
+Un mar sin explorar
+Un mar sense explorar
+An unexplored sea
+
+</b> historias del mar · <b>
+</b> històries del mar · <b>
+</b> stories of the sea · <b>
+
+</b> mares recorridos
+</b> mars recorreguts
+</b> seas sailed
+
+" · Encargo: "
+" · Encàrrec: "
+" · Errand: "
+
+" · Ánforas a bordo: "
+" · Àmfores a bord: "
+" · Amphorae on board: "
+
+Periplo
+Periple
+Periplus
+
+tu cuaderno de navegación
+el teu quadern de navegació
+your sailing notebook
+
+" historias del mar, "
+" històries del mar, "
+" stories of the sea, "
+
+un día
+un dia
+a day
+
+en barco
+amb vaixell
+by ship
+
+por tierra
+per terra
+by land
+
+todo por tierra
+tot per terra
+all by land
+
+remontando {0}
+remuntant {0}
+up {0}
+
+bajando por {0}
+baixant per {0}
+down {0}
+
+por {0}
+per {0}
+by {0}
+
+unos {0} días
+uns {0} dies
+about {0} days
+
+{0} ({1})
+{0} ({1})
+{0} ({1})
+
+tranquila
+tranquil·la
+safe
+
+arriesgada
+arriscada
+risky
+
+El camino
+El camí
+The way
+
+sin pagar pasaje
+sense pagar passatge
+no fare

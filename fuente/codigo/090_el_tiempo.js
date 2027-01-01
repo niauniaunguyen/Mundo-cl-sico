@@ -1,9 +1,10 @@
 // ============================================================ EL TIEMPO: sol, nubes, niebla, viento, lluvia, tormenta, calor y nieve, según la estación
 // Cada tiempo trae cambios: la lluvia apaga la antorcha y embarra los caminos, el calor cansa (el odre lo arregla), la tormenta impide zarpar
 // y disuelve la Asamblea (señal de Zeus o de Júpiter), en invierno el mar está «cerrado», y la sequía se combate con ritos.
+// con mayúscula para que el nombre se traduzca y la clave interna (lluvia, tormenta…) no
 const WX_T={
- sol:{n:'despejado',cl:0,rain:0,fog:0},nubes:{n:'nublado',cl:0.55,rain:0,fog:0.1},niebla:{n:'niebla',cl:0.45,rain:0,fog:1},viento:{n:'viento',cl:0.2,rain:0,fog:0,wind:1},
- lluvia:{n:'lluvia',cl:0.85,rain:0.6,fog:0.4},tormenta:{n:'tormenta',cl:1,rain:1,fog:0.5,wind:1},calor:{n:'calor',cl:0,rain:0,fog:0.05,heat:1},nieve:{n:'nieve',cl:0.8,rain:0,snow:1,fog:0.5}};
+ sol:{n:'Despejado'.toLowerCase(),cl:0,rain:0,fog:0},nubes:{n:'Nublado'.toLowerCase(),cl:0.55,rain:0,fog:0.1},niebla:{n:'Niebla'.toLowerCase(),cl:0.45,rain:0,fog:1},viento:{n:'Viento'.toLowerCase(),cl:0.2,rain:0,fog:0,wind:1},
+ lluvia:{n:'Lluvia'.toLowerCase(),cl:0.85,rain:0.6,fog:0.4},tormenta:{n:'Tormenta'.toLowerCase(),cl:1,rain:1,fog:0.5,wind:1},calor:{n:'Calor'.toLowerCase(),cl:0,rain:0,fog:0.05,heat:1},nieve:{n:'Nieve'.toLowerCase(),cl:0.8,rain:0,snow:1,fog:0.5}};
 const WX_ORDER=['auto','sol','nubes','niebla','viento','lluvia','tormenta','calor','nieve'];
 const WXS={cl:0,rain:0,fog:0,snow:0,heat:0,rainM:null,snowM:null,flash:0,nextBolt:5,bow:null,bowT:0,heatE:0,snd:null,torchMsg:false};
 function wxz(){if(!state.wx||typeof state.wx!=='object')state.wx={k:'sol',end:0,dry:0,lastRain:0,man:'auto',seen:{},rite:0};const w=state.wx;w.seen=w.seen||{};return w;}

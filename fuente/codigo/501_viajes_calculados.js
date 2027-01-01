@@ -104,8 +104,10 @@ function viaRoutes(from,to,land){const L=[],W=[['rapida',0],['barata',0],['segur
   return L.filter(R=>R.tags.length);}
 function viaPick(from,to,land){const s=VIA.sel;if(s&&s.from===from&&s.to===to)return s;return viaPath(from,to,'rapida',!!land)||viaPath(from,to,'rapida',false);}
 // ---------------------------------------------------------------- cómo se dice
-const VIA_NUM=['','un','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce'];
-function viaDur(d){if(d<0.75)return 'medio día';if(d<1.3)return 'un día';if(d<1.75)return 'un día y medio';const n=Math.round(d);if(n<=12)return (n>3?'unos ':'')+VIA_NUM[n]+' días';if(n<=17)return 'unas dos semanas';if(n<=24)return 'unas tres semanas';if(n<=33)return 'alrededor de un mes';if(n<=38)return 'unas cinco semanas';if(n<=52)return 'un mes y medio';if(n<=68)return 'unos dos meses';if(n<=82)return 'unos dos meses y medio';if(n<=105)return 'unos tres meses';return 'más de tres meses';}
+// Frases enteras con huecos (y no trozos sueltos) para que se puedan traducir bien.
+const VIA_NUM='un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce'.split('|');
+// c: forma corta, sin «unos», para los tramos entre paréntesis
+function viaDur(d,c){if(d<0.75)return 'medio día';if(d<1.3)return 'un día';if(d<1.75)return 'un día y medio';const n=Math.round(d),w=VIA_NUM[n-1];if(n<=12)return n>3&&!c?`unos ${w} días`:`${w} días`;if(n<=17)return c?'dos semanas':'unas dos semanas';if(n<=24)return c?'tres semanas':'unas tres semanas';if(n<=33)return c?'un mes':'alrededor de un mes';if(n<=38)return c?'cinco semanas':'unas cinco semanas';if(n<=52)return 'un mes y medio';if(n<=68)return c?'dos meses':'unos dos meses';if(n<=82)return c?'dos meses y medio':'unos dos meses y medio';if(n<=105)return c?'tres meses':'unos tres meses';return 'más de tres meses';}
 function viaNm(k){const w=VIA_LAND[MODE][k];if(w)return w[2];try{return k==='atenas'?homeName():(viaCity[MODE][k]||destOf(k).name.replace(/^.* · /,'').replace(/^(El|La|Los|Las) /,m=>m.toLowerCase()));}catch(e){return k;}}
 const viaCity={roma:{pompeii:'Pompeya',cumae:'Puteoli',lunae:'Luna',campania:'Neápolis',zama:'Zama',alpes:'Augusta Praetoria',etruria:'Tarquinii',ciminia:'el bosque Ciminio',soracte:'el Soracte',nemi:'Aricia',padus:'el delta del Po',sila:'la Sila',menfis:'Menfis',tebas_eg:'Tebas',emona:'Emona',henna:'Henna',selinus:'Selinunte',galilaea:'Galilea',caledonia:'Caledonia',teutoburgum:'Teutoburgo'},atenas:{itanos:'Itanos',festo:'Festo',zacro:'Zacro',troya:'Troya',menfis:'Menfis',tebas_eg:'Tebas de Egipto'}};
 // los tramos seguidos del mismo tipo se juntan: [{t:'mar'|'tierra'|'río', d:días, a:hasta dónde, por:[…]}]
@@ -113,11 +115,12 @@ function viaLegs(R){const L=[];for(const s of R.S){const k=s.e.k,t=k==='s'||k===
     const nm=t==='mar'?(s.b[0]==='~'&&VIA_SEA[s.b.slice(1)][2]):s.e.n;if(nm)l.por.set(nm,(l.por.get(nm)||0)+s.e.km);if(t==='río'&&!s.e.dn)l.up=true;}
   return L;}
 function viaPor(l,n){let P=[...l.por];if(!P.length)return '';if(l.t!=='mar'&&P.length>n){const keep=new Set(P.slice().sort((a,b)=>b[1]-a[1]).slice(0,n).map(p=>p[0]));P=P.filter(p=>keep.has(p[0]));}else if(P.length>n)P=P.slice(0,n);P=P.map(p=>p[0]);
-  return ' por '+(P.length>1?P.slice(0,-1).join(', ')+' y '+P[P.length-1]:P[0]);}
+  return P.length>1?P.slice(0,-1).join(', ')+' y '+P[P.length-1]:P[0];}
 function viaText(R){const L=viaLegs(R).filter((l,i,A)=>l.d>=(R.days>3?0.75:0.4)||A.length===1),tot=viaDur(R.days);
-  if(L.length===1){const l=L[0];return tot+(l.t==='mar'?' de navegación'+viaPor(l,2).replace(/^ por/,', por'):l.t==='río'?(l.up?' remontando ':' bajando por ')+[...l.por.keys()][0]:' de camino'+viaPor(l,2));}
-  return tot+': '+L.map((l,i)=>{const h=i<L.length-1&&l.a?' hasta '+l.a:'';return (l.t==='mar'?'en barco'+h:l.t==='río'?(l.up?'remontando ':'bajando por ')+[...l.por.keys()][0]+h:'por '+(viaPor(l,1).replace(/^ por /,'')||'tierra')+h)+' ('+viaDur(l.d).replace(/^un(o|a)s /,'')+')';}).join('; ');}
-function viaRisk(R){const inv=viaWinter();return R.risk<3?['tranquila','#6f9a4a']:R.risk<(inv&&R.sea?6:15)?['con algún riesgo','#d9a040']:[inv&&R.sea?'peligrosa: es invierno':'arriesgada','#c4553d'];}
+  const ct=t=>t.replace(/\bper el(s?) /g,'pel$1 ').replace(/\ba el(s?) /g,'al$1 ');   // contracciones del catalán
+  if(L.length===1){const l=L[0],P=viaPor(l,2),r=[...l.por.keys()][0];return ct(l.t==='mar'?(P?`${tot} de navegación, por ${P}`:`${tot} de navegación`):l.t==='río'?(l.up?`${tot} remontando ${r}`:`${tot} bajando por ${r}`):P?`${tot} de camino por ${P}`:`${tot} de camino`);}
+  return ct(tot+': '+L.map((l,i)=>{const P=viaPor(l,1),r=[...l.por.keys()][0],x=l.t==='mar'?'en barco':l.t==='río'?(l.up?`remontando ${r}`:`bajando por ${r}`):P?`por ${P}`:'por tierra',d=viaDur(l.d,1);return i<L.length-1&&l.a?`${x} hasta ${l.a} (${d})`:`${x} (${d})`;}).join('; '));}
+function viaRisk(R){const inv=viaWinter();return R.risk<3?['casi sin riesgo','#6f9a4a']:R.risk<(inv&&R.sea?6:15)?['con algún riesgo','#d9a040']:[inv&&R.sea?'peligrosa: es invierno':'arriesgada','#c4553d'];}
 function viaShort(from,to,land){try{const R=viaPath(from,to,'rapida',!!land)||viaPath(from,to,'rapida',false);return R?viaDur(R.days):'';}catch(e){return '';}}
 
 // ---------------------------------------------------------------- el mapa: las costas del Mediterráneo (021) y las del norte

@@ -1,0 +1,1952 @@
+# Vecinos, taller, Pompeya en Italia, el tiempo y el panel del profesor (271, 437, 090, 099).
+¡Me arruinas! Pero sea…
+M'arruïnes! Però vaja…
+You're ruining me! But all right…
+
+Trato hecho.
+Tracte fet.
+It's a deal.
+
+"» Hoy te vende el "
+"» Avui et ven el "
+"” Today he sells you the "
+
+¿Me tomas por tonto? ¡Vete a otro puesto!
+Em prens per ruc? Ves a una altra parada!
+Do you take me for a fool? Go to another stall!
+
+¿Por quién me tomas? ¡Ve a otro puesto!
+Per qui em prens? Ves a una altra parada!
+Who do you take me for? Go to another stall!
+
+» Se ofende un poco: esta vez paga el precio de siempre.</p>
+» S'ofèn una mica: aquesta vegada paga el preu de sempre.</p>
+” He's a little offended: this time you pay the usual price.</p>
+
+Un mercader
+Un mercader
+A merchant
+
+"Regatear el "
+"Regatejar el "
+"Haggle over the "
+
+" por fardo, y es un buen precio.» Tu fama en este puerto: "
+" per fardell, i és un bon preu.» La teva fama en aquest port: "
+" per bale, and it's a good price.” Your reputation in this port: "
+
+En Roma se regateaba en todos los puestos; el edil vigilaba pesos y medidas.
+A Roma es regatejava a totes les parades; l'edil vigilava pesos i mesures.
+In Rome people haggled at every stall; the aedile checked weights and measures.
+
+En el ágora, los agoránomos vigilaban la calidad y los metronomos las medidas; el precio se discutía.
+A l'àgora, els agorànoms vigilaven la qualitat i els metrònoms les mesures; el preu es discutia.
+In the agora, the agoranomoi checked quality and the metronomoi the measures; the price was open to discussion.
+
+Ofrecer mucho menos
+Oferir molt menys
+Offer much less
+
+Ofrecer algo menos
+Oferir una mica menys
+Offer a little less
+
+Pedir un pequeño descuento
+Demanar un petit descompte
+Ask for a small discount
+
+Pagar sin discutir
+Pagar sense discutir
+Pay without arguing
+
+<p class="sub">Regatear:</p>
+<p class="sub">Regatejar:</p>
+<p class="sub">Haggle:</p>
+
+<p>Has anotado <b>
+<p>Has apuntat <b>
+<p>You've noted down <b>
+
+</b> cosas en tu cuaderno de campo: lo que observas, la gente con la que hablas, los carteles que lees.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px">
+</b> coses al teu quadern de camp: el que observes, la gent amb qui parles, els cartells que llegeixes.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px">
+</b> things in your field notebook: what you observe, the people you talk to, the signs you read.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px">
+
+</div><p><button data-k20="copia">Copiar el cuaderno para clase</button></p>
+</div><p><button data-k20="copia">Copiar el quadern per a classe</button></p>
+</div><p><button data-k20="copia">Copy the notebook for class</button></p>
+
+"Cuaderno de campo · "
+"Quadern de camp · "
+"Field notebook · "
+
+Cuaderno copiado: pégalo en un documento.
+Quadern copiat: enganxa'l en un document.
+Notebook copied: paste it into a document.
+
+Tu cuaderno
+El teu quadern
+Your notebook
+
+La familia de Euctemón, tus vecinos
+La família d'Euctèmon, els teus veïns
+The family of Euktemon, your neighbours
+
+La hija mayor, Filé, tiene catorce años: su padre ha concertado su boda con un primo. Te piden que lleves un regalo a la casa del novio.
+La filla gran, File, té catorze anys: el seu pare n'ha concertat el casament amb un cosí. Et demanen que portis un regal a casa del nuvi.
+The eldest daughter, Phile, is fourteen: her father has arranged her marriage to a cousin. They ask you to take a gift to the groom's house.
+
+Llevar una lécito de aceite perfumado
+Portar un lècit d'oli perfumat
+Take a lekythos of scented oil
+
+Agradecen el gesto: en la boda te darán sitio en el banquete.
+Agraeixen el gest: al casament et faran lloc al banquet.
+They appreciate the gesture: you'll have a place at the wedding feast.
+
+Disculparte: tienes mucho que hacer
+Disculpar-te: tens molta feina
+Excuse yourself: you're very busy
+
+Lo entienden, pero te miran raro durante unos días.
+Ho entenen, però et miren estrany uns quants dies.
+They understand, but look at you oddly for a few days.
+
+Las muchachas atenienses se casaban muy jóvenes, con un marido elegido por su padre (Jenofonte, Económico 7).
+Les noies atenenques es casaven molt joves, amb un marit triat pel pare (Xenofont, Econòmic 7).
+Athenian girls married very young, to a husband chosen by their father (Xenophon, Oeconomicus 7).
+
+El hijo, Nicias, cumple dieciocho años y entra en la efebía: dos años de servicio militar y de guardia en las fronteras. Su madre está preocupada.
+El fill, Nícies, fa divuit anys i entra a l'efebia: dos anys de servei militar i de guàrdia a les fronteres. La seva mare està preocupada.
+The son, Nikias, turns eighteen and enters the ephebeia: two years of military service and guard duty on the borders. His mother is worried.
+
+Darle ánimo y un consejo
+Donar-li ànims i un consell
+Encourage him and give him some advice
+
+Nicias te lo agradece: te escribirá desde la frontera.
+Nícies t'ho agraeix: t'escriurà des de la frontera.
+Nikias thanks you: he'll write to you from the border.
+
+Decirle que la guerra es horrible
+Dir-li que la guerra és horrible
+Tell him that war is horrible
+
+Su madre asiente en silencio.
+La seva mare assenteix en silenci.
+His mother nods in silence.
+
+La efebía se organizó así algo más tarde (hacia el 335 a.C.); en esta época el servicio de los jóvenes era menos formal.
+L'efebia es va organitzar així una mica més tard (cap al 335 a.C.); en aquesta època el servei dels joves era menys formal.
+The ephebeia was organised this way somewhat later (around 335 BC); at this time young men's service was less formal.
+
+"Una mala cosecha: Euctemón ha pedido un préstamo y no puede devolverlo. Te pide 20 "
+"Una mala collita: Euctèmon ha demanat un préstec i no el pot tornar. Et demana 20 "
+"A bad harvest: Euktemon took out a loan and can't repay it. He asks you for 20 "
+
+Prestárselos
+Deixar-l'hi
+Lend it
+
+Te los devolverá con un regalo: unos higos de su campo.
+Te'ls tornarà amb un regal: unes figues del seu camp.
+He'll pay you back with a gift: some figs from his field.
+
+No prestar
+No deixar-l'hi
+Don't lend it
+
+Sale adelante vendiendo un esclavo… Una decisión dura de la época.
+Se'n surt venent un esclau… Una decisió dura de l'època.
+He gets by selling a slave… A harsh decision of the time.
+
+Las deudas eran un problema constante; desde Solón no se podía esclavizar a un ateniense por deudas.
+Els deutes eren un problema constant; des de Soló no es podia esclavitzar un atenès per deutes.
+Debt was a constant problem; since Solon, an Athenian could not be enslaved for debt.
+
+La abuela, Hegeso, ha muerto. La familia lleva una ofrenda a su tumba en el Cerámico el tercer día.
+L'àvia, Hegeso, ha mort. La família porta una ofrena a la seva tomba del Ceràmic el tercer dia.
+The grandmother, Hegeso, has died. The family takes an offering to her tomb in the Kerameikos on the third day.
+
+Acompañarlos con una corona de flores
+Acompanyar-los amb una corona de flors
+Go with them, carrying a wreath of flowers
+
+Se emocionan: «Eres de la familia».
+S'emocionen: «Ets de la família».
+They are moved: “You're one of the family.”
+
+Quedarte en casa
+Quedar-te a casa
+Stay at home
+
+Lo entienden.
+Ho entenen.
+They understand.
+
+Los ritos funerarios incluían ofrendas al tercer y noveno día; las estelas del Cerámico muestran a los difuntos despidiéndose.
+Els ritus funeraris incloïen ofrenes el tercer i el novè dia; les esteles del Ceràmic mostren els difunts acomiadant-se.
+Funeral rites included offerings on the third and ninth days; the stelai of the Kerameikos show the dead saying goodbye.
+
+Filé ha tenido un hijo. Cuelgan una rama de olivo en la puerta y te invitan a la fiesta del décimo día, cuando se le pone nombre.
+File ha tingut un fill. Pengen una branca d'olivera a la porta i et conviden a la festa del desè dia, quan se li posa nom.
+Phile has had a son. They hang an olive branch on the door and invite you to the tenth-day feast, when he is given his name.
+
+Ir y llevar un sonajero de barro
+Anar-hi i portar un sonall de fang
+Go and take a clay rattle
+
+Le ponen el nombre del abuelo, como era costumbre.
+Li posen el nom de l'avi, com era costum.
+They name him after his grandfather, as was the custom.
+
+Mandar recuerdos
+Enviar records
+Send your regards
+
+Te lo agradecen.
+T'ho agraeixen.
+They thank you.
+
+Al décimo día (dekate) se le daba nombre al recién nacido, a menudo el del abuelo.
+Al desè dia (dekate) es donava nom al nadó, sovint el de l'avi.
+On the tenth day (dekate) the newborn was named, often after his grandfather.
+
+La familia de Cayo Junio, tus vecinos
+La família de Gai Juni, els teus veïns
+The family of Gaius Junius, your neighbours
+
+Junia, la hija, se casa. Te invitan a la procesión que la llevará a la casa del marido.
+Júnia, la filla, es casa. Et conviden a la processó que la portarà a casa del marit.
+Junia, the daughter, is getting married. You're invited to the procession that will take her to her husband's house.
+
+Ir con una antorcha
+Anar-hi amb una torxa
+Go with a torch
+
+Al llegar, el novio la lleva en brazos por el umbral.
+En arribar, el nuvi la porta en braços pel llindar.
+On arrival, the groom carries her over the threshold.
+
+Te mandan un trozo de pastel de boda.
+T'envien un tros de pastís de casament.
+They send you a piece of wedding cake.
+
+En la deductio, la novia iba a casa del marido entre antorchas, nueces y cantos (Catulo 61).
+En la deductio, la núvia anava a casa del marit entre torxes, nous i cants (Catul 61).
+In the deductio, the bride went to her husband's house amid torches, nuts and songs (Catullus 61).
+
+El hijo, Lucio, recibe la toga viril a los dieciséis años en la fiesta de las Liberalia.
+El fill, Luci, rep la toga viril als setze anys en la festa de les Liberalia.
+The son, Lucius, receives the toga of manhood at sixteen, at the festival of the Liberalia.
+
+Acompañarlo al Foro
+Acompanyar-lo al Fòrum
+Go with him to the Forum
+
+Su padre está orgulloso; Lucio te da las gracias.
+El seu pare està orgullós; Luci et dona les gràcies.
+His father is proud; Lucius thanks you.
+
+Regalarle una tablilla nueva
+Regalar-li una tauleta nova
+Give him a new writing tablet
+
+La usa para sus cuentas.
+La fa servir per als seus comptes.
+He uses it for his accounts.
+
+El 17 de marzo los muchachos dejaban la toga con orla púrpura y la bula.
+El 17 de març els nois deixaven la toga amb orla porpra i la bul·la.
+On 17 March boys laid aside the purple-bordered toga and the bulla.
+
+Cayo ha perdido su trabajo en el puerto. Te pide 30 sestercios para el alquiler de la ínsula.
+Gai ha perdut la feina al port. Et demana 30 sestercis per al lloguer de la ínsula.
+Gaius has lost his job at the port. He asks you for 30 sesterces for the rent of his flat in the insula.
+
+Encuentra trabajo en unas termas y te los devuelve.
+Troba feina en unes termes i te'ls torna.
+He finds work at some baths and pays you back.
+
+Se mudan a un piso más alto y más barato.
+Es muden a un pis més alt i més barat.
+They move to a higher, cheaper floor.
+
+Los alquileres en Roma eran caros; los pisos altos, más baratos y más peligrosos.
+Els lloguers a Roma eren cars; els pisos alts, més barats i més perillosos.
+Rents in Rome were high; the upper floors were cheaper and more dangerous.
+
+Ha muerto el abuelo. La familia lo lleva a la tumba de la Vía Apia y celebra un banquete funerario.
+Ha mort l'avi. La família el porta a la tomba de la Via Àpia i celebra un banquet funerari.
+The grandfather has died. The family takes him to the tomb on the Appian Way and holds a funeral banquet.
+
+Ir al banquete
+Anar al banquet
+Go to the banquet
+
+Te sientas con la familia.
+T'asseus amb la família.
+You sit with the family.
+
+Los romanos se enterraban fuera de la ciudad, a lo largo de las calzadas.
+Els romans s'enterraven fora de la ciutat, al llarg de les calçades.
+Romans were buried outside the city, along the roads.
+
+Junia ha tenido una niña. A los ocho días le ponen nombre y una bula al cuello.
+Júnia ha tingut una nena. Al cap de vuit dies li posen nom i una bul·la al coll.
+Junia has had a girl. After eight days she is given a name and a bulla round her neck.
+
+Llevar un regalo
+Portar un regal
+Take a gift
+
+La llaman Junia, como su madre, como era costumbre con las niñas.
+Li posen Júnia, com la seva mare, com era costum amb les nenes.
+She's named Junia, like her mother, as was the custom with girls.
+
+Las niñas recibían el nombre de la familia en femenino (dies lustricus, al octavo día).
+Les nenes rebien el nom de la família en femení (dies lustricus, al vuitè dia).
+Girls received the family name in the feminine (dies lustricus, on the eighth day).
+
+Te devuelven el préstamo
+Et tornen el préstec
+They repay your loan
+
+Cerámica
+Ceràmica
+Pottery
+
+Tu taller
+El teu taller
+Your workshop
+
+Alfarería
+Terrisseria
+Pottery
+
+"Tienes "
+"Tens "
+"You have "
+
+" cargas de arcilla y "
+" càrregues d'argila i "
+" loads of clay and "
+
+" piezas listas. Cada día haces "
+" peces a punt. Cada dia en fas "
+" pieces ready. Each day you make "
+
+" (con tu aprendiz)"
+" (amb el teu aprenent)"
+" (with your apprentice)"
+
+Puedes montar un pequeño taller de alfarería en el patio: torno, horno y arcilla.
+Pots muntar un petit taller de terrisseria al pati: torn, forn i argila.
+You can set up a small pottery in the courtyard: wheel, kiln and clay.
+
+En Arretium (Arezzo) se hacía la terra sigillata, roja y brillante, con el sello del taller.
+A Arretium (Arezzo) es feia la terra sigillata, vermella i brillant, amb el segell del taller.
+Arretium (Arezzo) made terra sigillata, red and glossy, with the workshop's stamp.
+
+La cerámica ática se exportaba a todo el Mediterráneo: Etruria, el mar Negro, Egipto.
+La ceràmica àtica s'exportava a tota la Mediterrània: Etrúria, la mar Negra, Egipte.
+Attic pottery was exported all over the Mediterranean: Etruria, the Black Sea, Egypt.
+
+"Comprar arcilla (10 cargas, 8 "
+"Comprar argila (10 càrregues, 8 "
+"Buy clay (10 loads, 8 "
+
+<p>No tienes bastante dinero.</p>
+<p>No tens prou diners.</p>
+<p>You don't have enough money.</p>
+
+"Montar el taller (25 "
+"Muntar el taller (25 "
+"Set up the workshop (25 "
+
+<p>Ya tienes torno y horno. Vuelve mañana.</p>
+<p>Ja tens torn i forn. Torna demà.</p>
+<p>You now have a wheel and a kiln. Come back tomorrow.</p>
+
+Tomar un aprendiz (15)
+Agafar un aprenent (15)
+Take on an apprentice (15)
+
+Cargar las piezas para vender (
+Carregar les peces per vendre (
+Load the pieces to sell (
+
+<span class="label">Tu taller</span><br>Las piezas, a tu carga: véndelas en el mercado o llévalas en tu barco.
+<span class="label">El teu taller</span><br>Les peces, a la teva càrrega: ven-les al mercat o porta-les al teu vaixell.
+<span class="label">Your workshop</span><br>The pieces are in your cargo: sell them at the market or take them on your ship.
+
+Una posada (pandokeion)
+Una fonda (pandokeion)
+An inn (pandokeion)
+
+El posadero te ofrece un jergón y una cena de lentejas por dos óbolos. Un viajero de Megara cuenta que el camino del Istmo está lleno de comerciantes.
+El fondista t'ofereix una màrfega i un sopar de llenties per dos òbols. Un viatger de Mègara explica que el camí de l'Istme és ple de comerciants.
+The innkeeper offers you a straw mattress and a supper of lentils for two obols. A traveller from Megara says the Isthmus road is full of traders.
+
+Un compañero de camino
+Un company de camí
+A travelling companion
+
+Un rapsoda que va a unas fiestas te recita un trozo de la Odisea mientras andáis.
+Un rapsode que va a unes festes et recita un tros de l'Odissea mentre camineu.
+A rhapsode on his way to a festival recites a piece of the Odyssey as you walk.
+
+Un santuario en el camino
+Un santuari al camí
+A shrine on the road
+
+Paráis a beber en una fuente junto a un santuario de las ninfas; hay exvotos colgados de un árbol.
+Us atureu a beure en una font al costat d'un santuari de les nimfes; hi ha exvots penjats d'un arbre.
+You stop to drink at a spring by a shrine of the nymphs; votive offerings hang from a tree.
+
+Una caupona
+Una caupona
+A caupona
+
+La posada del camino: vino aguado, pan y un lecho. En la pared, alguien ha escrito que el posadero aguaba el vino (como en un grafito de Pompeya).
+La fonda del camí: vi aigualit, pa i un llit. A la paret, algú ha escrit que el fondista aigualia el vi (com en un grafit de Pompeia).
+The roadside inn: watered wine, bread and a bed. On the wall someone has written that the innkeeper watered the wine (as in a graffito from Pompeii).
+
+Una mansio
+Una mansio
+A mansio
+
+Una parada de la posta imperial: los correos cambian de caballo. Te dejan dormir en el pajar.
+Una parada de la posta imperial: els correus canvien de cavall. Et deixen dormir a la pallissa.
+A stop of the imperial post: couriers change horses. They let you sleep in the hayloft.
+
+Un miliario
+Un mil·liari
+A milestone
+
+Una columna con las millas que faltan y el nombre del emperador que arregló la calzada.
+Una columna amb les milles que falten i el nom de l'emperador que va arreglar la calçada.
+A column with the miles left to go and the name of the emperor who repaired the road.
+
+De camino
+De camí
+On the road
+
+"<p class=\"sub\">Pagas "
+"<p class=\"sub\">Pagues "
+"<p class=\"sub\">You pay "
+
+¡Ha llegado al Pireo un convoy de trigo del Ponto!
+Ha arribat al Pireu un comboi de blat del Pont!
+A grain convoy from the Pontus has reached Piraeus!
+
+¡Mala vendimia en Lesbos este año!
+Mala verema a Lesbos enguany!
+A poor vintage in Lesbos this year!
+
+¡Los alfareros del Cerámico tienen encargos de Etruria!
+Els terrissaires del Ceràmic tenen encàrrecs d'Etrúria!
+The potters of the Kerameikos have orders from Etruria!
+
+¡Ha llegado a Ostia la flota del trigo de Egipto!
+Ha arribat a Òstia la flota del blat d'Egipte!
+The grain fleet from Egypt has reached Ostia!
+
+¡Una tormenta ha hundido barcos de aceite de la Bética!
+Una tempesta ha enfonsat vaixells d'oli de la Bètica!
+A storm has sunk ships carrying oil from Baetica!
+
+¡Los juegos del anfiteatro llenan la ciudad: se vende todo el vino!
+Els jocs de l'amfiteatre omplen la ciutat: es ven tot el vi!
+The games at the amphitheatre are filling the city: all the wine is sold!
+
+El pregonero
+El pregoner
+The crier
+
+El heraldo
+L'herald
+The herald
+
+</span><br>«
+</span><br>«
+</span><br>“
+
+»<br><span class="sub">Los precios cambiarán unos días.</span>
+»<br><span class="sub">Els preus canviaran uns dies.</span>
+”<br><span class="sub">Prices will change for a few days.</span>
+
+Recomponer un vaso
+Recompondre un vas
+Mend a vase
+
+<p>Al alfarero se le ha roto una crátera. Arrastra cada fragmento a su sitio. (En la Antigüedad, los vasos caros se reparaban con lañas de plomo: aún se ven los agujeros en muchos.)</p><div class="vz" style="position:relative;width:
+<p>Al terrissaire se li ha trencat una cratera. Arrossega cada fragment al seu lloc. (A l'Antiguitat, els vasos cars es reparaven amb gafes de plom: encara se'n veuen els forats en molts.)</p><div class="vz" style="position:relative;width:
+<p>The potter's krater has broken. Drag each fragment to its place. (In Antiquity, expensive vases were repaired with lead clamps: the holes can still be seen on many.)</p><div class="vz" style="position:relative;width:
+
+<b>¡Recompuesto!</b> El alfarero le pone unas lañas de plomo en las grietas.
+<b>Recompost!</b> El terrissaire posa unes gafes de plom a les esquerdes.
+<b>Mended!</b> The potter fits lead clamps across the cracks.
+
+Has recompuesto la crátera
+Has recompost la cratera
+You mended the krater
+
+"<p>Las elecciones de este año ya pasaron: "
+"<p>Les eleccions d'enguany ja han passat: "
+"<p>This year's elections are over: "
+
+tu candidato ganó.
+el teu candidat va guanyar.
+your candidate won.
+
+tu candidato perdió.
+el teu candidat va perdre.
+your candidate lost.
+
+Un candidato a duunviro (los dos magistrados que gobiernan la ciudad) te pide ayuda. ¿Quién pinta los carteles?
+Un candidat a duumvir (els dos magistrats que governen la ciutat) et demana ajuda. Qui pinta els cartells?
+A candidate for duumvir (the two magistrates who govern the city) asks for your help. Who paints the notices?
+
+Un pintor de carteles profesional (scriptor)
+Un pintor de cartells professional (scriptor)
+A professional sign painter (scriptor)
+
+Tú mismo, con carbón
+Tu mateix, amb carbó
+You yourself, with charcoal
+
+¿A qué gremio le pides el apoyo?
+A quin gremi li demanes el suport?
+Which guild do you ask for support?
+
+A los bataneros y a los panaderos
+Als bataners i als forners
+The fullers and the bakers
+
+A los gladiadores
+Als gladiadors
+The gladiators
+
+¿Qué prometes?
+Què promets?
+What do you promise?
+
+Arreglar el acueducto y pagar unos juegos
+Arreglar l'aqüeducte i pagar uns jocs
+Repair the aqueduct and pay for games
+
+Bajar los impuestos de Roma
+Abaixar els impostos de Roma
+Lower Rome's taxes
+
+Tu candidato ha ganado
+El teu candidat ha guanyat
+Your candidate has won
+
+"<p>Las curias votan y "
+"<p>Les cúries voten i "
+"<p>The voting districts vote and "
+
+<b>tu candidato gana</b>.
+<b>el teu candidat guanya</b>.
+<b>your candidate wins</b>.
+
+tu candidato pierde por poco.
+el teu candidat perd per poc.
+your candidate narrowly loses.
+
+</p><p class="sub">En los municipios y colonias se elegía cada año a los magistrados locales: las leyes de Malaca y Salpensa (de estos años, 81-84 d.C.) regulan esas elecciones; en Pompeya se conservan cientos de carteles electorales. En Roma, en cambio, ya no se votaba.</p>
+</p><p class="sub">Als municipis i colònies s'elegien cada any els magistrats locals: les lleis de Malaca i Salpensa (d'aquests anys, 81-84 d.C.) regulen aquestes eleccions; a Pompeia es conserven centenars de cartells electorals. A Roma, en canvi, ja no es votava.</p>
+</p><p class="sub">In municipalities and colonies local magistrates were elected every year: the laws of Malaca and Salpensa (from these years, AD 81-84) regulate those elections; hundreds of electoral notices survive in Pompeii. In Rome, on the other hand, people no longer voted.</p>
+
+"Elecciones en "
+"Eleccions a "
+"Elections in "
+
+"Paso "
+"Pas "
+"Step "
+
+<p>Repasa con el punzón (el ratón o el dedo) la letra que se ve en la cera. Luego pulsa «Hecho».</p><canvas class="tc" width="280" height="280" style="display:block;margin:6px auto;background:#5a4026;border:8px solid #8a6a40;border-radius:6px;touch-action:none"></canvas><p class="tm" style="text-align:center"></p>
+<p>Repassa amb el punxó (el ratolí o el dit) la lletra que es veu a la cera. Després prem «Fet».</p><canvas class="tc" width="280" height="280" style="display:block;margin:6px auto;background:#5a4026;border:8px solid #8a6a40;border-radius:6px;touch-action:none"></canvas><p class="tm" style="text-align:center"></p>
+<p>Trace with the stylus (mouse or finger) the letter you see in the wax. Then press “Done”.</p><canvas class="tc" width="280" height="280" style="display:block;margin:6px auto;background:#5a4026;border:8px solid #8a6a40;border-radius:6px;touch-action:none"></canvas><p class="tm" style="text-align:center"></p>
+
+"Letra "
+"Lletra "
+"Letter "
+
+"<b>Nota del maestro: "
+"<b>Nota del mestre: "
+"<b>Teacher's mark: "
+
+¡Muy buena mano!
+Molt bona mà!
+A very good hand!
+
+Se lee, pero repasa.
+Es llegeix, però repassa.
+Readable, but go over it again.
+
+Hay que practicar más…
+Cal practicar més…
+More practice needed…
+
+Buena letra
+Bona lletra
+Good handwriting
+
+Retos por equipos
+Reptes per equips
+Team challenges
+
+Solo en la página publicada
+Només a la pàgina publicada
+Only on the published page
+
+<p>El marcador compartido funciona al jugar desde la página publicada en claude.ai. En el archivo suelto, cada equipo puede ver sus puntos aquí: <b>
+<p>El marcador compartit funciona en jugar des de la pàgina publicada a claude.ai. En l'arxiu solt, cada equip pot veure els seus punts aquí: <b>
+<p>The shared scoreboard works when playing from the page published on claude.ai. In the standalone file, each team can see its points here: <b>
+
+Código de la clase (el mismo para todos):
+Codi de la classe (el mateix per a tothom):
+Class code (the same for everyone):
+
+Nombre de tu equipo:
+Nom del teu equip:
+Your team's name:
+
+<span class="label">Retos por equipos</span><br>Conectado a la clase «
+<span class="label">Reptes per equips</span><br>Connectat a la classe «
+<span class="label">Team challenges</span><br>Connected to class “
+
+» como «
+» com a «
+” as “
+
+<p>No se pudo conectar a la sala.</p>
+<p>No s'ha pogut connectar a la sala.</p>
+<p>Could not connect to the room.</p>
+
+Clase «
+Classe «
+Class “
+
+», tu equipo: <b>
+», el teu equip: <b>
+”, your team: <b>
+
+Aún no estás en ninguna clase.
+Encara no ets a cap classe.
+You're not in any class yet.
+
+" Tus puntos: <b>"
+" Els teus punts: <b>"
+" Your points: <b>"
+
+</b> (aciertos en las parejas de repaso y la tablilla).</p><table class="ley">
+</b> (encerts en les parelles de repàs i la tauleta).</p><table class="ley">
+</b> (correct answers in the review pairs and the tablet).</p><table class="ley">
+
+</table><p><button data-k20="clase">Unirse a una clase</button></p>
+</table><p><button data-k20="clase">Unir-se a una classe</button></p>
+</table><p><button data-k20="clase">Join a class</button></p>
+
+Equipos
+Equips
+Teams
+
+Un maestro (litterator)
+Un mestre (litterator)
+A teacher (litterator)
+
+Un maestro de letras (grammatistés)
+Un mestre de lletres (grammatistés)
+A teacher of letters (grammatistés)
+
+escribir en la tablilla
+escriure a la tauleta
+write on the tablet
+
+Un alfarero apurado
+Un terrissaire atabalat
+A flustered potter
+
+se le ha roto un vaso
+se li ha trencat un vas
+his vase has broken
+
+Un candidato
+Un candidat
+A candidate
+
+elecciones a duunviro
+eleccions a duumvir
+elections for duumvir
+
+«La ceniza llegó hasta aquí. Durante días el aire estuvo turbio y el sol apagado, y nadie sabía qué pasaba: unos decían que el mundo se acababa, otros que el fuego subía de la tierra».
+«La cendra va arribar fins aquí. Durant dies l'aire va ser tèrbol i el sol apagat, i ningú no sabia què passava: uns deien que el món s'acabava, d'altres que el foc pujava de la terra».
+“The ash reached us here. For days the air was murky and the sun dim, and nobody knew what was happening: some said the world was ending, others that fire was rising from the earth.”
+
+Dion Casio LXVI 23.4
+Dió Cassi LXVI 23.4
+Cassius Dio LXVI 23.4
+
+«El emperador ha sorteado entre los antiguos cónsules a los encargados de restaurar Campania, y los bienes de los que murieron sin herederos van a las ciudades dañadas. Eso es gobernar como un padre».
+«L'emperador ha sortejat entre els antics cònsols els encarregats de restaurar la Campània, i els béns dels qui van morir sense hereus van a les ciutats danyades. Això és governar com un pare».
+“The emperor has drawn lots among the former consuls for those in charge of restoring Campania, and the property of those who died without heirs goes to the damaged cities. That is ruling like a father.”
+
+«La montaña, luego el incendio de este año, y ahora la epidemia. Hay quien dice que los dioses están enfadados. Tito hace sacrificios a todos y paga de su bolsa».
+«La muntanya, després l'incendi d'aquest any, i ara l'epidèmia. N'hi ha que diuen que els déus estan enfadats. Titus fa sacrificis a tots i paga de la seva bossa».
+“The mountain, then this year's fire, and now the epidemic. Some say the gods are angry. Titus sacrifices to them all and pays from his own purse.”
+
+Suetonio, Tito 8.3-4; Dion Casio LXVI 24
+Suetoni, Titus 8.3-4; Dió Cassi LXVI 24
+Suetonius, Titus 8.3-4; Cassius Dio LXVI 24
+
+«Estrabón ya lo había escrito: la cumbre del Vesubio era llana, de piedra como quemada, como si hubiera ardido hace mucho y se hubiera apagado. Lo leímos todos y nadie le hizo caso».
+«Estrabó ja ho havia escrit: el cim del Vesuvi era pla, de pedra com cremada, com si hagués cremat fa molt i s'hagués apagat. Ho vam llegir tots i ningú no li va fer cas».
+“Strabo had already written it: the summit of Vesuvius was flat, of stone that looked burnt, as if it had been on fire long ago and gone out. We all read it and nobody paid attention.”
+
+Estrabón V 4.8
+Estrabó V 4.8
+Strabo V 4.8
+
+«Este año vino el propio Tito a ver los daños. Estaba aquí, en Campania, cuando le llegó la noticia del incendio de Roma».
+«Enguany va venir el mateix Titus a veure els danys. Era aquí, a la Campània, quan li va arribar la notícia de l'incendi de Roma».
+“This year Titus himself came to see the damage. He was here, in Campania, when news reached him of the fire in Rome.”
+
+Dion Casio LXVI 24.1
+Dió Cassi LXVI 24.1
+Cassius Dio LXVI 24.1
+
+«Hace diecisiete años ya hubo un terremoto que tiró media Pompeya. Murió un rebaño de seiscientas ovejas, dicen que por un aire venenoso. Muchos seguían reconstruyendo cuando llegó lo peor».
+«Fa disset anys ja hi va haver un terratrèmol que va tirar mitja Pompeia. Va morir un ramat de sis-centes ovelles, diuen que per un aire verinós. Molts encara reconstruïen quan va arribar el pitjor».
+“Seventeen years ago there was already an earthquake that brought down half of Pompeii. A flock of six hundred sheep died, they say from poisonous air. Many were still rebuilding when the worst came.”
+
+Séneca, Cuestiones naturales VI 1 y 27; Tácito, Anales XV 22
+Sèneca, Qüestions naturals VI 1 i 27; Tàcit, Annals XV 22
+Seneca, Natural Questions VI 1 and 27; Tacitus, Annals XV 22
+
+«Algunos cavan túneles en la pómez para sacar lo suyo: estatuas, mármol, el dinero escondido. Otros cavan para llevarse lo ajeno. La llanura es demasiado grande para vigilarla».
+«Alguns caven túnels a la pedra tosca per treure el que és seu: estàtues, marbre, els diners amagats. D'altres caven per endur-se el que no és seu. La plana és massa gran per vigilar-la».
+“Some dig tunnels in the pumice to recover what is theirs: statues, marble, hidden money. Others dig to carry off what isn't. The plain is too big to guard.”
+
+Huellas de excavaciones después del 79 en Pompeya (arqueología)
+Rastres d'excavacions després del 79 a Pompeia (arqueologia)
+Traces of digging after 79 in Pompeii (archaeology)
+
+«Yo remaba en una cuadrirreme de Miseno. El almirante Plinio nos mandó cruzar la bahía. Caía ceniza caliente y piedras negras sobre la cubierta; el piloto quería volver y él dijo: “La fortuna ayuda a los valientes: ve a casa de Pomponiano”».
+«Jo remava en una quadrirem de Misè. L'almirall Plini ens va manar travessar la badia. Queia cendra calenta i pedres negres sobre la coberta; el pilot volia tornar i ell va dir: “La fortuna ajuda els valents: ves a casa de Pomponià”».
+“I rowed in a quadrireme from Misenum. Admiral Pliny ordered us across the bay. Hot ash and black stones were falling on deck; the helmsman wanted to turn back and he said: ‘Fortune favours the brave: make for Pomponianus.’”
+
+Plinio el Joven, Cartas VI 16.11
+Plini el Jove, Cartes VI 16.11
+Pliny the Younger, Letters VI 16.11
+
+«En Miseno se hizo de noche en pleno día: no una noche sin luna, sino como un cuarto cerrado con la lámpara apagada. Se oían gritos de mujeres, llantos de niños; muchos decían que ya no quedaban dioses».
+«A Misè es va fer de nit en ple dia: no una nit sense lluna, sinó com una cambra tancada amb el llum apagat. Se sentien crits de dones, plors de nens; molts deien que ja no quedaven déus».
+“At Misenum night fell in broad daylight: not like a moonless night, but like a closed room with the lamp out. You could hear women shrieking, children crying; many said there were no gods left.”
+
+Plinio el Joven, Cartas VI 20.14-15
+Plini el Jove, Cartes VI 20.14-15
+Pliny the Younger, Letters VI 20.14-15
+
+«Desde aquí vimos la nube: subía como el tronco de un pino y luego se abría en ramas, blanca a ratos y a ratos sucia de tierra y ceniza».
+«Des d'aquí vam veure el núvol: pujava com el tronc d'un pi i després s'obria en branques, blanc a estones i a estones brut de terra i cendra».
+“From here we saw the cloud: it rose like the trunk of a pine and then spread into branches, now white, now dirty with earth and ash.”
+
+Plinio el Joven, Cartas VI 16.5-6
+Plini el Jove, Cartes VI 16.5-6
+Pliny the Younger, Letters VI 16.5-6
+
+«Han llegado familias con lo puesto. Los decuriones les buscan sitio, pero no hay casas para tanta gente».
+«Han arribat famílies amb el que portaven posat. Els decurions els busquen lloc, però no hi ha cases per a tanta gent».
+“Families have arrived with only the clothes on their backs. The decurions are finding them places, but there aren't houses for so many.”
+
+«Pompeya era osca, como nosotros: allí se habló nuestra lengua hasta que Sila puso una colonia de veteranos, hace casi ciento sesenta años. Aún se veían letreros viejos en osco en sus paredes».
+«Pompeia era osca, com nosaltres: allà es va parlar la nostra llengua fins que Sul·la hi va posar una colònia de veterans, fa gairebé cent seixanta anys. Encara s'hi veien rètols vells en osc a les parets».
+“Pompeii was Oscan, like us: our language was spoken there until Sulla planted a colony of veterans, almost a hundred and sixty years ago. Old signs in Oscan could still be seen on its walls.”
+
+Inscripciones oscas de Pompeya; colonia de Sila, 80 a.C.
+Inscripcions osques de Pompeia; colònia de Sul·la, 80 a.C.
+Oscan inscriptions from Pompeii; Sulla's colony, 80 BC
+
+«Por la Vía Apia pasan cada día carros de gente de Campania hacia Benevento y hacia Roma».
+«Per la Via Àpia passen cada dia carros de gent de la Campània cap a Benevent i cap a Roma».
+“Every day carts of people from Campania go by on the Appian Way towards Beneventum and towards Rome.”
+
+«Mi patrón tenía una villa en la costa, al pie del monte, como tantos romanos ricos. Ya no hay ni costa: el mar está más lejos que antes».
+«El meu patró tenia una vil·la a la costa, al peu de la muntanya, com tants romans rics. Ja no hi ha ni costa: el mar és més lluny que abans».
+“My patron had a villa on the coast, at the foot of the mountain, like so many rich Romans. Now there isn't even a coast: the sea is further away than before.”
+
+Villas de Oplontis y Estabias; cambio de la línea de costa
+Vil·les d'Oplontis i Estàbies; canvi de la línia de costa
+Villas at Oplontis and Stabiae; change in the coastline
+
+«Las ánforas de salsa de pescado de Umbricio Escauro, el de Pompeya, ya no llegarán más. Quien guarde alguna en el almacén puede pedir lo que quiera».
+«Les àmfores de salsa de peix d'Umbrici Escaure, el de Pompeia, ja no arribaran més. Qui en guardi alguna al magatzem pot demanar el que vulgui».
+“The amphorae of fish sauce from Umbricius Scaurus, the man from Pompeii, won't be coming any more. Anyone with one in store can name his price.”
+
+Plinio el Viejo XXXI 94; ánforas de Escauro (CIL IV)
+Plini el Vell XXXI 94; àmfores d'Escaure (CIL IV)
+Pliny the Elder XXXI 94; Scaurus' amphorae (CIL IV)
+
+«Aquí han llegado familias enteras de Pompeya y de Herculano. Se apuntan a lo que sea: a cargar sacos, a los almacenes, a los molinos».
+«Aquí han arribat famílies senceres de Pompeia i d'Herculà. S'apunten al que sigui: a carregar sacs, als magatzems, als molins».
+“Whole families from Pompeii and Herculaneum have come here. They'll take anything: loading sacks, warehouse work, the mills.”
+
+S. L. Tuck (2019): los refugiados de Pompeya y Herculano
+S. L. Tuck (2019): els refugiats de Pompeia i Herculà
+S. L. Tuck (2019): the refugees of Pompeii and Herculaneum
+
+«Al norte se vio la columna de humo durante dos días. Aquí cayó poca ceniza, pero los pescadores sacaron piedra pómez flotando en el mar».
+«Al nord es va veure la columna de fum durant dos dies. Aquí va caure poca cendra, però els pescadors van treure pedra tosca surant al mar».
+“To the north the column of smoke could be seen for two days. Little ash fell here, but fishermen pulled pumice floating out of the sea.”
+
+«En Regio estamos acostumbrados a que tiemble la tierra: dicen que el nombre viene de cuando el mar “rompió” Sicilia de Italia. Pero lo de Pompeya no lo había visto nadie».
+«A Règion estem acostumats que tremoli la terra: diuen que el nom ve de quan el mar “va trencar” Sicília d'Itàlia. Però el de Pompeia no ho havia vist ningú».
+“In Rhegium we're used to the earth shaking: they say the name comes from when the sea ‘broke’ Sicily off from Italy. But nobody had ever seen anything like Pompeii.”
+
+Estrabón VI 1.6
+Estrabó VI 1.6
+Strabo VI 1.6
+
+«Las noticias llegan por la Vía Apia. Los comerciantes de vino dicen que los viñedos del Vesubio, de los mejores de Campania, han quedado bajo la ceniza».
+«Les notícies arriben per la Via Àpia. Els comerciants de vi diuen que les vinyes del Vesuvi, de les millors de la Campània, han quedat sota la cendra».
+“News comes along the Appian Way. The wine merchants say the vineyards of Vesuvius, among the best in Campania, lie under the ash.”
+
+Plinio el Viejo XIV 70 (el vino de Pompeya)
+Plini el Vell XIV 70 (el vi de Pompeia)
+Pliny the Elder XIV 70 (the wine of Pompeii)
+
+«Aquí la noticia llegó tarde y cada mensajero la contaba distinta: que se había hundido toda Campania, que en el humo se veían gigantes… Hasta que llegaron cartas de verdad».
+«Aquí la notícia va arribar tard i cada missatger l'explicava diferent: que s'havia enfonsat tota la Campània, que al fum s'hi veien gegants… Fins que van arribar cartes de debò».
+“The news reached us late and every messenger told it differently: that all Campania had sunk, that giants were seen in the smoke… Until real letters arrived.”
+
+Dion Casio LXVI 22-23 (los rumores de gigantes)
+Dió Cassi LXVI 22-23 (els rumors de gegants)
+Cassius Dio LXVI 22-23 (the rumours of giants)
+
+«Nosotros, los harúspices, leemos los rayos y las entrañas. De una montaña que revienta no dicen nada nuestros libros, y nadie ha venido a preguntarnos».
+«Nosaltres, els harúspexs, llegim els llamps i les entranyes. D'una muntanya que rebenta no en diuen res els nostres llibres, i ningú no ha vingut a preguntar-nos».
+“We haruspices read lightning and entrails. Our books say nothing about a mountain that bursts, and nobody has come to ask us.”
+
+«Aquí arriba no cayó ceniza, pero un mercader de Mutina perdió dos barcos y toda su mercancía en el puerto de Pompeya».
+«Aquí dalt no va caure cendra, però un mercader de Mutina va perdre dos vaixells i tota la mercaderia al port de Pompeia».
+“No ash fell up here, but a merchant from Mutina lost two ships and all his goods in the harbour of Pompeii.”
+
+«Plinio el Viejo era de aquí, de Novum Comum, como su sobrino. Toda la ciudad lo lloró. El hombre que lo había leído todo murió por querer verlo todo de cerca… y por ir a socorrer a los de la costa».
+«Plini el Vell era d'aquí, de Novum Comum, com el seu nebot. Tota la ciutat el va plorar. L'home que ho havia llegit tot va morir per voler-ho veure tot de prop… i per anar a socórrer els de la costa».
+“Pliny the Elder was from here, from Novum Comum, like his nephew. The whole city mourned him. The man who had read everything died from wanting to see everything up close… and from going to rescue the people on the coast.”
+
+Plinio el Joven, Cartas VI 16; Suetonio, Vida de Plinio
+Plini el Jove, Cartes VI 16; Suetoni, Vida de Plini
+Pliny the Younger, Letters VI 16; Suetonius, Life of Pliny
+
+«La flota de Rávena es hermana de la de Miseno. Su almirante, Plinio, murió en la playa de Estabias; aquí lo sentimos como si fuera nuestro».
+«La flota de Ravenna és germana de la de Misè. El seu almirall, Plini, va morir a la platja d'Estàbies; aquí ho vam sentir com si fos nostre».
+“The Ravenna fleet is sister to the one at Misenum. Its admiral, Pliny, died on the beach at Stabiae; here we felt it as if he were ours.”
+
+Plinio el Joven, Cartas VI 16
+Plini el Jove, Cartes VI 16
+Pliny the Younger, Letters VI 16
+
+«La noticia tardó días en llegar hasta aquí, y todavía hay quien no se la cree: ¿una ciudad entera, tapada en una tarde?».
+«La notícia va trigar dies a arribar fins aquí, i encara hi ha qui no se la creu: una ciutat sencera, tapada en una tarda?».
+“The news took days to get here, and some still don't believe it: a whole city, buried in an afternoon?”
+
+«Los sicilianos conocemos el fuego de la tierra: el Etna humea y echa lava a menudo. Pero el Etna avisa. El Vesubio era una montaña de viñas; nadie sabía que era como el nuestro».
+«Els sicilians coneixem el foc de la terra: l'Etna fumeja i treu lava sovint. Però l'Etna avisa. El Vesuvi era una muntanya de vinyes; ningú no sabia que era com el nostre».
+“We Sicilians know the fire of the earth: Etna smokes and pours out lava often. But Etna gives warning. Vesuvius was a mountain of vineyards; nobody knew it was like ours.”
+
+Estrabón VI 2.8 (el Etna); Estrabón V 4.8
+Estrabó VI 2.8 (l'Etna); Estrabó V 4.8
+Strabo VI 2.8 (Etna); Strabo V 4.8
+
+Todavía barro ceniza del patio cada mañana.
+Encara escombro cendra del pati cada matí.
+I still sweep ash from the courtyard every morning.
+
+Dicen que Tito ha vuelto a pasar por Neápolis.
+Diuen que Titus ha tornat a passar per Neàpolis.
+They say Titus has been through Neapolis again.
+
+Ahí debajo estaba mi casa.
+Aquí a sota hi havia casa meva.
+My house was under there.
+
+No cavéis aquí: se hunde.
+No caveu aquí: s'enfonsa.
+Don't dig here: it caves in.
+
+Mi hijo remaba con Plinio. Volvió; otros no.
+El meu fill remava amb Plini. Va tornar; d'altres no.
+My son rowed with Pliny. He came back; others didn't.
+
+En Miseno todavía hablan de aquella noche.
+A Misè encara parlen d'aquella nit.
+In Misenum they still talk about that night.
+
+El vino de este año sabe a ceniza.
+El vi d'enguany té gust de cendra.
+This year's wine tastes of ash.
+
+Han llegado más carros de la costa.
+Han arribat més carros de la costa.
+More carts have come from the coast.
+
+¿Te has enterado de lo de Pompeya?
+T'has assabentat del de Pompeia?
+Have you heard about Pompeii?
+
+Mi cuñado vendía lana en Pompeya.
+El meu cunyat venia llana a Pompeia.
+My brother-in-law sold wool in Pompeii.
+
+Se acabaron los veranos en la bahía.
+S'han acabat els estius a la badia.
+No more summers on the bay.
+
+Dicen que el mar se retiró.
+Diuen que el mar es va retirar.
+They say the sea drew back.
+
+Otro barco de Puteoli con gente de Pompeya.
+Un altre vaixell de Puteoli amb gent de Pompeia.
+Another ship from Puteoli with people from Pompeii.
+
+¿Garo de Pompeya? Eso ya no se encuentra.
+Garum de Pompeia? Això ja no es troba.
+Garum from Pompeii? You can't get that any more.
+
+Los pescadores sacan piedra pómez del mar.
+Els pescadors treuen pedra tosca del mar.
+The fishermen pull pumice out of the sea.
+
+Aquí la tierra también tiembla.
+Aquí la terra també tremola.
+The earth shakes here too.
+
+El vino de Campania está por las nubes.
+El vi de la Campània va pels núvols.
+Campanian wine costs the earth now.
+
+¿Es verdad que salieron gigantes del humo?
+És veritat que van sortir gegants del fum?
+Is it true that giants came out of the smoke?
+
+Mal agüero, mal año.
+Mal averany, mal any.
+Bad omen, bad year.
+
+Mi primo perdió un barco en Pompeya.
+El meu cosí va perdre un vaixell a Pompeia.
+My cousin lost a ship at Pompeii.
+
+Plinio era de aquí, ¿sabes?
+Plini era d'aquí, ho saps?
+Pliny was from here, you know?
+
+La flota guarda luto por Plinio.
+La flota porta dol per Plini.
+The fleet is in mourning for Pliny.
+
+¿Una ciudad tapada en una tarde? No me lo creo.
+Una ciutat tapada en una tarda? No m'ho crec.
+A city buried in an afternoon? I don't believe it.
+
+Lo del Vesubio no le pasaría al Etna.
+Això del Vesuvi no li passaria a l'Etna.
+What happened with Vesuvius wouldn't happen with Etna.
+
+En el puerto se reparte pan a los refugiados de Pompeya y Herculano. La ceniza todavía tiñe de gris los tejados.
+Al port es reparteix pa als refugiats de Pompeia i Herculà. La cendra encara tenyeix de gris les teulades.
+At the port bread is handed out to the refugees from Pompeii and Herculaneum. Ash still turns the roofs grey.
+
+Desde la llanura gris asoman tejados y columnas. Unos hombres salen de un túnel con una estatua de bronce a cuestas.
+De la plana grisa treuen el cap teulades i columnes. Uns homes surten d'un túnel amb una estàtua de bronze a coll.
+Roofs and columns poke out of the grey plain. Some men come out of a tunnel carrying a bronze statue.
+
+En Miseno, las naves de la flota están amarradas con las velas negras de ceniza. Los marineros hablan del almirante Plinio.
+A Misè, les naus de la flota estan amarrades amb les veles negres de cendra. Els mariners parlen de l'almirall Plini.
+At Misenum the ships of the fleet are moored, their sails black with ash. The sailors talk about Admiral Pliny.
+
+En la plaza, los decuriones apuntan nombres de familias llegadas de la costa.
+A la plaça, els decurions apunten noms de famílies arribades de la costa.
+In the square, the decurions write down the names of families arrived from the coast.
+
+Un barco de Puteoli desembarca familias de Campania con hatillos y ánforas vacías.
+Un vaixell de Puteoli desembarca famílies de la Campània amb farcells i àmfores buides.
+A ship from Puteoli lands families from Campania with bundles and empty amphorae.
+
+Por la Vía Apia baja una fila de carros cargados de enseres: gente de Campania que se va a vivir con parientes.
+Per la Via Àpia baixa una filera de carros carregats d'estris: gent de la Campània que se'n va a viure amb parents.
+A line of carts laden with belongings comes down the Appian Way: people from Campania going to live with relatives.
+
+En el foro de Comum hay una lápida nueva en honor de Plinio el Viejo, hijo de la ciudad. (Lápida imaginada para el juego).
+Al fòrum de Comum hi ha una làpida nova en honor de Plini el Vell, fill de la ciutat. (Làpida imaginada per al joc).
+In the forum of Comum there is a new inscription in honour of Pliny the Elder, son of the city. (Inscription imagined for the game.)
+
+En Rávena, los marineros de la flota llevan luto por el almirante de Miseno.
+A Ravenna, els mariners de la flota porten dol per l'almirall de Misè.
+In Ravenna, the sailors of the fleet are in mourning for the admiral of Misenum.
+
+Unos mercaderes comparan el humo del Etna con el del Vesubio: «el nuestro avisa», dicen.
+Uns mercaders comparen el fum de l'Etna amb el del Vesuvi: «el nostre avisa», diuen.
+Some merchants compare Etna's smoke with that of Vesuvius: “ours gives warning,” they say.
+
+En la playa de Paestum, los niños juegan con piedras pómez que trae el mar.
+A la platja de Paestum, els nens juguen amb pedres tosques que porta el mar.
+On the beach at Paestum, children play with pumice stones washed up by the sea.
+
+El pregón
+El pregó
+The proclamation
+
+En los Rostra se lee un edicto: dos antiguos cónsules, elegidos a suerte, serán los «encargados de restaurar Campania». Los bienes de los muertos sin herederos irán a las ciudades afectadas.
+Als Rostra es llegeix un edicte: dos antics cònsols, elegits a sorts, seran els «encarregats de restaurar la Campània». Els béns dels morts sense hereus aniran a les ciutats afectades.
+An edict is read from the Rostra: two former consuls, chosen by lot, will be “in charge of restoring Campania”. The property of those who died without heirs will go to the stricken cities.
+
+Suetonio, Tito 8.4
+Suetoni, Titus 8.4
+Suetonius, Titus 8.4
+
+La epidemia
+L'epidèmia
+The epidemic
+
+Una epidemia se extiende por la ciudad. Tito no regatea remedios: manda hacer sacrificios a todos los dioses y pagar médicos y medicinas.
+Una epidèmia s'estén per la ciutat. Titus no escatima remeis: mana fer sacrificis a tots els déus i pagar metges i medicines.
+An epidemic spreads through the city. Titus spares no remedy: he orders sacrifices to all the gods and pays for doctors and medicines.
+
+Suetonio, Tito 8.3
+Suetoni, Titus 8.3
+Suetonius, Titus 8.3
+
+El sobrino del almirante
+El nebot de l'almirall
+The admiral's nephew
+
+En el foro se ve a Plinio el Joven, el sobrino de Plinio el Viejo, que estudia retórica con Quintiliano. Hacia el 106 contará aquellos días en dos cartas al historiador Tácito.
+Al fòrum es veu Plini el Jove, el nebot de Plini el Vell, que estudia retòrica amb Quintilià. Cap al 106 explicarà aquells dies en dues cartes a l'historiador Tàcit.
+In the forum you can see Pliny the Younger, nephew of Pliny the Elder, who is studying rhetoric with Quintilian. Around 106 he will describe those days in two letters to the historian Tacitus.
+
+Plinio el Joven, Cartas VI 16 y 20
+Plini el Jove, Cartes VI 16 i 20
+Pliny the Younger, Letters VI 16 and 20
+
+La colecta
+La col·lecta
+The collection
+
+En el templo de Saturno, unos libertos ricos de origen campano recogen dinero para los refugiados.
+Al temple de Saturn, uns lliberts rics d'origen campà recullen diners per als refugiats.
+At the temple of Saturn, some rich freedmen of Campanian origin are collecting money for the refugees.
+
+En las tabernas suben los precios del vino de Campania. «Ahora beberemos más vino de Hispania», dice un tabernero.
+A les tavernes pugen els preus del vi de la Campània. «Ara beurem més vi d'Hispània», diu un taverner.
+In the taverns the price of Campanian wine is rising. “Now we'll drink more Spanish wine,” says a tavern keeper.
+
+Plinio el Viejo XIV 70
+Plini el Vell XIV 70
+Pliny the Elder XIV 70
+
+Gneo
+Gneu
+Gnaeus
+
+Feliciano
+Felicià
+Felicianus
+
+¿Cuánto pides por esas ánforas de garo?
+Quant demanes per aquestes àmfores de garum?
+How much are you asking for those amphorae of garum?
+
+Son de Umbricio Escauro, de Pompeya. Las últimas que quedan en Roma.
+Són d'Umbrici Escaure, de Pompeia. Les últimes que queden a Roma.
+They're from Umbricius Scaurus, of Pompeii. The last ones left in Rome.
+
+¿Y por eso valen el doble?
+I per això valen el doble?
+And that makes them worth double?
+
+Valen lo que alguien quiera pagar por algo que ya no se fabricará nunca.
+Valen el que algú vulgui pagar per una cosa que ja no es farà mai més.
+They're worth what someone will pay for something that will never be made again.
+
+Pobre gente. Y pobre de quien quiera una buena salsa.
+Pobra gent. I pobre de qui vulgui una bona salsa.
+Poor people. And pity anyone who wants a good sauce.
+
+Refugiados
+Refugiats
+Refugees
+
+Vibia
+Víbia
+Vibia
+
+Petronia
+Petrònia
+Petronia
+
+La familia del segundo piso viene de Herculano. No traían nada: ni ropa ni nada.
+La família del segon pis ve d'Herculà. No portaven res: ni roba ni res.
+The family on the second floor is from Herculaneum. They brought nothing: no clothes, nothing.
+
+Dicen que allí no cayó piedra, sino una nube ardiendo que bajó del monte.
+Diuen que allà no va caure pedra, sinó un núvol ardent que va baixar de la muntanya.
+They say no stones fell there, but a burning cloud that came down the mountain.
+
+El niño no habla. Se pasa el día mirando hacia el sur.
+El nen no parla. Es passa el dia mirant cap al sud.
+The boy doesn't speak. He spends all day looking south.
+
+Les subiré algo de puls esta noche.
+Els pujaré una mica de puls aquest vespre.
+I'll take them up some puls tonight.
+
+Marco
+Marc
+Marcus
+
+Ticio
+Tici
+Titius
+
+Plinio el Viejo escribió que la tierra respira por sus cavernas, y que el viento encerrado dentro la hace temblar.
+Plini el Vell va escriure que la terra respira per les cavernes, i que el vent tancat a dins la fa tremolar.
+Pliny the Elder wrote that the earth breathes through its caverns, and that wind trapped inside makes it shake.
+
+Pues bien caro lo pagó por ir a mirarla de cerca.
+Doncs ben car ho va pagar per anar a mirar-la de prop.
+Well, he paid dearly for going to look at it up close.
+
+Fue a rescatar a la gente de la costa. Y a ver. Las dos cosas.
+Va anar a rescatar la gent de la costa. I a veure. Les dues coses.
+He went to rescue the people on the coast. And to see. Both.
+
+Su sobrino dice que lo encontraron como dormido, entero, en la playa.
+El seu nebot diu que el van trobar com adormit, sencer, a la platja.
+His nephew says they found him as if asleep, unharmed, on the beach.
+
+</span><span>¿Qué sabes de lo de Pompeya?</span>
+</span><span>Què saps del de Pompeia?</span>
+</span><span>What do you know about Pompeii?</span>
+
+"<p class=\"sub\">Fuente: "
+"<p class=\"sub\">Font: "
+"<p class=\"sub\">Source: "
+
+"<p class=\"sub\">Voces sobre el Vesubio escuchadas: "
+"<p class=\"sub\">Veus sobre el Vesuvi escoltades: "
+"<p class=\"sub\">Voices on Vesuvius heard: "
+
+<span class="label">Noticias del Vesubio</span><br>
+<span class="label">Notícies del Vesuvi</span><br>
+<span class="label">News of Vesuvius</span><br>
+
+"<span class=\"label\">Roma · "
+"<span class=\"label\">Roma · "
+"<span class=\"label\">Rome · "
+
+Una familia de Campania
+Una família de la Campània
+A family from Campania
+
+refugiados del Vesubio
+refugiats del Vesuvi
+refugees from Vesuvius
+
+<p>Una mujer con dos niños te para: «Venimos de Estabias. Lo perdimos todo, y la ayuda del emperador todavía no ha llegado. ¿Nos puedes dar algo para pan?»</p>
+<p>Una dona amb dos nens t'atura: «Venim d'Estàbies. Ho vam perdre tot, i l'ajuda de l'emperador encara no ha arribat. Ens pots donar alguna cosa per a pa?»</p>
+<p>A woman with two children stops you: “We come from Stabiae. We lost everything, and the emperor's help hasn't arrived yet. Can you give us something for bread?”</p>
+
+"Darles "
+"Donar-los "
+"Give them "
+
+<p>No llevas bastante. Les indicas dónde reparten pan.</p>
+<p>No en portes prou. Els indiques on reparteixen pa.</p>
+<p>You don't have enough. You show them where bread is being handed out.</p>
+
+<p>«Que los dioses te lo paguen». El niño mayor te mira y dice: «Mi padre se quedó para buscar al perro».</p>
+<p>«Que els déus t'ho paguin». El nen gran et mira i diu: «El meu pare es va quedar per buscar el gos».</p>
+<p>“May the gods repay you.” The elder boy looks at you and says: “My father stayed behind to look for the dog.”</p>
+
+<span class="label">Temblor</span><br>La tierra se mueve un momento. Los vecinos ni levantan la vista: desde la erupción tiembla a menudo.
+<span class="label">Tremolor</span><br>La terra es mou un moment. Els veïns ni aixequen la vista: des de l'erupció tremola sovint.
+<span class="label">Tremor</span><br>The ground moves for a moment. The locals don't even look up: since the eruption it shakes often.
+
+refugiada de Pompeya
+refugiada de Pompeia
+refugee from Pompeii
+
+Marco el remero
+Marc el remer
+Marcus the rower
+
+de la flota de Miseno
+de la flota de Misè
+of the Misenum fleet
+
+Sexto el escribano
+Sext l'escrivà
+Sextus the clerk
+
+registro de los curadores de Campania
+registre dels curadors de la Campània
+registry of the curators of Campania
+
+Aulo Cornelio
+Aule Corneli
+Aulus Cornelius
+
+salsero de Pompeya
+salser de Pompeia
+sauce-maker from Pompeii
+
+<p>«Vivíamos junto a la puerta del Mar, en Pompeya. Mi hermano Aulo trabajaba en el taller de salsas de Umbricio Escauro. Cuando empezó a caer piedra, yo huí hacia Nuceria con los niños; él se quedó para cerrar el taller. Desde entonces no sé nada».</p><p>«Dicen que las naves de Miseno sacaron gente de la playa. ¿Me ayudarías a buscarlo? Yo no puedo dejar a los niños».</p>
+<p>«Vivíem al costat de la porta del Mar, a Pompeia. El meu germà Aule treballava al taller de salses d'Umbrici Escaure. Quan va començar a caure pedra, jo vaig fugir cap a Nucèria amb els nens; ell es va quedar per tancar el taller. Des d'aleshores no en sé res».</p><p>«Diuen que les naus de Misè van treure gent de la platja. M'ajudaries a buscar-lo? Jo no puc deixar els nens».</p>
+<p>“We lived by the Sea Gate, in Pompeii. My brother Aulus worked in Umbricius Scaurus' sauce workshop. When the stones began to fall, I fled towards Nuceria with the children; he stayed to close up. I've heard nothing since.”</p><p>“They say the ships from Misenum took people off the beach. Would you help me find him? I can't leave the children.”</p>
+
+Buscar a Aulo (empezando por Cumas y Miseno)
+Buscar Aule (començant per Cumes i Misè)
+Look for Aulus (starting with Cumae and Misenum)
+
+<span class="label">La hermana de Pompeya</span><br>Viaja a Cumas y Bayas y pregunta a los marineros de la flota de Miseno.
+<span class="label">La germana de Pompeia</span><br>Viatja a Cumes i Baies i pregunta als mariners de la flota de Misè.
+<span class="label">The sister from Pompeii</span><br>Travel to Cumae and Baiae and ask the sailors of the Misenum fleet.
+
+"<p>Le das la tablilla de Aulo. Cornelia la lee dos veces, en voz baja, y se echa a reír y a llorar a la vez.</p><p>«Está vivo. Está en Ostia. ¡Está a medio día de aquí!» Te pone en la mano una bolsita: «No es mucho. Era lo que guardaba para pagar a quien me trajera noticias, buenas o malas».</p><p class=\"sub\">Muchos refugiados de Pompeya y Herculano rehicieron su vida en Neápolis, Puteoli, Cumas, Nuceria u Ostia. Te pagan "
+"<p>Li dones la tauleta d'Aule. Cornèlia la llegeix dues vegades, en veu baixa, i es posa a riure i a plorar alhora.</p><p>«És viu. És a Òstia. És a mig dia d'aquí!» Et posa a la mà una bosseta: «No és gaire. Era el que guardava per pagar qui em portés notícies, bones o dolentes».</p><p class=\"sub\">Molts refugiats de Pompeia i Herculà van refer la seva vida a Neàpolis, Puteoli, Cumes, Nucèria o Òstia. Et paguen "
+"<p>You give her Aulus' tablet. Cornelia reads it twice, under her breath, and begins to laugh and cry at once.</p><p>“He's alive. He's in Ostia. He's half a day from here!” She puts a little bag in your hand: “It isn't much. It's what I was keeping to pay whoever brought me news, good or bad.”</p><p class=\"sub\">Many refugees from Pompeii and Herculaneum rebuilt their lives in Neapolis, Puteoli, Cumae, Nuceria or Ostia. They pay you "
+
+<p>«Aulo vendrá en las fiestas. Los niños no paran de preguntar por él».</p>
+<p>«Aule vindrà per les festes. Els nens no paren de preguntar per ell».</p>
+<p>“Aulus will come for the festivals. The children never stop asking about him.”</p>
+
+<p>«¿Sabes algo? Cada barco que llega de Campania lo miro entero, por si acaso».</p>
+<p>«Saps alguna cosa? Cada vaixell que arriba de la Campània me'l miro sencer, per si de cas».</p>
+<p>“Do you know anything? I search every ship that comes from Campania from end to end, just in case.”</p>
+
+flota de Miseno
+flota de Misè
+Misenum fleet
+
+<p>«¿Un salsero de Pompeya? Al día siguiente, cuando por fin aclaró, sacamos gente de la playa de Estabias: iban con almohadas atadas a la cabeza, para que no les rompieran el cráneo las piedras. Uno decía que era del taller de Escauro y que su hermana había ido hacia Nuceria. Lo dejamos en Neápolis con los demás».</p><p class="sub">Las almohadas atadas con trapos: Plinio el Joven, Cartas VI 16.16. Ahora, a Neápolis.</p>
+<p>«Un salser de Pompeia? L'endemà, quan per fi es va aclarir, vam treure gent de la platja d'Estàbies: anaven amb coixins lligats al cap, perquè les pedres no els trenquessin el crani. Un deia que era del taller d'Escaure i que la seva germana havia anat cap a Nucèria. El vam deixar a Neàpolis amb els altres».</p><p class="sub">Els coixins lligats amb draps: Plini el Jove, Cartes VI 16.16. Ara, a Neàpolis.</p>
+<p>“A sauce-maker from Pompeii? The next day, when it finally cleared, we took people off the beach at Stabiae: they had pillows tied to their heads, so the stones wouldn't crack their skulls. One said he was from Scaurus' workshop and that his sister had gone towards Nuceria. We left him in Neapolis with the rest.”</p><p class="sub">The pillows tied on with cloths: Pliny the Younger, Letters VI 16.16. Now, to Neapolis.</p>
+
+¿Lo encontraste? Ojalá.
+El vas trobar? Tant de bo.
+Did you find him? I hope so.
+
+Remé con el almirante Plinio aquella tarde. No le gusta a nadie volver a hablar de eso.
+Vaig remar amb l'almirall Plini aquella tarda. A ningú no li agrada tornar-ne a parlar.
+I rowed with Admiral Pliny that afternoon. Nobody likes to talk about it again.
+
+curadores de Campania
+curadors de la Campània
+curators of Campania
+
+<p>Sexto desenrolla una lista larguísima. «Los curadores quieren saber quién vive y quién no, para repartir los bienes de los que murieron sin herederos. A ver… <b>Aulo Cornelio, de Pompeya, salsero</b>. Contratado hace tres meses por un mercader de Ostia, para sus almacenes».</p><p class="sub">Los «curadores para restaurar Campania»: Suetonio, Tito 8.4. Ahora, a Ostia.</p>
+<p>Sext desenrotlla una llista llarguíssima. «Els curadors volen saber qui viu i qui no, per repartir els béns dels qui van morir sense hereus. A veure… <b>Aule Corneli, de Pompeia, salser</b>. Contractat fa tres mesos per un mercader d'Òstia, per als seus magatzems».</p><p class="sub">Els «curadors per restaurar la Campània»: Suetoni, Titus 8.4. Ara, a Òstia.</p>
+<p>Sextus unrolls a very long list. “The curators want to know who is alive and who isn't, to distribute the property of those who died without heirs. Let's see… <b>Aulus Cornelius, of Pompeii, sauce-maker</b>. Hired three months ago by a merchant from Ostia, for his warehouses.”</p><p class="sub">The “curators for restoring Campania”: Suetonius, Titus 8.4. Now, to Ostia.</p>
+
+<p>«Cada día llegan más nombres. Los vivos, a una lista; los muertos, a otra. La segunda es más larga».</p>
+<p>«Cada dia arriben més noms. Els vius, a una llista; els morts, a una altra. La segona és més llarga».</p>
+<p>“More names come every day. The living on one list; the dead on another. The second is longer.”</p>
+
+<p>«¿Cornelia? ¿Está viva? ¿Y los niños?» Aulo se sienta en un saco. «Cuando cayó la piedra cerré el taller y corrí hacia el mar, pero no había barcos: la playa estaba cegada de piedras. Fui por la costa hasta Estabias. Allí esperamos la noche entera. Por la mañana llegaron las naves».</p><p>Escribe deprisa en una tablilla y te la da: «Llévasela. Dile que en cuanto cobre, iré a buscarlos».</p><p class="sub">Vuelve a Roma, a la Subura.</p>
+<p>«Cornèlia? És viva? I els nens?» Aule s'asseu en un sac. «Quan va caure la pedra vaig tancar el taller i vaig córrer cap al mar, però no hi havia vaixells: la platja estava cegada de pedres. Vaig anar per la costa fins a Estàbies. Allà vam esperar la nit sencera. Al matí van arribar les naus».</p><p>Escriu de pressa en una tauleta i te la dona: «Porta-la-hi. Digues-li que tan bon punt cobri, aniré a buscar-los».</p><p class="sub">Torna a Roma, a la Subura.</p>
+<p>“Cornelia? She's alive? And the children?” Aulus sits down on a sack. “When the stones fell I closed the workshop and ran for the sea, but there were no ships: the beach was choked with stones. I followed the coast to Stabiae. We waited there all night. In the morning the ships came.”</p><p>He writes quickly on a tablet and hands it to you: “Take it to her. Tell her that as soon as I'm paid, I'll come for them.”</p><p class="sub">Go back to Rome, to the Subura.</p>
+
+Gracias otra vez. Aquí la salsa no es como la de Escauro, pero es trabajo.
+Gràcies una altra vegada. Aquí la salsa no és com la d'Escaure, però és feina.
+Thank you again. The sauce here isn't like Scaurus', but it's work.
+
+Salsas, ánforas, sacos… Aquí se trabaja de sol a sol.
+Salses, àmfores, sacs… Aquí es treballa de sol a sol.
+Sauces, amphorae, sacks… Here we work from dawn to dusk.
+
+Llueve sobre Roma. Los romanos se echan por encima la paenula, una capa de lana con capucha. Las calles se llenan de barro (por eso hay piedras pasaderas para cruzar las calzadas), y el agua de los tejados cae al impluvium de cada casa y se guarda en una cisterna. Con lluvia, la antorcha no prende y el barro te hace ir más despacio.
+Plou sobre Roma. Els romans es tiren a sobre la paenula, una capa de llana amb caputxa. Els carrers s'omplen de fang (per això hi ha pedres passeres per travessar les calçades), i l'aigua de les teulades cau a l'impluvium de cada casa i es guarda en una cisterna. Amb pluja, la torxa no s'encén i el fang et fa anar més a poc a poc.
+It is raining on Rome. Romans throw on the paenula, a hooded woollen cloak. The streets fill with mud (which is why there are stepping stones across the roads), and water from the roofs falls into the impluvium of each house and is stored in a cistern. In the rain your torch won't light and the mud slows you down.
+
+Llueve sobre Atenas. Zeus es quien manda la lluvia; los atenienses le rezaban: «Llueve, llueve, querido Zeus, sobre los campos y las llanuras de los atenienses» (lo recuerda Marco Aurelio, Meditaciones V 7). El agua de los tejados se guarda en cisternas, porque en verano las fuentes no bastan. Con lluvia, la antorcha no prende y el barro te hace ir más despacio.
+Plou sobre Atenes. Zeus és qui mana la pluja; els atenesos li resaven: «Plou, plou, estimat Zeus, sobre els camps i les planes dels atenesos» (ho recorda Marc Aureli, Meditacions V 7). L'aigua de les teulades es guarda en cisternes, perquè a l'estiu amb les fonts no n'hi ha prou. Amb pluja, la torxa no s'encén i el fang et fa anar més a poc a poc.
+It is raining on Athens. Zeus sends the rain; the Athenians prayed to him: “Rain, rain, dear Zeus, on the fields and plains of the Athenians” (Marcus Aurelius recalls it, Meditations V 7). Water from the roofs is stored in cisterns, because in summer the springs are not enough. In the rain your torch won't light and the mud slows you down.
+
+Truena. Para un romano, el rayo es un signo de Júpiter que interpretan los augures y los harúspices etruscos; si truena, no se pueden celebrar las asambleas del pueblo. Donde cae un rayo, los sacerdotes lo «entierran» y rodean el sitio con un brocal, el bidental, que nadie debe pisar. Con este temporal ningún barco zarpa.
+Trona. Per a un romà, el llamp és un signe de Júpiter que interpreten els àugurs i els harúspexs etruscos; si trona, no es poden celebrar les assemblees del poble. On cau un llamp, els sacerdots l'«enterren» i envolten el lloc amb un brocal, el bidental, que ningú no ha de trepitjar. Amb aquest temporal cap vaixell no salpa.
+It thunders. For a Roman, lightning is a sign from Jupiter, interpreted by the augurs and the Etruscan haruspices; if it thunders, the assemblies of the people cannot be held. Where lightning strikes, the priests “bury” it and surround the spot with a well-head, the bidental, which nobody may tread on. In this storm no ship sails.
+
+Truena: es Zeus. Una señal suya, como un trueno o un terremoto, disuelve la Asamblea en el acto; Aristófanes se burla de ello en Los acarnienses, y Tucídides (V 45) cuenta una asamblea interrumpida por un terremoto. Los sitios donde ha caído un rayo se cercan y se consagran a Zeus Kataibátes, «el que baja». Con este temporal ningún barco zarpa.
+Trona: és Zeus. Un senyal seu, com un tro o un terratrèmol, dissol l'Assemblea a l'acte; Aristòfanes se'n burla a Els acarnesos, i Tucídides (V 45) explica una assemblea interrompuda per un terratrèmol. Els llocs on ha caigut un llamp es tanquen i es consagren a Zeus Kataibátes, «el que baixa». Amb aquest temporal cap vaixell no salpa.
+It thunders: it is Zeus. A sign from him, such as thunder or an earthquake, dissolves the Assembly on the spot; Aristophanes makes fun of this in The Acharnians, and Thucydides (V 45) tells of an assembly interrupted by an earthquake. Places struck by lightning are fenced off and consecrated to Zeus Kataibátes, “the one who descends”. In this storm no ship sails.
+
+Niebla del Tíber: hasta media mañana no se ve la otra orilla y los barqueros del puerto fluvial esperan a que levante.
+Boira del Tíber: fins a mig matí no es veu l'altra riba i els barquers del port fluvial esperen que s'aixequi.
+Mist from the Tiber: until mid-morning you can't see the far bank, and the boatmen at the river port wait for it to lift.
+
+Bruma de la mañana sobre el Iliso y el Cefiso. Desde la Acrópolis, el mar ha desaparecido.
+Boirina del matí sobre l'Ilís i el Cefís. Des de l'Acròpoli, el mar ha desaparegut.
+Morning haze over the Ilissos and the Kephisos. From the Acropolis, the sea has vanished.
+
+Sopla el viento. Los marinos lo conocen por su nombre: el Aquilón del norte, el Austro del sur, el Favonio de poniente, que trae la primavera. Con buen viento, los barcos de Alejandría llegan a Puteoli en dos semanas.
+Bufa el vent. Els mariners el coneixen pel nom: l'Aquiló del nord, l'Austre del sud, el Favoni de ponent, que porta la primavera. Amb bon vent, els vaixells d'Alexandria arriben a Puteoli en dues setmanes.
+The wind is blowing. Sailors know it by name: Aquilo from the north, Auster from the south, Favonius from the west, which brings the spring. With a good wind, ships from Alexandria reach Puteoli in two weeks.
+
+Sopla el Bóreas, el viento del norte. Los atenienses le tienen cariño: según Heródoto (VII 189), le rezaron antes de la batalla del Artemisio, su temporal hundió muchas naves persas y luego le levantaron un altar junto al Iliso. En verano soplan los etesios, los vientos regulares del norte que frenan a los barcos que van hacia el mar Negro.
+Bufa el Bòreas, el vent del nord. Els atenesos li tenen estima: segons Heròdot (VII 189), li van resar abans de la batalla de l'Artemisi, el seu temporal va enfonsar moltes naus perses i després li van aixecar un altar al costat de l'Ilís. A l'estiu bufen els etesis, els vents regulars del nord que frenen els vaixells que van cap a la mar Negra.
+Boreas is blowing, the north wind. The Athenians are fond of him: according to Herodotus (VII 189), they prayed to him before the battle of Artemisium, his storm sank many Persian ships, and afterwards they raised an altar to him by the Ilissos. In summer the etesians blow, the regular north winds that hold back ships bound for the Black Sea.
+
+La canícula: los días en que Sirio, la estrella del Perro, sale con el sol. Quien puede se va de Roma a su villa; los demás duermen la siesta del mediodía, la meridiatio. Con este calor te cansas antes: bebe del odre y busca la sombra.
+La canícula: els dies en què Sírius, l'estrella del Gos, surt amb el sol. Qui pot se'n va de Roma a la seva vil·la; els altres fan la migdiada, la meridiatio. Amb aquesta calor et canses abans: beu del bot i busca l'ombra.
+The dog days: when Sirius, the Dog Star, rises with the sun. Those who can leave Rome for their villa; the rest take a midday nap, the meridiatio. In this heat you tire sooner: drink from your waterskin and look for shade.
+
+Sirio, la estrella del Perro, sale con el sol: son los días más calurosos. Hesíodo aconseja sentarse a la sombra de una roca con buen vino y pan de leche (Trabajos y días 582-596). Con este calor te cansas antes: bebe del odre y busca la sombra.
+Sírius, l'estrella del Gos, surt amb el sol: són els dies més calorosos. Hesíode aconsella seure a l'ombra d'una roca amb bon vi i pa de llet (Treballs i dies 582-596). Amb aquesta calor et canses abans: beu del bot i busca l'ombra.
+Sirius, the Dog Star, rises with the sun: these are the hottest days. Hesiod advises sitting in the shade of a rock with good wine and milk bread (Works and Days 582-596). In this heat you tire sooner: drink from your waterskin and look for shade.
+
+Nieva, cosa que en Roma no pasa todos los años. Horacio describe el monte Soracte blanco de nieve y aconseja echar leña al fuego y sacar el vino añejo (Odas I 9). Con nieve se camina más despacio.
+Neva, cosa que a Roma no passa cada any. Horaci descriu el mont Soracte blanc de neu i aconsella tirar llenya al foc i treure el vi vell (Odes I 9). Amb neu es camina més a poc a poc.
+It is snowing, which doesn't happen every year in Rome. Horace describes Mount Soracte white with snow and advises piling logs on the fire and bringing out the old wine (Odes I 9). You walk more slowly in the snow.
+
+Nieva sobre el Ática, cosa que pasa algún invierno. Los pastores bajan los rebaños del Parnés y del Himeto. Con nieve se camina más despacio.
+Neva sobre l'Àtica, cosa que passa algun hivern. Els pastors baixen els ramats del Parnes i de l'Himet. Amb neu es camina més a poc a poc.
+It is snowing on Attica, as happens some winters. Shepherds bring their flocks down from Parnes and Hymettus. You walk more slowly in the snow.
+
+Se nubla el cielo sobre las siete colinas.
+S'ennuvola el cel sobre els set turons.
+The sky clouds over above the seven hills.
+
+Se nubla el cielo sobre el Himeto.
+S'ennuvola el cel sobre l'Himet.
+The sky clouds over above Hymettus.
+
+Escampa: vuelve el sol.
+Escampa: torna el sol.
+It clears: the sun is back.
+
+Viento
+Vent
+Wind
+
+Calor
+Calor
+Heat
+
+"<span class=\"label\">El tiempo · "
+"<span class=\"label\">El temps · "
+"<span class=\"label\">The weather · "
+
+<span class="label">Arco iris</span><br>Para griegos y romanos, el arco iris es Iris, la mensajera de los dioses, que baja por él del Olimpo con sus alas de colores. En la Ilíada es ella quien lleva los mensajes de Zeus.
+<span class="label">Arc de Sant Martí</span><br>Per a grecs i romans, l'arc de Sant Martí és Iris, la missatgera dels déus, que hi baixa de l'Olimp amb les seves ales de colors. A la Ilíada és ella qui porta els missatges de Zeus.
+<span class="label">Rainbow</span><br>For Greeks and Romans, the rainbow is Iris, messenger of the gods, who comes down it from Olympus on her coloured wings. In the Iliad it is she who carries Zeus' messages.
+
+El rayo de Júpiter
+El llamp de Júpiter
+Jupiter's lightning
+
+El rayo de Zeus
+El llamp de Zeus
+Zeus' lightning
+
+un signo de los dioses
+un signe dels déus
+a sign from the gods
+
+<p>Para los romanos, el rayo no es un accidente: es un mensaje de Júpiter. Los augures observan de qué parte del cielo viene, y los harúspices, siguiendo los libros de los etruscos, explican qué significa. Si truena durante una asamblea, el magistrado debe disolverla: «cuando Júpiter truena, es sacrílego celebrar los comicios», escribe Cicerón (Sobre la adivinación II 42-43).</p><p>Donde cae un rayo se «entierra» (fulgur conditum) y se rodea con un brocal, el bidental. En el Foro hay uno famoso, el puteal de Libón, junto al que se reúnen los prestamistas.</p>
+<p>Per als romans, el llamp no és un accident: és un missatge de Júpiter. Els àugurs observen de quina part del cel ve, i els harúspexs, seguint els llibres dels etruscos, expliquen què significa. Si trona durant una assemblea, el magistrat l'ha de dissoldre: «quan Júpiter trona, és sacríleg celebrar els comicis», escriu Ciceró (Sobre l'endevinació II 42-43).</p><p>On cau un llamp s'«enterra» (fulgur conditum) i s'envolta amb un brocal, el bidental. Al Fòrum n'hi ha un de famós, el puteal de Libó, al costat del qual es reuneixen els prestadors.</p>
+<p>For the Romans, lightning is no accident: it is a message from Jupiter. The augurs observe which part of the sky it comes from, and the haruspices, following the books of the Etruscans, explain what it means. If it thunders during an assembly, the magistrate must dissolve it: “when Jupiter thunders, it is sacrilege to hold the comitia,” writes Cicero (On Divination II 42-43).</p><p>Where lightning strikes it is “buried” (fulgur conditum) and surrounded with a well-head, the bidental. There is a famous one in the Forum, the puteal of Libo, where the moneylenders meet.</p>
+
+<p>Para los griegos, el rayo es el arma de Zeus, que se la forjaron los Cíclopes. Un trueno, un relámpago o un terremoto son una diosemía, una «señal de Zeus»: si ocurre durante la Asamblea, se disuelve en el acto. Aristófanes se burla de los que la invocaban para librarse de una votación incómoda (Los acarnienses 170-171).</p><p>El sitio donde cae un rayo se cerca y queda consagrado a Zeus Kataibátes, «el que baja»: nadie puede pisarlo.</p>
+<p>Per als grecs, el llamp és l'arma de Zeus, que li van forjar els Ciclops. Un tro, un llampec o un terratrèmol són una diosemía, un «senyal de Zeus»: si passa durant l'Assemblea, es dissol a l'acte. Aristòfanes es burla dels qui la invocaven per lliurar-se d'una votació incòmoda (Els acarnesos 170-171).</p><p>El lloc on cau un llamp es tanca i queda consagrat a Zeus Kataibátes, «el que baixa»: ningú no el pot trepitjar.</p>
+<p>For the Greeks, lightning is the weapon of Zeus, forged for him by the Cyclopes. Thunder, lightning or an earthquake is a diosemía, a “sign from Zeus”: if it happens during the Assembly, it is dissolved on the spot. Aristophanes makes fun of those who invoked it to escape an awkward vote (The Acharnians 170-171).</p><p>The place where lightning strikes is fenced off and consecrated to Zeus Kataibátes, “the one who descends”: nobody may tread on it.</p>
+
+<span class="label">Se apaga la antorcha</span><br>La lluvia apaga la llama. Espera a que escampe, o resguárdate bajo techo.
+<span class="label">S'apaga la torxa</span><br>La pluja apaga la flama. Espera que escampi, o resguarda't sota sostre.
+<span class="label">Your torch goes out</span><br>The rain puts out the flame. Wait for it to clear, or take shelter under a roof.
+
+<span class="label">Agotado por el calor</span><br>Caminas más despacio. Bebe del odre (casilla 4) o espera a que caiga la tarde.
+<span class="label">Esgotat per la calor</span><br>Camines més a poc a poc. Beu del bot (casella 4) o espera que caigui la tarda.
+<span class="label">Worn out by the heat</span><br>You walk more slowly. Drink from your waterskin (slot 4) or wait for evening.
+
+<span class="label">Un farol de cuerno</span><br>Con esta lluvia una antorcha no prendería: enciendes un farol, una lamparilla de aceite dentro de una caja con paredes de cuerno raspado, tan fino que deja pasar la luz. Alumbra menos, pero no se apaga.
+<span class="label">Un fanal de banya</span><br>Amb aquesta pluja una torxa no s'encendria: encens un fanal, un llumet d'oli dins d'una caixa amb parets de banya rascada, tan fina que deixa passar la llum. Il·lumina menys, però no s'apaga.
+<span class="label">A horn lantern</span><br>A torch wouldn't burn in this rain: you light a lantern, a small oil lamp inside a box with walls of scraped horn, so thin it lets the light through. It gives less light, but doesn't go out.
+
+" Marcial hace hablar a uno: «guía del camino, llevo la llama encerrada, y la lamparilla va a salvo en mi seno» (Epigramas 14, 61)."
+" Marcial en fa parlar un: «guia del camí, porto la flama tancada, i el llumet va segur al meu si» (Epigrames 14, 61)."
+" Martial makes one speak: “guide of the road, I carry the flame shut in, and the little lamp is safe in my bosom” (Epigrams 14, 61)."
+
+Enciendes el farol de cuerno.
+Encens el fanal de banya.
+You light the horn lantern.
+
+<span class="label">Ningún barco zarpa</span><br>Con este temporal, los capitanes no se mueven del puerto. Vuelve cuando escampe (o pasa unas horas con la T).
+<span class="label">Cap vaixell no salpa</span><br>Amb aquest temporal, els capitans no es mouen del port. Torna quan escampi (o passa unes hores amb la T).
+<span class="label">No ship sails</span><br>In this storm the captains stay in port. Come back when it clears (or pass a few hours with T).
+
+<span class="label">El mar cerrado</span><br>Entre noviembre y marzo casi nadie navega: es el «mar cerrado» (mare clausum), como recuerda Vegecio. Por eso el pasaje te ha costado la mitad más.
+<span class="label">El mar tancat</span><br>Entre novembre i març gairebé ningú no navega: és el «mar tancat» (mare clausum), com recorda Vegeci. Per això el passatge t'ha costat la meitat més.
+<span class="label">The closed sea</span><br>Between November and March hardly anyone sails: it is the “closed sea” (mare clausum), as Vegetius recalls. That's why your passage cost half as much again.
+
+Los comicios
+Els comicis
+The comitia
+
+La Asamblea
+L'Assemblea
+The Assembly
+
+se disuelve
+es dissol
+is dissolved
+
+<p>Truena. El magistrado que preside levanta la sesión: cuando Júpiter truena, el pueblo no puede votar (Cicerón, Sobre la adivinación II 42-43). Vuelve otro día.</p>
+<p>Trona. El magistrat que presideix aixeca la sessió: quan Júpiter trona, el poble no pot votar (Ciceró, Sobre l'endevinació II 42-43). Torna un altre dia.</p>
+<p>It thunders. The presiding magistrate closes the session: when Jupiter thunders, the people cannot vote (Cicero, On Divination II 42-43). Come back another day.</p>
+
+<p>Un trueno retumba sobre la Pnix. El heraldo grita: «¡Diosemía!», una señal de Zeus, y los prítanes disuelven la Asamblea. Hoy no se vota nada más. Vuelve otro día.</p>
+<p>Un tro retruny sobre la Pnyx. L'herald crida: «Diosemía!», un senyal de Zeus, i els prítans dissolen l'Assemblea. Avui no es vota res més. Torna un altre dia.</p>
+<p>Thunder rolls over the Pnyx. The herald cries: “Diosemía!”, a sign from Zeus, and the prytaneis dissolve the Assembly. There's no more voting today. Come back another day.</p>
+
+"<span class=\"label\">Sequía</span><br>Seis días sin llover. Los campos se agrietan y las cisternas bajan. "
+"<span class=\"label\">Sequera</span><br>Sis dies sense ploure. Els camps s'esquerden i les cisternes baixen. "
+"<span class=\"label\">Drought</span><br>Six days without rain. The fields are cracking and the cisterns are low. "
+
+Los romanos piden la lluvia con el aquaelicium.
+Els romans demanen la pluja amb l'aquaelicium.
+The Romans ask for rain with the aquaelicium.
+
+Los atenienses suben al Himeto a rezar a Zeus Ombrios, el de la lluvia.
+Els atenesos pugen a l'Himet a resar a Zeus Ombrios, el de la pluja.
+The Athenians climb Hymettus to pray to Zeus Ombrios, god of rain.
+
+" Puedes unirte con tu amuleto (casilla 9)."
+" T'hi pots unir amb el teu amulet (casella 9)."
+" You can join in with your amulet (slot 9)."
+
+El aquaelicium
+L'aquaelicium
+The aquaelicium
+
+Zeus Ombrios
+Zeus Ombrios
+Zeus Ombrios
+
+un rito para pedir la lluvia
+un ritu per demanar la pluja
+a rite to ask for rain
+
+<p>En las sequías, los pontífices sacan de junto a la Puerta Capena el lapis manalis, una piedra sagrada, y la llevan en procesión hasta la ciudad para que «salga el agua». Las matronas suben descalzas y con el pelo suelto la cuesta del Capitolio para rezar a Júpiter, como recuerda con nostalgia un personaje de Petronio (Satiricón 44). Caminas con ellas.</p><p class="sub">Fuentes: Festo, s.v. manalis lapis; Petronio, Satiricón 44. El juego hará que llueva pronto, pero eso no prueba nada: los romanos tampoco sabían si funcionaba. +1 Pietas</p>
+<p>En les sequeres, els pontífexs treuen del costat de la Porta Capena el lapis manalis, una pedra sagrada, i la porten en processó fins a la ciutat perquè «surti l'aigua». Les matrones pugen descalces i amb els cabells deixats anar la costa del Capitoli per resar a Júpiter, com recorda amb nostàlgia un personatge de Petroni (Satiricó 44). Camines amb elles.</p><p class="sub">Fonts: Festus, s.v. manalis lapis; Petroni, Satiricó 44. El joc farà que plogui aviat, però això no prova res: els romans tampoc no sabien si funcionava. +1 Pietas</p>
+<p>In droughts, the pontiffs take the lapis manalis, a sacred stone, from beside the Porta Capena and carry it in procession into the city to “make the water come”. The matrons climb the slope of the Capitol barefoot, with their hair loose, to pray to Jupiter, as a character in Petronius nostalgically recalls (Satyricon 44). You walk with them.</p><p class="sub">Sources: Festus, s.v. manalis lapis; Petronius, Satyricon 44. The game will make it rain soon, but that proves nothing: the Romans didn't know whether it worked either. +1 Pietas</p>
+
+<p>Subes al Himeto con otros vecinos. En la cumbre están la estatua de Zeus Himetio y los altares de Zeus Ombrios, el de la lluvia, y de Apolo Proopsios, «el que ve de lejos» (Pausanias I 32, 2). Rezáis la oración más antigua del Ática: «Llueve, llueve, querido Zeus, sobre los campos y las llanuras de los atenienses».</p><p class="sub">Fuentes: Pausanias I 32, 2; Marco Aurelio, Meditaciones V 7. El juego hará que llueva pronto, pero eso no prueba nada: los atenienses tampoco sabían si funcionaba. +1 Eusébeia</p>
+<p>Puges a l'Himet amb altres veïns. Al cim hi ha l'estàtua de Zeus Himeti i els altars de Zeus Ombrios, el de la pluja, i d'Apol·lo Proopsios, «el que veu de lluny» (Pausànias I 32, 2). Reseu l'oració més antiga de l'Àtica: «Plou, plou, estimat Zeus, sobre els camps i les planes dels atenesos».</p><p class="sub">Fonts: Pausànias I 32, 2; Marc Aureli, Meditacions V 7. El joc farà que plogui aviat, però això no prova res: els atenesos tampoc no sabien si funcionava. +1 Eusébeia</p>
+<p>You climb Hymettus with other locals. On the summit stand the statue of Zeus Hymettios and the altars of Zeus Ombrios, god of rain, and of Apollo Proopsios, “who sees from afar” (Pausanias I 32, 2). You say the oldest prayer in Attica: “Rain, rain, dear Zeus, on the fields and plains of the Athenians.”</p><p class="sub">Sources: Pausanias I 32, 2; Marcus Aurelius, Meditations V 7. The game will make it rain soon, but that proves nothing: the Athenians didn't know whether it worked either. +1 Eusébeia</p>
+
+según la estación
+segons l'estació
+by season
+
+El tiempo cambiará solo, según la estación del año.
+El temps canviarà tot sol, segons l'estació de l'any.
+The weather will change by itself, according to the season.
+
+El tiempo se queda así hasta que lo cambies en el menú.
+El temps es queda així fins que el canviïs al menú.
+The weather stays like this until you change it in the menu.
+
+Ninfas y dioses del lugar
+Nimfes i déus del lloc
+Nymphs and local gods
+
+"<p style=\"opacity:.8\">Todo lo que has visto y aprendido en tu viaje, con sus fuentes. "
+"<p style=\"opacity:.8\">Tot el que has vist i après en el teu viatge, amb les seves fonts. "
+"<p style=\"opacity:.8\">Everything you've seen and learned on your journey, with its sources. "
+
+" entradas.</p><input id=\"cxQ\" placeholder=\"Buscar…\" style=\"width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px;border:1px solid #6a4a30;background:#1d1610;color:#f1e8d8\"><div id=\"cxL\"></div>"
+" entrades.</p><input id=\"cxQ\" placeholder=\"Cercar…\" style=\"width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px;border:1px solid #6a4a30;background:#1d1610;color:#f1e8d8\"><div id=\"cxL\"></div>"
+" entries.</p><input id=\"cxQ\" placeholder=\"Search…\" style=\"width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px;border:1px solid #6a4a30;background:#1d1610;color:#f1e8d8\"><div id=\"cxL\"></div>"
+
+<h4 style="color:#f0c890">Línea del tiempo de las batallas</h4><div style="display:flex;flex-wrap:wrap;gap:4px">
+<h4 style="color:#f0c890">Línia del temps de les batalles</h4><div style="display:flex;flex-wrap:wrap;gap:4px">
+<h4 style="color:#f0c890">Timeline of the battles</h4><div style="display:flex;flex-wrap:wrap;gap:4px">
+
+<h4 style="color:#f0c890">Logros</h4>
+<h4 style="color:#f0c890">Assoliments</h4>
+<h4 style="color:#f0c890">Achievements</h4>
+
+<p>Nada todavía.</p>
+<p>Encara res.</p>
+<p>Nothing yet.</p>
+
+Periegeta
+Periegeta
+Periegetes
+
+Descubre 10 miradores
+Descobreix 10 miradors
+Discover 10 viewpoints
+
+Heraclida
+Heraclida
+Heraclid
+
+Vive los doce trabajos de Heracles en sus esferas
+Viu els dotze treballs d'Hèracles a les seves esferes
+Live the twelve labours of Heracles in their spheres
+
+Imperator
+Imperator
+Imperator
+
+Gana 10 batallas en el tablero
+Guanya 10 batalles al tauler
+Win 10 battles on the board
+
+Discípulo de Teofrasto
+Deixeble de Teofrast
+Disciple of Theophrastus
+
+Reúne 8 plantas en tu herbario
+Aplega 8 plantes al teu herbari
+Collect 8 plants in your herbarium
+
+Filólogo
+Filòleg
+Philologist
+
+Copia 30 inscripciones
+Copia 30 inscripcions
+Copy 30 inscriptions
+
+Grammaticus
+Grammaticus
+Grammaticus
+
+Aprende 20 lecciones
+Aprèn 20 lliçons
+Learn 20 lessons
+
+Amigo de las ninfas
+Amic de les nimfes
+Friend of the nymphs
+
+Deja ofrendas a 8 ninfas o dioses del lugar
+Deixa ofrenes a 8 nimfes o déus del lloc
+Leave offerings to 8 nymphs or local gods
+
+Mercator
+Mercator
+Mercator
+
+Émporos
+Émporos
+Émporos
+
+Gana 100 monedas comerciando
+Guanya 100 monedes comerciant
+Earn 100 coins trading
+
+Mousikós
+Mousikós
+Mousikós
+
+Escucha la música antigua
+Escolta la música antiga
+Listen to ancient music
+
+Pius
+Pius
+Pius
+
+Eusebés
+Eusebés
+Eusebés
+
+Alcanza el nivel 5 de piedad
+Arriba al nivell 5 de pietat
+Reach level 5 of piety
+
+"<span class=\"label\">★ Logro · "
+"<span class=\"label\">★ Assoliment · "
+"<span class=\"label\">★ Achievement · "
+
+Tu navegador no puede leer en voz alta.
+El teu navegador no pot llegir en veu alta.
+Your browser cannot read aloud.
+
+Leer en voz alta
+Llegir en veu alta
+Read aloud
+
+<span class="label">Modo ligero activado</span><br>El juego iba lento (
+<span class="label">Mode lleuger activat</span><br>El joc anava lent (
+<span class="label">Light mode on</span><br>The game was running slowly (
+
+" imágenes/s): ahora usa menos resolución y no dibuja sombras. Puedes quitarlo en el menú (Tab) › Accesibilidad."
+" imatges/s): ara fa servir menys resolució i no dibuixa ombres. El pots treure al menú (Tab) › Accessibilitat."
+" frames/s): it now uses a lower resolution and draws no shadows. You can turn it off in the menu (Tab) › Accessibility."
+
+Panel del profesor
+Tauler del professor
+Teacher's panel
+
+Alumno
+Alumne
+Student
+
+"</p><p>Lecciones: "
+"</p><p>Lliçons: "
+"</p><p>Lessons: "
+
+" · Inscripciones: "
+" · Inscripcions: "
+" · Inscriptions: "
+
+" · Batallas ganadas: "
+" · Batalles guanyades: "
+" · Battles won: "
+
+" · Plantas: "
+" · Plantes: "
+" · Plants: "
+
+" · Logros: "
+" · Assoliments: "
+" · Achievements: "
+
+" · Monedas: "
+" · Monedes: "
+" · Coins: "
+
+"<p>Periplo: "
+"<p>Periple: "
+"<p>Periplus: "
+
+"<p>Cualidades: "
+"<p>Qualitats: "
+"<p>Qualities: "
+
+</p><p>Código de partida (para que el profesor lo apunte): <b style="user-select:all">
+</p><p>Codi de partida (perquè el professor l'apunti): <b style="user-select:all">
+</p><p>Game code (for the teacher to note down): <b style="user-select:all">
+
+<p><button id="tRep" class="b">Descargar el informe</button> <button id="tQuiz" class="b">Repaso de 5 preguntas</button></p>
+<p><button id="tRep" class="b">Descarregar l'informe</button> <button id="tQuiz" class="b">Repàs de 5 preguntes</button></p>
+<p><button id="tRep" class="b">Download the report</button> <button id="tQuiz" class="b">5-question review</button></p>
+
+<h4 style="color:#f0c890">Preguntas del profesor</h4><p style="opacity:.8">Escribe una pregunta, la respuesta correcta y dos falsas. Se guardan en este ordenador y aparecen en el repaso.</p><input id="tq" placeholder="Pregunta" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><input id="ta" placeholder="Respuesta correcta" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><input id="tb" placeholder="Respuesta falsa 1" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><input id="tc" placeholder="Respuesta falsa 2" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><p><button id="tAdd" class="b">Añadir pregunta</button> <span style="opacity:.8">(
+<h4 style="color:#f0c890">Preguntes del professor</h4><p style="opacity:.8">Escriu una pregunta, la resposta correcta i dues de falses. Es guarden en aquest ordinador i apareixen al repàs.</p><input id="tq" placeholder="Pregunta" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><input id="ta" placeholder="Resposta correcta" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><input id="tb" placeholder="Resposta falsa 1" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><input id="tc" placeholder="Resposta falsa 2" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><p><button id="tAdd" class="b">Afegir pregunta</button> <span style="opacity:.8">(
+<h4 style="color:#f0c890">Teacher's questions</h4><p style="opacity:.8">Write a question, the correct answer and two wrong ones. They are saved on this computer and appear in the review.</p><input id="tq" placeholder="Question" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><input id="ta" placeholder="Correct answer" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><input id="tb" placeholder="Wrong answer 1" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><input id="tc" placeholder="Wrong answer 2" style="width:100%;margin:3px 0;padding:6px;font:inherit;background:#1d1610;color:#f1e8d8;border:1px solid #6a4a30;border-radius:6px"><p><button id="tAdd" class="b">Add question</button> <span style="opacity:.8">(
+
+" guardadas)</span></p>"
+" guardades)</span></p>"
+" saved)</span></p>"
+
+Escribe al menos la pregunta, la correcta y una falsa.
+Escriu almenys la pregunta, la correcta i una de falsa.
+Write at least the question, the correct answer and a wrong one.
+
+Informe guardado.
+Informe guardat.
+Report saved.
+
+Aún no hay preguntas: aprende alguna lección o pide al profesor que añada preguntas.
+Encara no hi ha preguntes: aprèn alguna lliçó o demana al professor que n'afegeixi.
+There are no questions yet: learn a lesson or ask your teacher to add some.
+
+<p>Has acertado <b>
+<p>Has encertat <b>
+<p>You got <b>
+
+<p>¡Perfecto!</p>
+<p>Perfecte!</p>
+<p>Perfect!</p>
+
+"No. La respuesta era: "
+"No. La resposta era: "
+"No. The answer was: "
+
+El epitafio de Seikilos
+L'epitafi de Seikilos
+The Seikilos epitaph
+
+Grabado en una columna funeraria de Asia Menor, hacia el siglo I d.C., con la letra y la notación musical: es la canción completa más antigua que se conserva. Dice: «Mientras vivas, brilla; no te aflijas por nada: la vida dura poco y el tiempo pide su tributo». Lo que suena es una versión simplificada de la transcripción moderna, en el modo jonio.
+Gravat en una columna funerària de l'Àsia Menor, cap al segle I d.C., amb la lletra i la notació musical: és la cançó completa més antiga que es conserva. Diu: «Mentre visquis, brilla; no t'afligeixis per res: la vida dura poc i el temps demana el seu tribut». El que sona és una versió simplificada de la transcripció moderna, en el mode joni.
+Carved on a funerary column in Asia Minor, around the 1st century AD, with words and musical notation: it is the oldest complete song that survives. It says: “While you live, shine; do not grieve at all: life is short and time demands its due.” What you hear is a simplified version of the modern transcription, in the Ionian mode.
+
+Himno délfico a Apolo (128 a.C.)
+Himne dèlfic a Apol·lo (128 a.C.)
+Delphic hymn to Apollo (128 BC)
+
+Dos himnos a Apolo grabados en el muro del Tesoro de los atenienses en Delfos, con notación musical, para la fiesta de la Pitaida. Lo que suena es solo un fragmento aproximado, para dar idea de su sonido.
+Dos himnes a Apol·lo gravats al mur del Tresor dels atenesos a Delfos, amb notació musical, per a la festa de la Pitaida. El que sona és només un fragment aproximat, per donar idea del seu so.
+Two hymns to Apollo carved on the wall of the Athenian Treasury at Delphi, with musical notation, for the festival of the Pythais. What you hear is only an approximate fragment, to give an idea of their sound.
+
+Modo dorio
+Mode dori
+Dorian mode
+
+Para Platón, el modo de los hombres valientes, firme y sereno: lo admite en su ciudad ideal (República III 398e-399c).
+Per a Plató, el mode dels homes valents, ferm i serè: l'admet a la seva ciutat ideal (República III 398e-399c).
+For Plato, the mode of brave men, firm and serene: he admits it to his ideal city (Republic III 398e-399c).
+
+Modo frigio
+Mode frigi
+Phrygian mode
+
+Platón también lo admite: el de quien actúa en paz, reza o persuade. Aristóteles, en cambio, lo veía excitante, propio de los ritos de Dioniso (Política VIII 1342b).
+Plató també l'admet: el de qui actua en pau, resa o persuadeix. Aristòtil, en canvi, el veia excitant, propi dels ritus de Dionís (Política VIII 1342b).
+Plato admits it too: the mode of one who acts in peace, prays or persuades. Aristotle, however, found it exciting, suited to the rites of Dionysus (Politics VIII 1342b).
+
+Modo lidio
+Mode lidi
+Lydian mode
+
+Para Platón, blando y propio de los banquetes y las borracheras: no lo quiere en su ciudad ideal.
+Per a Plató, tou i propi dels banquets i les borratxeres: no el vol a la seva ciutat ideal.
+For Plato, soft and suited to banquets and drunkenness: he doesn't want it in his ideal city.
+
+Música antigua
+Música antiga
+Ancient music
+
+con una lira sintetizada
+amb una lira sintetitzada
+with a synthesised lyre
+
+"<p>La música griega se escribía con letras sobre el texto; se conservan unas sesenta piezas, casi todas en fragmentos. "
+"<p>La música grega s'escrivia amb lletres sobre el text; se'n conserven unes seixanta peces, gairebé totes en fragments. "
+"<p>Greek music was written with letters above the text; some sixty pieces survive, almost all in fragments. "
+
+<i>El epitafio de Seikilos y el himno délfico son posteriores a tu época: aquí suenan como ejemplo.</i>
+<i>L'epitafi de Seikilos i l'himne dèlfic són posteriors a la teva època: aquí sonen com a exemple.</i>
+<i>The Seikilos epitaph and the Delphic hymn are later than your time: here they are played as examples.</i>
+
+Vino
+Vi
+Wine
+
+Trigo
+Blat
+Wheat
+
+Aceite
+Oli
+Oil
+
+Mármol
+Marbre
+Marble
+
+Garum
+Garum
+Garum
+
+Madera
+Fusta
+Timber
+
+Esparto
+Espart
+Esparto
+
+" <span style=\"color:#9ad06a\">(de aquí)</span>"
+" <span style=\"color:#9ad06a\">(d'aquí)</span>"
+" <span style=\"color:#9ad06a\">(local)</span>"
+
+"</td><td>compra "
+"</td><td>compra "
+"</td><td>buy "
+
+"</td><td>venta "
+"</td><td>venda "
+"</td><td>sell "
+
+"</td><td>llevas "
+"</td><td>en portes "
+"</td><td>you have "
+
+"\">Comprar</button> <button data-s=\""
+"\">Comprar</button> <button data-s=\""
+"\">Buy</button> <button data-s=\""
+
+>Vender</button></td></tr>
+>Vendre</button></td></tr>
+>Sell</button></td></tr>
+
+El mercader
+El mercader
+The merchant
+
+El émporos
+L'émporos
+The émporos
+
+"<p>Compra barato donde se produce y vende caro donde falta. Carga: "
+"<p>Compra barat on es produeix i ven car on en falta. Càrrega: "
+"<p>Buy cheap where it is produced and sell dear where it is scarce. Cargo: "
+
+" (con tu barco)"
+" (amb el teu vaixell)"
+" (with your ship)"
+
+" (con tu caballo; con barco propio, mucho más)"
+" (amb el teu cavall; amb vaixell propi, molt més)"
+" (with your horse; with your own ship, much more)"
+
+" (a pie; con caballo podrías llevar el doble)"
+" (a peu; amb cavall podries portar-ne el doble)"
+" (on foot; with a horse you could carry double)"
+
+". Monedas: "
+". Monedes: "
+". Coins: "
+
+"</table><p class=\"sub\" style=\"opacity:.8\">Precios en "
+"</table><p class=\"sub\" style=\"opacity:.8\">Preus a "
+"</table><p class=\"sub\" style=\"opacity:.8\">Prices in "
+
+". Cada producto es barato en su tierra: el vino de Lesbos y de Campania, el trigo de Sicilia y de Egipto, el aceite del Ática y de la Bética, el mármol de Naxos y de Luna, el garum de Gades… "
+". Cada producte és barat a la seva terra: el vi de Lesbos i de la Campània, el blat de Sicília i d'Egipte, l'oli de l'Àtica i de la Bètica, el marbre de Naxos i de Luna, el garum de Gades… "
+". Each product is cheap in its homeland: wine from Lesbos and Campania, wheat from Sicily and Egypt, oil from Attica and Baetica, marble from Naxos and Luna, garum from Gades… "
+
+En los puertos se paga el portorium al vender.
+Als ports es paga el portorium en vendre.
+In the ports you pay the portorium when you sell.
+
+Cuidado con los piratas del Egeo al viajar por mar con carga.
+Compte amb els pirates de l'Egeu en viatjar per mar amb càrrega.
+Beware of Aegean pirates when travelling by sea with cargo.
+
+No puedes cargar más.
+No pots carregar més.
+You can't carry any more.
+
+<span class="label">¡Piratas!</span><br>Una galera ligera os da caza cerca de un cabo; el capitán arroja parte de la carga para escapar. Pierdes casi la mitad de tu mercancía. En el Egeo del siglo IV, los piratas eran un peligro constante.
+<span class="label">Pirates!</span><br>Una galera lleugera us dona caça prop d'un cap; el capità llença part de la càrrega per escapar. Perds gairebé la meitat de la mercaderia. A l'Egeu del segle IV, els pirates eren un perill constant.
+<span class="label">Pirates!</span><br>A light galley gives chase near a headland; the captain throws part of the cargo overboard to escape. You lose almost half your goods. In the 4th-century Aegean, pirates were a constant danger.
+
+Tu vecino te devuelve el préstamo con su interés: 6 monedas.
+El teu veí et torna el préstec amb els interessos: 6 monedes.
+Your neighbour repays the loan with interest: 6 coins.
+
+Tu vecino no puede pagarte. Así son las cosas: prestar es arriesgar.
+El teu veí no et pot pagar. Les coses són així: deixar diners és arriscar.
+Your neighbour can't pay you. That's how it is: lending is taking a risk.
+
+Un vecino
+Un veí
+A neighbour
+
+" viene hacia ti."
+" ve cap a tu."
+" is coming towards you."
+
+" se te acerca"
+" se t'acosta"
+" comes up to you"
+
+Mejor no
+Millor que no
+Better not
+
+Prestárselo (5)
+Deixar-l'hi (5)
+Lend it (5)
+
+No tienes tanto.
+No en tens tants.
+You don't have that much.
+
+No prestarle
+No deixar-li res
+Don't lend him any
+
+Langosta
+Llagosta
+Locusts
+
+Una nube de langostas ha caído sobre tus campos y ha devorado parte de la cosecha. Aristófanes compara a los atenienses pleiteantes con las langostas; Aristóteles describe cómo ponen los huevos en la tierra (Historia de los animales V 28).
+Un núvol de llagostes ha caigut sobre els teus camps i ha devorat part de la collita. Aristòfanes compara els atenesos pledejaires amb les llagostes; Aristòtil descriu com posen els ous a la terra (Història dels animals V 28).
+A cloud of locusts has descended on your fields and devoured part of the harvest. Aristophanes compares litigious Athenians to locusts; Aristotle describes how they lay their eggs in the ground (History of Animals V 28).
+
+Tizón
+Rovell
+Rust
+
+"El tizón, una enfermedad del trigo que lo cubre de manchas rojizas, ha atrasado tus sembrados. "
+"El rovell, una malaltia del blat que el cobreix de taques vermelloses, ha endarrerit els teus sembrats. "
+"Rust, a wheat disease that covers it with reddish spots, has set back your crops. "
+
+Para evitarlo, los romanos celebran el 25 de abril las Robigalia: sacrifican un perro rojo al dios Robigo (Ovidio, Fastos IV 901-942).
+Per evitar-lo, els romans celebren el 25 d'abril les Robigalia: sacrifiquen un gos vermell al déu Robigus (Ovidi, Fastos IV 901-942).
+To prevent it, the Romans celebrate the Robigalia on 25 April: they sacrifice a red dog to the god Robigus (Ovid, Fasti IV 901-942).
+
+Teofrasto dice que ataca sobre todo en los llanos húmedos y sin viento.
+Teofrast diu que ataca sobretot a les planes humides i sense vent.
+Theophrastus says it strikes mainly on damp, windless plains.
+
+Sequía
+Sequera
+Drought
+
+"Sin lluvia, el grano no crece: tus sembrados se han parado. "
+"Sense pluja, el gra no creix: els teus sembrats s'han aturat. "
+"Without rain the grain doesn't grow: your crops have stopped. "
+
+Pide la lluvia con el aquaelicium.
+Demana la pluja amb l'aquaelicium.
+Ask for rain with the aquaelicium.
+
+Pide la lluvia a Zeus Ombrios con tu amuleto.
+Demana la pluja a Zeus Ombrios amb el teu amulet.
+Ask Zeus Ombrios for rain with your amulet.
+
+Una granizada ha destrozado parte de tu cosecha en pocos minutos. Séneca cuenta que en Cleonas había «vigilantes del granizo» que avisaban cuando venía una nube peligrosa (Cuestiones naturales IV b 6).
+Una pedregada ha destrossat part de la teva collita en pocs minuts. Sèneca explica que a Cleones hi havia «vigilants de la pedra» que avisaven quan venia un núvol perillós (Qüestions naturals IV b 6).
+A hailstorm has wrecked part of your harvest in a few minutes. Seneca says that at Cleonae there were “hail watchers” who gave warning when a dangerous cloud was coming (Natural Questions IV b 6).
+
+" en tu granja</span><br>"
+" a la teva granja</span><br>"
+" on your farm</span><br>"
+
+" <span class=\"sub\">Con más piedad, dicen, los dioses castigan menos.</span>"
+" <span class=\"sub\">Amb més pietat, diuen, els déus castiguen menys.</span>"
+" <span class=\"sub\">With more piety, they say, the gods punish less.</span>"
+
+"</span><span>Plagas y malas cosechas: "
+"</span><span>Plagues i males collites: "
+"</span><span>Plagues and bad harvests: "
+
+activadas (desactivar)
+activades (desactivar)
+on (turn off)
+
+desactivadas (activar)
+desactivades (activar)
+off (turn on)
+
+Plagas activadas: langosta, tizón, sequía y granizo pueden dañar tus cosechas, como a cualquier campesino antiguo.
+Plagues activades: la llagosta, el rovell, la sequera i la pedra poden danyar les teves collites, com a qualsevol pagès antic.
+Plagues on: locusts, rust, drought and hail can damage your harvests, as for any ancient farmer.
+
+Plagas desactivadas: tus cosechas solo dependen de tu trabajo.
+Plagues desactivades: les teves collites només depenen de la teva feina.
+Plagues off: your harvests depend only on your work.
+
+Texto más pequeño
+Text més petit
+Smaller text
+
+Texto más grande
+Text més gran
+Larger text

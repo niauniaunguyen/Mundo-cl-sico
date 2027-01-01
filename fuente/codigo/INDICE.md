@@ -99,7 +99,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `087_la_barra_de_objetos_como.js` | 81 | LA BARRA DE OBJETOS (como el inventario rápido de Minecraft) |
 | `088_los_espiritus.js` | 47 | LOS ESPÍRITUS: Lares, Genio, Manes y Lemures (Roma); Agathós Daímon, Hécate y las Keres (Atenas) |
 | `089_mejoras_visuales_2.js` | 53 | MEJORAS VISUALES 2: luna con fases, lejanía según la hora, ventanas encendidas, incienso, |
-| `090_el_tiempo.js` | 120 | EL TIEMPO: sol, nubes, niebla, viento, lluvia, tormenta, calor y nieve, según la estación |
+| `090_el_tiempo.js` | 121 | EL TIEMPO: sol, nubes, niebla, viento, lluvia, tormenta, calor y nieve, según la estación |
 | `091_para_que_sirven_los_objetos.js` | 114 | PARA QUÉ SIRVEN LOS OBJETOS: antorchas que se gastan, ladrones nocturnos, limosna, guías, vino en el odre,<br>TEJADOS Y CORNISAS: posarse sobre los edificios |
 | `092_ayuda_sin_llevar_de_la.js` | 88 | AYUDA SIN LLEVAR DE LA MANO (modo libre)<br>TREPAR: las laderas empinadas se suben despacio, apoyando las manos, en vez de chocar con ellas |
 | `093_la_naturaleza_entre_las_ciudades.js` | 438 | LA NATURALEZA ENTRE LAS CIUDADES: montes, bosques, cuevas y fuentes con sus ninfas y su fauna<br>LA GUERRA EN EL HORIZONTE: lo que se comenta en la calle en el 386 a.C. y en el 80 d.C. |
@@ -511,7 +511,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `498_viajes_con_decisiones.js` | 89 | INFORME «DE BIEN A EXCELENTE», MEDIDA 8: VIAJES CON DECISIONES (23/12)  ·  ?vjd=0 lo apaga |
 | `499_mutina_80.js` | 177 | MUTINA (AEMILIA) EN EL AÑO 80 d.C. (23/12)  ·  ?mut80=0 vuelve al mapa anterior |
 | `500_una_sola_voz.js` | 127 | UNA SOLA VOZ EN PANTALLA (23/12)  ·  ?uv=0 lo apaga  ·  prefijo uv |
-| `501_viajes_calculados.js` | 183 | VIAJES CALCULADOS (24/12)  ·  ?via=0 lo apaga  ·  prefijo via |
+| `501_viajes_calculados.js` | 186 | VIAJES CALCULADOS (24/12)  ·  ?via=0 lo apaga  ·  prefijo via |
 | `502_manos_a_la_obra.js` | 294 | MANOS A LA OBRA (24/12): TRABAJOS QUE SE HACEN CON LAS MANOS  ·  ?mno=0 lo apaga |
 | `503_noches_legibles.js` | 84 | PROPUESTA 7 (24/12): NOCHES LEGIBLES |
 | `504_paisajes_propios.js` | 235 | PROPUESTA 7 (24/12), SEGUNDA MITAD: CADA REGIÓN, SU PAISAJE |
