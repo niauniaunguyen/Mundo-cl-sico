@@ -3355,6 +3355,16 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v593 (01/01) — Las veinte cuevas de Tebas
+
+- **Con esto están las 60 cuevas pedidas** (20 por modo; lista en `docs/cuevas_propuestas.md`). Mismo motor de la v592 (módulo 545), que ahora entra en el paquete de Tebas junto con el 336 (interiores). `?cva=0` las apaga.
+- **Datos:** `fuente/tebas/545t_cuevas_uno.js` (Seti I, KV5, KV7, Nefertari, Ptah y Meretseger, Serapeo, Zoser, Jufu, Pajet, Serabit) y `546t_cuevas_dos.js` (Gauasis, Silsila, Abu Simbel, Akuyati, las dos cavernas de Hapy, Sokar, las doce cavernas, Osireion, Afqa, los nadadores). Cada una lleva hallazgos con su fuente, un sueño con fuentes propias (`TCV_SRC`), un sitio para ensayar y el cartel de lo que se sabe de su recorrido (real, en parte, inventado).
+- **Función `tcv(D)`**: pone modo, letras jeroglíficas, ropa egipcia (`tebMira`) y las fuentes del sueño, y llama a `cva(D)`.
+- **Piezas nuevas** solo para Tebas: pilares pintados con figuras, estatuas osiríacas, dioses sentados, el toro Apis, maromas, canopos, ushebtis, naos, esfinges, techo de estrellas, paneles de jeroglíficos, fayenza azul, la barca del sol, los nadadores y los dibujos sin terminar.
+- **Dos leyendas nuevas** (`544t_puertas.js`): la arena de Sokar (dunas que barren el patio; el hueco está entre dos llamas) y Apofis (rodea la barca, avisa y cruza). Van dentro de su cueva. El patio de ensayo se llama aquí «El patio de Tot». No hay muerte ni sangre.
+- **Lo que no es de verdad, dicho en cada cueva:** los contornos exactos (hay medidas y orden de salas, no planos calcados), los laberintos de Zoser, KV5, Serabit y Akuyati, y el recorrido entero de Hapy y de las doce cavernas. Varias bocas están lejos de su sitio real porque ese sitio no tiene mapa (Beni Hasan, Sinaí, mar Rojo, Silsila, Gilf Kebir): el rótulo lo dice.
+- **Sin traducir** al catalán y al inglés: módulos 544 a 547 y los de Tebas.
+
 ## v592 (01/01) — Cuevas: el motor y las cuarenta de Grecia y Roma
 
 - **Motor nuevo `545_cuevas.js`** (prefijo `cva`, `?cva=0` lo quita). Una cueva es una «habitación» de 204 (`room:'cva_<id>'`) en su sitio lejano: se construye al entrar (20-140 ms), 336 apaga la ciudad, y al salir se borra entera (`cvaLibera`). Mientras está dentro cambia `floorAt`, `resolve`, `isFree`, `drawMini` y `updateSky` y luego los devuelve. Sin cueva abierta, el gancho por imagen sale en la primera línea.

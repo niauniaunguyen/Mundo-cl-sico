@@ -1,4 +1,4 @@
-# Cuevas: 60 propuestas (01/01) — construidas las de Atenas y Roma (v592); Tebas, en marcha
+# Cuevas: 60 propuestas (01/01) — construidas las sesenta: Atenas y Roma (v592) y Tebas (v593)
 
 Recorrido: **R** conocido (hay planta o descripción moderna) · **P** en parte (se conoce el sitio o lo describe un autor antiguo) · **I** inventado, y lo más complejo.
 La clasificación es previa: antes de construir cada una hay que buscar su plano y sus medidas. ⚔ = portal de leyenda que se muda dentro (o nuevo).

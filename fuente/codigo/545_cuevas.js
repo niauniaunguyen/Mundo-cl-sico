@@ -235,12 +235,12 @@ function cvaGl(){return MODE==='roma'?'S':MODE==='tebas'?'𓉔':'Σ';}
 function cvaHallados(D){const z=cvaz();return(D.O||[]).filter((o,i)=>z.ob[D.id+':'+i]).length;}
 function cvaMira(C,o,k,br){const z=cvaz(),nu=!z.ob[k],D=C.D;let pr='';
   if(nu){z.ob[k]=1;if(br)br.visible=false;try{qAdd(o.q||'so',1);}catch(e){}sfxCoin();
-    if(o.da){for(const it in o.da){if(it==='obolo'){state.obols+=o.da[it];updateStats();}else if(typeof hbAddCnt==='function')hbAddCnt(it,o.da[it]);}pr='<p class="sub">Te llevas: '+o.daT+'.</p>';}
+    if(o.da){for(const it in o.da){if(typeof tvDa==='function')tvDa(it,o.da[it]);else if(it==='obolo'){state.obols+=o.da[it];updateStats();}else if(typeof hbAddCnt==='function')hbAddCnt(it,o.da[it]);}pr='<p class="sub">Te llevas: '+o.daT+'.</p>';}
     save();}
   const op=[['Seguir',closeDialog]];if(o.q2){op.unshift([o.q2[0],()=>jmDlg(o.g||cvaGl(),o.n,o.t||'','<p>'+o.q2[1]+'</p>',[['Seguir',closeDialog]])]);}
   jmDlg(o.g||cvaGl(),o.n,o.t||D.n,(/^<p/.test(o.x)?o.x:'<p>'+o.x+'</p>')+pr+(o.f?'<p class="sub">'+o.f+'</p>':''),op);
   if(nu){cvaHud();if(cvaHallados(D)===(D.O||[]).length)setTimeout(()=>cvaFin(D),900);}}
-function cvaFin(D){const z=cvaz();if(z.fin[D.id])return;z.fin[D.id]=1;state.obols+=6;updateStats();try{qAdd('eu',2,'Has recorrido por completo «'+D.n+'».');}catch(e){}save();
+function cvaFin(D){const z=cvaz();if(z.fin[D.id])return;z.fin[D.id]=1;if(typeof tvDa==='function'){tvDa('cobre',1);toast('<span class="label">Cueva completa</span><br>Lo has visto todo en «'+D.n+'». Un trozo de cobre, para el camino.');}else{state.obols+=6;updateStats();}try{qAdd('eu',2,'Has recorrido por completo «'+D.n+'».');}catch(e){}save();
   const n=Object.keys(z.fin).length,T=Object.values(CVA.L).length;try{rwDiscover(D.n+', al completo','cueva '+n+' de '+T);}catch(e){}
   if(n%4===0)toast('<span class="label">Buena mano con la mecha</span><br>Llevas '+n+' cuevas completas: la lámpara te dura más.');}
 // ---------- puertas de piedra: galería cerrada hasta que se responde, se ofrece algo o se mueve una palanca
@@ -361,13 +361,13 @@ if(!CVA_OFF&&typeof int2Leave==='function'){const f=int2Leave;int2Leave=function
 const CVA_ENS={k:'leon',n:0,o:null};
 if(!CVA_OFF&&typeof LEG!=='undefined'){
  LEG.ensayo={title:()=>leyN('El círculo de Niké','El círculo de Victoria'),get rule(){return 'Es un ensayo: ocho orbes y nadie lo apunta. '+((LEG[CVA_ENS.k]&&LEG[CVA_ENS.k].rule)||'');},lose:'Esto es un ensayo: puedes repetirlo cuando quieras.',win:'«Ya tienes el paso cogido. Cuando quieras, entra en la leyenda de verdad.»',get myth(){return (LEG[CVA_ENS.k]&&LEG[CVA_ENS.k].myth)||'';},
-  build(){const R=legArena('ensayo','#4a4036','#2a241e');legRocks(R,34,LEY_RA+2,LEY_RA+12,'#4a4038',11);INT2_ZN.ensayo=[leyN('El círculo de Niké','El círculo de Victoria'),'ΑΣΚΗΣΙΣ','un ensayo'];for(let i=0;i<10;i++){const a=i/10*TAU,f=new THREE.Sprite(new THREE.SpriteMaterial({map:TORCH_TEX,color:'#ffb050',transparent:true,opacity:0.7,blending:THREE.AdditiveBlending,depthWrite:false}));f.scale.set(1.2,1.9,1);f.position.set(Math.cos(a)*(LEY_RA+1.2),1.3,Math.sin(a)*(LEY_RA+1.2));R.g.add(f);}return R;},
+  build(){const R=legArena('ensayo','#4a4036','#2a241e');legRocks(R,34,LEY_RA+2,LEY_RA+12,'#4a4038',11);INT2_ZN.ensayo=[leyN('El círculo de Niké','El círculo de Victoria'),MODE==='tebas'?'SEBAIT':'ΑΣΚΗΣΙΣ','un ensayo'];for(let i=0;i<10;i++){const a=i/10*TAU,f=new THREE.Sprite(new THREE.SpriteMaterial({map:TORCH_TEX,color:'#ffb050',transparent:true,opacity:0.7,blending:THREE.AdditiveBlending,depthWrite:false}));f.scale.set(1.2,1.9,1);f.position.set(Math.cos(a)*(LEY_RA+1.2),1.3,Math.sin(a)*(LEY_RA+1.2));R.g.add(f);}return R;},
   reset(R){const E=CVA_ENS;if(E.add)for(const a of E.add)R.g.remove(a);const o=Object.create(LEG[E.k]);for(const q of['lion','U','G','D','S','F','A','P','E','T','W','H','mares','marks','dog','birds','glow','cones','fires','smoke','giant','cows','heads'])if(Object.prototype.hasOwnProperty.call(LEG[E.k],q))o[q]=undefined;const n0=R.g.children.length;try{o.reset(R);}catch(e){cvaErr('ensayo',e);}E.add=R.g.children.slice(n0);E.o=o;if(o.onOrb)for(let i=1;i<=E.n;i++)try{o.onOrb(i*4);}catch(e){}LEY.GOAL=8;},
   tick(dt,t,act){const o=CVA_ENS.o;if(o&&o.tick)o.tick(dt*(CVA_ENS.n?1:0.85),t,act);},hitTest(P){const o=CVA_ENS.o;return !!(o&&o.hitTest&&o.hitTest(P));},orbOk:(x,z)=>{const o=CVA_ENS.o;return !(o&&o.orbOk&&!o.orbOk(x,z));}};
  LEY_ROOMS.push('ensayo');
  if(typeof legStart==='function'){const f=legStart;legStart=function(){const r=f.apply(this,arguments);if(LEY.kind==='ensayo'){LEY.GOAL=8;leyHud();}return r;};}}   // 253 vuelve a poner 20 al empezar
 function cvaEnsayo(E){const L=[].concat(E.de||'leon').filter(k=>LEG[k]&&LEG[k].reset);if(!L.length)return;const go=(k,n)=>()=>{closeDialog();CVA_ENS.k=k;CVA_ENS.n=n;cvaLeyenda('ensayo');};const op=[];for(const k of L){op.push([LEG[k].title()+', despacio',go(k,0)]);op.push([LEG[k].title()+', en serio',go(k,2)]);}op.push(['Ahora no',closeDialog]);
-  jmDlg('Ν',leyN('Niké','Victoria'),'Un sitio para ensayar','<p>«Aquí no hay corona que ganar ni nadie que lleve la cuenta. Ocho orbes, un escudo y tiempo para equivocarte. ¿Con quién quieres practicar?»</p><p class="sub">Escudo: mantén <b>Q</b> o el botón derecho del ratón.</p>',op);}
+  jmDlg(MODE==='tebas'?'𓅝':'Ν',leyN('Niké','Victoria'),'Un sitio para ensayar','<p>«Aquí no hay corona que ganar ni nadie que lleve la cuenta. Ocho orbes, un escudo y tiempo para equivocarte. ¿Con quién quieres practicar?»</p><p class="sub">Escudo: mantén <b>Q</b> o el botón derecho del ratón.</p>',op);}
 // las leyendas que viven en una cueva ya no tienen portal al aire libre
 function cvaMudaPortales(){if(CVA_OFF||typeof LEY_DEST==='undefined')return;for(const m of['atenas','roma']){const L=LEY_DEST[m]||[],Y=cvaLey(m);for(let i=L.length-1;i>=0;i--){const c=Y[L[i][1]];if(!c)continue;const D=CVA.A[m][c];if(D.isla===L[i][0]||(D.quita||[]).includes(L[i][0]))L.splice(i,1);}}}
 // ---------- esferas de sueño de las cuevas: escena con figuras y textos; las cámaras se ponen solas
@@ -379,12 +379,12 @@ function cvaSueno(D,s){const B=s.b.map((b,i)=>{const t=Array.isArray(b)?b[0]:b,o
      else for(const[x,z,r,h,c]of s.mo||[[-60,-120,70,34],[70,-140,80,26]])S.hill(x,z,r,h,c);
      const pz=cvaPz();for(const p of s.p||[])if(CVA_PZ[p[0]]){pz.par.makeRotationY(p[5]||0).setPosition(p[1],0,p[2]);CVA_PZ[p[0]](pz,0,0,0,p[3]||1,p[4],8);pz.par.identity();}const m=pz.malla();if(m)S.g.add(m);
      if(s.h!==undefined&&(s.h>=18.5||s.h<6)&&!s.gr){const l=new THREE.PointLight('#ffcf98',1.5,46,1);l.position.set(2,5,6);S.g.add(l);S.g.add(new THREE.HemisphereLight('#a0b0e0','#4a4650',0.55));}   // de noche, un resto de luz para ver las caras
-     S.a.f=s.f.map(f=>{const p=typeof f[3]==='string'?S.beast(f[3],f[0],f[1],f[2]):S.person(f[3],f[0],f[1],f[2]);if(f[5])p.scale.setScalar(f[5]);if(f[4])try{personPose(p,f[4]);}catch(e){}return p;});
+     S.a.f=s.f.map(f=>{const p=typeof f[3]==='function'?f[3](S,f[0],f[1],f[2]):typeof f[3]==='string'?S.beast(f[3],f[0],f[1],f[2]):S.person(f[3],f[0],f[1],f[2]);if(f[5])p.scale.setScalar(f[5]);if(f[4])try{personPose(p,f[4]);}catch(e){}return p;});
      for(const w of s.ag||[])S.water(w[0],w[1],w[2],w[3]);for(const t of s.ar||[])S.tree(t[0],t[1],t[2],t[3]);if(s.fn)s.fn(S);},
    upd(t,dt,S){for(const m of S.a.mv)if(m.t<m.d){m.t+=dt;walkTo(m.g,m.a,m.b,0,m.d,Math.min(m.t,m.d));}},beats:B};}
 // dentro no se abren solos los consejos de la ciudad
 if(!CVA_OFF&&typeof mtPathAsk==='function'){const f=mtPathAsk;mtPathAsk=function(){if(CVA.C){setTimeout(()=>mtPathAsk(),15000);return;}return f.apply(this,arguments);};}
-if(!CVA_OFF&&typeof premAll==='function'){const f=premAll;premAll=function(){const L=f.apply(this,arguments);for(const k in cvaLey())if(LEG[k]&&!PREM_NOT.includes(k)&&!L.includes(k))L.push(k);return L;};}   // las leyendas de dentro cuentan igual
+if(!CVA_OFF&&MODE!=='tebas'&&typeof premAll==='function'){const f=premAll;premAll=function(){const L=f.apply(this,arguments);for(const k in cvaLey())if(LEG[k]&&!PREM_NOT.includes(k)&&!L.includes(k))L.push(k);return L;};}   // las leyendas de dentro cuentan igual
 // el odre se llena en las charcas de la cueva, no en cualquier rincón
 if(!CVA_OFF&&typeof hbNearWater==='function'){const f=hbNearWater;hbNearWater=function(){const C=CVA.on;if(!C)return f.apply(this,arguments);const x=player.x-C.X,z=player.z-C.Z;return C.ag.some(a=>Math.hypot(a[0]-x,a[1]-z)<a[2]+1)||(C.D.A||[]).some(a=>{const n=cvaNodo(C.P,a[0]);return n&&Math.hypot(n.x+(a[1]||0)-x,n.z+(a[2]||0)-z)<Math.max(a[3]||n.rx*2,a[4]||n.rz*2)/2+1;});};}
 // ---------- comprobación: ¿se llega andando desde la boca a todo lo que hay?
