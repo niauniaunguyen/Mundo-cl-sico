@@ -84,7 +84,7 @@ function bpConvRU(){if(typeof RU==='undefined'||!Object.keys(BP.tpl).length)retu
     const tools=[];(g.userData.arms||[]).forEach(a=>a&&a.traverse(o=>{if(o.userData&&o.userData.ruTool)tools.push(o);}));
     const n=bpConv(g,true);if(!n){g.userData.bpNo=1;continue;}V.p[i]=n;
     // (v589) una copia en la mano del modelo; la de la figura sencilla se queda para cuando se ve de lejos. Antes el hueso no se encontraba
-    for(const t of tools){const d=Math.max(0.55,bpfFist(n)),c=t.clone();let hy=t.position.y+(t.parent?t.parent.position.y:0);c.position.set(0,hy-d,0);if(c.position.y<-0.15||c.position.y>0.4)c.position.y=0;c.rotation.copy(t.rotation);
+    for(const t of tools){const d=Math.max(0.55,bpfFist(n)),c=t.clone();let hy=t.position.y+(t.parent?t.parent.position.y:0);c.position.set(0,hy-d,0);if(c.position.y<-0.15||c.position.y>0.4)c.position.y=0;if(V.k==='lenador')c.position.y=-0.24;else if(V.k==='canteros')c.position.y=-0.15;/* se cogen por el extremo del mango (543) */c.rotation.copy(t.rotation);
       if(bpfHand(n,c,'handR',1))RUHC.push({n,t,c});}}}
   for(let i=RUHC.length-1;i>=0;i--){const e=RUHC[i];if(!e.n.parent){RUHC.splice(i,1);continue;}if(e.c.visible!==e.t.visible)e.c.visible=e.t.visible;}}   // en la granja, la vara sale solo en algunas faenas
 const RUHC=[],_ruF=new THREE.Vector3();

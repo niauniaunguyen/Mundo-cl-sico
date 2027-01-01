@@ -2,7 +2,7 @@
 
 Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dirección del juego (por ejemplo `atenas.html?modo=atenas&fl=0`). Los marcados con **nuevo** también se apagan todos a la vez con `?nuevo=0`, que deja el juego como antes de las optimizaciones de diciembre: es la primera prueba cuando algo se ve mal (así se localizaron las manchas negras de las colinas el 16/12).
 
-## Interruptores (190)
+## Interruptores (191)
 
 | Interruptor | Con ?nuevo=0 | Módulo | Qué es |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?wf=0` | sí | `043_bucle.js:22` | bucle |
 | `?wl=0` | sí | `043_bucle.js:22` | bucle |
 | `?prueba=1` |  | `154_pruebas_aula.js:5`, `532_prueba_con_gente.js:6` | PROBAR CON ALUMNOS: dónde se atascan, encuesta breve e informe, y menos texto al empezar |
-| `?g4j=0` |  | `231_graficos_4.js:145` | GRÁFICOS (4): las diez propuestas del 22/11 |
+| `?g4j=0` |  | `231_graficos_4.js:146` | GRÁFICOS (4): las diez propuestas del 22/11 |
 | `?ic=0` | sí | `259_optimizacion.js:101` | OPTIMIZACIÓN: diez propuestas (27/11) |
 | `?rng=0` |  | `261_graficos_7.js:19`, `270_impostores_blender.js:17` | GRÁFICOS (7): diez propuestas (27/11) |
 | `?k11l=0` |  | `279_optimizacion_3.js:40` | OPTIMIZACIÓN SIN PERDER CALIDAD (28/11) |
@@ -94,7 +94,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?l8=0` |  | `406_vida_lejana_de_los_animales.js:12` |  |
 | `?vz=0` |  | `407_voces_de_sonido.js:11` |  |
 | `?bc=0` | sí | `408_bateria_y_calor.js:10` |  |
-| `?tc=0` | sí | `409_texturas_comprimidas.js:11`, `492_textos_en_capas.js:8` |  |
+| `?tc=0` | sí | `409_texturas_comprimidas.js:11`, `492_textos_en_capas.js:8`, `543_trabajos_del_campo.js:6` |  |
 | `?ml=0` | sí | `410_mallas_ligeras.js:13` |  |
 | `?ms=0` |  | `410_mallas_ligeras.js:13` |  |
 | `?sg=0` | sí | `412_sombras_guardadas.js:11` |  |
@@ -196,6 +196,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?fs=0` | sí | `536_figuras_sencillas.js:10` | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
 | `?ctl=0` |  | `538_carteles_de_sucesos.js:9` | CARTELES DE SUCESOS (v582)  ·  ?ctl=0 lo apaga |
 | `?cz=0` | sí | `541_caras_de_las_figuras_de_piezas.js:10` | LA CABEZA SENCILLA, TAMBIÉN EN LAS FIGURAS DE PIEZAS (v586, 1/1) |
+| `?sol=0` | sí | `542_soltar_lo_retirado.js:8` | SOLTAR LO QUE YA NO VUELVE (v587) |
 
 ## Funciones con más envolturas
 
@@ -203,7 +204,7 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 
 | Función | Envolturas | Módulos |
 |---|---|---|
-| `uxTick` | 45 | 146_atencion_mas.js, 148_aprender.js, 149_atenea_minerva.js, 151_diez_ideas.js, 154_pruebas_aula.js, 157_llegada.js, 160_voces_musica.js, 164_girarse_al_hablar.js, 166_repaso.js, 168_saltar_muretes.js, 170_consecuencias. |
+| `uxTick` | 46 | 146_atencion_mas.js, 148_aprender.js, 149_atenea_minerva.js, 151_diez_ideas.js, 154_pruebas_aula.js, 157_llegada.js, 160_voces_musica.js, 164_girarse_al_hablar.js, 166_repaso.js, 168_saltar_muretes.js, 170_consecuencias. |
 | `egxAct0` | 28 | 113_templos_por_dentro.js, 114_vida_2.js, 117_el_tabano.js, 118_el_perro.js, 119_el_silencio.js, 120_el_oscuro.js, 125_bosques_celebres.js, 132_oficios_del_campo.js, 139_laurion.js, 140_creta_kit.js, 149_atenea_minerva.j |
 | `buildIslandMesh` | 23 | 161_rendimiento.js, 222_biomas.js, 292_destinos_bajo_demanda.js, 467_neapolis_80.js, 468_brundisium_80.js, 469_tarentum_80.js, 470_paestum_80.js, 471_regium_80.js, 473_saepinum_80.js, 475_asculum_80.js, 476_ariminum_80.j |
 | `gmDo` | 20 | 212_graficos.js, 213_jugar_mas_2.js, 216_jugar_mas_3.js, 219_prueba_de_rendimiento.js, 220_cazar_fallos.js, 223_jugar_solo.js, 227_vuelo_de_entrada.js, 230_jugabilidad_5.js, 232_lo_que_faltaba.js, 235_jugabilidad_6.js, 3 |
@@ -234,4 +235,4 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 | `pdRender` | 5 | 169_curriculo.js, 180_aula_y_grupo.js, 343_jugabilidad_11.js, 428_clase_docente.js, 510_episodio_50_minutos.js |
 | `jump` | 5 | 174_movimiento_dinamico.js, 253_desbloqueos_heroe.js, 337_game_feel_6.js, 523_pruebas_estrella.js, 525_objetos_que_abren_caminos.js |
 
-Total: 1084 envolturas sobre 535 funciones.
+Total: 1090 envolturas sobre 539 funciones.

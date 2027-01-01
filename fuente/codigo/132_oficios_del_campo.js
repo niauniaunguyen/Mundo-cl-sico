@@ -89,7 +89,7 @@ function ruBuild(I){const id=I.id,rng=ruRng(id),used=[],ro=MODE==='roma';RU.buil
 function ruMake(I,k,s){const ro=MODE==='roma',{x,z,ry}=s,y=terrainH(x,z),g=grp(x,y,z,ry),V={k,x,z,I,g,p:[],an:[],ph:Math.random()*10,st:0};const W=()=>ruW(false);
   const pp=(look,lx,lz,r)=>{const c=Math.cos(ry),sn=Math.sin(ry),wx=x+lx*c+lz*sn,wz=z-lx*sn+lz*c;const p=ruP(look,wx,wz,ry+(r||0));V.p.push(p);return p;};
   if(k==='lenador'){const p=pp(W(),0,0);const ax=new THREE.Group();ruCyl(0.022,0.8,M.wood,0,0,0,ax);box(0.04,0.13,0.2,M.bronze,0,-0.36,0.08,ax);ruHand(p,ax,0.25);
-    const lg=ruCyl(0.32,4,lam('#6a5038'),0,0.32,1.3,g);lg.rotation.z=Math.PI/2;for(let i=0;i<6;i++){const c=ruCyl(0.15,1.3,lam('#7a5a40'),-2.6+(i%3)*0.32,0.16+Math.floor(i/3)*0.28,-1,g);c.rotation.z=Math.PI/2;}}
+    const lg=ruCyl(0.32,4,lam('#6a5038'),0,0.32,1,g);lg.rotation.z=Math.PI/2;for(let i=0;i<6;i++){const c=ruCyl(0.15,1.3,lam('#7a5a40'),-2.6+(i%3)*0.32,0.16+Math.floor(i/3)*0.28,-1,g);c.rotation.z=Math.PI/2;}}
   if(k==='resinero'){ruTree(g,0,1.2,true);box(0.3,0.8,0.06,lam('#e3be6a'),0,1,0.88,g);ruCyl(0.13,0.25,lam('#a8532f'),0,0.13,0.98,g);const p=pp(W(),0.3,0.05);}
   if(k==='cazador'){const look=ro?Object.assign(W(),{chiton:'#6a5a3a'}):Object.assign(W(),{chlamys:'#6a4a2a',petasos:'back'});const p=pp(look,0,0);const sp=new THREE.Group();ruCyl(0.018,2.2,M.wood,0,0.5,0,sp);const hd=new THREE.Mesh(new THREE.ConeGeometry(0.04,0.22,6),M.bronze);hd.position.y=1.7;sp.add(hd);ruHand(p,sp,0);
     for(const sx of[-2.2,2.2])ruCyl(0.03,1.6,M.wood,sx,0.8,4,g);const net=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.4,10,4),new THREE.MeshBasicMaterial({color:'#6a5a40',wireframe:true}));net.position.set(0,0.75,4);g.add(net);
@@ -108,7 +108,7 @@ function ruMake(I,k,s){const ro=MODE==='roma',{x,z,ry}=s,y=terrainH(x,z),g=grp(x
   if(k==='augur'){const p=pp({toga:true,chiton:'#efe8d8',himation:'#efe8d8',veil:true,noVary:true},0,0);const li=new THREE.Group();ruCyl(0.018,0.9,lam('#8a6a3a'),0,0.2,0,li);const cv=new THREE.Mesh(new THREE.TorusGeometry(0.07,0.016,5,10,Math.PI*1.4),lam('#8a6a3a'));cv.position.y=0.68;li.add(cv);ruHand(p,li,0);V.aug=1;
     for(const[a,b]of[[-4,-4],[4,-4],[-4,4],[4,4]])box(0.3,0.4,0.3,M.stone,a,0.2,b,g);}
   if(k==='canteros'){const wh=lam('#efece4'),wh2=lam('#dcd8cc');for(let i=0;i<4;i++)box(9-i*1.2,2.4,2.4,i%2?wh2:wh,0,0.2+i*0.9,-4-i*2,g);for(let i=0;i<14;i++)box(0.25+(i%3)*0.15,0.15,0.3,wh,Math.cos(i*2.3)*3.5,0.07,-1+Math.sin(i*2.3)*1.5,g);const sl=new THREE.Group();g.add(sl);sl.position.set(3.5,0,1);box(1.6,1.1,1.1,wh,0,0.75,0,sl);for(const s of[-0.5,0.5])box(0.12,0.16,2.2,M.wood,s,0.08,0,sl);
-    for(let i=0;i<2;i++){const p=pp(W(),-1.5+i*2.6,-1.6,Math.PI);const mt=new THREE.Group();ruCyl(0.02,0.6,M.wood,0,0,0,mt);box(0.1,0.12,0.22,lam('#5a5a5a'),0,-0.28,0.06,mt);ruHand(p,mt,0.2);}V.clink=1;}
+    for(let i=0;i<2;i++){const p=pp(W(),-1.5+i*2.6,-1.95,Math.PI);const mt=new THREE.Group();ruCyl(0.02,0.6,M.wood,0,0,0,mt);box(0.1,0.12,0.22,lam('#5a5a5a'),0,-0.28,0.06,mt);ruHand(p,mt,0.2);}V.clink=1;}
   if(k==='lavanderas'){for(let i=0;i<2;i++){const p=pp(ruW(true),-0.9+i*1.8,0.4);kneelOrSit(p,p.position.x,p.position.z);p.rotation.x=0.3;}
     for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(0.9,7,6),lam('#5f7a44'));b.position.set(-3+i*3,0.7,-2.5);g.add(b);const cl=new THREE.Mesh(new THREE.PlaneGeometry(1.1,0.7),new THREE.MeshLambertMaterial({color:['#efe8d8','#b84a3a','#d8c48a'][i],side:THREE.DoubleSide}));cl.position.set(-3+i*3,1.45,-2.5);cl.rotation.y=0.3;g.add(cl);}V.slap=1;}
   if(k==='purpurero'){const p=pp(W(),0,0);kneelOrSit(p,p.position.x,p.position.z);p.rotation.x=0.3;for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.6,9,1,true),lam('#a08a5a'));b.rotation.x=Math.PI;b.position.set(-2+i*0.9,0.3,1.6);g.add(b);}
@@ -132,14 +132,14 @@ function ruFarm(I,s){const{x,z,ry}=s,y=terrainH(x,z),g=grp(x,y,z,ry),V={k:'granj
   egxObj(x,z,undefined,'ru:granja:'+RU.live.length,'Una granja','el trabajo del mes',8);RU.live.push(V);ruFarmPhase(V);return V;}
 function ruFase(){const mo=calNow().mo;return mo>=10||mo===0?'oliva':mo<=2?'poda':mo===3?'cava':mo<=5?'siega':mo<=7?'trilla':'vendimia';}
 function ruFarmPhase(V){const f=ruFase();if(V.fase===f)return;V.fase=f;const{x,z,g}=V,ry=g.rotation.y,c=Math.cos(ry),s=Math.sin(ry);
-  const put=(p,lx,lz,face,bend,vis)=>{p.visible=vis!==false;const wx=x+lx*c+lz*s,wz=z-lx*s+lz*c;p.position.set(wx,terrainH(wx,wz),wz);p.rotation.y=ry+(face||0);p.rotation.x=bend||0;p.userData.tool.visible=false;};
+  const put=(p,lx,lz,face,bend,vis)=>{p.visible=vis!==false;const wx=x+lx*c+lz*s,wz=z-lx*s+lz*c;p.position.set(wx,terrainH(wx,wz),wz);p.rotation.y=ry+(face||0);p.rotation.x=bend||0;p.userData.tool.visible=false;p.userData.tool.rotation.x=0;};
   V.cloth.visible=f==='oliva';V.sheaves.visible=f==='siega';V.must.visible=f==='vendimia';V.field.material.color.set(f==='siega'?'#d0b25a':f==='trilla'||f==='vendimia'?'#b8a070':f==='oliva'||f==='poda'?'#6e8a3e':'#6e5434');for(const o of V.oxen)o.visible=f==='trilla';
   const[a,b,d]=V.p;
-  if(f==='oliva'){put(a,7.4,2.2,-0.6);put(b,10.6,5.8,2.4);put(d,9,4.6,0.3,0.7);a.userData.tool.visible=b.userData.tool.visible=true;}
+  if(f==='oliva'){put(a,7.4,2.2,-0.6);put(b,10.6,5.8,2.4);put(d,9,4.6,0.3,0.7);a.userData.tool.visible=b.userData.tool.visible=true;a.userData.tool.rotation.x=b.userData.tool.rotation.x=3;}
   else if(f==='poda'){put(a,-8,-2,-Math.PI/2,0.2);put(b,-8,3,-Math.PI/2,0.2);put(d,0,0,0,0,false);}
   else if(f==='cava'){put(a,-8,-1,-Math.PI/2,0.45);put(b,1,-11,0,0.5);put(d,0,0,0,0,false);}
   else if(f==='siega'){put(a,-3,-12,0,0.7);put(b,0,-13,0,0.7);put(d,3,-12,0,0.7);}
-  else if(f==='trilla'){put(a,0,0,0);put(b,5.6,1,-Math.PI/2);put(d,0,0,0,0,false);b.userData.tool.visible=true;}
+  else if(f==='trilla'){put(a,0,0,0);put(b,5.6,1,-Math.PI/2);put(d,0,0,0,0,false);b.userData.tool.visible=true;b.userData.tool.rotation.x=2.9;}
   else{put(a,-8,-3,-Math.PI/2,0.5);put(b,-8,2,-Math.PI/2,0.5);put(d,-5,8.5,0);d.position.y+=0.6;}}
 // el barquero: una barca que cruza el río de una orilla a otra
 function ruFerry(I,f){const ro=MODE==='roma',bt=new THREE.Group();scene.add(bt);box(1.3,0.35,3.2,M.wood,0,0.15,0,bt);box(1.1,0.1,0.2,M.wood,0,0.38,1.3,bt);

@@ -3355,6 +3355,12 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v590 (01/01) — La gente del campo trabaja también de cerca
+
+- **543 nuevo** (`TDC`, `?tc=0`): los brazos del modelo de Blender siguen a los de la figura sencilla de 132, con el mismo ritmo y los mismos sonidos. El leñador coge el hacha con las dos manos; los canteros sujetan el cincel con la izquierda. Resinero, pajarero, apicultor, altar y granja, con el gesto general. El cazador sigue con su paso.
+- El pastor recupera su cayado de cerca (`bpKind` lo quitaba). La vara de varear aceitunas y la horca de aventar apuntaban hacia atrás: ahora hacia delante, de cerca (`tdcGiro`) y de lejos (132).
+- 132: el tronco del leñador y los canteros, a la distancia del golpe. 196: hacha y mazo se cogen por el extremo del mango.
+
 ## v589 (01/01) — Las cosas, en la mano
 
 - **El fallo**: el cargador quita el punto de los nombres de hueso («hand.R» → «handR»), y 268 y 196 buscaban el nombre con punto: nada de lo que debía ir en la mano de las figuras de Blender aparecía.

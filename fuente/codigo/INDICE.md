@@ -550,5 +550,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `539_escenas_y_sucesos.js` | 64 | CARTELES DE SUCESOS: LAS ESCENAS Y LOS SUCESOS QUE LOS USAN (v582) |
 | `541_caras_de_las_figuras_de_piezas.js` | 71 | LA CABEZA SENCILLA, TAMBIÉN EN LAS FIGURAS DE PIEZAS (v586, 1/1) |
 | `542_soltar_lo_retirado.js` | 51 | SOLTAR LO QUE YA NO VUELVE (v587) |
+| `543_trabajos_del_campo.js` | 29 | (inicio del código) |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
