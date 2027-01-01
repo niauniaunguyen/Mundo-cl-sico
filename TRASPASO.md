@@ -3362,7 +3362,7 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
 - **Cuándo salen**: el primero a los 4 minutos de paseo, luego cada 5-8, dos al día como mucho y sin repetir hasta verlos todos. Nunca en misiones, Historia, Modo Clase, recados, viajes, montura o fiestas del rey. `?ctl=0` los quita.
 - El módulo común 538 entra en el paquete de Tebas. Traducido todo a catalán e inglés (`68_sucesos_tebas.txt`), y de paso « horas», que se quedaba en español en los carteles de Atenas y Roma.
 - Las citas (Libro de los muertos 6 y 125, Pahery, Chester Beatty I, decreto de Horemheb, EA 5634) son resúmenes hechos de memoria: no se ha vuelto a abrir la edición.
-- Pruebas: `objetos.js` espera al aviso y cierra los carteles al azar; `vigilante.js` no mide mientras la ciudad sigue en obra. En GitHub fallaron una vez las dos por máquina lenta, no por el juego.
+- Pruebas: un suceso al azar para el juego entero hasta que se contesta. `vigilante.js` no lo contestaba y medía con el juego parado (suelo 0, ganchos 0, «obra»): comprobado abriendo un cartel a la fuerza. Ahora `vigilante.js` y `objetos.js` contestan los carteles, y `objetos.js` espera además al aviso de la E. El juego no cambia.
 
 ## v583 (01/01) — El cartel no se queda colgado, y el robot de misiones sabe contestarlo
 - CI en rojo con v582 (misiones de Atenas): en los viajes salía un cartel al azar, el robot ponía `ui='play'` a la fuerza con `CTL.on` todavía activo, y los diálogos siguientes de la misión caían dentro del cartel. Jugando no se conoce ningún camino que lleve a eso.

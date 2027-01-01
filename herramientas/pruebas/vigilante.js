@@ -10,10 +10,12 @@ const P=require('../qa_visual/page.js');
   await p.evaluate(()=>__d.startGame());await W(3000);
   await p.evaluate(()=>{for(let i=0;i<4;i++){const b=document.querySelector('#dOpts button');if(b&&!document.getElementById('dialog').hidden)b.click();}
     const Q=__d.QA(),s=Q.rndStations()[0];Q.rndGo({x:s.x,z:s.z},[18,18]);Q.clock.h=11;});
-  // hasta que se asiente: de 40 s a 4 min, según la máquina (hasta 7 si la ciudad sigue en obra: medir entonces no vale)
+  // hasta que se asiente: de 40 s a 4 min, según la máquina
   const lee=()=>p.evaluate(async()=>{const V=__d.VIG();return V.mide(30);});
   let r=null;await W(40000);
-  for(let i=0;i<(r&&r.obra?26:14);i++){r=await lee();if(!r.obra&&Object.keys(TOPE[modo]).every(k=>r[k]<=TOPE[modo][k]))break;await W(12000);}
+  // un suceso al azar (538) para el juego entero hasta que se contesta: aquí contesta la prueba, o no mediría nada
+  const cartel=()=>p.evaluate(()=>{const c=document.getElementById('cartel');if(!c||c.hidden)return '';const b=c.querySelectorAll('#ctlO button'),t=document.getElementById('ctlH').textContent;if(b.length)b[b.length-1].click();return t;});
+  for(let i=0;i<14;i++){for(let n=0;n<6;n++){const t=await cartel();if(!t)break;console.log('  … cartel contestado: '+t);await W(700);}r=await lee();if(!r.obra&&Object.keys(TOPE[modo]).every(k=>r[k]<=TOPE[modo][k]))break;await W(12000);}
   const mal=Object.keys(TOPE[modo]).filter(k=>r[k]>TOPE[modo][k]);
   console.log('Vigilante '+modo+': '+JSON.stringify(r)+' · topes '+JSON.stringify(TOPE[modo]));
   if(mal.length){console.log('✗ más trabajo por imagen de lo previsto: '+mal.join(', '));process.exit(1);}
