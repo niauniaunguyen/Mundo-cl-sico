@@ -3357,6 +3357,18 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v597 (02/01) — Tebas: ocho portales de leyenda al aire libre
+
+- **`fuente/tebas/550t_leyendas.js`** (`?ley8=0` los quita). Atenas tenía 43 leyendas y Roma unas 46; Tebas, dos (Sokar y Apofis, en cuevas). Ahora, diez. Cada una se juega de una manera que no está en los otros modos: **La leona que no sabe parar** (Mut; derramar cerveza roja), **La isla que se va** (Saww; subir a la loma que brilla), **Tres meses bajo el agua** (Jeni; leer burbujas), **Los tres destinos del príncipe** (Biblos; saltar, apartarse o correr), **El lago de los cuatro babuinos** (tumbas de los nobles; saltar brazos de fuego), **El lago doblado** (Menfis; cruzar bajo el agua que se dobla), **A la sombra de Horemajet** (Guiza; no salir mucho de la sombra), **El que nadie recuerda** (Mentuhotep; solo se acerca si no lo miras).
+- Están abiertos desde el principio. El portal se crea al acercarse a 230 m de su lugar (prueba seis sitios). El Diario tiene «Portales rojos» con el lugar y la marca de cada uno. Lo inventado (olas, turnos, brazos que giran…) se dice en cada texto.
+- `544t`: el cartel de entrada admite `aviso` propio (un cuento no es un libro del más allá). `luz` por leyenda: las hay de día.
+- **Ojo:** las geometrías con `parameters` iguales se comparten (279, 393), y con ellas sus colores por vértice: seis cielos salían del color del primero. Con `new BufferGeometry().copy(…)` no se comparten.
+- Las leyendas de los tres modos ya no llevan el rayo de luz de la puerta, el humo del hogar ni las dos lucernas sueltas de las casas (214).
+- Dos esferas moradas de la v596 no se alcanzaban a pie (la cara del dios, entre los muros de Karnak; las puertas, al borde del mapa): movidas. Lo cazó la prueba de GitHub.
+- Prueba nueva: `tebas.js leyendas` (portal, entrada, quieto se pierden tres vidas, se gana, se sale). Con un jugador automático a 9 m/s: se pueden ganar las ocho; las más difíciles, la leona y los babuinos.
+- `letras.py` ya no borra las letras antes de haber bajado las nuevas.
+- Sin traducir todavía al inglés y al catalán (como 544-549).
+
 ## v596 (02/01) — las esferas moradas: los misterios en los tres modos; y las lámparas vuelven a alumbrar
 
 Petición: más esferas de sueño, sobre todo moradas, con cultos de misterio también en Roma y su equivalente en Egipto.
