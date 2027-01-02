@@ -29,6 +29,9 @@ jobs:
       matrix:
         modo: [atenas, roma]
         grupo: [mundo, controles, misiones-1, misiones-2, misiones-3]
+        # la tercera época, en su propia máquina: con los confines, «controles» de Roma pasaba de los 30 minutos
+        include:
+          - { modo: roma, grupo: tebas }
     env:
       M: ${{ matrix.modo }}
     steps:
@@ -65,7 +68,7 @@ jobs:
       - if: matrix.grupo == 'controles' && !cancelled()
         run: node herramientas/pruebas/vigilante.js "$M"
       # la tercera época (paquete propio): candado de la portada y arranque; una vez basta
-      - if: matrix.grupo == 'controles' && matrix.modo == 'roma' && !cancelled()
+      - if: matrix.grupo == 'tebas'
         run: node herramientas/pruebas/tebas.js
       # el robot que termina las misiones
       - if: startsWith(matrix.grupo, 'misiones')

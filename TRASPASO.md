@@ -55,6 +55,8 @@ Juego 3D en primera persona para el navegador, en español. Al empezar se elige 
 
 ### Tareas pendientes acordadas
 
+- **Medidas para un juego más completo y mejor pensado** (2/01, aprobadas; se aplican cuando el usuario cierre la lista): `docs/medidas_juego.md`.
+
 - **Granja: plagas y malas cosechas** (pendiente por decisión de la usuaria). La idea: la roya (robigo) en el cereal, la langosta, la sequía, el granizo y los pájaros que se comen la simiente, con remedios de la época: las Robigalia, el espantapájaros de Príapo, los consejos de Catón y Columela, y la Ambarvalia como protección. Se colgaría de `farmDay` (un suceso al azar según el mes) y del estado de cada parcela.
 
 - **Publicar el juego como web para los alumnos** (pendiente de decisión del usuario).
