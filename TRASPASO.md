@@ -3357,6 +3357,17 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v596 (02/01) — las esferas moradas: los misterios en los tres modos; y las lámparas vuelven a alumbrar
+
+Petición: más esferas de sueño, sobre todo moradas, con cultos de misterio también en Roma y su equivalente en Egipto.
+
+- **13 esferas nuevas** (`548_misterios.js`, motor común; `549_misterios_grecia_roma.js`; `fuente/tebas/549t_misterios.js`). Atenas: Eleusis, Samotracia, las tíades del Parnaso, los coribantes. Roma: la nave de Isis, la noche de Isis, Mitra (se avisa de que «se adelanta»: en el 80 casi nadie lo conoce), Atis y Baco (Villa de los Misterios); `r_eleusis` pasa a ser morada. Tebas: el grano de Osiris, el pilar dyed, la cara del dios y los nombres de las puertas. En Egipto no había iniciaciones para quien quisiera, y se dice.
+- **Solo se abren de noche** (19:30-5:30). De día están apagadas, y se puede esperar al lado. En el Diario, «Los misterios» las lista con su sitio; con tres soñadas en un modo dice qué prometían allí (te inician / te llaman / no te inician). Lo soñado se guarda también en `nostos-misterios` para comparar entre modos. `?mis=0` lo apaga.
+- **FALLO GRAVE ARREGLADO: desde la v436 (15/12) ninguna lámpara alumbraba nada en todo el juego** (antorcha, braseros, casas, cuevas, sueños). `lmpChain` (380) miraba la visibilidad de la propia luz, que es falsa mientras no está elegida: no se elegía nunca ninguna. Ahora mira la del padre. Además, en los sueños no corría el selector (548 lo llama en `epiTick`) y las luces de la escena van primero. Las cuevas (545) se habían ajustado a oscuras: sus luces bajan a la mitad. Los rendimientos medidos del 15/12 al 01/01 son sin esas luces: habría que volver a medir de noche.
+- La lluvia y la nieve de la ciudad ya no caen dentro de los sueños.
+- Fuentes: buscadas el 02/01 (solo resúmenes); las citas de autores antiguos, de memoria. Sin confirmar por búsqueda: el incendio del 80 no se menciona; las dos etapas de Samotracia, tampoco.
+- Pendiente: traducir 548, 549 y 549t.
+
 ## v595 (02/01) — Los confines de Grecia y Roma: siete mapas para que cada cueva esté en su sitio
 - **Siete mapas** (`545b_confines.js`, prefijo `cfn`, `?cfn=0` los quita), a los que se va con un guía que espera en un mapa de siempre:
   · Atenas: el Himeto sobre Vari (Sosicles, en el Laurión), la costa de los Cíclopes al pie del Etna (Lamisco, en Siracusa), el Pelión (Nicesípola, en Larisa).

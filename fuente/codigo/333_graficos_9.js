@@ -16,12 +16,12 @@ const G9_SYM=[[/atenea|poseid|tridente/i,'🔱'],[/caballo|pegaso|centaur/i,'�
  [/teseo|minotauro|ariadna|laberinto/i,'🧶'],[/orfeo|lira|musa/i,'🎵'],[/deméter|perséfone|ceres|trigo/i,'🌾'],[/dioniso|baco|vino/i,'🍇'],[/fuego|prometeo|vulcano|hefesto/i,'🔥']];
 function g9Tex(ch){if(G9.tex[ch])return G9.tex[ch];const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.font='44px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,32,36);
   const t=new THREE.CanvasTexture(c);G9.tex[ch]=t;return t;}
-function g9Sym(E){const s=(E.name||'')+' '+(E.id||'');for(const [re,ch] of G9_SYM)if(re.test(s))return ch;return E.dv?'📜':/^orf_/.test(String(E.id))?'✶':E.hist?'🏛':'✦';}
+function g9Sym(E){const s=(E.name||'')+' '+(E.id||'');for(const [re,ch] of G9_SYM)if(re.test(s))return ch;return E.dv?'📜':/^(orf|mis)_/.test(String(E.id))?'✶':E.hist?'🏛':'✦';}
 function g9SphSync(){for(const s of EPI.spheres||[]){if(!s.g||s._g9)continue;s._g9=1;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:g9Tex(g9Sym(s.data)),transparent:true,depthWrite:false,fog:false}));
     sp.scale.set(0.42,0.42,1);sp.visible=false;s.g.add(sp);G9.spr.push({s,sp});}}
 slowTick(()=>{if(typeof EPI==='undefined'||ui==='start')return;g9SphSync();for(const o of G9.spr){const v=o.s.g.visible!==false&&Math.hypot(o.s.x-player.x,o.s.z-player.z)<45;if(o.sp.visible!==v)o.sp.visible=v;}},700,'333-simbolos');
 // ---------- G2: transición teñida
-function g9Kind(E){return E.dv?['rgba(214,150,40,.45)','#ffcf7a']:/^orf_/.test(String(E.id))?['rgba(130,70,200,.45)','#d6b8ff']:E.hist?['rgba(200,170,90,.35)','#fff0c0']:['rgba(70,120,220,.42)','#cfe0ff'];}
+function g9Kind(E){return E.dv?['rgba(214,150,40,.45)','#ffcf7a']:/^(orf|mis)_/.test(String(E.id))?['rgba(130,70,200,.45)','#d6b8ff']:E.hist?['rgba(200,170,90,.35)','#fff0c0']:['rgba(70,120,220,.42)','#cfe0ff'];}
 function g9Voyage(E){try{const v=$('voyage');if(!v)return;let o=v.querySelector('.g9v');if(o)o.remove();const [bg,sp]=g9Kind(E);o=document.createElement('div');o.className='g9v';
   o.style.cssText='position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,'+bg+',transparent 70%);overflow:hidden';
   let h='';for(let i=0;i<18;i++){const l=(j10RndG(i)*100).toFixed(1),d=(1.2+j10RndG(i+50)*1.6).toFixed(2),dl=(j10RndG(i+99)*1.2).toFixed(2);h+='<i style="position:absolute;left:'+l+'%;bottom:-10px;width:4px;height:4px;border-radius:50%;background:'+sp+';box-shadow:0 0 8px '+sp+';animation:g9up '+d+'s '+dl+'s linear infinite"></i>';}

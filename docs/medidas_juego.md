@@ -64,3 +64,9 @@ Detalles propuestos, por confirmar al construirlo:
 - En Tebas, mejor un medidor de tu día o de tu barrio que de cada persona: la maat es el orden de todo, no la opinión de alguien.
 - Empezar por pocos personajes, probarlo y extenderlo.
 
+## Más esferas y portales (pedido el 02/01, antes que lo demás)
+
+1. **Esferas moradas de los misterios en los tres modos: hecho (v596).** Trece nuevas. Sirven también a la medida 12: lo que prometen los misterios es distinto en cada modo.
+2. Más portales de leyenda (los rojos), también en Roma y Tebas.
+3. Prueba del medidor de convencimiento en Atenas: el sofista, el campesino y el sacerdote.
+4. Después, las medidas aprobadas: 1, 2, 3, 12 y los medidores.

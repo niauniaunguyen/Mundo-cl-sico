@@ -64,14 +64,14 @@ async function saber(){delete process.env.HTMLF;const p=await P.open('?modo=teba
     const f=[...new Set(T.join(' ').match(/undefined|NaN|óbolos?|sestercios?|\\[object|Eunice|Demofonte|McKeown|Pausanias|Atenas|Zeus/g)||[])];if(f.length)E.push('textos: '+f.map(w=>T.join(' ').match(new RegExp('.{0,50}'+w.replace('[','\\\\[')+'.{0,30}'))).join(', '));return[E,ids.length,T.join('').length];})()`)).catch(e=>[[e.message.slice(0,400)]]);
   ve(!e1[0].length,'saber: lecciones, muros, escuela, dioses, cuentos y Biblioteca ('+e1[1]+' artículos) '+e1[0].join(' · '));
   ve(!p.errs.length,'saber: sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
-// las veintinueve esferas, enteras (la primera, con la tecla E); sin dibujar, que aquí no hace falta
+// las treinta y tres esferas, enteras (la primera, con la tecla E); sin dibujar, que aquí no hace falta
 async function esferas(){delete process.env.HTMLF;const p=await P.open('?modo=tebas#debug');try{await listo(p);}catch(e){ve(false,'esferas: no arranca. '+p.errs.join(' · '));await p.browser_.close();return;}
   await p.evaluate(()=>{__d.renderer.render=()=>{};});await p.click('#go');await p.waitForSelector('#pjName');await p.evaluate(()=>__d.ev('closeDialog()'));
   const N=await p.evaluate(()=>__d.ev('EPISODES.map(e=>[e.id,e.beats.length])')),mal2=[];
   for(const[id,n]of N){await p.evaluate(i=>__d.ev(`epiStart(EPISODES.find(e=>e.id==='${i}'))`),id);await p.waitForFunction(()=>__d.ui()==='episode',null,{timeout:15000}).catch(()=>mal2.push(id+' no empieza'));
     for(let i=0;i<n;i++){await p.waitForTimeout(100);if(id===N[0][0])await p.keyboard.press('e');else await p.evaluate(()=>document.getElementById('epiNext').click());}
     await p.waitForFunction(i=>__d.ui()!=='episode'&&__d.state().seen['ep:'+i],id,{timeout:15000}).catch(()=>mal2.push(id+' no acaba'));}
-  ve(N.length===29&&!mal2.length,'las veintinueve esferas (nueve de la ciudad y veinte de las cuevas) se sueñan hasta el final '+mal2.join(' · '));ve(!p.errs.length,'esferas: sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
+  ve(N.length===33&&!mal2.length,'las treinta y tres esferas (nueve de la ciudad, veinte de las cuevas y cuatro moradas) se sueñan hasta el final '+mal2.join(' · '));ve(!p.errs.length,'esferas: sin errores '+[...new Set(p.errs)].join(' · '));await p.browser_.close();}
 // la Historia entera (diez capítulos, los tres finales), los dieciséis encargos y el regreso
 async function historia(){delete process.env.HTMLF;const p=await P.open('?modo=tebas#debug');try{await listo(p);}catch(e){ve(false,'historia: no arranca. '+p.errs.join(' · '));await p.browser_.close();return;}
   await p.evaluate(()=>{__d.renderer.render=()=>{};});await p.click('#goStory');await p.waitForSelector('#pjName');

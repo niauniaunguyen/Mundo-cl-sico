@@ -2,7 +2,7 @@
 
 Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dirección del juego (por ejemplo `atenas.html?modo=atenas&fl=0`). Los marcados con **nuevo** también se apagan todos a la vez con `?nuevo=0`, que deja el juego como antes de las optimizaciones de diciembre: es la primera prueba cuando algo se ve mal (así se localizaron las manchas negras de las colinas el 16/12).
 
-## Interruptores (194)
+## Interruptores (195)
 
 | Interruptor | Con ?nuevo=0 | Módulo | Qué es |
 |---|---|---|---|
@@ -200,6 +200,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?ppr=0` | sí | `544_prepirron.js:8` | PREPIRRÓN, EL QUE VOLVIÓ DE LA INDIA (01/01) · modo Atenas |
 | `?cva=0` | sí | `545_cuevas.js:11` | CUEVAS (1): EL MOTOR (01/01) · los tres modos |
 | `?cfn=0` | sí | `545b_confines.js:7` | LOS CONFINES DE GRECIA Y ROMA (02/01): siete mapas para que cada cueva esté en su sitio |
+| `?mis=0` |  | `548_misterios.js:10` | LAS ESFERAS MORADAS: LOS MISTERIOS, EN LOS TRES MODOS (v596)  ·  ?mis=0 lo apaga |
 
 ## Funciones con más envolturas
 
@@ -238,4 +239,4 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 | `chunked` | 5 | 155_vegetacion.js, 182_relieves_y_detalle.js, 183_ropa_y_figura.js, 215_arboles_polyhaven.js |
 | `pdRender` | 5 | 169_curriculo.js, 180_aula_y_grupo.js, 343_jugabilidad_11.js, 428_clase_docente.js, 510_episodio_50_minutos.js |
 
-Total: 1106 envolturas sobre 544 funciones.
+Total: 1111 envolturas sobre 546 funciones.

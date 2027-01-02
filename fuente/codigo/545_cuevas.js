@@ -196,7 +196,7 @@ function cvaMonta(id){const D=CVA.L[id],t0=performance.now();cvaLibera();const P
   const b=P.N.boca,sa=D.sal===undefined?0:D.sal,ex=b.x+Math.sin(sa)*(b.rect?b.rz:Math.min(b.rx,b.rz))*0.62,ez=b.z+Math.cos(sa)*(b.rect?b.rz:Math.min(b.rx,b.rz))*0.62;
   const R={cva:1,g:C.g,X:C.X,Y:C.Y,Z:C.Z,exit:{x:C.X+ex,z:C.Z+ez,a:sa+Math.PI},spawn:[b.x-Math.sin(sa)*Math.min(1.2,b.rz*0.4),b.z-Math.cos(sa)*Math.min(1.2,b.rz*0.4),sa+Math.PI]};C.R=R;
   const eg=new THREE.Group();eg.position.set(ex,cvaBil(G,G.F,ex,ez),ez);eg.rotation.y=sa+Math.PI;C.g.add(eg);const Au=int2Aura(eg,2.2,2.6,false);R.exitA=Au;R.exitG=eg;
-  const lu=new THREE.PointLight('#dfe8f0',1.1,16,1.3);lu.position.set(ex,eg.position.y+2,ez);C.g.add(lu);
+  const lu=new THREE.PointLight('#dfe8f0',0.6,16,1.3);lu.position.set(ex,eg.position.y+2,ez);C.g.add(lu);
   cvaObj(C,ex-Math.sin(sa)*0.7,ez-Math.cos(sa)*0.7,()=>int2Leave(),'Salir de la cueva','',2.2);
   // la lámpara de quien entra
   C.lamp=new THREE.PointLight('#ffc98a',1.5,15,1.15);C.g.add(C.lamp);
@@ -215,13 +215,14 @@ function cvaPon1(C,pz,p){const q=cvaSitio(C,p[1],p[2]);if(!q)return;const f=CVA_
   pz.par.makeRotationY(q.a).setPosition(q.x,0,q.z);const r=f(pz,0,q.y,0,p[3]||1,p[4],q.H);pz.par.identity();if(r>0.15)C.sol.push([q.x,q.z,r]);return q;}
 // ---------- luces: lucernas encendidas (D.L) y tinajas de aceite (D.ac), donde se rellena la lámpara
 function cvaLlama(C,x,y,z,s,col){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:TORCH_TEX,color:col||'#ffb24a',transparent:true,opacity:0.85,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));sp.scale.set(0.5*(s||1),0.75*(s||1),1);sp.position.set(x,y,z);C.g.add(sp);C.an.push(t=>{const f=1+Math.sin(t*11+x*3)*0.1+Math.sin(t*19+z)*0.06;sp.scale.set(0.5*(s||1)*f,0.75*(s||1)*f,1);});return sp;}
-function cvaLuces(C,pz){const D=C.D;const luz=(q,col,d,i)=>{const l=new THREE.PointLight(col||'#ffb060',i||1.1,d||9,1.3);l.position.set(q.x,q.y+1,q.z);C.g.add(l);C.lu.push(l);};
+function cvaLuces(C,pz){const D=C.D;const luz=(q,col,d,i)=>{const l=new THREE.PointLight(col||'#ffb060',(i||1.1)*0.5,d||9,1.3);   // (v596) a la mitad: se ajustaron cuando ninguna lámpara alumbraba (ver 380)
+  l.position.set(q.x,q.y+1,q.z);C.g.add(l);C.lu.push(l);};
   for(const a of D.ac||[]){const q=cvaPon1(C,pz,['tinaja',a[0]||a,Array.isArray(a)?a[1]:'e']);if(!q)continue;const c=Math.cos(q.a),s=Math.sin(q.a);cvaLlama(C,q.x+0.35*c,q.y+0.74,q.z-0.35*s);luz(q);
     cvaObj(C,q.x,q.z,()=>{CVA.oil=1;try{gfNoise(AUD.ctx.currentTime,'bandpass',900,2,0.05,0.05,0.5);}catch(e){}toast('<span class="label">Aceite</span><br>Llenas la lámpara y despabilas la mecha. Vuelves a ver bien.');cvaHud();},'Llenar la lámpara','una tinaja de aceite',2);}
   for(const a of D.L||[]){const q=cvaPon1(C,pz,['lucerna',a[0],a[1]]);if(!q)continue;cvaLlama(C,q.x,q.y+0.78,q.z,a[3]||1,a[2]);luz(q,a[2],a[4]);}
   for(const a of D.rayo||[]){// un rayo de luz que entra por el techo: [nodo,[dx,dz],radio,color]
     const q=cvaSitio(C,a[0],a[1]);if(!q)continue;const R=a[2]||1.2,m=new THREE.Mesh(new THREE.CylinderGeometry(R*0.7,R*1.25,q.H+0.5,16,1,true),new THREE.MeshBasicMaterial({color:a[3]||'#cfe0ee',transparent:true,opacity:0.13,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));m.position.set(q.x,q.y+q.H/2,q.z);C.g.add(m);
-    const l=new THREE.PointLight(a[3]||'#cfe0ee',1.3,Math.max(14,q.H*2.2),1.1);l.position.set(q.x,q.y+Math.min(4,q.H*0.7),q.z);C.g.add(l);C.lu.push(l);}}
+    const l=new THREE.PointLight(a[3]||'#cfe0ee',0.7,Math.max(14,q.H*2.2),1.1);l.position.set(q.x,q.y+Math.min(4,q.H*0.7),q.z);C.g.add(l);C.lu.push(l);}}
 // ---------- objetos: cosas que mirar, coger u ofrecer. {g,at,d,p,s,c,n,su,t,x,f,da,pi}
 function cvaObj(C,x,z,act,name,sub,r){const y=cvaBil(C.G,C.G.F,x,z),o=egxObj(C.X+x,C.Z+z,C.Y+(y===y?y:0),act,name,sub,r||2.4);C.egx.push(o);return o;}
 function cvaObjetos(C,pz){const D=C.D,z=cvaz();(D.O||[]).forEach((o,i)=>{const k=D.id+':'+i;let q;
@@ -295,7 +296,7 @@ function cvaSky(){const C=CVA.on;if(!C||EPI.cur){if(CVA.old)CVA.old.updateSky();
 function cvaLuz(){const C=CVA.on,D=C.D,P=player,d=Math.hypot(P.x-C.R.exit.x,P.z-C.R.exit.z),k=Math.exp(-d/11),am=(D.amb||0.62)*(CVA_OSC[D.est]||1.12),day=clock.h>6&&clock.h<19?1:0.35;
   sun.intensity=0;hemi.intensity=am+0.45*k*day;hemi.color.set(D.luzT||'#b8a890');hemi.groundColor.set(D.luzS||'#7a6450');const F=scene.fog;F.color.set(D.nie||'#0b0907');const o=CVA.oil,v=D.vista||1;F.near=(3+5*o)*v;F.far=(20+24*o)*v+22*k;
   if(scene.background&&scene.background.isColor)scene.background.copy(F.color);skyMesh.visible=false;STARS.visible=false;
-  const L=C.lamp;if(L){const t=performance.now()/1000,f=1+Math.sin(t*9.1)*0.05+Math.sin(t*23.7)*0.03;L.intensity=(1.05+1.4*o)*f;L.distance=13+13*o;const a=P.yaw;L.position.set(P.x-C.X+Math.cos(a)*0.3-Math.sin(a)*0.25,P.camY-C.Y-0.1,P.z-C.Z-Math.sin(a)*0.3-Math.cos(a)*0.25);}}
+  const L=C.lamp;if(L){const t=performance.now()/1000,f=1+Math.sin(t*9.1)*0.05+Math.sin(t*23.7)*0.03;L.intensity=(0.3+0.65*o)*f;L.distance=13+13*o;const a=P.yaw;L.position.set(P.x-C.X+Math.cos(a)*0.3-Math.sin(a)*0.25,P.camY-C.Y-0.1,P.z-C.Z-Math.sin(a)*0.3-Math.cos(a)*0.25);}}
 // ---------- cada imagen, solo dentro
 gfHook('545_cuevas',function(dt){const C=CVA.C;if(!C)return;try{const In=INT2.in;
   if(CVA.back){return;}                                            // en una leyenda abierta desde la cueva: la cueva espera apagada

@@ -7,7 +7,9 @@ R = pathlib.Path(__file__).resolve().parent.parent; O = R / 'fuente' / 'vendor' 
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'}
 get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
 API = 'https://fonts.googleapis.com/css2?display=swap&family='
-for f in O.glob('*'): f.unlink()
+# se baja todo a una carpeta aparte y solo al final se cambia por la buena: si falla la conexión, las letras de antes siguen ahí
+import shutil
+FIN = O; O = O.parent / 'letras_nuevas'; shutil.rmtree(O, ignore_errors=True); O.mkdir()
 css = ['/* Tipos de letra con licencia SIL Open Font 1.1 (https://openfontlicense.org):']
 for d in ('alegreya', 'marcellus', 'atkinsonhyperlegible', 'notosansegyptianhieroglyphs'):
     t = get('https://raw.githubusercontent.com/google/fonts/main/ofl/%s/OFL.txt' % d).decode('utf-8'); (O / ('OFL_%s.txt' % d)).write_text(t, encoding='utf-8')
@@ -30,3 +32,4 @@ jer = ''.join(sorted({c for f in [*(R / 'fuente' / 'codigo').glob('*.js'), *(R /
 add(get(API + 'Noto+Sans+Egyptian+Hieroglyphs&text=' + urllib.parse.quote(jer)).decode(), None)
 css.append('/* jeroglíficos incluidos: ' + jer + ' */')
 (O / 'letras.css').write_text('\n'.join(css) + '\n', encoding='utf-8')
+shutil.rmtree(FIN); O.rename(FIN)

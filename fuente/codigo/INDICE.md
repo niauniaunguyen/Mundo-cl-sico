@@ -389,7 +389,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `377_materiales_compartidos.js` | 49 | INFORME 23 · 4: LOS MATERIALES IGUALES, COMPARTIDOS |
 | `378_ganchos_por_turnos.js` | 24 | INFORME 23 · 6: LAS TAREAS DEL BUCLE QUE NO HACEN FALTA EN CADA IMAGEN, POR TURNOS |
 | `379_sombreadores_antes.js` | 29 | INFORME 23 · 8: LOS SOMBREADORES, PREPARADOS ANTES DE HACER FALTA |
-| `380_lamparas_cercanas.js` | 32 | INFORME 23 · 9: SOLO LAS LÁMPARAS MÁS CERCANAS DAN LUZ DE VERDAD |
+| `380_lamparas_cercanas.js` | 35 | INFORME 23 · 9: SOLO LAS LÁMPARAS MÁS CERCANAS DAN LUZ DE VERDAD |
 | `381_material_propio_de_las_copias.js` | 35 | MIENTRAS SE CARGA EL MINI PC (13/12): CADA GRUPO DE COPIAS CON SU MATERIAL |
 | `382_fusion_lejana.js` | 66 | PLAN «COMO SKYRIM» · FASE 2 (13/12): LA FUSIÓN TAMBIÉN EN LO LEJANO |
 | `383_version_lejana.js` | 70 | PLAN «COMO SKYRIM» · FASE 3 (13/12): VERSIÓN LEJANA DE CADA CASILLA |
@@ -552,9 +552,11 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `542_soltar_lo_retirado.js` | 51 | SOLTAR LO QUE YA NO VUELVE (v587) |
 | `543_trabajos_del_campo.js` | 29 | (inicio del código) |
 | `544_prepirron.js` | 166 | PREPIRRÓN, EL QUE VOLVIÓ DE LA INDIA (01/01) · modo Atenas |
-| `545_cuevas.js` | 400 | CUEVAS (1): EL MOTOR (01/01) · los tres modos |
+| `545_cuevas.js` | 401 | CUEVAS (1): EL MOTOR (01/01) · los tres modos |
 | `545b_confines.js` | 278 | LOS CONFINES DE GRECIA Y ROMA (02/01): siete mapas para que cada cueva esté en su sitio |
 | `546_cuevas_de_grecia.js` | 331 | CUEVAS (2): LAS VEINTE DE GRECIA (01/01) · modo Atenas, 386 a.C. |
 | `547_cuevas_de_roma.js` | 299 | CUEVAS (3): LAS VEINTE DE ROMA (01/01) · modo Roma, año 80 |
+| `548_misterios.js` | 44 | LAS ESFERAS MORADAS: LOS MISTERIOS, EN LOS TRES MODOS (v596)  ·  ?mis=0 lo apaga |
+| `549_misterios_grecia_roma.js` | 148 | LAS ESFERAS DE LOS MISTERIOS (2): CUATRO DE ATENAS Y CINCO DE ROMA (v596) |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |
