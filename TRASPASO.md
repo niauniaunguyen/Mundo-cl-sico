@@ -3357,6 +3357,17 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v599 (03/01) — Roma: la balanza de favores, prueba con tres personajes
+
+- Módulo 551 (`?fav=0` lo quita). En vez de un porcentaje, una balanza junto al nombre: «le debes» a un lado, «te debe» al otro, con lo que se debe escrito debajo y el trato en cuatro grados.
+- Lucio Fabio (cliente) y Hermeros (liberto), que ya existían, y Publio Satrio Cándido, senador inventado, en el Celio junto a Lucio Fabio.
+- Reglas, de Séneca, Sobre los beneficios II 10 y IV 40 (leídos en la traducción de Stewart, Gutenberg 3794): pedir ata; devolver el mismo día no acerca; recordar lo que te deben enfría; dar a quien ya te debe mucho, también; aceptar que te devuelvan acerca.
+- Un favor al día pedido y otro hecho con cada uno. El menú permite volver mañana temprano.
+- Los favores se encadenan: Lucio Fabio enseña a presentarse ante Satrio; Hermeros da trabajo a Lucio Fabio; Satrio cena en casa de Hermeros; Hermeros pone el trigo del barrio de Satrio.
+- Meta: que cada uno «responda por ti». Con juego perfecto, cuatro días.
+- Diario: «A quién debes y quién te debe». Prueba nueva: `run.js "?modo=roma#debug" favores.js`, también en GitHub (controles de Roma).
+- Sin traducir. Falta la opinión del usuario antes de extenderlo. Siguiente: la maat de Tebas, del día o del barrio, no de cada persona.
+
 ## v598 (02/01) — Atenas: el medidor de convencimiento, prueba con tres personajes
 
 - Módulo 550 (`?conv=0` lo quita). Junto al nombre, el porcentaje de convencimiento (número, palabra y barra; raya en el 80). Solo en conversaciones con algo que discutir.

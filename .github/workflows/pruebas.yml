@@ -60,6 +60,9 @@ jobs:
       # el medidor de convencimiento (550)
       - if: matrix.grupo == 'controles' && matrix.modo == 'atenas' && !cancelled()
         run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/convencer.js
+      # la balanza de favores (551)
+      - if: matrix.grupo == 'controles' && matrix.modo == 'roma' && !cancelled()
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/favores.js
       # teclado, partidas que no se pierden y reinicio de la gráfica
       - if: matrix.grupo == 'controles'
         run: node herramientas/pruebas/teclado.js "$M"
