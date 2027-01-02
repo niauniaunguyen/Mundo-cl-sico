@@ -2487,8 +2487,8 @@ Comparar la fluïdesa dels tres estils (1 minut)
 Compare how smoothly the three styles run (1 minute)
 
 @6d6b7cc4
-"Estil de dibuix (prova): "
-"Drawing style (trial): "
+"Estil de dibuix: "
+"Drawing style: "
 
 @a76b6be1
 La cursa de l'apobates
@@ -4886,14 +4886,14 @@ Comparar la fluidez de los tres estilos (1 minuto)
 Comparar la fluïdesa dels tres estils (1 minut)
 Compare the smoothness of the three styles (1 minute)
 
-Estilo de dibujo (prueba): normal
-Estil de dibuix (prova): normal
-Drawing style (trial): normal
+Estilo de dibujo: normal
+Estil de dibuix: normal
+Drawing style: normal
 
-Estilo de dibujo (prueba): acuarela
-Estil de dibuix (prova): aquarel·la
-Drawing style (trial): watercolour
+Estilo de dibujo: acuarela
+Estil de dibuix: aquarel·la
+Drawing style: watercolour
 
-Estilo de dibujo (prueba): acuarela ligera
-Estil de dibuix (prova): aquarel·la lleugera
-Drawing style (trial): light watercolour
+Estilo de dibujo: acuarela ligera
+Estil de dibuix: aquarel·la lleugera
+Drawing style: light watercolour

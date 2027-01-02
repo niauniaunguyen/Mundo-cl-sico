@@ -1,4 +1,4 @@
-// ============================================================ ESTILO DE DIBUJO (29/12, prueba): CUADERNO EN ACUARELA CON CONTORNO FIRME
+// ============================================================ ESTILO DE DIBUJO (29/12): CUADERNO EN ACUARELA CON CONTORNO FIRME
 // El mundo se dibuja como siempre y dos pases lo convierten en una página de cuaderno de viaje:
 //  1) a media resolución, un filtro de Kuwahara (de 4 sectores, el promedio del más liso) quita las texturas y deja manchas de borde limpio;
 //  2) a resolución completa, las manchas se vuelven aguadas sobre papel y se traza la línea a tinta. La línea sale de la profundidad: 1/z es
@@ -9,10 +9,10 @@
 //  · la línea se calcula en pequeño y se afila al subirla: el pase final lee 11 veces por píxel, no 32; el Kuwahara, 16 y no 64;
 //  · paredes y suelo leen la textura una vez y ya borrosa (uLi, 036), sin relieve, grava, grietas ni hojas recortadas;
 //  · los árboles de detalle llegan menos lejos y la sombra se rehace cada tres imágenes.
-// Apagado de fábrica. Menú › Ajustes › «Estilo de dibujo», o ?estilo=acuarela (?estilo=no lo apaga). Prefijo eaq; el gancho está en 400 y en 086.
+// De fábrica, acuarela ligera (v603, 03/01, a petición del usuario): quien ya había elegido otro estilo lo conserva. Menú › Ajustes › «Estilo de dibujo», o ?estilo=acuarela (?estilo=normal lo quita). Prefijo eaq; el gancho está en 400 y en 086.
 // «var» a propósito: 086 y 400 preguntan por él antes de que exista.
 var EAQ={ok:false,on:false,rt:null,rk:null,no:null,mk:null,mf:null,sk:null,sf:null,cam:null,v:new THREE.Vector2(),n:0,err:null,li:false,S:0.62,ri:null,ml:null,mi:null,sl:null,si:null,cmp:false};
-try{EAQ.ok=renderer.capabilities.isWebGL2;const u=/[?&]estilo=(\w+)/.exec(location.search);const e=u?u[1]:localStorage.getItem('nostos-estilo');EAQ.on=EAQ.ok&&(e==='acuarela'||e==='ligera');EAQ.li=EAQ.on&&e==='ligera';}catch(e){}
+try{EAQ.ok=renderer.capabilities.isWebGL2;const u=/[?&]estilo=(\w+)/.exec(location.search);const e=u?u[1]:(localStorage.getItem('nostos-estilo')||'ligera');EAQ.nue=!u&&!localStorage.getItem('nostos-estilo');EAQ.on=EAQ.ok&&(e==='acuarela'||e==='ligera');EAQ.li=EAQ.on&&e==='ligera';}catch(e){}
 // ruido que se repite sin costura: R manchas, G grano del papel, B y A temblor de la línea
 function eaqNoise(){const N=256,d=new Uint8Array(N*N*4),r=mulberry32(515);
   for(let c=0;c<4;c++){const o=new Float32Array(N*N);let amp=1;
@@ -135,7 +135,9 @@ function eaqLi(){GFXU.uLi.value=EAQ.on?1:0;   // (v580) también en la completa:
 {const f=aqApply;aqApply=function(){const r=f.apply(this,arguments);try{if(EAQ.on&&EAQ.li){TLOD.R*=0.6;TLOD.max=Math.round(TLOD.max*0.6);}}catch(e){}return r;};}
 if(EAQ.on)eaqLi();
 function eaqSet(m){m=m===true?'acuarela':m||'normal';if(!EAQ.ok)m='normal';eaqPon(m);try{localStorage.setItem('nostos-estilo',m);}catch(e){}
-  toast(m==='normal'?'Dibujo normal.':'<span class="label">'+(m==='ligera'?'Acuarela ligera':'Cuaderno en acuarela')+'</span><br>'+(m==='ligera'?'La misma página con menos trabajo para el ordenador. ':'')+'Es una prueba. Para cambiarlo: Menú, Ajustes, «Estilo de dibujo».');}
+  toast(m==='normal'?'Dibujo normal.':'<span class="label">'+(m==='ligera'?'Acuarela ligera':'Cuaderno en acuarela')+'</span><br>'+(m==='ligera'?'La misma página con menos trabajo para el ordenador. ':'')+(MODE==='tebas'?'Para cambiarlo: al pie del Diario, «Estilo de dibujo».':'Para cambiarlo: Menú, Ajustes, «Estilo de dibujo».'));}
+// a quien ya jugaba con el dibujo normal sin haberlo elegido, se le dice una vez
+if(EAQ.on&&EAQ.nue){const h=setInterval(()=>{if(!state||ui!=='play')return;clearInterval(h);try{localStorage.setItem('nostos-estilo',eaqModo());}catch(e){}if((state.day||1)>1||(state.lessons||[]).length>3)toast('<span class="label">El mundo, en acuarela</span><br>Ahora el juego empieza así. Si prefieres el dibujo de antes: '+(MODE==='tebas'?'al pie del Diario':'Menú, Ajustes')+', «Estilo de dibujo».');},4000);}
 // ---- comparar la fluidez de los tres estilos aquí mismo: cuatro vueltas de 3 s por estilo, en orden alterno (una tendencia del equipo se anula)
 async function eaqCompara(){if(EAQ.cmp)return;EAQ.cmp=true;const m0=eaqModo(),aq=AQ.on,M=['normal','acuarela','ligera'],T={normal:[],acuarela:[],ligera:[]},W=ms=>new Promise(r=>setTimeout(r,ms));
   const mide=ms=>new Promise(r=>{let n=0,t0=0;const f=t=>{if(!t0)t0=t;else n++;if(t-t0>=ms)r((t-t0)/Math.max(1,n));else requestAnimationFrame(f);};requestAnimationFrame(f);});
@@ -148,11 +150,11 @@ async function eaqCompara(){if(EAQ.cmp)return;EAQ.cmp=true;const m0=eaqModo(),aq
 if(EAQ.ok){const g0=gmRight;gmRight=function(d){const r=g0.apply(this,arguments);try{if(GM.page!=='ajustes')return r;const g=d.querySelector('.gr'),l=g&&(g.querySelector('.list')||g);if(!l||l.querySelector('[data-eaq]'))return r;
   const B=(k,t,fn)=>{const b=document.createElement('button');b.className='wide';b.setAttribute('data-eaq',k);b.innerHTML='<span class="t">'+t+'</span>';b.onclick=fn;return b;},M=['normal','acuarela','ligera'];
   l.insertBefore(B('2','Comparar la fluidez de los tres estilos (1 minuto)',()=>{gmClose();eaqCompara();}),l.firstChild);
-  l.insertBefore(B('1','Estilo de dibujo (prueba): '+EAQ_N[eaqModo()],()=>{eaqSet(M[(M.indexOf(eaqModo())+1)%3]);gmRender();}),l.firstChild);}catch(e){console.warn('acuarela menú',e);}return r;};}
+  l.insertBefore(B('1','Estilo de dibujo: '+EAQ_N[eaqModo()],()=>{eaqSet(M[(M.indexOf(eaqModo())+1)%3]);gmRender();}),l.firstChild);}catch(e){console.warn('acuarela menú',e);}return r;};}
 // Tebas no tiene el menú de Ajustes: los dos botones van al pie del diario (J)
 if(EAQ.ok){const f=renderJournal;renderJournal=function(){const r=f.apply(this,arguments);if(MODE!=='tebas')return r;try{const B=$('jBody');if(B&&!B.querySelector('[data-eaq]')){const p=document.createElement('p');p.setAttribute('data-eaq','1');p.className='sub';p.style.cssText='border-top:1px solid rgba(160,120,60,.35);margin-top:18px;padding-top:10px';
   const b=(t,fn)=>{const x=document.createElement('button');x.type='button';x.style.cssText='font:inherit;padding:4px 12px;margin:0 8px 6px 0';x.textContent=t;x.onclick=fn;p.appendChild(x);},M=['normal','acuarela','ligera'];
-  b('Estilo de dibujo (prueba): '+EAQ_N[eaqModo()],()=>{eaqSet(M[(M.indexOf(eaqModo())+1)%3]);renderJournal();});b('Comparar la fluidez de los tres estilos (1 minuto)',()=>{closeModals();eaqCompara();});B.appendChild(p);}}catch(e){console.warn('acuarela diario',e);}return r;};}
+  b('Estilo de dibujo: '+EAQ_N[eaqModo()],()=>{eaqSet(M[(M.indexOf(eaqModo())+1)%3]);renderJournal();});b('Comparar la fluidez de los tres estilos (1 minuto)',()=>{closeModals();eaqCompara();});B.appendChild(p);}}catch(e){console.warn('acuarela diario',e);}return r;};}
 // los rótulos sin caja eran blancos sobre cielo: sobre papel van en tinta
 {const st=document.createElement('style');st.textContent='body.eaqOn #zone,body.eaqOn #zone *,body.eaqOn #hud .top,body.eaqOn #clock,body.eaqOn #clock *{color:#2a1a12!important;text-shadow:0 0 3px #f6eedb,0 0 8px #f6eedb,0 0 14px #f6eedb!important}';document.head.appendChild(st);
  setInterval(()=>{document.body.classList.toggle('eaqOn',!!(EAQ.on&&EAQ.no&&state&&EAQ.mf.uniforms.no.value<0.5));},500);}

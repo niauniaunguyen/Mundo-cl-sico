@@ -3357,6 +3357,13 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v603 (03/01) — la acuarela ligera, estilo de inicio
+- `515_acuarela.js`: sin nada elegido, el juego empieza en **acuarela ligera** (antes, dibujo normal). Quien ya había elegido estilo lo conserva; a quien ya jugaba sin elegir se le avisa una vez. Se cambia en Menú › Ajustes › «Estilo de dibujo» (Tebas: al pie del Diario) o con `?estilo=normal|acuarela|ligera`. Sin WebGL2, o si falla, dibujo normal.
+- Con ella entran también las figuras sencillas (536), que solo salen en acuarela.
+- Medida anterior en el mini-PC (Acrópolis): normal 25,0, acuarelas 23,3 y 23,4 FPS. **Repetir**: la acuarela ha cambiado desde entonces.
+- Visto en las fotos: en acuarela no se leen las letras de las estelas ni a 6 m (las del hilo, tampoco; en el diálogo sí).
+- **Siguiente:** repasar los modelos por tandas para este estilo, empezando por las inscripciones, y preparar por adelantado el mapa del destino que marque el hilo.
+
 ## v602 (03/01) — el hilo principal: un gran objetivo por modo (medida 2)
 - **553_hilo_grande.js** (motor, los tres modos), **553b** (Atenas y Roma), **553t** (Tebas). Prefijo `ghi`; `?hilo=0` lo quita. Estado: `state.ghi` {on, f (tramo), v (con quién se ha hablado), d (cuentas, Roma), c (lo que puedes ofrecer, Roma), s (tres líneas, Tebas), fin}.
 - Llega una carta (o una noticia) al dar los primeros pasos: dos lecciones o un nudo del cordel. La guarda el paisano (Abdi en Tebas). Cinco tramos; el paso de ahora manda en el cuadro de arriba, la brújula y las misiones, y el cordel queda como actividad de al lado.
