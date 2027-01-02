@@ -558,5 +558,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `547_cuevas_de_roma.js` | 299 | CUEVAS (3): LAS VEINTE DE ROMA (01/01) · modo Roma, año 80 |
 | `548_misterios.js` | 44 | LAS ESFERAS MORADAS: LOS MISTERIOS, EN LOS TRES MODOS (v596)  ·  ?mis=0 lo apaga |
 | `549_misterios_grecia_roma.js` | 148 | LAS ESFERAS DE LOS MISTERIOS (2): CUATRO DE ATENAS Y CINCO DE ROMA (v596) |
+| `550_convencer.js` | 167 | EL MEDIDOR DE CONVENCIMIENTO (02/01) · modo Atenas, prueba con tres personajes |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

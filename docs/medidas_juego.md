@@ -68,5 +68,5 @@ Detalles propuestos, por confirmar al construirlo:
 
 1. **Esferas moradas de los misterios en los tres modos: hecho (v596).** Trece nuevas. Sirven también a la medida 12: lo que prometen los misterios es distinto en cada modo.
 2. **Portales de leyenda (los rojos): hecho en Tebas (v597), ocho nuevos.** Atenas y Roma ya tenían más de cuarenta cada una.
-3. Prueba del medidor de convencimiento en Atenas: el sofista, el campesino y el sacerdote.
+3. **Prueba del medidor de convencimiento en Atenas: hecha (v598).** Un sofista y un campesino inventados y la sacerdotisa Teano. Pendiente de que el usuario la pruebe.
 4. Después, las medidas aprobadas: 1, 2, 3, 12 y los medidores.

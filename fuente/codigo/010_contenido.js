@@ -103,7 +103,7 @@ const NPCS=[
  ],
  quiz:{q:'En la técnica de figuras rojas…',a:['las figuras quedan del color de la arcilla y se pinta de negro el fondo','se pintan figuras rojas sobre un fondo blanco','se usa un tinte rojo traído de Persia'],ko:'No. En figuras rojas se reserva el color de la arcilla para las figuras y se pinta el fondo de negro, al revés que en las figuras negras.'}},
 
-{id:'sacerdotisa',name:'Teano',title:'Sacerdotisa de Atenea Polias',glyph:'Θ',look:{chiton:'#f4efe3',himation:'#a3473a',hair:'#3a281c'},
+{id:'sacerdotisa',name:'Teano',title:'Sacerdotisa de Atenea Polias',glyph:'Θ',look:{female:true,chiton:'#f4efe3',himation:'#a3473a',hair:'#3a281c'},
  cat:'Cultura',lesson:'Religión y mujeres en la ciudad',where:'Junto al Erecteion, en la Acrópolis',
  summary:'La sacerdotisa de Atenea Polias, cargo vitalicio de una mujer del linaje de los Eteobútadas, custodia la antigua imagen de madera de la diosa. En las Panateneas se ofrece a Atenea un peplo nuevo. Las mujeres no votan y viven bajo la tutela de un hombre (kýrios), pero tienen papeles esenciales en el culto.',
  intro:'Soy la sacerdotisa de Atenea Polias, protectora de la ciudad. El cargo es de por vida y corresponde siempre a una mujer de la familia de los Eteobútadas. Aquí, en el Erecteion, guardamos la imagen más sagrada de Atenas: una vieja estatua de madera de olivo que, dicen, cayó del cielo.',

@@ -3357,6 +3357,19 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v598 (02/01) — Atenas: el medidor de convencimiento, prueba con tres personajes
+
+- Módulo 550 (`?conv=0` lo quita). Junto al nombre, el porcentaje de convencimiento (número, palabra y barra; raya en el 80). Solo en conversaciones con algo que discutir.
+- Polícares de Quíos, sofista inventado (junto a la Stoa Pintada): que escribir un discurso sirve de algo. Le mueve el ingenio.
+- Filocles de Acarnas, campesino inventado (junto a la Ceca): que entierre habas verdes en el barbecho. Le mueve el ejemplo que se toca.
+- Teano, la sacerdotisa de Atenea Polias que ya existía: que acepte el huso de una lavandera. Le mueve la costumbre y la medida.
+- Cuatro turnos de cuatro respuestas, con el porqué de cada subida o bajada. Empieza en 40. Al azar se gana una de cada cinco veces. Si no cede, hasta mañana.
+- Una mentira por conversación que convence mucho: se puede confesar a tiempo (−18) o callar; al día siguiente la descubre (−45). Convencer no es tener razón.
+- Al día siguiente se nota lo conseguido. Diario: «A quién convences», con lo que mueve y aleja a cada cual.
+- Corregido: Teano se dibujaba como un hombre con barba (le faltaba `female`). Es la única.
+- Prueba nueva: `run.js "?modo=atenas#debug" convencer.js`, también en GitHub (controles de Atenas).
+- Sin traducir. Falta la opinión del usuario antes de extenderlo a más gente o de hacer los de Roma y Tebas.
+
 ## v597 (02/01) — Tebas: ocho portales de leyenda al aire libre
 
 - **`fuente/tebas/550t_leyendas.js`** (`?ley8=0` los quita). Atenas tenía 43 leyendas y Roma unas 46; Tebas, dos (Sokar y Apofis, en cuevas). Ahora, diez. Cada una se juega de una manera que no está en los otros modos: **La leona que no sabe parar** (Mut; derramar cerveza roja), **La isla que se va** (Saww; subir a la loma que brilla), **Tres meses bajo el agua** (Jeni; leer burbujas), **Los tres destinos del príncipe** (Biblos; saltar, apartarse o correr), **El lago de los cuatro babuinos** (tumbas de los nobles; saltar brazos de fuego), **El lago doblado** (Menfis; cruzar bajo el agua que se dobla), **A la sombra de Horemajet** (Guiza; no salir mucho de la sombra), **El que nadie recuerda** (Mentuhotep; solo se acerca si no lo miras).
