@@ -3357,6 +3357,17 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v602 (03/01) — el hilo principal: un gran objetivo por modo (medida 2)
+- **553_hilo_grande.js** (motor, los tres modos), **553b** (Atenas y Roma), **553t** (Tebas). Prefijo `ghi`; `?hilo=0` lo quita. Estado: `state.ghi` {on, f (tramo), v (con quién se ha hablado), d (cuentas, Roma), c (lo que puedes ofrecer, Roma), s (tres líneas, Tebas), fin}.
+- Llega una carta (o una noticia) al dar los primeros pasos: dos lecciones o un nudo del cordel. La guarda el paisano (Abdi en Tebas). Cinco tramos; el paso de ahora manda en el cuadro de arriba, la brújula y las misiones, y el cordel queda como actividad de al lado.
+- **Atenas, «Qué le digo a mi ciudad»**: tu ciudad vota qué hacer con la paz del Rey y quiere voces, no opiniones. Una sola pregunta a cada persona (dos en Atenas, tres de cinco fuera), leer el papel con Tiribazo y convencer a dos de tres enviados, cada uno con su medidor. Tres propuestas, ninguna mala. Si fallas, se reabren las preguntas.
+- **Roma, «La tabla que ardió»**: rehacer el bronce de tu ciudad. Hace falta un texto, un testigo y quien lo lleve; cada contacto da algo y necesita algo que tiene otro. Al final, «¿quién responde por ti?»: quien te debe o a quien debes; quien está en paz contigo no viene.
+- **Tebas, «Que alguien lo diga»**: aprender a escribir la ofrenda (Najt), devolver un nombre (Jaemuaset), ver quién falta (Merire) y poner tu piedra en Abidos con tres líneas que han de ser verdad en tu partida. Es distinta de la piedra pequeña de Panejsy.
+- Los tres acaban igual a propósito (medida 12): un objeto en el mundo con tu nombre, por tres razones distintas. Abre el regreso y sale en los epílogos.
+- **No cierra nada que estuviera abierto**: «desbloquear» es que el tramo te paga el viaje y alguien te espera allí.
+- Prueba: `hilo.js` (Atenas y Roma) y `tebas.js hilo`; van en GitHub. Sin traducir.
+- **Siguiente (pedido por el usuario el 03/01):** preparar por adelantado el mapa del destino que marque el hilo (no todos: llenaría la memoria), poner la acuarela como modo de inicio con el dibujo normal en los ajustes, y repasar los modelos por tandas para ese estilo.
+
 ## v601 (03/01) — los cabos sueltos: cuevas, confines, esferas y personajes, unidos (medida 1)
 - **552_cabos.js** (motor, los tres modos), **552b** (Atenas y Roma), **552t** (Tebas). Prefijo `cab`; `?cabos=0` lo quita. Estado: `state.cabos` {op, fin, sg, todo}. Lo encontrado no se guarda aquí: se lee de `state.cva.ob` y de los sueños, así que cuenta lo que ya se hubiera visto.
 - Alguien tiene una pregunta («¿Hay algo que no sepas?»). Tres cosas repartidas ayudan a contestarla; cada una señala la siguiente. Al volver hay tres respuestas: dos valen, con finales distintos, y la tercera la desmiente algo que has visto. Después te manda a otra persona.

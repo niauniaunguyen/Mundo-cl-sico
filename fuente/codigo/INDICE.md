@@ -562,5 +562,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `551_favores_roma.js` | 117 | LA BALANZA DE FAVORES (03/01) · modo Roma, prueba con tres personajes |
 | `552_cabos.js` | 74 | LOS CABOS SUELTOS (03/01) · medida 1: unir lo que ya existe · los tres modos |
 | `552b_cabos_grecia_roma.js` | 109 | LOS CABOS DE ATENAS Y ROMA (03/01): ocho preguntas (motor en 552) |
+| `553_hilo_grande.js` | 66 | EL HILO GRANDE (03/01) · medida 2: un gran objetivo por modo · los tres modos |
+| `553b_hilo_grecia_roma.js` | 146 | EL HILO GRANDE: ATENAS Y ROMA (03/01). El motor está en 553 |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

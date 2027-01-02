@@ -66,6 +66,9 @@ jobs:
       # los cabos sueltos (552): personas, cuevas, confines y esferas unidos
       - if: matrix.grupo == 'controles' && !cancelled()
         run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/cabos.js
+      # el hilo grande (553): de la carta a la piedra
+      - if: matrix.grupo == 'controles' && !cancelled()
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/hilo.js
       # teclado, partidas que no se pierden y reinicio de la gráfica
       - if: matrix.grupo == 'controles'
         run: node herramientas/pruebas/teclado.js "$M"

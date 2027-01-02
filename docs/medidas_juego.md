@@ -1,6 +1,6 @@
 # Medidas para un juego más completo y mejor pensado
 
-Lista abierta el 2/01. Estado: **aprobada** = se hará cuando se cierre la lista · **idea** = propuesta, sin decidir. Aplicada: la 1 (v601).
+Lista abierta el 2/01. Estado: **aprobada** = se hará cuando se cierre la lista · **idea** = propuesta, sin decidir. Aplicadas: la 1 (v601) y la 2 (v602).
 
 ## Aprobadas
 
@@ -12,6 +12,7 @@ Lista abierta el 2/01. Estado: **aprobada** = se hará cuando se cierre la lista
    - Ya hay: los encargos de casa, las cartas y el final que usa lo que traes (494); en Roma, las tablas quemadas (506).
    - Falta: que el hilo guíe la exploración y abra zonas.
    - Por decidir: si «desbloquear» cierra zonas que hoy están abiertas. No tocar el modo Historia, cuyo rediseño está aplazado.
+   **Hecha (v602, 553):** Atenas «Qué le digo a mi ciudad», Roma «La tabla que ardió», Tebas «Que alguien lo diga». Decidido por defecto: no se cierra ninguna zona ya abierta; cada tramo paga el viaje al siguiente. Pendiente de que el usuario lo pruebe.
 3. **Que lo aprendido sirva.** Estelas, fuentes y sueños como herramienta para resolver acertijos y decidir, no solo como lectura.
    - Ya hay: decisiones que piden haber leído una estela (`decRun`), búsquedas con el texto antiguo (433), pequeños misterios (325).
    - Falta: que sea lo normal en todo el juego y no algo de unos pocos sitios.

@@ -2,7 +2,7 @@
 
 Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dirección del juego (por ejemplo `atenas.html?modo=atenas&fl=0`). Los marcados con **nuevo** también se apagan todos a la vez con `?nuevo=0`, que deja el juego como antes de las optimizaciones de diciembre: es la primera prueba cuando algo se ve mal (así se localizaron las manchas negras de las colinas el 16/12).
 
-## Interruptores (198)
+## Interruptores (199)
 
 | Interruptor | Con ?nuevo=0 | Módulo | Qué es |
 |---|---|---|---|
@@ -204,6 +204,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?conv=0` | sí | `550_convencer.js:7` | EL MEDIDOR DE CONVENCIMIENTO (02/01) · modo Atenas, prueba con tres personajes |
 | `?fav=0` | sí | `551_favores_roma.js:8` | LA BALANZA DE FAVORES (03/01) · modo Roma, prueba con tres personajes |
 | `?cabos=0` | sí | `552_cabos.js:9` | LOS CABOS SUELTOS (03/01) · medida 1: unir lo que ya existe · los tres modos |
+| `?hilo=0` | sí | `553_hilo_grande.js:10` | EL HILO GRANDE (03/01) · medida 2: un gran objetivo por modo · los tres modos |
 
 ## Funciones con más envolturas
 
@@ -237,9 +238,9 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 | `startGame` | 7 | 219_prueba_de_rendimiento.js, 227_vuelo_de_entrada.js, 491_interfaz_que_se_descubre.js, 511_partida_segura.js, 516_dos_ritmos_y_accion.js, 529_la_llegada.js, 545b_confines.js |
 | `legStart` | 7 | 237_diomedes.js, 240_minotauro_y_portales.js, 253_desbloqueos_heroe.js, 254_catabasis.js, 280_leyendas_2.js, 290_talos_hefesto.js, 545_cuevas.js |
 | `pdData` | 6 | 166_repaso.js, 169_curriculo.js, 180_aula_y_grupo.js, 343_jugabilidad_11.js, 428_clase_docente.js, 510_episodio_50_minutos.js |
+| `updateStats` | 6 | 199_moneda_en_pantalla.js, 229_jugabilidad_4.js, 276_metas.js, 530_el_cordel.js, 552_cabos.js, 553_hilo_grande.js |
 | `int2Enter` | 6 | 210_mas_leyendas.js, 240_minotauro_y_portales.js, 253_desbloqueos_heroe.js, 254_catabasis.js, 336_umbrales.js, 545_cuevas.js |
 | `jmDlg` | 6 | 335_dialogos_vivos.js, 520_mejoras.js, 521_por_la_ciudad.js, 538_carteles_de_sucesos.js, 550_convencer.js, 551_favores_roma.js |
-| `toast` | 5 | 128_gestos.js, 173_arreglos_video.js, 200_el_mensajero.js, 226_momentos.js, 529_la_llegada.js |
-| `chunked` | 5 | 155_vegetacion.js, 182_relieves_y_detalle.js, 183_ropa_y_figura.js, 215_arboles_polyhaven.js |
+| `fxJournal` | 6 | 545b_confines.js, 548_misterios.js, 550_convencer.js, 551_favores_roma.js, 552_cabos.js, 553_hilo_grande.js |
 
-Total: 1129 envolturas sobre 548 funciones.
+Total: 1137 envolturas sobre 549 funciones.
