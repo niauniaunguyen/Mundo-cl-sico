@@ -24,3 +24,26 @@ Lista abierta el 2/01. Estado: **aprobada** = se hará cuando se cierre la lista
 8. **Dificultad que crece.** Los primeros misterios dan la pista; los últimos piden cruzar dos fuentes que se contradicen.
 9. **Los objetos como llaves.** La lámpara, la cuerda o el odre abren caminos en cuevas y confines.
 10. **Un final que cruce las tres épocas.** Lo que dejas en Tebas se encuentra en Atenas y se lee en Roma, ampliando el vaso del pintor (433).
+11. **Consecuencias y memoria del mundo.** Que los personajes recuerden lo que hiciste y que tus decisiones cambien cosas: una fiesta, un precio, quién te ayuda. Va junto con la 6.
+    - Ya hay: rumores y votos que se recuerdan (170), treinta personajes con memoria (507).
+12. **Contraste entre modos.** Viajes o misiones que crucen Grecia, Roma y Tebas, para comparar cómo ve cada cultura el mismo mito o la misma idea. Ver «El contraste», abajo. Va junto con la 10.
+13. **Un diario de aprendizaje.** Lo descubierto, con su fuente, y pequeños retos de repaso; útil para clase.
+    - Ya hay: el diario, el repaso espaciado (166) y el informe docente (428). Falta unirlos.
+14. **Ritmo y sorpresa.** Eventos raros (eclipses, oráculos, visitas ilustres) que premien volver a lugares conocidos.
+    - Ya hay: oráculos (327) y sucesos con cartel. Falta que haya algunos muy raros y ligados a un lugar.
+
+## El contraste entre los tres modos (medida 12, en conversación)
+
+Problema que señala el usuario: los tres modos no pueden ser lo mismo con otra ropa. Tiene que quedar muy claro en qué se distinguen.
+
+Propuesta, sin decidir: cada modo gira en torno a una pregunta distinta y se juega con un verbo distinto.
+
+| | Atenas, 386 a.C. | Roma, 80 d.C. | Tebas, hacia 1250 a.C. |
+|---|---|---|---|
+| Pregunta | ¿Qué es verdad y quién decide? | ¿A quién conoces y qué le debes? | ¿Cómo se mantiene el orden del mundo? |
+| Se avanza | convenciendo | con favores y relaciones | entendiendo y cumpliendo |
+| Quién eres | alguien de fuera que quiere ser escuchado | alguien de fuera que busca quien le proteja | alguien de fuera que no sabe la lengua |
+| Ritmo del día | la conversación | la jornada romana, hora a hora | el Nilo, las fiestas y los días buenos y malos |
+| Al final | qué piensas | quién responde por ti | qué nombre queda |
+
+Lo que hoy es igual en Atenas y en Roma: las mismas cinco cualidades con otro nombre (Areté/Virtus, 048), los mismos diez pasos de extranjero a ciudadano (083) y la misma forma de las misiones (303). Tebas ya va por su cuenta: trueque sin moneda (295t), la lengua que se aprende (319t), días buenos y malos.
