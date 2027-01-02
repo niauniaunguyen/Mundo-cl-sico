@@ -32,6 +32,6 @@ copiar: personPose personKnees personShort SIT_STONES sitStone sitLow
 copiar: hbCSS hbRender hbSelect heldUpdate heldHand usz usoErr usoLuz usoCol usoTexHaz USO_IC usoTexIc usoLuzNueva usoLuces usoPon usoTexN usoP usoFxTick usoMano usoFx usoHuesos usoGira usoDedos usoBrazo usoGesto usoSopla usoLibre usoCuenta usoCopia usoMiran usoDo usoCSS usoBoton mtBeacon
 copiar: abrz abrW abrSeg abrFuera abrRnd abrCaja abrFunde abrMuro abrRecinto abrPeana abrLlama abrMonta abrBrasero abrSubida abrPiedra abrHecho abrLanza abrSube abrSbTick abrEmpuja ABR_BR abrSitios abrTick
 # ---- las cuevas (545): las puertas de 204, el umbral (336) y las leyendas (208, 210), sin sus habitaciones griegas y romanas; lo propio, en 544t
-336 545 548
+336 545 548 552
 copiar: INT2 int2Col int2AuraTex int2Aura int2Door int2Key int2Base int2Dlg int2Fade int2Enter int2Leave int2z int2Tick
 copiar: LEY LEY_RED leyHalo leyz leyOrb leySfx leyHud leyReset LEY_SH legIn legZ legArena legRocks legShot legBlock legShieldHud legSfx legHurt legTick

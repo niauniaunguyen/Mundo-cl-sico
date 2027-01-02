@@ -1,12 +1,13 @@
 # Medidas para un juego más completo y mejor pensado
 
-Lista abierta el 2/01. Estado: **aprobada** = se hará cuando se cierre la lista · **idea** = propuesta, sin decidir. Aún no se ha aplicado ninguna.
+Lista abierta el 2/01. Estado: **aprobada** = se hará cuando se cierre la lista · **idea** = propuesta, sin decidir. Aplicada: la 1 (v601).
 
 ## Aprobadas
 
 1. **Unir lo que ya existe.** Cuevas, portales de leyenda, esferas de sueño y personajes con misiones son hoy piezas sueltas. Conectarlas: que las misiones de Prepirrón y de otros personajes lleven a cuevas concretas y a los mapas de los confines.
    - Ya hay: los guías de los confines (545b), las cinco misiones de Prepirrón (544), treinta personajes con memoria (507).
    - Falta: que unas lleven a otras.
+   - **Hecha (v601): los cabos sueltos.** Cuatro preguntas por modo; cada una ata a una persona con cuevas, confines y esferas, y quien queda contento manda a ver a la siguiente. Se empieza por la persona o por la cueva. Si gusta, se añaden más: son datos (552b y 552t).
 2. **Un hilo principal por modo.** Un gran objetivo, como el propio nóstos, que dé sentido a explorar y desbloquee zonas poco a poco.
    - Ya hay: los encargos de casa, las cartas y el final que usa lo que traes (494); en Roma, las tablas quemadas (506).
    - Falta: que el hilo guíe la exploración y abra zonas.

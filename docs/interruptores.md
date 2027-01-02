@@ -2,7 +2,7 @@
 
 Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dirección del juego (por ejemplo `atenas.html?modo=atenas&fl=0`). Los marcados con **nuevo** también se apagan todos a la vez con `?nuevo=0`, que deja el juego como antes de las optimizaciones de diciembre: es la primera prueba cuando algo se ve mal (así se localizaron las manchas negras de las colinas el 16/12).
 
-## Interruptores (197)
+## Interruptores (198)
 
 | Interruptor | Con ?nuevo=0 | Módulo | Qué es |
 |---|---|---|---|
@@ -203,6 +203,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?mis=0` |  | `548_misterios.js:10` | LAS ESFERAS MORADAS: LOS MISTERIOS, EN LOS TRES MODOS (v596)  ·  ?mis=0 lo apaga |
 | `?conv=0` | sí | `550_convencer.js:7` | EL MEDIDOR DE CONVENCIMIENTO (02/01) · modo Atenas, prueba con tres personajes |
 | `?fav=0` | sí | `551_favores_roma.js:8` | LA BALANZA DE FAVORES (03/01) · modo Roma, prueba con tres personajes |
+| `?cabos=0` | sí | `552_cabos.js:9` | LOS CABOS SUELTOS (03/01) · medida 1: unir lo que ya existe · los tres modos |
 
 ## Funciones con más envolturas
 
@@ -241,4 +242,4 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 | `toast` | 5 | 128_gestos.js, 173_arreglos_video.js, 200_el_mensajero.js, 226_momentos.js, 529_la_llegada.js |
 | `chunked` | 5 | 155_vegetacion.js, 182_relieves_y_detalle.js, 183_ropa_y_figura.js, 215_arboles_polyhaven.js |
 
-Total: 1123 envolturas sobre 546 funciones.
+Total: 1129 envolturas sobre 548 funciones.

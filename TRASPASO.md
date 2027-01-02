@@ -3357,6 +3357,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v601 (03/01) — los cabos sueltos: cuevas, confines, esferas y personajes, unidos (medida 1)
+- **552_cabos.js** (motor, los tres modos), **552b** (Atenas y Roma), **552t** (Tebas). Prefijo `cab`; `?cabos=0` lo quita. Estado: `state.cabos` {op, fin, sg, todo}. Lo encontrado no se guarda aquí: se lee de `state.cva.ob` y de los sueños, así que cuenta lo que ya se hubiera visto.
+- Alguien tiene una pregunta («¿Hay algo que no sepas?»). Tres cosas repartidas ayudan a contestarla; cada una señala la siguiente. Al volver hay tres respuestas: dos valen, con finales distintos, y la tercera la desmiente algo que has visto. Después te manda a otra persona.
+- Atenas: Prepirrón → Hegeso → Cefisodoro → Filoxeno (en Siracusa). Roma: Frontino → Hermeros → Valerio Flaco → Sarapión. Tebas: Abdi → Minmose → Userhat → Sennu. Filoxeno y Valerio Flaco preguntan casi lo mismo, a propósito (medida 12).
+- También al revés: al encontrar una de esas cosas, la propia cueva dice a quién le importa. Sale en el Diario (Forastero), en las misiones, arriba y en la brújula si está en la misma región. Con Hermeros sube el trato de la balanza de favores.
+- **Arreglo:** en Roma, las cuevas de Caco, los Escipiones y la Cloaca no tenían boca desde la v593 (buscaban lugares que no existen): no se podía entrar. Ahora tienen sitio fijo (pie del Aventino, pasada la Porta Capena y junto a la Curia). La prueba mira que todas las cuevas tengan boca.
+- Prueba: `cabos.js` (Atenas y Roma) y `tebas.js cabos`; las dos van en GitHub. Sin traducir.
+
 ## v600 (02/01) — Tebas: la maat del barrio, tercer medidor
 
 - Módulo `fuente/tebas/551t_maat.js` (`?maat=0` lo quita; prefijo `mtb`/`MTB`, estado en `state.maat`). No mide a una persona: mide si el barrio se sostiene (0-100; «torcido», «cojea», «se sostiene», «en su sitio» desde 75).
