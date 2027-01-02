@@ -51,6 +51,9 @@ jobs:
         run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/humo_atenas.js
       - if: matrix.grupo == 'mundo' && !cancelled()
         run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/objetos.js
+      # los confines (545b): ir con cada guía, llegar andando a todo, la boca de la cueva, la gente, volver y la partida guardada allí
+      - if: matrix.grupo == 'controles'
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/confines.js
       # teclado, partidas que no se pierden y reinicio de la gráfica
       - if: matrix.grupo == 'controles'
         run: node herramientas/pruebas/teclado.js "$M"

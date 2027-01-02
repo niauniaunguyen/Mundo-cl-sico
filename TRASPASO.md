@@ -3355,6 +3355,19 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v595 (02/01) — Los confines de Grecia y Roma: siete mapas para que cada cueva esté en su sitio
+- **Siete mapas** (`545b_confines.js`, prefijo `cfn`, `?cfn=0` los quita), a los que se va con un guía que espera en un mapa de siempre:
+  · Atenas: el Himeto sobre Vari (Sosicles, en el Laurión), la costa de los Cíclopes al pie del Etna (Lamisco, en Siracusa), el Pelión (Nicesípola, en Larisa).
+  · Roma: Espelunca/Sperlonga (Tique, en Neápolis), el lago Fucino (Petila, en Saepinum), el valle del Tanagro/Pertosa (Trebio, en Paestum), Calpe (Himilcón, en Gades).
+  Cada uno: 3-4 lugares con fuentes, gente con la que hablar, un objeto con dos salidas, su boca de cueva al pie de la pared y el viaje de vuelta. Diario: «Los confines».
+- **Regiones perezosas**: no están en `ISLANDS` al cargar. `cfnPon0` las añade al final la primera vez que se viaja (red propia `cfn`), y `cfnMonta` levanta cada una al llegar (0,14-0,23 s aquí). La carga, las listas de viajes y las huellas no cambian. `state.cfn.b` guarda el puesto en que empezaban; `startGame` las levanta antes de recolocar una partida guardada allí.
+- Cuevas de 546/547 con `...cfnBoca('cn_…')`: vari, polifemo, quiron, sperlonga, fucino, pertosa, estrecho. Ya no se entra a ellas desde los mapas vecinos.
+- `cfnPared`: las paredes que dan la espalda al sol reciben luz rebotada (salían negras). Solo en estos mapas.
+- **Arreglo antiguo** (533): al pasar al modo ligero a media partida, el mapa de manchas del suelo se dibujaba a la mitad en una esquina del lienzo grande: sombras de muros en sitios sin muros. Ahora el lienzo cambia de tamaño. Y no hay rocas sueltas en paredes de más de 48°.
+- Pruebas: `herramientas/pruebas/confines.js` (los dos modos; también en GitHub, grupo «controles»). `objetos.js` da una segunda vuelta a lo que no contesta: en v594 falló «El estanque de las ostras» porque algo cerró el aviso entre verlo y pulsar la E.
+- Sin comprobar: el mini-PC; las citas marcadas «de memoria». Visto de lejos en el navegador sin gráfica: rayas entre agua y tierra al mirar desde 150 m de alto en modo ligero, también en Neápolis (no es de esta versión).
+- Del juego y no de la historia: los nombres y charlas de la gente, el secadero de Calpe, la altura del peñón (la mitad), la distancia de Vari al mar, el sitio exacto de la lava del 396 a.C., el hito de Polla más cerca de la cueva.
+
 ## v594 (02/01) — Los confines de Tebas: seis mapas para que las cuevas estén en su sitio
 Seis cuevas salían desde una ciudad vecina porque su lugar no tenía mapa. Ahora lo tiene cada una (`fuente/tebas/322t_confines.js`, prefijo `cf`, objeto `CF`):
 - **tb_cuchillo** (gruta de Pajet y tumbas de los gobernadores, Beni Hasan), **tb_sinai** (Serabit: meseta, templo de Hathor y pozos de turquesa), **tb_saww** (Uadi Gauasis: laguna, mar Rojo y altares de anclas), **tb_jeni** (Silsila: Nilo estrecho, Horemheb, capillas del Nilo y canteras en las dos orillas, con barqueros), **tb_afqa** (circo de roca, río que sale de la montaña y salto de agua) y **tb_sura** (Uadi Sura: lago seco, tinajas y la pared).

@@ -541,7 +541,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `530_el_cordel.js` | 89 | EL CORDEL DE DOCE NUDOS (v552; análisis del 30/12, medidas 2 y 3)  ·  ?cor=0 lo apaga |
 | `531_hombros_y_calles.js` | 75 | LA IMAGEN DE CERCA (v554; análisis del 30/12, medida 5)  ·  ?img5=0 lo apaga |
 | `532_prueba_con_gente.js` | 35 | PRUEBA CON GENTE (v554; análisis del 30/12, medida 4)  ·  solo con ?prueba=1 |
-| `533_imagen_pareja.js` | 113 | LA IMAGEN PAREJA (v555; las ocho propuestas de «la imagen es irregular»)  ·  ?img6=0 lo apaga |
+| `533_imagen_pareja.js` | 114 | LA IMAGEN PAREJA (v555; las ocho propuestas de «la imagen es irregular»)  ·  ?img6=0 lo apaga |
 | `534_lo_diminuto.js` | 34 | (v570) LO DIMINUTO, SOLO DE CERCA · ANIMALES DE UNA PIEZA |
 | `535_vigilante.js` | 10 | (inicio del código) |
 | `536_figuras_sencillas.js` | 179 | FIGURAS SENCILLAS PARA LA ACUARELA (31/12) |
@@ -553,6 +553,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `543_trabajos_del_campo.js` | 29 | (inicio del código) |
 | `544_prepirron.js` | 166 | PREPIRRÓN, EL QUE VOLVIÓ DE LA INDIA (01/01) · modo Atenas |
 | `545_cuevas.js` | 400 | CUEVAS (1): EL MOTOR (01/01) · los tres modos |
+| `545b_confines.js` | 278 | LOS CONFINES DE GRECIA Y ROMA (02/01): siete mapas para que cada cueva esté en su sitio |
 | `546_cuevas_de_grecia.js` | 331 | CUEVAS (2): LAS VEINTE DE GRECIA (01/01) · modo Atenas, 386 a.C. |
 | `547_cuevas_de_roma.js` | 299 | CUEVAS (3): LAS VEINTE DE ROMA (01/01) · modo Roma, año 80 |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
