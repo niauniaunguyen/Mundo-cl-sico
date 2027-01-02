@@ -525,7 +525,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `512_creditos.js` | 9 | CRÉDITOS Y LICENCIAS (27/12) |
 | `513_tebas_candado.js` | 20 | TEBAS, LA TERCERA ÉPOCA: SU TARJETA Y SU CANDADO |
 | `514_sendero_del_licabeto.js` | 266 | EL SENDERO DEL LICABETO (v538): UN CAMINO PARA CORRER, SALTAR Y ESQUIVAR |
-| `515_acuarela.js` | 170 | ESTILO DE DIBUJO (29/12): CUADERNO EN ACUARELA CON CONTORNO FIRME |
+| `515_acuarela.js` | 172 | ESTILO DE DIBUJO (29/12): CUADERNO EN ACUARELA CON CONTORNO FIRME |
 | `516_dos_ritmos_y_accion.js` | 94 | DOS RITMOS Y LA BASE DE LA ACCIÓN (v541; propuesta 14 de diversión) |
 | `517_encuentros_en_marcha.js` | 131 | ENCUENTROS EN MARCHA (v541; propuesta 3 de diversión) |
 | `518_ritmo_y_retos.js` | 112 | CORRER CON RITMO Y RETOS CON MEDALLA (v541; propuestas 1, 4 y 12 de diversión) |
@@ -564,6 +564,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `552b_cabos_grecia_roma.js` | 109 | LOS CABOS DE ATENAS Y ROMA (03/01): ocho preguntas (motor en 552) |
 | `553_hilo_grande.js` | 66 | EL HILO GRANDE (03/01) · medida 2: un gran objetivo por modo · los tres modos |
 | `553b_hilo_grecia_roma.js` | 146 | EL HILO GRANDE: ATENAS Y ROMA (03/01). El motor está en 553 |
-| `554_letras_en_acuarela.js` | 20 | LAS INSCRIPCIONES EN ACUARELA (03/01, v604) |
+| `554_letras_en_acuarela.js` | 22 | LAS INSCRIPCIONES EN ACUARELA (03/01, v604) |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

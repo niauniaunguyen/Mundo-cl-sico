@@ -63,7 +63,7 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     'uniform sampler2D tC,tK,tD,tN,tI;uniform vec2 px,R,NF;uniform vec3 cP,cF,cX,cY;uniform float no,e,ga,du;varying vec2 v;',EAQ_G,
     // con poca luz (amanecer, atardecer, lluvia) el pintor no oscurece el papel: aclara los tonos y cambia los colores
     'vec3 G(vec3 c,float g){float q=L(c);return min(vec3(1.),c*(1.-pow(1.-min(q,.99),g))/max(q,.003));}',
-    'float S(float a,float b,float x){return 1.-smoothstep(a,b,x);}',
+    'vec3 RY(vec2 q){return cF+(q.x*2.-1.)*cX+(q.y*2.-1.)*cY;}float S(float a,float b,float x){return 1.-smoothstep(a,b,x);}',
     'void main(){vec2 s=v*R/e;',   // e: píxeles por punto de 900 de alto; el papel mide lo mismo en cualquier pantalla
     ' vec3 D=cF+(v.x*2.-1.)*cX+(v.y*2.-1.)*cY,r=normalize(D);float a1=atan(r.z,r.x)*.15915494,a2=fract(a1);vec2 sp=vec2(fwidth(a1)<=fwidth(a2)+1e-5?a1:a2,asin(clamp(r.y,-1.,1.))*.15915494);',
     ' vec4 nj=texture2D(tN,sp*12.);vec2 u=v+(nj.ba-.5)*2.6*e/R;float dp=texture2D(tD,u).x,c=iz(u),z=1./c;bool sky=dp>.9999995;vec3 P=cP+D*z;',
@@ -86,16 +86,18 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     '  float dn=.15+.09*S(.82,.89,l2)*(1.-no)+.16*S(.61,.68,l2)+.18*S(.39,.46,l2)+.17*S(.16,.24,l2);',
     // y charcos de aguada que secaron con borde: el suelo y las paredes lisas dejan de ser un plano vacío
     '  {float q1=abs(m1-.03),q3=abs(m3-.05);dn+=(1.-.75*far)*(.09*smoothstep(.015,.04,m1)+.07*smoothstep(-.10,-.14,m1)+.07*smoothstep(.04,.07,m3)*(1.-smoothstep(30.,90.,z))+.08*S(.0,.022,q1)*(1.-smoothstep(50.,160.,z))+.055*S(.0,.02,q3)*(1.-smoothstep(20.,60.,z)));}',
-    '  vec3 ink=mix(hu*mix(vec3(1.),vec3(1.04,.90,.88),du*.7),mix(vec3(.42,.42,.60),vec3(.50,.38,.58),du),(.40+.16*S(.04,.26,l2)*(1.-no))*S(.10,.60,l2));ink=mix(ink,vec3(.52,.54,.62),(1.-no)*S(.03,.16,mx-min(k.r,min(k.g,k.b)))*S(.45,.86,l2)*.8);',   // la sombra es azul y violeta, no negra
-    '  dn+=clamp((L(k0)-L(h)-.010)*2.7,0.,.30)*(1.-smoothstep(25.,120.,z))+.26*m1*(1.-.6*far)+.16*m2+(.10*In.g+.30*In.b)*(1.-.6*far);',
+    '  float oc=0.;if(z<260.){vec2 o1=vec2(13.,0.)*e/R,o2=vec2(8.,8.)*e/R,o3=vec2(8.,-8.)*e/R;oc=(smoothstep(.03,.40,(iz(u+o1)+iz(u-o1)-2.*c)/c)*.4+smoothstep(.03,.40,(iz(u+o2)+iz(u-o2)-2.*c)/c)*.3+smoothstep(.03,.40,(iz(u+o3)+iz(u-o3)-2.*c)/c)*.3)*(1.-smoothstep(120.,260.,z));}',
+    '  float cla=smoothstep(.55,.80,l2)*(1.-no),lr=L(texture2D(tK,u).rgb);dn+=cla*(.13*S(.58,.84,lr)+.30*oc)+(1.-cla)*.10*oc;',
+    '  vec3 ink=mix(hu*mix(vec3(1.),vec3(1.04,.90,.88),du*.7),mix(vec3(.42,.42,.60),vec3(.50,.38,.58),du),(.40+.16*S(.04,.26,l2)*(1.-no))*S(.10,.60,l2));ink=mix(ink,vec3(.52,.54,.62),(1.-no)*S(.03,.16,mx-min(k.r,min(k.g,k.b)))*S(.45,.86,l2)*.8);if(cla>.01){vec2 c0=(floor(v/px)+.5)*px,c1=c0+vec2(2.*px.x,0.),c2=c0+vec2(0.,2.*px.y);vec3 p0=RY(c0)/iz(c0),nn=cross(RY(c1)/iz(c1)-p0,RY(c2)/iz(c2)-p0);float su=smoothstep(.84,.96,abs(nn.y)/max(length(nn),1e-9))*(1.-smoothstep(90.,240.,z))*step(.6,length(p0));ink=mix(ink,hu*vec3(.84,.79,.76),cla*.8);ink=mix(ink,hu*vec3(.90,.76,.56),cla*su*.9);dn+=cla*su*.20;ink=mix(ink,vec3(.56,.53,.60),.6*oc*cla);}',   // la sombra es azul y violeta, no negra
+    '  float jt=clamp((L(k0)-L(h)-.010)*mix(2.7,4.2,cla),0.,mix(.34,.27,cla))*(1.-smoothstep(40.,160.,z));ink=mix(ink,vec3(.56,.47,.41),clamp(jt*4.,0.,.7)*cla);dn+=jt+.26*m1*(1.-.6*far)+.16*m2+(.10*In.g+.30*In.b)*(1.-.6*far);',
     '  dn=min(max(dn,.24*far),mix(mix(.84,.80,no),.52,smoothstep(40.,420.,z)))+far*(1.-no)*clamp((.80-l)*.7,0.,.16);ink=mix(ink,mix(vec3(.46,.58,.74),vec3(.30,.36,.56),no),far*.46);',
     '  dn*=1.-.26*(g2-.5)*(1.+dn);o=pp*mix(vec3(1.),ink,clamp(dn*1.16,0.,1.));o*=1.-.30*(1.-.6*no)*S(.03,.18,l2)*(1.-smoothstep(15.,220.,z))-.10*dn*g;o+=wl*vec3(.10,.05,.0)*(1.-dn);}',
     // la tinta: sepia, con presión que varía, más clara cuanto más lejos
-    ' float t=smoothstep(.20,.64,In.r)*(.72+.42*texture2D(tN,sp*5.+.37).r)*mix(.96,.45,smoothstep(15.,300.,z));if(!sky)t=max(t,smoothstep(.45,1.,In.g)*.26*(1.-smoothstep(8.,40.,z)));',
+    ' float t=smoothstep(.20,.64,In.r)*(.72+.42*texture2D(tN,sp*5.+.37).r)*mix(mix(.96,.60,smoothstep(10.,70.,z)),.40,smoothstep(70.,300.,z));float ve=sky?0.:smoothstep(.02,.14,hu.g-max(hu.r*.97,hu.b))*(1.-no);t*=1.-.45*ve;if(!sky)t=max(t,smoothstep(.45,1.,In.g)*.26*(1.-smoothstep(8.,40.,z)));',
     // donde todo es borde (matas, hierba, juncos) la tinta se apelmazaba en un erizo negro: ahí, medio trazo
-    ' {vec2 f1=5.*e/R,f2=vec2(f1.x,-f1.y);t*=1.-.72*smoothstep(.10,.42,min(min(texture2D(tI,u+f1).r,texture2D(tI,u-f1).r),min(texture2D(tI,u+f2).r,texture2D(tI,u-f2).r)));}',
+    ' {vec2 f1=5.*e/R,f2=vec2(f1.x,-f1.y);vec4 f4=vec4(texture2D(tI,u+f1).r,texture2D(tI,u-f1).r,texture2D(tI,u+f2).r,texture2D(tI,u-f2).r);t*=(1.-.72*smoothstep(.10,.42,min(min(f4.x,f4.y),min(f4.z,f4.w))))*(1.-.62*smoothstep(.22,.55,dot(f4,vec4(.25))));}',
     '  if(sky)t=max(t,(1.-no)*smoothstep(.12,.40,L(k0)-L(h)));',   // los letreros y señales que no dejan profundidad (el «!» de un encargo), también a tinta
-    ' o=mix(o,mix(vec3(.20,.135,.105),vec3(.07,.075,.14),no),clamp(t,0.,.94));',
+    ' o=mix(o,mix(mix(vec3(.20,.135,.105),hu*vec3(.34,.36,.30),ve*.8),vec3(.07,.075,.14),no),clamp(t,0.,.94));',
     // las letras (554): su superficie llega con el canal alfa a 0,25. Se comparan con el color de su alrededor y se repasan a pincel:
     // las oscuras, con su propio color cargado de tinta; las claras (dorado o blanco sobre piedra oscura), dejando el papel
     ' float ta=texture2D(tC,v).a;if(!sky&&ta<.46&&z<48.){vec2 f=mix(4.5,3.,smoothstep(6.,20.,z))*px,f2=vec2(f.x,-f.y);vec3 q=G(.25*(texture2D(tK,v+f)+texture2D(tK,v-f)+texture2D(tK,v+f2)+texture2D(tK,v-f2)).rgb,gn)+nb;',

@@ -13,7 +13,9 @@ function ltaPaso(ms){const t=performance.now(),P=LTA.p;if(!P.length){LTA.n++;P.p
 // la piel de musas y dioses (005, glowSkin) brilla con luz propia y en acuarela se quedaba en papel blanco, sin cara: ahí brillan poco ella y el halo
 function ltaPiel(){const v=EAQ.on?0.14:1;for(const k in glowCache)if(glowCache[k].emissiveIntensity!==v)glowCache[k].emissiveIntensity=v;
   const q=EAQ.on?0.22:1;for(const m of HALOS)if(m.userData.q!==q){m.userData.q=q;m.color.copy(m.userData.halo).multiplyScalar(q);}}
-function ltaPone(){ltaPiel();const s=LTA.on&&EAQ.on;if(s===LTA.ac)return;LTA.ac=s;for(const m of LTA.L)m.opacity=s?LTA.A:1;}
+// las motas de polvo de 342 van pegadas a la cámara: sobre papel eran puntos negros flotando
+function ltaMotas(){const m=typeof G10!=='undefined'&&G10.mot;if(m)m.layers.mask=EAQ.on?0:1;}
+function ltaPone(){ltaPiel();ltaMotas();const s=LTA.on&&EAQ.on;if(s===LTA.ac)return;LTA.ac=s;for(const m of LTA.L)m.opacity=s?LTA.A:1;}
 if(LTA.on){const a=scene.add;scene.add=function(){for(const o of arguments)if(o)LTA.q.push(o);return a.apply(this,arguments);};
   const f=eaqPon;eaqPon=function(){const r=f.apply(this,arguments);ltaPone();return r;};const e=eaqErr;eaqErr=function(){const r=e.apply(this,arguments);ltaPone();return r;};
   setInterval(()=>{if(!state||document.hidden||!EAQ.on)return;ltaPone();ltaPaso(LTA.n<2?2:0.6);},120);}

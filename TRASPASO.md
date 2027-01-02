@@ -3357,6 +3357,16 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v605 (03/01) — repaso de modelos en acuarela, tanda 2: mármol, suelo, gente de lejos y matas
+Lo que fallaba no eran los modelos sino el pase final (515): todo lo claro al sol se quedaba en papel vacío. Cambios en `EAQ.mf`, para las dos acuarelas:
+- **Fondo detrás de lo cercano** (`oc`): donde la profundidad salta, el pintor oscurece un poco lo de atrás. Separa columna blanca de muro blanco y toga blanca de suelo claro. Se apaga de 120 a 260 m.
+- **Lo claro tiene tono** (`cla`): medias luces del mármol, sillares, estrías, pliegues y enlosado, con color de piedra. De noche no actúa.
+- **El suelo, con veladura ocre** (`su`): la inclinación se saca de la profundidad en el centro exacto de tres puntos (con `dFdx` salían rayas, porque la profundidad viene a menor resolución).
+- **Tinta**: más fina a partir de 10 m; donde se juntan muchas líneas, medio trazo; en lo verde, del color de la planta.
+- Las motas de polvo de 342 se ocultan en acuarela (`ltaMotas`, 554): eran puntos negros flotando.
+- Coste: 9 lecturas más por punto como mucho (6 de `oc`, 3 de `su`, estas solo en lo claro). **Sin medir en el mini-PC.**
+- Queda: un punto negro fijo en una columna del Partenón; las flores a media distancia siguen algo cargadas.
+
 ## v604 (03/01) — repaso de modelos en acuarela, tanda 1: inscripciones y caras de los dioses
 - **Las letras se leen.** `554_letras_en_acuarela.js` (los tres modos; prefijo `lta`; `?letras=0` lo quita). 003 apunta todo lienzo en el que se escribe; 554 pone a esos materiales opacidad 0,25 SIN transparencia, y ese valor llega en el canal alfa al pase final de 515, que repasa las letras a pincel con su color. Sirve para todas: estelas, bronces, *acta diurna*, carteles electorales, la lista de reyes de Abidos. En el dibujo normal no cambia nada. Lo que se añade a la escena se mira primero; el resto, a ratos de 0,6 ms.
 - No incluye los cuadros sin letra ni los rótulos flotantes. A más de 7 m las letras pequeñas siguen sin leerse, como es lógico; desde 48 m no se repasan.
