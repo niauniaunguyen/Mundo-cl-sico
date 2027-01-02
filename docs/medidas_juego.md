@@ -26,7 +26,7 @@ Lista abierta el 2/01. Estado: **aprobada** = se hará cuando se cierre la lista
 10. **Un final que cruce las tres épocas.** Lo que dejas en Tebas se encuentra en Atenas y se lee en Roma, ampliando el vaso del pintor (433).
 11. **Consecuencias y memoria del mundo.** Que los personajes recuerden lo que hiciste y que tus decisiones cambien cosas: una fiesta, un precio, quién te ayuda. Va junto con la 6.
     - Ya hay: rumores y votos que se recuerdan (170), treinta personajes con memoria (507).
-12. **Contraste entre modos.** Viajes o misiones que crucen Grecia, Roma y Tebas, para comparar cómo ve cada cultura el mismo mito o la misma idea. Ver «El contraste», abajo. Va junto con la 10.
+12. **Contraste entre modos.** (aprobada) Viajes o misiones que crucen Grecia, Roma y Tebas, para comparar cómo ve cada cultura el mismo mito o la misma idea. Ver «El contraste», abajo. Va junto con la 10.
 13. **Un diario de aprendizaje.** Lo descubierto, con su fuente, y pequeños retos de repaso; útil para clase.
     - Ya hay: el diario, el repaso espaciado (166) y el informe docente (428). Falta unirlos.
 14. **Ritmo y sorpresa.** Eventos raros (eclipses, oráculos, visitas ilustres) que premien volver a lugares conocidos.
@@ -36,7 +36,7 @@ Lista abierta el 2/01. Estado: **aprobada** = se hará cuando se cierre la lista
 
 Problema que señala el usuario: los tres modos no pueden ser lo mismo con otra ropa. Tiene que quedar muy claro en qué se distinguen.
 
-Propuesta, sin decidir: cada modo gira en torno a una pregunta distinta y se juega con un verbo distinto.
+Enfoque aceptado por el usuario: cada modo gira en torno a una pregunta distinta y se juega con un verbo distinto.
 
 | | Atenas, 386 a.C. | Roma, 80 d.C. | Tebas, hacia 1250 a.C. |
 |---|---|---|---|
@@ -47,3 +47,20 @@ Propuesta, sin decidir: cada modo gira en torno a una pregunta distinta y se jue
 | Al final | qué piensas | quién responde por ti | qué nombre queda |
 
 Lo que hoy es igual en Atenas y en Roma: las mismas cinco cualidades con otro nombre (Areté/Virtus, 048), los mismos diez pasos de extranjero a ciudadano (083) y la misma forma de las misiones (303). Tebas ya va por su cuenta: trueque sin moneda (295t), la lengua que se aprende (319t), días buenos y malos.
+
+### Medidores (aprobado, sin aplicar)
+
+Idea del usuario: junto al nombre de cada personaje de Grecia, un medidor con el porcentaje de convencimiento, que sube o baja según lo que respondes, para saber si vas bien.
+
+- **Atenas: convencimiento.** A cada cual le mueven cosas distintas: a un sofista, el argumento ingenioso; a un campesino, el ejemplo práctico; a un sacerdote, lo que respeta a los dioses. El medidor enseña a conocer a quien tienes delante.
+- **Roma: favor o deuda.** Quién le debe algo a quién, con cada persona.
+- **Tebas: armonía, o maat.**
+
+Detalles propuestos, por confirmar al construirlo:
+- El medidor sale en las conversaciones donde hay algo que discutir o pedir, no en un saludo ni al preguntar por una calle.
+- Con cada cambio, una frase corta con el porqué («le ha gustado el ejemplo del arado»). Número y texto además de color, para quien no distingue colores.
+- Convencer no es tener razón: se puede llegar al 100 % con un mal argumento. Platón se lo reprochaba a los sofistas (Gorgias, antes del 386 o por esos años), y algunas misiones pueden jugar con ello.
+- En Roma, una balanza con dos lados (te debe / le debes) en vez de un porcentaje.
+- En Tebas, mejor un medidor de tu día o de tu barrio que de cada persona: la maat es el orden de todo, no la opinión de alguien.
+- Empezar por pocos personajes, probarlo y extenderlo.
+
