@@ -1,0 +1,58 @@
+# En cada subida: pasa las pruebas (pruebas.yml) y, si van bien, publica Nóstos en GitHub Pages.
+# Para publicar hay que activar Pages una vez: Settings → Pages → Source: «GitHub Actions». Mientras no se active, solo se pasan las pruebas.
+name: Probar y publicar Nóstos
+on:
+  push:
+    branches: [main, main-djww2r]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  pruebas:
+    uses: ./.github/workflows/pruebas.yml
+  activada:
+    name: ¿Está activada la web?
+    runs-on: ubuntu-latest
+    outputs:
+      si: ${{ steps.p.outputs.si }}
+    steps:
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then echo "si=1" >> "$GITHUB_OUTPUT"
+          else echo "::notice::GitHub Pages no está activado (Settings → Pages → Source: GitHub Actions). No se publica."; fi
+  publicar:
+    needs: [pruebas, activada]
+    if: needs.activada.outputs.si == '1'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Preparar la web
+        run: |
+          npm ci --prefix herramientas/minificar --no-audit --no-fund
+          python3 fuente/construir.py
+          mkdir -p _site
+          cp atenas.html _site/index.html
+          cp -r datos _site/datos
+          cp Nóstos.html _site/Nóstos.html
+          cp version.json _site/version.json
+          cp LICENSE LICENCIA_CONTENIDO.md CREDITOS.md _site/
+          cp fuente/pwa/* _site/   # instalable y sin conexión
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

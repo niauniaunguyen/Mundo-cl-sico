@@ -1,0 +1,37 @@
+# Módulos comunes de fuente/codigo que lleva el paquete de Tebas (por su número). Los propios están en esta carpeta.
+# Al añadir uno, repasar sus textos y sus «ro?…:…»: aquí MODE vale 'tebas'. Después: node herramientas/tebas_huecos.js
+# ---- motor
+000_color_calibrado 000_inicio 000_planificador 000b 001_letras 001_terreno 002 003 004 005 006 007 008 009 011 012 013 014 015 016 019 020 031 036 040 042 043 052
+# ---- movimiento, cámara y figuras
+062 063 064 089 090 100 103 123 128 129 155 156 159 164 168 176 181 183 184 185 186 188 189 198 200
+# ---- gráficos
+203 206 207 209 212 214 215 217 218 221 228 236 239 241 242 243 244 245 246
+# ---- rendimiento
+161 258 259 269 270 273 274 279 291 292 293 308 309 311 319 320 321 322 331 339 340 341 342 344 345 346 347
+350 351 352 353 354 355 356 357 357b 358 359 360 361 362 363 364 365 366 367 368 369 370 371 372 373 374 376 377 378 379 380 381 382 383 384 385 386 387 388 389
+390 391 392 393 394 396 397 398 399 400 401 402 403 404 405 406 407 408 409 410 410a 411 412 413 417 418 419 420 421 422 423 424 425 435 436 450 457 458 534
+# ---- interfaz y sonido
+162 414 428
+490 491 492 500 503 505 508 511 512 513 515 516 517 518
+519
+536 541 542
+520 521 522 523 529 530 531 532 533 537 538 899
+# ---- Egipto
+059 060 283 285 286 287
+# ---- funciones sueltas que se copian de su módulo
+copiar: hz wz dz fz fxz ovz hbz eduz cuzZ place npcStep qz qLv v2Spd godsDone mgBtn mgHash mgGroup mgEligible cullRegister cullSkip cullTick CULL
+# ---- el motor de las esferas de sueño (038), sin sus episodios griegos y romanos
+copiar: EPI epiDone buildSpheres freeSpot updateSpheres openSphere stageKit makeBeast walkLegs walkTo epiFlash sfxThunder epiStart epiBeat epiTick _v3a epiEnd epiKey glowSprite fireSprite armUp
+# ---- fase 5: los encargos (el motor de 303, con sus ventanas) y la Historia (el motor de 044, sin sus capítulos griegos y romanos)
+303
+copiar: ACC_SIZES accSize accApply accSave accGpuName accGpuWeak
+copiar: jmDlg eduOverlay mgBar hmBeacon plXZ
+copiar: storyOn stAnchor spawnActor clearActors curChapter curStoryStep stepAnchor storyTarget storyStatus storyMarkers storyResume storyCard storyHook storySignMatch storyT storyTick storyFire playScene storyNext
+copiar: personPose personKnees personShort SIT_STONES sitStone sitLow
+# ---- los objetos (527t): el motor de la barra, la mano, las señales de luz y los rincones, sin sus tablas griegas y romanas
+copiar: hbCSS hbRender hbSelect heldUpdate heldHand usz usoErr usoLuz usoCol usoTexHaz USO_IC usoTexIc usoLuzNueva usoLuces usoPon usoTexN usoP usoFxTick usoMano usoFx usoHuesos usoGira usoDedos usoBrazo usoGesto usoSopla usoLibre usoCuenta usoCopia usoMiran usoDo usoCSS usoBoton mtBeacon
+copiar: abrz abrW abrSeg abrFuera abrRnd abrCaja abrFunde abrMuro abrRecinto abrPeana abrLlama abrMonta abrBrasero abrSubida abrPiedra abrHecho abrLanza abrSube abrSbTick abrEmpuja ABR_BR abrSitios abrTick
+# ---- las cuevas (545): las puertas de 204, el umbral (336) y las leyendas (208, 210), sin sus habitaciones griegas y romanas; lo propio, en 544t
+336 545 548 552 553 554
+copiar: INT2 int2Col int2AuraTex int2Aura int2Door int2Key int2Base int2Dlg int2Fade int2Enter int2Leave int2z int2Tick
+copiar: LEY LEY_RED leyHalo leyz leyOrb leySfx leyHud leyReset LEY_SH legIn legZ legArena legRocks legShot legBlock legShieldHud legSfx legHurt legTick

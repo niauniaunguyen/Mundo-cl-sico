@@ -1,0 +1,96 @@
+# Pruebas de Nóstos. Las llama pages.yml en cada subida (si algo falla, no se publica); también a mano, desde la pestaña Actions.
+# Cada grupo va en su propia máquina: así dos navegadores no se quedan sin memoria y el conjunto tarda lo que el más lento.
+name: Pruebas
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rapidas:
+    name: Construir y revisar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm ci --prefix herramientas/minificar --no-audit --no-fund
+      - run: node herramientas/pruebas/comprobar.js
+      - name: ¿Lo subido es lo que sale de la fuente?
+        run: |
+          git diff --exit-code --stat -- datos/juego.js datos/tebas.js version.json || { echo "::error::datos/juego.js o datos/tebas.js no corresponde a fuente/: ejecuta python3 fuente/construir.py y sube el resultado"; exit 1; }
+  navegador:
+    name: ${{ matrix.modo }} · ${{ matrix.grupo }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        modo: [atenas, roma]
+        grupo: [mundo, controles, misiones-1, misiones-2, misiones-3]
+        # la tercera época, en su propia máquina: con los confines, «controles» de Roma pasaba de los 30 minutos
+        include:
+          - { modo: roma, grupo: tebas }
+    env:
+      M: ${{ matrix.modo }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Navegador
+        run: |
+          npm ci --prefix herramientas/qa_visual --no-audit --no-fund
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Servidor
+        run: |
+          (setsid nohup python3 -m http.server 8386 >/dev/null 2>&1 </dev/null &)
+          for i in $(seq 20); do curl -sf -o /dev/null http://localhost:8386/atenas.html && break; sleep 1; done
+      # el mundo: nada se ha movido, y se abren todos los diálogos, estelas, dioses, objetos, esferas y la Historia entera
+      - if: matrix.grupo == 'mundo'
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/huella.js
+      - if: matrix.grupo == 'mundo' && !cancelled()
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/humo_atenas.js
+      - if: matrix.grupo == 'mundo' && !cancelled()
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/objetos.js
+      # los confines (545b): ir con cada guía, llegar andando a todo, la boca de la cueva, la gente, volver y la partida guardada allí
+      - if: matrix.grupo == 'controles'
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/confines.js
+      # el medidor de convencimiento (550)
+      - if: matrix.grupo == 'controles' && matrix.modo == 'atenas' && !cancelled()
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/convencer.js
+      # la balanza de favores (551)
+      - if: matrix.grupo == 'controles' && matrix.modo == 'roma' && !cancelled()
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/favores.js
+      # los cabos sueltos (552): personas, cuevas, confines y esferas unidos
+      - if: matrix.grupo == 'controles' && !cancelled()
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/cabos.js
+      # el hilo grande (553): de la carta a la piedra
+      - if: matrix.grupo == 'controles' && !cancelled()
+        run: node herramientas/pruebas/run.js "?modo=$M#debug" herramientas/pruebas/hilo.js
+      # teclado, partidas que no se pierden y reinicio de la gráfica
+      - if: matrix.grupo == 'controles'
+        run: node herramientas/pruebas/teclado.js "$M"
+      - if: matrix.grupo == 'controles' && !cancelled()
+        run: node herramientas/pruebas/solidez.js partidas "$M"
+      - if: matrix.grupo == 'controles' && !cancelled()
+        run: node herramientas/pruebas/solidez.js grafica "$M"
+      # el vigilante del procesador: que una versión nueva no dé más trabajo por imagen
+      - if: matrix.grupo == 'controles' && !cancelled()
+        run: node herramientas/pruebas/vigilante.js "$M"
+      # la tercera época (paquete propio): candado de la portada y arranque; una vez basta
+      - if: matrix.grupo == 'tebas'
+        run: node herramientas/pruebas/tebas.js
+      # el robot que termina las misiones
+      - if: startsWith(matrix.grupo, 'misiones')
+        run: |
+          G='${{ matrix.grupo }}'; r=0
+          node herramientas/qa_visual/misiones.js --modo "$M" --parte "${G#misiones-}/3" || r=1
+          cat playtests/misiones_*.txt; exit $r
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fallo-${{ matrix.modo }}-${{ matrix.grupo }}
+          path: playtests
+          if-no-files-found: ignore

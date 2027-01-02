@@ -1,0 +1,74 @@
+{
+ "modo": "atenas",
+ "sitios": [
+  {
+   "sitio": "academia",
+   "llamadas": 3356,
+   "triangulos": 8280305,
+   "geometrias": 5185,
+   "texturas": 952,
+   "programas": 209,
+   "memoriaMB": 1130,
+   "msFotograma": 2859
+  },
+  {
+   "sitio": "ceramico",
+   "llamadas": 3244,
+   "triangulos": 7095775,
+   "geometrias": 5493,
+   "texturas": 1067,
+   "programas": 240,
+   "memoriaMB": 1130,
+   "msFotograma": 2068
+  },
+  {
+   "sitio": "eleusinion",
+   "llamadas": 3279,
+   "triangulos": 7680948,
+   "geometrias": 5251,
+   "texturas": 1199,
+   "programas": 241,
+   "memoriaMB": 1130,
+   "msFotograma": 1532
+  },
+  {
+   "sitio": "kleroterion",
+   "llamadas": 3217,
+   "triangulos": 8336615,
+   "geometrias": 4588,
+   "texturas": 1268,
+   "programas": 241,
+   "memoriaMB": 1130,
+   "msFotograma": 1483
+  },
+  {
+   "sitio": "peribolos",
+   "llamadas": 3136,
+   "triangulos": 8877559,
+   "geometrias": 4166,
+   "texturas": 1272,
+   "programas": 241,
+   "memoriaMB": 1130,
+   "msFotograma": 1604
+  },
+  {
+   "sitio": "puerta_eria",
+   "llamadas": 3394,
+   "triangulos": 6387625,
+   "geometrias": 4132,
+   "texturas": 1312,
+   "programas": 257,
+   "memoriaMB": 1130,
+   "msFotograma": 1252
+  }
+ ],
+ "total": {
+  "llamadas": 3394,
+  "triangulos": 8877559,
+  "geometrias": 5493,
+  "texturas": 1312,
+  "programas": 257,
+  "memoriaMB": 1130,
+  "msFotograma": 2859
+ }
+}

@@ -1,0 +1,992 @@
+# Rangos, ventajas y pruebas del personaje (076 y 158).
+Aprendiz
+Aprenent
+Apprentice
+
+Curioso
+Curiós
+Curious
+
+Curiosa
+Curiosa
+Curious
+
+Oyente
+Oient
+Listener
+
+Lector
+Lector
+Reader
+
+Lectora
+Lectora
+Reader
+
+Estudioso
+Estudiós
+Student
+
+Estudiosa
+Estudiosa
+Student
+
+Erudito
+Erudit
+Scholar
+
+Erudita
+Erudita
+Scholar
+
+Maestro
+Mestre
+Teacher
+
+Maestra
+Mestra
+Teacher
+
+Sabio
+Savi
+Sage
+
+Sabia
+Sàvia
+Sage
+
+Callado
+Callat
+Quiet
+
+Callada
+Callada
+Quiet
+
+Convincente
+Convincent
+Persuasive
+
+Conversador
+Conversador
+Conversationalist
+
+Conversadora
+Conversadora
+Conversationalist
+
+Polemista
+Polemista
+Debater
+
+Abogado
+Advocat
+Advocate
+
+Abogada
+Advocada
+Advocate
+
+Orador
+Orador
+Orator
+
+Oradora
+Oradora
+Orator
+
+Novato
+Novell
+Novice
+
+Novata
+Novella
+Novice
+
+Fuerte
+Fort
+Strong
+
+Resistente
+Resistent
+Tireless
+
+Atleta
+Atleta
+Athlete
+
+Velocista
+Velocista
+Sprinter
+
+Pentatleta
+Pentatleta
+Pentathlete
+
+Invicto
+Invicte
+Undefeated
+
+Invicta
+Invicta
+Undefeated
+
+Profano
+Profà
+Uninitiated
+
+Profana
+Profana
+Uninitiated
+
+Respetuoso
+Respectuós
+Respectful
+
+Respetuosa
+Respectuosa
+Respectful
+
+Devoto
+Devot
+Devout
+
+Devota
+Devota
+Devout
+
+Fiel
+Fidel
+Faithful
+
+Piadoso
+Piadós
+Pious
+
+Piadosa
+Piadosa
+Pious
+
+Oferente
+Oferent
+Offerer
+
+Purificado
+Purificat
+Purified
+
+Purificada
+Purificada
+Purified
+
+Iniciado
+Iniciat
+Initiate
+
+Iniciada
+Iniciada
+Initiate
+
+Desconocido
+Desconegut
+Unknown
+
+Desconocida
+Desconeguda
+Unknown
+
+Conocido
+Conegut
+Known
+
+Conocida
+Coneguda
+Known
+
+Popular
+Popular
+Popular
+
+Respetado
+Respectat
+Respected
+
+Respetada
+Respectada
+Respected
+
+Ilustre
+Il·lustre
+Distinguished
+
+Famoso
+Famós
+Famous
+
+Famosa
+Famosa
+Famous
+
+Legendario
+Llegendari
+Legendary
+
+Legendaria
+Llegendària
+Legendary
+
+Inmortal
+Immortal
+Immortal
+
+Empiezas a aprender.
+Comences a aprendre.
+You are starting to learn.
+
+Al leer una estela ves cuántas llevas leídas.
+En llegir una estela veus quantes n'has llegit.
+When you read a stele you see how many you've read.
+
+Cada lección te da una moneda más.
+Cada lliçó et dona una moneda més.
+Each lesson gives you one more coin.
+
+En las preguntas de las lecciones, una respuesta falsa aparece tachada.
+A les preguntes de les lliçons, una resposta falsa apareix ratllada.
+In lesson questions, one wrong answer appears crossed out.
+
+El plano marca las huellas de las Metamorfosis que aún no has encontrado.
+El plànol marca les empremtes de les Metamorfosis que encara no has trobat.
+The map marks the traces of the Metamorphoses you haven't found yet.
+
+Al leer una inscripción, sabes leer las letras griegas o latinas: ves cómo suena.
+En llegir una inscripció, saps llegir les lletres gregues o llatines: veus com sona.
+When you read an inscription, you can read the Greek or Latin letters: you see how it sounds.
+
+Puedes dar clase con los maestros de la ciudad (una vez al día) y cobrar por ello.
+Pots fer classe amb els mestres de la ciutat (un cop al dia) i cobrar-ne.
+You can teach alongside the city's teachers (once a day) and get paid for it.
+
+Copista: cada estela nueva que lees te da una moneda.
+Copista: cada estela nova que llegeixes et dona una moneda.
+Copyist: every new stele you read gives you a coin.
+
+Filósofa
+Filòsofa
+Philosopher
+
+Aristóteles niño (en Roma, Plinio) te pide consejo.
+Aristòtil nen (a Roma, Plini) et demana consell.
+Aristotle as a boy (in Rome, Pliny) asks you for advice.
+
+Sophós
+Sophós
+Sophós
+
+Sophḗ
+Sophḗ
+Sophḗ
+
+La misión final: la caverna de Platón (en Roma, el Sueño de Escipión).
+La missió final: la caverna de Plató (a Roma, el Somni d'Escipió).
+The final mission: Plato's cave (in Rome, Scipio's Dream).
+
+Empiezas a hablar.
+Comences a parlar.
+You are starting to speak.
+
+Tímido
+Tímid
+Shy
+
+Tímida
+Tímida
+Shy
+
+La primera compra de cada día te sale un 10 % más barata: sabes pedir con cortesía.
+La primera compra de cada dia et surt un 10 % més barata: saps demanar amb cortesia.
+Your first purchase each day is 10% cheaper: you know how to ask politely.
+
+Los filósofos y los oradores discuten contigo de igual a igual: nuevos diálogos.
+Els filòsofs i els oradors discuteixen amb tu d'igual a igual: diàlegs nous.
+Philosophers and orators debate with you as an equal: new dialogues.
+
+Puedes hacer una propuesta en la Asamblea (en Roma, desde los Rostra), una vez al día.
+Pots fer una proposta a l'Assemblea (a Roma, des dels Rostra), un cop al dia.
+You can make a proposal in the Assembly (in Rome, from the Rostra), once a day.
+
+Dialéctico
+Dialèctic
+Dialectician
+
+Puedes regatear con los mercaderes: si te sale bien, lo que compres ese día te cuesta un 15 % menos.
+Pots regatejar amb els mercaders: si et surt bé, el que compris aquell dia et costa un 15 % menys.
+You can haggle with the merchants: if it goes well, whatever you buy that day costs you 15% less.
+
+Puedes defender a un vecino ante el tribunal.
+Pots defensar un veí davant del tribunal.
+You can defend a neighbour in court.
+
+Te invitan a un banquete de políticos.
+Et conviden a un banquet de polítics.
+You are invited to a politicians' banquet.
+
+Logógrafa
+Logògrafa
+Speechwriter
+
+Puedes escribir discursos por encargo (una vez al día) y cobrar por ello.
+Pots escriure discursos per encàrrec (un cop al dia) i cobrar-ne.
+You can write speeches to order (once a day) and get paid for it.
+
+Isócrates (en Roma, Quintiliano) te invita a dar una clase.
+Isòcrates (a Roma, Quintilià) et convida a fer una classe.
+Isocrates (in Rome, Quintilian) invites you to give a class.
+
+La misión final: Gorgias (en Roma, el juicio ante los centúnviros).
+La missió final: Gòrgies (a Roma, el judici davant dels centúmvirs).
+The final mission: Gorgias (in Rome, the trial before the centumviri).
+
+Empiezas a entrenar.
+Comences a entrenar.
+You are starting to train.
+
+Ágil
+Àgil
+Agile
+
+Saltas más alto.
+Saltes més amunt.
+You jump higher.
+
+Puedes cargar dos bultos más en el comercio.
+Pots carregar dos farcells més en el comerç.
+You can carry two more loads when trading.
+
+Tu caballo corre un 5 % más.
+El teu cavall corre un 5 % més.
+Your horse runs 5% faster.
+
+Tu figura se ve más atlética.
+La teva figura es veu més atlètica.
+Your figure looks more athletic.
+
+Puedes correr en la carrera del estadio de las fiestas.
+Pots córrer a la cursa de l'estadi de les festes.
+You can run in the stadion race at the festivals.
+
+Campeón del barrio
+Campió del barri
+Neighbourhood champion
+
+Campeona del barrio
+Campiona del barri
+Neighbourhood champion
+
+Tu caballo sube un nivel.
+El teu cavall puja un nivell.
+Your horse goes up a level.
+
+Subes cuestas que antes eran demasiado empinadas.
+Puges costes que abans eren massa empinades.
+You climb slopes that used to be too steep.
+
+Heroína
+Heroïna
+Heroine
+
+Puedes correr contra un campeón de los juegos.
+Pots córrer contra un campió dels jocs.
+You can race a champion of the games.
+
+La misión final: la carrera contra Atalanta (en Roma, contra Camila).
+La missió final: la cursa contra Atalanta (a Roma, contra Camil·la).
+The final mission: the race against Atalanta (in Rome, against Camilla).
+
+Empiezas a acercarte a los dioses.
+Comences a acostar-te als déus.
+You are starting to draw near the gods.
+
+Notas cuándo hay un dios o una Musa cerca.
+Notes quan hi ha un déu o una Musa a prop.
+You sense when a god or a Muse is near.
+
+Los dioses y los sueños te dan una moneda más.
+Els déus i els somnis et donen una moneda més.
+Gods and dreams give you one more coin.
+
+Puedes ayudar en los sacrificios de los dioses (una vez al día).
+Pots ajudar en els sacrificis dels déus (un cop al dia).
+You can help at the gods' sacrifices (once a day).
+
+En Atenas, Afrodita te dará sus manzanas; en Roma, las Vestales te dejan ver el fuego sagrado.
+A Atenes, Afrodita et donarà les seves pomes; a Roma, les Vestals et deixen veure el foc sagrat.
+In Athens, Aphrodite will give you her apples; in Rome, the Vestals let you see the sacred fire.
+
+Las primicias de la granja dan dos medidas de más en la cosecha.
+Les primícies de la granja donen dues mesures de més a la collita.
+First fruits from the farm give two extra measures at harvest.
+
+Un sueño profético cada semana te dice dónde encontrar a alguien.
+Un somni profètic cada setmana et diu on trobar algú.
+A prophetic dream each week tells you where to find someone.
+
+Los dioses te dan un augurio útil una vez al día; en Atenas, el oráculo de Delfos te recibe gratis.
+Els déus et donen un auguri útil un cop al dia; a Atenes, l'oracle de Delfos et rep de franc.
+The gods give you a useful omen once a day; in Athens, the oracle of Delphi receives you for free.
+
+Elegido de las Musas
+Elegit de les Muses
+Chosen by the Muses
+
+Elegida de las Musas
+Elegida de les Muses
+Chosen by the Muses
+
+Las Musas te visitan en sueños.
+Les Muses et visiten en somnis.
+The Muses visit you in dreams.
+
+Eusebḗs
+Eusebḗs
+Eusebḗs
+
+La misión final: Eleusis (en Roma, la bajada a los Infiernos con la Sibila).
+La missió final: Eleusis (a Roma, la baixada als Inferns amb la Sibil·la).
+The final mission: Eleusis (in Rome, the descent to the Underworld with the Sibyl).
+
+Nadie te conoce todavía.
+Encara no et coneix ningú.
+Nobody knows you yet.
+
+Conocido en el barrio
+Conegut al barri
+Known in the neighbourhood
+
+Conocida en el barrio
+Coneguda al barri
+Known in the neighbourhood
+
+Ciudadano romano
+Ciutadà romà
+Roman citizen
+
+Tu nombre aparece en la cabecera de la pantalla.
+El teu nom apareix a la capçalera de la pantalla.
+Your name appears at the top of the screen.
+
+La gente te saluda por la calle.
+La gent et saluda pel carrer.
+People greet you in the street.
+
+Los mercaderes te fían: puedes comprar aunque te falten hasta quince monedas.
+Els mercaders et fien: pots comprar encara que et faltin fins a quinze monedes.
+The merchants give you credit: you can buy even if you are up to fifteen coins short.
+
+Ropa nueva: un manto mejor.
+Roba nova: un mantell millor.
+New clothes: a better cloak.
+
+Célebre
+Cèlebre
+Celebrated
+
+Los niños te siguen por la calle.
+Els nens et segueixen pel carrer.
+Children follow you down the street.
+
+Tu casa se llena de lujos.
+Casa teva s'omple de luxes.
+Your house fills with luxuries.
+
+Ponen tu busto en el Ágora (en Roma, en el Foro).
+Posen el teu bust a l'Àgora (a Roma, al Fòrum).
+They set up your bust in the Agora (in Rome, in the Forum).
+
+Los poetas hablan de ti en sus versos.
+Els poetes parlen de tu en els seus versos.
+Poets speak of you in their verses.
+
+La misión final: el decreto en tu honor (en Roma, los juegos de Tito).
+La missió final: el decret en honor teu (a Roma, els jocs de Titus).
+The final mission: the decree in your honour (in Rome, the games of Titus).
+
+"<div class=\"nx\"><b>Nivel "
+"<div class=\"nx\"><b>Nivell "
+"<div class=\"nx\"><b>Level "
+
+<div class="nx">Has llegado al nivel máximo.</div>
+<div class="nx">Has arribat al nivell màxim.</div>
+<div class="nx">You have reached the highest level.</div>
+
+"<div class=\"u\"><b>Desbloqueas:</b> "
+"<div class=\"u\"><b>Desbloqueges:</b> "
+"<div class=\"u\"><b>You unlock:</b> "
+
+<button>Seguir</button></div>
+<button>Continuar</button></div>
+<button>Continue</button></div>
+
+"El busto de "
+"El bust de "
+"The bust of "
+
+"El retrato de "
+"El retrat de "
+"The portrait of "
+
+"Por decisión de "
+"Per decisió de "
+"By decision of "
+
+los ediles
+els edils
+the aediles
+
+la ciudad
+la ciutat
+the city
+
+", aquí está tu retrato en piedra, para que todos sepan quién eres: "
+", aquí tens el teu retrat en pedra, perquè tothom sàpiga qui ets: "
+", here is your portrait in stone, so that everyone may know who you are: "
+
+En Roma, las estatuas honoríficas llenan el Foro, y de vez en cuando hay que quitar algunas para que quepan las nuevas.
+A Roma, les estàtues honorífiques omplen el Fòrum, i de tant en tant cal treure'n algunes perquè hi càpiguen les noves.
+In Rome, honorary statues fill the Forum, and now and then some must be removed to make room for new ones.
+
+Las estatuas de ciudadanos vivos son todavía un honor rarísimo en Atenas: pocos generales lo han recibido, como Conón, después de su victoria en Cnido.
+Les estàtues de ciutadans vius són encara un honor raríssim a Atenes: pocs generals l'han rebut, com Conó, després de la seva victòria a Cnidos.
+Statues of living citizens are still a very rare honour in Athens: few generals have received it, such as Conon after his victory at Cnidus.
+
+"<span class=\"label\">Sientes una presencia</span><br>Hay algo divino muy cerca: "
+"<span class=\"label\">Sents una presència</span><br>Hi ha alguna cosa divina molt a prop: "
+"<span class=\"label\">You sense a presence</span><br>There is something divine very near: "
+
+una Musa
+una Musa
+a Muse
+
+un dios
+un déu
+a god
+
+. Mira a tu alrededor.
+. Mira al teu voltant.
+. Look around you.
+
+"<span class=\"label\">Un sueño profético</span><br>Sueñas con "
+"<span class=\"label\">Un somni profètic</span><br>Somies amb "
+"<span class=\"label\">A prophetic dream</span><br>You dream of "
+
+". Lo encontrarás "
+". El trobaràs "
+". You will find them "
+
+"<span class=\"label\">Te visita "
+"<span class=\"label\">Et visita "
+"<span class=\"label\">You are visited by "
+
+"</span><br>Esta noche, en sueños, la Musa de "
+"</span><br>Aquesta nit, en somnis, la Musa de "
+"</span><br>Tonight, in a dream, the Muse of "
+
+" te ha susurrado una idea. Te despiertas con ganas de aprender."
+" t'ha xiuxiuejat una idea. Et despertes amb ganes d'aprendre."
+" whispered an idea to you. You wake up eager to learn."
+
+<span class="label">Hablan de ti en verso</span><br>
+<span class="label">Parlen de tu en vers</span><br>
+<span class="label">They speak of you in verse</span><br>
+
+"Un poeta de la Subura recita en una taberna: «Si buscas a quien todos buscan, pregunta por "
+"Un poeta de la Subura recita en una taverna: «Si busques qui tothom busca, pregunta per "
+"A poet of the Subura recites in a tavern: “If you seek the one whom everyone seeks, ask for "
+
+». Marcial frunce el ceño: le han robado la idea.
+». Marcial arrufa les celles: li han robat la idea.
+”. Martial frowns: they have stolen his idea.
+
+"En un banquete, un poeta cómico saca tu nombre en una canción: «¿Quién sabe más que "
+"En un banquet, un poeta còmic treu el teu nom en una cançó: «Qui sap més que "
+"At a banquet, a comic poet puts your name in a song: “Who knows more than "
+
+? Nadie, ni la lechuza de Atenea». Todos ríen y brindan.
+? Ningú, ni l'òliba d'Atena». Tots riuen i brinden.
+? No one, not even Athena's owl”. Everyone laughs and drinks a toast.
+
+La carrera de las fiestas
+La cursa de les festes
+The festival race
+
+<p>Es día de fiesta y hay carrera del estadio. Tu rival es un joven rápido del barrio. Administra el aliento.</p>
+<p>És dia de festa i hi ha cursa de l'estadi. El teu rival és un jove ràpid del barri. Administra l'alè.</p>
+<p>It's a festival day and there is a stadion race. Your rival is a fast young man from the neighbourhood. Manage your breath.</p>
+
+Las carreras de las fiestas locales: Panateneas en Atenas, juegos de las fiestas en Italia.
+Les curses de les festes locals: Panatenees a Atenes, jocs de les festes a Itàlia.
+The races of the local festivals: the Panathenaia in Athens, festival games in Italy.
+
+¡Ganas la carrera!
+Guanyes la cursa!
+You win the race!
+
+Te ganan por poco
+Et guanyen per poc
+You just lose
+
+<p>Cruzas la meta el primero. Te dan una corona de olivo y un ánfora de aceite de premio.</p>
+<p>Creues la meta el primer. Et donen una corona d'olivera i una àmfora d'oli de premi.</p>
+<p>You cross the line first. They give you an olive crown and an amphora of oil as a prize.</p>
+
+<p>Te gana por un pecho. «Revancha en la próxima fiesta», te dice.</p>
+<p>Et guanya per un pit. «Revenja a la pròxima festa», et diu.</p>
+<p>He beats you by a chest. “Rematch at the next festival,” he says.</p>
+
+Contra un campeón
+Contra un campió
+Against a champion
+
+<p>Un vencedor de los grandes juegos acepta correr contigo para entrenar. Es muy rápido: tendrás que administrar el aliento a la perfección.</p>
+<p>Un vencedor dels grans jocs accepta córrer amb tu per entrenar. És molt ràpid: hauràs d'administrar l'alè a la perfecció.</p>
+<p>A winner at the great games agrees to run with you as training. He is very fast: you will have to manage your breath perfectly.</p>
+
+Los atletas profesionales iban de juego en juego, en Grecia y en Italia.
+Els atletes professionals anaven de joc en joc, a Grècia i a Itàlia.
+Professional athletes travelled from games to games, in Greece and in Italy.
+
+¡Has ganado a un campeón!
+Has guanyat un campió!
+You've beaten a champion!
+
+El campeón gana
+El campió guanya
+The champion wins
+
+<p>El campeón no se lo cree. «Así se gana en Olimpia», te dice, y te regala su strígilo.</p>
+<p>El campió no s'ho creu. «Així es guanya a Olímpia», et diu, i et regala el seu estrígil.</p>
+<p>The champion can't believe it. “That's how you win at Olympia,” he says, and gives you his strigil.</p>
+
+<p>«Bien corrido. Yo llevo diez años entrenando», te consuela.</p>
+<p>«Ben corregut. Jo fa deu anys que entreno», et consola.</p>
+<p>“Well run. I've been training for ten years,” he consoles you.</p>
+
+Los Rostra
+Els Rostra
+The Rostra
+
+tribuna de los oradores
+tribuna dels oradors
+the speakers' platform
+
+defender a un vecino
+defensar un veí
+defend a neighbour
+
+las Vestales
+les Vestals
+the Vestals
+
+Un campeón de los juegos de Nápoles
+Un campió dels jocs de Nàpols
+A champion of the games at Naples
+
+los Sebastá
+els Sebastá
+the Sebastá
+
+La tribuna de la Pnyx
+La tribuna de la Pnyx
+The Pnyx platform
+
+hablar ante el pueblo
+parlar davant del poble
+speak before the people
+
+Un campeón olímpico
+Un campió olímpic
+An Olympic champion
+
+entrena aquí
+entrena aquí
+trains here
+
+"</p><p class=\"sub\">Necesitas "
+"</p><p class=\"sub\">Necessites "
+"</p><p class=\"sub\">You need "
+
+Desde los Rostra hablan los magistrados y los oradores. Todavía no te atreves a subir.
+Des dels Rostra parlen els magistrats i els oradors. Encara no t'atreveixes a pujar-hi.
+Magistrates and orators speak from the Rostra. You don't dare go up yet.
+
+Cualquier ciudadano puede hablar en la Asamblea: «¿Quién quiere tomar la palabra?», pregunta el heraldo. Pero hace falta valor y palabra.
+Qualsevol ciutadà pot parlar a l'Assemblea: «Qui vol prendre la paraula?», pregunta l'herald. Però cal valor i paraula.
+Any citizen may speak in the Assembly: “Who wishes to speak?”, asks the herald. But it takes courage and skill with words.
+
+<p>Hoy ya hablaste. Deja que hablen otros.</p>
+<p>Avui ja has parlat. Deixa que parlin altres.</p>
+<p>You have already spoken today. Let others speak.</p>
+
+Subes a los Rostra, entre los espolones de las naves de Ancio. La gente del Foro se para a escucharte.
+Puges als Rostra, entre els esperons de les naus d'Àntium. La gent del Fòrum s'atura a escoltar-te.
+You climb the Rostra, among the rams of the ships of Antium. People in the Forum stop to listen to you.
+
+El heraldo pregunta: «¿Quién quiere tomar la palabra?». Subes a la tribuna de la Pnyx. Seis mil personas te miran.
+L'herald pregunta: «Qui vol prendre la paraula?». Puges a la tribuna de la Pnyx. Sis mil persones et miren.
+The herald asks: “Who wishes to speak?”. You step up to the platform of the Pnyx. Six thousand people look at you.
+
+" ¿Qué propones?</p>"
+" Què proposes?</p>"
+" What do you propose?</p>"
+
+Arreglar la fuente del barrio, que pierde agua
+Arreglar la font del barri, que perd aigua
+Repair the neighbourhood fountain, which leaks
+
+Honrar a los que ayudaron en el último incendio
+Honorar els que van ajudar en l'últim incendi
+Honour those who helped in the last fire
+
+Que se prohíban las fiestas para ahorrar dinero
+Que es prohibeixin les festes per estalviar diners
+Ban the festivals to save money
+
+Te escuchan, alguien grita «¡bien dicho!» y la propuesta sale adelante. Tu nombre corre por la ciudad.
+T'escolten, algú crida «ben dit!» i la proposta tira endavant. El teu nom corre per la ciutat.
+They listen, someone shouts “well said!” and the proposal is passed. Your name spreads through the city.
+
+Te escuchan, pero otro orador te lleva la contraria con habilidad, y la propuesta no sale. Mañana será otro día.
+T'escolten, però un altre orador et porta la contrària amb habilitat, i la proposta no surt. Demà serà un altre dia.
+They listen, but another speaker argues against you skilfully, and the proposal fails. Tomorrow is another day.
+
+Abucheos. Proponer menos fiestas es la manera más rápida de perder al público.
+Esbroncada. Proposar menys festes és la manera més ràpida de perdre el públic.
+They boo you. Proposing fewer festivals is the quickest way to lose an audience.
+
+Un vecino tuyo tiene un pleito y busca quien lo defienda, pero todavía no confía en tu palabra.
+Un veí teu té un plet i busca qui el defensi, però encara no confia en la teva paraula.
+A neighbour of yours has a lawsuit and is looking for someone to defend him, but he doesn't trust your way with words yet.
+
+<p>Tu vecino todavía te da las gracias cada vez que te ve.</p>
+<p>El teu veí encara et dona les gràcies cada vegada que et veu.</p>
+<p>Your neighbour still thanks you every time he sees you.</p>
+
+Defender a un vecino
+Defensar un veí
+Defend a neighbour
+
+Ante el pretor
+Davant del pretor
+Before the praetor
+
+Ante los jueces de la Heliea
+Davant dels jutges de l'Heliea
+Before the jurors of the Heliaia
+
+"<p>Tu vecino está acusado de haber movido el mojón que separa su campo del de otro. "
+"<p>El teu veí està acusat d'haver mogut la fita que separa el seu camp del d'un altre. "
+"<p>Your neighbour is accused of having moved the boundary stone between his field and another man's. "
+
+En Roma, el pretor asigna un juez que escucha a las partes.
+A Roma, el pretor assigna un jutge que escolta les parts.
+In Rome, the praetor appoints a judge who hears both sides.
+
+En Atenas cada uno debe hablar por sí mismo, pero puedes escribirle el discurso y ayudarle; si el tribunal lo permite, puedes hablar en su apoyo.
+A Atenes cadascú ha de parlar per si mateix, però pots escriure-li el discurs i ajudar-lo; si el tribunal ho permet, pots parlar en suport seu.
+In Athens everyone must speak for himself, but you can write his speech and help him; if the court allows it, you can speak in his support.
+
+" Necesitas 4 de 6.</p>"
+" Necessites 4 de 6.</p>"
+" You need 4 out of 6.</p>"
+
+Los jueces asienten.
+Els jutges assenteixen.
+The judges nod.
+
+Mala señal.
+Mal senyal.
+A bad sign.
+
+Los hechos
+Els fets
+The facts
+
+Cuento lo que pasó con fechas y testigos
+Explico què va passar amb dates i testimonis
+I tell what happened, with dates and witnesses
+
+Claro y verificable.
+Clar i verificable.
+Clear and verifiable.
+
+Digo que mi vecino es buena persona
+Dic que el meu veí és bona persona
+I say that my neighbour is a good person
+
+Ayuda, pero no prueba nada.
+Ajuda, però no prova res.
+It helps, but it proves nothing.
+
+Acuso al otro de mentiroso sin pruebas
+Acuso l'altre de mentider sense proves
+I call the other man a liar without proof
+
+Te vuelves en contra del tribunal.
+Et poses el tribunal en contra.
+You turn the court against you.
+
+La prueba
+La prova
+The evidence
+
+¿Qué presentas?
+Què presentes?
+What do you present?
+
+El testimonio del agrimensor que puso el mojón
+El testimoni de l'agrimensor que va posar la fita
+The testimony of the surveyor who set the stone
+
+Un testigo técnico: decisivo.
+Un testimoni tècnic: decisiu.
+An expert witness: decisive.
+
+Un juramento solemne
+Un jurament solemne
+A solemn oath
+
+Pesa, pero no tanto como un testigo.
+Pesa, però no tant com un testimoni.
+It carries weight, but not as much as a witness.
+
+Nada: confío en la suerte
+Res: confio en la sort
+Nothing: I trust to luck
+
+El cierre
+El tancament
+The closing
+
+Resumo y pido justicia, no compasión
+Resumeixo i demano justícia, no compassió
+I sum up and ask for justice, not pity
+
+Firme y respetuoso.
+Ferm i respectuós.
+Firm and respectful.
+
+Lloro un poco
+Ploro una mica
+I weep a little
+
+Se usaba, pero cansa.
+Es feia, però cansa.
+It was done, but it wears thin.
+
+Amenazo con apelar
+Amenaço d'apel·lar
+I threaten to appeal
+
+Has defendido a un vecino.
+Has defensat un veí.
+You have defended a neighbour.
+
+<p>Absuelto. Tu vecino te abraza y te regala un ánfora de aceite.</p>
+<p>Absolt. El teu veí t'abraça i et regala una àmfora d'oli.</p>
+<p>Acquitted. Your neighbour hugs you and gives you an amphora of oil.</p>
+
+<p>Condenado a pagar una multa. Prueba otra vez otro día.</p>
+<p>Condemnat a pagar una multa. Torna-ho a provar un altre dia.</p>
+<p>Sentenced to pay a fine. Try again another day.</p>
+
+Aquí se reúnen los políticos a cenar, pero nadie te ha invitado todavía.
+Aquí es reuneixen els polítics a sopar, però encara no t'ha convidat ningú.
+The politicians meet here for dinner, but nobody has invited you yet.
+
+<p>Todavía se habla de la noche en que cenaste con ellos.</p>
+<p>Encara es parla de la nit que vas sopar amb ells.</p>
+<p>People still talk about the night you dined with them.</p>
+
+<p>Te invitan a una cena en el triclinio de un senador. Nueve comensales recostados, tres en cada lecho; el anfitrión en el lecho del medio. Ostras del lago Lucrino, lirones con miel, vino de Falerno mezclado con agua. Un esclavo recita versos; otro baila. Entre plato y plato se decide quién apoyará a quién en las próximas elecciones.</p><p class="sub">En los banquetes romanos el sitio que te tocaba mostraba lo importante que eras.</p>
+<p>Et conviden a un sopar al triclini d'un senador. Nou comensals recolzats, tres a cada llit; l'amfitrió, al llit del mig. Ostres del llac Lucrí, lirons amb mel, vi de Falern barrejat amb aigua. Un esclau recita versos; un altre balla. Entre plat i plat es decideix qui donarà suport a qui a les pròximes eleccions.</p><p class="sub">Als banquets romans, el lloc que et tocava mostrava com n'eres, d'important.</p>
+<p>You are invited to dinner in a senator's triclinium. Nine diners recline, three to each couch; the host is on the middle couch. Oysters from the Lucrine Lake, dormice with honey, Falernian wine mixed with water. One slave recites verses; another dances. Between courses they decide who will support whom in the next elections.</p><p class="sub">At Roman banquets, the place you were given showed how important you were.</p>
+
+<p>Te invitan a un simposio en casa de un político. Os recostáis en los lechos del andrón; se elige un rey del banquete, que decide cuánta agua lleva el vino. Hay una flautista, se cantan escolios, se juega al cótabo lanzando las últimas gotas de la copa a un blanco. Y, entre broma y broma, se habla de la próxima Asamblea.</p><p class="sub">En los simposios de los ciudadanos, las únicas mujeres eran músicas, bailarinas o heteras.</p>
+<p>Et conviden a un simposi a casa d'un polític. Us recolzeu als llits de l'andró; es tria un rei del banquet, que decideix quanta aigua porta el vi. Hi ha una flautista, es canten escolis, es juga al còtab llançant les últimes gotes de la copa a un blanc. I, entre broma i broma, es parla de la pròxima Assemblea.</p><p class="sub">Als simposis dels ciutadans, les úniques dones eren músiques, ballarines o heteres.</p>
+<p>You are invited to a symposium at a politician's house. You all recline on the couches of the andron; a king of the banquet is chosen, who decides how much water goes in the wine. There is a girl playing the aulos, they sing skolia, they play kottabos, throwing the last drops from the cup at a target. And, between jokes, they talk about the next Assembly.</p><p class="sub">At citizens' symposia, the only women were musicians, dancers or hetairai.</p>
+
+El templo de Vesta está cerrado a los hombres y a casi todos: solo entran las Vestales.
+El temple de Vesta està tancat als homes i a gairebé tothom: només hi entren les Vestals.
+The temple of Vesta is closed to men and to almost everyone: only the Vestals go in.
+
+<p>Una Vestal, vestida de blanco y con el pelo recogido bajo las cintas, te deja asomarte a la puerta del templo redondo. Dentro arde el fuego de Vesta, que nunca se apaga: si se apagara, sería un mal presagio para Roma, y la Vestal responsable sería azotada. Seis sacerdotisas lo cuidan durante treinta años de su vida.</p>
+<p>Una Vestal, vestida de blanc i amb els cabells recollits sota les cintes, et deixa treure el cap a la porta del temple rodó. A dins crema el foc de Vesta, que no s'apaga mai: si s'apagués, seria un mal presagi per a Roma, i la Vestal responsable seria assotada. Sis sacerdotesses el cuiden durant trenta anys de la seva vida.</p>
+<p>A Vestal, dressed in white with her hair gathered under the ribbons, lets you look in at the door of the round temple. Inside burns the fire of Vesta, which never goes out: if it did, it would be a bad omen for Rome, and the Vestal responsible would be whipped. Six priestesses tend it for thirty years of their lives.</p>
+
+Los corredores del barrio entrenan para la carrera de las fiestas. Todavía no te dejan correr con ellos.
+Els corredors del barri entrenen per a la cursa de les festes. Encara no et deixen córrer amb ells.
+The neighbourhood runners are training for the festival race. They don't let you run with them yet.
+
+Un campeón de los juegos entrena aquí. No pierde el tiempo con aficionados.
+Un campió dels jocs entrena aquí. No perd el temps amb aficionats.
+A champion of the games trains here. He doesn't waste time on amateurs.
+
+Ayudar en un sacrificio (una vez al día)
+Ajudar en un sacrifici (un cop al dia)
+Help at a sacrifice (once a day)
+
+<p>Ya ayudaste hoy en el altar.</p>
+<p>Avui ja has ajudat a l'altar.</p>
+<p>You have already helped at the altar today.</p>
+
+"<p>Te lavas las manos, te pones una corona y ayudas al sacerdote: echas granos de cebada sobre el animal, se corta un mechón de su frente y se quema en el fuego, y en el momento del sacrificio las mujeres lanzan el grito ritual. La carne se reparte entre todos; a "
+"<p>Et rentes les mans, et poses una corona i ajudes el sacerdot: tires grans d'ordi sobre l'animal, es talla un floc del seu front i es crema al foc, i en el moment del sacrifici les dones fan el crit ritual. La carn es reparteix entre tots; a "
+"<p>You wash your hands, put on a crown and help the priest: you throw grains of barley over the animal, a lock is cut from its forehead and burnt in the fire, and at the moment of the sacrifice the women raise the ritual cry. The meat is shared among everyone; to "
+
+" le toca el humo de los huesos envueltos en grasa.</p>"
+" li toca el fum dels ossos embolicats en greix.</p>"
+" goes the smoke of the bones wrapped in fat.</p>"
+
+Pedir un augurio (una vez al día)
+Demanar un auguri (un cop al dia)
+Ask for an omen (once a day)
+
+<p>«Ya te he hablado hoy».</p>
+<p>«Avui ja t'he parlat».</p>
+<p>“I have already spoken to you today”.</p>
+
+" te mira y un pájaro cruza el cielo por la derecha: buena señal. "
+" et mira i un ocell creua el cel per la dreta: bon senyal. "
+" looks at you and a bird crosses the sky on the right: a good sign. "
+
+"«Busca a "
+"«Busca "
+"“Look for "
+
+": lo encontrarás "
+": el trobaràs "
+": you will find them "
+
+«Ya conoces a todos los que debías conocer».
+«Ja coneixes tots els que havies de conèixer».
+“You already know everyone you were meant to know”.
+
+"<p><b>Tu próxima meta: "
+"<p><b>La teva pròxima meta: "
+"<p><b>Your next goal: "
+
+"</p><p class=\"sub\">Tienes "
+"</p><p class=\"sub\">Tens "
+"</p><p class=\"sub\">You have "
+
+"; te faltan "
+"; te'n falten "
+"; you still need "
+
+". Al llegar: una ceremonia y "
+". En arribar-hi: una cerimònia i "
+". When you get there: a ceremony and "
+
+. Míralo en Metas.</p>
+. Mira-ho a Metes.</p>
+. See it under Goals.</p>

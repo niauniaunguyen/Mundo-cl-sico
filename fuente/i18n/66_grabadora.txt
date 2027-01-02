@@ -1,0 +1,84 @@
+# La grabadora de capturas (537). El archivo que se descarga va siempre en español: es para quien arregla el juego.
+Grabadora de capturas
+Gravadora de captures
+Screenshot recorder
+
+Grabadora de capturas: en marcha
+Gravadora de captures: en marxa
+Screenshot recorder: running
+
+fotos solas mientras juegas, para buscar fallos
+fotos automàtiques mentre jugues, per buscar errors
+automatic pictures while you play, to look for bugs
+
+<p>Hace una foto cada pocos segundos mientras juegas, y otra cuando nota algo raro: un tirón, un atasco, una imagen vacía. Al acabar descargas un solo archivo. Las fotos se quedan en este ordenador hasta que tú las envíes.</p>
+<p>Fa una foto cada pocs segons mentre jugues, i una altra quan nota alguna cosa estranya: una estrebada, un encallament, una imatge buida. En acabar et baixes un sol fitxer. Les fotos es queden en aquest ordinador fins que tu les enviïs.</p>
+<p>Takes a picture every few seconds while you play, and another when it notices something odd: a stutter, getting stuck, an empty image. When you finish you download a single file. The pictures stay on this computer until you send them.</p>
+
+"<p><b>Grabando.</b> "
+"<p><b>Gravant.</b> "
+"<p><b>Recording.</b> "
+
+" Son de la grabación anterior: descárgalas antes de empezar otra, porque se borran."
+" Són de la gravació anterior: baixa-te-les abans de començar-ne una altra, perquè s'esborren."
+" They are from the previous recording: download them before starting another, because they get deleted."
+
+Todavía no hay fotos.
+Encara no hi ha fotos.
+No pictures yet.
+
+" fotos ("
+" fotos ("
+" pictures ("
+
+<p><label>Una foto cada <select id="grbCada" style="font:inherit"><option value="3">3 segundos</option><option value="5" selected>5 segundos</option><option value="10">10 segundos</option></select></label></p>
+<p><label>Una foto cada <select id="grbCada" style="font:inherit"><option value="3">3 segons</option><option value="5" selected>5 segons</option><option value="10">10 segons</option></select></label></p>
+<p><label>One picture every <select id="grbCada" style="font:inherit"><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="10">10 seconds</option></select></label></p>
+
+<p style="opacity:.8">Con la pestaña entera se ven también los rótulos y las ventanas; el navegador te pedirá permiso. Mientras graba, el juego puede ir algo menos fluido.</p>
+<p style="opacity:.8">Amb la pestanya sencera també es veuen els rètols i les finestres; el navegador et demanarà permís. Mentre grava, el joc pot anar una mica menys fluid.</p>
+<p style="opacity:.8">With the whole tab, labels and windows are also captured; the browser will ask for permission. While it records, the game may run a little less smoothly.</p>
+
+Grabar la pestaña entera
+Gravar la pestanya sencera
+Record the whole tab
+
+Grabar solo el mundo en 3D
+Gravar només el món en 3D
+Record only the 3D world
+
+Descargar las capturas
+Baixar les captures
+Download the pictures
+
+<span class="label">Grabadora en marcha</span><br>Juega con normalidad. F8: foto con nota. Mayús+F8: ráfaga, para los parpadeos.
+<span class="label">Gravadora en marxa</span><br>Juga amb normalitat. F8: foto amb nota. Maj+F8: ràfega, per als parpelleigs.
+<span class="label">Recorder running</span><br>Play as usual. F8: picture with a note. Shift+F8: burst, for flickering.
+
+" No se ha podido compartir la pestaña: se graba solo el mundo en 3D, sin rótulos ni ventanas."
+" No s'ha pogut compartir la pestanya: es grava només el món en 3D, sense rètols ni finestres."
+" The tab couldn't be shared: only the 3D world is recorded, without labels or windows."
+
+El navegador ha dejado de compartir la pestaña. La grabadora sigue, solo con el mundo en 3D.
+El navegador ha deixat de compartir la pestanya. La gravadora continua, només amb el món en 3D.
+The browser has stopped sharing the tab. The recorder carries on, with the 3D world only.
+
+¿Qué ves mal?
+Què hi veus malament?
+What looks wrong?
+
+<p>La foto ya está guardada. Si quieres, escribe qué te llama la atención.</p>
+<p>La foto ja està desada. Si vols, escriu què et crida l'atenció.</p>
+<p>The picture is already saved. If you like, write what caught your eye.</p>
+
+Guardar y seguir jugando
+Desar i continuar jugant
+Save and keep playing
+
+Ráfaga guardada: seis fotos seguidas.
+Ràfega desada: sis fotos seguides.
+Burst saved: six pictures in a row.
+
+Foto guardada.
+Foto desada.
+Picture saved.

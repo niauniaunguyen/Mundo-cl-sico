@@ -1,0 +1,143 @@
+{
+ "modo": "roma",
+ "sitios": [
+  {
+   "sitio": "Foro Romano",
+   "desglose": {
+    "total": 1717,
+    "personas": [
+     888,
+     2107
+    ],
+    "casas y muros (instancias)": [
+     292,
+     1027
+    ],
+    "piezas sueltas a más de 120 m": [
+     230,
+     46
+    ],
+    "piezas sueltas cerca": [
+     208,
+     624
+    ],
+    "piezas ya fundidas": [
+     48,
+     18
+    ],
+    "vegetación": [
+     24,
+     13
+    ],
+    "rótulos": [
+     13,
+     0
+    ],
+    "partículas y líneas": [
+     7,
+     1
+    ],
+    "aves": [
+     4,
+     63
+    ],
+    "terreno": [
+     3,
+     1020
+    ]
+   }
+  },
+  {
+   "sitio": "Anfiteatro Flavio",
+   "desglose": {
+    "total": 1430,
+    "piezas sueltas a más de 120 m": [
+     802,
+     730
+    ],
+    "casas y muros (instancias)": [
+     328,
+     1553
+    ],
+    "personas": [
+     161,
+     165
+    ],
+    "rótulos": [
+     52,
+     0
+    ],
+    "vegetación": [
+     39,
+     41
+    ],
+    "piezas sueltas cerca": [
+     30,
+     22
+    ],
+    "partículas y líneas": [
+     6,
+     1
+    ],
+    "piezas ya fundidas": [
+     5,
+     0
+    ],
+    "aves": [
+     4,
+     11
+    ],
+    "terreno": [
+     3,
+     1020
+    ]
+   }
+  },
+  {
+   "sitio": "El Palatino",
+   "desglose": {
+    "total": 1581,
+    "piezas sueltas a más de 120 m": [
+     817,
+     724
+    ],
+    "casas y muros (instancias)": [
+     355,
+     801
+    ],
+    "personas": [
+     182,
+     242
+    ],
+    "piezas sueltas cerca": [
+     118,
+     12
+    ],
+    "vegetación": [
+     43,
+     75
+    ],
+    "rótulos": [
+     42,
+     0
+    ],
+    "piezas ya fundidas": [
+     11,
+     5
+    ],
+    "partículas y líneas": [
+     6,
+     1
+    ],
+    "aves": [
+     4,
+     11
+    ],
+    "terreno": [
+     3,
+     1020
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+<meta charset="utf-8">
+<title>Vestir en Atenas y Roma</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&family=GFS+Didot&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: dos manuales de consulta, densos y exactos, para jugar y para clase
+   IDEA lámina de taller textil: toda prenda antigua sale del telar como una pieza plana; se muestra así, a escala
+   PICTURE en cada manual, las prendas desplegadas a la misma escala junto a una persona de 1,70 m
+   COLOUR Atenas: negro de barniz y arcilla de vaso ático; Roma: rojo pompeyano y ocre; fondo de lectura claro
+   TYPE GFS Didot (griego) y Marcellus (capital romana) para títulos; Alegreya para el texto
+   LAYOUT portada a dos columnas (Atenas | Roma); cada manual abre con su banda de lámina y sigue en columnas */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#14110f);--ink:light-dark(#1d1712,#efe7dc);--mute:light-dark(#5b5048,#b9ada0);--rule:light-dark(#ddd2c4,#3a322b);--card:light-dark(#ffffff,#1d1916);
+--at:#17110d;--at2:#cf6a35;--at3:#f2e4cf;--ro:#7a1d14;--ro2:#e3a83b;--ro3:#f6e7d2;--pur:#6b1d45;--accA:light-dark(#a8481c,#e58a55);--accR:light-dark(#8a2116,#ef8a74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Alegreya,Georgia,serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.01em;margin:0}
+h1{font:400 clamp(36px,5.2vw,58px)/1.04 "GFS Didot",Georgia,serif}
+.lede{max-width:66ch;margin:.7em 0 0;color:var(--mute);font-size:18px}
+.covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.cover{display:block;text-decoration:none;border-radius:6px;padding:22px 22px 20px;color:#fff;position:relative;overflow:hidden;min-height:170px}
+.cover.at{background:var(--at);color:var(--at3)}.cover.ro{background:var(--ro);color:var(--ro3)}
+.cover b{display:block;font:400 30px/1.05 "GFS Didot",serif;margin-bottom:6px}.cover.ro b{font-family:Marcellus,serif}
+.cover span{display:block;max-width:34ch;font-size:15.5px;opacity:.92}
+.cover i{font-style:normal;display:inline-block;margin-top:12px;border-bottom:1px solid currentColor;font-size:15px}
+.cover svg{position:absolute;right:-6px;bottom:-6px;width:120px;height:120px;opacity:.9}
+.mhead{color:var(--at3);background:var(--at)}.mhead.ro{color:var(--ro3);background:var(--ro)}
+.mhead h2{font:400 clamp(32px,4.6vw,50px)/1.05 "GFS Didot",serif}.mhead.ro h2{font-family:Marcellus,serif}
+.mhead p{max-width:72ch;margin:.6em 0 0;font-size:17px;opacity:.93}
+.plate{position:relative;min-height:360px;margin-top:18px}.plate>svg{position:absolute;inset:0;width:100%;height:100%}
+.plate text{font:14px Alegreya,serif}
+.platenote{font-size:14px;opacity:.8;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+h3{font:600 23px/1.15 Alegreya,serif;margin:0 0 .45em}
+.sec{border-top:1px solid var(--rule);padding-top:22px;margin-top:30px}
+.sec:first-child{border-top:0;margin-top:0;padding-top:0}
+.sec>h3{font-size:27px}
+.k{border:1px solid var(--rule);background:var(--card);border-radius:6px;padding:16px 18px}
+.k h4{margin:0 0 .2em;font:700 19px/1.2 Alegreya,serif}
+.k .gr{font-style:italic;color:var(--mute);font-size:15px;margin-bottom:.4em;display:block}
+.k p{margin:.35em 0;font-size:16px}
+.k ol{margin:.4em 0 0;padding-left:1.2em;font-size:15.5px}
+.at-s .k h4{color:var(--accA)}.ro-s .k h4{color:var(--accR)}
+p{margin:.55em 0}
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:700;font-size:15px}
+tr:last-child td{border-bottom:0}
+.game{border-left:4px solid var(--accA);padding:10px 14px;background:color-mix(in srgb,var(--accA) 8%,transparent);border-radius:0 6px 6px 0;font-size:15.5px;margin-top:12px}
+.ro-s .game{border-color:var(--accR);background:color-mix(in srgb,var(--accR) 8%,transparent)}
+.game b{font-weight:700}
+.warn{font-size:15.5px}
+.warn li{margin:.35em 0}
+.src{font-size:15px;color:var(--mute)}
+.src li{margin:.3em 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:20px;padding:4px 12px 4px 6px;font-size:15px;background:var(--card)}
+.chip s{display:block;width:20px;height:20px;border-radius:50%;text-decoration:none;border:1px solid rgba(0,0,0,.2)}
+.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.toc .wrap{display:flex;gap:16px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-block:10px;font-size:15px;scrollbar-width:thin}
+.toc a,.toc b{flex:none}
+.toc{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}.toc a:hover{border-color:currentColor}
+.toc b{font-weight:700}
+footer{color:var(--mute);font-size:14.5px}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid2,.covers{grid-template-columns:minmax(0,1fr)}.cover svg{width:90px;height:90px}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 8px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;border:0;padding:4px 10px}.stack td::before{content:attr(data-l);font-weight:700}}
+</style>
+
+<header class="band"><div class="wrap">
+<h1>Vestir en Atenas y Roma</h1>
+<p class="lede">Dos manuales breves para los dos modos de Nóstos: qué se ponía la gente en Atenas en el 386 a.C. y en Roma en el 80 d.C., cómo se lo ponía, de qué estaba hecho y qué decía de quien lo llevaba. Cada dato lleva su fuente; lo que es reconstrucción moderna o conjetura se dice.</p>
+<nav class="covers">
+<a class="cover at" href="#atenas"><b>Atenas, 386 a.C.</b><span>El año de la Paz del Rey. Lana y lino, prendas sin coser que se sujetan con alfileres y cinturones, y un ideal de sencillez.</span><i>Abrir el manual</i>
+<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8c-9 0-12 8-11 15 1 5 4 8 11 8s10-3 11-8c1-7-2-15-11-15z" fill="#cf6a35"/><path d="M38 40c8-6 36-6 44 0l12 74H26z" fill="#cf6a35"/><path d="M38 40c10 10 30 22 56 30l-4 10C70 70 48 58 36 48z" fill="#17110d" opacity=".55"/></svg></a>
+<a class="cover ro" href="#roma"><b>Roma, 80 d.C.</b><span>Tito inaugura el Anfiteatro Flavio. La toga es el traje del ciudadano y la túnica el de todos los días; la púrpura marca el rango.</span><i>Abrir el manual</i>
+<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8c-9 0-12 8-11 15 1 5 4 8 11 8s10-3 11-8c1-7-2-15-11-15z" fill="#e3a83b"/><path d="M36 40c10-7 38-7 48 0l10 74H26z" fill="#f6e7d2"/><path d="M40 40c12 18 40 30 52 60" stroke="#7a1d14" stroke-width="7" fill="none" opacity=".5"/><path d="M49 42v60M71 42v60" stroke="#6b1d45" stroke-width="4"/></svg></a>
+</nav>
+</div></header>
+
+<nav class="toc" aria-label="Índice"><div class="wrap"><b>Atenas:</b><a href="#at-prendas">Prendas</a><a href="#at-quien">Quién lleva qué</a><a href="#at-pies">Pies, cabeza y pelo</a><a href="#at-color">Tejidos y colores</a><a href="#at-err">Errores</a>
+<b>Roma:</b><a href="#ro-prendas">Prendas</a><a href="#ro-quien">Quién lleva qué</a><a href="#ro-pies">Pies, cabeza y pelo</a><a href="#ro-color">Tejidos y colores</a><a href="#ro-err">Errores</a><a href="#fuentes">Fuentes</a></div></nav>
+
+<!-- ================================================================ ATENAS -->
+<section id="atenas" class="band mhead"><div class="wrap">
+<h2>Atenas, 386 a.C.</h2>
+<p>Casi nada se cortaba ni se cosía con forma. Del telar vertical salía un rectángulo de lana o de lino, y el cuerpo, los alfileres y el cinturón le daban la forma. La misma pieza podía ser manta de noche y manto de día. Abajo, las prendas desplegadas a la misma escala.</p>
+<div class="plate" id="plateA"></div>
+<p class="platenote">Medidas aproximadas de reconstrucciones modernas (Losfeld 1991; Lee 2015; Cleland, Davies y Llewellyn-Jones 2007). No hay patrones antiguos: varían con la persona y el telar.</p>
+</div></section>
+
+<section class="band at-s"><div class="wrap">
+<div class="sec" id="at-prendas"><h3>Las prendas</h3>
+<div class="grid3">
+<div class="k"><h4>Quitón</h4><span class="gr">chitōn · túnica interior</span><p>La prenda de debajo, de hombres y mujeres. El jonio es de lino, ancho, y se cierra con botones o fíbulas a lo largo de los brazos, lo que forma falsas mangas. Se ciñe y la tela sobrante cae por encima del cinturón (el <i>kolpos</i>). Los hombres lo llevan corto, a la rodilla; los mayores, los sacerdotes y las mujeres, hasta los pies.</p>
+<ol><li>Dos piezas cosidas por los lados, o una doblada.</li><li>Se cierra el borde superior en 4–8 puntos.</li><li>Cinturón y, a veces, cordones cruzados al pecho.</li></ol></div>
+<div class="k"><h4>Peplo</h4><span class="gr">peplos · vestido de lana sujeto con alfileres</span><p>Un rectángulo de lana con el borde superior doblado hacia fuera (el <i>apoptygma</i>) y sujeto en los hombros con dos alfileres largos. Abierto por un costado o cosido. En el siglo IV es ya algo antiguo y solemne: es el vestido de Atenea y de las estatuas de diosas.</p>
+<p>Heródoto (V 87–88) cuenta que las atenienses dejaron el peplo dorio por el quitón jonio. Unas mujeres mataron a alfilerazos al único superviviente de una derrota, y desde entonces se les prohibieron los alfileres largos.</p></div>
+<div class="k"><h4>Himation</h4><span class="gr">himation · manto grande</span><p>El manto rectangular de lana que define al ciudadano. Encima del quitón o, para los austeros, directamente sobre la piel. Se pone con una esquina sobre el hombro izquierdo, rodea la espalda, pasa bajo el brazo derecho y vuelve al hombro izquierdo. Llevar el brazo derecho dentro es señal de compostura: Esquines (Contra Timarco 25) recuerda que así se representaba a Solón.</p>
+<p>Las mujeres lo llevan también, y fuera de casa suelen cubrirse la cabeza con él.</p></div>
+<div class="k"><h4>Exomis</h4><span class="gr">exōmis · túnica de trabajo</span><p>Un quitón corto que se ata solo sobre el hombro izquierdo y deja libre el derecho y el pecho. Es la ropa de artesanos, campesinos, remeros y esclavos, y la del dios Hefesto en los vasos. Puede ser también un manto pequeño anudado de la misma manera.</p></div>
+<div class="k"><h4>Clámide</h4><span class="gr">chlamys · capa corta</span><p>Capa rectangular, a veces de esquinas redondeadas, prendida con una fíbula sobre el hombro derecho. Es la prenda de los jinetes, los viajeros y los efebos, los jóvenes de 18 a 20 años. Suele ir con el sombrero <i>petasos</i>.</p></div>
+<div class="k"><h4>Tribon</h4><span class="gr">tribōn · manto basto</span><p>Un himation pequeño, raído y sin quitón debajo. Lo llevan los pobres, los admiradores de Esparta y los filósofos. Antifonte se burla de Sócrates porque lleva el mismo manto en verano y en invierno, va descalzo y no tiene quitón (Jenofonte, Memorables I 6, 2). En el Pluto de Aristófanes (388 a.C.) es la ropa de la pobreza.</p></div>
+</div>
+<p class="game"><b>En el juego.</b> El ciudadano lleva himation sobre quitón y el obrero una túnica corta. Desde esta versión, muchas mujeres llevan además el <i>sakkos</i>, el saco de tela para el pelo. Las capas de las figuras se tiñen con colores de tintes antiguos.</p>
+</div>
+
+<div class="sec" id="at-quien"><h3>Quién lleva qué</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Persona</th><th>Ropa de diario</th><th>Señales</th></tr></thead><tbody>
+<tr><td data-l="Persona">Ciudadano adulto</td><td data-l="Diario">Quitón corto y himation. En casa, solo el quitón.</td><td data-l="Señales">Barba. Bastón al pasear por el ágora. Anillo de sello.</td></tr>
+<tr><td data-l="Persona">Mujer libre</td><td data-l="Diario">Quitón largo o peplo, y himation que se sube a la cabeza al salir.</td><td data-l="Señales">Pelo largo recogido (sakkos, redecilla o cinta). Joyas según la fortuna.</td></tr>
+<tr><td data-l="Persona">Esclavo o esclava</td><td data-l="Diario">Lo mismo que los pobres: exomis o quitón corto, a menudo descalzos.</td><td data-l="Señales">Ninguna obligatoria. El «Viejo Oligarca» se queja de que en Atenas no se distingue a un esclavo de un ciudadano por la ropa ([Jenofonte], Rep. Ath. I 10).</td></tr>
+<tr><td data-l="Persona">Artesano, remero</td><td data-l="Diario">Exomis. Gorro de fieltro (<i>pilos</i>).</td><td data-l="Señales">Manos y ropa del oficio: tinte, carbón, barro.</td></tr>
+<tr><td data-l="Persona">Efebo, jinete</td><td data-l="Diario">Clámide y petasos. Botas altas para montar.</td><td data-l="Señales">Sin barba o con barba incipiente. Pelo largo en los jóvenes ricos (Aristófanes, Nubes 14).</td></tr>
+<tr><td data-l="Persona">Hoplita</td><td data-l="Diario">Exomis o quitón corto bajo la coraza (de lino o de bronce, a menudo ninguna), casco de tipo <i>pilos</i>, escudo y grebas.</td><td data-l="Señales">Cada uno se pagaba el equipo. Hacia el 390 se aligera (los peltastas de Ifícrates).</td></tr>
+<tr><td data-l="Persona">Niños y niñas</td><td data-l="Diario">Túnica corta o nada a pleno verano. Las niñas que servían a Ártemis en Braurón, una túnica de color azafrán (Aristófanes, Lisístrata 645).</td><td data-l="Señales">Amuletos. Pelo largo hasta una ofrenda ritual.</td></tr>
+</tbody></table></div>
+<p><b>Bodas, luto, fiestas.</b> La novia lleva velo y corona, y se le levanta el velo ante el novio. En el luto se visten ropas oscuras y se corta el pelo (Eurípides, Alcestis 425–429). En el banquete hay coronas de hojas o flores y perfume. Para el ejercicio se desnudan: el gimnasio es el lugar «del desnudo», <i>gymnós</i>.</p>
+</div>
+
+<div class="sec" id="at-pies"><h3>Pies, cabeza y pelo</h3>
+<div class="grid2">
+<div><p><b>Descalzos.</b> Mucha gente va descalza por la ciudad, y no siempre por pobreza. Sócrates va descalzo hasta en invierno, y en el Banquete de Platón (174a) llama la atención que se haya lavado y calzado. Hay sandalias de suela y correas, zapatos cerrados de fieltro o cuero (<i>embades</i>), sandalias de cordones (<i>krepides</i>), zapatos «laconios» de hombre y zapatillas «persas» de mujer (Aristófanes, Nubes 151; Asambleístas 74, 269).</p>
+<p><b>La cabeza.</b> Los hombres van sin sombrero en la ciudad. En el campo y de viaje llevan el <i>petasos</i> de ala ancha, y los trabajadores y marineros el <i>pilos</i> de fieltro. Las mujeres se cubren con el himation o un velo, y en el campo se ponen un sombrero de paja puntiagudo.</p></div>
+<div><p><b>Pelo y barba.</b> El adulto ciudadano lleva barba recortada y el pelo corto o mediano. El pelo largo es cosa de jóvenes ricos, caballeros y admiradores de Esparta. Tucídides (I 6, 3) cuenta que los atenienses ricos de antes llevaban túnicas de lino y se recogían el moño con cigarras de oro, y que hacía poco que lo habían dejado por una ropa más sencilla.</p>
+<p><b>Las mujeres</b> llevan el pelo largo recogido en moño, con cinta, redecilla (<i>kekryphalos</i>) o saco (<i>sakkos</i>). Se maquillan con albayalde para blanquear la piel y raíz de onoquiles para el colorete, y usan zapatos altos para parecer más altas. Iscómaco le pide a su mujer que lo deje (Jenofonte, Económico 10, 2).</p></div>
+</div>
+</div>
+
+<div class="sec" id="at-color"><h3>Tejidos y colores</h3>
+<div class="grid2">
+<div><p><b>Lana</b> casi siempre: se hila y se teje en casa. Es el trabajo de las mujeres de la casa y de sus esclavas (Jenofonte, Económico 7, 6 y 7, 36). <b>Lino</b> importado para los quitones finos: el de Amorgos era famoso por casi transparente (Lisístrata 150). Ya en el siglo IV se conoce la seda silvestre de Cos (Aristóteles, Historia de los animales V 19). Lavar y abatanar es oficio de los bataneros (<i>knapheis</i>).</p>
+<p>La ropa normal es del color de la lana o blanqueada. Los colores vivos cuestan dinero y son cosa de mujeres, de fiestas y de ricos. En la Lisístrata (vv. 42–53) las mujeres presumen de vestidos de azafrán, perfumes, zapatillas y túnicas transparentes.</p></div>
+<div><div class="chips">
+<span class="chip"><s style="background:#e8dcc4"></s>lana natural, blanqueada</span>
+<span class="chip"><s style="background:#7d6b58"></s>lana parda o gris, sin teñir</span>
+<span class="chip"><s style="background:#e0a32c"></s>azafrán (<i>krokotos</i>)</span>
+<span class="chip"><s style="background:#a33b2a"></s>rubia (raíz de granza)</span>
+<span class="chip"><s style="background:#b0263a"></s>quermes (<i>kokkos</i>)</span>
+<span class="chip"><s style="background:#3f527a"></s>glasto (azul)</span>
+<span class="chip"><s style="background:#5f1d43"></s>púrpura de múrice, carísima</span>
+<span class="chip"><s style="background:#262019"></s>negro o pardo oscuro, luto</span>
+</div>
+<p class="game"><b>En el juego.</b> Las figuras de Atenas usan esta gama. El blanco brillante sale demasiado limpio: la lana blanqueada era más cálida y se ensuciaba.</p></div>
+</div>
+</div>
+
+<div class="sec" id="at-err"><h3>Errores frecuentes en películas y juegos</h3>
+<ul class="warn">
+<li><b>Ropa cosida y entallada.</b> No hay mangas cortadas ni patrones. Si una prenda tiene forma, la forma la dan los alfileres, el cinturón y el cuerpo.</li>
+<li><b>Todo blanco.</b> Las estatuas estaban pintadas y la ropa tenía bordes tejidos, franjas y colores. Lo que se ha perdido es el color, no las ganas de llevarlo.</li>
+<li><b>Mujeres con la cabeza siempre descubierta en la calle.</b> El velo y el manto sobre la cabeza eran normales (Llewellyn-Jones 2003).</li>
+<li><b>Esclavos con argollas o harapos de uniforme.</b> En Atenas no había ropa de esclavo; vestían como los pobres libres.</li>
+<li><b>Botones y cremalleras modernos, pantalones.</b> Los pantalones eran cosa de escitas y persas, y los atenienses los veían como ropa extranjera.</li>
+</ul>
+</div>
+</div></section>
+
+<!-- ================================================================ ROMA -->
+<section id="roma" class="band mhead ro"><div class="wrap">
+<h2>Roma, 80 d.C.</h2>
+<p>En Roma sí se cosía, pero el principio es el mismo: piezas tejidas a medida en el telar, a veces ya con su forma curva, como la toga. La gran diferencia es social. La ropa dice si eres ciudadano, de qué orden, si eres niño, matrona o soldado, y las leyes y las costumbres lo vigilan.</p>
+<div class="plate" id="plateR"></div>
+<p class="platenote">Medidas aproximadas de reconstrucciones modernas (Stone y Goldman en Sebesta y Bonfante 1994; Croom 2002). La toga del siglo I d.C. es mucho mayor que la de la República.</p>
+</div></section>
+
+<section class="band ro-s"><div class="wrap">
+<div class="sec" id="ro-prendas"><h3>Las prendas</h3>
+<div class="grid3">
+<div class="k"><h4>Túnica</h4><span class="gr">tunica · la ropa de todos</span><p>Dos rectángulos de lana cosidos, con aberturas para la cabeza y los brazos, y ceñidos con cinturón. Los hombres la llevan a la rodilla. Quintiliano (XI 3, 138) dice que por delante debe quedar algo por debajo de la rodilla y por detrás a media pierna. Más larga es afeminada; más corta, de soldado. Debajo puede ir una segunda túnica. Quien solo lleva túnica es la plebe trabajadora: el «populacho en túnica» de Horacio (Epístolas I 7, 65).</p></div>
+<div class="k"><h4>Clavus</h4><span class="gr">latus o angustus clavus · franja de púrpura</span><p>Dos franjas verticales de púrpura en la túnica, del hombro al bajo, por delante y por detrás. La ancha (<i>latus clavus</i>) es de los senadores; la estrecha (<i>angustus</i>), de los caballeros, que además llevan anillo de oro (Plinio, Historia natural XXXIII 29). Es la marca de rango más visible del día a día.</p></div>
+<div class="k"><h4>Toga</h4><span class="gr">toga · el traje del ciudadano</span><p>Una pieza enorme de lana blanca, de borde curvo. Solo pueden llevarla los ciudadanos: los desterrados pierden el derecho (Plinio el Joven, Cartas IV 11, 3). Es pesada, cara de lavar y de poner. Augusto mandó a los ediles que no dejaran entrar en el Foro a nadie sin ella (Suetonio, Augusto 40, 5).</p>
+<ol><li>Un extremo sobre el hombro izquierdo, cayendo por delante hasta los pies.</li><li>El resto, por la espalda y bajo el brazo derecho.</li><li>Por delante en diagonal, formando el gran pliegue curvo (<i>sinus</i>), y otra vez sobre el hombro izquierdo.</li><li>Se saca un bolsillo de tela (<i>umbo</i>) del cruce del pecho.</li></ol></div>
+<div class="k"><h4>Estola y palla</h4><span class="gr">stola, palla · ropa de matrona</span><p>La <i>stola</i> es un vestido largo de tirantes que se pone sobre la túnica. Es la insignia de la mujer casada respetable (Ovidio, Arte de amar I 31–32, con las cintas del pelo y el volante largo que tapa los pies). Encima va la <i>palla</i>, un manto grande que se sube a la cabeza al salir. Hacia el 80 d.C. la estola sigue en los retratos oficiales, pero en la calle ya se ve poco.</p></div>
+<div class="k"><h4>Capas</h4><span class="gr">paenula, lacerna, sagum</span><p>La <i>paenula</i> es una capa cerrada en forma de campana, con capucha, de lana gruesa o cuero: para viajar y para la lluvia. La <i>lacerna</i> es abierta y se prende al hombro, a menudo sobre la toga y en colores. El <i>sagum</i> es la capa rectangular de los soldados.</p></div>
+<div class="k"><h4>Ropa de fiesta y de rito</h4><span class="gr">toga praetexta, pulla, candida; synthesis</span><p>La <i>praetexta</i> lleva un borde de púrpura: la visten los magistrados y los niños libres. La <i>pulla</i>, oscura, es de luto. La <i>candida</i> está blanqueada con greda y la llevan los candidatos (de ahí la palabra). En las Saturnales la toga se deja y se viste la <i>synthesis</i>, un conjunto ligero de colores, con el gorro <i>pilleus</i> (Marcial XIV 1; Séneca, Cartas 18, 2).</p></div>
+</div>
+<p class="game"><b>En el juego.</b> El togado lleva toga y algunos llevan clavus: pocos, como en la realidad (ancho en 1 de cada 10 togados, estrecho en 2). Los niños libres llevan la bulla de oro al cuello y las niñas la <i>lunula</i>.</p>
+</div>
+
+<div class="sec" id="ro-quien"><h3>Quién lleva qué</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Persona</th><th>Ropa de diario</th><th>Señales</th></tr></thead><tbody>
+<tr><td data-l="Persona">Senador</td><td data-l="Diario">Túnica de clavus ancho y toga en público.</td><td data-l="Señales">Calceus senatorio, zapato negro de correas altas. Los patricios llevan además una media luna de marfil en el zapato.</td></tr>
+<tr><td data-l="Persona">Caballero</td><td data-l="Diario">Túnica de clavus estrecho, toga en público.</td><td data-l="Señales">Anillo de oro.</td></tr>
+<tr><td data-l="Persona">Ciudadano corriente</td><td data-l="Diario">Túnica, y lacerna o paenula. Toga solo para el Foro, los tribunales, el teatro o visitar a su patrono.</td><td data-l="Señales">Afeitado y pelo corto (moda de Tito). Juvenal (III 171–172): en buena parte de Italia nadie se pone la toga «salvo de muerto».</td></tr>
+<tr><td data-l="Persona">Matrona</td><td data-l="Diario">Túnica larga, estola, palla sobre la cabeza.</td><td data-l="Señales">Cintas en el pelo (<i>vittae</i>). Peinado flavio de rizos altos en las ricas.</td></tr>
+<tr><td data-l="Persona">Esclavo o esclava</td><td data-l="Diario">Túnica corta, a menudo de lana basta y oscura.</td><td data-l="Señales">Ninguna obligatoria. El Senado pensó en vestirlos distinto, pero temió que se dieran cuenta de cuántos eran (Séneca, Sobre la clemencia I 24, 1). La toga les estaba prohibida.</td></tr>
+<tr><td data-l="Persona">Liberto</td><td data-l="Diario">Como un ciudadano corriente.</td><td data-l="Señales">El día de la manumisión, pelo rapado y gorro <i>pilleus</i>.</td></tr>
+<tr><td data-l="Persona">Niño libre</td><td data-l="Diario">Túnica. Toga praetexta en ocasiones.</td><td data-l="Señales">Bulla al cuello, de oro o de cuero (Plinio, HN XXXIII 10; Macrobio, Saturnales I 6). Hacia los 15 años toma la toga viril en las Liberalia del 17 de marzo (Ovidio, Fastos III 771–788).</td></tr>
+<tr><td data-l="Persona">Niña libre</td><td data-l="Diario">Túnica larga.</td><td data-l="Señales">Lunula, colgante de media luna (Plauto, Epídico 639–640).</td></tr>
+<tr><td data-l="Persona">Legionario</td><td data-l="Diario">Túnica corta, cinturón con faldón de tiras, <i>caligae</i> claveteadas, pañuelo al cuello (<i>focale</i>). En combate, coraza de láminas o de malla y casco.</td><td data-l="Señales">El cinturón lo distingue del civil. Josefo (Guerra VI 85) cuenta cómo un centurión resbaló con los clavos de sus botas en el Templo.</td></tr>
+<tr><td data-l="Persona">Novia</td><td data-l="Diario">Túnica recta tejida para la boda, velo naranja (<i>flammeum</i>), nudo de Hércules en el cinturón.</td><td data-l="Señales">Peinado de seis trenzas (<i>seni crines</i>), partido con una punta de lanza.</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="sec" id="ro-pies"><h3>Pies, cabeza y pelo</h3>
+<div class="grid2">
+<div><p><b>Calzado.</b> Con la toga se llevaba el <i>calceus</i>, un zapato cerrado de cuero, y nunca sandalias en público. Las <i>soleae</i> eran para casa y para el banquete: se dejaban al reclinarse. Aulo Gelio (XIII 22) recoge la queja de un maestro porque unos senadores salían a la calle en sandalias galas. Los soldados llevaban <i>caligae</i> de tiras con suela claveteada, y los campesinos zuecos (<i>sculponeae</i>) o zapatos bastos.</p>
+<p><b>Cabeza.</b> Los hombres van sin sombrero. Para el sacrificio cubren la cabeza con un pliegue de la toga (<i>capite velato</i>). Para el sol y los viajes hay sombreros de ala, y para la lluvia, la capucha de la paenula.</p></div>
+<div><p><b>Hombres.</b> En el 80 d.C. van afeitados y con pelo corto peinado hacia delante, como Vespasiano y Tito en sus retratos. La barba no vuelve a ser normal hasta Adriano, unos 40 años después.</p>
+<p><b>Mujeres.</b> En época flavia las ricas llevan un frente alto de rizos sobre una armadura, con el resto del pelo recogido en trenzas detrás. Así aparece Julia, la hija de Tito, en sus retratos. Juvenal (VI 502–503) se burla de esos peinados de «tantos pisos», y Marcial (II 66) de una señora que pega a su esclava por un rizo mal puesto. Se usaban pelucas y postizos de pelo comprado, a veces rubio germano (Ovidio, Arte de amar III 163–165).</p></div>
+</div>
+</div>
+
+<div class="sec" id="ro-color"><h3>Tejidos y colores</h3>
+<div class="grid2">
+<div><p><b>Lana</b> sobre todo, y <b>lino</b> para prendas interiores y velas. Las sedas de Cos (<i>Coae vestes</i>), casi transparentes, y la seda china de los <i>Seres</i> son lujo escandaloso para los moralistas (Plinio, HN XI 76–78; Séneca, Sobre los beneficios VII 9, 5). La ropa se lavaba en las <i>fullonicae</i> con orina, greda y pisoteo. Vespasiano le puso un impuesto a la orina, y a Tito, que protestó, le contestó lo de «el dinero no huele» (Suetonio, Vespasiano 23, 3).</p>
+<p><b>La púrpura</b> de múrice de Tiro, teñida dos veces, no se compraba en tiempos de Augusto por menos de 1000 denarios la libra (Plinio, HN IX 137). Nerón llegó a prohibir ciertos tonos (Suetonio, Nerón 32, 3). Ovidio (Arte de amar III 169–192) da a las mujeres una lista de colores más baratos.</p></div>
+<div><div class="chips">
+<span class="chip"><s style="background:#f1ece0"></s>toga pura, blanco natural</span>
+<span class="chip"><s style="background:#fbfaf6"></s>toga candida, con greda</span>
+<span class="chip"><s style="background:#3a2f28"></s>toga pulla, luto</span>
+<span class="chip"><s style="background:#6b1d45"></s>púrpura de Tiro</span>
+<span class="chip"><s style="background:#e07a1f"></s>naranja del flammeum</span>
+<span class="chip"><s style="background:#8fb3c9"></s>«color del aire» (Ovidio)</span>
+<span class="chip"><s style="background:#6b8f5a"></s>verde mirto</span>
+<span class="chip"><s style="background:#8a5a3a"></s>castaño, para el trabajo</span>
+<span class="chip"><s style="background:#b5452e"></s>rojo de rubia</span>
+</div>
+<p class="game"><b>En el juego.</b> La franja del clavus es púrpura oscura y los obreros y esclavos llevan la piel curtida y el bajo de la ropa con polvo. Las togas de las figuras salen más blancas de lo normal: solo la <i>candida</i> brillaba así.</p></div>
+</div>
+</div>
+
+<div class="sec" id="ro-err"><h3>Errores frecuentes en películas y juegos</h3>
+<ul class="warn">
+<li><b>Todos con toga todo el día.</b> La toga era para ocasiones y lugares públicos. En la calle dominaba la túnica con capa. Es también un exceso de este juego.</li>
+<li><b>Romanos con barba en el siglo I.</b> Es moda del siglo II, desde Adriano.</li>
+<li><b>Sandalias con la toga.</b> Con la toga iba el calceus; las sandalias eran para estar en casa.</li>
+<li><b>Púrpura por todas partes.</b> Era carísima y marcaba el rango. Lo normal eran tintes vegetales y la lana sin teñir.</li>
+<li><b>Legionarios con capa roja y coraza de láminas en todas las escenas.</b> El color de las túnicas militares se discute, y la coraza de láminas convivía con la de malla. En marcha y en el campamento se usaba poco.</li>
+<li><b>Mujeres «a la griega» en el siglo I.</b> La matrona flavia se reconoce por la palla, las cintas y el peinado; no se vestía como una ateniense del 400 a.C.</li>
+</ul>
+</div>
+
+<div class="sec" id="fuentes"><h3>Fuentes</h3>
+<div class="grid2">
+<div><p><b>Antiguas</b> (citadas arriba, en paráfrasis)</p>
+<ul class="src">
+<li>Heródoto V 87–88; Tucídides I 6; Jenofonte, Memorables I 6 y Económico 7 y 10; [Jenofonte], República de los atenienses I 10; Platón, Banquete 174a; Esquines, Contra Timarco 25.</li>
+<li>Aristófanes: Nubes 14, 151; Lisístrata 42–53, 150, 645; Asambleístas 74, 269; Pluto (388 a.C.). Eurípides, Alcestis 425–429. Aristóteles, Historia de los animales V 19.</li>
+<li>Quintiliano XI 3, 137–141; Suetonio, Augusto 40 y 73, Nerón 32, Vespasiano 23; Plinio, Historia natural IX 124–141, XI 76–78, XXXIII 10 y 29; Plinio el Joven, Cartas IV 11.</li>
+<li>Ovidio, Arte de amar I 31–32 y III 163–192, Fastos III 771–788; Juvenal III 171–172 y VI 502–503; Marcial II 66, XIV 1; Horacio, Epístolas I 7, 65; Séneca, Sobre la clemencia I 24, Cartas 18; Aulo Gelio XIII 22; Plauto, Epídico 639–640; Macrobio, Saturnales I 6; Josefo, Guerra de los judíos VI 85.</li>
+</ul></div>
+<div><p><b>Modernas</b></p>
+<ul class="src">
+<li>Cleland, L., Davies, G. y Llewellyn-Jones, L., <i>Greek and Roman Dress from A to Z</i>, Routledge, 2007.</li>
+<li>Lee, M. M., <i>Body, Dress, and Identity in Ancient Greece</i>, Cambridge, 2015.</li>
+<li>Llewellyn-Jones, L., <i>Aphrodite's Tortoise: The Veiled Woman of Ancient Greece</i>, Classical Press of Wales, 2003.</li>
+<li>Losfeld, G., <i>Essai sur le costume grec</i>, París, 1991.</li>
+<li>Sebesta, J. L. y Bonfante, L. (eds.), <i>The World of Roman Costume</i>, Wisconsin, 1994 (capítulos de Stone sobre la toga y Goldman sobre la reconstrucción).</li>
+<li>Croom, A. T., <i>Roman Clothing and Fashion</i>, Tempus, 2002.</li>
+<li>Olson, K., <i>Dress and the Roman Woman</i>, Routledge, 2008; <i>Masculinity and Dress in Roman Antiquity</i>, Routledge, 2017.</li>
+<li>Edmondson, J. y Keith, A. (eds.), <i>Roman Dress and the Fabrics of Roman Culture</i>, Toronto, 2008.</li>
+</ul></div>
+</div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Manuales de consulta para Nóstos. Las medidas de las láminas y algunos detalles (el color de las túnicas militares, la frecuencia real de la estola) son reconstrucciones o debates abiertos y se indican como tales.</div></footer>
+
+<script>
+{
+const A=[
+ {n:'Quitón jonio',w:1.9,h:1.5,sh:'chiton',d:'≈ 1,9 × 1,5 m'},
+ {n:'Peplo',w:1.8,h:1.9,sh:'peplos',d:'≈ 1,8 × 1,9 m (con el doblez)'},
+ {n:'Himation',w:2.6,h:1.5,sh:'rect',d:'≈ 2,6 × 1,5 m'},
+ {n:'Exomis',w:1.6,h:1.0,sh:'exomis',d:'≈ 1,6 × 1 m'},
+ {n:'Clámide',w:1.8,h:1.0,sh:'chlamys',d:'≈ 1,8 × 1 m'},
+ {n:'Tribon',w:2.0,h:1.2,sh:'rect',d:'≈ 2 × 1,2 m'}];
+const R=[
+ {n:'Toga (s. I d.C.)',w:5.5,h:2.3,sh:'toga',d:'≈ 5,5 × 2,3 m'},
+ {n:'Túnica (una pieza)',w:1.3,h:1.3,sh:'tunica',d:'≈ 1,3 × 1,3 m'},
+ {n:'Palla',w:2.8,h:1.5,sh:'rect',d:'≈ 2,8 × 1,5 m'},
+ {n:'Paenula',w:2.6,h:1.3,sh:'paenula',d:'≈ 2,6 m de diámetro'},
+ {n:'Sagum',w:1.5,h:1.0,sh:'rect',d:'≈ 1,5 × 1 m'}];
+const css=getComputedStyle(document.documentElement);
+function shape(it,x,y,s,col,ink,acc){const w=it.w*s,h=it.h*s;let o='';
+ if(it.sh==='toga'){o+=`<path d="M${x} ${y+h*0.15} Q${x+w/2} ${y+h*1.9} ${x+w} ${y+h*0.15} L${x+w} ${y} L${x} ${y} Z" fill="${col}" stroke="${ink}" stroke-width="1.2"/>`;}
+ else if(it.sh==='paenula'){o+=`<path d="M${x} ${y} A${w/2} ${h} 0 0 0 ${x+w} ${y} Z" fill="${col}" stroke="${ink}" stroke-width="1.2"/><path d="M${x+w/2-0.18*s} ${y} q${0.18*s} ${-0.45*s} ${0.36*s} 0" fill="${col}" stroke="${ink}" stroke-width="1.2"/><circle cx="${x+w/2}" cy="${y+0.07*s}" r="${0.12*s}" fill="none" stroke="${ink}" stroke-dasharray="3 3"/>`;}
+ else if(it.sh==='chlamys'){const r=0.18*s;o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${col}" stroke="${ink}" stroke-width="1.2"/><circle cx="${x+w*0.5}" cy="${y+6}" r="4" fill="${acc}"/>`;}
+ else{o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}" stroke="${ink}" stroke-width="1.2"/>`;}
+ if(it.sh==='chiton')for(let i=1;i<8;i++)if(i!==4)o+=`<circle cx="${x+w*i/8}" cy="${y+5}" r="3" fill="${acc}"/>`;
+ if(it.sh==='peplos'){o+=`<line x1="${x}" y1="${y+h*0.3}" x2="${x+w}" y2="${y+h*0.3}" stroke="${ink}" stroke-dasharray="5 4"/><circle cx="${x+w*0.25}" cy="${y+5}" r="3.5" fill="${acc}"/><circle cx="${x+w*0.75}" cy="${y+5}" r="3.5" fill="${acc}"/>`;}
+ if(it.sh==='exomis')o+=`<path d="M${x+w*0.72} ${y} l8 -8 m-8 8 l-8 -8" stroke="${acc}" stroke-width="2.5" fill="none"/>`;
+ if(it.sh==='tunica'){const c=it.clav;o+=`<line x1="${x+w*0.32}" y1="${y}" x2="${x+w*0.32}" y2="${y+h}" stroke="#6b1d45" stroke-width="${Math.max(3,0.07*s)}"/><line x1="${x+w*0.68}" y1="${y}" x2="${x+w*0.68}" y2="${y+h}" stroke="#6b1d45" stroke-width="${Math.max(3,0.07*s)}"/>`;}
+ return o;}
+function person(x,base,s,col){const H=1.7*s,hw=0.22*s;return `<g fill="${col}"><circle cx="${x}" cy="${base-H+0.11*s}" r="${0.11*s}"/><path d="M${x-hw} ${base-H+0.28*s} Q${x} ${base-H+0.2*s} ${x+hw} ${base-H+0.28*s} L${x+hw*0.8} ${base} L${x-hw*0.8} ${base} Z"/></g>`;}
+function plate(el,L,col,ink,acc,lab){const draw=()=>{const W=el.clientWidth;const pad=16,gap=Math.max(18,W*0.03),lh=40;
+  // escala: que la fila más larga quepa; personas de 1,70 m como medida
+  const maxW=Math.max(...L.map(i=>i.w))+0.6;let s=Math.min(110,(W-pad*2)/Math.max(maxW,W<560?3.2:6.8));
+  const rows=[];let row=[],rw=0.6*s+gap;const sw=it=>Math.max(it.w*s,Math.max(it.n.length,it.d.length)*7.2);for(const it of L){const w=sw(it);if(row.length&&rw+w>W-pad*2){rows.push(row);row=[];rw=0;}row.push(it);rw+=w+gap;}if(row.length)rows.push(row);
+  let y=pad+20,o='';rows.forEach((r,ri)=>{const rh=Math.max(...r.map(i=>i.sh==='toga'?i.h*0.95:i.h))*s,base=y+Math.max(rh,1.75*s);let x=pad;
+   if(ri===0){o+=person(x+0.25*s,base,s,lab);o+=`<text x="${x}" y="${base+18}" fill="${lab}">1,70 m</text>`;x+=0.6*s+gap;}
+   for(const it of r){const top=base-(it.sh==='toga'?it.h*0.95:it.h)*s;o+=shape(it,x,top,s,col,ink,acc);o+=`<text x="${x}" y="${base+18}" fill="${lab}" font-weight="700">${it.n}</text><text x="${x}" y="${base+36}" fill="${lab}" opacity=".85">${it.d}</text>`;x+=sw(it)+gap;}
+   y=base+lh+20;});
+  el.style.height=(y)+'px';el.innerHTML=`<svg viewBox="0 0 ${W} ${y}" role="img" aria-label="Prendas desplegadas a escala">${o}</svg>`;};
+ const ro=new ResizeObserver(draw);ro.observe(el);draw();}
+plate(document.getElementById('plateA'),A,'#cf6a35','#17110d','#f2e4cf','#f2e4cf');
+plate(document.getElementById('plateR'),R,'#f3e6d0','#3a120d','#e3a83b','#f6e7d2');
+}
+</script>

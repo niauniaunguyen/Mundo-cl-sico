@@ -1,0 +1,157 @@
+<title>Culturas del mundo antiguo</title>
+<meta name="claude:search" content="Dos mapamundis interactivos con los pueblos, reinos e imperios del mundo en el 386 a.C. y en el 80 d.C. Se cambia de época con dos pestañas, se acerca el mapa a una región y se toca cada cultura para leer una breve explicación. Parece un atlas histórico escolar coloreado.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe3,#14181d);--ink:light-dark(#22201b,#ece6d8);--mute:light-dark(#6a6253,#a9a294);--sea:light-dark(#bcd6e3,#10283a);--sea2:light-dark(#a9cadb,#0c2131);--land:light-dark(#e8e0cc,#3a3a33);--line:light-dark(#fffdf6,#1b1f22);--halo:light-dark(#fbf8f0,#0e1215);--card:light-dark(#fffdf7,#1d2228);--acc:#b3262e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto}
+h1{font:800 clamp(32px,5vw,50px)/1.05 Alegreya,Georgia,serif;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 16px "Alegreya Sans",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button b{font:800 20px Alegreya,Georgia,serif;margin-right:6px}
+.views{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.views button{font-size:15px;padding:0 14px;border-width:1px}
+.map{position:relative;border-radius:14px;overflow:hidden;background:var(--sea);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;padding:0;background:var(--card);border-width:1px;font-size:22px}
+.era{position:absolute;left:12px;bottom:10px;font:800 clamp(22px,3.4vw,40px)/1 Alegreya,Georgia,serif;color:var(--ink);opacity:.55;pointer-events:none}
+.reg{stroke:var(--line);stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer;fill-opacity:.86}
+.reg:hover{fill-opacity:1}.reg.on{stroke:var(--ink);stroke-width:2.4;fill-opacity:1}
+.lbl{font:700 12px "Alegreya Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:3.2px;stroke-linejoin:round;text-anchor:middle;pointer-events:none}
+.pt circle{fill:var(--ink);stroke:var(--halo);stroke-width:1.5}.pt text{font:italic 500 11.5px "Alegreya Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:3px}
+.info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:12px;padding:14px 16px;margin-top:12px;min-height:76px}
+.sw{width:26px;height:26px;border-radius:7px;margin-top:3px;background:var(--mute)}
+.info h2{font:800 22px/1.15 Alegreya,Georgia,serif;margin:0 0 2px}.info p{margin:0;max-width:75ch}
+.hh{font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:12px 0 4px}.hh[hidden],#ihechos:empty{display:none}
+#ihechos{margin:0;padding-left:1.1em;column-width:340px;column-gap:32px}#ihechos li{margin:0 0 6px;break-inside:avoid}
+.zone h3{font:800 20px Alegreya,Georgia,serif;margin:22px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;font-weight:500;font-size:15px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card);padding:0 12px 0 8px;display:flex;align-items:center;gap:8px;border-radius:9px}
+.chips i{width:16px;height:16px;border-radius:4px;flex:none}
+.note{color:var(--mute);font-size:14px;margin-top:26px;max-width:90ch}
+.load{padding:40px;color:var(--mute)}
+@media(max-width:600px){.views button{font-size:14px;padding:0 11px}}
+</style>
+<div class="band"><div class="wrap">
+ <h1>Culturas del mundo antiguo</h1>
+ <p class="sub">Quién vivía dónde en las dos épocas de Nóstos. Toca una cultura para leer quiénes eran, o acerca el mapa a una región.</p>
+ <div class="tabs" role="group" aria-label="Época">
+  <button id="t386" aria-pressed="true"><b>386 a.C.</b>Modo Atenas</button>
+  <button id="t80" aria-pressed="false"><b>80 d.C.</b>Modo Roma</button>
+ </div>
+ <div class="views" id="views"></div>
+ <div class="map" id="map"><div class="load" id="load">Cargando el mapa…</div>
+  <div class="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">&minus;</button></div>
+  <div class="era" id="era">386 a.C.</div>
+ </div>
+ <div class="info" id="info"><div class="sw" id="sw"></div><div><h2 id="iname">Toca una cultura</h2><p id="idesc">Los colores distinguen pueblos, reinos e imperios. Cada nombre aparece cuando cabe en su territorio: acerca el mapa para ver los pequeños.</p><p class="hh" id="ihh" hidden>10 hechos destacados</p><ul id="ihechos"></ul></div></div>
+ <div id="index"></div>
+ <p class="note">Las fronteras son aproximadas: en la Antigüedad pocas eran líneas fijas, y de muchos pueblos solo conocemos la arqueología o lo que contaron sus vecinos. Los nombres de los pueblos sin escritura son los que les dieron griegos, romanos o chinos, o los que les dan hoy los arqueólogos. Costas actuales.</p>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+{
+const VIEWS=[['Mundo',null],['Mediterráneo',[[-10,27],[46,51]]],['Oriente e India',[[24,5],[96,46]]],['Asia oriental',[[88,12],[146,54]]],['África',[[-20,-36],[54,38]]],['América',[[-130,-56],[-32,64]]]];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D,land,era='386',W=0,H=0,proj,path,svg,gz,gl,gp,zoom,T=d3.zoomIdentity,feats=[],sel=-1;
+const fixRing=r=>{const c=r.slice();if(c[0][0]!==c[c.length-1][0]||c[0][1]!==c[c.length-1][1])c.push(c[0]);return c;};
+function feat(r){const polys=r.g.map(g=>{let ring=fixRing(g);const f={type:'Polygon',coordinates:[ring]};if(d3.geoArea(f)>2*Math.PI)ring=ring.slice().reverse();return [ring];});return {type:'Feature',geometry:{type:'MultiPolygon',coordinates:polys},r};}
+function tier(){return T.k<1.9?1:T.k<4.2?2:3;}
+function build(){
+ const box=$('map');W=box.clientWidth;H=Math.max(300,Math.round(W*0.56));
+ proj=d3.geoNaturalEarth1().fitExtent([[6,6],[W-6,H-6]],{type:'Sphere'});path=d3.geoPath(proj);
+ d3.select(box).select('svg').remove();
+ svg=d3.select(box).insert('svg','.zoom').attr('viewBox',[0,0,W,H]).attr('aria-label','Mapamundi de culturas');
+ const defs=svg.append('defs');defs.append('clipPath').attr('id','lc').append('path').attr('d',path(land));
+ svg.append('rect').attr('width',W).attr('height',H).attr('fill','var(--sea)');
+ gz=svg.append('g');
+ gz.append('path').attr('d',path(d3.geoGraticule10())).attr('fill','none').attr('stroke','var(--sea2)').attr('stroke-width',.6).attr('vector-effect','non-scaling-stroke');
+ gz.append('path').attr('d',path(land)).attr('fill','var(--land)');
+ gz.append('g').attr('clip-path','url(#lc)').attr('id','regs');
+ gz.append('path').attr('d',path(land)).attr('fill','none').attr('stroke','light-dark(#7d8f99,#0a1a26)').attr('stroke-width',.5).attr('vector-effect','non-scaling-stroke').attr('pointer-events','none');
+ gl=svg.append('g');gp=svg.append('g');
+ zoom=d3.zoom().scaleExtent([1,22]).translateExtent([[0,0],[W,H]]).on('zoom',e=>{T=e.transform;gz.attr('transform',T);place();}).on('end',()=>place(true));
+ svg.call(zoom).on('dblclick.zoom',null);
+ draw();svg.call(zoom.transform,T);
+}
+function draw(){
+ const E=D[era];feats=E.r.map(feat);
+ const rg=gz.select('#regs');rg.selectAll('*').remove();
+ rg.selectAll('path').data(feats).join('path').attr('class',(d,i)=>'reg'+(i===sel?' on':'')).attr('d',path).attr('fill',d=>d.r.c)
+  .on('click',(e,d)=>{e.stopPropagation();pick(feats.indexOf(d),false);}).append('title').text(d=>d.r.n);
+ for(const f of feats){f.px=f.r.k.map(poly=>poly.map(ring=>ring.map(q=>proj(q))));f.bb=bbox(f.px);f.anc=proj(f.r.l);f.wv=splits(f.r.n);}
+ order=feats.slice().sort((a,b)=>b.r.a-a.r.a);
+ gl.selectAll('*').remove();
+ gl.selectAll('text').data(feats).join('text').attr('class','lbl');
+ gp.selectAll('*').remove();
+ const pg=gp.selectAll('g').data(E.p).join('g').attr('class','pt');pg.append('circle').attr('r',2.6);pg.append('text').attr('x',5).attr('y',4).text(d=>d[0]);
+ place();index();
+ $('era').textContent=era==='386'?'386 a.C.':'80 d.C.';
+}
+// --- rótulos: cada nombre solo aparece si cabe dentro de su territorio y no pisa otro
+const ctx=document.createElement('canvas').getContext('2d'),SIZES=[14,12.5,11,10];let order=[],raf=0;
+function bbox(px){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of px)for(const q of p[0])for(const [x,y] of [q]){if(x<a)a=x;if(y<b)b=y;if(x>c)c=x;if(y>d)d=y;}return [a,b,c,d];}
+function splits(n){const w=n.split(' '),out=[[n]];const best=k=>{let bestS=null,bestM=1e9;const rec=(i,acc)=>{if(acc.length===k-1){const parts=[];let s=0;for(const e of acc.concat(w.length)){parts.push(w.slice(s,e).join(' '));s=e;}const m=Math.max(...parts.map(x=>x.length));if(m<bestM){bestM=m;bestS=parts;}return;}for(let j=i+1;j<w.length;j++)rec(j,acc.concat(j));};rec(0,[]);return bestS;};
+ if(w.length>1)out.push(best(2));if(w.length>2)out.push(best(3));return out;}
+function pip(f,x,y){if(x<f.bb[0]||x>f.bb[2]||y<f.bb[1]||y>f.bb[3])return false;let ins=false;
+ for(const poly of f.px)for(const ring of poly)for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)ins=!ins;}return ins;}
+function fits(f,cx,cy,w,h){const k=T.k;for(const fx of [0.02,0.25,0.5,0.75,0.98])for(const fy of [0.08,0.5,0.92]){const x=cx-w/2+w*fx,y=cy-h/2+h*fy;if(!pip(f,(x-T.x)/k,(y-T.y)/k))return false;}return true;}
+const hit=(b,P)=>P.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+let full=false;
+function place(f){if(f)full=true;if(!raf)raf=requestAnimationFrame(doPlace);}
+function cands(f,ax,ay,deep){const c=[[ax,ay]];if(!deep)return c;const k=T.k,x0=Math.max(8,f.bb[0]*k+T.x),x1=Math.min(W-8,f.bb[2]*k+T.x),y0=Math.max(8,f.bb[1]*k+T.y),y1=Math.min(H-8,f.bb[3]*k+T.y);if(x1-x0<20||y1-y0<10)return c;
+ for(let i=1;i<6;i++)for(let j=1;j<5;j++)c.push([x0+(x1-x0)*i/6,y0+(y1-y0)*j/5]);return c.slice(0,1).concat(c.slice(1).sort((a,b)=>Math.hypot(a[0]-ax,a[1]-ay)-Math.hypot(b[0]-ax,b[1]-ay)));}
+function doPlace(){raf=0;const deep=full;full=false;const P=[[W-64,0,W,114],[0,H-54,Math.min(180,W*0.3),H]],t=tier(),show=new Map();   // zonas de los botones y del rótulo de la época
+ const list=sel>=0?[feats[sel]].concat(order.filter(f=>f!==feats[sel])):order;
+ for(const f of list){const [ax,ay]=T.apply(f.anc);const off=ax<-60||ax>W+60||ay<-30||ay>H+30;if(off&&!deep)continue;
+  const sc=(f.bb[2]-f.bb[0])*T.k;if(sc<24)continue;const C=cands(f,ax,ay,deep);
+  search:for(const sz of SIZES){ctx.font='700 '+sz+'px "Alegreya Sans",system-ui,sans-serif';
+   for(const lines of f.wv){const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+4,h=lines.length*sz*1.08+2;
+    for(const [dx,dy,bx,by] of [[0,0],[0,-h*0.6],[0,h*0.6],[-w*0.2,0],[w*0.2,0]].map(o=>o.concat([ax,ay])).concat(C.slice(1).map(q=>[0,0,q[0],q[1]]))){const cx=(bx)+dx,cy=(by)+dy,b=[cx-w/2-2,cy-h/2-1,cx+w/2+2,cy+h/2+1];
+     if(b[0]<2||b[2]>W-2||b[1]<2||b[3]>H-2||hit(b,P))continue;if(!fits(f,cx,cy,w,h))continue;
+     P.push(b);show.set(f,{cx,cy,sz,lines});break search;}}}}
+ gl.selectAll('text').each(function(f){const el=d3.select(this),o=show.get(f);el.selectAll('tspan').remove();if(!o){el.attr('display','none');return;}
+  el.attr('display',null).style('font-size',o.sz+'px');const y0=o.cy-(o.lines.length*o.sz*1.08)/2+o.sz*0.82;
+  o.lines.forEach((l,i)=>el.append('tspan').attr('x',o.cx).attr('y',y0+i*o.sz*1.08).text(l));});
+ ctx.font='italic 500 11.5px "Alegreya Sans",sans-serif';
+ gp.selectAll('g').each(function(d){const [x,y]=T.apply(proj([d[1],d[2]]));const w=ctx.measureText(d[0]).width,b=[x-4,y-8,x+w+8,y+6];
+  const ok=d[3]<=t&&x>0&&x+w<W&&y>8&&y<H-4&&!hit(b,P);if(ok)P.push(b);d3.select(this).attr('transform','translate('+x+','+y+')').attr('display',ok?null:'none');});
+}
+function showH(h){const u=$('ihechos');u.replaceChildren();(h||[]).forEach(t=>{const li=document.createElement('li');li.textContent=t;u.appendChild(li);});$('ihh').hidden=!(h&&h.length);}
+function pick(i,fly){sel=i;gz.selectAll('.reg').classed('on',(d,j)=>j===i);place();const r=feats[i].r;
+ $('sw').style.background=r.c;$('iname').textContent=r.n;$('idesc').textContent=r.d;showH(r.h);
+ if(fly){const [[x0,y0],[x1,y1]]=path.bounds(feats[i]);const k=Math.min(18,0.8/Math.max((x1-x0)/W,(y1-y0)/H));svg.transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(Math.max(1,k)).translate(-(x0+x1)/2,-(y0+y1)/2));
+  $('map').scrollIntoView({behavior:'smooth',block:'nearest'});}}
+function view(b){if(!b){svg.transition().duration(700).call(zoom.transform,d3.zoomIdentity);return;}
+ const a=proj([b[0][0],b[1][1]]),c=proj([b[1][0],b[0][1]]);const k=Math.min(W/(c[0]-a[0]),H/(c[1]-a[1]));
+ svg.transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(a[0]+c[0])/2,-(a[1]+c[1])/2));}
+function index(){const z=D.zonas,seen=new Set();let h='';
+ for(const k of ['ME','EU','AF','AS','AM','OC']){const it=feats.map((f,i)=>[f.r,i]).filter(([r])=>r.z===k&&!seen.has(r.n)&&seen.add(r.n));if(!it.length)continue;
+  h+='<div class="zone"><h3>'+esc(z[k])+'</h3><div class="chips">'+it.map(([r,i])=>'<button data-i="'+i+'"><i style="background:'+esc(r.c)+'"></i>'+esc(r.n)+'</button>').join('')+'</div></div>';}
+ $('index').innerHTML=h;}
+function setEra(e){era=e;sel=-1;$('t386').setAttribute('aria-pressed',e==='386');$('t80').setAttribute('aria-pressed',e==='80');
+ $('iname').textContent='Toca una cultura';$('idesc').textContent='Los colores distinguen pueblos, reinos e imperios. Cada nombre aparece cuando cabe en su territorio: acerca el mapa para ver los pequeños.';$('sw').style.background='';showH([]);
+ if(svg)draw();if(location.hash!=='#'+e)history.replaceState(null,'','#'+e);}
+$('t386').onclick=()=>setEra('386');$('t80').onclick=()=>setEra('80');
+$('views').innerHTML=VIEWS.map((v,i)=>'<button data-v="'+i+'">'+v[0]+'</button>').join('');
+$('views').onclick=e=>{const b=e.target.closest('button');if(b&&svg)view(VIEWS[+b.dataset.v][1]);};
+$('index').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i,true);};
+$('zin').onclick=()=>svg&&svg.transition().call(zoom.scaleBy,1.8);$('zout').onclick=()=>svg&&svg.transition().call(zoom.scaleBy,1/1.8);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((h==='386'||h==='80')&&h!==era)setEra(h);});
+{const h=location.hash.slice(1);if(h==='80')setEra('80');}
+Promise.all([fetch('culturas.json').then(r=>r.json()),fetch('land-50m.json').then(r=>r.json())]).then(([c,l])=>{
+ D=c;land=topojson.feature(l,l.objects.land);$('load').remove();build();try{document.fonts.ready.then(()=>place(true));}catch(e){}
+ let w=$('map').clientWidth;new ResizeObserver(()=>{const n=$('map').clientWidth;if(Math.abs(n-w)>40){w=n;T=d3.zoomIdentity;build();}}).observe($('map'));
+}).catch(e=>{$('load').textContent='No se pudo cargar el mapa.';console.error(e);});
+}
+</script>
