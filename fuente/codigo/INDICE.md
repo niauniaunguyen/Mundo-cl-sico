@@ -12,7 +12,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `001_terreno.js` | 151 | terreno |
 | `002_colisiones.js` | 69 | colisiones |
 | `002_teclado.js` | 23 | EL TECLADO (v516): un solo oyente y una lista de acciones por niveles |
-| `003_escena.js` | 90 | escena |
+| `003_escena.js` | 92 | escena |
 | `004_sonido_sintesis_sin_archivos.js` | 65 | sonido (síntesis, sin archivos) |
 | `005_modelos_de_blender.js` | 153 | modelos de Blender<br>caminos |
 | `006_murallas_circuito_de_temistocles_reconstruido.js` | 96 | murallas (circuito de Temístocles, reconstruido por Conón)<br>malla del terreno<br>columnas instanciadas (dóricas y jónicas) |
@@ -61,7 +61,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `049_discipulos.js` | 391 | discípulos: escuelas, encargos y rivalidades<br>tutorial de los primeros segundos (una vez por partida) |
 | `050_calendario_de_fiestas.js` | 415 | calendario de fiestas: un año religioso condensado |
 | `051_conversaciones_que_se_oyen_por.js` | 93 | conversaciones que se oyen por la calle (el jugador solo escucha)<br>carreteros: en cada salida, por unas monedas te llevan hasta el borde del mapa |
-| `052_las_nueve_musas_mnemosine_y.js` | 1536 | las nueve Musas, Mnemósine y el Olimpo |
+| `052_las_nueve_musas_mnemosine_y.js` | 1537 | las nueve Musas, Mnemósine y el Olimpo |
 | `053_forastero_a.js` | 240 | forastero/a: patria, estatus legal (meteco / ciudadanía), hospitalidad, cuaderno de comparaciones y regreso (n |
 | `054_el_culto_domestico_romano.js` | 78 | el culto doméstico romano: Lares, Penates, Genio y Juno, Vesta y el hogar, Manes y Lemures |
 | `055_los_fastos.js` | 46 | los fastos: el calendario romano mes a mes (modo Roma) |
@@ -525,7 +525,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `512_creditos.js` | 9 | CRÉDITOS Y LICENCIAS (27/12) |
 | `513_tebas_candado.js` | 20 | TEBAS, LA TERCERA ÉPOCA: SU TARJETA Y SU CANDADO |
 | `514_sendero_del_licabeto.js` | 266 | EL SENDERO DEL LICABETO (v538): UN CAMINO PARA CORRER, SALTAR Y ESQUIVAR |
-| `515_acuarela.js` | 165 | ESTILO DE DIBUJO (29/12): CUADERNO EN ACUARELA CON CONTORNO FIRME |
+| `515_acuarela.js` | 170 | ESTILO DE DIBUJO (29/12): CUADERNO EN ACUARELA CON CONTORNO FIRME |
 | `516_dos_ritmos_y_accion.js` | 94 | DOS RITMOS Y LA BASE DE LA ACCIÓN (v541; propuesta 14 de diversión) |
 | `517_encuentros_en_marcha.js` | 131 | ENCUENTROS EN MARCHA (v541; propuesta 3 de diversión) |
 | `518_ritmo_y_retos.js` | 112 | CORRER CON RITMO Y RETOS CON MEDALLA (v541; propuestas 1, 4 y 12 de diversión) |
@@ -548,7 +548,7 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `537_grabadora.js` | 76 | GRABADORA DE CAPTURAS (31/12): fotos solas mientras se juega, para buscar fallos visuales después |
 | `538_carteles_de_sucesos.js` | 186 | CARTELES DE SUCESOS (v582)  ·  ?ctl=0 lo apaga |
 | `539_escenas_y_sucesos.js` | 64 | CARTELES DE SUCESOS: LAS ESCENAS Y LOS SUCESOS QUE LOS USAN (v582) |
-| `541_caras_de_las_figuras_de_piezas.js` | 71 | LA CABEZA SENCILLA, TAMBIÉN EN LAS FIGURAS DE PIEZAS (v586, 1/1) |
+| `541_caras_de_las_figuras_de_piezas.js` | 73 | LA CABEZA SENCILLA, TAMBIÉN EN LAS FIGURAS DE PIEZAS (v586, 1/1) |
 | `542_soltar_lo_retirado.js` | 51 | SOLTAR LO QUE YA NO VUELVE (v587) |
 | `543_trabajos_del_campo.js` | 29 | (inicio del código) |
 | `544_prepirron.js` | 166 | PREPIRRÓN, EL QUE VOLVIÓ DE LA INDIA (01/01) · modo Atenas |
@@ -564,5 +564,6 @@ Generado por `herramientas/indice_modulos.py` al construir. Los módulos se unen
 | `552b_cabos_grecia_roma.js` | 109 | LOS CABOS DE ATENAS Y ROMA (03/01): ocho preguntas (motor en 552) |
 | `553_hilo_grande.js` | 66 | EL HILO GRANDE (03/01) · medida 2: un gran objetivo por modo · los tres modos |
 | `553b_hilo_grecia_roma.js` | 146 | EL HILO GRANDE: ATENAS Y ROMA (03/01). El motor está en 553 |
+| `554_letras_en_acuarela.js` | 20 | LAS INSCRIPCIONES EN ACUARELA (03/01, v604) |
 | `899_empezar_y_carga.js` | 127 | EMPEZAR A JUGAR, BOTONES DE LA INTERFAZ Y PANTALLA DE CARGA |
 | `900_creta_y_arranque.js` | 532 | EL INTERIOR DE CRETA (modo Atenas): tres tramos de tierra (camino del Ida, monte Ida, llanura de la Mesara) |

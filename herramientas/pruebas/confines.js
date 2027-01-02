@@ -10,7 +10,8 @@ module.exports=async(p,P)=>{const W=ms=>new Promise(r=>setTimeout(r,ms));let mal
   await limpia();await p.evaluate(id=>{const C=__d.CFN();C.CFN.rapida=true;const V=C.CFN_V[id],I=C.hogar(V.de),a=I.arrive||I;C.player.x=a.x;C.player.z=a.z;C.player.feet=C.floorAt(a.x,a.z);},id);
   if(!await espera(id=>!!__d.CFN().CFN_V[id].obj,id)){ve(false,id+': no aparece el guía');continue;}
   await espera(()=>__d.CFN().ui()==='play');   // un suceso al azar puede estar en pantalla
-  const b=await p.evaluate(id=>{const C=__d.CFN(),V=C.CFN_V[id];C.cfnGuia(id,false);const b=[...document.querySelectorAll('#dOpts button,#ctlO button')].find(b=>b.textContent.includes(V.ir));if(b)b.click();return !!b;},id);if(!b)E.push('el guía no ofrece el viaje');
+  // se habla y se elige solo si en ese mismo instante no hay un cartel: si lo hay, la charla entraría en él y su espera de 0,4 s se tragaría el clic (v603)
+  let b=null;for(let i=0;i<20&&b===null;i++){b=await p.evaluate(id=>{const C=__d.CFN(),V=C.CFN_V[id];if(C.ui()!=='play')return null;C.cfnGuia(id,false);const b=[...document.querySelectorAll('#dOpts button')].find(b=>b.textContent.includes(V.ir));if(b)b.click();return !!b;},id);if(b===null){await limpia();await W(500);}}if(!b)E.push('el guía no ofrece el viaje');
   if(!await espera(id=>{const C=__d.CFN();return C.ui()==='play'&&C.regionOf(C.player.x)===id&&C.cfnI(id).cfnOk;},id)){ve(false,id+': no se llega'+(E.length?' · '+E.join():'')+' · '+await pinta());continue;}
   const r=await p.evaluate(id=>{const C=__d.CFN(),I=C.cfnI(id),S=2,v=new Set(),q=[[Math.round((C.player.x-I.x)/S),Math.round((C.player.z-I.z)/S)]];
    while(q.length){const[a,b]=q.pop(),k=a+','+b;if(v.has(k)||Math.abs(a*S)>470||Math.abs(b*S)>470)continue;const x=I.x+a*S,z=I.z+b*S,h=C.floorAt(x,z),w=C.riverWater(x,z);if(h<-1||(w!==null&&h<w+0.2)||!C.isFree(x,z,0.4))continue;v.add(k);for(const[c,d]of[[1,0],[-1,0],[0,1],[0,-1]])if(Math.abs(C.floorAt(x+c*S,z+d*S)-h)<2.4)q.push([a+c,b+d]);}

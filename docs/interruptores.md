@@ -2,13 +2,13 @@
 
 Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dirección del juego (por ejemplo `atenas.html?modo=atenas&fl=0`). Los marcados con **nuevo** también se apagan todos a la vez con `?nuevo=0`, que deja el juego como antes de las optimizaciones de diciembre: es la primera prueba cuando algo se ve mal (así se localizaron las manchas negras de las colinas el 16/12).
 
-## Interruptores (199)
+## Interruptores (200)
 
 | Interruptor | Con ?nuevo=0 | Módulo | Qué es |
 |---|---|---|---|
 | `?registro=1` |  | `000_inicio.js:13` |  |
 | `?fx=0` |  | `001_terreno.js:55` | terreno |
-| `?lm=0` | sí | `003_escena.js:15` | escena |
+| `?lm=0` | sí | `003_escena.js:17` | escena |
 | `?img6=0` |  | `036_acabado.js:44` | acabado: texturas procedurales y luz |
 | `?wf=0` | sí | `043_bucle.js:22` | bucle |
 | `?wl=0` | sí | `043_bucle.js:22` | bucle |
@@ -205,6 +205,7 @@ Generado por `herramientas/interruptores.py`. Un interruptor se añade a la dire
 | `?fav=0` | sí | `551_favores_roma.js:8` | LA BALANZA DE FAVORES (03/01) · modo Roma, prueba con tres personajes |
 | `?cabos=0` | sí | `552_cabos.js:9` | LOS CABOS SUELTOS (03/01) · medida 1: unir lo que ya existe · los tres modos |
 | `?hilo=0` | sí | `553_hilo_grande.js:10` | EL HILO GRANDE (03/01) · medida 2: un gran objetivo por modo · los tres modos |
+| `?letras=0` | sí | `554_letras_en_acuarela.js:7` | LAS INSCRIPCIONES EN ACUARELA (03/01, v604) |
 
 ## Funciones con más envolturas
 
@@ -243,4 +244,4 @@ Cada `{const f=X;X=function(…){…f(…)…}}` añade una capa. Muchas capas s
 | `jmDlg` | 6 | 335_dialogos_vivos.js, 520_mejoras.js, 521_por_la_ciudad.js, 538_carteles_de_sucesos.js, 550_convencer.js, 551_favores_roma.js |
 | `fxJournal` | 6 | 545b_confines.js, 548_misterios.js, 550_convencer.js, 551_favores_roma.js, 552_cabos.js, 553_hilo_grande.js |
 
-Total: 1137 envolturas sobre 549 funciones.
+Total: 1138 envolturas sobre 550 funciones.

@@ -3357,6 +3357,14 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v604 (03/01) — repaso de modelos en acuarela, tanda 1: inscripciones y caras de los dioses
+- **Las letras se leen.** `554_letras_en_acuarela.js` (los tres modos; prefijo `lta`; `?letras=0` lo quita). 003 apunta todo lienzo en el que se escribe; 554 pone a esos materiales opacidad 0,25 SIN transparencia, y ese valor llega en el canal alfa al pase final de 515, que repasa las letras a pincel con su color. Sirve para todas: estelas, bronces, *acta diurna*, carteles electorales, la lista de reyes de Abidos. En el dibujo normal no cambia nada. Lo que se añade a la escena se mira primero; el resto, a ratos de 0,6 ms.
+- No incluye los cuadros sin letra ni los rótulos flotantes. A más de 7 m las letras pequeñas siguen sin leerse, como es lógico; desde 48 m no se repasan.
+- **Las musas y los dioses con brillo propio tienen cara en acuarela.** La cabeza sencilla (541) copiaba el color del brillo pero no su fuerza, y salía en blanco. `cszBri`; la piel de `glowSkin` (005) y los halos de `divineFigure` (052) brillan menos en acuarela.
+- `hilo.js` comprueba que la piedra se marca en acuarela y se desmarca en el dibujo normal.
+- `confines.js` falló una vez en la revisión automática de v603 (Roma, el Tanagro): un suceso al azar salió justo al hablar con el guía. Era de la prueba, no del juego; ahora espera a que no haya cartel.
+- **Siguiente tanda:** flores y matas junto a los altares (salen como un borrón de tinta), capiteles, y la gente vista de lejos.
+
 ## v603 (03/01) — la acuarela ligera, estilo de inicio
 - `515_acuarela.js`: sin nada elegido, el juego empieza en **acuarela ligera** (antes, dibujo normal). Quien ya había elegido estilo lo conserva; a quien ya jugaba sin elegir se le avisa una vez. Se cambia en Menú › Ajustes › «Estilo de dibujo» (Tebas: al pie del Diario) o con `?estilo=normal|acuarela|ligera`. Sin WebGL2, o si falla, dibujo normal.
 - Con ella entran también las figuras sencillas (536), que solo salen en acuarela.

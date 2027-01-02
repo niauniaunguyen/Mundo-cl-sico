@@ -96,6 +96,11 @@ function eaqInit(){if(EAQ.mf)return;EAQ.no=eaqNoise();
     ' {vec2 f1=5.*e/R,f2=vec2(f1.x,-f1.y);t*=1.-.72*smoothstep(.10,.42,min(min(texture2D(tI,u+f1).r,texture2D(tI,u-f1).r),min(texture2D(tI,u+f2).r,texture2D(tI,u-f2).r)));}',
     '  if(sky)t=max(t,(1.-no)*smoothstep(.12,.40,L(k0)-L(h)));',   // los letreros y señales que no dejan profundidad (el «!» de un encargo), también a tinta
     ' o=mix(o,mix(vec3(.20,.135,.105),vec3(.07,.075,.14),no),clamp(t,0.,.94));',
+    // las letras (554): su superficie llega con el canal alfa a 0,25. Se comparan con el color de su alrededor y se repasan a pincel:
+    // las oscuras, con su propio color cargado de tinta; las claras (dorado o blanco sobre piedra oscura), dejando el papel
+    ' float ta=texture2D(tC,v).a;if(!sky&&ta<.46&&z<48.){vec2 f=mix(4.5,3.,smoothstep(6.,20.,z))*px,f2=vec2(f.x,-f.y);vec3 q=G(.25*(texture2D(tK,v+f)+texture2D(tK,v-f)+texture2D(tK,v+f2)+texture2D(tK,v-f2)).rgb,gn)+nb;',
+    '  float lq=L(q),lh=L(h),w=(1.-smoothstep(.30,.46,ta))*smoothstep(.06,.16,ta)*(1.-smoothstep(26.,48.,z)),dl=(lq-lh)/max(lq,.12),sa=max(h.r,max(h.g,h.b));vec3 tn=mix(vec3(.16,.11,.085),pow(h/max(sa,.05),vec3(2.2))*.62,smoothstep(.25,.6,(sa-min(h.r,min(h.g,h.b)))/max(sa,.05)));',
+    '  o=mix(o,tn,w*smoothstep(.035,.17,dl)*.93);o=mix(o,pp*mix(vec3(1.),hu,.35),w*smoothstep(.07,.26,-dl)*.85);}',
     // el margen: la aguada se acaba antes de llegar al borde del papel, como en un cuaderno
     ' vec2 b=min(v,1.-v)*R/e;float bn=texture2D(tN,s/520.).r-.5,bf=min(b.x,b.y)+30.*bn+7.*(g2-.5),br=smoothstep(3.,15.,bf);o*=1.-.10*(1.-no)*smoothstep(3.,9.,bf)*S(9.,24.,bf);gl_FragColor=vec4(mix(pp,o,br),1.);}'].join('\n')},o));
   const mk=m=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m),s=new THREE.Scene();q.frustumCulled=false;s.add(q);return s;};EAQ.sk=mk(EAQ.mk);EAQ.sl=mk(EAQ.ml);EAQ.si=mk(EAQ.mi);EAQ.sf=mk(EAQ.mf);EAQ.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);}

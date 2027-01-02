@@ -36,7 +36,7 @@ function glbPart(name,roles){
 function glbGeo(name){const P=GLB.ok&&GLB.parts[name];return P?P.meshes[0].geo:null;}
 // piel de los dioses: brillo dorado (y un halo, en buildGods)
 const glowCache={};
-function glowSkin(hex,glow){const k=hex+glow;if(!glowCache[k])glowCache[k]=new THREE.MeshLambertMaterial({color:hex,emissive:glow,emissiveIntensity:1.0});return glowCache[k];}
+function glowSkin(hex,glow){const k=hex+glow;if(!glowCache[k])glowCache[k]=new THREE.MeshLambertMaterial({color:hex,emissive:glow,emissiveIntensity:typeof EAQ!=='undefined'&&EAQ&&EAQ.on?0.14:1.0}),glowCache[k].userData.glow=1;return glowCache[k];}
 Object.assign(ROLE_C,{socle:'#a89a82',wood:'#4a3324',dark:'#1a140f',brick:'#a8624a',plaster:'#e3d8c2',bark:'#6b5236',foliage:'#7f8b5d',stone:'#a89c8a',vine:'#5f7d3a',
   travertine:'#d8ccb0',granite:'#9a6a5e',chariotpaint:'#8a2a1e',shieldpaint:'#9a2a1e',wall:'#e8dfcc',roof:'#b0563a'});
 

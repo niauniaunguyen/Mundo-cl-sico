@@ -1,5 +1,7 @@
 // ============================================================ escena
 const canvas=document.getElementById('c');
+// todo lienzo en el que se escribe algo queda apuntado (554: las inscripciones se dibujan de otra manera en acuarela)
+{const C=CanvasRenderingContext2D.prototype,f=C.fillText;C.fillText=function(){this.canvas._letra=1;return f.apply(this,arguments);};}
 // suavizado de bordes (antialias): caro en las gráficas integradas de los Chromebooks y mini-PC. Se decide al arrancar con lo guardado
 // (modo ligero, modo aula, nivel medido por 274) o, la primera vez, por el equipo (4 núcleos o menos, o 4 GB de memoria o menos: sin él)
 const AA_ON=(()=>{try{const a=JSON.parse(localStorage.getItem('nostos-acc')||'{}');if(a.lite||a.aula||a.tier==='bajo'||a.tier==='medio')return false;if(a.tier==='alto')return true;}catch(e){}
