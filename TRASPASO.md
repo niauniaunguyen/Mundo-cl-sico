@@ -3357,6 +3357,17 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v600 (02/01) — Tebas: la maat del barrio, tercer medidor
+
+- Módulo `fuente/tebas/551t_maat.js` (`?maat=0` lo quita; prefijo `mtb`/`MTB`, estado en `state.maat`). No mide a una persona: mide si el barrio se sostiene (0-100; «torcido», «cojea», «se sostiene», «en su sitio» desde 75).
+- Desde el segundo día, tres cosas fuera de su sitio cada mañana, con una pluma torcida encima. Doce casos y la vuelta de una promesa; algunos dependen de la estación (dique en la inundación, mojón y acequia fuera de ella). Se mira, se pregunta y se elige entre tres actos. Lo bien hecho cambia la escena.
+- Cada noche baja 10, y 8 más por cosa sin arreglar. De viaje no se cuenta. No empieza a contar hasta que se abre el primer caso.
+- Enlaces: el calendario de días malos (307t) cambia la respuesta del horno el día que no se enciende fuego; dar tu palabra al arpista obliga a volver al día siguiente; sin preguntar no se sabe qué nombre decir; dar pan gasta pan.
+- Cuatro días enteros: «El nombre que queda», según lo que más se haya hecho. Sale en el Diario, en la cama, en la pantalla, en el arraigo y en el final (306t).
+- Fuentes leídas: Libro de los Muertos 125 (Budge, Gutenberg 7145) y El campesino elocuente (Erman, trad. Blackman, 1927, archive.org). De Amenemope, solo los pasajes citados en la tesis de Kevin (1931); su fecha se discute, y el juego dice «copias posteriores». Vecinos y casos, inventados.
+- `isFree` da por libre el interior de las casas (solo mira paredes): cuatro casos caían dentro. `mtbHueco` descarta las casas. Ojo con `oiHueco` y `findFree` para colocar cosas nuevas.
+- Prueba nueva: `tebas.js maat` (sitios, se llega andando, reglas, promesa, nombre en 4 días, 0 de 40 al azar). Sin traducir.
+
 ## v599 (03/01) — Roma: la balanza de favores, prueba con tres personajes
 
 - Módulo 551 (`?fav=0` lo quita). En vez de un porcentaje, una balanza junto al nombre: «le debes» a un lado, «te debe» al otro, con lo que se debe escrito debajo y el trato en cuatro grados.
