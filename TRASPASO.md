@@ -3355,6 +3355,16 @@ Módulo nuevo `500_una_sola_voz.js` (prefijo `uv`, `?uv=0` lo apaga; Esc → Par
   - Había dos templos de Diana: el `rtemple` de 093 en la orilla norte y el de 317 al suroeste, con una muralla inventada. Ahora queda uno.
   - Se quitan las 3 casas genéricas.
 
+## v594 (02/01) — Los confines de Tebas: seis mapas para que las cuevas estén en su sitio
+Seis cuevas salían desde una ciudad vecina porque su lugar no tenía mapa. Ahora lo tiene cada una (`fuente/tebas/322t_confines.js`, prefijo `cf`, objeto `CF`):
+- **tb_cuchillo** (gruta de Pajet y tumbas de los gobernadores, Beni Hasan), **tb_sinai** (Serabit: meseta, templo de Hathor y pozos de turquesa), **tb_saww** (Uadi Gauasis: laguna, mar Rojo y altares de anclas), **tb_jeni** (Silsila: Nilo estrecho, Horemheb, capillas del Nilo y canteras en las dos orillas, con barqueros), **tb_afqa** (circo de roca, río que sale de la montaña y salto de agua) y **tb_sura** (Uadi Sura: lago seco, tinajas y la pared).
+- **Cómo se va:** un guía en el mapa vecino (`CF_V`): Ajautef en Abidos, Panejesy en Menfis, Nebamón y Tefnajt en Tebas, Pahemnecher en Asuán, Ajirom en Biblos. El mismo guía espera allí para volver. El diario los apunta en «Los confines». No están en `VJ_PU`, para que Mindis no los venda.
+- **Coste:** al cargar solo se registran regiones, cauces, allanamientos, lugares y guías. La malla, la gente y las estelas las hace `cfMonta` al llegar, detrás de la pantalla del viaje (0,2-0,5 s en la prueba), o al empezar si la partida se guardó allí.
+- **Relieve:** `CF_H` da la altura a mano; `cfMonta` sube `RELIEF.slope` mientras construye para que haya paredes. Cada cueva toma su sitio de `CF_BOCA` con `cfBoca(id)`.
+- **Licencias:** distancias muy acortadas; tumbas y gruta de Pajet juntas; tinajas de Abu Ballas llevadas a Uadi Sura; aldea de Afqa, piedra de la Señora y toda la gente, inventadas. Cada ficha lo dice. Varias citas son de memoria («citado de memoria» en la nota).
+- Prueba nueva: `node herramientas/pruebas/tebas.js confines` (ida, todo alcanzable a pie, boca en su sitio, vuelta).
+- **Pendiente:** en Grecia siguen lejos de su sitio Vari, Polifemo y Quirón; en Roma, Sperlonga, el Fucino, Pertosa y Calpe. Falta traducir los confines y las cuevas.
+
 ## v593 (01/01) — Las veinte cuevas de Tebas
 
 - **Con esto están las 60 cuevas pedidas** (20 por modo; lista en `docs/cuevas_propuestas.md`). Mismo motor de la v592 (módulo 545), que ahora entra en el paquete de Tebas junto con el 336 (interiores). `?cva=0` las apaga.
